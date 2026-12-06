@@ -4,6 +4,7 @@ extends Node
 signal kut_changed(amount: int)
 
 const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
+const START_LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
 const ENDURANCE := &"endurance" ## Dayanıklılık
@@ -64,6 +65,11 @@ func try_level_up(attribute: StringName) -> bool:
 func set_checkpoint(level: String, tree_id: String) -> void:
 	checkpoint_level = level
 	checkpoint_tree = tree_id
+
+
+## Oyuna devam edilecek bölüm. Hiç dinlenilmediyse ilk bölge.
+func current_level() -> String:
+	return checkpoint_level if ResourceLoader.exists(checkpoint_level) else START_LEVEL
 
 
 func set_flag(flag: String) -> void:

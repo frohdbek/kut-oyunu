@@ -54,6 +54,12 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Kımız tulumu:** Sınırlı sayıda şifa (Estus karşılığı), ağaçta dolar
 - İçme animasyonu sırasında oyuncu savunmasızdır
 
+### Menüler ve Kayıt
+- **Ana menü:** Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Çıkış
+- **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır
+- **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
+- Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
+
 ### Gelişim
 - Kutsal ağaçta Kut harcanarak özellik yükseltilir:
   - **Can** (Yaşam)
@@ -147,6 +153,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Blok / Parry | L | LB |
 | Şifa (kımız) | R | RB |
 | Etkileşim | E | Yukarı ok |
+| Duraklat | Esc | Start |
+| Menü: seç / onayla / geri | W-S / Enter / Esc | Yön / A / B |
 
 Tüm tuşlar Godot **Input Map** üzerinden tanımlansın (sabit tuş kodu yok).
 
@@ -164,7 +172,7 @@ res://
 ├── scripts/
 │   ├── components/     # HealthComponent, StaminaComponent, Hitbox, Hurtbox
 │   ├── state_machine/  # Genel durum makinesi
-│   └── autoload/       # GameManager, SaveManager, AudioManager
+│   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager
 ├── assets/
 │   ├── sprites/
 │   ├── tiles/
@@ -206,7 +214,7 @@ res://
 - [x] Bölge 1: Yağmalanmış Oba (tam bölüm, kısayol kapısı ile)
 - [x] Diğer 3 düşman tipi
 - [x] Boss: Albastı (2 faz)
-- [ ] Ana menü, duraklatma menüsü, ölüm ekranı ("ÖLDÜN" yerine: **"KUTUN SAVRULDU"**)
+- [x] Ana menü, duraklatma menüsü, ölüm ekranı ("ÖLDÜN" yerine: **"KUTUN SAVRULDU"**)
 
 ### Aşama 5 — Genişleme
 - [ ] Gerçek pixel art sprite ve animasyonlar

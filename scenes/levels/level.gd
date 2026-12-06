@@ -6,7 +6,6 @@ const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
-@export var respawn_delay := 1.6 ## Ölümden sonra bekleme, sn
 
 var _bounds: Rect2i
 var _kut_pile: KutPile
@@ -15,6 +14,8 @@ var _kut_pile: KutPile
 @onready var player: Player = $Player
 @onready var hud: HUD = $HUD
 @onready var rest_menu: RestMenu = $RestMenu
+@onready var death_screen: DeathScreen = $DeathScreen
+@onready var pause_menu: PauseMenu = $PauseMenu
 @onready var spawn_point: Marker2D = $SpawnPoint
 
 
@@ -44,6 +45,12 @@ func _physics_process(_delta: float) -> void:
 			enemy.die()
 	if player.global_position.y > fall_limit:
 		player.die()
+
+
+# Pencereyi kapatmak, ana menüye dönmek gibi davranır: kazanılan Kut kaybolmaz.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		SaveManager.save_game()
 
 
 ## Oyuncuyu son ağaçta diriltir, düşmanları yeniden doğurur.
@@ -109,5 +116,6 @@ func _on_kut_collected() -> void:
 func _on_player_died() -> void:
 	GameManager.drop_kut(scene_file_path, player.last_ground_position)
 	SaveManager.save_game()
-	await get_tree().create_timer(respawn_delay, false, true).timeout
+	await death_screen.play()
 	restart()
+	death_screen.finish()

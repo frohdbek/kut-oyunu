@@ -166,7 +166,7 @@ func _test_player_death() -> void:
 	await _until(func() -> bool: return _player.is_dead())
 	await _frames(5)
 	_check("oyuncu ölüyor", _state(_player) == "Dead")
-	await _frames(120)
+	await _frames(170)
 	_check("oyuncu başta diriliyor", not _player.is_dead()
 			and _player.health.current == _player.health.max_health
 			and _player.position.distance_to(_level.get_node("SpawnPoint").position) < 4.0)

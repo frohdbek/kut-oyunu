@@ -176,7 +176,7 @@ func _test_player_death() -> void:
 	_boss.set_physics_process(true)
 	_boss.summon_clones()
 	_player.die()
-	await _frames(180)
+	await _frames(230)
 	_check("ölünce savaş sıfırlanıyor", not _arena.is_fighting and _state() == "Idle"
 			and _boss.phase == 1 and _boss.health.current == _boss.health.max_health
 			and not _level.hud.boss_panel.visible)

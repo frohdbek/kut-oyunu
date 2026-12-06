@@ -28,6 +28,7 @@ var _hurt_protection_left := 0.0
 var _parry_left := 0.0
 var _parry_cooldown_left := 0.0
 var _roll_armed := false
+var _just_unpaused := false
 var _roll_held := 0.0
 var _sprint_exhausted := false
 
@@ -50,8 +51,16 @@ func _ready() -> void:
 	state_machine.start()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_UNPAUSED:
+		_just_unpaused = true
+
+
 func _physics_process(delta: float) -> void:
-	_read_input(delta)
+	# Menüyü kapatan basış (gamepad B) aynı karede oyuna da geçmesin.
+	if not _just_unpaused:
+		_read_input(delta)
+	_just_unpaused = false
 	if GameFeel.is_frozen():
 		return
 	_update_timers(delta)

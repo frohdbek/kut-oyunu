@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="16_k1ygd"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="17_iv1eh"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="18_yt4qq"]
+[ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="death"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
 
 [node name="YagmalanmisOba" type="Node2D" unique_id=487611634]
 script = ExtResource("1_nuy0i")
@@ -237,3 +239,7 @@ position = Vector2(352, 320)
 [node name="HUD" parent="." unique_id=686072287 instance=ExtResource("17_iv1eh")]
 
 [node name="RestMenu" parent="." unique_id=1253993743 instance=ExtResource("18_yt4qq")]
+
+[node name="DeathScreen" parent="." instance=ExtResource("death")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]

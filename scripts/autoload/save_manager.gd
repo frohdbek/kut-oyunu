@@ -28,7 +28,7 @@ func save_game() -> void:
 
 ## Kayıt yoksa veya okunamıyorsa yeni oyun başlatır ve false döner.
 func load_game() -> bool:
-	if FileAccess.file_exists(save_path):
+	if has_save():
 		var json := JSON.new()
 		if json.parse(FileAccess.get_file_as_string(save_path)) == OK and json.data is Dictionary:
 			GameManager.from_dict(json.data)
@@ -39,6 +39,10 @@ func load_game() -> bool:
 	return false
 
 
+func has_save() -> bool:
+	return FileAccess.file_exists(save_path)
+
+
 func delete_save() -> void:
-	if FileAccess.file_exists(save_path):
+	if has_save():
 		DirAccess.remove_absolute(save_path)

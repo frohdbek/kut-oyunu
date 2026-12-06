@@ -60,7 +60,7 @@ func _test_drop_and_recover() -> void:
 	_player.die()
 	await _frames(5)
 	_check("ölünce Kut düşüyor", _game.kut == 0 and _game.dropped_amount == kut)
-	await _frames(110)
+	await _frames(170)
 	_check("son ağaçta diriliyor", _player.position.distance_to(tree) < 4.0)
 	_check("Kut ölüm yerinde bekliyor", _game.kut == 0 and _game.dropped_amount == kut)
 	_player.respawn(Vector2(600.0, 256.0))
@@ -75,9 +75,9 @@ func _test_drop_and_recover() -> void:
 	await _until(func() -> bool: return _player.is_dead())
 	_check("çukur öldürüyor, Kut zeminde kalıyor", _player.is_dead()
 			and absf(_game.dropped_position.y - 256.0) < 1.0)
-	await _frames(110)
+	await _frames(170)
 	_player.die()
-	await _frames(110)
+	await _frames(170)
 	_check("ikinci ölümde Kut kayboluyor", _game.kut == 0 and _game.dropped_amount == 0)
 
 
