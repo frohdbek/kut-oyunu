@@ -12,6 +12,8 @@ extends Resource
 @export var poise_damage := 20.0 ## Düşmanın duruşunu kırma gücü
 @export var knockback := 70.0
 @export var stamina_cost := 16.0 ## Yalnızca oyuncu harcar
+@export var block_stamina_cost := 25.0 ## Bloklayanın kaybettiği stamina
+@export var can_be_parried := true
 @export var lunge_speed := 50.0 ## Vuruş sırasında ileri atılma hızı
 
 @export_group("Alan")

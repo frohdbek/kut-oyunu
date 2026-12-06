@@ -29,6 +29,7 @@ func _ready() -> void:
 	health.max_health = stats.max_health
 	health.changed.connect(health_bar.set_value)
 	hurtbox.handler = _receive_hit
+	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
 	state_machine.start()
 	reset()
@@ -115,7 +116,8 @@ func apply_friction(delta: float) -> void:
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_dead():
 		return Hurtbox.Result.IGNORED
-	health.take_damage(hit.damage)
+	var was_stunned := state_machine.current.name == &"Stunned"
+	health.take_damage(hit.damage * (hit.critical_multiplier if was_stunned else 1.0))
 	health_bar.show()
 	visual.flash()
 	if is_dead():
@@ -124,7 +126,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return Hurtbox.Result.HIT
 	_poise_left -= hit.attack.poise_damage
 	_poise_reset_left = stats.poise_reset_time
-	if _poise_left <= 0.0:
+	if _poise_left <= 0.0 or was_stunned:
 		_poise_left = stats.poise
 		velocity.x = hit.direction * hit.attack.knockback
 		state_machine.transition_to(&"Hurt")
@@ -133,3 +135,9 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		facing = -hit.direction
 		state_machine.transition_to(&"Chase")
 	return Hurtbox.Result.HIT
+
+
+func _on_hit_resolved(result: Hurtbox.Result) -> void:
+	if result == Hurtbox.Result.PARRIED:
+		velocity.x = 0.0
+		state_machine.transition_to(&"Stunned")

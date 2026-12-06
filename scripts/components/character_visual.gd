@@ -7,6 +7,7 @@ const SLASH_STEPS := 8
 
 @export var slash_color := Color(0.87, 0.83, 0.73, 0.75)
 @export var telegraph_tint := Color.WHITE ## Saldırı hazırlığında karaktere binen renk
+@export var stunned_tint := Color(1.9, 1.6, 0.8)
 @export var flash_time := 0.1
 @export_range(-180, 180, 1, "radians_as_degrees") var rest_angle := deg_to_rad(125)
 @export_range(-180, 180, 1, "radians_as_degrees") var windup_angle := deg_to_rad(-60)
@@ -31,8 +32,8 @@ func _process(delta: float) -> void:
 		modulate = tint * Color.WHITE.lerp(telegraph_tint, _telegraph)
 
 
-func play(_animation: StringName) -> void:
-	pass
+func play(animation: StringName) -> void:
+	tint = stunned_tint if animation == &"Stunned" else Color.WHITE
 
 
 func set_facing(direction: int) -> void:

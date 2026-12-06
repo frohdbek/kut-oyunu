@@ -33,6 +33,11 @@ extends Resource
 @export_group("Dövüş")
 @export var attack_buffer_time := 0.3 ## Erken basılan saldırı tuşunun geçerli kaldığı süre, sn
 @export var action_friction := 600.0 ## Saldırı ve yaralanma sırasındaki yavaşlama
+@export var block_move_speed := 45.0
+@export_range(0.0, 1.0) var block_regen_multiplier := 0.35 ## Blok sırasında stamina dolma oranı
+@export var parry_window := 0.18 ## Blok tuşuna bastıktan sonra parry sayılan süre, sn
+@export var parry_cooldown := 0.5 ## Tuşa art arda basarak parry yapılmasını engeller, sn
+@export var guard_break_duration := 0.9 ## Blokta stamina bitince sersemleme, sn
 @export var hurt_duration := 0.35
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
 

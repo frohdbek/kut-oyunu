@@ -4,7 +4,7 @@ var _left := 0.0
 
 
 func enter() -> void:
-	_left = player.stats.hurt_duration
+	_left = player.stagger_duration
 
 
 func physics_update(delta: float) -> void:

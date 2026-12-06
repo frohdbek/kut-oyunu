@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
 [ext_resource type="Script" path="res://scripts/components/shake_camera.gd" id="camera"]
 [ext_resource type="Resource" path="res://data/weapons/sword.tres" id="sword"]
+[ext_resource type="Script" path="res://scenes/player/states/player_block.gd" id="block"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(16, 44)
@@ -115,6 +116,15 @@ offset_bottom = -2.0
 mouse_filter = 2
 color = Color(0.85, 0.66, 0.25, 1)
 
+[node name="Shield" type="ColorRect" parent="Visual"]
+visible = false
+offset_left = 10.0
+offset_top = -36.0
+offset_right = 15.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(0.85, 0.66, 0.25, 1)
+
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(0, -22)
 collision_layer = 8
@@ -166,6 +176,9 @@ script = ExtResource("light")
 
 [node name="HeavyAttack" type="Node" parent="StateMachine"]
 script = ExtResource("heavy")
+
+[node name="Block" type="Node" parent="StateMachine"]
+script = ExtResource("block")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("hurt")

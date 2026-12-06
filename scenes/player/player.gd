@@ -12,12 +12,16 @@ var facing := 1
 var is_invulnerable := false
 ## Ağır saldırının şarj oranı, 0–1.
 var charge := 0.0
+## Hurt durumunun süresi; normal vuruş ve blok kırılması farklıdır.
+var stagger_duration := 0.0
 
 ## Eylem adı → erken basılan tuşun geçerli kalacağı süre.
 var _buffers: Dictionary[StringName, float] = {}
 var _coyote_left := 0.0
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
+var _parry_left := 0.0
+var _parry_cooldown_left := 0.0
 var _roll_held := 0.0
 var _sprint_exhausted := false
 
@@ -121,6 +125,10 @@ func wants_sprint() -> bool:
 	)
 
 
+func wants_block() -> bool:
+	return Input.is_action_pressed(&"block") and not stamina.is_empty()
+
+
 func start_roll_cooldown() -> void:
 	_roll_cooldown_left = stats.roll_cooldown
 
@@ -139,12 +147,27 @@ func respawn(at: Vector2) -> void:
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_dead() or is_invulnerable or _hurt_protection_left > 0.0:
 		return Hurtbox.Result.IGNORED
+	if state_machine.current.name == &"Block" and hit.direction != facing:
+		return _block_hit(hit)
 	health.take_damage(hit.damage)
 	visual.flash()
 	velocity.x = hit.direction * hit.attack.knockback
 	_hurt_protection_left = stats.hurt_protection
+	stagger_duration = stats.hurt_duration
 	state_machine.transition_to(&"Dead" if is_dead() else &"Hurt")
 	return Hurtbox.Result.HIT
+
+
+func _block_hit(hit: HitInfo) -> Hurtbox.Result:
+	if _parry_left > 0.0 and hit.attack.can_be_parried:
+		_parry_cooldown_left = 0.0
+		return Hurtbox.Result.PARRIED
+	stamina.drain(hit.attack.block_stamina_cost)
+	velocity.x = hit.direction * hit.attack.knockback
+	if stamina.is_empty():
+		stagger_duration = stats.guard_break_duration
+		state_machine.transition_to(&"Hurt")
+	return Hurtbox.Result.BLOCKED
 
 
 func _is_buffered(action: StringName) -> bool:
@@ -155,6 +178,8 @@ func _update_timers(delta: float) -> void:
 	_coyote_left = stats.coyote_time if is_on_floor() else _coyote_left - delta
 	_roll_cooldown_left -= delta
 	_hurt_protection_left -= delta
+	_parry_left -= delta
+	_parry_cooldown_left -= delta
 
 
 func _read_input(delta: float) -> void:
@@ -165,6 +190,9 @@ func _read_input(delta: float) -> void:
 	for action: StringName in [&"light_attack", &"heavy_attack"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.attack_buffer_time
+	if Input.is_action_just_pressed(&"block") and _parry_cooldown_left <= 0.0:
+		_parry_left = stats.parry_window
+		_parry_cooldown_left = stats.parry_cooldown
 	_read_roll_button(delta)
 
 

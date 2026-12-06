@@ -15,7 +15,7 @@ tile_set = ExtResource("2_v45ci")
 
 [node name="ControlsHint" type="Label" parent="." unique_id=1519311577]
 offset_left = 48.0
-offset_top = 110.0
+offset_top = 96.0
 offset_right = 48.0
 offset_bottom = 150.0
 theme_override_font_sizes/font_size = 10
@@ -24,7 +24,8 @@ text = "A / D: Yürü
 Space: Zıpla
 Shift: Takla (basılı tut: Koş)
 J: Hafif saldırı
-K: Ağır saldırı (basılı tut: Şarj)"
+K: Ağır saldırı (basılı tut: Şarj)
+L: Blok (tam zamanında: Parry)"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=911240230]
 position = Vector2(80, 256)

@@ -2,7 +2,7 @@ class_name Hurtbox
 extends Area2D
 ## Vurulabilir alan. Sahibi `handler` atar; vuruşun sonucuna o karar verir.
 
-enum Result { IGNORED, HIT }
+enum Result { IGNORED, HIT, BLOCKED, PARRIED }
 
 ## func(hit: HitInfo) -> Hurtbox.Result
 var handler: Callable

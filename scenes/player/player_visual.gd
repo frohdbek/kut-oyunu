@@ -6,6 +6,8 @@ extends CharacterVisual
 @export var invulnerable_tint := Color(0.95, 0.78, 0.35)
 @export var charged_tint := Color(1.7, 1.45, 0.9)
 
+@onready var shield: CanvasItem = $Shield
+
 
 func play(animation: StringName) -> void:
 	var shape := Vector2.ONE
@@ -14,6 +16,7 @@ func play(animation: StringName) -> void:
 			shape = roll_scale
 		&"Dead":
 			shape = dead_scale
+	shield.visible = animation == &"Block"
 	weapon.visible = animation != &"Roll"
 	scale.y = shape.y
 	_width = shape.x

@@ -29,6 +29,8 @@ func _run() -> void:
 	await _test_stamina_gate()
 	await _test_enemy_attack()
 	await _test_roll_through()
+	await _test_block()
+	await _test_parry()
 	await _test_enemy_death()
 	await _test_player_death()
 
@@ -108,6 +110,42 @@ func _test_roll_through() -> void:
 	_key(KEY_D, false)
 	_check("zamanında takla hasarı önlüyor",
 			_player.health.current == hp and _state(_player) == "Roll")
+
+
+func _test_block() -> void:
+	await _setup(30.0, true)
+	var hp: float = _player.health.current
+	_key(KEY_L, true)
+	await _until(func() -> bool: return _player.stamina.current < _player.stamina.max_stamina)
+	_check("blok hasarı önleyip stamina harcıyor", _player.health.current == hp
+			and _state(_player) == "Block" and _player.stamina.current < _player.stamina.max_stamina)
+	_player.stamina.drain(_player.stamina.current - 1.0)
+	await _until(func() -> bool: return _state(_player) == "Hurt")
+	_check("stamina bitince blok kırılıyor", _state(_player) == "Hurt" and _player.health.current == hp)
+
+	await _setup(-30.0, true)
+	_key(KEY_L, true)
+	await _until(func() -> bool: return _player.health.current < hp)
+	_check("blok arkadan korumuyor", _player.health.current < hp)
+
+
+func _test_parry() -> void:
+	await _setup(30.0, true)
+	var hp: float = _player.health.current
+	var enemy_hp: float = _enemy.health.current
+	await _until(func() -> bool:
+		return _enemy.hitbox.phase == WINDUP and _enemy.hitbox.progress() > 0.9)
+	_key(KEY_L, true)
+	await _until(func() -> bool: return _state(_enemy) == "Stunned", 30)
+	_key(KEY_L, false)
+	_check("parry düşmanı sersemletiyor", _state(_enemy) == "Stunned"
+			and _player.health.current == hp
+			and _player.stamina.current == _player.stamina.max_stamina)
+	await _frames(12)
+	await _tap(KEY_J)
+	await _frames(20)
+	_check("parry sonrası kritik vuruş", is_equal_approx(_enemy.health.current, enemy_hp
+			- _player.weapon.light_combo[0].damage * _player.weapon.critical_multiplier))
 
 
 func _test_enemy_death() -> void:

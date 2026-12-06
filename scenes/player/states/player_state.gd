@@ -17,6 +17,8 @@ func handle_ground_transitions() -> bool:
 		machine.transition_to(&"Jump")
 	elif not player.is_on_floor():
 		machine.transition_to(&"Fall")
+	elif player.wants_block() and machine.current.name != &"Block":
+		machine.transition_to(&"Block")
 	else:
 		return false
 	return true

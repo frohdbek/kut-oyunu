@@ -3,13 +3,19 @@ extends Area2D
 ## Bir AttackData'yı hazırlık → vuruş → toparlanma sırasıyla oynatır.
 ## Sahibinin saldırı durumu her karede advance() çağırır; bitince faz IDLE olur.
 
+signal hit_resolved(result: Hurtbox.Result)
+
 enum Phase { IDLE, WINDUP, ACTIVE, RECOVERY }
 
 @export var hit_color := Color(0.7, 0.12, 0.14)
+@export var block_color := Color(0.85, 0.66, 0.25)
+@export var parry_color := Color(1.0, 0.97, 0.85)
+@export var parry_hit_stop_frames := 6
 
 var attack: AttackData
 var phase := Phase.IDLE
 var damage_multiplier := 1.0
+var critical_multiplier := 1.0
 
 var _facing := 1
 var _elapsed := 0.0
@@ -84,17 +90,29 @@ func _hit_overlapping() -> void:
 		var hit := HitInfo.new()
 		hit.attack = attack
 		hit.damage = attack.damage * damage_multiplier
+		hit.critical_multiplier = critical_multiplier
 		hit.direction = _facing
 		var result := hurtbox.receive(hit)
 		# Takla ile sıyrılan hedef, dokunulmazlığı vuruş sürerken biterse yine vurulabilir.
 		if result == Hurtbox.Result.IGNORED:
 			continue
 		_already_hit.append(hurtbox)
-		_play_feedback(hurtbox)
+		_play_feedback(hurtbox, result)
+		hit_resolved.emit(result)
 
 
-func _play_feedback(hurtbox: Hurtbox) -> void:
+func _play_feedback(hurtbox: Hurtbox, result: Hurtbox.Result) -> void:
 	var contact := (global_position + hurtbox.global_position) * 0.5
-	GameFeel.hit_stop(attack.hit_stop_frames)
+	var color := hit_color
+	var frames := attack.hit_stop_frames
+	match result:
+		Hurtbox.Result.BLOCKED:
+			color = block_color
+		Hurtbox.Result.PARRIED:
+			color = parry_color
+			frames = parry_hit_stop_frames
+	GameFeel.hit_stop(frames)
 	GameFeel.shake(attack.shake)
-	GameFeel.spawn_particles(owner.get_parent(), contact, _facing, hit_color)
+	# Blok ve parry kıvılcımları saldırana doğru sıçrar.
+	var direction := _facing if result == Hurtbox.Result.HIT else -_facing
+	GameFeel.spawn_particles(owner.get_parent(), contact, direction, color)

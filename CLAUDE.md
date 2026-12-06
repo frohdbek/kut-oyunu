@@ -129,7 +129,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 |---|---|---|
 | Hareket | A / D | Sol çubuk |
 | Zıpla | Space | A |
-| Takla | Shift | B |
+| Takla | Shift (kısa basış) | B (kısa basış) |
+| Koşma | Shift (basılı tut) | B (basılı tut) |
 | Hafif saldırı | J | X |
 | Ağır saldırı | K | Y |
 | Blok / Parry | L | LB |
@@ -176,11 +177,11 @@ res://
 - [x] Test bölümü (basit tile'lar), kamera takibi
 
 ### Aşama 2 — Dövüş
-- [ ] Hafif / ağır saldırı, hitbox-hurtbox sistemi
-- [ ] Stamina sistemi ve HUD (can + stamina barı)
-- [ ] Blok ve parry
-- [ ] Hit-stop, ekran sarsıntısı
-- [ ] İlk düşman: Kara Gölge
+- [x] Hafif / ağır saldırı, hitbox-hurtbox sistemi
+- [x] Stamina sistemi ve HUD (can + stamina barı)
+- [x] Blok ve parry
+- [x] Hit-stop, ekran sarsıntısı
+- [x] İlk düşman: Kara Gölge
 
 ### Aşama 3 — Souls döngüsü
 - [ ] Kut kazanma, ölümde düşürme ve geri alma

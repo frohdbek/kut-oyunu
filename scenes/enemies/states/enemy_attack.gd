@@ -17,6 +17,8 @@ func exit() -> void:
 func physics_update(delta: float) -> void:
 	var hitbox := enemy.hitbox
 	hitbox.advance(delta)
+	if machine.current != self:
+		return # Vuruş parry edildi.
 	if hitbox.phase == Hitbox.Phase.ACTIVE:
 		enemy.velocity.x = enemy.facing * hitbox.attack.lunge_speed
 	else:
