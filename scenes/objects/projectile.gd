@@ -1,0 +1,42 @@
+class_name Projectile
+extends Area2D
+## Ok gibi düz giden mermi. Takla atan hedefin içinden geçer, blok ve parry ile durur.
+
+@export var speed := 210.0
+@export var lifetime := 3.0
+
+var attack: AttackData
+
+var _velocity := Vector2.ZERO
+
+
+func launch(new_attack: AttackData, direction: Vector2) -> void:
+	attack = new_attack
+	_velocity = direction.normalized() * speed
+	rotation = _velocity.angle()
+
+
+func _physics_process(delta: float) -> void:
+	if GameFeel.is_frozen():
+		return
+	lifetime -= delta
+	if lifetime <= 0.0 or has_overlapping_bodies():
+		queue_free()
+		return
+	for area in get_overlapping_areas():
+		if area is Hurtbox and _try_hit(area):
+			queue_free()
+			return
+	position += _velocity * delta
+
+
+func _try_hit(hurtbox: Hurtbox) -> bool:
+	var hit := HitInfo.new()
+	hit.attack = attack
+	hit.damage = attack.damage
+	hit.direction = 1 if _velocity.x > 0.0 else -1
+	var result := hurtbox.receive(hit)
+	if result == Hurtbox.Result.IGNORED:
+		return false
+	GameFeel.play_hit(get_parent(), global_position, hit, result)
+	return true

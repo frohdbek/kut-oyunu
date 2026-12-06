@@ -14,6 +14,8 @@ var _spawn_position: Vector2
 var _poise_left := 0.0
 var _poise_reset_left := 0.0
 var _cooldown_left := 0.0
+var _retreat_cooldown_left := 0.0
+var _target_behind_for := 0.0
 
 @onready var state_machine: StateMachine = $StateMachine
 @onready var visual: CharacterVisual = $Visual
@@ -41,6 +43,8 @@ func _physics_process(delta: float) -> void:
 	if target == null:
 		target = get_tree().get_first_node_in_group(&"player")
 	_cooldown_left -= delta
+	_retreat_cooldown_left -= delta
+	_target_behind_for = 0.0 if is_facing_target() else _target_behind_for + delta
 	_poise_reset_left -= delta
 	if _poise_reset_left <= 0.0:
 		_poise_left = stats.poise
@@ -59,6 +63,8 @@ func reset() -> void:
 	facing = start_facing
 	_poise_left = stats.poise
 	_cooldown_left = 0.0
+	_retreat_cooldown_left = 0.0
+	_target_behind_for = 0.0
 	health.reset()
 	health_bar.hide()
 	show()
@@ -86,27 +92,77 @@ func can_sense_target(distance: float) -> bool:
 
 
 func can_attack() -> bool:
-	return _cooldown_left <= 0.0 and can_sense_target(stats.attack_range)
+	return _cooldown_left <= 0.0 and is_facing_target() and is_in_attack_position(1.0)
+
+
+## Hedef saldırı menzilinin verilen oranı içinde ve (gerekiyorsa) görüş hattında mı?
+func is_in_attack_position(range_ratio: float) -> bool:
+	if not can_sense_target(stats.attack_range * range_ratio):
+		return false
+	return not stats.needs_line_of_sight or _has_line_of_sight()
+
+
+func should_retreat() -> bool:
+	return (
+		stats.retreat_range > 0.0
+		and _retreat_cooldown_left <= 0.0
+		and can_sense_target(stats.retreat_range)
+	)
+
+
+func start_retreat_cooldown() -> void:
+	_retreat_cooldown_left = stats.retreat_cooldown
+
+
+## Hedefi fark edince çağrılır; sürüsünü de uyandırır.
+func notice_target() -> void:
+	state_machine.transition_to(&"Chase")
+	for other: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		if (
+			other.stats == stats
+			and other.state_machine.current.name == &"Idle"
+			and other.global_position.distance_to(global_position) <= stats.pack_radius
+		):
+			other.state_machine.transition_to(&"Chase")
 
 
 func start_attack_cooldown() -> void:
-	_cooldown_left = stats.attack_cooldown
+	_cooldown_left = stats.attack_cooldown + randf() * stats.cooldown_variance
 
 
 func face_target() -> void:
-	var offset := target.global_position.x - global_position.x
-	if absf(offset) > 4.0:
-		facing = 1 if offset > 0.0 else -1
+	if not is_facing_target() and _target_behind_for >= stats.turn_delay:
+		facing = -facing
+		_target_behind_for = 0.0
 
 
-## Baktığı yöne yürür, uçurum kenarında durur.
-func walk_forward(delta: float) -> void:
+func is_facing_target() -> bool:
+	if target == null:
+		return true
+	# Tam üst üsteyken sürekli dönmesin diye küçük pay.
+	return (target.global_position.x - global_position.x) * facing > -4.0
+
+
+## AttackData.projectile'ı hedefe doğru fırlatır.
+func shoot(attack: AttackData) -> void:
+	var projectile: Projectile = attack.projectile.instantiate()
+	projectile.position = position + Vector2(attack.offset.x * facing, attack.offset.y)
+	var direction := target.hurtbox.global_position - projectile.position
+	if direction.x * facing <= 0.0:
+		direction = Vector2(facing, 0)
+	get_parent().add_child(projectile)
+	projectile.launch(attack, direction)
+
+
+## Baktığı yöne yürür. Uçurum veya duvar varsa durur ve false döner.
+func walk_forward(delta: float, speed := stats.move_speed) -> bool:
 	floor_check.position.x = absf(floor_check.position.x) * facing
 	floor_check.force_raycast_update()
-	if floor_check.is_colliding():
-		velocity.x = facing * stats.move_speed
-	else:
+	if not floor_check.is_colliding():
 		apply_friction(delta)
+		return false
+	velocity.x = facing * speed
+	return not (is_on_wall() and get_wall_normal().x * facing < 0.0)
 
 
 func apply_friction(delta: float) -> void:
@@ -116,6 +172,10 @@ func apply_friction(delta: float) -> void:
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_dead():
 		return Hurtbox.Result.IGNORED
+	if _guards_against(hit):
+		if state_machine.current.name == &"Idle":
+			notice_target()
+		return Hurtbox.Result.BLOCKED
 	var was_stunned := state_machine.current.name == &"Stunned"
 	health.take_damage(hit.damage * (hit.critical_multiplier if was_stunned else 1.0))
 	health_bar.show()
@@ -133,8 +193,22 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	elif state_machine.current.name == &"Idle":
 		# Arkadan vurulan düşman uyanır.
 		facing = -hit.direction
-		state_machine.transition_to(&"Chase")
+		notice_target()
 	return Hurtbox.Result.HIT
+
+
+func _guards_against(hit: HitInfo) -> bool:
+	return (
+		stats.guards_front
+		and hit.direction != facing
+		and state_machine.current.name not in [&"Hurt", &"Stunned"]
+	)
+
+
+func _has_line_of_sight() -> bool:
+	var query := PhysicsRayQueryParameters2D.create(
+			hurtbox.global_position, target.hurtbox.global_position, collision_mask)
+	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _on_hit_resolved(result: Hurtbox.Result) -> void:

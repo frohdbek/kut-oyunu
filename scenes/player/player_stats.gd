@@ -38,6 +38,7 @@ extends Resource
 @export var parry_window := 0.18 ## Blok tuşuna bastıktan sonra parry sayılan süre, sn
 @export var parry_cooldown := 0.5 ## Tuşa art arda basarak parry yapılmasını engeller, sn
 @export var guard_break_duration := 0.9 ## Blokta stamina bitince sersemleme, sn
+@export var recoil_speed := 110.0 ## Vuruş kalkana çarpınca geri sekme hızı
 @export var hurt_duration := 0.35
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
 

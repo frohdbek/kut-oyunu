@@ -7,11 +7,6 @@ signal hit_resolved(result: Hurtbox.Result)
 
 enum Phase { IDLE, WINDUP, ACTIVE, RECOVERY }
 
-@export var hit_color := Color(0.7, 0.12, 0.14)
-@export var block_color := Color(0.85, 0.66, 0.25)
-@export var parry_color := Color(1.0, 0.97, 0.85)
-@export var parry_hit_stop_frames := 6
-
 var attack: AttackData
 var phase := Phase.IDLE
 var power := 1.0 ## Sahibinin kalıcı hasar çarpanı (Güç özelliği)
@@ -43,6 +38,12 @@ func cancel() -> void:
 	_set_phase(Phase.IDLE)
 
 
+## Vuruş sekince (kalkana çarpınca) doğrudan toparlanmaya geçer.
+func interrupt() -> void:
+	if phase == Phase.ACTIVE:
+		_set_phase(Phase.RECOVERY)
+
+
 ## hold_windup true iken hazırlık tamamlansa da vuruşa geçilmez (şarj için).
 func advance(delta: float, hold_windup := false) -> void:
 	if phase == Phase.IDLE:
@@ -53,7 +54,8 @@ func advance(delta: float, hold_windup := false) -> void:
 			if is_windup_done() and not hold_windup:
 				_set_phase(Phase.ACTIVE)
 		Phase.ACTIVE:
-			_hit_overlapping()
+			if attack.projectile == null:
+				_hit_overlapping()
 			if phase == Phase.ACTIVE and _elapsed >= attack.active:
 				_set_phase(Phase.RECOVERY)
 		Phase.RECOVERY:
@@ -98,22 +100,6 @@ func _hit_overlapping() -> void:
 		if result == Hurtbox.Result.IGNORED:
 			continue
 		_already_hit.append(hurtbox)
-		_play_feedback(hurtbox, result)
+		var contact := (global_position + hurtbox.global_position) * 0.5
+		GameFeel.play_hit(owner.get_parent(), contact, hit, result)
 		hit_resolved.emit(result)
-
-
-func _play_feedback(hurtbox: Hurtbox, result: Hurtbox.Result) -> void:
-	var contact := (global_position + hurtbox.global_position) * 0.5
-	var color := hit_color
-	var frames := attack.hit_stop_frames
-	match result:
-		Hurtbox.Result.BLOCKED:
-			color = block_color
-		Hurtbox.Result.PARRIED:
-			color = parry_color
-			frames = parry_hit_stop_frames
-	GameFeel.hit_stop(frames)
-	GameFeel.shake(attack.shake)
-	# Blok ve parry kıvılcımları saldırana doğru sıçrar.
-	var direction := _facing if result == Hurtbox.Result.HIT else -_facing
-	GameFeel.spawn_particles(owner.get_parent(), contact, direction, color)

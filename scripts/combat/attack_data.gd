@@ -15,6 +15,8 @@ extends Resource
 @export var block_stamina_cost := 25.0 ## Bloklayanın kaybettiği stamina
 @export var can_be_parried := true
 @export var lunge_speed := 50.0 ## Vuruş sırasında ileri atılma hızı
+@export var leap_speed := 0.0 ## 0 değilse vuruş anında bu hızla yukarı sıçrar (düşmanlar)
+@export var projectile: PackedScene ## Atanırsa yakın vuruş yerine bunu fırlatır (düşmanlar)
 
 @export_group("Alan")
 @export var size := Vector2(34, 32)

@@ -6,9 +6,11 @@ func physics_update(delta: float) -> void:
 		machine.transition_to(&"Idle")
 		return
 	enemy.face_target()
-	if enemy.can_attack():
+	if enemy.should_retreat():
+		machine.transition_to(&"Retreat")
+	elif enemy.can_attack():
 		machine.transition_to(&"Attack")
-	elif enemy.can_sense_target(enemy.stats.attack_range * 0.8):
+	elif not enemy.is_facing_target() or enemy.is_in_attack_position(0.8):
 		enemy.apply_friction(delta)
 	else:
 		enemy.walk_forward(delta)

@@ -45,6 +45,7 @@ func _ready() -> void:
 	_base_health = health.max_health
 	_base_stamina = stamina.max_stamina
 	hurtbox.handler = _receive_hit
+	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
 	state_machine.start()
 
@@ -211,6 +212,12 @@ func _block_hit(hit: HitInfo) -> Hurtbox.Result:
 		stagger_duration = stats.guard_break_duration
 		state_machine.transition_to(&"Hurt")
 	return Hurtbox.Result.BLOCKED
+
+
+func _on_hit_resolved(result: Hurtbox.Result) -> void:
+	if result == Hurtbox.Result.BLOCKED:
+		hitbox.interrupt()
+		velocity.x = -facing * stats.recoil_speed
 
 
 func _is_buffered(action: StringName) -> bool:

@@ -6,7 +6,6 @@ extends CharacterVisual
 @export var invulnerable_tint := Color(0.95, 0.78, 0.35)
 @export var charged_tint := Color(1.7, 1.45, 0.9)
 
-@onready var shield: CanvasItem = $Shield
 @onready var flask: CanvasItem = $Flask
 
 

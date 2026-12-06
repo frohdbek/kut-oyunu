@@ -4,6 +4,10 @@ extends Node
 
 const PARTICLES := preload("res://scenes/objects/hit_particles.tscn")
 
+@export var hit_color := Color(0.7, 0.12, 0.14)
+@export var block_color := Color(0.85, 0.66, 0.25)
+@export var parry_color := Color(1.0, 0.97, 0.85)
+@export var parry_hit_stop_frames := 6
 @export var shake_decay := 18.0 ## Sarsıntının saniyede azalan miktarı, px
 
 var shake_offset := Vector2.ZERO
@@ -28,6 +32,23 @@ func hit_stop(frames: int) -> void:
 
 func shake(strength: float) -> void:
 	_shake = maxf(_shake, strength)
+
+
+## Bir vuruşun sonucuna göre hit-stop, sarsıntı ve parçacıkları birlikte oynatır.
+func play_hit(parent: Node, at: Vector2, hit: HitInfo, result: Hurtbox.Result) -> void:
+	var color := hit_color
+	var frames := hit.attack.hit_stop_frames
+	match result:
+		Hurtbox.Result.BLOCKED:
+			color = block_color
+		Hurtbox.Result.PARRIED:
+			color = parry_color
+			frames = parry_hit_stop_frames
+	hit_stop(frames)
+	shake(hit.attack.shake)
+	# Blok ve parry kıvılcımları saldırana doğru sıçrar.
+	var direction := hit.direction if result == Hurtbox.Result.HIT else -hit.direction
+	spawn_particles(parent, at, direction, color)
 
 
 func spawn_particles(parent: Node, at: Vector2, direction: int, color: Color) -> void:

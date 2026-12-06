@@ -47,7 +47,7 @@ func _physics_process(_delta: float) -> void:
 func restart() -> void:
 	var tree := _checkpoint_tree()
 	player.respawn(tree.global_position if tree else spawn_point.global_position)
-	get_tree().call_group(&"enemies", &"reset")
+	_reset_enemies()
 	_update_active_tree()
 	_place_kut_pile()
 
@@ -55,10 +55,15 @@ func restart() -> void:
 func rest(tree: SacredTree) -> void:
 	GameManager.set_checkpoint(scene_file_path, tree.tree_id)
 	player.restore()
-	get_tree().call_group(&"enemies", &"reset")
+	_reset_enemies()
 	_update_active_tree()
 	SaveManager.save_game()
 	rest_menu.open(player)
+
+
+func _reset_enemies() -> void:
+	get_tree().call_group(&"enemies", &"reset")
+	get_tree().call_group(&"projectiles", &"queue_free")
 
 
 func _checkpoint_tree() -> SacredTree:

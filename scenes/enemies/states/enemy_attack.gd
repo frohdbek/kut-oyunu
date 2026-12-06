@@ -16,10 +16,13 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	var hitbox := enemy.hitbox
+	var was_winding_up := hitbox.phase == Hitbox.Phase.WINDUP
 	hitbox.advance(delta)
 	if machine.current != self:
 		return # Vuruş parry edildi.
 	if hitbox.phase == Hitbox.Phase.ACTIVE:
+		if was_winding_up:
+			_strike(hitbox.attack)
 		enemy.velocity.x = enemy.facing * hitbox.attack.lunge_speed
 	else:
 		enemy.apply_friction(delta)
@@ -29,7 +32,14 @@ func physics_update(delta: float) -> void:
 	if _index < enemy.stats.combo.size():
 		_begin()
 	else:
-		machine.transition_to(&"Chase")
+		machine.transition_to(&"Retreat" if enemy.stats.retreat_after_attack else &"Chase")
+
+
+func _strike(attack: AttackData) -> void:
+	if attack.leap_speed > 0.0:
+		enemy.velocity.y = -attack.leap_speed
+	if attack.projectile != null:
+		enemy.shoot(attack)
 
 
 func _begin() -> void:

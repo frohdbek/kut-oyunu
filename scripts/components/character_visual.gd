@@ -22,6 +22,7 @@ var _telegraph := 0.0
 var _slash: AttackData
 
 @onready var weapon: Node2D = $Weapon
+@onready var shield: CanvasItem = get_node_or_null(^"Shield")
 
 
 func _process(delta: float) -> void:
@@ -34,6 +35,8 @@ func _process(delta: float) -> void:
 
 func play(animation: StringName) -> void:
 	tint = stunned_tint if animation == &"Stunned" else Color.WHITE
+	if shield != null:
+		shield.visible = animation not in [&"Hurt", &"Stunned", &"Dead"]
 
 
 func set_facing(direction: int) -> void:
@@ -55,7 +58,8 @@ func show_attack(hitbox: Hitbox) -> void:
 			_telegraph = progress
 		Hitbox.Phase.ACTIVE:
 			weapon.rotation = lerpf(windup_angle, swing_angle, progress)
-			slash = hitbox.attack
+			if hitbox.attack.projectile == null:
+				slash = hitbox.attack
 		Hitbox.Phase.RECOVERY:
 			weapon.rotation = lerpf(swing_angle, rest_angle, progress)
 		_:
