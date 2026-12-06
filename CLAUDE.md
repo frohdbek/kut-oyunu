@@ -191,7 +191,7 @@ res://
 
 ### Aşama 4 — Dikey kesit
 - [ ] Bölge 1: Yağmalanmış Oba (tam bölüm, kısayol kapısı ile)
-- [ ] Diğer 3 düşman tipi
+- [x] Diğer 3 düşman tipi
 - [ ] Boss: Albastı (2 faz)
 - [ ] Ana menü, duraklatma menüsü, ölüm ekranı ("ÖLDÜN" yerine: **"KUTUN SAVRULDU"**)
 
