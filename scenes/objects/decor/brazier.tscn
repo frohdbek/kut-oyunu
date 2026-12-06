@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[node name="Brazier" type="Node2D"]
+z_index = -2
+
+[node name="Glow" type="ColorRect" parent="."]
+offset_left = -30.0
+offset_top = -58.0
+offset_right = 30.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.9, 0.45, 0.15, 0.06)
+
+[node name="GlowInner" type="ColorRect" parent="."]
+offset_left = -17.0
+offset_top = -46.0
+offset_right = 17.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(0.9, 0.5, 0.18, 0.1)
+
+[node name="Foot" type="ColorRect" parent="."]
+offset_left = -8.0
+offset_top = -3.0
+offset_right = 8.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.3, 0.3, 0.37, 1)
+
+[node name="Stem" type="ColorRect" parent="."]
+offset_left = -2.0
+offset_top = -20.0
+offset_right = 2.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.36, 0.36, 0.43, 1)
+
+[node name="Bowl" type="ColorRect" parent="."]
+offset_left = -10.0
+offset_top = -26.0
+offset_right = 10.0
+offset_bottom = -20.0
+mouse_filter = 2
+color = Color(0.44, 0.42, 0.47, 1)
+
+[node name="Flame" type="Polygon2D" parent="."]
+color = Color(0.9, 0.45, 0.15, 1)
+polygon = PackedVector2Array(-7, -26, -5, -34, -1, -41, 2, -34, 6, -36, 7, -26)
+
+[node name="FlameCore" type="Polygon2D" parent="."]
+color = Color(1, 0.83, 0.45, 1)
+polygon = PackedVector2Array(-3, -26, 0, -34, 4, -26)
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2(0, -32)
+amount = 8
+lifetime = 1.4
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(5, 1)
+direction = Vector2(0.2, -1)
+spread = 20.0
+gravity = Vector2(0, -14)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+color = Color(0.95, 0.5, 0.18, 0.9)

@@ -105,7 +105,11 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Uzun saçlı, gölgeden oluşan dişi bir ruh
 - **Faz 1:** Pençe kombosu, havaya sıçrayıp üstüne iniş, kısa ışınlanma
 - **Faz 2 (%50 can):** Arenayı karanlığa gömer, sadece ışık alanlarında görünür; gölge klonları çağırır
+- Karanlıkta gizliyken bile saldırı hazırlığında gözleri parlar; yere çakılacağı nokta kırmızı işaretlenir
+- Pençeler parry edilebilir, yere çakılma edilemez (takla veya blok)
+- Klonlar tek vuruşta ölür, bir kez saldırıp dağılır
 - Boss can barı ekranın altında, adıyla birlikte
+- Savaş başlayınca arena kapısı kapanır; yenilen boss kayda geçer ve geri gelmez
 
 ## 7. Karakterler
 
@@ -175,6 +179,8 @@ res://
 - Sayısal değerler (hasar, hız, stamina maliyeti) koda gömülmesin; `@export` değişkenler veya Resource dosyalarında dursun
 - Kayıt sistemi JSON ile `user://` klasörüne
 - Her çalışan özellikten sonra git commit at
+- Testler `tests/` klasöründe; değişiklikten sonra çalıştır: `godot --headless --fixed-fps 60 --path . -s res://tests/test_<ad>.gd`
+- Yeni bosslar `Boss` sınıfından türesin ve bir `BossArena` sahnesine konsun (`scenes/bosses/`)
 
 ## 12. Yol Haritası
 
@@ -199,7 +205,7 @@ res://
 ### Aşama 4 — Dikey kesit
 - [x] Bölge 1: Yağmalanmış Oba (tam bölüm, kısayol kapısı ile)
 - [x] Diğer 3 düşman tipi
-- [ ] Boss: Albastı (2 faz)
+- [x] Boss: Albastı (2 faz)
 - [ ] Ana menü, duraklatma menüsü, ölüm ekranı ("ÖLDÜN" yerine: **"KUTUN SAVRULDU"**)
 
 ### Aşama 5 — Genişleme

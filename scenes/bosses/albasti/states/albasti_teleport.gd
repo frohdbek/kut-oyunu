@@ -1,0 +1,28 @@
+extends AlbastiState
+## Gölgeye karışıp hedefin arkasında belirir ve pençeye geçer.
+
+var _elapsed := 0.0
+var _moved := false
+
+
+func enter() -> void:
+	_elapsed = 0.0
+	_moved = false
+	boss.is_intangible = true
+
+
+func exit() -> void:
+	boss.is_intangible = false
+	boss.visual.tint.a = 1.0
+
+
+func physics_update(delta: float) -> void:
+	var fade := boss.boss_stats().teleport_fade
+	_elapsed += delta
+	boss.velocity.x = 0.0
+	boss.visual.tint.a = clampf(absf(_elapsed - fade) / fade, 0.0, 1.0)
+	if not _moved and _elapsed >= fade:
+		_moved = true
+		boss.teleport_behind_target()
+	if _elapsed >= fade * 2.0:
+		machine.transition_to(&"Chase" if boss.target.is_dead() else &"Attack")

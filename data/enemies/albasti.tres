@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AlbastiStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/albasti/albasti_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/albasti_claw_1.tres" id="c1"]
+[ext_resource type="Resource" path="res://data/attacks/albasti_claw_2.tres" id="c2"]
+[ext_resource type="Resource" path="res://data/attacks/albasti_claw_3.tres" id="c3"]
+[ext_resource type="Resource" path="res://data/attacks/albasti_slam.tres" id="slam"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/albasti/golge_klon.tscn" id="clone"]
+
+[resource]
+script = ExtResource("1")
+slam_attack = ExtResource("slam")
+phase_two_combo = Array[ExtResource("2")]([ExtResource("c1"), ExtResource("c2"), ExtResource("c3")])
+clone_scene = ExtResource("clone")
+display_name = "Albastı"
+max_health = 560.0
+kut_reward = 500
+poise = 110.0
+poise_reset_time = 4.0
+move_speed = 62.0
+vertical_range = 200.0
+attack_range = 62.0
+hurt_duration = 0.9
+stun_duration = 1.8
+death_duration = 2.5
+combo = Array[ExtResource("2")]([ExtResource("c1"), ExtResource("c2")])

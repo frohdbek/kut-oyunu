@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.5
+active = 0.1
+recovery = 0.15
+damage = 20.0
+knockback = 80.0
+block_stamina_cost = 24.0
+lunge_speed = 120.0
+hit_stop_frames = 3
+shake = 3.0
+stamina_cost = 0.0
+size = Vector2(64, 54)
+offset = Vector2(36, -30)

@@ -7,6 +7,7 @@ const TILE := 16.0
 const SURFACE := 20.0 * TILE
 const TUNNEL := 35.0 * TILE
 const TOMB := 50.0 * TILE
+const ARENA := 55.0 * TILE
 
 var _failures := 0
 var _save: Node
@@ -49,8 +50,8 @@ func _test_placement() -> void:
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		if not enemy.is_on_floor() or enemy.state_machine.current.name != &"Idle":
 			misplaced.append(enemy.name)
-	_check("17 düşman yerinde bekliyor %s" % [misplaced],
-			get_node_count_in_group(&"enemies") == 17 and misplaced.is_empty())
+	_check("17 düşman ve boss yerinde bekliyor %s" % [misplaced],
+			get_node_count_in_group(&"enemies") == 18 and misplaced.is_empty())
 	_check("oyuncu yerde başlıyor", _player.is_on_floor()
 			and absf(_player.position.y - SURFACE) < 1.0)
 
@@ -109,8 +110,12 @@ func _test_tomb() -> void:
 	await _frames(10)
 	await _descend(TOMB)
 	await _walk_to(50.0 * TILE)
-	_check("boss arenasına iniliyor", absf(_player.position.y - TOMB) < 1.0
+	_check("boss arenasına iniliyor", absf(_player.position.y - ARENA) < 1.0
 			and absf(_player.position.x - 50.0 * TILE) < 8.0)
+	await _walk_to(37.5 * TILE)
+	await _climb(52.0 * TILE)
+	await _travel(KEY_A, func() -> bool: return _player.position.x < 33.0 * TILE)
+	await _frames(20)
 	await _walk_to(28.9 * TILE)
 	await _climb(41.0 * TILE)
 	await _walk_to(29.0 * TILE)
