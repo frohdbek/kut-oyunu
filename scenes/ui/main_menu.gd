@@ -14,6 +14,7 @@ extends Node2D
 
 func _ready() -> void:
 	tree.set_active(true)
+	tree.asena.appear()
 	continue_button.pressed.connect(_continue_game)
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	quit_button.pressed.connect(get_tree().quit)

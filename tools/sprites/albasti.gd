@@ -149,7 +149,7 @@ func _sash(canvas: Canvas, p: Dictionary, waist: Vector2) -> void:
 	var knot := waist + Vector2(4, 1)
 	for i in 2:
 		var chain := strand(knot, Vector2(0.15 - i * 0.3 + p.hair_flow.x * 0.5, 1.0), 20.0 - i * 5.0, 5, p.wave + i * 0.3, 2.0)
-		canvas.merged(_capsules(chain, 1.6, 0.9), sash, sash[0])
+		canvas.merged(chain_capsules(chain, 1.6, 0.9), sash, sash[0])
 
 
 func _gown(canvas: Canvas, p: Dictionary) -> void:
@@ -189,7 +189,7 @@ func _back_hair(canvas: Canvas, p: Dictionary) -> void:
 		var flow: Vector2 = p.hair_flow + Vector2(lerpf(-0.24, 0.12, t), 0)
 		var chain := strand(root, flow, 92.0 - (i % 3) * 9.0, 10, p.wave + t * 0.45, 6.5, p.airborne)
 		chains.append(chain)
-		parts.append_array(_capsules(chain, 4.4, 1.0))
+		parts.append_array(chain_capsules(chain, 4.4, 1.0))
 	canvas.merged(parts, [hair[0], hair[1], hair[1], hair[2]], hair[0])
 	# Ay ışığı vuran teller
 	for i in chains.size():
@@ -203,33 +203,9 @@ func _front_hair(canvas: Canvas, p: Dictionary) -> void:
 	var crown := _head_place(p) + Vector2(-5, -8).rotated(deg_to_rad(p.lean * 0.4 + p.head))
 	for i in 3:
 		var chain := strand(crown + Vector2(i * 1.2, i * 2.0), p.hair_flow + Vector2(0.10 + i * 0.09, 0.0), 50.0 - i * 8.0, 7, p.wave + 0.2 + i * 0.2, 2.4)
-		canvas.merged(_capsules(chain, 2.6, 0.5), [hair[0], hair[1], hair[1], hair[2]], hair[0])
+		canvas.merged(chain_capsules(chain, 2.6, 0.5), [hair[0], hair[1], hair[1], hair[2]], hair[0])
 		for j in range(1, chain.size() - 2):
 			canvas.line(chain[j], chain[j + 1], hair[2 if j % 2 == 0 else 3], true)
-
-
-## Dalgalanan tutamın noktaları. Yere değen bölüm arkaya doğru yayılır.
-func strand(root: Vector2, flow: Vector2, length: float, count: int, wave: float, sway: float, airborne := false) -> PackedVector2Array:
-	var points := PackedVector2Array()
-	var direction := flow.normalized()
-	for i in count + 1:
-		var t := i / float(count)
-		var ripple := sin((wave - t * 0.9) * TAU) * sway * t
-		var at := root + direction * length * flow.length() * t + direction.orthogonal() * ripple
-		at.x += flow.x * t * t * 12.0
-		if at.y > -2.0 and not airborne:
-			at.x -= (at.y + 2.0) * 0.7
-			at.y = -2.0
-		points.append(at)
-	return points
-
-
-func _capsules(chain: PackedVector2Array, start: float, end: float) -> Array:
-	var parts := []
-	var count := chain.size() - 1
-	for i in count:
-		parts.append([chain[i], chain[i + 1], lerpf(start, end, i / float(count)), lerpf(start, end, (i + 1.0) / count)])
-	return parts
 
 
 func _arm(canvas: Canvas, p: Dictionary, side: String) -> void:
@@ -242,7 +218,7 @@ func _arm(canvas: Canvas, p: Dictionary, side: String) -> void:
 	var cuff := elbow.lerp(hand, 0.35)
 	for i in 3:
 		var chain := strand(elbow.lerp(cuff, i / 2.0), Vector2(-0.15 + p.hair_flow.x * 0.4, maxf(p.hair_flow.y, -0.6)), 13.0 - i * 2.5, 4, p.wave + i * 0.25, 1.5)
-		canvas.merged(_capsules(chain, 2.0, 0.6), gown, gown[0])
+		canvas.merged(chain_capsules(chain, 2.0, 0.6), gown, gown[0])
 	canvas.capsule(start, elbow, 3.4, 2.3, gown)
 	canvas.capsule(elbow, cuff, 2.3, 2.0, gown)
 	canvas.capsule(cuff, hand, 1.7, 1.4, skin)

@@ -1,6 +1,7 @@
 extends SceneTree
 ## Sprite sayfalarını ve SpriteFrames kaynaklarını üretir.
 ## Çalıştırma: godot --headless --path . -s res://tools/sprites/build_sprites.gd
+## Yalnızca bazılarını üretmek için sona adlarını ekle: ... -- albasti tug
 ## Sayfada her satır bir animasyondur; elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
 
 const Objects := preload("res://tools/sprites/objects.gd")
@@ -14,13 +15,31 @@ var _characters := {
 	kara_kurt = "res://tools/sprites/kara_kurt.gd",
 	albasti = "res://tools/sprites/albasti.gd",
 	golge_klon = "res://tools/sprites/golge_klon.gd",
+	asena = "res://tools/sprites/asena.gd",
+}
+var _props := {
+	sacred_tree = "res://tools/environment/sacred_tree.gd",
+	burnt_yurt = "res://tools/environment/burnt_yurt.gd",
+	campfire = "res://tools/environment/campfire.gd",
+	brazier = "res://tools/environment/brazier.gd",
+	palisade = "res://tools/environment/palisade.gd",
+	balbal = "res://tools/environment/balbal.gd",
+	tug = "res://tools/environment/tug.gd",
+	shortcut_gate = "res://tools/environment/shortcut_gate.gd",
+	kut_pile = "res://tools/environment/kut_pile.gd",
+	fog_gate = "res://tools/environment/fog_gate.gd",
 }
 
 
 func _initialize() -> void:
 	quit.call_deferred() # Bir betik hata verse de araç askıda kalmasın.
+	var wanted := OS.get_cmdline_user_args()
 	for id: String in _characters:
-		_build(id, load(_characters[id]).new())
+		if wanted.is_empty() or id in wanted:
+			_build(id, load(_characters[id]).new())
+	for id: String in _props:
+		if wanted.is_empty() or id in wanted:
+			_build(id, load(_props[id]).new())
 	var objects := Objects.images()
 	for id in objects:
 		objects[id].save_png(OUTPUT + id + ".png")
@@ -43,7 +62,8 @@ func _build(id: String, rig: RefCounted) -> void:
 				glow_sheet.blit_rect(rig.render_glow(frame), Rect2i(Vector2i.ZERO, cell), Vector2i(column, row) * cell)
 		row += 1
 	sheet.save_png(OUTPUT + id + ".png")
-	_write_frames(id, animations, cell)
+	if sheet.get_size() != cell: # Tek karelik nesneye SpriteFrames gerekmez.
+		_write_frames(id, animations, cell)
 	if glow_sheet != null:
 		glow_sheet.save_png(OUTPUT + id + "_glow.png")
 		_write_frames(id + "_glow", animations, cell)

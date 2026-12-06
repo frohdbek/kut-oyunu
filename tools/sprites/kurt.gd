@@ -1,5 +1,5 @@
 extends "res://tools/sprites/rig.gd"
-## Dört ayaklı kurt iskeleti. Renkler değişkendir; ileride Asena da bundan türer.
+## Dört ayaklı kurt iskeleti. Renkler değişkendir; Kara Kurt ve Asena bundan türer.
 ## chest ve rump gövdenin uçları, head göğse göre başın yeri. Ayak sırası: ön/arka + yakın/uzak.
 
 const HEAD := [

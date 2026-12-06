@@ -5,14 +5,17 @@ extends CanvasLayer
 @export var max_bar_width := 300.0
 @export var title_fade := 0.8
 @export var title_hold := 1.8
+@export var subtitle_hold := 4.0
 
 var _title_tween: Tween
+var _subtitle_tween: Tween
 
 @onready var health_bar: StatBar = $HealthBar
 @onready var stamina_bar: StatBar = $StaminaBar
 @onready var flask_label: Label = $FlaskLabel
 @onready var kut_label: Label = $KutLabel
 @onready var title_label: Label = $TitleLabel
+@onready var subtitle_label: Label = $SubtitleLabel
 @onready var boss_panel: Control = $BossPanel
 @onready var boss_name: Label = $BossPanel/Name
 @onready var boss_bar: StatBar = $BossPanel/Bar
@@ -31,16 +34,12 @@ func bind(player: Player) -> void:
 
 ## Bölgeye girince ekran ortasında beliren bölge adı.
 func show_title(text: String) -> void:
-	title_label.text = text
-	title_label.modulate.a = 0.0
-	title_label.show()
-	if _title_tween != null:
-		_title_tween.kill()
-	_title_tween = create_tween()
-	_title_tween.tween_property(title_label, "modulate:a", 1.0, title_fade)
-	_title_tween.tween_interval(title_hold)
-	_title_tween.tween_property(title_label, "modulate:a", 0.0, title_fade)
-	_title_tween.tween_callback(title_label.hide)
+	_title_tween = _fade_text(title_label, text, title_hold, _title_tween)
+
+
+## Ekranın altında beliren söz (Asena).
+func show_subtitle(text: String) -> void:
+	_subtitle_tween = _fade_text(subtitle_label, text, subtitle_hold, _subtitle_tween)
 
 
 func show_boss(display_name: String, health: HealthComponent) -> void:
@@ -53,6 +52,20 @@ func show_boss(display_name: String, health: HealthComponent) -> void:
 
 func hide_boss() -> void:
 	boss_panel.hide()
+
+
+func _fade_text(label: Label, text: String, hold: float, running: Tween) -> Tween:
+	if running != null:
+		running.kill()
+	label.text = text
+	label.modulate.a = 0.0
+	label.show()
+	var tween := create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, title_fade)
+	tween.tween_interval(hold)
+	tween.tween_property(label, "modulate:a", 0.0, title_fade)
+	tween.tween_callback(label.hide)
+	return tween
 
 
 func _show_kut(amount: int) -> void:

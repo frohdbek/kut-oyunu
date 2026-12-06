@@ -120,7 +120,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 ## 7. Karakterler
 
 - **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk
-- **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir
+- **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir. Oyuncu yaklaşınca belirir, uzaklaşınca kaybolur; her belirişinde ağacın `guide_lines` listesindeki sıradaki sözü söyler (ekranın altında)
 - **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar
 - **Umay Ana:** Gizli NPC, oyuncuya kutsama verir (ileride)
 - **Erlik Han:** Ana kötü, oyun boyunca sadece sesi ve gölgesi görülür
@@ -134,10 +134,14 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar); `kurt.gd` (dört ayaklı, Asena için de kullanılacak); `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`. Saldırının içinde ayrı poz gerekirse durum `visual.held_pose` atar (Albastı'nın yükselişi ve düşüşü)
+- **Çevre nesneleri:** `tools/environment/` içindeki betikler (`prop.gd` tabanı); aynı `build_sprites.gd` ile üretilir. Yalnızca bazılarını üretmek için sona ad eklenir: `-- tug campfire`. Nesneler karakterlerden soluk renklidir
+- **Karolar:** `build_tiles.gd` karo resmini ve TileSet'i üretir. Toprak ve taş karosu komşularına göre seçilir: haritayı değiştirdikten sonra `godot --headless --path . -s res://tools/environment/paint_level.gd -- <bölüm.tscn>` çalıştır. Bölümde `Tiles`, `BackTiles`, `Weeds`, `Grass` katmanları olur; `Tiles/Shade` (`GroundShade`) toprağın içini karartır
+- **Arka plan:** `build_backdrop.gd` → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder
+- **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
 - **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
 
 ## 9. Ses
@@ -173,16 +177,19 @@ res://
 │   ├── bosses/
 │   ├── levels/         # Bölge sahneleri
 │   ├── ui/             # HUD, menü, boss barı
-│   └── objects/        # Kutsal ağaç, kapı, kut yığını
+│   ├── npcs/           # Asena
+│   └── objects/        # Kutsal ağaç, kapı, kut yığını, dekor
 ├── scripts/
 │   ├── components/     # HealthComponent, StaminaComponent, Hitbox, Hurtbox
 │   ├── state_machine/  # Genel durum makinesi
 │   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager
 ├── tools/
-│   └── sprites/        # Sprite çizim betikleri
+│   ├── sprites/        # Karakter çizim betikleri
+│   └── environment/    # Karo, çevre nesnesi ve arka plan betikleri
 ├── assets/
 │   ├── sprites/
 │   ├── tiles/
+│   ├── backgrounds/
 │   ├── audio/
 │   └── fonts/
 └── data/               # Silah, düşman istatistikleri (Resource dosyaları)
@@ -224,10 +231,10 @@ res://
 - [x] Ana menü, duraklatma menüsü, ölüm ekranı ("ÖLDÜN" yerine: **"KUTUN SAVRULDU"**)
 
 ### Aşama 5 — Genişleme
-- [ ] Gerçek pixel art sprite ve animasyonlar
+- [x] Gerçek pixel art sprite ve animasyonlar
   - [x] Alp (oyuncu), Kara Gölge
   - [x] Kara Kurt, Abası Okçu, Kalkanlı Gölge
   - [x] Albastı ve gölge klonları
-  - [ ] Çevre: zemin, çadırlar, kutsal ağaç, Asena
+  - [x] Çevre: zemin, çadırlar, kutsal ağaç, Asena
 - [ ] Ses ve müzik
 - [ ] Bölge 2 ve sonrası

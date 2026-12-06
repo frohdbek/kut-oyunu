@@ -1,6 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/sacred_tree.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/asena.tscn" id="asena"]
+[ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/sacred_tree_frames.tres" id="frames"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="area"]
 size = Vector2(44, 40)
@@ -16,120 +24,55 @@ script = ExtResource("1")
 position = Vector2(0, -20)
 shape = SubResource("area")
 
+[node name="Light" type="Node2D" parent="."]
+
+[node name="Glow" type="Sprite2D" parent="Light"]
+modulate = Color(0.85, 0.7, 0.35, 0.13)
+material = SubResource("add")
+position = Vector2(0, -64)
+scale = Vector2(2, 2)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+flicker = 0.3
+speed = 1.6
+
+[node name="Motes" type="CPUParticles2D" parent="Light"]
+z_index = 2
+position = Vector2(0, -66)
+amount = 16
+lifetime = 5.0
+preprocess = 5.0
+emission_shape = 3
+emission_rect_extents = Vector2(54, 34)
+direction = Vector2(0.3, 1)
+spread = 30.0
+gravity = Vector2(1, 2)
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+color = Color(0.98, 0.83, 0.45, 0.8)
+
 [node name="Visual" type="Node2D" parent="."]
 
-[node name="Roots" type="ColorRect" parent="Visual"]
-offset_left = -11.0
-offset_top = -4.0
-offset_right = 11.0
-offset_bottom = 0.0
-mouse_filter = 2
-color = Color(0.3, 0.25, 0.22, 1)
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-76, -137)
+script = ExtResource("prop")
 
-[node name="Trunk" type="ColorRect" parent="Visual"]
-offset_left = -5.0
-offset_top = -60.0
-offset_right = 5.0
-offset_bottom = -3.0
-mouse_filter = 2
-color = Color(0.38, 0.31, 0.26, 1)
-
-[node name="BranchLeft" type="ColorRect" parent="Visual"]
-offset_left = -27.0
-offset_top = -52.0
-offset_right = -4.0
-offset_bottom = -48.0
-mouse_filter = 2
-color = Color(0.38, 0.31, 0.26, 1)
-
-[node name="BranchRight" type="ColorRect" parent="Visual"]
-offset_left = 4.0
-offset_top = -62.0
-offset_right = 29.0
-offset_bottom = -58.0
-mouse_filter = 2
-color = Color(0.38, 0.31, 0.26, 1)
-
-[node name="CrownLeft" type="ColorRect" parent="Visual"]
-offset_left = -32.0
-offset_top = -68.0
-offset_right = -6.0
-offset_bottom = -52.0
-mouse_filter = 2
-color = Color(0.25, 0.36, 0.34, 1)
-
-[node name="Crown" type="ColorRect" parent="Visual"]
-offset_left = -18.0
-offset_top = -88.0
-offset_right = 18.0
-offset_bottom = -60.0
-mouse_filter = 2
-color = Color(0.3, 0.43, 0.39, 1)
-
-[node name="CrownRight" type="ColorRect" parent="Visual"]
-offset_left = 8.0
-offset_top = -76.0
-offset_right = 34.0
-offset_bottom = -62.0
-mouse_filter = 2
-color = Color(0.25, 0.36, 0.34, 1)
-
-[node name="Cloth1" type="ColorRect" parent="Visual"]
-offset_left = -25.0
-offset_top = -48.0
-offset_right = -22.0
-offset_bottom = -36.0
-mouse_filter = 2
-color = Color(0.75, 0.17, 0.18, 1)
-
-[node name="Cloth2" type="ColorRect" parent="Visual"]
-offset_left = -17.0
-offset_top = -48.0
-offset_right = -14.0
-offset_bottom = -39.0
-mouse_filter = 2
-color = Color(0.9, 0.85, 0.74, 1)
-
-[node name="Cloth3" type="ColorRect" parent="Visual"]
-offset_left = -10.0
-offset_top = -48.0
-offset_right = -7.0
-offset_bottom = -34.0
-mouse_filter = 2
-color = Color(0.3, 0.48, 0.75, 1)
-
-[node name="Cloth4" type="ColorRect" parent="Visual"]
-offset_left = 11.0
-offset_top = -58.0
-offset_right = 14.0
-offset_bottom = -46.0
-mouse_filter = 2
-color = Color(0.9, 0.7, 0.28, 1)
-
-[node name="Cloth5" type="ColorRect" parent="Visual"]
-offset_left = 18.0
-offset_top = -58.0
-offset_right = 21.0
-offset_bottom = -43.0
-mouse_filter = 2
-color = Color(0.75, 0.17, 0.18, 1)
-
-[node name="Cloth6" type="ColorRect" parent="Visual"]
-offset_left = 25.0
-offset_top = -58.0
-offset_right = 28.0
-offset_bottom = -48.0
-mouse_filter = 2
-color = Color(0.9, 0.85, 0.74, 1)
+[node name="Asena" parent="." instance=ExtResource("asena")]
+position = Vector2(-46, 0)
 
 [node name="Prompt" type="Label" parent="."]
 visible = false
 z_index = 10
 offset_left = -40.0
-offset_top = -108.0
+offset_top = -70.0
 offset_right = 40.0
-offset_bottom = -92.0
+offset_bottom = -54.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
 text = "E: Dinlen"
 horizontal_alignment = 1

@@ -43,6 +43,11 @@ func finish(_canvas: Canvas, _pose: Dictionary) -> void:
 	pass
 
 
+## Çerçevesiz çizilenler: alev, kıvılcım, ışık.
+func draw_light(_canvas: Canvas, _pose: Dictionary) -> void:
+	pass
+
+
 func render(pose: Dictionary) -> Image:
 	var canvas := Canvas.new(frame_size, foot, zoom)
 	draw(canvas, pose)
@@ -54,6 +59,7 @@ func render(pose: Dictionary) -> Image:
 	if not pose.get("airborne", false):
 		canvas.clip_below_ground()
 	canvas.outline()
+	draw_light(canvas, pose)
 	if pose.has("dissolve"):
 		canvas.dissolve(pose.dissolve, 11)
 	return canvas.image
@@ -153,6 +159,30 @@ func toe(p: Dictionary, side: String, length: float) -> Vector2:
 
 func blade_direction(angle: float) -> Vector2:
 	return Vector2.UP.rotated(deg_to_rad(angle))
+
+
+## Dalgalanan saç veya bez tutamının noktaları. Yere değen bölüm arkaya doğru yayılır.
+func strand(root: Vector2, flow: Vector2, length: float, count: int, wave: float, sway: float, airborne := false) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	var direction := flow.normalized()
+	for i in count + 1:
+		var t := i / float(count)
+		var ripple := sin((wave - t * 0.9) * TAU) * sway * t
+		var at := root + direction * length * flow.length() * t + direction.orthogonal() * ripple
+		at.x += flow.x * t * t * 12.0
+		if at.y > -2.0 and not airborne:
+			at.x -= (at.y + 2.0) * 0.7
+			at.y = -2.0
+		points.append(at)
+	return points
+
+
+func chain_capsules(chain: PackedVector2Array, start: float, end: float) -> Array:
+	var parts := []
+	var count := chain.size() - 1
+	for i in count:
+		parts.append([chain[i], chain[i + 1], lerpf(start, end, i / float(count)), lerpf(start, end, (i + 1.0) / count)])
+	return parts
 
 
 # x, y: ayak yeri; z: parmak ucu açısı.

@@ -30,3 +30,6 @@ const EYE: Array[Color] = [Color("ff3324"), Color("ffb489")]
 const GHOST_VEIL: Array[Color] = [Color("0a0d1d"), Color("171d38"), Color("2a3560"), Color("4d5f98")]
 const GHOST_GOWN: Array[Color] = [Color("0d1124"), Color("1f2848"), Color("36446f"), Color("5d70a6")]
 const GHOST_SKIN: Array[Color] = [Color("1a2140"), Color("3f4d7c"), Color("6575a8"), Color("95a6d2")]
+
+## Asena'nın gök rengi kürkü.
+const SKY: Array[Color] = [Color("13233f"), Color("2f5482"), Color("6296c2"), Color("c4e6f5")]

@@ -1,0 +1,443 @@
+extends RefCounted
+## Bölge 1 karoları: bozkır toprağı, kurgan taşı, arka duvar, tahta ve ot.
+## Toprak ve taş karosu, sekiz komşusunun dolu olup olmadığına göre seçilir; her biri için VARIANTS çeşidi vardır.
+
+const TILE := 16
+const VARIANTS := 3
+const COLUMNS := 47 ## Kenar ve köşe birleşimlerinin sayısı
+
+# Komşu bitleri; dolu komşu 1'dir.
+const N := 1
+const NE := 2
+const E := 4
+const SE := 8
+const S := 16
+const SW := 32
+const W := 64
+const NW := 128
+const NEIGHBORS: Dictionary[int, Vector2i] = {
+	N: Vector2i(0, -1), NE: Vector2i(1, -1), E: Vector2i(1, 0), SE: Vector2i(1, 1),
+	S: Vector2i(0, 1), SW: Vector2i(-1, 1), W: Vector2i(-1, 0), NW: Vector2i(-1, -1),
+}
+
+## Karo türü → [ilk satır, o türdeki karo sayısı]. Toprak ve taşın satırlarında sütun, kenar birleşimidir.
+const EARTH_ROW := 0
+const STONE_ROW := VARIANTS
+const STRIPS: Dictionary[StringName, Vector2i] = {
+	&"wood": Vector2i(6, 5), ## sol uç, orta, orta, sağ uç, tek
+	&"wall": Vector2i(7, 8),
+	&"rune": Vector2i(8, 3),
+	&"post": Vector2i(9, 3), ## tepe, orta, dip
+	&"grass": Vector2i(10, 6), ## kısa ot, karakterlerin önünde
+	&"weeds": Vector2i(11, 8), ## uzun ot, kemik, kırık ok
+	&"rubble": Vector2i(12, 5), ## taş zemindeki döküntü
+	&"hanging": Vector2i(13, 5), ## tavandan sarkan kök ve ağ
+}
+const ROWS := 14
+
+const SOIL: Array[Color] = [Color("120f19"), Color("1f1a26"), Color("2c2531"), Color("3d333c"), Color("574a4b")]
+const TURF: Array[Color] = [Color("24242a"), Color("42412f"), Color("6b6641"), Color("978c55")]
+const ROCK: Array[Color] = [Color("12121b"), Color("20202c"), Color("2d2d3b"), Color("3b3c4d"), Color("565869"), Color("7f8193")]
+const WALL: Array[Color] = [Color("0c0c15"), Color("12131e"), Color("181926"), Color("212333")]
+const TIMBER: Array[Color] = [Color("1a1115"), Color("37241f"), Color("5a3f2c"), Color("7e5c3c")]
+const MOSS: Array[Color] = [Color("1f2d2c"), Color("33483f"), Color("4f6a56")]
+const BONE: Array[Color] = [Color("3a3438"), Color("736a60"), Color("a89c84")]
+const CARVING: Array[Color] = [Color("8c6b34"), Color("b98f45")]
+
+## Göktürk harfleri. Yazı sağdan sola okunur; diziler de ekrandaki sırayla (soldan sağa) verilir.
+const LETTERS := {
+	q = ["...#", "...#", "...#", "#..#", ".###", ".#.#", ".#.#", "#..#"],
+	u = ["#...", ".#..", "..#.", "...#", "...#", "..#.", ".#..", "#..."],
+	t = ["..#..", ".###.", "#.#.#", "..#..", ".#.#.", "#...#", ".#.#.", "..#.."],
+	a = ["..#..", "..##.", "..#.#", "..#..", "..#..", "#.#..", ".##..", "..#.."],
+	l = ["..#", "..#", "..#", "..#", "..#", "#.#", ".##", "..#"],
+	p = ["..#", ".##", "#.#", "..#", "..#", "..#", "..#", "..#"],
+	k = ["##..", "..##", "##.#", "..##", "...#", "...#", "...#", "...#"],
+	o = ["#..#", "##.#", "#.##", "#..#", "#...", "#...", "#...", "#..."],
+}
+const WORDS := [["t", "u", "q"], ["p", "l", "a"], ["k", "o", "k"]] # kut, alp, kök
+
+static var _masks: Array[int] = []
+
+
+## 47 geçerli birleşim: köşe yalnızca iki yanı da doluysa sayılır.
+static func masks() -> Array[int]:
+	if _masks.is_empty():
+		for mask in 256:
+			if clean_mask(mask) == mask:
+				_masks.append(mask)
+	return _masks
+
+
+static func clean_mask(mask: int) -> int:
+	for corner: Array in [[NE, N | E], [SE, S | E], [SW, S | W], [NW, N | W]]:
+		if mask & corner[1] != corner[1]:
+			mask &= ~corner[0]
+	return mask
+
+
+static func atlas() -> Image:
+	var image := Image.create_empty(COLUMNS * TILE, ROWS * TILE, false, Image.FORMAT_RGBA8)
+	for variant in VARIANTS:
+		for column in COLUMNS:
+			_put(image, _earth(masks()[column], variant), column, EARTH_ROW + variant)
+			_put(image, _stone(masks()[column], variant), column, STONE_ROW + variant)
+	var painters: Dictionary[StringName, Callable] = {
+		&"wood": _wood, &"wall": _wall, &"rune": _rune, &"post": _post,
+		&"grass": _grass, &"weeds": _weeds, &"rubble": _rubble, &"hanging": _hanging,
+	}
+	for strip in STRIPS:
+		for i in STRIPS[strip].y:
+			_put(image, painters[strip].call(i), i, STRIPS[strip].x)
+	return image
+
+
+static func _put(image: Image, tile: Image, column: int, row: int) -> void:
+	image.blit_rect(tile, Rect2i(0, 0, TILE, TILE), Vector2i(column, row) * TILE)
+
+
+static func _blank() -> Image:
+	return Image.create_empty(TILE, TILE, false, Image.FORMAT_RGBA8)
+
+
+static func _noise(x: int, y: int, salt: int) -> float:
+	return fposmod(sin(x * 127.1 + y * 311.7 + salt * 74.7) * 43758.5453, 1.0)
+
+
+## Pikselin en yakın boş komşuya uzaklığı; içeride 99.
+static func _edge_distance(x: int, y: int, mask: int) -> float:
+	var distance := 99.0
+	if not mask & W:
+		distance = minf(distance, x)
+	if not mask & E:
+		distance = minf(distance, 15 - x)
+	if not mask & S:
+		distance = minf(distance, 15 - y)
+	for corner: Array in [[NW, N | W, Vector2(0, 0)], [NE, N | E, Vector2(15, 0)], [SW, S | W, Vector2(0, 15)], [SE, S | E, Vector2(15, 15)]]:
+		if not mask & corner[0] and mask & corner[1] == corner[1]:
+			distance = minf(distance, Vector2(x, y).distance_to(corner[2]))
+	return distance
+
+
+## Dış köşelerde ve yan yüzlerde tek piksellik kırıklar.
+static func _is_chipped(x: int, y: int, mask: int, salt: int) -> bool:
+	var sides := [not mask & W and x == 0, not mask & E and x == 15, not mask & S and y == 15]
+	var count := sides.count(true) + int(not mask & N and y == 0 and (sides[0] or sides[1]))
+	return count >= 2 or (count == 1 and y > 1 and _noise(x + y * 3, y, salt) < 0.28)
+
+
+static func _earth(mask: int, variant: int) -> Image:
+	var tile := _blank()
+	for y in TILE:
+		for x in TILE:
+			if _is_chipped(x, y, mask, variant):
+				continue
+			var blotch := _noise(x / 4, y / 3, 11 + variant * 5)
+			var tone := 2 if blotch > 0.62 else 1
+			var speck := _noise(x, y, 23 + variant)
+			if speck > 0.95:
+				tone = 3
+			elif speck < 0.07:
+				tone = 0
+			var distance := _edge_distance(x, y, mask)
+			if distance < 1.0:
+				tone = 0
+			elif distance < 3.0:
+				tone = 4 if speck > 0.6 and distance < 2.0 else 3
+			tile.set_pixel(x, y, SOIL[tone])
+	# Gömülü taşlar
+	for i in [0, 0, 2][variant]:
+		var center := Vector2(4.0 + i * 7.0, 8.0 + i * 4.0)
+		var radius := Vector2(2.6 - i * 0.8, 1.6)
+		for y in TILE:
+			for x in TILE:
+				var offset := (Vector2(x, y) - center) / radius
+				if offset.length() <= 1.0:
+					tile.set_pixel(x, y, SOIL[3] if offset.y < 0.0 else SOIL[2])
+	if not mask & N:
+		_turf(tile, mask, variant)
+	return tile
+
+
+static func _turf(tile: Image, mask: int, variant: int) -> void:
+	for x in TILE:
+		if tile.get_pixel(x, 2).a == 0.0:
+			continue
+		var depth := 3 + int(_noise(x / 2, variant, 41) * 2.6) + int(_noise(x, variant, 43) > 0.8) * 2
+		for y in depth + 1:
+			if tile.get_pixel(x, y).a == 0.0 and y == 0:
+				continue
+			var tone := 1
+			if y == depth:
+				tile.set_pixel(x, y, SOIL[0])
+				continue
+			if y == 0:
+				tone = 3 if _noise(x, variant, 47) > 0.35 else 2
+			elif y == 1:
+				tone = 2
+			elif y == 2:
+				tone = 2 if _noise(x, variant, 53) > 0.6 else 1
+			elif y == depth - 1:
+				tone = 0 if _noise(x, variant, 59) > 0.5 else 1
+			tile.set_pixel(x, y, TURF[tone])
+
+
+static func _stone(mask: int, variant: int) -> Image:
+	var tile := _blank()
+	var has_floor := not mask & N
+	# Sıra başına derz yeri; taşlar karo sınırında kesilmeden sürer.
+	var joints: Array = [[5, 12], [10, 3], [7, 14]][variant]
+	for y in TILE:
+		for x in TILE:
+			if _is_chipped(x, y, mask, 60 + variant):
+				continue
+			var course := 0 if y < 8 else 1
+			var row := y % 8
+			var joint: int = joints[course]
+			if variant == 1 and x > 3 and x < 13:
+				# İki sıra boyunca tek büyük taş
+				row = 7 if y == 15 else mini(y, 5)
+				joint = 4 if x < 8 else 12
+			var speck := _noise(x, y, 67 + variant)
+			var tone := 2
+			if speck > 0.93:
+				tone = 3
+			elif speck < 0.12:
+				tone = 1
+			if row == 0:
+				tone = 3 if _noise(x / 3, course, 71 + variant) > 0.3 else 2
+			elif row == 6 and speck < 0.55:
+				tone = 1
+			elif row == 7 or x == joint:
+				tone = 0
+			elif x == posmod(joint + 1, TILE):
+				tone = 3
+			var distance := _edge_distance(x, y, mask)
+			if distance < 1.0:
+				tone = 1 if tone > 0 else 0
+			elif distance < 2.0 and tone > 0:
+				tone = 4
+			elif distance < 3.0 and tone > 0:
+				tone = 3
+			tile.set_pixel(x, y, ROCK[tone])
+	if variant == 2:
+		_crack(tile, Vector2i(3, 1), 5, ROCK[0])
+	if has_floor:
+		_slab(tile, mask, variant)
+	return tile
+
+
+## Taş zeminin üstündeki aşınmış döşeme.
+static func _slab(tile: Image, _mask: int, variant: int) -> void:
+	var joint: int = [4, 11, 8][variant]
+	for x in TILE:
+		for y in 6:
+			if tile.get_pixel(x, y).a == 0.0:
+				continue
+			var tone := 3
+			if y == 0:
+				tone = 5 if _noise(x / 2, variant, 79) > 0.25 else 4
+			elif y == 1:
+				tone = 4
+			elif y == 4:
+				tone = 2
+			elif y == 5:
+				tone = 0
+			elif _noise(x, y, 83 + variant) < 0.15:
+				tone = 2
+			if x == joint and y > 0:
+				tone = 0
+			tile.set_pixel(x, y, ROCK[tone])
+	if variant == 1:
+		# Yosun
+		for x in range(2, 9):
+			for y in int(1 + _noise(x, 1, 89) * 3.0):
+				tile.set_pixel(x, y, MOSS[2 if y == 0 else 1])
+
+
+static func _crack(tile: Image, from: Vector2i, length: int, color: Color) -> void:
+	var at := from
+	for i in length:
+		tile.set_pixelv(at, color)
+		at += Vector2i(int(_noise(i, from.x, 97) > 0.4), 1)
+		if not Rect2i(0, 0, TILE, TILE).has_point(at):
+			return
+
+
+## Arka duvar: oyun alanının gerisinde, düşük karşıtlıkta büyük taşlar.
+static func _wall(index: int) -> Image:
+	var tile := _blank()
+	var joint: int = [3, 9, 13, 6, 11, 2, 8, 5][index]
+	for y in TILE:
+		for x in TILE:
+			var speck := _noise(x, y, 101 + index)
+			var tone := 1
+			if speck > 0.9:
+				tone = 2
+			if y == 0 and _noise(x / 3, index, 103) > 0.3:
+				tone = 2
+			if y == 15 or x == joint:
+				tone = 0
+			elif x == joint + 1:
+				tone = 2
+			tile.set_pixel(x, y, WALL[tone])
+	match index:
+		5:
+			_crack(tile, Vector2i(6, 0), 12, WALL[0])
+		6:
+			_paint_rows(tile, [ # Koçboynuzu kabartması
+				".##...##.",
+				"#..#.#..#",
+				"#..#.#..#",
+				"..#.#.#..",
+				"....#....",
+				"....#....",
+				"...###...",
+			], Vector2i(4, 4), WALL[3])
+		7:
+			tile.fill_rect(Rect2i(4, 3, 8, 10), WALL[0]) # Boş niş
+			tile.fill_rect(Rect2i(4, 13, 8, 1), WALL[3])
+	return tile
+
+
+static func _rune(index: int) -> Image:
+	var tile := _wall(index)
+	var x := 0
+	var width := -1
+	for letter: String in WORDS[index]:
+		width += str(LETTERS[letter][0]).length() + 1
+	x = (TILE - width) / 2
+	for letter: String in WORDS[index]:
+		_paint_rows(tile, LETTERS[letter], Vector2i(x + 1, 5), WALL[0])
+		_paint_rows(tile, LETTERS[letter], Vector2i(x, 4), CARVING[0])
+		tile.set_pixel(x + str(LETTERS[letter][0]).find("#"), 4, CARVING[1])
+		x += str(LETTERS[letter][0]).length() + 1
+	return tile
+
+
+static func _paint_rows(tile: Image, rows: Array, at: Vector2i, color: Color) -> void:
+	for y in rows.size():
+		for x in str(rows[y]).length():
+			if str(rows[y])[x] == "#" and Rect2i(0, 0, TILE, TILE).has_point(at + Vector2i(x, y)):
+				tile.set_pixelv(at + Vector2i(x, y), color)
+
+
+## Tek yönlü tahta platform: üstte kalaslar, uçlarda halat bağı ve payanda.
+static func _wood(index: int) -> Image:
+	var tile := _blank()
+	var left := index == 0 or index == 4
+	var right := index == 3 or index == 4
+	for x in TILE:
+		if (left and x == 0) or (right and x == 15):
+			continue
+		var grain := _noise(x / 3, index, 107)
+		tile.set_pixel(x, 0, TIMBER[3] if grain > 0.2 else TIMBER[2])
+		tile.set_pixel(x, 1, TIMBER[2])
+		tile.set_pixel(x, 2, TIMBER[1] if grain > 0.65 else TIMBER[2])
+		tile.set_pixel(x, 3, TIMBER[1])
+		tile.set_pixel(x, 4, TIMBER[0])
+	var gap: int = [10, 6, 12, 5, 8][index]
+	for y in range(0, 4):
+		tile.set_pixel(gap, y, TIMBER[0])
+	tile.set_pixel(gap - 2, 1, ROCK[4])
+	tile.set_pixel(gap + 2, 1, ROCK[4])
+	for side: Array in [[left, 3, 1], [right, 12, -1]]:
+		if not side[0]:
+			continue
+		var x: int = side[1]
+		for y in 6:
+			tile.set_pixel(x, y, BONE[1] if y % 2 == 0 else BONE[0])
+			tile.set_pixel(x + side[2], y, BONE[0] if y % 2 == 0 else BONE[1])
+		for i in 5:
+			tile.set_pixel(x - side[2] + i * side[2] * 1, 5 + (4 - i), TIMBER[1])
+			tile.set_pixel(x - side[2] + i * side[2] * 1, 6 + (4 - i), TIMBER[0])
+	return tile
+
+
+static func _post(index: int) -> Image:
+	var tile := _blank()
+	for y in TILE:
+		for x in range(6, 10):
+			var tone: int = [1, 2, 1, 0][x - 6]
+			if _noise(x, y / 4, 109 + index) > 0.8:
+				tone = maxi(tone - 1, 0)
+			tile.set_pixel(x, y, TIMBER[tone].darkened(0.2))
+	if index == 0:
+		for y in range(2, 7):
+			for x in range(5, 11):
+				tile.set_pixel(x, y, BONE[0 if (x + y) % 2 == 0 else 1].darkened(0.25))
+	if index == 2:
+		for x in range(4, 12):
+			tile.set_pixel(x, 15, SOIL[3])
+			if x > 4 and x < 11:
+				tile.set_pixel(x, 14, SOIL[2])
+	return tile
+
+
+static func _blade(tile: Image, x: int, height: int, bend: int, tones: Array[Color]) -> void:
+	for i in height:
+		var t := float(i) / maxf(height - 1, 1.0)
+		var at := Vector2i(x + roundi(bend * t * t), 15 - i)
+		if Rect2i(0, 0, TILE, TILE).has_point(at):
+			tile.set_pixelv(at, tones[mini(int(t * tones.size()), tones.size() - 1)])
+
+
+static func _grass(index: int) -> Image:
+	var tile := _blank()
+	for i in 8 + index:
+		var x := int(_noise(i, index, 113) * 16.0)
+		_blade(tile, x, 2 + int(_noise(i, index, 127) * 2.6), int(_noise(i, index, 131) * 3.0) - 1, [TURF[1], TURF[2], TURF[3]])
+	return tile
+
+
+static func _weeds(index: int) -> Image:
+	var tile := _blank()
+	match index:
+		5: # Kafatası
+			_paint_rows(tile, ["..####.", ".######", "#######", "#######", ".######", "..#.#.#"], Vector2i(4, 10), BONE[2])
+			_paint_rows(tile, [".......", ".......", "...##.#", "...##.#", "......."], Vector2i(4, 10), SOIL[0])
+			_paint_rows(tile, [".......", "#......", "#......", "##.....", ".#....."], Vector2i(4, 10), BONE[1])
+		6: # Yere saplı ok
+			for i in 12:
+				tile.set_pixel(5 + i / 2, 15 - i, BONE[1])
+			_paint_rows(tile, ["##.", ".##", "#.#"], Vector2i(9, 3), Color("7c2226"))
+		7: # Kaburga
+			for i in 3:
+				for y in 7 - i:
+					tile.set_pixel(3 + i * 4 + int(y > 3) + int(y > 5), 15 - y, BONE[2 if y > 2 else 1])
+	var count := 7 if index < 5 else 3
+	for i in count:
+		var x := 1 + int(_noise(i, index, 137) * 14.0)
+		_blade(tile, x, 5 + int(_noise(i, index, 139) * 7.0), int(_noise(i, index, 149) * 5.0) - 2, [TURF[0], TURF[1], TURF[1], TURF[2]])
+	return tile
+
+
+static func _rubble(index: int) -> Image:
+	var tile := _blank()
+	if index == 4:
+		return _weeds(5)
+	for i in 2 + index:
+		var width := 2 + int(_noise(i, index, 151) * 4.0)
+		var height := 1 + int(_noise(i, index, 157) * 3.0)
+		var x := int(_noise(i, index, 163) * (16 - width))
+		tile.fill_rect(Rect2i(x, 16 - height, width, height), ROCK[2])
+		tile.fill_rect(Rect2i(x, 16 - height, width - 1, 1), ROCK[4])
+		tile.set_pixel(x + width - 1, 15, ROCK[0])
+	return tile
+
+
+static func _hanging(index: int) -> Image:
+	var tile := _blank()
+	if index >= 3:
+		# Köşe ağı (3: sol, 4: sağ)
+		for i in 9:
+			for point: Vector2i in [Vector2i(i, 0), Vector2i(0, i), Vector2i(i, i), Vector2i(i, 6 - i), Vector2i(i, 9 - i)]:
+				if point.y >= 0 and point.x + point.y < 12:
+					tile.set_pixel(point.x if index == 3 else 15 - point.x, point.y, Color(ROCK[4], 0.45))
+		return tile
+	for i in 2 + index:
+		var x := 2 + int(_noise(i, index, 167) * 12.0)
+		var length := 5 + int(_noise(i, index, 173) * 10.0)
+		for y in length:
+			tile.set_pixel(clampi(x + roundi(sin(y * 0.7 + i) * 0.9), 0, 15), y, SOIL[3 if y < length / 2 else 2])
+	return tile

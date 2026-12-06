@@ -33,6 +33,7 @@ func _ready() -> void:
 		enemy.died.connect(_on_enemy_died)
 	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
 		tree.rest_requested.connect(rest)
+		tree.asena.spoke.connect(hud.show_subtitle)
 	restart()
 	if not display_name.is_empty():
 		hud.show_title(display_name)
