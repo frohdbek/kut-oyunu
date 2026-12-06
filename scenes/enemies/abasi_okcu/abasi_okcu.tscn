@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/abasi_okcu.tres" id="stats"]
+[ext_resource type="Script" path="res://scripts/components/character_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="bar"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_idle.gd" id="idle"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_retreat.gd" id="retreat"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(16, 44)
+
+[node name="AbasiOkcu" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 4.0
+script = ExtResource("1")
+stats = ExtResource("stats")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+slash_color = Color(0.75, 0.16, 0.18, 0.8)
+telegraph_tint = Color(2.6, 1.1, 1.1, 1)
+rest_angle = 0.0
+windup_angle = -0.15
+swing_angle = 0.0
+
+[node name="Legs" type="ColorRect" parent="Visual"]
+offset_left = -5.0
+offset_top = -15.0
+offset_right = 5.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.16, 0.2, 0.2, 1)
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -8.0
+offset_top = -35.0
+offset_right = 8.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(0.24, 0.33, 0.32, 1)
+
+[node name="Hood" type="ColorRect" parent="Visual"]
+offset_left = -8.0
+offset_top = -47.0
+offset_right = 7.0
+offset_bottom = -34.0
+mouse_filter = 2
+color = Color(0.17, 0.24, 0.24, 1)
+
+[node name="Eye" type="ColorRect" parent="Visual"]
+offset_left = 1.0
+offset_top = -42.0
+offset_right = 5.0
+offset_bottom = -39.0
+mouse_filter = 2
+color = Color(0.95, 0.75, 0.25, 1)
+
+[node name="Quiver" type="ColorRect" parent="Visual"]
+offset_left = -12.0
+offset_top = -38.0
+offset_right = -8.0
+offset_bottom = -20.0
+mouse_filter = 2
+color = Color(0.45, 0.32, 0.2, 1)
+
+[node name="Weapon" type="Node2D" parent="Visual"]
+position = Vector2(11, -25)
+rotation = 0
+
+[node name="Bow" type="ColorRect" parent="Visual/Weapon"]
+offset_left = 1.0
+offset_top = -13.0
+offset_right = 4.0
+offset_bottom = 13.0
+mouse_filter = 2
+color = Color(0.6, 0.43, 0.25, 1)
+
+[node name="BowTop" type="ColorRect" parent="Visual/Weapon"]
+offset_left = -3.0
+offset_top = -15.0
+offset_right = 2.0
+offset_bottom = -12.0
+mouse_filter = 2
+color = Color(0.6, 0.43, 0.25, 1)
+
+[node name="BowBottom" type="ColorRect" parent="Visual/Weapon"]
+offset_left = -3.0
+offset_top = 12.0
+offset_right = 2.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.6, 0.43, 0.25, 1)
+
+[node name="NockedArrow" type="ColorRect" parent="Visual/Weapon"]
+offset_left = -6.0
+offset_top = -1.0
+offset_right = 9.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8, 0.74, 0.62, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -22)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(11, -4)
+target_position = Vector2(0, 12)
+enabled = false
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="HealthBar" type="Control" parent="."]
+visible = false
+offset_left = -16.0
+offset_top = -58.0
+offset_right = 16.0
+offset_bottom = -54.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("idle")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("attack")
+
+[node name="Retreat" type="Node" parent="StateMachine"]
+script = ExtResource("retreat")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("hurt")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("stunned")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("dead")

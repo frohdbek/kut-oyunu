@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/kara_kurt_leap.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kara Kurt"
+max_health = 40.0
+kut_reward = 25
+poise = 15.0
+move_speed = 105.0
+detection_range = 170.0
+lose_range = 280.0
+vertical_range = 50.0
+pack_radius = 150.0
+attack_range = 75.0
+attack_cooldown = 0.8
+cooldown_variance = 0.7
+retreat_after_attack = true
+retreat_speed = 95.0
+retreat_time = 0.6
+combo = Array[ExtResource("2")]([ExtResource("3")])
