@@ -83,6 +83,13 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 
 **Dikey kesit için sadece Bölge 1 + Albastı yapılacak.**
 
+### Bölge 1 planı: Yağmalanmış Oba
+Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
+1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi → kazıklı tepe (Kalkanlı Gölge) → bozkır (kurt sürüsü) → bozkır ağacı
+2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
+3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
+4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
+
 ## 6. Düşmanlar (Bölge 1 için)
 
 | Düşman | Davranış |
@@ -190,7 +197,7 @@ res://
 - [x] Seviye atlama menüsü
 
 ### Aşama 4 — Dikey kesit
-- [ ] Bölge 1: Yağmalanmış Oba (tam bölüm, kısayol kapısı ile)
+- [x] Bölge 1: Yağmalanmış Oba (tam bölüm, kısayol kapısı ile)
 - [x] Diğer 3 düşman tipi
 - [ ] Boss: Albastı (2 faz)
 - [ ] Ana menü, duraklatma menüsü, ölüm ekranı ("ÖLDÜN" yerine: **"KUTUN SAVRULDU"**)

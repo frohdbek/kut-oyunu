@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[node name="Campfire" type="Node2D"]
+z_index = -2
+
+[node name="Glow" type="ColorRect" parent="."]
+offset_left = -26.0
+offset_top = -22.0
+offset_right = 26.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.9, 0.45, 0.15, 0.07)
+
+[node name="GlowInner" type="ColorRect" parent="."]
+offset_left = -15.0
+offset_top = -14.0
+offset_right = 15.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.9, 0.5, 0.18, 0.12)
+
+[node name="LogLeft" type="ColorRect" parent="."]
+offset_left = -9.0
+offset_top = -4.0
+offset_right = 2.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.25, 0.18, 0.15, 1)
+
+[node name="LogRight" type="ColorRect" parent="."]
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 10.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.3, 0.21, 0.17, 1)
+
+[node name="Flame" type="Polygon2D" parent="."]
+color = Color(0.9, 0.45, 0.15, 1)
+polygon = PackedVector2Array(-5, -3, -3, -10, 0, -15, 2, -9, 5, -11, 5, -3)
+
+[node name="FlameCore" type="Polygon2D" parent="."]
+color = Color(1, 0.83, 0.45, 1)
+polygon = PackedVector2Array(-2, -3, 0, -9, 3, -3)
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2(0, -8)
+amount = 10
+lifetime = 1.6
+preprocess = 2
+emission_shape = 3
+emission_rect_extents = Vector2(4, 1)
+direction = Vector2(0.2, -1)
+spread = 20
+gravity = Vector2(0, -14)
+initial_velocity_min = 8
+initial_velocity_max = 22
+color = Color(0.95, 0.5, 0.18, 0.9)

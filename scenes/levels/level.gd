@@ -4,6 +4,7 @@ extends Node2D
 
 const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 
+@export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
 @export var respawn_delay := 1.6 ## Ölümden sonra bekleme, sn
 
@@ -32,6 +33,8 @@ func _ready() -> void:
 	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
 		tree.rest_requested.connect(rest)
 	restart()
+	if not display_name.is_empty():
+		hud.show_title(display_name)
 
 
 func _physics_process(_delta: float) -> void:

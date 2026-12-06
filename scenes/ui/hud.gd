@@ -3,11 +3,14 @@ extends CanvasLayer
 
 @export var pixels_per_point := 1.2 ## Barlar özellik arttıkça uzar
 @export var max_bar_width := 300.0
+@export var title_fade := 0.8
+@export var title_hold := 1.8
 
 @onready var health_bar: StatBar = $HealthBar
 @onready var stamina_bar: StatBar = $StaminaBar
 @onready var flask_label: Label = $FlaskLabel
 @onready var kut_label: Label = $KutLabel
+@onready var title_label: Label = $TitleLabel
 
 
 func bind(player: Player) -> void:
@@ -19,6 +22,18 @@ func bind(player: Player) -> void:
 	_show_flask(player.flask.charges)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
+
+
+## Bölgeye girince ekran ortasında beliren bölge adı.
+func show_title(text: String) -> void:
+	title_label.text = text
+	title_label.modulate.a = 0.0
+	title_label.show()
+	var tween := create_tween()
+	tween.tween_property(title_label, "modulate:a", 1.0, title_fade)
+	tween.tween_interval(title_hold)
+	tween.tween_property(title_label, "modulate:a", 0.0, title_fade)
+	tween.tween_callback(title_label.hide)
 
 
 func _show_kut(amount: int) -> void:
