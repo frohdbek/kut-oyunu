@@ -1,5 +1,5 @@
 extends EnemyState
-## EnemyStats.combo içindeki saldırıları sırayla yapar. Her vuruşun hazırlığında hedefe döner.
+## Enemy.current_combo() içindeki saldırıları sırayla yapar. Her vuruşun hazırlığında hedefe döner.
 
 var _index := 0
 
@@ -29,10 +29,10 @@ func physics_update(delta: float) -> void:
 	if hitbox.phase != Hitbox.Phase.IDLE:
 		return
 	_index += 1
-	if _index < enemy.stats.combo.size():
+	if _index < enemy.current_combo().size():
 		_begin()
 	else:
-		machine.transition_to(&"Retreat" if enemy.stats.retreat_after_attack else &"Chase")
+		_finish()
 
 
 func _strike(attack: AttackData) -> void:
@@ -44,4 +44,8 @@ func _strike(attack: AttackData) -> void:
 
 func _begin() -> void:
 	enemy.face_target()
-	enemy.hitbox.start(enemy.stats.combo[_index], enemy.facing)
+	enemy.hitbox.start(enemy.current_combo()[_index], enemy.facing)
+
+
+func _finish() -> void:
+	machine.transition_to(&"Retreat" if enemy.stats.retreat_after_attack else &"Chase")

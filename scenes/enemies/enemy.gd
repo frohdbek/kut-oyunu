@@ -23,13 +23,14 @@ var _target_behind_for := 0.0
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var floor_check: RayCast2D = $FloorCheck
-@onready var health_bar: StatBar = $HealthBar
+@onready var health_bar: StatBar = get_node_or_null(^"HealthBar") # Bossların barı HUD'dadır.
 
 
 func _ready() -> void:
 	_spawn_position = global_position
 	health.max_health = stats.max_health
-	health.changed.connect(health_bar.set_value)
+	if health_bar != null:
+		health.changed.connect(health_bar.set_value)
 	hurtbox.handler = _receive_hit
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
@@ -66,7 +67,7 @@ func reset() -> void:
 	_retreat_cooldown_left = 0.0
 	_target_behind_for = 0.0
 	health.reset()
-	health_bar.hide()
+	_show_health_bar(false)
 	show()
 	set_physics_process(true)
 
@@ -79,9 +80,14 @@ func die() -> void:
 	if state_machine.current.name == &"Dead":
 		return
 	health.take_damage(health.current)
-	health_bar.hide()
+	_show_health_bar(false)
 	state_machine.transition_to(&"Dead")
 	died.emit(self)
+
+
+## Saldırı durumunun sırayla yapacağı vuruşlar. Bosslar faza göre değiştirir.
+func current_combo() -> Array[AttackData]:
+	return stats.combo
 
 
 func can_sense_target(distance: float) -> bool:
@@ -178,7 +184,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return Hurtbox.Result.BLOCKED
 	var was_stunned := state_machine.current.name == &"Stunned"
 	health.take_damage(hit.damage * (hit.critical_multiplier if was_stunned else 1.0))
-	health_bar.show()
+	_show_health_bar(true)
 	visual.flash()
 	if is_dead():
 		velocity.x = hit.direction * hit.attack.knockback
@@ -195,6 +201,11 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		facing = -hit.direction
 		notice_target()
 	return Hurtbox.Result.HIT
+
+
+func _show_health_bar(shown: bool) -> void:
+	if health_bar != null:
+		health_bar.visible = shown
 
 
 func _guards_against(hit: HitInfo) -> bool:

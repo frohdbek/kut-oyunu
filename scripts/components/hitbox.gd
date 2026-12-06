@@ -95,6 +95,8 @@ func _hit_overlapping() -> void:
 		hit.damage = attack.damage * damage_multiplier * power
 		hit.critical_multiplier = critical_multiplier
 		hit.direction = _facing
+		if attack.radial:
+			hit.direction = 1 if hurtbox.global_position.x >= global_position.x else -1
 		var result := hurtbox.receive(hit)
 		# Takla ile sıyrılan hedef, dokunulmazlığı vuruş sürerken biterse yine vurulabilir.
 		if result == Hurtbox.Result.IGNORED:

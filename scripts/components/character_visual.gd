@@ -14,6 +14,7 @@ const SLASH_STEPS := 8
 @export_range(-180, 180, 1, "radians_as_degrees") var swing_angle := deg_to_rad(110)
 
 var tint := Color.WHITE
+var visibility := 1.0 ## Karanlık arenada ışık dışında kalan karakter görünmez olur
 
 var _facing := 1
 var _width := 1.0
@@ -28,9 +29,11 @@ var _slash: AttackData
 func _process(delta: float) -> void:
 	_flash_left -= delta
 	if _flash_left > 0.0:
-		modulate = Color(4, 4, 4, tint.a)
+		# Vurulan düşman karanlıkta bile bir an belirir.
+		modulate = Color(4, 4, 4, tint.a * maxf(visibility, 0.6))
 	else:
 		modulate = tint * Color.WHITE.lerp(telegraph_tint, _telegraph)
+		modulate.a *= visibility
 
 
 func play(animation: StringName) -> void:

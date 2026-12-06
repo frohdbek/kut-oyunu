@@ -1,0 +1,90 @@
+class_name BossArena
+extends Node2D
+## Boss savaşının akışı: oyuncu girince kapı kapanır, can barı açılır.
+## Oyuncu ölürse her şey başa döner; boss ölürse sonuç kayda geçer.
+
+@export var boss_id := "" ## Bölüm içinde benzersiz olmalı; kayıtta kullanılır
+@export var victory_text := ""
+@export var bounds := Rect2(0, -224, 560, 224) ## Dövüş alanı, yerel koordinat; alt kenar zemindir
+@export var door_fade_time := 0.4
+
+var is_fighting := false
+
+@onready var boss: Boss = $Boss
+@onready var trigger: Area2D = $Trigger
+@onready var door_shape: CollisionShape2D = $Door/CollisionShape2D
+@onready var door_visual: CanvasItem = $Door/Visual
+@onready var darkness: ArenaDarkness = get_node_or_null(^"Darkness")
+
+
+func _ready() -> void:
+	boss.arena = self
+	boss.died.connect(_on_boss_died)
+	trigger.body_entered.connect(_on_trigger_entered)
+	door_visual.modulate.a = 0.0
+	door_shape.disabled = true
+	if is_defeated():
+		boss.queue_free()
+
+
+func is_defeated() -> bool:
+	return GameManager.has_flag(_flag())
+
+
+## Bölüm, oyuncu dirilince veya dinlenince çağırır. Boss kendini Enemy.reset() ile toparlar.
+func reset() -> void:
+	if is_fighting:
+		_end_fight()
+
+
+func set_darkness(active: bool) -> void:
+	if darkness != null:
+		darkness.fade_to(1.0 if active else 0.0)
+
+
+## Dünya koordinatındaki x değerini duvarlardan `margin` px içeride tutar.
+func clamp_x(x: float, margin: float) -> float:
+	var left := global_position.x + bounds.position.x
+	return clampf(x, left + margin, left + bounds.size.x - margin)
+
+
+func center_x() -> float:
+	return global_position.x + bounds.get_center().x
+
+
+func _on_trigger_entered(body: Node2D) -> void:
+	if not body is Player or body.is_dead() or is_fighting or is_defeated():
+		return
+	if not is_instance_valid(boss):
+		return
+	is_fighting = true
+	_set_door_closed(true)
+	_hud().show_boss(boss.stats.display_name, boss.health)
+	boss.wake()
+
+
+func _on_boss_died(_enemy: Enemy) -> void:
+	GameManager.set_flag(_flag())
+	_end_fight()
+	_hud().show_title(victory_text)
+	# Bölüm aynı sinyalde Kut ödülünü ekler; kayıt ondan sonra yazılsın.
+	SaveManager.save_game.call_deferred()
+
+
+func _end_fight() -> void:
+	is_fighting = false
+	_set_door_closed(false)
+	_hud().hide_boss()
+
+
+func _set_door_closed(closed: bool) -> void:
+	door_shape.set_deferred("disabled", not closed)
+	create_tween().tween_property(door_visual, "modulate:a", 1.0 if closed else 0.0, door_fade_time)
+
+
+func _hud() -> HUD:
+	return (owner as Level).hud
+
+
+func _flag() -> String:
+	return "%s:%s" % [owner.scene_file_path, boss_id]

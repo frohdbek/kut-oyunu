@@ -6,11 +6,16 @@ extends CanvasLayer
 @export var title_fade := 0.8
 @export var title_hold := 1.8
 
+var _title_tween: Tween
+
 @onready var health_bar: StatBar = $HealthBar
 @onready var stamina_bar: StatBar = $StaminaBar
 @onready var flask_label: Label = $FlaskLabel
 @onready var kut_label: Label = $KutLabel
 @onready var title_label: Label = $TitleLabel
+@onready var boss_panel: Control = $BossPanel
+@onready var boss_name: Label = $BossPanel/Name
+@onready var boss_bar: StatBar = $BossPanel/Bar
 
 
 func bind(player: Player) -> void:
@@ -29,11 +34,25 @@ func show_title(text: String) -> void:
 	title_label.text = text
 	title_label.modulate.a = 0.0
 	title_label.show()
-	var tween := create_tween()
-	tween.tween_property(title_label, "modulate:a", 1.0, title_fade)
-	tween.tween_interval(title_hold)
-	tween.tween_property(title_label, "modulate:a", 0.0, title_fade)
-	tween.tween_callback(title_label.hide)
+	if _title_tween != null:
+		_title_tween.kill()
+	_title_tween = create_tween()
+	_title_tween.tween_property(title_label, "modulate:a", 1.0, title_fade)
+	_title_tween.tween_interval(title_hold)
+	_title_tween.tween_property(title_label, "modulate:a", 0.0, title_fade)
+	_title_tween.tween_callback(title_label.hide)
+
+
+func show_boss(display_name: String, health: HealthComponent) -> void:
+	boss_name.text = display_name
+	if not health.changed.is_connected(boss_bar.set_value):
+		health.changed.connect(boss_bar.set_value)
+	boss_bar.set_value(health.current, health.max_health)
+	boss_panel.show()
+
+
+func hide_boss() -> void:
+	boss_panel.hide()
 
 
 func _show_kut(amount: int) -> void:
