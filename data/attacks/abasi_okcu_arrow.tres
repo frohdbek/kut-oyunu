@@ -19,3 +19,5 @@ animation = "shot"
 hit_stop_frames = 2
 shake = 1.5
 projectile = ExtResource("2")
+windup_sound = &"bow_draw"
+swing_sound = &"bow"

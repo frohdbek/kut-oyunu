@@ -35,6 +35,7 @@ func _on_interacted() -> void:
 	GameManager.set_flag(_flag())
 	SaveManager.save_game()
 	GameFeel.shake(2.0)
+	AudioManager.play_at(&"gate", global_position)
 	var tween := create_tween()
 	tween.tween_property(visual, "position:y", -open_height, open_time)
 	tween.tween_callback(_set_open)

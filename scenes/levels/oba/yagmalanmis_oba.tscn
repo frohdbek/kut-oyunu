@@ -21,10 +21,15 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="18_yt4qq"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="death"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="deep"]
 
 [node name="YagmalanmisOba" type="Node2D" unique_id=487611634]
 script = ExtResource("1_nuy0i")
 display_name = "YAĞMALANMIŞ OBA"
+ambience = ExtResource("amb")
+deep_ambience = ExtResource("deep")
+deep_y = 432.0
 
 [node name="Background" parent="." unique_id=775450567 instance=ExtResource("2_viome")]
 

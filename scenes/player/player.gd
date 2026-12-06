@@ -4,6 +4,13 @@ extends CharacterBody2D
 
 signal died
 
+const STATE_SOUNDS: Dictionary[StringName, StringName] = {
+	&"Jump": &"jump",
+	&"Roll": &"roll",
+	&"Heal": &"drink",
+}
+const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
+
 @export var stats: PlayerStats
 @export var weapon: WeaponData
 
@@ -15,11 +22,14 @@ var charge := 0.0
 ## Hurt durumunun süresi; normal vuruş ve blok kırılması farklıdır.
 var stagger_duration := 0.0
 
+var step_sound := &"step_earth" ## Bölüm, zemine göre değiştirir
+
 ## Son basılan zemin. Ölünce Kut buraya düşer ki boşlukta kalmasın.
 var last_ground_position := Vector2.ZERO
 
 ## Eylem adı → erken basılan tuşun geçerli kalacağı süre.
 var _buffers: Dictionary[StringName, float] = {}
+var _last_state := &""
 var _base_health := 0.0
 var _base_stamina := 0.0
 var _coyote_left := 0.0
@@ -48,6 +58,8 @@ func _ready() -> void:
 	hurtbox.handler = _receive_hit
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
+	state_machine.state_changed.connect(_play_state_sound)
+	visual.sprite.frame_changed.connect(_play_step)
 	state_machine.start()
 
 
@@ -205,6 +217,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return _block_hit(hit)
 	health.take_damage(hit.damage)
 	visual.flash()
+	AudioManager.play_at(&"hurt", global_position)
 	velocity.x = hit.direction * hit.attack.knockback
 	_hurt_protection_left = stats.hurt_protection
 	stagger_duration = stats.hurt_duration
@@ -220,6 +233,7 @@ func _block_hit(hit: HitInfo) -> Hurtbox.Result:
 	velocity.x = hit.direction * hit.attack.knockback
 	if stamina.is_empty():
 		stagger_duration = stats.guard_break_duration
+		AudioManager.play_at(&"guard_break", global_position)
 		state_machine.transition_to(&"Hurt")
 	return Hurtbox.Result.BLOCKED
 
@@ -228,6 +242,21 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 	if result == Hurtbox.Result.BLOCKED:
 		hitbox.interrupt()
 		velocity.x = -facing * stats.recoil_speed
+
+
+func _play_state_sound(state: StringName) -> void:
+	var landed := _last_state == &"Fall" and is_on_floor()
+	_last_state = state
+	AudioManager.play_at(&"land" if landed else STATE_SOUNDS.get(state, &""), global_position)
+
+
+## Koşu döngüsünde ayaklar ilk karede ve tam ortada yere basar.
+func _play_step() -> void:
+	var sprite := visual.sprite
+	if sprite.animation not in STEP_ANIMATIONS or not is_on_floor():
+		return
+	if sprite.frame % (sprite.sprite_frames.get_frame_count(sprite.animation) / 2) == 0:
+		AudioManager.play_at(step_sound, global_position)
 
 
 func _is_buffered(action: StringName) -> bool:

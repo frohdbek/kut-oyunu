@@ -125,7 +125,8 @@ func _test_return_to_menu() -> void:
 	_game.add_kut(75)
 	current_scene.player.respawn(Vector2(1500.0, 320.0))
 	await _tap(KEY_ESCAPE)
-	await _tap(KEY_S)
+	for i in 3: # Aradaki iki ses ayarı geçilir.
+		await _tap(KEY_S)
 	await _tap(KEY_ENTER)
 	await _tap(KEY_ESCAPE)
 	_check("kararırken menü kapanmıyor", paused and _fade.is_busy)

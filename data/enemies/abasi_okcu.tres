@@ -20,3 +20,5 @@ cooldown_variance = 0.3
 needs_line_of_sight = true
 retreat_range = 60.0
 combo = Array[ExtResource("2")]([ExtResource("3")])
+alert_sound = &"okcu_alert"
+death_sound = &"golge_death"

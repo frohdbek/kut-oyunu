@@ -35,6 +35,10 @@ extends Resource
 @export var retreat_time := 0.8
 @export var retreat_cooldown := 2.0 ## Art arda kaçmayı engeller, sn
 
+@export_group("Ses")
+@export var alert_sound := &"" ## Oyuncuyu fark edince; boss'ta savaş başlarken
+@export var death_sound := &""
+
 @export_group("Tepki")
 @export var hurt_duration := 0.4
 @export var stun_duration := 1.6 ## Parry sonrası sersemleme, sn

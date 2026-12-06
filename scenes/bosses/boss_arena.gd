@@ -7,6 +7,8 @@ extends Node2D
 @export var victory_text := ""
 @export var bounds := Rect2(0, -224, 560, 224) ## Dövüş alanı, yerel koordinat; alt kenar zemindir
 @export var door_fade_time := 0.4
+@export var music: AudioStream
+@export var rage_music: AudioStream ## Müziğe eşlik eden katman; boss set_rage() ile açar
 
 var is_fighting := false
 
@@ -42,6 +44,10 @@ func set_darkness(active: bool) -> void:
 		darkness.fade_to(1.0 if active else 0.0)
 
 
+func set_rage(active: bool) -> void:
+	AudioManager.set_music_intensity(active)
+
+
 ## Dünya koordinatındaki x değerini duvarlardan `margin` px içeride tutar.
 func clamp_x(x: float, margin: float) -> float:
 	var left := global_position.x + bounds.position.x
@@ -59,6 +65,8 @@ func _on_trigger_entered(body: Node2D) -> void:
 		return
 	is_fighting = true
 	_set_door_closed(true)
+	AudioManager.play_at(&"arena_door", $Door.global_position)
+	AudioManager.play_music(music, rage_music)
 	_hud().show_boss(boss.stats.display_name, boss.health)
 	boss.wake()
 
@@ -67,12 +75,14 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	GameManager.set_flag(_flag())
 	_end_fight()
 	_hud().show_title(victory_text)
+	AudioManager.play(&"victory")
 	# Bölüm aynı sinyalde Kut ödülünü ekler; kayıt ondan sonra yazılsın.
 	SaveManager.save_game.call_deferred()
 
 
 func _end_fight() -> void:
 	is_fighting = false
+	AudioManager.stop_music()
 	_set_door_closed(false)
 	_hud().hide_boss()
 

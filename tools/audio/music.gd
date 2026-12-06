@@ -1,0 +1,118 @@
+extends RefCounted
+## Müzikler: kopuz, kam davulu, hömey. Hepsi re üstüne beş sesli bozkır dizisi (re fa sol la do).
+
+const Synth := preload("res://tools/audio/synth.gd")
+const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0}
+
+const LOW_D := 73.42
+const BAR := 16 ## Bir ölçüdeki adım (on altılık) sayısı
+const BOSS_BARS := 32
+const BOSS_STEP := 3640.0 / Synth.RATE ## ~132 vuruş/dk; tam örnek sayısı ki katmanlar kaymasın
+
+## Ezgilerde her karakter bir adımdır, "." sus. Harfler dizinin basamakları, büyük harf bir oktav tiz.
+const SCALE := {"d": 0, "f": 3, "g": 5, "a": 7, "c": 10, "D": 12, "F": 15, "G": 17, "A": 19, "C": 22}
+const BOSS_A := ["d.dd.dd.f.dd.dd.", "d.dd.dd.g.f.d.c.", "d.dd.dd.f.dd.dd.", "a.a.g.g.f.g.d..."]
+const BOSS_B := ["D.DD.cD.a.aa.ga.", "g.gg.ag.f.ff.gf.", "D.DD.cD.F.DD.cD.", "a.c.a.g.f.g.d..."]
+const BOSS_C := ["d.......d.......", "f.......g...f...", "d.......d.......", "c.......a...g..."]
+const MENU := [
+	"d.....f...g.....", "a.....g...f.d...", "D.....c...a.....", "g...f.....d.....",
+	"d.....f...a.....", "c.....a...g.f...", "g.....f...d.....", "f.........d.....",
+]
+
+
+func build(id: String) -> Synth:
+	var synth: Synth = call(id)
+	synth.finish(PEAKS[id])
+	return synth
+
+
+## Boss müziğinin temeli: dörtnala davul, kopuz, alttan hömey.
+func albasti() -> Synth:
+	var s := Synth.new(BOSS_BARS * BAR * BOSS_STEP, true, 21)
+	for bar in BOSS_BARS:
+		var start := bar * BAR * BOSS_STEP
+		var section := bar / 8
+		var is_calm := section == 2
+		var line: String = [BOSS_A, BOSS_B, BOSS_C, BOSS_B][section][bar % 4]
+		_drums(s, start, "X.....x.X......." if is_calm else "X..xx.x.X..xx.xx", 1.0)
+		if bar % 4 == 3:
+			_drums(s, start + 12 * BOSS_STEP, "xxxx", 0.9)
+		_kopuz(s, start, line, 0.55, 1.6 if is_calm else 0.5)
+		s.pluck(start, LOW_D, 0.6, 1.6, 0.4, 0.997) # Pes tel her ölçünün başında boş çınlar.
+	for phrase in 8:
+		var length := 4 * BAR * BOSS_STEP
+		s.voice(phrase * length, length, [LOW_D],
+				[[[300.0, 380.0, 300.0], 4.0, 0.8], [[590.0, 590.0, 880.0, 660.0, 590.0], 16.0, 0.5]],
+				0.28, 0.5, 0.5, 0.004, 0.05)
+	s.squash(1.5)
+	s.reverb(0.18, 1.4)
+	return s
+
+
+## Faz 2'de temelin üstüne binen katman: tiz hömey ıslığı, sık davul, çıngırak.
+func albasti_ofke() -> Synth:
+	var s := Synth.new(BOSS_BARS * BAR * BOSS_STEP, true, 22)
+	# Islık, pes re'nin 8–12. doğuşkanlarında gezer; gerçek hömey ezgisi de böyle kurulur.
+	var whistles := [[8, 9, 10, 9, 8], [12, 10, 9, 10, 8], [8, 10, 12, 12, 10], [12, 10, 9, 8, 8]]
+	for phrase in 8:
+		var length := 4 * BAR * BOSS_STEP
+		var melody: Array[float] = []
+		for harmonic: int in whistles[phrase % 4]:
+			melody.append_array([harmonic * LOW_D, harmonic * LOW_D])
+		s.voice(phrase * length, length, [LOW_D], [[melody, 30.0, 2.2], [[420.0], 3.0, 0.6]],
+				0.5, 0.2, 0.3, 0.006, 0.05)
+	for bar in BOSS_BARS:
+		var start := bar * BAR * BOSS_STEP
+		_drums(s, start, "x.xxx.xxx.xxx.xx", 0.55, 98.0, 0.09)
+		for step: int in [4, 12]:
+			s.rattle(start + step * BOSS_STEP, 0.8)
+		# Kopuzda tek ses üstüne tarama.
+		var root := LOW_D * 4.0 * pow(2.0, [0, 3, 0, -2][bar % 4] / 12.0)
+		for step in range(0, BAR, 2):
+			s.pluck(start + step * BOSS_STEP, root, 0.3 if step % 4 else 0.42, 0.3, 0.8, 0.985)
+	s.squash(1.3)
+	s.reverb(0.2, 1.4)
+	return s
+
+
+## Ana menü: seyrek kopuz, uzun hömey, uzak davul.
+func ana_menu() -> Synth:
+	var step := 0.3
+	var s := Synth.new(MENU.size() * BAR * step, true, 23)
+	for bar in MENU.size():
+		var start := bar * BAR * step
+		for i in BAR:
+			var letter: String = MENU[bar][i]
+			if letter != ".":
+				var at := start + i * step + s.rng.randf() * 0.02
+				s.pluck(at, LOW_D * 2.0 * pow(2.0, SCALE[letter] / 12.0), 0.6, 3.0, 0.4, 0.998)
+		s.pluck(start, LOW_D, 0.6, 4.0, 0.35, 0.998)
+		if bar % 2 == 0:
+			s.drum(start, 0.35, 48.0, 0.5)
+			s.drum(start + 2 * step, 0.2, 48.0, 0.5)
+	for phrase in MENU.size() / 2:
+		var length := 2 * BAR * step
+		var melody: Array[float] = []
+		for harmonic: int in [8, 9, 10, 12, 10, 9, 8]:
+			melody.append(harmonic * LOW_D)
+		s.voice(phrase * length, length, [LOW_D], [[[300.0, 360.0, 300.0], 4.0, 0.7], [melody, 22.0, 0.9]],
+				0.22, 2.0, 2.0, 0.004, 0.04)
+	s.reverb(0.5, 2.4)
+	return s
+
+
+func _drums(s: Synth, start: float, pattern: String, level: float, frequency := 58.0, decay := 0.18) -> void:
+	for i in pattern.length():
+		match pattern[i]:
+			"X":
+				s.drum(start + i * BOSS_STEP, level, frequency, decay)
+			"x":
+				s.drum(start + i * BOSS_STEP, level * 0.5, frequency * 1.35, decay)
+
+
+func _kopuz(s: Synth, start: float, line: String, level: float, length: float) -> void:
+	for i in line.length():
+		if line[i] != ".":
+			var accent := 1.0 if i % 8 == 0 else 0.75
+			s.pluck(start + i * BOSS_STEP, LOW_D * 2.0 * pow(2.0, SCALE[line[i]] / 12.0),
+					level * accent, length, 0.65, 0.993)

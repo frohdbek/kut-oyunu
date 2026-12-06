@@ -73,5 +73,6 @@ func _set_step(step: Step) -> void:
 
 func _play_landing() -> void:
 	GameFeel.shake(boss.boss_stats().slam_attack.shake)
+	AudioManager.play_at(&"albasti_slam", boss.global_position)
 	for side: int in [-1, 1]:
 		GameFeel.spawn_particles(boss.arena, boss.global_position, side, boss.visual.slash_color)

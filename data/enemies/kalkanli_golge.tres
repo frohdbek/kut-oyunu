@@ -16,3 +16,5 @@ turn_delay = 0.55
 attack_range = 40.0
 attack_cooldown = 0.9
 combo = Array[ExtResource("2")]([ExtResource("3")])
+alert_sound = &"golge_alert"
+death_sound = &"golge_death"

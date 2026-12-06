@@ -48,6 +48,39 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.55, 0.51, 0.43, 1)
 
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.16, 0.17, 0.26, 1)
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.55, 0.51, 0.43, 1)
+
+[sub_resource type="StyleBoxFlat" id="fill_focus"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.9, 0.72, 0.32, 1)
+
+[sub_resource type="Gradient" id="grabber_c"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.87, 0.83, 0.73, 1)
+
+[sub_resource type="GradientTexture2D" id="grabber"]
+gradient = SubResource("grabber_c")
+width = 3
+height = 10
+
+[sub_resource type="Gradient" id="grabber_focus_c"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0.93, 0.75, 1)
+
+[sub_resource type="GradientTexture2D" id="grabber_focus"]
+gradient = SubResource("grabber_focus_c")
+width = 3
+height = 10
+
 [resource]
 default_font_size = 10
 Button/colors/font_color = Color(0.87, 0.83, 0.73, 1)
@@ -58,5 +91,10 @@ Button/styles/hover = SubResource("hover")
 Button/styles/pressed = SubResource("hover")
 Button/styles/disabled = SubResource("normal")
 Button/styles/focus = SubResource("focus")
+HSlider/icons/grabber = SubResource("grabber")
+HSlider/icons/grabber_highlight = SubResource("grabber_focus")
+HSlider/styles/slider = SubResource("track")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill_focus")
 Label/colors/font_color = Color(0.87, 0.83, 0.73, 1)
 PanelContainer/styles/panel = SubResource("panel")

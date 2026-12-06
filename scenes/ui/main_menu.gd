@@ -2,6 +2,9 @@ class_name MainMenu
 extends Node2D
 ## Açılış ekranı. "Devam Et" yalnızca kayıt varken görünür.
 
+@export var music: AudioStream
+@export var ambience: AudioStream
+
 @onready var main_buttons: Control = %MainButtons
 @onready var continue_button: Button = %ContinueButton
 @onready var new_game_button: Button = %NewGameButton
@@ -13,6 +16,9 @@ extends Node2D
 
 
 func _ready() -> void:
+	AudioManager.play_music(music)
+	AudioManager.play_ambience(ambience)
+	AudioManager.set_echo(false)
 	tree.set_active(true)
 	tree.asena.appear()
 	continue_button.pressed.connect(_continue_game)

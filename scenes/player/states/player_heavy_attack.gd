@@ -20,6 +20,8 @@ func holds_windup(delta: float) -> bool:
 	if hitbox.phase != Hitbox.Phase.WINDUP or not Input.is_action_pressed(&"heavy_attack"):
 		return false
 	if hitbox.is_windup_done():
+		if is_zero_approx(_charge_elapsed):
+			AudioManager.play_at(&"charge", player.global_position)
 		_charge_elapsed += delta
 		player.charge = minf(_charge_elapsed / weapon.charge_time, 1.0)
 		hitbox.damage_multiplier = lerpf(1.0, weapon.charge_multiplier, player.charge)

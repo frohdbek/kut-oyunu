@@ -7,6 +7,7 @@ var _left := 0.0
 func enter() -> void:
 	_left = boss.boss_stats().summon_time
 	boss.is_casting = true
+	AudioManager.play_at(&"albasti_summon", boss.global_position)
 
 
 func exit() -> void:

@@ -1,13 +1,20 @@
 class_name Level
 extends Node2D
-## Bölüm tabanı: kamera sınırları, ölüm ve diriliş, kutsal ağaçlar, yere düşen Kut.
+## Bölüm tabanı: kamera sınırları, ölüm ve diriliş, kutsal ağaçlar, yere düşen Kut, ortam sesi.
 
 const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
 
+@export_group("Ses")
+@export var ambience: AudioStream
+@export var deep_ambience: AudioStream ## Yeraltındaki ortam sesi; boşsa bölümde yeraltı yoktur
+@export var deep_y := 0.0 ## Oyuncu bundan aşağıdaysa yeraltındadır, px
+@export var deep_margin := 24.0 ## Sınırda zıplarken ses gidip gelmesin diye pay, px
+
 var _bounds: Rect2i
+var _is_deep := false
 var _kut_pile: KutPile
 
 @onready var tiles: TileMapLayer = $Tiles
@@ -35,8 +42,11 @@ func _ready() -> void:
 		tree.rest_requested.connect(rest)
 		tree.asena.spoke.connect(hud.show_subtitle)
 	restart()
+	AudioManager.stop_music()
+	_set_deep(_is_below(0.0))
 	if not display_name.is_empty():
 		hud.show_title(display_name)
+		AudioManager.play(&"title")
 
 
 func _physics_process(_delta: float) -> void:
@@ -46,6 +56,8 @@ func _physics_process(_delta: float) -> void:
 			enemy.die()
 	if player.global_position.y > fall_limit:
 		player.die()
+	if _is_deep != _is_below(-deep_margin if _is_deep else deep_margin):
+		_set_deep(not _is_deep)
 
 
 # Pencereyi kapatmak, ana menüye dönmek gibi davranır: kazanılan Kut kaybolmaz.
@@ -69,7 +81,19 @@ func rest(tree: SacredTree) -> void:
 	_reset_enemies()
 	_update_active_tree()
 	SaveManager.save_game()
+	AudioManager.play(&"rest")
 	rest_menu.open(player)
+
+
+func _is_below(margin: float) -> bool:
+	return deep_ambience != null and player.global_position.y > deep_y + margin
+
+
+func _set_deep(deep: bool) -> void:
+	_is_deep = deep
+	AudioManager.play_ambience(deep_ambience if deep else ambience)
+	AudioManager.set_echo(deep)
+	player.step_sound = &"step_stone" if deep else &"step_earth"
 
 
 func _reset_enemies() -> void:
@@ -107,16 +131,20 @@ func _place_kut_pile() -> void:
 
 func _on_enemy_died(enemy: Enemy) -> void:
 	GameManager.add_kut(enemy.stats.kut_reward)
+	AudioManager.play(&"kut")
 
 
 func _on_kut_collected() -> void:
 	GameManager.recover_kut()
+	AudioManager.play(&"kut_recover")
 	SaveManager.save_game()
 
 
 func _on_player_died() -> void:
 	GameManager.drop_kut(scene_file_path, player.last_ground_position)
 	SaveManager.save_game()
+	AudioManager.stop_music()
+	AudioManager.play(&"player_death")
 	await death_screen.play()
 	restart()
 	death_screen.finish()

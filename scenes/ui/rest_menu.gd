@@ -42,6 +42,7 @@ func close() -> void:
 func _on_attribute_pressed(attribute: StringName) -> void:
 	if not GameManager.try_level_up(attribute):
 		return
+	AudioManager.play(&"level_up")
 	_player.restore()
 	SaveManager.save_game()
 	_refresh()

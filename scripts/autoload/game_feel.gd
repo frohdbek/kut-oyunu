@@ -1,5 +1,5 @@
 extends Node
-## Vuruş hissi: hit-stop, ekran sarsıntısı ve parçacıklar.
+## Vuruş hissi: hit-stop, ekran sarsıntısı, parçacıklar ve çarpma sesi.
 ## Hit-stop oyunu duraklatmaz; karakterler is_frozen() iken ilerlemez, girdi okunmaya devam eder.
 
 const PARTICLES := preload("res://scenes/objects/hit_particles.tscn")
@@ -34,18 +34,22 @@ func shake(strength: float) -> void:
 	_shake = maxf(_shake, strength)
 
 
-## Bir vuruşun sonucuna göre hit-stop, sarsıntı ve parçacıkları birlikte oynatır.
+## Bir vuruşun sonucuna göre hit-stop, sarsıntı, parçacık ve sesi birlikte oynatır.
 func play_hit(parent: Node, at: Vector2, hit: HitInfo, result: Hurtbox.Result) -> void:
 	var color := hit_color
 	var frames := hit.attack.hit_stop_frames
+	var sound := hit.attack.hit_sound
 	match result:
 		Hurtbox.Result.BLOCKED:
 			color = block_color
+			sound = &"block"
 		Hurtbox.Result.PARRIED:
 			color = parry_color
+			sound = &"parry"
 			frames = parry_hit_stop_frames
 	hit_stop(frames)
 	shake(hit.attack.shake)
+	AudioManager.play_at(sound, at)
 	# Blok ve parry kıvılcımları saldırana doğru sıçrar.
 	var direction := hit.direction if result == Hurtbox.Result.HIT else -hit.direction
 	spawn_particles(parent, at, direction, color)

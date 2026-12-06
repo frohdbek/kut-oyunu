@@ -1,0 +1,433 @@
+extends RefCounted
+## Kısa sesler. Her işlev bir Synth döndürür; adı dosya adıdır.
+## Sonu _1, _2... olanlar aynı sesin çeşitleridir, oyun aralarından rastgele seçer.
+
+const Synth := preload("res://tools/audio/synth.gd")
+const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]]
+
+## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
+const PEAKS := {
+	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
+	bow = -10.0, bow_draw = -15.0,
+	hit = -6.0, hit_heavy = -4.0, block = -7.0, parry = -5.0, guard_break = -5.0,
+	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
+	step_stone_1 = -21.0, step_stone_2 = -21.0, step_stone_3 = -21.0,
+	jump = -19.0, land = -14.0, roll = -15.0, drink = -13.0, hurt = -9.0, charge = -16.0, player_death = -5.0,
+	golge_alert = -12.0, golge_windup = -17.0, golge_death = -10.0,
+	okcu_alert = -13.0,
+	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
+	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
+	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
+	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
+	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
+	ui_move = -21.0, ui_select = -15.0,
+}
+
+
+func build(id: String) -> Synth:
+	var synth: Synth = call(id)
+	synth.finish(PEAKS[id])
+	return synth
+
+
+# --- Silahlar
+
+func swing_light() -> Synth:
+	var s := Synth.new(0.2)
+	s.noise(0.0, 0.2, 900.0, 2600.0, 1.4, 1.0, 0.06, 0.035)
+	return s
+
+
+func swing_heavy() -> Synth:
+	var s := Synth.new(0.36)
+	s.noise(0.0, 0.36, 350.0, 1500.0, 1.5, 1.0, 0.11, 0.06)
+	s.noise(0.02, 0.3, 1400.0, 3000.0, 2.0, 0.35, 0.1, 0.04)
+	return s
+
+
+func swing_claw() -> Synth:
+	var s := Synth.new(0.28)
+	for i in 3:
+		s.noise(i * 0.022, 0.2, 1500.0 + i * 300.0, 3800.0, 3.0, 1.0, 0.045, 0.035)
+	return s
+
+
+func swing_thrust() -> Synth:
+	var s := Synth.new(0.18)
+	s.noise(0.0, 0.18, 2400.0, 900.0, 2.2, 1.0, 0.03, 0.04)
+	return s
+
+
+func bite() -> Synth:
+	var s := Synth.new(0.3)
+	s.voice(0.0, 0.26, [150.0, 220.0, 110.0], [[[700.0, 1100.0, 500.0], 3.0, 1.0], [[1900.0], 4.0, 0.5]],
+			1.0, 0.02, 0.1, 0.25, 0.5)
+	s.noise(0.12, 0.05, 2600.0, 1400.0, 1.0, 0.6, 0.001, 0.012)
+	return s
+
+
+func bow() -> Synth:
+	var s := Synth.new(0.4)
+	s.pluck(0.0, 130.0, 0.9, 0.35, 0.7, 0.95)
+	s.noise(0.0, 0.25, 3200.0, 1200.0, 2.0, 0.25, 0.004, 0.06)
+	return s
+
+
+## Gerilen yayın gıcırtısı: giderek sıklaşan küçük kopuşlar.
+func bow_draw() -> Synth:
+	var s := Synth.new(0.5)
+	var at := 0.0
+	while at < 0.45:
+		s.noise(at, 0.02, 700.0 + at * 900.0, 600.0, 6.0, 0.6 + at, 0.001, 0.005)
+		at += lerpf(0.035, 0.012, at / 0.45) * s.rng.randf_range(0.7, 1.3)
+	return s
+
+
+func hit() -> Synth:
+	var s := Synth.new(0.28)
+	s.tone(0.0, 0.2, 190.0, 65.0, 1.0, 0.001, 0.05)
+	s.noise(0.0, 0.16, 1700.0, 500.0, 0.8, 1.3, 0.001, 0.03)
+	s.noise(0.015, 0.2, 600.0, 300.0, 1.5, 0.6, 0.01, 0.05)
+	return s
+
+
+func hit_heavy() -> Synth:
+	var s := Synth.new(0.45)
+	s.tone(0.0, 0.4, 170.0, 45.0, 1.3, 0.001, 0.1)
+	s.noise(0.0, 0.2, 1500.0, 350.0, 0.7, 1.4, 0.001, 0.04)
+	s.noise(0.02, 0.3, 450.0, 200.0, 1.2, 0.9, 0.01, 0.08)
+	s.squash(1.6)
+	return s
+
+
+func block() -> Synth:
+	var s := Synth.new(0.4)
+	s.tone(0.0, 0.35, 520.0, 500.0, 0.5, 0.001, 0.06, METAL)
+	s.tone(0.0, 0.2, 180.0, 110.0, 1.0, 0.001, 0.05)
+	s.noise(0.0, 0.06, 2200.0, 900.0, 0.8, 1.0, 0.001, 0.015)
+	return s
+
+
+func parry() -> Synth:
+	var s := Synth.new(1.1)
+	s.tone(0.0, 1.0, 1180.0, 1170.0, 0.7, 0.001, 0.28, METAL)
+	s.tone(0.0, 0.9, 1766.0, 1760.0, 0.4, 0.001, 0.2)
+	s.tone(0.0, 0.2, 240.0, 90.0, 0.9, 0.001, 0.05)
+	s.noise(0.0, 0.05, 4500.0, 2500.0, 0.8, 1.0, 0.001, 0.012)
+	s.reverb(0.3, 0.8)
+	return s
+
+
+func guard_break() -> Synth:
+	var s := Synth.new(0.7)
+	s.tone(0.0, 0.5, 330.0, 240.0, 0.6, 0.001, 0.12, METAL)
+	s.tone(0.0, 0.5, 130.0, 48.0, 1.3, 0.001, 0.12)
+	for i in 5:
+		s.noise(0.02 + i * 0.035, 0.08, 2400.0 - i * 250.0, 700.0, 1.2, 0.8 - i * 0.1, 0.001, 0.02)
+	return s
+
+
+# --- Oyuncu
+
+func step_earth_1() -> Synth: return _step(1, 900.0, 0.05)
+func step_earth_2() -> Synth: return _step(2, 760.0, 0.06)
+func step_earth_3() -> Synth: return _step(3, 1050.0, 0.045)
+func step_stone_1() -> Synth: return _step(4, 2100.0, 0.02)
+func step_stone_2() -> Synth: return _step(5, 1800.0, 0.024)
+func step_stone_3() -> Synth: return _step(6, 2400.0, 0.018)
+
+
+func _step(random_seed: int, frequency: float, decay: float) -> Synth:
+	var s := Synth.new(0.16, false, random_seed)
+	s.noise(0.0, 0.14, frequency, frequency * 0.5, 0.9, 1.0, 0.003, decay)
+	s.tone(0.0, 0.08, 120.0, 70.0, 0.5, 0.002, 0.02)
+	s.noise(0.045, 0.1, frequency * 1.4, frequency, 1.2, 0.4, 0.004, decay * 0.7)
+	return s
+
+
+func jump() -> Synth:
+	var s := Synth.new(0.22)
+	s.noise(0.0, 0.2, 500.0, 1100.0, 1.2, 1.0, 0.03, 0.05)
+	return s
+
+
+func land() -> Synth:
+	var s := Synth.new(0.24)
+	s.tone(0.0, 0.16, 130.0, 55.0, 1.0, 0.001, 0.04)
+	s.noise(0.0, 0.2, 900.0, 350.0, 0.8, 1.0, 0.002, 0.04)
+	return s
+
+
+func roll() -> Synth:
+	var s := Synth.new(0.45)
+	s.noise(0.0, 0.42, 450.0, 900.0, 1.0, 1.0, 0.1, 0.1)
+	for at: float in [0.06, 0.17, 0.27]:
+		s.noise(at, 0.1, 1300.0, 600.0, 1.2, 0.6, 0.004, 0.025)
+	return s
+
+
+func drink() -> Synth:
+	var s := Synth.new(0.62)
+	for i in 3:
+		s.tone(i * 0.17, 0.13, 170.0 + i * 25.0, 420.0 + i * 40.0, 1.0, 0.02, 0.05, [[1.0, 1.0], [2.0, 0.3]])
+		s.noise(i * 0.17, 0.1, 700.0, 1200.0, 3.0, 0.3, 0.01, 0.03)
+	return s
+
+
+func hurt() -> Synth:
+	var s := Synth.new(0.36)
+	s.voice(0.0, 0.32, [175.0, 160.0, 110.0],
+			[[[750.0, 520.0], 5.0, 1.0], [[1250.0, 950.0], 6.0, 0.6], [[2500.0], 6.0, 0.2]],
+			1.0, 0.012, 0.18, 0.06, 0.2)
+	return s
+
+
+## Ağır saldırı şarj olurken yükselen uğultu.
+func charge() -> Synth:
+	var s := Synth.new(0.75)
+	s.voice(0.0, 0.72, [110.0, 147.0, 220.0], [[[400.0, 900.0, 1760.0], 8.0, 1.0]], 1.0, 0.3, 0.08, 0.01, 0.2)
+	return s
+
+
+func player_death() -> Synth:
+	var s := Synth.new(3.2)
+	s.drum(0.0, 0.7, 52.0, 0.5)
+	s.drum(0.55, 0.45, 52.0, 0.5)
+	s.voice(0.1, 2.9, [73.4, 73.4, 69.3, 55.0],
+			[[[420.0, 300.0], 5.0, 1.0], [[1180.0, 880.0, 590.0], 16.0, 1.0]], 1.8, 0.5, 1.6, 0.01, 0.08)
+	s.reverb(0.5, 2.0)
+	return s
+
+
+# --- Düşmanlar
+
+func golge_alert() -> Synth:
+	var s := Synth.new(0.9)
+	s.voice(0.0, 0.85, [82.0, 105.0, 74.0], [[[380.0, 620.0, 340.0], 5.0, 1.0], [[1000.0, 800.0], 6.0, 0.4]],
+			1.0, 0.12, 0.4, 0.12, 0.5)
+	return s
+
+
+func golge_windup() -> Synth:
+	var s := Synth.new(0.4)
+	s.voice(0.0, 0.38, [70.0, 95.0], [[[350.0, 600.0], 4.0, 1.0]], 1.0, 0.08, 0.1, 0.12, 0.7)
+	return s
+
+
+func golge_death() -> Synth:
+	var s := Synth.new(1.1)
+	s.voice(0.0, 0.7, [120.0, 90.0, 50.0], [[[600.0, 320.0], 4.0, 1.0], [[1200.0, 700.0], 6.0, 0.4]],
+			1.0, 0.02, 0.5, 0.15, 0.5)
+	s.noise(0.15, 0.95, 700.0, 3200.0, 1.6, 0.12, 0.25, 0.25) # Dağılan gölge
+	return s
+
+
+func okcu_alert() -> Synth:
+	var s := Synth.new(0.6)
+	for i in 3:
+		s.voice(i * 0.15, 0.16, [210.0 + i * 25.0, 150.0], [[[900.0, 1300.0], 6.0, 1.0], [[2300.0], 6.0, 0.4]],
+				1.0, 0.01, 0.07, 0.2, 0.3)
+	return s
+
+
+func kurt_alert() -> Synth:
+	var s := Synth.new(0.95)
+	_growl(s, 0.0, 0.6)
+	s.voice(0.55, 0.22, [190.0, 320.0, 160.0], [[[700.0, 1200.0, 600.0], 3.0, 1.0], [[2100.0], 4.0, 0.4]],
+			1.8, 0.01, 0.1, 0.2, 0.4)
+	return s
+
+
+func kurt_windup() -> Synth:
+	var s := Synth.new(0.45)
+	_growl(s, 0.0, 0.42)
+	return s
+
+
+func kurt_death() -> Synth:
+	var s := Synth.new(0.7)
+	s.voice(0.0, 0.6, [420.0, 640.0, 360.0, 220.0], [[[900.0, 1300.0, 700.0], 4.0, 1.0], [[2400.0], 5.0, 0.3]],
+			1.0, 0.015, 0.3, 0.05, 0.15)
+	return s
+
+
+func _growl(s: Synth, at: float, duration: float) -> void:
+	s.voice(at, duration, [52.0, 66.0, 58.0], [[[420.0, 560.0], 2.5, 1.0], [[1500.0], 3.0, 0.5]],
+			1.0, 0.08, 0.12, 0.35, 0.9)
+
+
+# --- Albastı
+
+func albasti_scream() -> Synth:
+	var s := Synth.new(2.6)
+	for detune: float in [1.0, 1.06, 1.49]:
+		s.voice(0.0, 1.7, [310.0 * detune, 720.0 * detune, 820.0 * detune, 690.0 * detune, 280.0 * detune],
+				[[[800.0, 1400.0, 1500.0, 900.0], 3.0, 1.0], [[2600.0, 3100.0], 5.0, 0.8]],
+				0.6, 0.12, 0.7, 0.07, 0.35)
+	s.drum(0.0, 0.25, 42.0, 0.6)
+	s.reverb(0.6, 2.0)
+	return s
+
+
+func albasti_windup() -> Synth:
+	var s := Synth.new(0.5)
+	s.voice(0.0, 0.46, [260.0, 390.0], [[[900.0, 1700.0], 4.0, 1.0], [[2900.0], 6.0, 0.5]],
+			1.0, 0.2, 0.08, 0.12, 0.9)
+	return s
+
+
+func albasti_rise() -> Synth:
+	var s := Synth.new(0.9)
+	s.noise(0.0, 0.85, 250.0, 2200.0, 2.0, 0.6, 0.4, 0.2)
+	s.voice(0.0, 0.8, [180.0, 520.0], [[[700.0, 1800.0], 5.0, 1.0]], 1.0, 0.3, 0.2, 0.06, 0.6)
+	return s
+
+
+func albasti_slam() -> Synth:
+	var s := Synth.new(1.3)
+	s.drum(0.0, 1.4, 40.0, 0.32)
+	s.noise(0.0, 0.7, 1300.0, 180.0, 0.7, 1.6, 0.001, 0.14)
+	for i in 7:
+		s.noise(0.08 + i * 0.06 + s.rng.randf() * 0.03, 0.08, 1500.0, 700.0, 2.0, 0.5 - i * 0.05, 0.001, 0.02)
+	s.squash(2.0)
+	s.reverb(0.35, 1.2)
+	return s
+
+
+func albasti_vanish() -> Synth:
+	var s := Synth.new(0.6)
+	s.noise(0.0, 0.28, 600.0, 3600.0, 3.0, 1.0, 0.2, 0.05)
+	s.noise(0.25, 0.3, 3600.0, 500.0, 3.0, 1.0, 0.02, 0.1)
+	return s
+
+
+func albasti_summon() -> Synth:
+	var s := Synth.new(1.6)
+	for i in 3:
+		var ratio := 1.0 + i * 0.5
+		s.voice(i * 0.2, 1.0, [147.0 * ratio, 139.0 * ratio],
+				[[[500.0, 1100.0, 600.0], 8.0, 1.0], [[2300.0], 8.0, 0.4]], 0.7, 0.25, 0.4, 0.04, 0.7)
+	s.reverb(0.6, 1.6)
+	return s
+
+
+func albasti_death() -> Synth:
+	var s := Synth.new(3.6)
+	for detune: float in [1.0, 1.335]:
+		s.voice(0.0, 2.6, [780.0 * detune, 640.0 * detune, 400.0 * detune, 150.0 * detune, 70.0 * detune],
+				[[[1500.0, 1000.0, 500.0], 3.0, 1.0], [[3000.0, 1800.0], 5.0, 0.6]], 0.7, 0.03, 1.4, 0.08, 0.4)
+	s.noise(0.6, 2.4, 500.0, 4200.0, 1.5, 0.15, 0.8, 0.6)
+	s.drum(0.0, 0.3, 42.0, 0.6)
+	s.reverb(0.6, 2.4)
+	return s
+
+
+func klon_vanish() -> Synth:
+	var s := Synth.new(0.5)
+	s.noise(0.0, 0.45, 900.0, 3800.0, 2.5, 1.0, 0.03, 0.12)
+	return s
+
+
+# --- Dünya
+
+func kut() -> Synth:
+	var s := Synth.new(0.5)
+	s.tone(0.0, 0.4, 587.3, 587.3, 0.7, 0.01, 0.1, [[1.0, 1.0], [2.0, 0.3]])
+	s.tone(0.07, 0.4, 880.0, 880.0, 1.0, 0.01, 0.12, [[1.0, 1.0], [2.0, 0.3]])
+	return s
+
+
+func kut_recover() -> Synth:
+	var s := Synth.new(1.6)
+	var notes: Array[float] = [293.7, 440.0, 587.3, 880.0]
+	for i in notes.size():
+		s.tone(i * 0.09, 1.0, notes[i], notes[i], 0.6, 0.015, 0.3, [[1.0, 1.0], [2.0, 0.35], [3.0, 0.15]])
+	s.noise(0.0, 0.7, 800.0, 4000.0, 2.0, 0.1, 0.3, 0.15)
+	s.reverb(0.4, 1.2)
+	return s
+
+
+## Kopuzun tellerine ağır ağır dokunuş, altında alçak bir hömey.
+func rest() -> Synth:
+	var s := Synth.new(3.6)
+	for note: Array in [[0.0, 73.4], [0.16, 110.0], [0.32, 146.8], [0.48, 174.6], [0.72, 220.0]]:
+		s.pluck(note[0], note[1], 0.8, 2.8, 0.45, 0.998)
+	s.voice(0.2, 3.0, [73.4], [[[320.0], 4.0, 0.6], [[590.0, 880.0, 660.0], 18.0, 0.9]], 0.4, 0.9, 1.4, 0.004, 0.04)
+	s.reverb(0.4, 1.8)
+	return s
+
+
+func level_up() -> Synth:
+	var s := Synth.new(1.8)
+	for note: Array in [[0.0, 146.8], [0.1, 220.0], [0.2, 293.7], [0.3, 440.0]]:
+		s.pluck(note[0], note[1], 0.8, 1.4, 0.7, 0.997)
+	s.drum(0.0, 0.8, 60.0, 0.25)
+	s.rattle(0.3, 0.8, 0.5)
+	s.reverb(0.35, 1.2)
+	return s
+
+
+func asena() -> Synth:
+	var s := Synth.new(2.4)
+	s.voice(0.0, 2.0, [220.0, 392.0, 440.0, 432.0, 330.0], [[[500.0, 760.0, 800.0, 560.0], 4.0, 1.0]],
+			1.0, 0.35, 0.9, 0.004, 0.06)
+	s.reverb(0.9, 2.2)
+	return s
+
+
+func gate() -> Synth:
+	var s := Synth.new(1.2)
+	var at := 0.0
+	while at < 0.9:
+		s.noise(at, 0.07, s.rng.randf_range(250.0, 600.0), 250.0, 2.0, s.rng.randf_range(0.5, 1.0), 0.002, 0.03)
+		at += s.rng.randf_range(0.02, 0.05)
+	s.drum(0.92, 1.0, 55.0, 0.08)
+	return s
+
+
+func arena_door() -> Synth:
+	var s := Synth.new(1.4)
+	s.noise(0.0, 1.1, 180.0, 900.0, 1.5, 1.0, 0.5, 0.2)
+	s.drum(0.05, 1.0, 48.0, 0.35)
+	s.reverb(0.4, 1.4)
+	return s
+
+
+func title() -> Synth:
+	var s := Synth.new(3.2)
+	s.drum(0.0, 0.8, 50.0, 0.45)
+	s.rattle(0.0, 0.4, 0.4)
+	for note: Array in [[0.25, 146.8], [0.5, 174.6], [0.75, 110.0]]:
+		s.pluck(note[0], note[1], 0.7, 2.3, 0.5, 0.998)
+	s.reverb(0.5, 1.8)
+	return s
+
+
+func victory() -> Synth:
+	var s := Synth.new(5.5)
+	for at: float in [0.0, 0.3, 0.6, 1.2]:
+		s.drum(at, 0.9, 52.0, 0.4)
+	s.rattle(1.2, 0.8, 0.8)
+	for note: Array in [
+		[1.2, 146.8], [1.25, 220.0], [1.5, 261.6], [1.8, 293.7], [2.4, 220.0], [2.45, 146.8], [2.5, 73.4],
+	]:
+		s.pluck(note[0], note[1], 0.7, 2.6, 0.6, 0.998)
+	s.voice(1.2, 4.0, [73.4], [[[330.0], 4.0, 0.7], [[587.0, 880.0, 734.0, 587.0], 18.0, 1.1]],
+			0.7, 0.6, 2.0, 0.004, 0.04)
+	s.reverb(0.45, 2.0)
+	return s
+
+
+# --- Menü
+
+func ui_move() -> Synth:
+	var s := Synth.new(0.12)
+	s.pluck(0.0, 293.7, 1.0, 0.12, 0.5, 0.96)
+	return s
+
+
+func ui_select() -> Synth:
+	var s := Synth.new(0.4)
+	s.pluck(0.0, 146.8, 0.8, 0.4, 0.6, 0.985)
+	s.pluck(0.03, 220.0, 0.8, 0.36, 0.6, 0.985)
+	return s

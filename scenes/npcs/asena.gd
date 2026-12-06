@@ -34,6 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is not Player:
 		return
 	_player = body
+	AudioManager.play_at(&"asena", global_position)
 	appear()
 
 

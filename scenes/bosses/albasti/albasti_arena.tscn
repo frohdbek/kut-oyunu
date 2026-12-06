@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/albasti/albasti.tscn" id="4"]
 
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/albasti.wav" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/albasti_ofke.wav" id="rage"]
 
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
@@ -25,6 +27,8 @@ shader = ExtResource("3")
 script = ExtResource("1")
 boss_id = "albasti"
 victory_text = "ALBASTI YENİLDİ"
+music = ExtResource("music")
+rage_music = ExtResource("rage")
 
 [node name="Braziers" type="Node2D" parent="."]
 

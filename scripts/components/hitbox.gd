@@ -32,6 +32,7 @@ func start(new_attack: AttackData, facing: int) -> void:
 	_rect.size = attack.size
 	position = Vector2(attack.offset.x * facing, attack.offset.y)
 	_set_phase(Phase.WINDUP)
+	AudioManager.play_at(attack.windup_sound, global_position)
 
 
 func cancel() -> void:
@@ -53,6 +54,7 @@ func advance(delta: float, hold_windup := false) -> void:
 		Phase.WINDUP:
 			if is_windup_done() and not hold_windup:
 				_set_phase(Phase.ACTIVE)
+				AudioManager.play_at(attack.swing_sound, global_position)
 		Phase.ACTIVE:
 			if attack.projectile == null:
 				_hit_overlapping()

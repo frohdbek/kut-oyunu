@@ -16,3 +16,5 @@ offset = Vector2(25, -24)
 animation = "slash_1"
 hit_stop_frames = 3
 shake = 3.0
+windup_sound = &"golge_windup"
+swing_sound = &"swing_heavy"

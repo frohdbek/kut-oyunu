@@ -9,6 +9,7 @@ func enter() -> void:
 	_elapsed = 0.0
 	_moved = false
 	boss.is_intangible = true
+	AudioManager.play_at(&"albasti_vanish", boss.global_position)
 
 
 func exit() -> void:

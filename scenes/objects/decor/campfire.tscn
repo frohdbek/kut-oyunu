@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/campfire_frames.tres" id="frames"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/ates.wav" id="fire"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
@@ -25,6 +26,13 @@ animation = &"Idle"
 centered = false
 offset = Vector2(-20, -34)
 script = ExtResource("prop")
+
+[node name="Crackle" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -8)
+stream = ExtResource("fire")
+autoplay = true
+max_distance = 200.0
+bus = &"Ambience"
 
 [node name="Embers" type="CPUParticles2D" parent="."]
 position = Vector2(0, -8)

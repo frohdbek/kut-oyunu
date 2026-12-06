@@ -18,3 +18,6 @@ animation = "thrust"
 slash_arc = false
 hit_stop_frames = 4
 shake = 3.5
+windup_sound = &"golge_windup"
+swing_sound = &"swing_thrust"
+hit_sound = &"hit_heavy"

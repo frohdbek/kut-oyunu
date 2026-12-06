@@ -83,6 +83,7 @@ func die() -> void:
 	health.take_damage(health.current)
 	_show_health_bar(false)
 	state_machine.transition_to(&"Dead")
+	AudioManager.play_at(stats.death_sound, global_position)
 	died.emit(self)
 
 
@@ -123,6 +124,7 @@ func start_retreat_cooldown() -> void:
 
 ## Hedefi fark edince çağrılır; sürüsünü de uyandırır.
 func notice_target() -> void:
+	AudioManager.play_at(stats.alert_sound, global_position)
 	state_machine.transition_to(&"Chase")
 	for other: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		if (

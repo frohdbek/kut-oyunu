@@ -56,7 +56,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 
 ### Menüler ve Kayıt
 - **Ana menü:** Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Çıkış
-- **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır
+- **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır. Müzik ve ses gürlüğü buradan ayarlanır
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
 
@@ -147,7 +147,13 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 ## 9. Ses
 - Kopuz, kam davulu, gırtlak şarkısı (hömey) tınıları
 - Bölgelerde sessizliğe yakın ortam sesi; boss savaşlarında müzik
-- Geçici olarak ses dosyası yoksa ses çağrıları boş bırakılabilir, ama sistem kurulmalı
+- **Üretim:** Sesler de çizimler gibi kodla üretilir (`tools/audio/`): `synth.gd` (tel, davul, hömey, gürültü), `sfx.gd`, `ambience.gd`, `music.gd`. Çalıştırma: `godot --headless --path . -s res://tools/audio/build_audio.gd` (yalnızca bazıları için sona `-- parry albasti`), ardından `--import`. Kaydedilmiş gerçek ses aynı adla üstüne konabilir; o zaman adını `PEAKS` listesinden çıkar
+- **Gürlük dengesi** her betiğin `PEAKS` tablosunda (dB). Müzik vuruş seslerini örtmemeli
+- **Çalma:** `AudioManager.play_at(&"ad", konum)` dünyadaki, `play(&"ad")` konumsuz sesler. `<ad>_1, _2...` dosyaları çeşittir, rastgele seçilir. Dosyası olmayan ses sessizce atlanır
+- **Saldırı sesleri** `AttackData` içinde (`windup_sound`, `swing_sound`, `hit_sound`), fark etme ve ölüm sesleri `EnemyStats` içinde. Blok ve parry sesini `GameFeel.play_hit` çalar
+- **Ortam:** Bölümün `ambience`, `deep_ambience`, `deep_y` değerleri; yeraltında dünya sesleri yankılanır ve adımlar taşa döner
+- **Boss müziği:** `BossArena.music` savaşla başlar, ölünce veya zaferde susar. `rage_music` aynı uzunlukta ikinci katmandır, boss `arena.set_rage(true)` ile açar (Albastı faz 2)
+- **Kanallar:** Music, Sound (altında Ambience ve World). Gürlük duraklatma menüsünden ayarlanır, `user://settings.cfg` içinde durur
 
 ## 10. Kontroller
 
@@ -163,7 +169,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Şifa (kımız) | R | RB |
 | Etkileşim | E | Yukarı ok |
 | Duraklat | Esc | Start |
-| Menü: seç / onayla / geri | W-S / Enter / Esc | Yön / A / B |
+| Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
 
 Tüm tuşlar Godot **Input Map** üzerinden tanımlansın (sabit tuş kodu yok).
 
@@ -185,7 +191,8 @@ res://
 │   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager
 ├── tools/
 │   ├── sprites/        # Karakter çizim betikleri
-│   └── environment/    # Karo, çevre nesnesi ve arka plan betikleri
+│   ├── environment/    # Karo, çevre nesnesi ve arka plan betikleri
+│   └── audio/          # Ses ve müzik üretim betikleri
 ├── assets/
 │   ├── sprites/
 │   ├── tiles/
@@ -236,5 +243,5 @@ res://
   - [x] Kara Kurt, Abası Okçu, Kalkanlı Gölge
   - [x] Albastı ve gölge klonları
   - [x] Çevre: zemin, çadırlar, kutsal ağaç, Asena
-- [ ] Ses ve müzik
+- [x] Ses ve müzik
 - [ ] Bölge 2 ve sonrası

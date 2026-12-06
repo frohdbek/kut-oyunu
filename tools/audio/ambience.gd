@@ -1,0 +1,83 @@
+extends RefCounted
+## Döngülü ortam sesleri. Sessizliğe yakın: rüzgâr, ateş, uzak sesler.
+
+const Synth := preload("res://tools/audio/synth.gd")
+const PEAKS := {bozkir = -20.0, kurgan = -20.0, ates = -20.0}
+
+
+func build(id: String) -> Synth:
+	var synth: Synth = call(id)
+	synth.finish(PEAKS[id])
+	return synth
+
+
+## Gece bozkırı: dalga dalga rüzgâr, cırcır böcekleri, uzakta bir uluma.
+func bozkir() -> Synth:
+	var s := Synth.new(32.0, true, 11)
+	_wind(s, 260.0, 190.0, 0.9, 1.0)
+	_wind(s, 900.0, 500.0, 4.0, 0.35)
+	for at: float in [3.1, 4.0, 4.9, 15.2, 16.1, 25.6, 26.5, 27.4]:
+		for i in 3:
+			s.tone(at + i * 0.05, 0.04, 3900.0, 3850.0, 0.012, 0.01, 0.02)
+	s.voice(20.0, 3.2, [240.0, 400.0, 420.0, 415.0, 300.0], [[[480.0, 760.0, 560.0], 4.0, 1.0]],
+			0.05, 0.6, 1.5, 0.004, 0.05)
+	s.reverb(0.5, 2.5)
+	return s
+
+
+## Kurgan: yerin altından gelen uğultu, damlayan su.
+func kurgan() -> Synth:
+	var s := Synth.new(28.0, true, 12)
+	_wind(s, 110.0, 40.0, 1.5, 1.0)
+	# [döngüdeki tam dalga sayısı, genlik]: tam sayı olduğu için ek yerinde dalga kopmaz.
+	for partial: Array in [[1456, 0.05], [1463, 0.05], [2184, 0.02]]:
+		var layer := PackedFloat32Array()
+		layer.resize(s.samples.size())
+		for i in layer.size():
+			layer[i] = sin(TAU * fposmod(float(partial[0]) * i / layer.size(), 1.0)) * float(partial[1])
+		s.mix(layer, 0.0)
+	for at: float in [2.3, 7.9, 8.4, 13.6, 19.2, 24.7]:
+		var pitch := s.rng.randf_range(900.0, 1500.0)
+		s.tone(at, 0.12, pitch * 0.8, pitch * 1.5, 0.07, 0.002, 0.03)
+	s.reverb(0.8, 3.0)
+	return s
+
+
+func ates() -> Synth:
+	var s := Synth.new(7.0, true, 13)
+	_wind(s, 380.0, 120.0, 0.7, 0.5)
+	for i in 90:
+		var force := pow(s.rng.randf(), 3.0)
+		s.noise(s.rng.randf() * 7.0, 0.03, s.rng.randf_range(1200.0, 4200.0), 1500.0, 1.5,
+				0.25 + force, 0.001, 0.005)
+	return s
+
+
+## Esintisi döngü boyunca tam sayıda dalgalanan gürültü. Süzgeç bir saniye önceden çalışmaya başlar,
+## böylece ek yerinde de oturmuş olur.
+func _wind(s: Synth, center: float, swing: float, q: float, level: float) -> void:
+	var size := s.samples.size()
+	var source := PackedFloat32Array()
+	source.resize(size)
+	for i in size:
+		source[i] = s.rng.randf_range(-1.0, 1.0)
+	var shift := s.rng.randf() * TAU
+	var low := 0.0
+	var band := 0.0
+	var k := 1.0 / q
+	var g := 0.0
+	var gust := 0.0
+	var layer := PackedFloat32Array()
+	layer.resize(size)
+	for i in range(-Synth.RATE, size):
+		if i % 32 == 0:
+			var angle := TAU * i / size
+			gust = 0.5 + 0.25 * sin(angle * 2.0 + shift) + 0.15 * sin(angle * 5.0) + 0.1 * sin(angle * 9.0 + shift)
+			g = tan(PI * (center + swing * (gust - 0.5) * 1.6) / Synth.RATE)
+		var high := (source[posmod(i, size)] - low - (g + k) * band) / (1.0 + g * (g + k))
+		var v := g * high + band
+		band = v + g * high
+		low += 2.0 * g * v
+		if i >= 0:
+			layer[i] = v * k * level * (0.25 + gust)
+	s.mix(layer, 0.0)

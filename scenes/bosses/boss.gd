@@ -7,6 +7,7 @@ var is_intangible := false ## Işınlanma ve faz geçişi sırasında vurulamaz
 
 
 func wake() -> void:
+	AudioManager.play_at(stats.alert_sound, global_position)
 	state_machine.transition_to(&"Chase")
 
 
