@@ -209,6 +209,7 @@ res://
 - Kayıt sistemi JSON ile `user://` klasörüne
 - Her çalışan özellikten sonra git commit at
 - Testler `tests/` klasöründe; değişiklikten sonra çalıştır: `godot --headless --fixed-fps 60 --path . -s res://tests/test_<ad>.gd`
+- **Paketleme (Windows):** `godot --headless --path . --export-pack Windows build/KUT/KUT.pck`, yanına Godot programının kopyası `KUT.exe` adıyla konur; ikisi aynı klasörde durmalı. `build/` git'e girmez. Yayın için dışa aktarma şablonları kurulup `--export-release Windows` kullanılmalı
 - Yeni bosslar `Boss` sınıfından türesin ve bir `BossArena` sahnesine konsun (`scenes/bosses/`)
 
 ## 12. Yol Haritası
