@@ -19,6 +19,8 @@ var checkpoint_tree := ""
 var dropped_amount := 0
 var dropped_level := ""
 var dropped_position := Vector2.ZERO
+## Dünyadaki kalıcı değişiklikler: açılan kapılar, ileride yenilen bosslar.
+var flags: Dictionary[String, bool] = {}
 
 
 func new_game() -> void:
@@ -64,6 +66,14 @@ func set_checkpoint(level: String, tree_id: String) -> void:
 	checkpoint_tree = tree_id
 
 
+func set_flag(flag: String) -> void:
+	flags[flag] = true
+
+
+func has_flag(flag: String) -> bool:
+	return flags.has(flag)
+
+
 func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
@@ -74,6 +84,7 @@ func to_dict() -> Dictionary:
 		"dropped_level": dropped_level,
 		"dropped_x": dropped_position.x,
 		"dropped_y": dropped_position.y,
+		"flags": flags.keys(),
 	}
 
 
@@ -86,5 +97,8 @@ func from_dict(data: Dictionary) -> void:
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
 	dropped_amount = int(data.get("dropped_amount", 0))
 	dropped_level = str(data.get("dropped_level", ""))
+	flags.clear()
+	for flag in data.get("flags", []):
+		set_flag(str(flag))
 	dropped_position = Vector2(float(data.get("dropped_x", 0.0)), float(data.get("dropped_y", 0.0)))
 	kut_changed.emit(kut)
