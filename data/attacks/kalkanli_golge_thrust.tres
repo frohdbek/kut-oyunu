@@ -14,5 +14,7 @@ block_stamina_cost = 30.0
 lunge_speed = 90.0
 size = Vector2(42, 24)
 offset = Vector2(28, -24)
+animation = "thrust"
+slash_arc = false
 hit_stop_frames = 4
 shake = 3.5

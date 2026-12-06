@@ -49,7 +49,7 @@ func flash() -> void:
 func show_attack(hitbox: Hitbox) -> void:
 	_telegraph = hitbox.progress() if hitbox.phase == Hitbox.Phase.WINDUP else 0.0
 	var slash: AttackData = null
-	if hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.attack.projectile == null:
+	if hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.attack.slash_arc and hitbox.attack.projectile == null:
 		slash = hitbox.attack
 	if slash != _slash:
 		_slash = slash

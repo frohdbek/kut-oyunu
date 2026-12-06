@@ -33,6 +33,7 @@ shape = SubResource("body")
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("visual")
 slash_color = Color(0.75, 0.16, 0.18, 0.8)
+random_phase = true
 telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Visual"]

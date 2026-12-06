@@ -4,6 +4,7 @@ extends SceneTree
 
 const PLAYER := "res://scenes/player/player.tscn"
 const KARA_GOLGE := "res://scenes/enemies/kara_golge/kara_golge.tscn"
+const ENEMIES := ["kara_golge", "kalkanli_golge", "abasi_okcu", "kara_kurt"]
 const LEVEL := "res://scenes/levels/test_level.tscn"
 const PHASES := ["_windup", "_active", "_recovery"]
 
@@ -28,9 +29,10 @@ func _run() -> void:
 	attacks.append(player.weapon.heavy_attack)
 	_check_coverage("alp", player, attacks, ["LightAttack", "HeavyAttack"])
 	player.free()
-	var enemy: Node = load(KARA_GOLGE).instantiate()
-	_check_coverage("kara_golge", enemy, enemy.stats.combo, ["Attack"])
-	enemy.free()
+	for id: String in ENEMIES:
+		var enemy: Node = load("res://scenes/enemies/%s/%s.tscn" % [id, id]).instantiate()
+		_check_coverage(id, enemy, enemy.stats.combo, ["Attack"])
+		enemy.free()
 
 	_level = load(LEVEL).instantiate()
 	root.add_child(_level)

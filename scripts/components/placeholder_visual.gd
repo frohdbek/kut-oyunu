@@ -1,6 +1,6 @@
 class_name PlaceholderVisual
 extends CharacterVisual
-## Sprite'ı henüz çizilmemiş karakterler: dikdörtgen gövde, dönen silah, varsa kalkan.
+## Sprite'ı henüz çizilmemiş karakterler: dikdörtgen gövde ve dönen silah.
 ## Sprite gelince düğüm SpriteVisual ile değiştirilir.
 
 @export_range(-180, 180, 1, "radians_as_degrees") var rest_angle := deg_to_rad(125)
@@ -8,13 +8,6 @@ extends CharacterVisual
 @export_range(-180, 180, 1, "radians_as_degrees") var swing_angle := deg_to_rad(110)
 
 @onready var weapon: Node2D = $Weapon
-@onready var shield: CanvasItem = get_node_or_null(^"Shield")
-
-
-func play(animation: StringName) -> void:
-	super(animation)
-	if shield != null:
-		shield.visible = animation not in [&"Hurt", &"Stunned", &"Dead"]
 
 
 func show_attack(hitbox: Hitbox) -> void:

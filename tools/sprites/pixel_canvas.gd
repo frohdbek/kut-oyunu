@@ -14,18 +14,28 @@ var image := Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
 
 ## İki ucu yuvarlak uzuv. Ton, yüzeyin ışığa bakışına göre seçilir.
 func capsule(from: Vector2, to: Vector2, from_radius: float, to_radius: float, ramp: Array[Color]) -> void:
-	var a := from + ORIGIN
-	var b := to + ORIGIN
-	var reach := Vector2.ONE * (maxf(from_radius, to_radius) + 1.0)
-	var axis := b - a
+	merged([[from, to, from_radius, to_radius]], ramp, ramp[0])
+
+
+## Birden çok kapsülü aralarında çizgi olmadan tek yüzey gibi boyar (hayvan gövdesi).
+## capsules: [başlangıç, bitiş, başlangıç yarıçapı, bitiş yarıçapı] dizileri.
+func merged(capsules: Array, ramp: Array[Color], edge: Color) -> void:
 	var mask: Dictionary[Vector2i, Color] = {}
-	for pixel in _pixels_between(a.min(b) - reach, a.max(b) + reach):
-		var center := Vector2(pixel) + Vector2(0.5, 0.5)
-		var t := clampf((center - a).dot(axis) / maxf(axis.length_squared(), 0.001), 0.0, 1.0)
-		var normal := (center - a - axis * t) / lerpf(from_radius, to_radius, t)
-		if normal.length() <= 1.0:
-			mask[pixel] = _tone(ramp, normal.dot(LIGHT))
-	paint(mask, ramp[0])
+	var nearest: Dictionary[Vector2i, float] = {}
+	for part: Array in capsules:
+		var a: Vector2 = part[0] + ORIGIN
+		var b: Vector2 = part[1] + ORIGIN
+		var reach := Vector2.ONE * (maxf(part[2], part[3]) + 1.0)
+		var axis := b - a
+		for pixel in _pixels_between(a.min(b) - reach, a.max(b) + reach):
+			var center := Vector2(pixel) + Vector2(0.5, 0.5)
+			var t := clampf((center - a).dot(axis) / maxf(axis.length_squared(), 0.001), 0.0, 1.0)
+			var normal := (center - a - axis * t) / lerpf(part[2], part[3], t)
+			var distance := normal.length()
+			if distance <= 1.0 and distance < nearest.get(pixel, INF):
+				nearest[pixel] = distance
+				mask[pixel] = _tone(ramp, normal.dot(LIGHT))
+	paint(mask, edge)
 
 
 func ellipse(center: Vector2, radius: Vector2, ramp: Array[Color]) -> void:

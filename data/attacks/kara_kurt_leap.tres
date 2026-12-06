@@ -15,5 +15,7 @@ lunge_speed = 190.0
 leap_speed = 200.0
 size = Vector2(28, 22)
 offset = Vector2(12, -13)
+animation = "leap"
+slash_arc = false
 hit_stop_frames = 3
 shake = 2.5

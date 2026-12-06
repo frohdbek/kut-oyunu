@@ -102,8 +102,8 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 |---|---|
 | **Kara Gölge** (kutu çalınmış savaşçı) | Yavaş, iki vuruşluk kombo, temel düşman |
 | **Kara Kurt** | Hızlı, sıçrayarak saldırır, sürü halinde |
-| **Abası Okçu** | Uzaktan ok atar, yaklaşınca geri kaçar |
-| **Kalkanlı Gölge** | Önden saldırıya bağışık, arkadan vurulmalı veya parry |
+| **Abası Okçu** (boynuzlu kukuleta, tek göz) | Uzaktan ok atar, yaklaşınca geri kaçar |
+| **Kalkanlı Gölge** (yüz maskeli miğfer, mızrak) | Önden saldırıya bağışık, arkadan vurulmalı veya parry |
 
 Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegraph)** olmalı.
 
@@ -134,6 +134,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar); `kurt.gd` (dört ayaklı, Asena için de kullanılacak)
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon
 - **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`
 - **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
@@ -224,7 +225,7 @@ res://
 ### Aşama 5 — Genişleme
 - [ ] Gerçek pixel art sprite ve animasyonlar
   - [x] Alp (oyuncu), Kara Gölge
-  - [ ] Kara Kurt, Abası Okçu, Kalkanlı Gölge
+  - [x] Kara Kurt, Abası Okçu, Kalkanlı Gölge
   - [ ] Albastı ve gölge klonları
   - [ ] Çevre: zemin, çadırlar, kutsal ağaç, Asena
 - [ ] Ses ve müzik

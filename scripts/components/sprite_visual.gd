@@ -12,6 +12,9 @@ const PHASE_SUFFIXES: Dictionary[Hitbox.Phase, String] = {
 	Hitbox.Phase.RECOVERY: "_recovery",
 }
 
+## Döngüler rastgele kareden başlar ki yan yana düşmanlar aynı adımı atmasın.
+@export var random_phase := false
+
 var _state := &""
 var _is_attacking := false
 var _forward_speed := 0.0
@@ -28,8 +31,7 @@ func play(animation: StringName) -> void:
 	super(animation)
 	_state = animation
 	_is_attacking = false
-	_play_state()
-	sprite.set_frame_and_progress(0, 0.0)
+	_play_state(true)
 
 
 func set_motion(forward_speed: float) -> void:
@@ -50,16 +52,25 @@ func show_attack(hitbox: Hitbox) -> void:
 	sprite.frame = mini(int(hitbox.progress() * count), count - 1)
 
 
-func _play_state() -> void:
+func _play_state(restart := false) -> void:
+	var frames := sprite.sprite_frames
 	var animation := _state
 	var direction := 1.0
 	var moving := StringName(_state + "_move")
-	if absf(_forward_speed) > MOVE_THRESHOLD and sprite.sprite_frames.has_animation(moving):
+	if absf(_forward_speed) > MOVE_THRESHOLD and frames.has_animation(moving):
 		animation = moving
 		direction = signf(_forward_speed)
 	# Saldırı durumlarının kendi animasyonu yoktur; kareyi show_attack seçer.
-	if not sprite.sprite_frames.has_animation(animation):
+	if not frames.has_animation(animation):
 		return
-	if sprite.animation != animation or (not sprite.is_playing() and sprite.sprite_frames.get_animation_loop(animation)) \
-			or sprite.get_playing_speed() * direction < 0.0:
-		sprite.play(animation, direction)
+	var loops := frames.get_animation_loop(animation)
+	if not restart and sprite.animation == animation:
+		var is_finished := not loops and not sprite.is_playing()
+		var same_direction := sprite.get_playing_speed() * direction >= 0.0
+		if is_finished or (sprite.is_playing() and same_direction):
+			return
+	sprite.play(animation, direction)
+	if random_phase and loops:
+		sprite.set_frame_and_progress(randi() % frames.get_frame_count(animation), randf())
+	elif restart:
+		sprite.set_frame_and_progress(0, 0.0)

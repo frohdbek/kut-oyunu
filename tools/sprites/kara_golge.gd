@@ -1,4 +1,4 @@
-extends "res://tools/sprites/rig.gd"
+extends "res://tools/sprites/golge.gd"
 ## Kara Gölge: kutu çalınmış savaşçı. Kambur, yırtık pelerinli; göğsünde kor gibi yanan bir boşluk.
 
 const HEAD := [
@@ -18,12 +18,11 @@ const HEAD := [
 	".mMmMMmMm....",
 	"..mMmMm......",
 ]
-const HEAD_ANCHOR := Vector2(5, 12)
 
 ## Dışı kor, içi karanlık.
 const HOLLOW: Array[Color] = [Palette.EMBER[0], Palette.EMBER[2], Palette.OUTLINE, Palette.EMBER[1]]
 
-var _head_colors := {
+const HEAD_COLORS := {
 	i = Palette.IRON[0], I = Palette.IRON[1], J = Palette.IRON[2], K = Palette.IRON[3],
 	r = Palette.GOLD[0], R = Palette.GOLD[1], m = Palette.IRON[0], M = Palette.IRON[1],
 	d = Palette.OUTLINE, E = Palette.EMBER[2], e = Palette.EMBER[3],
@@ -31,66 +30,12 @@ var _head_colors := {
 
 
 func _init() -> void:
-	rest.merge({
-		hip = Vector2(-2, -18.5), lean = 20.0, head = 4.0, near_foot = Vector2(-7, 0), far_foot = Vector2(5, 0),
-		hand = Vector2(4, 12), far_hand = Vector2(6, 12), blade = 132.0,
-	}, true)
+	super()
+	head_rows = HEAD
+	head_colors = HEAD_COLORS
 
 
-func draw(canvas: Canvas, p: Dictionary) -> void:
-	_cloak(canvas, p)
-	_arm(canvas, p, "far_hand", Vector2(3.5, 2.5))
-	_leg(canvas, p, "far")
-	_leg(canvas, p, "near")
-	_tunic(canvas, p)
-	_torso(canvas, p)
-	canvas.stamp(HEAD, _head_colors, shoulder(p) + Vector2(1.5, -0.5).rotated(deg_to_rad(p.lean)),
-			HEAD_ANCHOR, p.lean * 0.3 + p.head)
-	_arm(canvas, p, "hand", Vector2(-3.0, 2.0))
-
-
-func finish(canvas: Canvas, p: Dictionary) -> void:
-	if p.has("dropped"):
-		_blade(canvas, p.dropped, 88.0)
-
-
-func _cloak(canvas: Canvas, p: Dictionary) -> void:
-	var top := shoulder(p)
-	var sway: float = p.sway
-	var tail: float = minf(p.hip.y + 14.0, -3.0)
-	var points := PackedVector2Array([top + Vector2(2, -1), top + Vector2(-7, 2), p.hip + Vector2(-9 - sway * 0.5, 0)])
-	# Yırtık etek ucu
-	for i in 7:
-		var x: float = p.hip.x - 13.0 - sway + i * 2.4
-		points.append(Vector2(x, tail - (4.0 if i % 2 == 1 else 0.0) - (i % 3)))
-	points.append(p.hip + Vector2(4, 0))
-	canvas.cloth(points, Palette.RAG, 3)
-
-
-func _leg(canvas: Canvas, p: Dictionary, side: String) -> void:
-	var bend := knee(p, side)
-	var foot := ankle(p, side)
-	canvas.capsule(hip_joint(p, side), bend, 3.0, 2.3, Palette.SHADE)
-	canvas.capsule(bend, foot, 2.2, 1.8, Palette.IRON)
-	canvas.capsule(bend, bend, 2.4, 2.4, Palette.IRON)
-	canvas.capsule(foot + Vector2(0, 0.6), toe(p, side, 4.0), 1.9, 1.3, Palette.SHADE)
-
-
-func _tunic(canvas: Canvas, p: Dictionary) -> void:
-	var hip: Vector2 = p.hip
-	var near := knee(p, "near")
-	var far := knee(p, "far")
-	var back: float = minf(minf(near.x, far.x), hip.x - 3.0) - 2.4
-	var front: float = maxf(maxf(near.x, far.x), hip.x + 3.0) + 2.2
-	var hem: float = maxf(near.y, far.y) + 1.0
-	var points := PackedVector2Array([hip + Vector2(-5.0, -3), hip + Vector2(5.5, -3)])
-	for i in 8:
-		var x := lerpf(front, back, i / 7.0)
-		points.append(Vector2(x, hem - (3.5 if i % 2 == 1 else 0.0) + (i % 3) * 0.5))
-	canvas.cloth(points, Palette.SHADE, 2)
-
-
-func _torso(canvas: Canvas, p: Dictionary) -> void:
+func draw_torso(canvas: Canvas, p: Dictionary) -> void:
 	var top := shoulder(p)
 	var down := Vector2.DOWN.rotated(deg_to_rad(p.lean))
 	var across := Vector2.RIGHT.rotated(deg_to_rad(p.lean))
@@ -120,24 +65,8 @@ func _torso(canvas: Canvas, p: Dictionary) -> void:
 	canvas.capsule(top - across * 5.4 + down * 1.2, top - across * 2.2 + down * 0.4, 3.2, 2.8, Palette.IRON)
 
 
-func _arm(canvas: Canvas, p: Dictionary, key: String, offset: Vector2) -> void:
-	var start := shoulder(p) + offset
-	var hand := reach(start, start + p[key], UPPER_ARM + FOREARM)
-	var elbow := joint(start, hand, UPPER_ARM, FOREARM, -1.0)
-	var armed: bool = key == "hand" and not p.get("no_blade", false)
-	if armed:
-		_blade(canvas, hand, p.blade)
-	canvas.capsule(start, elbow, 2.7, 2.1, Palette.SHADE)
-	canvas.capsule(elbow, hand, 2.0, 1.7, Palette.RAG)
-	canvas.capsule(hand, hand, 1.8, 1.8, Palette.ASH)
-	if not armed:
-		for spread: float in [-0.5, 0.2]:
-			var finger := (hand - elbow).normalized().rotated(spread)
-			canvas.line(hand + finger * 1.5, hand + finger * 3.6, Palette.ASH[2])
-
-
 ## Ağzı çentikli, geniş, paslı pala.
-func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
+func draw_weapon(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	var direction := blade_direction(angle)
 	var side := direction.rotated(PI * 0.5)
 	for i in range(0, 97):
@@ -158,8 +87,8 @@ func animations() -> Dictionary:
 	var ready := pose({hip = Vector2(-1, -17.5), lean = 22.0, head = -4.0, near_foot = Vector2(-9, 0), far_foot = Vector2(7, 0),
 			hand = Vector2(2, 11), far_hand = Vector2(9, 8), blade = 118.0})
 	return {
-		Idle = {fps = 4.0, loop = true, frames = _breathe(pose({head = 14.0, lean = 24.0}), 1.0)},
-		Chase = {fps = 5.0, loop = true, frames = _breathe(ready, 0.8)},
+		Idle = {fps = 4.0, loop = true, frames = breathe(pose({head = 14.0, lean = 24.0}), 1.0)},
+		Chase = {fps = 5.0, loop = true, frames = breathe(ready, 0.8)},
 		Chase_move = {fps = 8.0, loop = true, frames = gait(
 				pose({hip = Vector2(-1, -18.0), hand = Vector2(2, 12), far_hand = Vector2(7, 9), sway = 2.0}, ready),
 				8, 10.0, 4.0, 0.56, 0.8, 2.5)},
@@ -198,48 +127,10 @@ func animations() -> Dictionary:
 			pose({hip = Vector2(-4, -17), lean = -8.0, head = -8.0, hand = Vector2(5, 9), far_hand = Vector2(9, 6), blade = 112.0, sway = -3.0}),
 			pose({hip = Vector2(-3, -17), lean = 18.0, head = 12.0}),
 		]},
-		Stunned = {fps = 5.0, loop = true, frames = _stunned()},
-		Dead = {fps = 12.0, loop = false, frames = _dead()},
+		Stunned = {fps = 5.0, loop = true, frames = rocking(
+				pose({hand = Vector2(10, 6), blade = 176.0, grounded = false}, knees()))},
+		Dead = {fps = 12.0, loop = false, frames = [
+			pose({hip = Vector2(-4, -17.5), lean = -14.0, head = -20.0, hand = Vector2(8, 4), far_hand = Vector2(10, 0), blade = 90.0, sway = -4.0, glow = 1.0}),
+			pose({hip = Vector2(-3, -14), lean = 8.0, head = 0.0, hand = Vector2(6, 10), blade = 130.0, glow = 1.0}),
+		] + crumble(pose({no_blade = true, dropped = Vector2(6, -1)}, knees()))},
 	}
-
-
-func _breathe(base: Dictionary, depth: float) -> Array:
-	var frames := []
-	for i in 4:
-		var breath: float = [0.0, 0.5, 1.0, 0.5][i] * depth
-		frames.append(pose({
-			hip = base.hip + Vector2(0, breath * 0.8), lean = base.lean + breath * 3.0,
-			far_hand = base.far_hand + Vector2(0, breath), blade = base.blade + breath * 3.0,
-			sway = base.sway + sin(i * PI * 0.5) * 1.2, glow = 1.0 if i == 2 else 0.5,
-		}, base))
-	return frames
-
-
-func _knees() -> Dictionary:
-	return pose({
-		hip = Vector2(-3, -11.0), lean = 24.0, head = 18.0, near_foot = Vector2(-12, -1), near_toe = 60.0,
-		far_foot = Vector2(-8, -1), far_toe = 60.0, hand = Vector2(5, 10), far_hand = Vector2(4, 12), grounded = true,
-	})
-
-
-## Dizlerinin üstünde, palasına yaslanmış; kritik vuruşa açık.
-func _stunned() -> Array:
-	var frames := []
-	for i in 4:
-		var rock: float = [0.0, 1.0, 2.0, 1.0][i]
-		frames.append(pose({lean = 22.0 + rock * 2.5, head = 16.0 + rock * 3.0, hand = Vector2(10, 6), blade = 176.0, grounded = false,
-				glow = 1.0 if i % 2 == 0 else 0.5}, _knees()))
-	return frames
-
-
-func _dead() -> Array:
-	var knees := pose({no_blade = true, dropped = Vector2(6, -1)}, _knees())
-	return [
-		pose({hip = Vector2(-4, -17.5), lean = -14.0, head = -20.0, hand = Vector2(8, 4), far_hand = Vector2(10, 0), blade = 90.0, sway = -4.0, glow = 1.0}),
-		pose({hip = Vector2(-3, -14), lean = 8.0, head = 0.0, hand = Vector2(6, 10), blade = 130.0, glow = 1.0}),
-		pose({dissolve = 0.12, glow = 1.0}, knees),
-		pose({lean = 34.0, dissolve = 0.32, glow = 1.0}, knees),
-		pose({lean = 42.0, dissolve = 0.55, glow = 1.0}, knees),
-		pose({lean = 48.0, dissolve = 0.78}, knees),
-		pose({lean = 50.0, dissolve = 0.93}, knees),
-	]

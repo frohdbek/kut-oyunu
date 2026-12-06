@@ -17,5 +17,7 @@ const HAIR: Array[Color] = [Color("0d0b12"), Color("1a161d"), Color("2c252b"), C
 const SHADE: Array[Color] = [Color("120f1f"), Color("2a2342"), Color("463b66"), Color("6d6096")]
 const IRON: Array[Color] = [Color("171724"), Color("353649"), Color("595b72"), Color("8f93a8")]
 const RAG: Array[Color] = [Color("150e1a"), Color("2f1f30"), Color("4d3145"), Color("744f62")]
+const MOSS: Array[Color] = [Color("0d1719"), Color("1f3434"), Color("38574f"), Color("638473")]
+const WOLF: Array[Color] = [Color("0e0f1a"), Color("262a3d"), Color("434963"), Color("747c9a")]
 const ASH: Array[Color] = [Color("201d2a"), Color("4b475a"), Color("787388"), Color("a7a2b2")]
 const EMBER: Array[Color] = [Color("3d0a16"), Color("8c1a22"), Color("dd3a2c"), Color("ffa05a")]

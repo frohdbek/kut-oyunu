@@ -25,6 +25,7 @@ extends Resource
 
 @export_group("Görünüm")
 @export var animation := "" ## SpriteVisual için animasyon ön eki: <ad>_windup, _active, _recovery
+@export var slash_arc := true ## Vuruş sırasında hilal çizilsin mi? Isırma ve dürtmede kapalı
 
 @export_group("Vuruş hissi")
 @export_range(0, 10) var hit_stop_frames := 3

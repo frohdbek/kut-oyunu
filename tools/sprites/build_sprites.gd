@@ -4,11 +4,15 @@ extends SceneTree
 ## Sayfada her satır bir animasyondur; elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
 
 const Canvas := preload("res://tools/sprites/pixel_canvas.gd")
+const Objects := preload("res://tools/sprites/objects.gd")
 const OUTPUT := "res://assets/sprites/"
 
 var _characters := {
 	alp = "res://tools/sprites/alp.gd",
 	kara_golge = "res://tools/sprites/kara_golge.gd",
+	kalkanli_golge = "res://tools/sprites/kalkanli_golge.gd",
+	abasi_okcu = "res://tools/sprites/abasi_okcu.gd",
+	kara_kurt = "res://tools/sprites/kara_kurt.gd",
 }
 
 
@@ -16,6 +20,9 @@ func _initialize() -> void:
 	quit.call_deferred() # Bir betik hata verse de araç askıda kalmasın.
 	for id: String in _characters:
 		_build(id, load(_characters[id]).new())
+	var objects := Objects.images()
+	for id in objects:
+		objects[id].save_png(OUTPUT + id + ".png")
 
 
 func _build(id: String, rig: RefCounted) -> void:
