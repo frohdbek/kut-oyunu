@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" path="res://assets/tiles/placeholder_tileset.tres" id="2_v45ci"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_48ne7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="golge"]
 
 [node name="TestLevel" type="Node2D" unique_id=146986433]
 script = ExtResource("1_fr1um")
@@ -14,19 +15,30 @@ tile_set = ExtResource("2_v45ci")
 
 [node name="ControlsHint" type="Label" parent="." unique_id=1519311577]
 offset_left = 48.0
-offset_top = 150.0
+offset_top = 110.0
 offset_right = 48.0
 offset_bottom = 150.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.8666667, 0.827451, 0.7294118, 1)
 text = "A / D: Yürü
 Space: Zıpla
-Shift: Takla (basılı tut: Koş)"
+Shift: Takla (basılı tut: Koş)
+J: Hafif saldırı
+K: Ağır saldırı (basılı tut: Şarj)"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=911240230]
 position = Vector2(80, 256)
 
 [node name="Player" parent="." unique_id=840242689 instance=ExtResource("3_48ne7")]
 position = Vector2(80, 256)
+
+[node name="KaraGolge1" parent="." instance=ExtResource("golge")]
+position = Vector2(880, 256)
+
+[node name="KaraGolge2" parent="." instance=ExtResource("golge")]
+position = Vector2(1250, 256)
+
+[node name="KaraGolge3" parent="." instance=ExtResource("golge")]
+position = Vector2(1400, 256)
 
 [node name="HUD" parent="." instance=ExtResource("hud")]

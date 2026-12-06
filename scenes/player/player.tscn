@@ -12,16 +12,25 @@
 [ext_resource type="Script" path="res://scenes/player/states/player_sprint.gd" id="sprint"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/stamina_component.gd" id="stamina"]
+[ext_resource type="Script" path="res://scenes/player/states/player_light_attack.gd" id="light"]
+[ext_resource type="Script" path="res://scenes/player/states/player_heavy_attack.gd" id="heavy"]
+[ext_resource type="Script" path="res://scenes/player/states/player_hurt.gd" id="hurt"]
+[ext_resource type="Script" path="res://scenes/player/states/player_dead.gd" id="dead"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/components/shake_camera.gd" id="camera"]
+[ext_resource type="Resource" path="res://data/weapons/sword.tres" id="sword"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(16, 44)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
 collision_mask = 1
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("2")
+weapon = ExtResource("sword")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -22)
@@ -86,6 +95,44 @@ offset_bottom = -42.0
 mouse_filter = 2
 color = Color(0.24, 0.28, 0.42, 1)
 
+[node name="Weapon" type="Node2D" parent="Visual"]
+position = Vector2(7, -23)
+rotation = 2.18166
+
+[node name="Blade" type="ColorRect" parent="Visual/Weapon"]
+offset_left = -1.0
+offset_top = -26.0
+offset_right = 2.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(0.78, 0.8, 0.84, 1)
+
+[node name="Grip" type="ColorRect" parent="Visual/Weapon"]
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = -2.0
+mouse_filter = 2
+color = Color(0.85, 0.66, 0.25, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -22)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+
 [node name="Health" type="Node" parent="."]
 script = ExtResource("health")
 
@@ -114,9 +161,22 @@ script = ExtResource("fall")
 [node name="Roll" type="Node" parent="StateMachine"]
 script = ExtResource("roll")
 
+[node name="LightAttack" type="Node" parent="StateMachine"]
+script = ExtResource("light")
+
+[node name="HeavyAttack" type="Node" parent="StateMachine"]
+script = ExtResource("heavy")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("hurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("dead")
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, -48)
 process_callback = 0
+script = ExtResource("camera")
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_left_margin = 0.1

@@ -1,0 +1,35 @@
+extends EnemyState
+## EnemyStats.combo içindeki saldırıları sırayla yapar. Her vuruşun hazırlığında hedefe döner.
+
+var _index := 0
+
+
+func enter() -> void:
+	_index = 0
+	_begin()
+
+
+func exit() -> void:
+	enemy.hitbox.cancel()
+	enemy.start_attack_cooldown()
+
+
+func physics_update(delta: float) -> void:
+	var hitbox := enemy.hitbox
+	hitbox.advance(delta)
+	if hitbox.phase == Hitbox.Phase.ACTIVE:
+		enemy.velocity.x = enemy.facing * hitbox.attack.lunge_speed
+	else:
+		enemy.apply_friction(delta)
+	if hitbox.phase != Hitbox.Phase.IDLE:
+		return
+	_index += 1
+	if _index < enemy.stats.combo.size():
+		_begin()
+	else:
+		machine.transition_to(&"Chase")
+
+
+func _begin() -> void:
+	enemy.face_target()
+	enemy.hitbox.start(enemy.stats.combo[_index], enemy.facing)

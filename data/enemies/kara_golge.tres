@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/kara_golge_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/kara_golge_2.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kara Gölge"
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])

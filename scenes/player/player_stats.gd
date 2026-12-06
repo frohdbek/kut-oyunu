@@ -30,6 +30,12 @@ extends Resource
 @export var iframe_start := 0.04 ## Takla başladıktan kaç sn sonra dokunulmazlık başlar
 @export var iframe_duration := 0.25
 
+@export_group("Dövüş")
+@export var attack_buffer_time := 0.3 ## Erken basılan saldırı tuşunun geçerli kaldığı süre, sn
+@export var action_friction := 600.0 ## Saldırı ve yaralanma sırasındaki yavaşlama
+@export var hurt_duration := 0.35
+@export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
+
 
 func jump_velocity() -> float:
 	return -2.0 * jump_height / time_to_apex

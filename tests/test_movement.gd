@@ -15,6 +15,7 @@ func _run() -> void:
 	_level = load("res://scenes/levels/test_level.tscn").instantiate()
 	root.add_child(_level)
 	await process_frame
+	call_group(&"enemies", &"queue_free")
 	_player = _level.get_node("Player")
 	await _frames(20)
 	_check("yerde bekliyor", _player.is_on_floor() and _state() == "Idle")

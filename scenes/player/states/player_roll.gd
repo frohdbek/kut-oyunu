@@ -27,7 +27,4 @@ func physics_update(delta: float) -> void:
 	if _elapsed < stats.roll_duration:
 		return
 	player.velocity.x = player.facing * stats.move_speed
-	if player.is_on_floor():
-		transition_to_ground_state()
-	else:
-		machine.transition_to(&"Fall")
+	transition_to_neutral()

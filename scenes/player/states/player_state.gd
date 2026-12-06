@@ -9,6 +9,10 @@ extends State
 func handle_ground_transitions() -> bool:
 	if player.try_roll():
 		machine.transition_to(&"Roll")
+	elif player.try_attack(&"light_attack", player.weapon.light_combo[0]):
+		machine.transition_to(&"LightAttack")
+	elif player.try_attack(&"heavy_attack", player.weapon.heavy_attack):
+		machine.transition_to(&"HeavyAttack")
 	elif player.try_jump():
 		machine.transition_to(&"Jump")
 	elif not player.is_on_floor():
@@ -20,3 +24,11 @@ func handle_ground_transitions() -> bool:
 
 func transition_to_ground_state() -> void:
 	machine.transition_to(&"Idle" if is_zero_approx(player.move_input()) else &"Run")
+
+
+## Bir eylem bitince yerdeyse Idle/Run, havadaysa Fall.
+func transition_to_neutral() -> void:
+	if player.is_on_floor():
+		transition_to_ground_state()
+	else:
+		machine.transition_to(&"Fall")

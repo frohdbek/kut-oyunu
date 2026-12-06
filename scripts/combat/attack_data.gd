@@ -1,0 +1,23 @@
+class_name AttackData
+extends Resource
+## Tek bir saldırının tüm sayıları. Oyuncu, düşman ve bosslar aynı yapıyı kullanır.
+
+@export_group("Zamanlama")
+@export var windup := 0.15 ## Hazırlık (telegraph), sn
+@export var active := 0.08 ## Vuruşun geçerli olduğu süre, sn
+@export var recovery := 0.25 ## Toparlanma, sn
+
+@export_group("Etki")
+@export var damage := 20.0
+@export var poise_damage := 20.0 ## Düşmanın duruşunu kırma gücü
+@export var knockback := 70.0
+@export var stamina_cost := 16.0 ## Yalnızca oyuncu harcar
+@export var lunge_speed := 50.0 ## Vuruş sırasında ileri atılma hızı
+
+@export_group("Alan")
+@export var size := Vector2(34, 32)
+@export var offset := Vector2(24, -24) ## Sağa bakarken, ayak noktasına göre merkez
+
+@export_group("Vuruş hissi")
+@export_range(0, 10) var hit_stop_frames := 3
+@export var shake := 2.0

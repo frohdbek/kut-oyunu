@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/sword_light_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/sword_light_2.tres" id="4"]
+[ext_resource type="Resource" path="res://data/attacks/sword_heavy.tres" id="5"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kılıç"
+light_combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+heavy_attack = ExtResource("5")
