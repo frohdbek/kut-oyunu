@@ -67,6 +67,7 @@ func _physics_process(delta: float) -> void:
 	state_machine.physics_update(delta)
 	move_and_slide()
 	visual.set_facing(facing)
+	visual.set_motion(velocity.x * facing)
 	visual.set_status(is_invulnerable, charge)
 	visual.show_attack(hitbox)
 

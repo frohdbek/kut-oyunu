@@ -1,0 +1,21 @@
+extends RefCounted
+## Oyunun ortak paleti. Her dizi koyudan açığa: [kenar, gölge, orta, ışık].
+
+const OUTLINE := Color("0a0912")
+
+const CRIMSON: Array[Color] = [Color("2b0a14"), Color("5c141e"), Color("8f2229"), Color("c04036")]
+const GOLD: Array[Color] = [Color("4d3018"), Color("8f6226"), Color("cf9836"), Color("f6d36e")]
+const BONE: Array[Color] = [Color("4a4240"), Color("8c7f6e"), Color("c9bb9d"), Color("f1e6ca")]
+const FUR: Array[Color] = [Color("1c1b24"), Color("3f3d48"), Color("6b6770"), Color("a09a9c")]
+const SKIN: Array[Color] = [Color("4a2b28"), Color("8a5942"), Color("c18a64"), Color("e3b488")]
+const NAVY: Array[Color] = [Color("10132a"), Color("1f2648"), Color("364170"), Color("5768a0")]
+const LEATHER: Array[Color] = [Color("1b1015"), Color("3a2422"), Color("5e3d2e"), Color("8a6042")]
+const STEEL: Array[Color] = [Color("2a2e40"), Color("666f88"), Color("a9b3c4"), Color("eef3f5")]
+const HAIR: Array[Color] = [Color("0d0b12"), Color("1a161d"), Color("2c252b"), Color("463a3c")]
+
+## Kutu çalınmışların renkleri: soluk mor gölge, paslı demir, kül rengi ten ve kor.
+const SHADE: Array[Color] = [Color("120f1f"), Color("2a2342"), Color("463b66"), Color("6d6096")]
+const IRON: Array[Color] = [Color("171724"), Color("353649"), Color("595b72"), Color("8f93a8")]
+const RAG: Array[Color] = [Color("150e1a"), Color("2f1f30"), Color("4d3145"), Color("744f62")]
+const ASH: Array[Color] = [Color("201d2a"), Color("4b475a"), Color("787388"), Color("a7a2b2")]
+const EMBER: Array[Color] = [Color("3d0a16"), Color("8c1a22"), Color("dd3a2c"), Color("ffa05a")]

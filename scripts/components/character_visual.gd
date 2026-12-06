@@ -1,7 +1,7 @@
 class_name CharacterVisual
 extends Node2D
-## Geçici dikdörtgen görsellerin ortak tabanı. Gerçek sprite gelince bu arayüz
-## (play / set_facing / show_attack / flash) aynı kalır, içi AnimatedSprite2D'ye yönlendirilir.
+## Karakter görsellerinin ortak tabanı: yön, renk, vurulma parlaması ve vuruş hilali.
+## Çizimi türeyenler yapar: SpriteVisual (gerçek sprite) veya PlaceholderVisual (geçici dikdörtgenler).
 
 const SLASH_STEPS := 8
 
@@ -9,21 +9,13 @@ const SLASH_STEPS := 8
 @export var telegraph_tint := Color.WHITE ## Saldırı hazırlığında karaktere binen renk
 @export var stunned_tint := Color(1.9, 1.6, 0.8)
 @export var flash_time := 0.1
-@export_range(-180, 180, 1, "radians_as_degrees") var rest_angle := deg_to_rad(125)
-@export_range(-180, 180, 1, "radians_as_degrees") var windup_angle := deg_to_rad(-60)
-@export_range(-180, 180, 1, "radians_as_degrees") var swing_angle := deg_to_rad(110)
 
 var tint := Color.WHITE
 var visibility := 1.0 ## Karanlık arenada ışık dışında kalan karakter görünmez olur
 
-var _facing := 1
-var _width := 1.0
 var _flash_left := 0.0
 var _telegraph := 0.0
 var _slash: AttackData
-
-@onready var weapon: Node2D = $Weapon
-@onready var shield: CanvasItem = get_node_or_null(^"Shield")
 
 
 func _process(delta: float) -> void:
@@ -36,15 +28,18 @@ func _process(delta: float) -> void:
 		modulate.a *= visibility
 
 
+## Durum değişince çağrılır; animasyon adı durumun adıdır.
 func play(animation: StringName) -> void:
 	tint = stunned_tint if animation == &"Stunned" else Color.WHITE
-	if shield != null:
-		shield.visible = animation not in [&"Hurt", &"Stunned", &"Dead"]
 
 
 func set_facing(direction: int) -> void:
-	_facing = direction
-	scale.x = _width * _facing
+	scale.x = direction
+
+
+## forward_speed: baktığı yöndeki hız, px/sn. Geri geri yürürken eksidir.
+func set_motion(_forward_speed: float) -> void:
+	pass
 
 
 func flash() -> void:
@@ -52,21 +47,10 @@ func flash() -> void:
 
 
 func show_attack(hitbox: Hitbox) -> void:
-	var progress := hitbox.progress()
+	_telegraph = hitbox.progress() if hitbox.phase == Hitbox.Phase.WINDUP else 0.0
 	var slash: AttackData = null
-	_telegraph = 0.0
-	match hitbox.phase:
-		Hitbox.Phase.WINDUP:
-			weapon.rotation = lerpf(rest_angle, windup_angle, ease(progress, 0.4))
-			_telegraph = progress
-		Hitbox.Phase.ACTIVE:
-			weapon.rotation = lerpf(windup_angle, swing_angle, progress)
-			if hitbox.attack.projectile == null:
-				slash = hitbox.attack
-		Hitbox.Phase.RECOVERY:
-			weapon.rotation = lerpf(swing_angle, rest_angle, progress)
-		_:
-			weapon.rotation = rest_angle
+	if hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.attack.projectile == null:
+		slash = hitbox.attack
 	if slash != _slash:
 		_slash = slash
 		queue_redraw()

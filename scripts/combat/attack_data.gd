@@ -23,6 +23,9 @@ extends Resource
 @export var size := Vector2(34, 32)
 @export var offset := Vector2(24, -24) ## Sağa bakarken, ayak noktasına göre merkez
 
+@export_group("Görünüm")
+@export var animation := "" ## SpriteVisual için animasyon ön eki: <ad>_windup, _active, _recovery
+
 @export_group("Vuruş hissi")
 @export_range(0, 10) var hit_stop_frames := 3
 @export var shake := 2.0

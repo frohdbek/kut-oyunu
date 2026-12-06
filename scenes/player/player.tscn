@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1"]
 [ext_resource type="Resource" path="res://data/player_stats.tres" id="2"]
 [ext_resource type="Script" path="res://scenes/player/player_visual.gd" id="3"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="4"]
 [ext_resource type="Script" path="res://scenes/player/states/player_idle.gd" id="idle"]
 [ext_resource type="Script" path="res://scenes/player/states/player_run.gd" id="run"]
@@ -42,99 +43,11 @@ shape = SubResource("body")
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("3")
 
-[node name="Legs" type="ColorRect" parent="Visual"]
-offset_left = -7.0
-offset_top = -14.0
-offset_right = 7.0
-offset_bottom = 0.0
-mouse_filter = 2
-color = Color(0.16, 0.17, 0.22, 1)
-
-[node name="Kaftan" type="ColorRect" parent="Visual"]
-offset_left = -10.0
-offset_top = -34.0
-offset_right = 10.0
-offset_bottom = -10.0
-mouse_filter = 2
-color = Color(0.55, 0.12, 0.14, 1)
-
-[node name="Belt" type="ColorRect" parent="Visual"]
-offset_left = -10.0
-offset_top = -20.0
-offset_right = 10.0
-offset_bottom = -17.0
-mouse_filter = 2
-color = Color(0.85, 0.66, 0.25, 1)
-
-[node name="FurCollar" type="ColorRect" parent="Visual"]
-offset_left = -11.0
-offset_top = -36.0
-offset_right = 11.0
-offset_bottom = -31.0
-mouse_filter = 2
-color = Color(0.87, 0.83, 0.73, 1)
-
-[node name="Head" type="ColorRect" parent="Visual"]
-offset_left = -6.0
-offset_top = -43.0
-offset_right = 7.0
-offset_bottom = -36.0
-mouse_filter = 2
-color = Color(0.8, 0.62, 0.48, 1)
-
-[node name="Eye" type="ColorRect" parent="Visual"]
-offset_left = 4.0
-offset_top = -41.0
-offset_right = 6.0
-offset_bottom = -39.0
-mouse_filter = 2
-color = Color(0.07, 0.07, 0.1, 1)
-
-[node name="Bork" type="ColorRect" parent="Visual"]
-offset_left = -7.0
-offset_top = -48.0
-offset_right = 7.0
-offset_bottom = -42.0
-mouse_filter = 2
-color = Color(0.24, 0.28, 0.42, 1)
-
-[node name="Weapon" type="Node2D" parent="Visual"]
-position = Vector2(7, -23)
-rotation = 2.18166
-
-[node name="Blade" type="ColorRect" parent="Visual/Weapon"]
-offset_left = -1.0
-offset_top = -26.0
-offset_right = 2.0
-offset_bottom = -3.0
-mouse_filter = 2
-color = Color(0.78, 0.8, 0.84, 1)
-
-[node name="Grip" type="ColorRect" parent="Visual/Weapon"]
-offset_left = -3.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = -2.0
-mouse_filter = 2
-color = Color(0.85, 0.66, 0.25, 1)
-
-[node name="Shield" type="ColorRect" parent="Visual"]
-visible = false
-offset_left = 10.0
-offset_top = -36.0
-offset_right = 15.0
-offset_bottom = -10.0
-mouse_filter = 2
-color = Color(0.85, 0.66, 0.25, 1)
-
-[node name="Flask" type="ColorRect" parent="Visual"]
-visible = false
-offset_left = 7.0
-offset_top = -41.0
-offset_right = 15.0
-offset_bottom = -34.0
-mouse_filter = 2
-color = Color(0.92, 0.9, 0.8, 1)
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-48, -76)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(0, -22)

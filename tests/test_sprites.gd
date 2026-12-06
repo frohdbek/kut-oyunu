@@ -1,0 +1,147 @@
+extends SceneTree
+## Sprite testi: her durumun ve saldırının animasyonu var mı, doğru anda doğru kare görünüyor mu?
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_sprites.gd
+
+const PLAYER := "res://scenes/player/player.tscn"
+const KARA_GOLGE := "res://scenes/enemies/kara_golge/kara_golge.tscn"
+const LEVEL := "res://scenes/levels/test_level.tscn"
+const PHASES := ["_windup", "_active", "_recovery"]
+
+var _failures := 0
+var _level: Node2D
+var _player: CharacterBody2D
+var _sprite: AnimatedSprite2D
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var save := root.get_node("SaveManager")
+	save.save_path = "user://test_save.json"
+	save.delete_save()
+	save.load_game()
+
+	var player: Node = load(PLAYER).instantiate()
+	var attacks: Array[AttackData] = player.weapon.light_combo.duplicate()
+	attacks.append(player.weapon.heavy_attack)
+	_check_coverage("alp", player, attacks, ["LightAttack", "HeavyAttack"])
+	player.free()
+	var enemy: Node = load(KARA_GOLGE).instantiate()
+	_check_coverage("kara_golge", enemy, enemy.stats.combo, ["Attack"])
+	enemy.free()
+
+	_level = load(LEVEL).instantiate()
+	root.add_child(_level)
+	await _frames(20)
+	_player = _level.player
+	_sprite = _player.visual.sprite
+	await _test_movement()
+	await _test_attack()
+	await _test_enemy()
+
+	save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _check_coverage(id: String, character: Node, attacks: Array[AttackData], attack_states: Array) -> void:
+	var frames: SpriteFrames = character.get_node("Visual/Sprite").sprite_frames
+	var missing: Array[String] = []
+	for state in character.get_node("StateMachine").get_children():
+		if state.name not in attack_states and not frames.has_animation(state.name):
+			missing.append(state.name)
+	for attack in attacks:
+		for phase: String in PHASES:
+			if not frames.has_animation(attack.animation + phase):
+				missing.append(attack.animation + phase)
+	_check("%s: her durum ve saldırı çizilmiş %s" % [id, missing], missing.is_empty())
+
+	var bad: Array[String] = []
+	for animation in frames.get_animation_names():
+		for i in frames.get_frame_count(animation):
+			var image := frames.get_frame_texture(animation, i).get_image()
+			var used := image.get_used_rect()
+			# Boş kare, hücre kenarında kesilen parça veya yere gömülen ayak olmamalı.
+			if not used.has_area() or used.position.x == 0 or used.position.y == 0 \
+					or used.end.x == image.get_width() or used.end.y > 77:
+				bad.append("%s/%d" % [animation, i])
+	_check("%s: kareler dolu, taşmıyor %s" % [id, bad], bad.is_empty())
+
+
+func _test_movement() -> void:
+	_check("dururken Idle oynuyor", _sprite.animation == &"Idle" and _sprite.is_playing())
+	_key(KEY_D, true)
+	await _frames(20)
+	_check("yürürken Run oynuyor", _sprite.animation == &"Run" and _sprite.is_playing())
+	_key(KEY_D, false)
+	_key(KEY_L, true)
+	await _frames(40)
+	_check("blokta kalkan kalkıyor", _sprite.animation == &"Block")
+	_key(KEY_A, true)
+	await _frames(20)
+	_check("blokta geri yürürken adımlar ters oynuyor", _sprite.animation == &"Block_move"
+			and _sprite.get_playing_speed() < 0.0)
+	_key(KEY_A, false)
+	_key(KEY_L, false)
+	await _frames(40)
+
+
+func _test_attack() -> void:
+	_key(KEY_J, true)
+	var seen: Array[StringName] = []
+	for i in 40:
+		await physics_frame
+		if seen.is_empty() or seen[-1] != _sprite.animation:
+			seen.append(_sprite.animation)
+	_key(KEY_J, false)
+	seen.erase(&"Idle")
+	_check("hafif saldırı üç fazıyla oynuyor %s" % [seen],
+			seen.slice(0, 3) == [&"light_1_windup", &"light_1_active", &"light_1_recovery"])
+	await _frames(20)
+	_check("saldırıdan sonra Idle'a dönüyor", _sprite.animation == &"Idle" and _sprite.is_playing())
+
+
+func _test_enemy() -> void:
+	var enemy: CharacterBody2D
+	for other in get_nodes_in_group(&"enemies"):
+		if other.scene_file_path == KARA_GOLGE:
+			enemy = other
+			break
+	var sprite: AnimatedSprite2D = enemy.visual.sprite
+	_player.respawn(enemy.global_position - Vector2(90.0, 0.0))
+	await _frames(30)
+	_check("Kara Gölge kovalarken yürüyor", sprite.animation == &"Chase_move")
+	for i in 200:
+		if sprite.animation == &"slash_1_windup":
+			break
+		await physics_frame
+	_check("Kara Gölge saldırı hazırlığı görünüyor", sprite.animation == &"slash_1_windup")
+	enemy.state_machine.transition_to(&"Stunned")
+	await _frames(5)
+	_check("sersemleyince diz çöküyor", sprite.animation == &"Stunned")
+	enemy.die()
+	await _frames(60)
+	_player.respawn(_level.spawn_point.global_position)
+	enemy.reset()
+	await _frames(3)
+	_check("yeniden doğunca Idle", enemy.visible and sprite.animation == &"Idle")
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(label: String, passed: bool) -> void:
+	print("%s  %s" % ["OK  " if passed else "HATA", label])
+	_failures += int(not passed)

@@ -133,6 +133,9 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Tile boyutu:** 16×16 px
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
+- **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
+- **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon
+- **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`
 - **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
 
 ## 9. Ses
@@ -173,6 +176,8 @@ res://
 │   ├── components/     # HealthComponent, StaminaComponent, Hitbox, Hurtbox
 │   ├── state_machine/  # Genel durum makinesi
 │   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager
+├── tools/
+│   └── sprites/        # Sprite çizim betikleri
 ├── assets/
 │   ├── sprites/
 │   ├── tiles/
@@ -218,5 +223,9 @@ res://
 
 ### Aşama 5 — Genişleme
 - [ ] Gerçek pixel art sprite ve animasyonlar
+  - [x] Alp (oyuncu), Kara Gölge
+  - [ ] Kara Kurt, Abası Okçu, Kalkanlı Gölge
+  - [ ] Albastı ve gölge klonları
+  - [ ] Çevre: zemin, çadırlar, kutsal ağaç, Asena
 - [ ] Ses ve müzik
 - [ ] Bölge 2 ve sonrası

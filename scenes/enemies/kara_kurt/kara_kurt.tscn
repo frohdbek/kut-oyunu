@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/enemies/enemy.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/kara_kurt.tres" id="stats"]
-[ext_resource type="Script" path="res://scripts/components/character_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/components/placeholder_visual.gd" id="visual"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
