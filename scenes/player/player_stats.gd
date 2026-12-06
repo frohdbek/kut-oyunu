@@ -41,6 +41,10 @@ extends Resource
 @export var hurt_duration := 0.35
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
 
+@export_group("Kımız")
+@export var heal_duration := 1.1 ## İçme animasyonunun tamamı, sn
+@export var heal_moment := 0.7 ## Şifanın geldiği an, sn
+
 
 func jump_velocity() -> float:
 	return -2.0 * jump_height / time_to_apex

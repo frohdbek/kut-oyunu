@@ -32,6 +32,7 @@ var _sprint_exhausted := false
 @onready var visual: PlayerVisual = $Visual
 @onready var health: HealthComponent = $Health
 @onready var stamina: StaminaComponent = $Stamina
+@onready var flask: FlaskComponent = $Flask
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var camera: Camera2D = $Camera2D
@@ -120,6 +121,13 @@ func try_attack(action: StringName, attack: AttackData) -> bool:
 	return stamina.try_spend(attack.stamina_cost)
 
 
+func try_heal() -> bool:
+	if not _is_buffered(&"heal") or not is_on_floor():
+		return false
+	_buffers.erase(&"heal")
+	return flask.charges > 0 and health.current < health.max_health
+
+
 func wants_sprint() -> bool:
 	return (
 		_roll_held >= stats.sprint_hold_time
@@ -151,6 +159,7 @@ func die() -> void:
 func restore() -> void:
 	health.reset()
 	stamina.reset()
+	flask.refill()
 
 
 func respawn(at: Vector2) -> void:
@@ -207,8 +216,9 @@ func _update_timers(delta: float) -> void:
 func _read_input(delta: float) -> void:
 	for action in _buffers:
 		_buffers[action] -= delta
-	if Input.is_action_just_pressed(&"jump"):
-		_buffers[&"jump"] = stats.input_buffer_time
+	for action: StringName in [&"jump", &"heal"]:
+		if Input.is_action_just_pressed(action):
+			_buffers[action] = stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.attack_buffer_time

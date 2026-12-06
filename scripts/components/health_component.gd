@@ -25,3 +25,8 @@ func take_damage(amount: float) -> void:
 
 func is_empty() -> bool:
 	return current <= 0.0
+
+
+func heal(amount: float) -> void:
+	current = minf(current + amount, max_health)
+	changed.emit(current, max_health)

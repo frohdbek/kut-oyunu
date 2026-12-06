@@ -7,6 +7,7 @@ extends CharacterVisual
 @export var charged_tint := Color(1.7, 1.45, 0.9)
 
 @onready var shield: CanvasItem = $Shield
+@onready var flask: CanvasItem = $Flask
 
 
 func play(animation: StringName) -> void:
@@ -17,7 +18,8 @@ func play(animation: StringName) -> void:
 		&"Dead":
 			shape = dead_scale
 	shield.visible = animation == &"Block"
-	weapon.visible = animation != &"Roll"
+	flask.visible = animation == &"Heal"
+	weapon.visible = animation not in [&"Roll", &"Heal"]
 	scale.y = shape.y
 	_width = shape.x
 	set_facing(_facing)

@@ -13,6 +13,8 @@ func handle_ground_transitions() -> bool:
 		machine.transition_to(&"LightAttack")
 	elif player.try_attack(&"heavy_attack", player.weapon.heavy_attack):
 		machine.transition_to(&"HeavyAttack")
+	elif player.try_heal():
+		machine.transition_to(&"Heal")
 	elif player.try_jump():
 		machine.transition_to(&"Jump")
 	elif not player.is_on_floor():

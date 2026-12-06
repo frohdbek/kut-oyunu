@@ -37,3 +37,12 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.9, 0.72, 0.32, 1)
 text = "Kut  0"
 horizontal_alignment = 2
+
+[node name="FlaskLabel" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 25.0
+offset_right = 108.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+text = "Kımız  0"

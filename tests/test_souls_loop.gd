@@ -24,6 +24,7 @@ func _run() -> void:
 
 	await _test_kut_and_tree()
 	await _test_drop_and_recover()
+	await _test_flask()
 	await _test_reload()
 	_test_broken_save()
 
@@ -73,6 +74,26 @@ func _test_drop_and_recover() -> void:
 	_player.die()
 	await _frames(110)
 	_check("ikinci ölümde Kut kayboluyor", _game.kut == 0 and _game.dropped_amount == 0)
+
+
+func _test_flask() -> void:
+	var flask: Node = _player.flask
+	_player.respawn(Vector2(600.0, 256.0))
+	await _frames(10)
+	await _tap(KEY_R)
+	_check("can doluyken kımız içilmiyor", flask.charges == flask.max_charges
+			and _player.state_machine.current.name == &"Idle")
+	_player.health.take_damage(60.0)
+	var hp: float = _player.health.current
+	await _tap(KEY_R)
+	await _frames(15)
+	_check("şifa hemen gelmiyor", _player.health.current == hp
+			and _player.state_machine.current.name == &"Heal")
+	await _frames(70)
+	_check("kımız iyileştiriyor", is_equal_approx(_player.health.current, hp + flask.heal_amount)
+			and flask.charges == flask.max_charges - 1)
+	await _rest_at("TreeWest")
+	_check("ağaçta kımız doluyor", flask.charges == flask.max_charges)
 
 
 func _test_reload() -> void:
