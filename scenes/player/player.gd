@@ -12,9 +12,13 @@ var _coyote_left := 0.0
 var _jump_buffer_left := 0.0
 var _roll_buffer_left := 0.0
 var _roll_cooldown_left := 0.0
+var _roll_held := 0.0
+var _sprint_exhausted := false
 
 @onready var state_machine: StateMachine = $StateMachine
 @onready var visual: PlayerVisual = $Visual
+@onready var health: HealthComponent = $Health
+@onready var stamina: StaminaComponent = $Stamina
 @onready var camera: Camera2D = $Camera2D
 
 
@@ -40,14 +44,19 @@ func apply_gravity(delta: float) -> void:
 	velocity.y = minf(velocity.y + gravity * delta, stats.max_fall_speed)
 
 
-func apply_ground_movement(delta: float) -> void:
+func apply_ground_movement(delta: float, speed := stats.move_speed) -> void:
 	var direction := move_input()
 	var rate := stats.ground_friction if is_zero_approx(direction) else stats.ground_acceleration
-	_move_horizontally(direction, rate * delta)
+	_move_horizontally(direction * speed, rate * delta)
 
 
 func apply_air_movement(delta: float) -> void:
-	_move_horizontally(move_input(), stats.air_acceleration * delta)
+	var direction := move_input()
+	var speed := stats.move_speed
+	# Koşarak zıplayınca hız havada korunur.
+	if direction * velocity.x > 0.0:
+		speed = maxf(speed, absf(velocity.x))
+	_move_horizontally(direction * speed, stats.air_acceleration * delta)
 
 
 func face_input() -> void:
@@ -70,7 +79,15 @@ func try_roll() -> bool:
 	if _roll_buffer_left <= 0.0 or _roll_cooldown_left > 0.0 or not is_on_floor():
 		return false
 	_roll_buffer_left = 0.0
-	return true
+	return stamina.try_spend(stats.roll_stamina_cost)
+
+
+func wants_sprint() -> bool:
+	return (
+		_roll_held >= stats.sprint_hold_time
+		and not _sprint_exhausted
+		and not is_zero_approx(move_input())
+	)
 
 
 func start_roll_cooldown() -> void:
@@ -80,12 +97,14 @@ func start_roll_cooldown() -> void:
 func respawn(at: Vector2) -> void:
 	global_position = at
 	velocity = Vector2.ZERO
+	health.reset()
+	stamina.reset()
 	state_machine.transition_to(&"Idle")
 	camera.reset_smoothing()
 
 
-func _move_horizontally(direction: float, max_change: float) -> void:
-	velocity.x = move_toward(velocity.x, direction * stats.move_speed, max_change)
+func _move_horizontally(target_speed: float, max_change: float) -> void:
+	velocity.x = move_toward(velocity.x, target_speed, max_change)
 	face_input()
 
 
@@ -96,5 +115,16 @@ func _update_timers(delta: float) -> void:
 	_roll_buffer_left -= delta
 	if Input.is_action_just_pressed(&"jump"):
 		_jump_buffer_left = stats.input_buffer_time
-	if Input.is_action_just_pressed(&"roll"):
+	_update_roll_button(delta)
+
+
+## Kısa basış takla (tuş bırakılınca), basılı tutma koşma.
+func _update_roll_button(delta: float) -> void:
+	if Input.is_action_just_released(&"roll") and _roll_held < stats.sprint_hold_time:
 		_roll_buffer_left = stats.input_buffer_time
+	if Input.is_action_pressed(&"roll"):
+		_roll_held += delta
+		_sprint_exhausted = _sprint_exhausted or stamina.is_empty()
+	else:
+		_roll_held = 0.0
+		_sprint_exhausted = false

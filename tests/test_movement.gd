@@ -34,6 +34,7 @@ func _run() -> void:
 	_check("kısa basış alçak zıplatıyor (%.1f px)" % short, short > 4.0 and short < full * 0.7)
 
 	await _test_roll()
+	await _test_sprint()
 
 	_player.position = Vector2(45.5 * 16.0, 250.0)
 	await _frames(120)
@@ -57,12 +58,13 @@ func _test_roll() -> void:
 	var roll_frames := 0
 	var iframes := 0
 	_key(KEY_SHIFT, true)
-	for i in 60:
+	for i in 70:
 		await physics_frame
-		if i == 5:
+		if i == 3:
 			_key(KEY_SHIFT, false)
+		if i == 12:
 			_key(KEY_A, true) # Yön takla sırasında değişmemeli.
-		if i == 15:
+		if i == 22:
 			_key(KEY_A, false)
 		roll_frames += int(_state() == "Roll")
 		iframes += int(_player.is_invulnerable)
@@ -74,6 +76,27 @@ func _test_roll() -> void:
 	_check("takla yönü kilitli (%.0f px)" % (_player.position.x - start_x),
 			_player.position.x > start_x + 50.0)
 	_check("takla sonrası dokunulmazlık bitti", not _player.is_invulnerable)
+
+
+func _test_sprint() -> void:
+	_player.respawn(Vector2(62.0 * 16.0, 13.0 * 16.0))
+	await _frames(10)
+	_key(KEY_D, true)
+	_key(KEY_SHIFT, true)
+	await _frames(40)
+	_check("basılı tutunca koşuyor", _state() == "Sprint"
+			and is_equal_approx(_player.velocity.x, _player.stats.sprint_speed))
+	_check("koşma stamina harcıyor", _player.stamina.current < _player.stamina.max_stamina)
+	_player.stamina.drain(1000.0)
+	await _frames(5)
+	_check("stamina bitince yürüyor", _state() != "Sprint" and not _player.try_roll())
+	await _frames(40)
+	_check("tuş bırakılmadan yeniden koşmuyor", _state() != "Sprint")
+	_key(KEY_SHIFT, false)
+	_key(KEY_D, false)
+	await _frames(150)
+	_check("stamina doluyor",
+			is_equal_approx(_player.stamina.current, _player.stamina.max_stamina))
 
 
 func _measure_jump(hold_frames: int) -> float:

@@ -8,6 +8,7 @@ var _bounds: Rect2i
 
 @onready var tiles: TileMapLayer = $Tiles
 @onready var player: Player = $Player
+@onready var hud: HUD = $HUD
 @onready var spawn_point: Marker2D = $SpawnPoint
 
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 	player.camera.limit_top = _bounds.position.y
 	player.camera.limit_right = _bounds.end.x
 	player.camera.limit_bottom = _bounds.end.y
+	hud.bind(player)
 	player.respawn(spawn_point.global_position)
 
 

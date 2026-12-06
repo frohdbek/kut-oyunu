@@ -9,6 +9,9 @@
 [ext_resource type="Script" path="res://scenes/player/states/player_jump.gd" id="jump"]
 [ext_resource type="Script" path="res://scenes/player/states/player_fall.gd" id="fall"]
 [ext_resource type="Script" path="res://scenes/player/states/player_roll.gd" id="roll"]
+[ext_resource type="Script" path="res://scenes/player/states/player_sprint.gd" id="sprint"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/stamina_component.gd" id="stamina"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(16, 44)
@@ -83,6 +86,12 @@ offset_bottom = -42.0
 mouse_filter = 2
 color = Color(0.24, 0.28, 0.42, 1)
 
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("stamina")
+
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("4")
 initial_state = NodePath("Idle")
@@ -92,6 +101,9 @@ script = ExtResource("idle")
 
 [node name="Run" type="Node" parent="StateMachine"]
 script = ExtResource("run")
+
+[node name="Sprint" type="Node" parent="StateMachine"]
+script = ExtResource("sprint")
 
 [node name="Jump" type="Node" parent="StateMachine"]
 script = ExtResource("jump")

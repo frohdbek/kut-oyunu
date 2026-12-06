@@ -8,3 +8,5 @@ func physics_update(delta: float) -> void:
 		return
 	if is_zero_approx(player.move_input()):
 		machine.transition_to(&"Idle")
+	elif player.wants_sprint():
+		machine.transition_to(&"Sprint")

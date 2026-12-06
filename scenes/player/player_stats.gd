@@ -8,6 +8,11 @@ extends Resource
 @export var ground_friction := 1100.0
 @export var air_acceleration := 600.0
 
+@export_group("Koşma")
+@export var sprint_speed := 155.0
+@export var sprint_stamina_per_second := 18.0
+@export var sprint_hold_time := 0.2 ## Takla tuşu bundan uzun tutulursa koşma sayılır, sn
+
 @export_group("Zıplama")
 @export var jump_height := 56.0 ## px
 @export var time_to_apex := 0.38 ## sn
@@ -20,6 +25,7 @@ extends Resource
 @export_group("Takla")
 @export var roll_speed := 165.0
 @export var roll_duration := 0.45
+@export var roll_stamina_cost := 22.0
 @export var roll_cooldown := 0.15
 @export var iframe_start := 0.04 ## Takla başladıktan kaç sn sonra dokunulmazlık başlar
 @export var iframe_duration := 0.25
