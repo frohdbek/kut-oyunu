@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" path="res://scenes/bosses/albasti/albasti.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/albasti.tres" id="stats"]
-[ext_resource type="Script" path="res://scripts/components/placeholder_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/albasti_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/albasti_glow_frames.tres" id="glow"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
@@ -34,77 +36,17 @@ shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("visual")
-slash_color = Color(0.6, 0.2, 0.45, 0.8)
-telegraph_tint = Color(2.3, 1.1, 1.2, 1)
-rest_angle = 2.5
-windup_angle = -0.5
-swing_angle = 2.1
+slash_color = Color(0.72, 0.2, 0.42, 0.85)
+slash_marks = 3
+random_phase = true
+telegraph_tint = Color(1.5, 0.95, 0.9, 1)
+stunned_tint = Color(1.35, 1.2, 0.85, 1)
 
-[node name="HairBack" type="Polygon2D" parent="Visual"]
-color = Color(0.14, 0.11, 0.22, 1)
-polygon = PackedVector2Array(-4, -97, 6, -96, 4, -70, -4, -40, -12, -12, -30, -1, -25, -18, -25, -50, -17, -82)
-
-[node name="HairRim" type="Line2D" parent="Visual"]
-points = PackedVector2Array(-6, -96, -17, -82, -25, -50, -25, -18, -30, -1)
-width = 1.0
-default_color = Color(0.42, 0.34, 0.6, 1)
-
-[node name="ArmBack" type="Line2D" parent="Visual"]
-points = PackedVector2Array(-4, -64, -13, -46, -6, -28)
-width = 3.0
-default_color = Color(0.5, 0.45, 0.56, 1)
-
-[node name="ClawsBack" type="Polygon2D" parent="Visual"]
-color = Color(0.87, 0.83, 0.73, 1)
-polygon = PackedVector2Array(-8, -30, -3, -30, 2, -16, -3, -22, -4, -14, -7, -21, -10, -15)
-
-[node name="Dress" type="Polygon2D" parent="Visual"]
-color = Color(0.25, 0.2, 0.38, 1)
-polygon = PackedVector2Array(-8, -70, 10, -70, 13, -42, 9, -22, 17, -2, 9, 0, 4, -7, 0, 0, -5, -6, -10, 0, -17, -3, -9, -24, -11, -46)
-
-[node name="DressFold1" type="Line2D" parent="Visual"]
-points = PackedVector2Array(1, -66, 3, -40, 0, -12)
-width = 1.0
-default_color = Color(0.17, 0.13, 0.27, 1)
-
-[node name="DressFold2" type="Line2D" parent="Visual"]
-points = PackedVector2Array(7, -60, 8, -38, 10, -8)
-width = 1.0
-default_color = Color(0.17, 0.13, 0.27, 1)
-
-[node name="Belt" type="Line2D" parent="Visual"]
-points = PackedVector2Array(-10, -46, 12, -44)
-width = 2.0
-default_color = Color(0.6, 0.14, 0.17, 1)
-
-[node name="Face" type="Polygon2D" parent="Visual"]
-color = Color(0.8, 0.77, 0.74, 1)
-polygon = PackedVector2Array(-5, -90, 6, -92, 10, -83, 6, -72, -2, -72, -6, -80)
-
-[node name="Eyes" type="Polygon2D" parent="Visual"]
-color = Color(0.85, 0.12, 0.14, 1)
-polygon = PackedVector2Array(2, -85, 8, -86, 8, -83, 2, -82)
-
-[node name="Mouth" type="Polygon2D" parent="Visual"]
-color = Color(0.12, 0.05, 0.08, 1)
-polygon = PackedVector2Array(3, -78, 8, -78, 6, -73, 4, -73)
-
-[node name="HairFront" type="Polygon2D" parent="Visual"]
-color = Color(0.14, 0.11, 0.22, 1)
-polygon = PackedVector2Array(-9, -92, 0, -99, 10, -95, 4, -90, -1, -80, -2, -56, -8, -36, -13, -60)
-
-[node name="Weapon" type="Node2D" parent="Visual"]
-position = Vector2(6, -64)
-rotation = 2.5
-
-[node name="Arm" type="Line2D" parent="Visual/Weapon"]
-points = PackedVector2Array(0, 0, 2, -16, 0, -32)
-width = 3.0
-default_color = Color(0.5, 0.45, 0.56, 1)
-
-[node name="Claws" type="Polygon2D" parent="Visual/Weapon"]
-color = Color(0.87, 0.83, 0.73, 1)
-polygon = PackedVector2Array(-4, -30, 4, -30, 8, -48, 3, -38, 1, -51, -1, -38, -6, -47)
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-92, -140)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(0, -46)
@@ -132,25 +74,13 @@ enabled = false
 [node name="Health" type="Node" parent="."]
 script = ExtResource("health")
 
-[node name="EyeGlow" type="Node2D" parent="."]
+[node name="EyeGlow" type="AnimatedSprite2D" parent="."]
 visible = false
 z_index = 9
-
-[node name="Halo" type="ColorRect" parent="EyeGlow"]
-offset_left = -1.0
-offset_top = -89.0
-offset_right = 11.0
-offset_bottom = -79.0
-mouse_filter = 2
-color = Color(0.9, 0.1, 0.15, 0.25)
-
-[node name="Eyes" type="ColorRect" parent="EyeGlow"]
-offset_left = 2.0
-offset_top = -86.0
-offset_right = 8.0
-offset_bottom = -83.0
-mouse_filter = 2
-color = Color(1, 0.25, 0.25, 1)
+sprite_frames = ExtResource("glow")
+animation = &"Idle"
+centered = false
+offset = Vector2(-92, -140)
 
 [node name="SlamMarker" type="Node2D" parent="."]
 visible = false

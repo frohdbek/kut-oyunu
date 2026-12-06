@@ -4,6 +4,12 @@ extends AlbastiState
 enum Step { CROUCH, RISE, HOVER, DROP, LANDED }
 
 const LANDING_HIT_TIME := 0.1
+## Havadaki adımların pozu; yerdekileri saldırının kendi animasyonu gösterir.
+const AIR_POSES: Dictionary[Step, StringName] = {
+	Step.RISE: &"Slam_rise",
+	Step.HOVER: &"Slam_hover",
+	Step.DROP: &"Slam_drop",
+}
 
 var _step := Step.CROUCH
 var _elapsed := 0.0
@@ -15,6 +21,7 @@ func enter() -> void:
 
 
 func exit() -> void:
+	boss.visual.held_pose = &""
 	boss.hitbox.cancel()
 	boss.slam_marker.hide()
 
@@ -61,6 +68,7 @@ func physics_update(delta: float) -> void:
 func _set_step(step: Step) -> void:
 	_step = step
 	_elapsed = 0.0
+	boss.visual.held_pose = AIR_POSES.get(step, &"")
 
 
 func _play_landing() -> void:

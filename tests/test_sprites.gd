@@ -5,6 +5,9 @@ extends SceneTree
 const PLAYER := "res://scenes/player/player.tscn"
 const KARA_GOLGE := "res://scenes/enemies/kara_golge/kara_golge.tscn"
 const ENEMIES := ["kara_golge", "kalkanli_golge", "abasi_okcu", "kara_kurt"]
+const BOSS_SCENES := "res://scenes/bosses/albasti/"
+## Havada oynayanlar; saç ve etek ayak noktasının altına sarkabilir.
+const AIRBORNE: Array[StringName] = [&"Slam_rise", &"Slam_hover", &"Slam_drop"]
 const LEVEL := "res://scenes/levels/test_level.tscn"
 const PHASES := ["_windup", "_active", "_recovery"]
 
@@ -33,6 +36,14 @@ func _run() -> void:
 		var enemy: Node = load("res://scenes/enemies/%s/%s.tscn" % [id, id]).instantiate()
 		_check_coverage(id, enemy, enemy.stats.combo, ["Attack"])
 		enemy.free()
+	var clone: Node = load(BOSS_SCENES + "golge_klon.tscn").instantiate()
+	_check_coverage("golge_klon", clone, clone.stats.combo, ["Attack"])
+	clone.free()
+	var boss: Node = load(BOSS_SCENES + "albasti.tscn").instantiate()
+	var boss_attacks: Array[AttackData] = boss.stats.combo + boss.stats.phase_two_combo
+	boss_attacks.append(boss.stats.slam_attack)
+	_check_coverage("albasti", boss, boss_attacks, ["Attack", "Slam"])
+	boss.free()
 
 	_level = load(LEVEL).instantiate()
 	root.add_child(_level)
@@ -49,7 +60,9 @@ func _run() -> void:
 
 
 func _check_coverage(id: String, character: Node, attacks: Array[AttackData], attack_states: Array) -> void:
-	var frames: SpriteFrames = character.get_node("Visual/Sprite").sprite_frames
+	var sprite: AnimatedSprite2D = character.get_node("Visual/Sprite")
+	var frames := sprite.sprite_frames
+	var ground := int(-sprite.offset.y)
 	var missing: Array[String] = []
 	for state in character.get_node("StateMachine").get_children():
 		if state.name not in attack_states and not frames.has_animation(state.name):
@@ -66,8 +79,9 @@ func _check_coverage(id: String, character: Node, attacks: Array[AttackData], at
 			var image := frames.get_frame_texture(animation, i).get_image()
 			var used := image.get_used_rect()
 			# Boş kare, hücre kenarında kesilen parça veya yere gömülen ayak olmamalı.
+			var lowest := image.get_height() - 1 if animation in AIRBORNE else ground + 1
 			if not used.has_area() or used.position.x == 0 or used.position.y == 0 \
-					or used.end.x == image.get_width() or used.end.y > 77:
+					or used.end.x == image.get_width() or used.end.y > lowest:
 				bad.append("%s/%d" % [animation, i])
 	_check("%s: kareler dolu, taşmıyor %s" % [id, bad], bad.is_empty())
 

@@ -31,6 +31,7 @@ func _run() -> void:
 	await _test_claws()
 	await _test_parry()
 	await _test_slam()
+	await _test_slam_poses()
 	await _test_teleport()
 	await _test_phase_two()
 	await _test_clone()
@@ -111,6 +112,28 @@ func _test_slam() -> void:
 	_key(KEY_A, false)
 	_check("takla ile çakılmadan kaçılıyor", _player.health.current == _player.health.max_health)
 	_check("çakılma sonrası açık kalıyor", _state() == "Slam")
+
+
+## Havadaki bölüm kendi pozlarıyla oynar; karanlıktaki göz katmanı gövdeyle aynı karede kalır.
+func _test_slam_poses() -> void:
+	await _setup(150.0, "Slam")
+	_boss.phase = 2
+	var sprite: AnimatedSprite2D = _boss.visual.sprite
+	var seen: Array[StringName] = []
+	var eyes_match := true
+	var eyes_seen := false
+	while _state() == "Slam":
+		await physics_frame
+		if sprite.animation not in seen:
+			seen.append(sprite.animation)
+		eyes_seen = eyes_seen or _boss.eye_glow.visible
+		eyes_match = eyes_match and _boss.eye_glow.animation == sprite.animation
+	_boss.phase = 1
+	seen.erase(&"Chase")
+	seen.erase(&"Chase_move")
+	_check("çakılma pozları sırayla oynuyor %s" % [seen], seen == [&"slam_windup", &"Slam_rise",
+			&"Slam_hover", &"Slam_drop", &"slam_active", &"slam_recovery"])
+	_check("parlayan gözler gövdeyi izliyor", eyes_seen and eyes_match)
 
 
 func _test_teleport() -> void:

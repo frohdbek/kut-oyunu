@@ -15,6 +15,9 @@ const PHASE_SUFFIXES: Dictionary[Hitbox.Phase, String] = {
 ## Döngüler rastgele kareden başlar ki yan yana düşmanlar aynı adımı atmasın.
 @export var random_phase := false
 
+## Doluyken saldırı fazı yerine bu animasyon oynar (saldırının havadaki bölümü gibi).
+var held_pose := &""
+
 var _state := &""
 var _is_attacking := false
 var _forward_speed := 0.0
@@ -44,6 +47,10 @@ func show_attack(hitbox: Hitbox) -> void:
 	super(hitbox)
 	_is_attacking = hitbox.phase != Hitbox.Phase.IDLE
 	if not _is_attacking:
+		return
+	if held_pose != &"":
+		if sprite.animation != held_pose or not sprite.is_playing():
+			sprite.play(held_pose)
 		return
 	var animation := StringName(hitbox.attack.animation + PHASE_SUFFIXES[hitbox.phase])
 	var count := sprite.sprite_frames.get_frame_count(animation)

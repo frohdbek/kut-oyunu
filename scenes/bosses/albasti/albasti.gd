@@ -9,16 +9,18 @@ var is_casting := false
 var _clones: Array[Enemy] = []
 var _clone_cooldown_left := 0.0
 
-@onready var eye_glow: Node2D = $EyeGlow
+@onready var eye_glow: AnimatedSprite2D = $EyeGlow
 @onready var slam_marker: Node2D = $SlamMarker
 
 
 func _physics_process(delta: float) -> void:
 	super(delta)
 	_clone_cooldown_left -= delta
-	# Karanlıkta görünmese de saldırı hazırlığında gözleri parlar.
-	eye_glow.scale.x = facing
+	# Karanlıkta görünmese de saldırı hazırlığında gözleri parlar. Göz katmanı gövdeyle aynı kareyi gösterir.
 	eye_glow.visible = phase == 2 and (hitbox.phase == Hitbox.Phase.WINDUP or is_casting)
+	eye_glow.scale.x = facing
+	eye_glow.animation = visual.sprite.animation
+	eye_glow.frame = visual.sprite.frame
 
 
 func boss_stats() -> AlbastiStats:

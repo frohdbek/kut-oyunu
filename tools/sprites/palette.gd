@@ -21,3 +21,12 @@ const MOSS: Array[Color] = [Color("0d1719"), Color("1f3434"), Color("38574f"), C
 const WOLF: Array[Color] = [Color("0e0f1a"), Color("262a3d"), Color("434963"), Color("747c9a")]
 const ASH: Array[Color] = [Color("201d2a"), Color("4b475a"), Color("787388"), Color("a7a2b2")]
 const EMBER: Array[Color] = [Color("3d0a16"), Color("8c1a22"), Color("dd3a2c"), Color("ffa05a")]
+
+## Albastı ve klonları. EYE renkleri başka yerde kullanılmaz; karanlıktaki göz katmanı onlardan ayrılır.
+const VEIL: Array[Color] = [Color("080611"), Color("19122b"), Color("30254b"), Color("5f4f88")]
+const GOWN: Array[Color] = [Color("140e22"), Color("2b2046"), Color("48376c"), Color("7963a0")]
+const PALE: Array[Color] = [Color("3b3347"), Color("8b8196"), Color("c6bcc4"), Color("f2eae6")]
+const EYE: Array[Color] = [Color("ff3324"), Color("ffb489")]
+const GHOST_VEIL: Array[Color] = [Color("0a0d1d"), Color("171d38"), Color("2a3560"), Color("4d5f98")]
+const GHOST_GOWN: Array[Color] = [Color("0d1124"), Color("1f2848"), Color("36446f"), Color("5d70a6")]
+const GHOST_SKIN: Array[Color] = [Color("1a2140"), Color("3f4d7c"), Color("6575a8"), Color("95a6d2")]

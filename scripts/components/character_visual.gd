@@ -1,11 +1,12 @@
 class_name CharacterVisual
 extends Node2D
 ## Karakter görsellerinin ortak tabanı: yön, renk, vurulma parlaması ve vuruş hilali.
-## Çizimi türeyenler yapar: SpriteVisual (gerçek sprite) veya PlaceholderVisual (geçici dikdörtgenler).
+## Karakterin kendisini türeyen sınıf çizer (SpriteVisual).
 
 const SLASH_STEPS := 8
 
 @export var slash_color := Color(0.87, 0.83, 0.73, 0.75)
+@export_range(1, 4) var slash_marks := 1 ## Hilal sayısı; pençede birden çok ince iz
 @export var telegraph_tint := Color.WHITE ## Saldırı hazırlığında karaktere binen renk
 @export var stunned_tint := Color(1.9, 1.6, 0.8)
 @export var flash_time := 0.1
@@ -59,14 +60,19 @@ func show_attack(hitbox: Hitbox) -> void:
 func _draw() -> void:
 	if _slash == null:
 		return
-	# Vuruş alanını kaplayan hilal.
+	# Vuruş alanını kaplayan hilal; birden çok iz iç içe ve ince çizilir.
 	var outer := Vector2(_slash.offset.x + _slash.size.x * 0.5, _slash.size.y * 0.5)
-	var center := Vector2(0, _slash.offset.y)
+	var thickness := Vector2(0.65, 0.9) if slash_marks == 1 else Vector2(0.91, 0.96)
+	for mark in slash_marks:
+		_draw_crescent(Vector2(0, _slash.offset.y), outer * (1.0 - mark * 0.2), thickness)
+
+
+func _draw_crescent(center: Vector2, outer: Vector2, thickness: Vector2) -> void:
 	var points := PackedVector2Array()
 	for i in SLASH_STEPS + 1:
 		points.append(center + _slash_direction(i) * outer)
 	for i in range(SLASH_STEPS - 1, 0, -1):
-		points.append(center + _slash_direction(i) * outer * Vector2(0.65, 0.9))
+		points.append(center + _slash_direction(i) * outer * thickness)
 	draw_colored_polygon(points, slash_color)
 
 

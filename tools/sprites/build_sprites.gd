@@ -3,7 +3,6 @@ extends SceneTree
 ## Çalıştırma: godot --headless --path . -s res://tools/sprites/build_sprites.gd
 ## Sayfada her satır bir animasyondur; elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
 
-const Canvas := preload("res://tools/sprites/pixel_canvas.gd")
 const Objects := preload("res://tools/sprites/objects.gd")
 const OUTPUT := "res://assets/sprites/"
 
@@ -13,6 +12,8 @@ var _characters := {
 	kalkanli_golge = "res://tools/sprites/kalkanli_golge.gd",
 	abasi_okcu = "res://tools/sprites/abasi_okcu.gd",
 	kara_kurt = "res://tools/sprites/kara_kurt.gd",
+	albasti = "res://tools/sprites/albasti.gd",
+	golge_klon = "res://tools/sprites/golge_klon.gd",
 }
 
 
@@ -30,20 +31,26 @@ func _build(id: String, rig: RefCounted) -> void:
 	var columns := 0
 	for animation: Dictionary in animations.values():
 		columns = maxi(columns, animation.frames.size())
-	var cell := Canvas.SIZE
+	var cell: Vector2i = rig.frame_size
 	var sheet := Image.create_empty(columns * cell.x, animations.size() * cell.y, false, Image.FORMAT_RGBA8)
+	var glow_sheet: Image = null if rig.glow_colors.is_empty() else sheet.duplicate()
 	var row := 0
 	for animation: Dictionary in animations.values():
 		for column: int in animation.frames.size():
 			var frame: Image = rig.render(animation.frames[column])
 			sheet.blit_rect(frame, Rect2i(Vector2i.ZERO, cell), Vector2i(column, row) * cell)
+			if glow_sheet != null:
+				glow_sheet.blit_rect(rig.render_glow(frame), Rect2i(Vector2i.ZERO, cell), Vector2i(column, row) * cell)
 		row += 1
 	sheet.save_png(OUTPUT + id + ".png")
-	_write_frames(id, animations)
+	_write_frames(id, animations, cell)
+	if glow_sheet != null:
+		glow_sheet.save_png(OUTPUT + id + "_glow.png")
+		_write_frames(id + "_glow", animations, cell)
 	print("%s: %d animasyon, %s px" % [id, animations.size(), sheet.get_size()])
 
 
-func _write_frames(id: String, animations: Dictionary) -> void:
+func _write_frames(id: String, animations: Dictionary, cell: Vector2i) -> void:
 	var regions := ""
 	var entries: Array[String] = []
 	var row := 0
@@ -52,9 +59,9 @@ func _write_frames(id: String, animations: Dictionary) -> void:
 		var frames: Array[String] = []
 		for column: int in animation.frames.size():
 			var region := "%s_%d" % [animation_name, column]
-			var at := Vector2i(column, row) * Canvas.SIZE
+			var at := Vector2i(column, row) * cell
 			regions += "[sub_resource type=\"AtlasTexture\" id=\"%s\"]\natlas = ExtResource(\"sheet\")\nregion = Rect2(%d, %d, %d, %d)\n\n" % [
-					region, at.x, at.y, Canvas.SIZE.x, Canvas.SIZE.y]
+					region, at.x, at.y, cell.x, cell.y]
 			frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"%s\")\n}" % region)
 		entries.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %s\n}" % [
 				", ".join(frames), animation.loop, animation_name, animation.fps])

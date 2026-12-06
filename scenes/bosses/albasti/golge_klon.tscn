@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/enemies/enemy.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/golge_klon.tres" id="stats"]
-[ext_resource type="Script" path="res://scripts/components/placeholder_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/golge_klon_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
@@ -30,77 +31,17 @@ shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("visual")
-slash_color = Color(0.6, 0.2, 0.45, 0.8)
-telegraph_tint = Color(2.3, 1.1, 1.2, 1)
-rest_angle = 2.5
-windup_angle = -0.5
-swing_angle = 2.1
+slash_color = Color(0.72, 0.2, 0.42, 0.85)
+slash_marks = 3
+random_phase = true
+telegraph_tint = Color(1.5, 0.95, 0.9, 1)
+stunned_tint = Color(1.35, 1.2, 0.85, 1)
 
-[node name="HairBack" type="Polygon2D" parent="Visual"]
-color = Color(0.13, 0.13, 0.26, 1)
-polygon = PackedVector2Array(-3, -72.7, 4.5, -72, 3, -52.5, -3, -30, -9, -9, -22.5, -0.7, -18.7, -13.5, -18.7, -37.5, -12.7, -61.5)
-
-[node name="HairRim" type="Line2D" parent="Visual"]
-points = PackedVector2Array(-4.5, -72, -12.7, -61.5, -18.7, -37.5, -18.7, -13.5, -22.5, -0.7)
-width = 1.0
-default_color = Color(0.3, 0.32, 0.6, 1)
-
-[node name="ArmBack" type="Line2D" parent="Visual"]
-points = PackedVector2Array(-3, -48, -9.7, -34.5, -4.5, -21)
-width = 3.0
-default_color = Color(0.28, 0.28, 0.48, 1)
-
-[node name="ClawsBack" type="Polygon2D" parent="Visual"]
-color = Color(0.5, 0.5, 0.72, 1)
-polygon = PackedVector2Array(-6, -22.5, -2.2, -22.5, 1.5, -12, -2.2, -16.5, -3, -10.5, -5.2, -15.7, -7.5, -11.2)
-
-[node name="Dress" type="Polygon2D" parent="Visual"]
-color = Color(0.2, 0.2, 0.38, 1)
-polygon = PackedVector2Array(-6, -52.5, 7.5, -52.5, 9.8, -31.5, 6.8, -16.5, 12.8, -1.5, 6.8, 0, 3, -5.2, 0, 0, -3.7, -4.5, -7.5, 0, -12.7, -2.2, -6.7, -18, -8.2, -34.5)
-
-[node name="DressFold1" type="Line2D" parent="Visual"]
-points = PackedVector2Array(0.8, -49.5, 2.3, -30, 0, -9)
-width = 1.0
-default_color = Color(0.15, 0.15, 0.3, 1)
-
-[node name="DressFold2" type="Line2D" parent="Visual"]
-points = PackedVector2Array(5.3, -45, 6, -28.5, 7.5, -6)
-width = 1.0
-default_color = Color(0.15, 0.15, 0.3, 1)
-
-[node name="Belt" type="Line2D" parent="Visual"]
-points = PackedVector2Array(-7.5, -34.5, 9, -33)
-width = 2.0
-default_color = Color(0.28, 0.28, 0.5, 1)
-
-[node name="Face" type="Polygon2D" parent="Visual"]
-color = Color(0.38, 0.38, 0.58, 1)
-polygon = PackedVector2Array(-3.7, -67.5, 4.5, -69, 7.5, -62.2, 4.5, -54, -1.5, -54, -4.5, -60)
-
-[node name="Eyes" type="Polygon2D" parent="Visual"]
-color = Color(0.85, 0.12, 0.14, 1)
-polygon = PackedVector2Array(1.5, -63.7, 6, -64.5, 6, -62.2, 1.5, -61.5)
-
-[node name="Mouth" type="Polygon2D" parent="Visual"]
-color = Color(0.12, 0.05, 0.08, 1)
-polygon = PackedVector2Array(2.3, -58.5, 6, -58.5, 4.5, -54.7, 3, -54.7)
-
-[node name="HairFront" type="Polygon2D" parent="Visual"]
-color = Color(0.13, 0.13, 0.26, 1)
-polygon = PackedVector2Array(-6.7, -69, 0, -74.2, 7.5, -71.2, 3, -67.5, -0.7, -60, -1.5, -42, -6, -27, -9.7, -45)
-
-[node name="Weapon" type="Node2D" parent="Visual"]
-position = Vector2(4.5, -48)
-rotation = 2.5
-
-[node name="Arm" type="Line2D" parent="Visual/Weapon"]
-points = PackedVector2Array(0, 0, 1.5, -12, 0, -24)
-width = 3.0
-default_color = Color(0.28, 0.28, 0.48, 1)
-
-[node name="Claws" type="Polygon2D" parent="Visual/Weapon"]
-color = Color(0.5, 0.5, 0.72, 1)
-polygon = PackedVector2Array(-3, -22.5, 3, -22.5, 6, -36, 2.3, -28.5, 0.8, -38.2, -0.7, -28.5, -4.5, -35.2)
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-72, -108)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(0, -33)

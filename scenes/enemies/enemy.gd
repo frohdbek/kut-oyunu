@@ -18,7 +18,7 @@ var _retreat_cooldown_left := 0.0
 var _target_behind_for := 0.0
 
 @onready var state_machine: StateMachine = $StateMachine
-@onready var visual: CharacterVisual = $Visual
+@onready var visual: SpriteVisual = $Visual
 @onready var health: HealthComponent = $Health
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox

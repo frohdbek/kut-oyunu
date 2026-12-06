@@ -11,6 +11,13 @@ const UPPER_ARM := 7.0
 const FOREARM := 7.0
 const TORSO := 13.0
 const ANKLE := 2.5 ## Bileğin tabandan yüksekliği
+const GLOW_RINGS: Dictionary[float, float] = {5.2: 0.12, 3.2: 0.28, 1.0: 0.8} ## Hale yarıçapı → opaklık, dıştan içe
+
+var frame_size := Vector2i(96, 80)
+var foot := Vector2(48, 76) ## Ayak noktasının kare içindeki yeri; sahnede Sprite.offset = -foot
+var zoom := 1.0
+## Karanlıkta da parlayan renkler. Doluysa ayrı bir "<ad>_glow" sayfası üretilir.
+var glow_colors: Array[Color] = []
 
 ## Pozda verilmeyen değerler. Açılar derece, eller omuza göre, ayaklar yere göredir.
 ## blade: 0 yukarı, 90 ileri, 180 aşağı.
@@ -37,18 +44,40 @@ func finish(_canvas: Canvas, _pose: Dictionary) -> void:
 
 
 func render(pose: Dictionary) -> Image:
-	var canvas := Canvas.new()
+	var canvas := Canvas.new(frame_size, foot, zoom)
 	draw(canvas, pose)
 	if pose.has("spin"):
 		canvas.rotate(pose.get("pivot", Vector2(0, -12)), pose.spin)
 	if pose.get("grounded", false):
 		canvas.settle()
 	finish(canvas, pose)
-	canvas.clip_below_ground()
+	if not pose.get("airborne", false):
+		canvas.clip_below_ground()
 	canvas.outline()
 	if pose.has("dissolve"):
 		canvas.dissolve(pose.dissolve, 11)
 	return canvas.image
+
+
+## Karenin yalnızca parlayan pikselleri, çevrelerinde uzaklaştıkça sönen hale ile.
+func render_glow(frame: Image) -> Image:
+	var glow := Image.create_empty(frame_size.x, frame_size.y, false, Image.FORMAT_RGBA8)
+	var lit: Array[Vector2i] = []
+	for y in frame_size.y:
+		for x in frame_size.x:
+			var color := frame.get_pixel(x, y)
+			if color.a > 0.0 and glow_colors.any(color.is_equal_approx):
+				lit.append(Vector2i(x, y))
+	for radius: float in GLOW_RINGS:
+		for pixel in lit:
+			for y in range(-int(radius), int(radius) + 1):
+				for x in range(-int(radius), int(radius) + 1):
+					var at := pixel + Vector2i(x, y)
+					if Vector2(x, y).length() <= radius and Rect2i(Vector2i.ZERO, frame_size).has_point(at):
+						glow.set_pixelv(at, Color(glow_colors[0], GLOW_RINGS[radius]))
+	for pixel in lit:
+		glow.set_pixelv(pixel, frame.get_pixelv(pixel))
+	return glow
 
 
 func pose(changes: Dictionary, base := rest) -> Dictionary:
