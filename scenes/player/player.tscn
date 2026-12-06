@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1"]
+[ext_resource type="Resource" path="res://data/player_stats.tres" id="2"]
+[ext_resource type="Script" path="res://scenes/player/player_visual.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="4"]
+[ext_resource type="Script" path="res://scenes/player/states/player_idle.gd" id="idle"]
+[ext_resource type="Script" path="res://scenes/player/states/player_run.gd" id="run"]
+[ext_resource type="Script" path="res://scenes/player/states/player_jump.gd" id="jump"]
+[ext_resource type="Script" path="res://scenes/player/states/player_fall.gd" id="fall"]
+[ext_resource type="Script" path="res://scenes/player/states/player_roll.gd" id="roll"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(16, 44)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 4.0
+script = ExtResource("1")
+stats = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3")
+
+[node name="Legs" type="ColorRect" parent="Visual"]
+offset_left = -7.0
+offset_top = -14.0
+offset_right = 7.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.16, 0.17, 0.22, 1)
+
+[node name="Kaftan" type="ColorRect" parent="Visual"]
+offset_left = -10.0
+offset_top = -34.0
+offset_right = 10.0
+offset_bottom = -10.0
+mouse_filter = 2
+color = Color(0.55, 0.12, 0.14, 1)
+
+[node name="Belt" type="ColorRect" parent="Visual"]
+offset_left = -10.0
+offset_top = -20.0
+offset_right = 10.0
+offset_bottom = -17.0
+mouse_filter = 2
+color = Color(0.85, 0.66, 0.25, 1)
+
+[node name="FurCollar" type="ColorRect" parent="Visual"]
+offset_left = -11.0
+offset_top = -36.0
+offset_right = 11.0
+offset_bottom = -31.0
+mouse_filter = 2
+color = Color(0.87, 0.83, 0.73, 1)
+
+[node name="Head" type="ColorRect" parent="Visual"]
+offset_left = -6.0
+offset_top = -43.0
+offset_right = 7.0
+offset_bottom = -36.0
+mouse_filter = 2
+color = Color(0.8, 0.62, 0.48, 1)
+
+[node name="Eye" type="ColorRect" parent="Visual"]
+offset_left = 4.0
+offset_top = -41.0
+offset_right = 6.0
+offset_bottom = -39.0
+mouse_filter = 2
+color = Color(0.07, 0.07, 0.1, 1)
+
+[node name="Bork" type="ColorRect" parent="Visual"]
+offset_left = -7.0
+offset_top = -48.0
+offset_right = 7.0
+offset_bottom = -42.0
+mouse_filter = 2
+color = Color(0.24, 0.28, 0.42, 1)
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("idle")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("run")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("jump")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("fall")
+
+[node name="Roll" type="Node" parent="StateMachine"]
+script = ExtResource("roll")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -48)
+process_callback = 0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_right_margin = 0.1

@@ -1,0 +1,33 @@
+extends PlayerState
+## Takla iptal edilemez; yönü başlangıçta kilitlenir.
+
+var _elapsed := 0.0
+
+
+func enter() -> void:
+	_elapsed = 0.0
+	player.face_input()
+	player.velocity.x = player.facing * player.stats.roll_speed
+
+
+func exit() -> void:
+	player.is_invulnerable = false
+	player.start_roll_cooldown()
+
+
+func physics_update(delta: float) -> void:
+	_elapsed += delta
+	var stats := player.stats
+	player.is_invulnerable = (
+		_elapsed >= stats.iframe_start
+		and _elapsed < stats.iframe_start + stats.iframe_duration
+	)
+	player.velocity.x = player.facing * stats.roll_speed
+	player.apply_gravity(delta)
+	if _elapsed < stats.roll_duration:
+		return
+	player.velocity.x = player.facing * stats.move_speed
+	if player.is_on_floor():
+		transition_to_ground_state()
+	else:
+		machine.transition_to(&"Fall")

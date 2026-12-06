@@ -1,0 +1,200 @@
+# Proje: KUT — Türk Mitolojisi 2D Pixel Art Souls-like
+
+> Bu dosya projenin ana tasarım belgesidir. Her oturumda önce bunu oku.
+> Kodu yazarken buradaki kurallara uy. Tasarım değişirse bu dosyayı da güncelle.
+
+## 1. Özet
+
+- **Tür:** 2D yandan görünüşlü (side-scroller) aksiyon, souls-like
+- **Görsel:** Pixel art, karanlık ve atmosferik, sınırlı renk paleti
+- **Tema:** Türk ve Altay mitolojisi
+- **Motor:** Godot 4.x (GDScript)
+- **Platform:** PC (Windows / Linux / macOS), klavye + gamepad
+- **Hedef:** Önce oynanabilir bir "dikey kesit" (1 bölge + 1 boss), sonra genişletme
+
+## 2. Hikâye
+
+Evren üç katmandan oluşur: **Gök** (Ülgen'in katı), **Yer** (insanların dünyası) ve **Yeraltı** (Erlik Han'ın ülkesi).
+Erlik Han, evreni birbirine bağlayan **Bayterek** (Hayat Ağacı)'nın köklerini zehirlemiştir. Katmanlar arasındaki sınır çözülmüş, ruhlar (kut) yerlerinden kopmuş, yeryüzü kara yaratıklarla dolmuştur.
+
+Oyuncu, kutu bedeninden ayrılmış ama ölmeyen genç bir **alp**tir. Bozkurt **Asena**'nın rehberliğinde Bayterek'in dallarından köklerine inerek Erlik Han'la yüzleşir.
+
+**Anlatım tarzı:** Az konuşma, çevreden ve eşya açıklamalarından anlaşılan hikâye (souls tarzı). Diyaloglar kısa ve gizemli.
+
+## 3. Temel Oynanış Döngüsü
+
+Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen → Gelişim yap → Boss'u yen → Yeni bölgeyi aç
+
+## 4. Mekanikler
+
+### Hareket
+- Yürüme, koşma, zıplama
+- **Takla / kaçınma (dodge roll):** Kısa süreli dokunulmazlık (i-frame, ~0.25 sn)
+- Merdiven / sarmaşık tırmanma
+- Kenara tutunma (ileride)
+
+### Dövüş
+- **Hafif saldırı** ve **ağır saldırı** (şarj edilebilir)
+- **Kalkan / savuşturma (parry):** Doğru zamanlamada düşmanı sersemletir, ardından kritik vuruş
+- **Dayanıklılık (stamina):** Saldırı, takla, koşma ve blok stamina harcar; kendiliğinden dolar
+- Saldırılar iptal edilemez, animasyona bağlıdır (souls hissi için önemli)
+- Vuruş hissi: kısa ekran sarsıntısı, hit-stop (2–4 kare donma), parçacık efekti
+
+### Ölüm ve Kut
+- Düşman öldürünce **Kut** (ruh parası) kazanılır
+- Ölünce tüm Kut ölüm yerine düşer; oyuncu son dinlendiği ağaçta dirilir
+- Ölüm yerine tekrar ulaşılırsa Kut geri alınır; yolda tekrar ölünürse kaybolur
+
+### Dinlenme Noktası: Kutsal Ağaç
+- Bez bağlanmış dilek ağaçları (Bonfire karşılığı)
+- Dinlenince: can ve şifa iksiri dolar, düşmanlar yeniden doğar, oyun kaydedilir
+- Ağaçlar arası hızlı yolculuk (ilerleyen aşamada)
+
+### İyileşme
+- **Kımız tulumu:** Sınırlı sayıda şifa (Estus karşılığı), ağaçta dolar
+- İçme animasyonu sırasında oyuncu savunmasızdır
+
+### Gelişim
+- Kutsal ağaçta Kut harcanarak özellik yükseltilir:
+  - **Can** (Yaşam)
+  - **Güç** (hasar)
+  - **Dayanıklılık** (stamina)
+  - **Tin** (büyü / kam yetenekleri — ileride)
+
+### Silahlar (başlangıç seti)
+| Silah | Özellik |
+|---|---|
+| Kılıç | Dengeli hız ve hasar |
+| Balta | Yavaş, yüksek hasar, düşmanı sersemletir |
+| Mızrak | Uzun menzil, hızlı dürtme |
+| Yay | Uzak mesafe, ok sayısı sınırlı |
+
+## 5. Dünya ve Bölgeler
+
+Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
+
+| # | Bölge | Atmosfer | Boss |
+|---|---|---|---|
+| 1 | **Yağmalanmış Oba** | Yanmış çadırlar, bozkır, gece | **Albastı** |
+| 2 | **Kara Orman** | Sisli orman, tuzaklar | **Yelbegen** (çok başlı dev) |
+| 3 | **Tepegöz'ün Mağarası** | Kemikler, dar geçitler | **Tepegöz** |
+| 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
+| 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
+
+**Dikey kesit için sadece Bölge 1 + Albastı yapılacak.**
+
+## 6. Düşmanlar (Bölge 1 için)
+
+| Düşman | Davranış |
+|---|---|
+| **Kara Gölge** (kutu çalınmış savaşçı) | Yavaş, iki vuruşluk kombo, temel düşman |
+| **Kara Kurt** | Hızlı, sıçrayarak saldırır, sürü halinde |
+| **Abası Okçu** | Uzaktan ok atar, yaklaşınca geri kaçar |
+| **Kalkanlı Gölge** | Önden saldırıya bağışık, arkadan vurulmalı veya parry |
+
+Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegraph)** olmalı.
+
+### Boss: Albastı
+- Uzun saçlı, gölgeden oluşan dişi bir ruh
+- **Faz 1:** Pençe kombosu, havaya sıçrayıp üstüne iniş, kısa ışınlanma
+- **Faz 2 (%50 can):** Arenayı karanlığa gömer, sadece ışık alanlarında görünür; gölge klonları çağırır
+- Boss can barı ekranın altında, adıyla birlikte
+
+## 7. Karakterler
+
+- **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk
+- **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir
+- **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar
+- **Umay Ana:** Gizli NPC, oyuncuya kutsama verir (ileride)
+- **Erlik Han:** Ana kötü, oyun boyunca sadece sesi ve gölgesi görülür
+
+## 8. Görsel Stil ve Teknik Kurallar
+
+- **Oyun çözünürlüğü:** 480×270, tam sayı ölçekle büyütülür (pixel-perfect)
+- Godot ayarları: `stretch mode = viewport`, `texture filter = nearest`
+- **Karakter boyutu:** Oyuncu ~32×48 px, normal düşmanlar 32–64 px, bosslar 96–160 px
+- **Tile boyutu:** 16×16 px
+- **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
+- **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
+- **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
+
+## 9. Ses
+- Kopuz, kam davulu, gırtlak şarkısı (hömey) tınıları
+- Bölgelerde sessizliğe yakın ortam sesi; boss savaşlarında müzik
+- Geçici olarak ses dosyası yoksa ses çağrıları boş bırakılabilir, ama sistem kurulmalı
+
+## 10. Kontroller
+
+| Eylem | Klavye | Gamepad |
+|---|---|---|
+| Hareket | A / D | Sol çubuk |
+| Zıpla | Space | A |
+| Takla | Shift | B |
+| Hafif saldırı | J | X |
+| Ağır saldırı | K | Y |
+| Blok / Parry | L | LB |
+| Şifa (kımız) | R | RB |
+| Etkileşim | E | Yukarı ok |
+
+Tüm tuşlar Godot **Input Map** üzerinden tanımlansın (sabit tuş kodu yok).
+
+## 11. Kod Mimarisi
+
+```
+res://
+├── scenes/
+│   ├── player/         # Player.tscn + script
+│   ├── enemies/        # Her düşman ayrı sahne
+│   ├── bosses/
+│   ├── levels/         # Bölge sahneleri
+│   ├── ui/             # HUD, menü, boss barı
+│   └── objects/        # Kutsal ağaç, kapı, kut yığını
+├── scripts/
+│   ├── components/     # HealthComponent, StaminaComponent, Hitbox, Hurtbox
+│   ├── state_machine/  # Genel durum makinesi
+│   └── autoload/       # GameManager, SaveManager, AudioManager
+├── assets/
+│   ├── sprites/
+│   ├── tiles/
+│   ├── audio/
+│   └── fonts/
+└── data/               # Silah, düşman istatistikleri (Resource dosyaları)
+```
+
+**Kurallar:**
+- Oyuncu ve düşmanlar **durum makinesi (state machine)** ile yönetilsin (Idle, Run, Jump, Attack, Roll, Hurt, Dead...)
+- Can, stamina, hasar gibi sistemler **bileşen (component)** olarak ayrı yazılsın, tekrar kullanılabilsin
+- Sayısal değerler (hasar, hız, stamina maliyeti) koda gömülmesin; `@export` değişkenler veya Resource dosyalarında dursun
+- Kayıt sistemi JSON ile `user://` klasörüne
+- Her çalışan özellikten sonra git commit at
+
+## 12. Yol Haritası
+
+### Aşama 1 — Temel hareket
+- [x] Godot projesi kurulumu, pixel-perfect ayarlar, Input Map
+- [x] Oyuncu: yürüme, zıplama, takla (i-frame ile), yerçekimi
+- [x] Test bölümü (basit tile'lar), kamera takibi
+
+### Aşama 2 — Dövüş
+- [ ] Hafif / ağır saldırı, hitbox-hurtbox sistemi
+- [ ] Stamina sistemi ve HUD (can + stamina barı)
+- [ ] Blok ve parry
+- [ ] Hit-stop, ekran sarsıntısı
+- [ ] İlk düşman: Kara Gölge
+
+### Aşama 3 — Souls döngüsü
+- [ ] Kut kazanma, ölümde düşürme ve geri alma
+- [ ] Kutsal ağaç: dinlenme, düşmanların yeniden doğması, kayıt
+- [ ] Kımız ile iyileşme
+- [ ] Seviye atlama menüsü
+
+### Aşama 4 — Dikey kesit
+- [ ] Bölge 1: Yağmalanmış Oba (tam bölüm, kısayol kapısı ile)
+- [ ] Diğer 3 düşman tipi
+- [ ] Boss: Albastı (2 faz)
+- [ ] Ana menü, duraklatma menüsü, ölüm ekranı ("ÖLDÜN" yerine: **"KUTUN SAVRULDU"**)
+
+### Aşama 5 — Genişleme
+- [ ] Gerçek pixel art sprite ve animasyonlar
+- [ ] Ses ve müzik
+- [ ] Bölge 2 ve sonrası
