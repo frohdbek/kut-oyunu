@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_48ne7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="golge"]
+[ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="tree"]
 
 [node name="TestLevel" type="Node2D" unique_id=146986433]
 script = ExtResource("1_fr1um")
@@ -41,5 +42,13 @@ position = Vector2(1250, 256)
 
 [node name="KaraGolge3" parent="." instance=ExtResource("golge")]
 position = Vector2(1400, 256)
+
+[node name="TreeWest" parent="." instance=ExtResource("tree")]
+position = Vector2(424, 256)
+tree_id = "bati"
+
+[node name="TreeEast" parent="." instance=ExtResource("tree")]
+position = Vector2(1040, 208)
+tree_id = "dogu"
 
 [node name="HUD" parent="." instance=ExtResource("hud")]

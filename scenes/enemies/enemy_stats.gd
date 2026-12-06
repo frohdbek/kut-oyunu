@@ -3,6 +3,7 @@ extends Resource
 
 @export var display_name := ""
 @export var max_health := 80.0
+@export var kut_reward := 40
 @export var poise := 35.0 ## Bu kadar duruş hasarı birikince sersemler
 @export var poise_reset_time := 2.5 ## Vurulmadan geçen bu süre sonunda duruş yenilenir, sn
 

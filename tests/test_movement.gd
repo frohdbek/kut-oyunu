@@ -12,6 +12,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	_isolate_save()
 	_level = load("res://scenes/levels/test_level.tscn").instantiate()
 	root.add_child(_level)
 	await process_frame
@@ -38,7 +39,7 @@ func _run() -> void:
 	await _test_sprint()
 
 	_player.position = Vector2(45.5 * 16.0, 250.0)
-	await _frames(120)
+	await _frames(240)
 	_check("çukura düşünce başa dönüyor",
 			_player.position.distance_to(_level.get_node("SpawnPoint").position) < 4.0)
 
@@ -110,6 +111,14 @@ func _measure_jump(hold_frames: int) -> float:
 			_key(KEY_SPACE, false)
 		top = minf(top, _player.position.y)
 	return ground - top
+
+
+## Testler oyuncunun gerçek kaydına dokunmaz.
+func _isolate_save() -> void:
+	var save_manager := root.get_node("SaveManager")
+	save_manager.save_path = "user://test_save.json"
+	save_manager.delete_save()
+	save_manager.load_game()
 
 
 func _state() -> String:

@@ -16,6 +16,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	_isolate_save()
 	_level = load("res://scenes/levels/test_level.tscn").instantiate()
 	root.add_child(_level)
 	await process_frame
@@ -197,6 +198,14 @@ func _tap(code: Key) -> void:
 	await _frames(2)
 	_key(code, false)
 	await _frames(2)
+
+
+## Testler oyuncunun gerçek kaydına dokunmaz.
+func _isolate_save() -> void:
+	var save_manager := root.get_node("SaveManager")
+	save_manager.save_path = "user://test_save.json"
+	save_manager.delete_save()
+	save_manager.load_game()
 
 
 func _state(node: Node) -> String:

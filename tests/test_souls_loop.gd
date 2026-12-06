@@ -1,0 +1,148 @@
+extends SceneTree
+## Aşama 3 testi: Kut, ölüm, kutsal ağaç, kayıt.
+## Çalıştırma: godot --headless --path . -s res://tests/test_souls_loop.gd
+
+const LEVEL := "res://scenes/levels/test_level.tscn"
+
+var _failures := 0
+var _game: Node
+var _save: Node
+var _level: Node2D
+var _player: Node2D
+var _enemy: Node2D
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	_game = root.get_node("GameManager")
+	_save = root.get_node("SaveManager")
+	_isolate_save()
+	await _open_level()
+
+	await _test_kut_and_tree()
+	await _test_drop_and_recover()
+	await _test_reload()
+	_test_broken_save()
+
+	_save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _test_kut_and_tree() -> void:
+	var reward: int = _enemy.stats.kut_reward
+	_enemy.die()
+	await _frames(60)
+	_check("düşman Kut veriyor", _game.kut == reward)
+
+	_player.health.take_damage(50.0)
+	await _tap(KEY_E)
+	_check("ağaçtan uzakta dinlenilmiyor", _game.checkpoint_tree == "")
+	await _rest_at("TreeWest")
+	_check("dinlenince can doluyor", _player.health.current == _player.health.max_health)
+	_check("dinlenince düşman doğuyor", not _enemy.is_dead() and _enemy.visible)
+	_check("dinlenince kayıt yazılıyor", FileAccess.file_exists(_save.save_path))
+
+
+func _test_drop_and_recover() -> void:
+	var kut: int = _game.kut
+	var tree: Vector2 = _level.get_node("TreeWest").position
+	_player.respawn(Vector2(600.0, 256.0))
+	await _frames(10)
+	_player.die()
+	await _frames(5)
+	_check("ölünce Kut düşüyor", _game.kut == 0 and _game.dropped_amount == kut)
+	await _frames(110)
+	_check("son ağaçta diriliyor", _player.position.distance_to(tree) < 4.0)
+	_player.respawn(Vector2(600.0, 256.0))
+	await _frames(10)
+	_check("Kut geri alınıyor", _game.kut == kut and _game.dropped_amount == 0)
+
+	# Çukurda ölüm: Kut son basılan zemine düşer.
+	_player.respawn(Vector2(680.0, 256.0))
+	_key(KEY_D, true)
+	await _until(func() -> bool: return _player.position.y > 270.0)
+	_key(KEY_D, false)
+	await _until(func() -> bool: return _player.is_dead())
+	_check("çukur öldürüyor, Kut zeminde kalıyor", _player.is_dead()
+			and absf(_game.dropped_position.y - 256.0) < 1.0)
+	await _frames(110)
+	_player.die()
+	await _frames(110)
+	_check("ikinci ölümde Kut kayboluyor", _game.kut == 0 and _game.dropped_amount == 0)
+
+
+func _test_reload() -> void:
+	_game.add_kut(75)
+	await _rest_at("TreeEast")
+	_level.free()
+	_game.new_game()
+	_check("kayıt yükleniyor", _save.load_game() and _game.kut == 75)
+	await _open_level()
+	_check("oyun son ağaçta açılıyor",
+			_player.position.distance_to(_level.get_node("TreeEast").position) < 4.0)
+
+
+func _test_broken_save() -> void:
+	var file := FileAccess.open(_save.save_path, FileAccess.WRITE)
+	file.store_string("{bozuk")
+	file.close()
+	_check("bozuk kayıt yeni oyun açıyor", not _save.load_game() and _game.kut == 0)
+	DirAccess.remove_absolute(_save.save_path + ".bozuk")
+
+
+func _open_level() -> void:
+	_level = load(LEVEL).instantiate()
+	root.add_child(_level)
+	await _frames(10)
+	_player = _level.get_node("Player")
+	_enemy = _level.get_node("KaraGolge1")
+
+
+func _rest_at(tree_name: String) -> void:
+	_player.global_position = _level.get_node(tree_name).global_position
+	await _frames(10)
+	await _tap(KEY_E)
+
+
+func _until(condition: Callable, limit := 400) -> void:
+	for i in limit:
+		if condition.call():
+			return
+		await physics_frame
+
+
+func _tap(code: Key) -> void:
+	_key(code, true)
+	await _frames(3)
+	_key(code, false)
+	await _frames(3)
+
+
+## Testler oyuncunun gerçek kaydına dokunmaz.
+func _isolate_save() -> void:
+	var save_manager := root.get_node("SaveManager")
+	save_manager.save_path = "user://test_save.json"
+	save_manager.delete_save()
+	save_manager.load_game()
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(label: String, passed: bool) -> void:
+	print("%s  %s" % ["OK  " if passed else "HATA", label])
+	_failures += int(not passed)

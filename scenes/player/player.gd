@@ -15,6 +15,9 @@ var charge := 0.0
 ## Hurt durumunun süresi; normal vuruş ve blok kırılması farklıdır.
 var stagger_duration := 0.0
 
+## Son basılan zemin. Ölünce Kut buraya düşer ki boşlukta kalmasın.
+var last_ground_position := Vector2.ZERO
+
 ## Eylem adı → erken basılan tuşun geçerli kalacağı süre.
 var _buffers: Dictionary[StringName, float] = {}
 var _coyote_left := 0.0
@@ -133,11 +136,28 @@ func start_roll_cooldown() -> void:
 	_roll_cooldown_left = stats.roll_cooldown
 
 
-func respawn(at: Vector2) -> void:
-	global_position = at
-	velocity = Vector2.ZERO
+func can_interact() -> bool:
+	return is_on_floor() and state_machine.current.name in [&"Idle", &"Run"]
+
+
+func die() -> void:
+	if is_dead():
+		return
+	health.take_damage(health.current)
+	state_machine.transition_to(&"Dead")
+
+
+## Kutsal ağaçta dinlenince ve dirilince çağrılır.
+func restore() -> void:
 	health.reset()
 	stamina.reset()
+
+
+func respawn(at: Vector2) -> void:
+	global_position = at
+	last_ground_position = at
+	velocity = Vector2.ZERO
+	restore()
 	_buffers.clear()
 	_hurt_protection_left = 0.0
 	state_machine.transition_to(&"Idle")
@@ -176,6 +196,8 @@ func _is_buffered(action: StringName) -> bool:
 
 func _update_timers(delta: float) -> void:
 	_coyote_left = stats.coyote_time if is_on_floor() else _coyote_left - delta
+	if is_on_floor():
+		last_ground_position = global_position
 	_roll_cooldown_left -= delta
 	_hurt_protection_left -= delta
 	_parry_left -= delta

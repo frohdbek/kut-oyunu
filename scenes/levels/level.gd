@@ -1,11 +1,14 @@
 class_name Level
 extends Node2D
-## Bölüm tabanı: kamera sınırlarını tile haritasından çıkarır, boşluğa düşeni başa alır.
+## Bölüm tabanı: kamera sınırları, ölüm ve diriliş, kutsal ağaçlar, yere düşen Kut.
 
-@export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce yeniden doğulur
+const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
+
+@export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
 @export var respawn_delay := 1.6 ## Ölümden sonra bekleme, sn
 
 var _bounds: Rect2i
+var _kut_pile: KutPile
 
 @onready var tiles: TileMapLayer = $Tiles
 @onready var player: Player = $Player
@@ -23,6 +26,10 @@ func _ready() -> void:
 	player.camera.limit_bottom = _bounds.end.y
 	hud.bind(player)
 	player.died.connect(_on_player_died)
+	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		enemy.died.connect(_on_enemy_died)
+	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
+		tree.rest_requested.connect(rest)
 	restart()
 
 
@@ -31,16 +38,65 @@ func _physics_process(_delta: float) -> void:
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		if enemy.global_position.y > fall_limit:
 			enemy.die()
-	if player.global_position.y > fall_limit and not player.is_dead():
-		restart()
+	if player.global_position.y > fall_limit:
+		player.die()
 
 
-## Oyuncuyu başa alır, düşmanları yeniden doğurur.
+## Oyuncuyu son ağaçta diriltir, düşmanları yeniden doğurur.
 func restart() -> void:
-	player.respawn(spawn_point.global_position)
+	var tree := _checkpoint_tree()
+	player.respawn(tree.global_position if tree else spawn_point.global_position)
 	get_tree().call_group(&"enemies", &"reset")
+	_update_active_tree()
+	_place_kut_pile()
+
+
+func rest(tree: SacredTree) -> void:
+	GameManager.set_checkpoint(scene_file_path, tree.tree_id)
+	player.restore()
+	get_tree().call_group(&"enemies", &"reset")
+	_update_active_tree()
+	SaveManager.save_game()
+
+
+func _checkpoint_tree() -> SacredTree:
+	if GameManager.checkpoint_level != scene_file_path:
+		return null
+	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
+		if tree.tree_id == GameManager.checkpoint_tree:
+			return tree
+	return null
+
+
+func _update_active_tree() -> void:
+	var active := _checkpoint_tree()
+	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
+		tree.set_active(tree == active)
+
+
+func _place_kut_pile() -> void:
+	if is_instance_valid(_kut_pile):
+		_kut_pile.queue_free()
+	_kut_pile = null
+	if GameManager.dropped_amount <= 0 or GameManager.dropped_level != scene_file_path:
+		return
+	_kut_pile = KUT_PILE.instantiate()
+	_kut_pile.position = GameManager.dropped_position
+	_kut_pile.collected.connect(_on_kut_collected)
+	add_child(_kut_pile)
+
+
+func _on_enemy_died(enemy: Enemy) -> void:
+	GameManager.add_kut(enemy.stats.kut_reward)
+
+
+func _on_kut_collected() -> void:
+	GameManager.recover_kut()
+	SaveManager.save_game()
 
 
 func _on_player_died() -> void:
+	GameManager.drop_kut(scene_file_path, player.last_ground_position)
+	SaveManager.save_game()
 	await get_tree().create_timer(respawn_delay, false, true).timeout
 	restart()
