@@ -213,7 +213,7 @@ func _apply_attributes() -> void:
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_dead() or is_invulnerable or _hurt_protection_left > 0.0:
 		return Hurtbox.Result.IGNORED
-	if state_machine.current.name == &"Block" and hit.direction != facing:
+	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
 	health.take_damage(hit.damage)
 	visual.flash()

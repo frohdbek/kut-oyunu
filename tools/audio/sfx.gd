@@ -16,6 +16,8 @@ const PEAKS := {
 	golge_alert = -12.0, golge_windup = -17.0, golge_death = -10.0,
 	okcu_alert = -13.0,
 	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
+	arcura_alert = -9.0, arcura_windup = -14.0, arcura_death = -9.0,
+	trap_snap = -6.0, log_creak = -18.0, plank_crack = -10.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
@@ -254,6 +256,63 @@ func kurt_death() -> Synth:
 func _growl(s: Synth, at: float, duration: float) -> void:
 	s.voice(at, duration, [52.0, 66.0, 58.0], [[[420.0, 560.0], 2.5, 1.0], [[1500.0], 3.0, 0.5]],
 			1.0, 0.08, 0.12, 0.35, 0.9)
+
+
+## Kütüğün çatırdayarak doğrulması ve kovuktan gelen uğultu.
+func arcura_alert() -> Synth:
+	var s := Synth.new(1.2)
+	_creak(s, 0.0, 0.6, 1.0)
+	s.voice(0.2, 0.95, [58.0, 74.0, 52.0], [[[260.0, 480.0, 240.0], 6.0, 1.0], [[900.0, 700.0], 8.0, 0.4]], 1.6, 0.2, 0.4, 0.06, 0.4)
+	return s
+
+
+func arcura_windup() -> Synth:
+	var s := Synth.new(0.55)
+	_creak(s, 0.0, 0.5, 1.0)
+	return s
+
+
+func arcura_death() -> Synth:
+	var s := Synth.new(1.3)
+	s.voice(0.0, 1.0, [90.0, 60.0, 38.0], [[[480.0, 220.0], 5.0, 1.0], [[1000.0, 600.0], 7.0, 0.4]], 1.4, 0.03, 0.6, 0.08, 0.4)
+	for i in 9:
+		s.noise(0.05 + i * 0.08 + s.rng.randf() * 0.04, 0.07, s.rng.randf_range(500.0, 1600.0), 400.0, 2.5, 0.7 - i * 0.05, 0.001, 0.016)
+	return s
+
+
+## Gerilen odun: sıklaşıp seyrelen küçük kopuşlar.
+func _creak(s: Synth, at: float, duration: float, level: float) -> void:
+	var t := 0.0
+	while t < duration:
+		var pitch := lerpf(320.0, 620.0, sin(t / duration * PI))
+		s.noise(at + t, 0.03, pitch * s.rng.randf_range(0.9, 1.1), pitch, 7.0, level * s.rng.randf_range(0.5, 1.0), 0.001, 0.009)
+		t += lerpf(0.04, 0.014, sin(t / duration * PI))
+
+
+# --- Tuzaklar
+
+func trap_snap() -> Synth:
+	var s := Synth.new(0.5)
+	s.tone(0.0, 0.45, 740.0, 720.0, 0.5, 0.001, 0.08, METAL)
+	s.noise(0.0, 0.05, 3200.0, 1200.0, 0.8, 0.9, 0.001, 0.012)
+	s.tone(0.0, 0.15, 200.0, 80.0, 0.8, 0.001, 0.04)
+	s.tone(0.07, 0.3, 980.0, 970.0, 0.15, 0.001, 0.05, METAL)
+	return s
+
+
+func log_creak() -> Synth:
+	var s := Synth.new(0.9)
+	_creak(s, 0.0, 0.45, 0.6)
+	s.noise(0.3, 0.6, 220.0, 500.0, 1.2, 0.5, 0.25, 0.12)
+	return s
+
+
+func plank_crack() -> Synth:
+	var s := Synth.new(0.6)
+	for at: float in [0.0, 0.13, 0.2, 0.42]:
+		s.noise(at, 0.09, 1500.0, 500.0, 1.4, 0.9, 0.001, 0.02)
+		s.tone(at, 0.08, 260.0, 140.0, 0.5, 0.001, 0.02)
+	return s
 
 
 # --- Albastı

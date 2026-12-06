@@ -31,5 +31,10 @@ const GHOST_VEIL: Array[Color] = [Color("0a0d1d"), Color("171d38"), Color("2a356
 const GHOST_GOWN: Array[Color] = [Color("0d1124"), Color("1f2848"), Color("36446f"), Color("5d70a6")]
 const GHOST_SKIN: Array[Color] = [Color("1a2140"), Color("3f4d7c"), Color("6575a8"), Color("95a6d2")]
 
+## Orman ruhları: yaşlı kabuk, yosun ve kovuktan bakan göz.
+const BARK: Array[Color] = [Color("100c10"), Color("2b2220"), Color("4b3c31"), Color("75604a")]
+const FOREST: Array[Color] = [Color("0c1612"), Color("1d3323"), Color("365333"), Color("69834a")]
+const WISP: Array[Color] = [Color("7d8f2e"), Color("d8e06a"), Color("fbffc4")]
+
 ## Asena'nın gök rengi kürkü.
 const SKY: Array[Color] = [Color("13233f"), Color("2f5482"), Color("6296c2"), Color("c4e6f5")]

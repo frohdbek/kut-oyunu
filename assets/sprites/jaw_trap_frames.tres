@@ -1,0 +1,44 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/jaw_trap.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="Snap_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 24, 40, 24)
+
+[sub_resource type="AtlasTexture" id="Snap_1"]
+atlas = ExtResource("sheet")
+region = Rect2(40, 24, 40, 24)
+
+[sub_resource type="AtlasTexture" id="Snap_2"]
+atlas = ExtResource("sheet")
+region = Rect2(80, 24, 40, 24)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Snap_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Snap_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Snap_2")
+}],
+"loop": false,
+"name": &"Snap",
+"speed": 30.0
+}]

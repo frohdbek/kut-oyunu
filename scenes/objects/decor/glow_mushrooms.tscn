@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/glow_mushrooms.png" id="image"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="GlowMushrooms" type="Node2D"]
+z_index = -2
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(0.2, 0.75, 0.65, 0.34)
+material = SubResource("add")
+position = Vector2(0, -10)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+speed = 1.6
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("image")
+centered = false
+offset = Vector2(-16, -22)

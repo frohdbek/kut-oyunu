@@ -125,7 +125,7 @@ func start_retreat_cooldown() -> void:
 ## Hedefi fark edince çağrılır; sürüsünü de uyandırır.
 func notice_target() -> void:
 	AudioManager.play_at(stats.alert_sound, global_position)
-	state_machine.transition_to(&"Chase")
+	state_machine.transition_to(&"Rise" if state_machine.has_node(^"Rise") else &"Chase")
 	for other: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		if (
 			other.stats == stats
@@ -214,6 +214,7 @@ func _show_health_bar(shown: bool) -> void:
 func _guards_against(hit: HitInfo) -> bool:
 	return (
 		stats.guards_front
+		and hit.attack.can_be_blocked
 		and hit.direction != facing
 		and state_machine.current.name not in [&"Hurt", &"Stunned"]
 	)

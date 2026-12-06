@@ -87,7 +87,9 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Dikey kesit için sadece Bölge 1 + Albastı yapılacak.**
+**Dikey kesit (Bölge 1 + Albastı) bitti; sırada Bölge 2'nin boss'u Yelbegen var.**
+
+**Bölgeler arası geçiş:** Karşılıklı iki `LevelExit` (`scenes/objects/level_exit.tscn`) aynı `exit_id` değerini taşır. Can ve kımız geçişte olduğu gibi kalır. Yeni bölgede dinlenmeden ölen oyuncu son dinlendiği bölgede dirilir, Kut'u öldüğü bölgede kalır. Boss'un ardındaki yol `BossArena` içindeki isteğe bağlı `ExitDoor` ile kapalıdır, zaferle açılır
 
 ### Bölge 1 planı: Yağmalanmış Oba
 Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
@@ -95,6 +97,25 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
+5. **Orman geçidi:** Arenanın sağında; Albastı yenilince açılır, Kara Orman'a çıkar
+
+### Bölge 2 planı: Kara Orman
+`scenes/levels/orman/kara_orman.tscn`:
+1. **Yüzey (soldan sağa):** Mağara ağzı → orman ağzı ağacı → kapan ve kurtlar → kazıklı çukur (çürük tahtalar) → sallanan kütükler ve okçu kulesi → ilk kuyu
+2. **Kök tüneli:** Kazık çukuru → kütük → dipsiz çukur (üç çürük tahta) → ikinci kuyudan yüzeye
+3. **Kısayol:** Orman içi ağacının solundaki kapı yalnızca sağdan açılır, ormanın başına bağlar
+4. **Dikenli duvar:** Yelbegen'in arenasına giden yol; arena yapılınca açılacak
+
+### Tuzaklar (`scenes/objects/traps/`)
+| Tuzak | Davranış |
+|---|---|
+| **Kapan** | Basana kapanır; takla zararsız kapatır |
+| **Sallanan kütük** | Hızlıyken vurur ve savurur, yavaşladığı uçlarda zararsızdır |
+| **Çürük tahta** | Basınca çatırdar, yarım saniye sonra düşer, sonra yerine gelir |
+| **Kazıklar** | Değdikçe yaralar |
+
+- Tuzaklar bloklanamaz (`AttackData.can_be_blocked = false`) ve düşmanları da yaralar. Düşmanı kütüğün erişiminden (yaklaşık 6 karo) uzağa yerleştir
+- `traps` grubundakiler dinlenince `reset()` ile yeniden kurulur; vuruş alanı `Hazard` sınıfıdır
 
 ## 6. Düşmanlar (Bölge 1 için)
 
@@ -104,6 +125,8 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 | **Kara Kurt** | Hızlı, sıçrayarak saldırır, sürü halinde |
 | **Abası Okçu** (boynuzlu kukuleta, tek göz) | Uzaktan ok atar, yaklaşınca geri kaçar |
 | **Kalkanlı Gölge** (yüz maskeli miğfer, mızrak) | Önden saldırıya bağışık, arkadan vurulmalı veya parry |
+
+**Bölge 2'de ayrıca:** **Arçura** (orman ruhu): kütük kılığında bekler, yaklaşınca doğrulur (`Rise` durumu), yavaş ama uzun kollu ve ağır vurur. Gerçek kütüklerin arasına konur.
 
 Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegraph)** olmalı.
 
@@ -134,13 +157,14 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak)
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`. Saldırının içinde ayrı poz gerekirse durum `visual.held_pose` atar (Albastı'nın yükselişi ve düşüşü)
 - **Çevre nesneleri:** `tools/environment/` içindeki betikler (`prop.gd` tabanı); aynı `build_sprites.gd` ile üretilir. Yalnızca bazılarını üretmek için sona ad eklenir: `-- tug campfire`. Nesneler karakterlerden soluk renklidir
 - **Karolar:** `build_tiles.gd` karo resmini ve TileSet'i üretir. Toprak ve taş karosu komşularına göre seçilir: haritayı değiştirdikten sonra `godot --headless --path . -s res://tools/environment/paint_level.gd -- <bölüm.tscn>` çalıştır. Bölümde `Tiles`, `BackTiles`, `Weeds`, `Grass` katmanları olur; `Tiles/Shade` (`GroundShade`) toprağın içini karartır
-- **Arka plan:** `build_backdrop.gd` → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder
+- **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`); her tema kendi karo resmini ve TileSet'ini alır
+- **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder
 - **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
 - **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
 
@@ -245,4 +269,7 @@ res://
   - [x] Albastı ve gölge klonları
   - [x] Çevre: zemin, çadırlar, kutsal ağaç, Asena
 - [x] Ses ve müzik
-- [ ] Bölge 2 ve sonrası
+- [ ] Bölge 2
+  - [x] Kara Orman: bölüm, bölge geçişi, tuzaklar, Arçura
+  - [ ] Boss: Yelbegen ve arenası
+- [ ] Bölge 3 ve sonrası

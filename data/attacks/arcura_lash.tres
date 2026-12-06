@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.6
+active = 0.12
+recovery = 0.35
+damage = 22.0
+knockback = 120.0
+block_stamina_cost = 26.0
+stamina_cost = 0.0
+lunge_speed = 30.0
+size = Vector2(46, 26)
+offset = Vector2(29, -26)
+animation = "lash"
+slash_arc = false
+hit_stop_frames = 3
+shake = 3.0
+windup_sound = &"arcura_windup"
+swing_sound = &"swing_heavy"

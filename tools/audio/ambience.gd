@@ -2,7 +2,7 @@ extends RefCounted
 ## Döngülü ortam sesleri. Sessizliğe yakın: rüzgâr, ateş, uzak sesler.
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {bozkir = -20.0, kurgan = -20.0, ates = -20.0}
+const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0}
 
 
 func build(id: String) -> Synth:
@@ -40,6 +40,23 @@ func kurgan() -> Synth:
 		var pitch := s.rng.randf_range(900.0, 1500.0)
 		s.tone(at, 0.12, pitch * 0.8, pitch * 1.5, 0.07, 0.002, 0.03)
 	s.reverb(0.8, 3.0)
+	return s
+
+
+## Kara Orman: ağaçların arasında boğuk rüzgâr, baykuş, gıcırdayan dallar.
+func orman() -> Synth:
+	var s := Synth.new(34.0, true, 14)
+	_wind(s, 180.0, 90.0, 0.9, 1.0)
+	_wind(s, 520.0, 240.0, 2.0, 0.25)
+	for at: float in [6.0, 21.5]:
+		for note: Array in [[0.0, 0.22], [0.42, 0.18], [0.66, 0.5]]:
+			s.voice(at + note[0], note[1], [365.0, 385.0, 350.0], [[[380.0], 7.0, 1.0]], 0.07, 0.06, 0.1, 0.004, 0.05)
+	for at: float in [2.6, 13.8, 17.1, 29.3]:
+		var t := 0.0
+		while t < 0.7:
+			s.noise(at + t, 0.03, 300.0 + 260.0 * sin(t * 4.4), 300.0, 7.0, 0.045, 0.001, 0.009)
+			t += s.rng.randf_range(0.02, 0.05)
+	s.reverb(0.7, 2.6)
 	return s
 
 

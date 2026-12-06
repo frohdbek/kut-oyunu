@@ -15,6 +15,7 @@ const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 
 var _bounds: Rect2i
 var _is_deep := false
+var _has_travelled := false ## Bölüme başka bölgeden yürüyerek gelindi
 var _kut_pile: KutPile
 
 @onready var tiles: TileMapLayer = $Tiles
@@ -42,6 +43,7 @@ func _ready() -> void:
 		tree.rest_requested.connect(rest)
 		tree.asena.spoke.connect(hud.show_subtitle)
 	restart()
+	_arrive()
 	AudioManager.stop_music()
 	_set_deep(_is_below(0.0))
 	if not display_name.is_empty():
@@ -68,6 +70,7 @@ func _notification(what: int) -> void:
 
 ## Oyuncuyu son ağaçta diriltir, düşmanları yeniden doğurur.
 func restart() -> void:
+	_has_travelled = false
 	var tree := _checkpoint_tree()
 	player.respawn(tree.global_position if tree else spawn_point.global_position)
 	_reset_enemies()
@@ -75,7 +78,20 @@ func restart() -> void:
 	_place_kut_pile()
 
 
+## Başka bölgeden gelen oyuncuyu geçide koyar; canı ve kımızı geldiği gibi kalır.
+func _arrive() -> void:
+	for exit: LevelExit in get_tree().get_nodes_in_group(&"level_exits"):
+		if exit.exit_id != GameManager.travel_exit:
+			continue
+		_has_travelled = true
+		player.respawn(exit.global_position + exit.arrival_offset)
+		player.health.take_damage(player.health.max_health - GameManager.travel_health)
+		player.flask.set_charges(GameManager.travel_flasks)
+	GameManager.travel_exit = ""
+
+
 func rest(tree: SacredTree) -> void:
+	_has_travelled = false
 	GameManager.set_checkpoint(scene_file_path, tree.tree_id)
 	player.restore()
 	_reset_enemies()
@@ -100,6 +116,7 @@ func _reset_enemies() -> void:
 	get_tree().call_group(&"enemies", &"reset")
 	get_tree().call_group(&"projectiles", &"queue_free")
 	get_tree().call_group(&"boss_arenas", &"reset")
+	get_tree().call_group(&"traps", &"reset")
 
 
 func _checkpoint_tree() -> SacredTree:
@@ -146,5 +163,9 @@ func _on_player_died() -> void:
 	AudioManager.stop_music()
 	AudioManager.play(&"player_death")
 	await death_screen.play()
+	# Bu bölgede henüz dinlenilmediyse son ağaç başka bölgededir.
+	if _has_travelled and GameManager.current_level() != scene_file_path:
+		ScreenFade.change_scene(GameManager.current_level())
+		return
 	restart()
 	death_screen.finish()

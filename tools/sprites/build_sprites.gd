@@ -13,6 +13,7 @@ var _characters := {
 	kalkanli_golge = "res://tools/sprites/kalkanli_golge.gd",
 	abasi_okcu = "res://tools/sprites/abasi_okcu.gd",
 	kara_kurt = "res://tools/sprites/kara_kurt.gd",
+	arcura = "res://tools/sprites/arcura.gd",
 	albasti = "res://tools/sprites/albasti.gd",
 	golge_klon = "res://tools/sprites/golge_klon.gd",
 	asena = "res://tools/sprites/asena.gd",
@@ -28,6 +29,14 @@ var _props := {
 	shortcut_gate = "res://tools/environment/shortcut_gate.gd",
 	kut_pile = "res://tools/environment/kut_pile.gd",
 	fog_gate = "res://tools/environment/fog_gate.gd",
+	stump = "res://tools/environment/stump.gd",
+	dark_pine = "res://tools/environment/dark_pine.gd",
+	glow_mushrooms = "res://tools/environment/glow_mushrooms.gd",
+	thorns = "res://tools/environment/thorns.gd",
+	jaw_trap = "res://tools/environment/jaw_trap.gd",
+	swinging_log = "res://tools/environment/swinging_log.gd",
+	rotten_plank = "res://tools/environment/rotten_plank.gd",
+	spikes = "res://tools/environment/spikes.gd",
 }
 
 

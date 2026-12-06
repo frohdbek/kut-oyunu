@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/arcura_lash.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/arcura_pound.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Arçura"
+max_health = 110.0
+kut_reward = 70
+poise = 55.0
+move_speed = 34.0
+turn_delay = 0.35
+detection_range = 52.0
+lose_range = 210.0
+attack_range = 48.0
+attack_cooldown = 0.9
+cooldown_variance = 0.4
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+alert_sound = &"arcura_alert"
+death_sound = &"arcura_death"
+death_duration = 0.8

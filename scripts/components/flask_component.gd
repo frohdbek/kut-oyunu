@@ -15,10 +15,13 @@ func _ready() -> void:
 
 
 func refill() -> void:
-	charges = max_charges
-	changed.emit(charges)
+	set_charges(max_charges)
 
 
 func consume() -> void:
-	charges -= 1
+	set_charges(charges - 1)
+
+
+func set_charges(amount: int) -> void:
+	charges = amount
 	changed.emit(charges)

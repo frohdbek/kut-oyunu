@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/thorns.png" id="image"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(52, 400)
+
+[node name="ThornWall" type="StaticBody2D"]
+z_index = -1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -200)
+shape = SubResource("body")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("image")
+centered = false
+offset = Vector2(-36, -109)

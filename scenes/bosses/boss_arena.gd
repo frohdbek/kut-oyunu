@@ -16,6 +16,8 @@ var is_fighting := false
 @onready var trigger: Area2D = $Trigger
 @onready var door_shape: CollisionShape2D = $Door/CollisionShape2D
 @onready var door_visual: CanvasItem = $Door/Visual
+## Varsa boss yenilene kadar kapalı durur ve sonraki bölgenin yolunu açar.
+@onready var exit_door: StaticBody2D = get_node_or_null(^"ExitDoor")
 @onready var darkness: ArenaDarkness = get_node_or_null(^"Darkness")
 
 
@@ -26,6 +28,7 @@ func _ready() -> void:
 	door_visual.modulate.a = 0.0
 	door_shape.disabled = true
 	if is_defeated():
+		_open_exit()
 		boss.queue_free()
 
 
@@ -74,6 +77,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 func _on_boss_died(_enemy: Enemy) -> void:
 	GameManager.set_flag(_flag())
 	_end_fight()
+	_open_exit()
 	_hud().show_title(victory_text)
 	AudioManager.play(&"victory")
 	# Bölüm aynı sinyalde Kut ödülünü ekler; kayıt ondan sonra yazılsın.
@@ -85,6 +89,13 @@ func _end_fight() -> void:
 	AudioManager.stop_music()
 	_set_door_closed(false)
 	_hud().hide_boss()
+
+
+func _open_exit() -> void:
+	if exit_door == null:
+		return
+	(exit_door.get_node(^"CollisionShape2D") as CollisionShape2D).set_deferred("disabled", true)
+	create_tween().tween_property(exit_door, "modulate:a", 0.0, door_fade_time)
 
 
 func _set_door_closed(closed: bool) -> void:

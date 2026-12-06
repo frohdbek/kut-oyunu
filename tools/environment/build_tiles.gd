@@ -1,24 +1,25 @@
 extends SceneTree
-## Bölge 1 karo resmini ve TileSet'i üretir.
+## Her bölgenin karo resmini ve TileSet'ini üretir.
 ## Çalıştırma: godot --headless --path . -s res://tools/environment/build_tiles.gd (ardından --import)
 
 const Tiles := preload("res://tools/environment/ground_tiles.gd")
-const IMAGE := "res://assets/tiles/oba_tiles.png"
-const TILE_SET := "res://assets/tiles/oba_tileset.tres"
+const IMAGE := "res://assets/tiles/%s_tiles.png"
+const TILE_SET := "res://assets/tiles/%s_tileset.tres"
 const FULL := Vector4(-8, -8, 8, 8)
 const PLANK := Vector4(-8, -8, 8, -3)
 
 
 func _initialize() -> void:
 	quit.call_deferred()
-	Tiles.atlas().save_png(IMAGE)
-	var file := FileAccess.open(TILE_SET, FileAccess.WRITE)
-	file.store_string(_tile_set())
-	print("Karolar yazıldı: ", Tiles.masks().size(), " kenar birleşimi")
+	for theme: String in Tiles.THEMES:
+		Tiles.atlas(theme).save_png(IMAGE % theme)
+		var file := FileAccess.open(TILE_SET % theme, FileAccess.WRITE)
+		file.store_string(_tile_set(IMAGE % theme))
+		print("%s karoları yazıldı: %d kenar birleşimi" % [theme, Tiles.masks().size()])
 
 
 ## Kaynak metin olarak yazılır ki yeni resim içe aktarılmadan da üretilebilsin.
-func _tile_set() -> String:
+func _tile_set(image_path: String) -> String:
 	var cells := ""
 	for row in Tiles.STONE_ROW + Tiles.VARIANTS:
 		for column in Tiles.COLUMNS:
@@ -39,7 +40,7 @@ physics_layer_0/collision_mask = 0
 custom_data_layer_0/name = "kind"
 custom_data_layer_0/type = %d
 sources/0 = SubResource("source")
-""" % [IMAGE, cells, TYPE_STRING_NAME]
+""" % [image_path, cells, TYPE_STRING_NAME]
 
 
 func _cell(at: Vector2i, box: Vector4, kind: StringName) -> String:

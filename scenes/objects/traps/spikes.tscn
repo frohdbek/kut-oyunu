@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/traps/hazard.gd" id="hazard"]
+[ext_resource type="Resource" path="res://data/attacks/trap_spikes.tres" id="attack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/spikes.png" id="image"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(28, 10)
+
+[node name="Spikes" type="Area2D"]
+collision_layer = 0
+collision_mask = 24
+monitorable = false
+script = ExtResource("hazard")
+attack = ExtResource("attack")
+continuous = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("area")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("image")
+centered = false
+offset = Vector2(-18, -20)

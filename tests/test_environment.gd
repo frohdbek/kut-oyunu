@@ -4,6 +4,7 @@ extends SceneTree
 
 const Tiles := preload("res://tools/environment/ground_tiles.gd")
 const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const FOREST := "res://scenes/levels/orman/kara_orman.tscn"
 const SOLID: Array[StringName] = [&"earth", &"stone"]
 
 var _failures := 0
@@ -25,7 +26,10 @@ func _run() -> void:
 	await _frames(10)
 	_player = _level.player
 
-	_test_tiles()
+	_test_tiles(_level.tiles, "Oba")
+	var forest: Node = load(FOREST).instantiate()
+	_test_tiles(forest.get_node("Tiles"), "Kara Orman")
+	forest.free()
 	_test_shade()
 	await _test_asena()
 	await _test_active_tree()
@@ -36,20 +40,19 @@ func _run() -> void:
 
 
 ## Harita elle değiştirilip boyama aracı çalıştırılmadıysa burada yakalanır.
-func _test_tiles() -> void:
+func _test_tiles(ground: TileMapLayer, place: String) -> void:
 	var wrong: Array[Vector2i] = []
-	var ground: TileMapLayer = _level.tiles
 	for cell in ground.get_used_cells():
-		if _kind(cell) not in SOLID:
+		if _kind(ground, cell) not in SOLID:
 			continue
 		var mask := 0
 		for bit in Tiles.NEIGHBORS:
 			var next := cell + Tiles.NEIGHBORS[bit]
-			if not ground.get_used_rect().has_point(next) or _kind(next) in SOLID:
+			if not ground.get_used_rect().has_point(next) or _kind(ground, next) in SOLID:
 				mask |= bit
 		if Tiles.masks()[ground.get_cell_atlas_coords(cell).x] != Tiles.clean_mask(mask):
 			wrong.append(cell)
-	_check("toprak ve taş kenarları komşularına uyuyor %s" % [wrong.slice(0, 5)], wrong.is_empty())
+	_check("%s: toprak ve taş kenarları komşularına uyuyor %s" % [place, wrong.slice(0, 5)], wrong.is_empty())
 
 
 func _test_shade() -> void:
@@ -89,8 +92,8 @@ func _test_active_tree() -> void:
 	_check("yalnızca dinlenilen ağaç ışık saçıyor", tree.light.visible and not other.light.visible)
 
 
-func _kind(cell: Vector2i) -> StringName:
-	var data: TileData = _level.tiles.get_cell_tile_data(cell)
+func _kind(ground: TileMapLayer, cell: Vector2i) -> StringName:
+	var data: TileData = ground.get_cell_tile_data(cell)
 	return data.get_custom_data("kind") if data != null else &""
 
 

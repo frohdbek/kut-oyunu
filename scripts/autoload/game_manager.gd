@@ -22,6 +22,10 @@ var dropped_level := ""
 var dropped_position := Vector2.ZERO
 ## Dünyadaki kalıcı değişiklikler: açılan kapılar, ileride yenilen bosslar.
 var flags: Dictionary[String, bool] = {}
+## Bölge geçişinde taşınanlar. Yeni bölüm okuyunca boşalır, kayda yazılmaz.
+var travel_exit := ""
+var travel_health := 0.0
+var travel_flasks := 0
 
 
 func new_game() -> void:
@@ -72,6 +76,12 @@ func current_level() -> String:
 	return checkpoint_level if ResourceLoader.exists(checkpoint_level) else START_LEVEL
 
 
+func start_travel(exit_id: String, health: float, flasks: int) -> void:
+	travel_exit = exit_id
+	travel_health = health
+	travel_flasks = flasks
+
+
 func set_flag(flag: String) -> void:
 	flags[flag] = true
 
@@ -96,6 +106,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(data: Dictionary) -> void:
 	kut = int(data.get("kut", 0))
+	travel_exit = ""
 	var saved_levels: Dictionary = data.get("levels", {})
 	for attribute in ATTRIBUTES:
 		levels[attribute] = int(saved_levels.get(String(attribute), 0))
