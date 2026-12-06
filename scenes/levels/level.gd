@@ -13,6 +13,7 @@ var _kut_pile: KutPile
 @onready var tiles: TileMapLayer = $Tiles
 @onready var player: Player = $Player
 @onready var hud: HUD = $HUD
+@onready var rest_menu: RestMenu = $RestMenu
 @onready var spawn_point: Marker2D = $SpawnPoint
 
 
@@ -57,6 +58,7 @@ func rest(tree: SacredTree) -> void:
 	get_tree().call_group(&"enemies", &"reset")
 	_update_active_tree()
 	SaveManager.save_game()
+	rest_menu.open(player)
 
 
 func _checkpoint_tree() -> SacredTree:

@@ -3,7 +3,15 @@ extends Node
 
 signal kut_changed(amount: int)
 
+const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
+const VITALITY := &"vitality" ## Can
+const STRENGTH := &"strength" ## Güç
+const ENDURANCE := &"endurance" ## Dayanıklılık
+const ATTRIBUTES: Array[StringName] = [VITALITY, STRENGTH, ENDURANCE]
+
 var kut := 0
+## Özellik adı → satın alınan seviye sayısı.
+var levels: Dictionary[StringName, int] = {}
 ## Son dinlenilen ağaç. Boşsa oyuncu bölümün başlangıç noktasında doğar.
 var checkpoint_level := ""
 var checkpoint_tree := ""
@@ -35,6 +43,22 @@ func recover_kut() -> void:
 	dropped_amount = 0
 
 
+func level_up_cost() -> int:
+	var total := 0
+	for attribute in ATTRIBUTES:
+		total += levels[attribute]
+	return PROGRESSION.cost(total)
+
+
+func try_level_up(attribute: StringName) -> bool:
+	var cost := level_up_cost()
+	if kut < cost:
+		return false
+	levels[attribute] += 1
+	add_kut(-cost)
+	return true
+
+
 func set_checkpoint(level: String, tree_id: String) -> void:
 	checkpoint_level = level
 	checkpoint_tree = tree_id
@@ -43,6 +67,7 @@ func set_checkpoint(level: String, tree_id: String) -> void:
 func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
+		"levels": levels.duplicate(),
 		"checkpoint_level": checkpoint_level,
 		"checkpoint_tree": checkpoint_tree,
 		"dropped_amount": dropped_amount,
@@ -54,6 +79,9 @@ func to_dict() -> Dictionary:
 
 func from_dict(data: Dictionary) -> void:
 	kut = int(data.get("kut", 0))
+	var saved_levels: Dictionary = data.get("levels", {})
+	for attribute in ATTRIBUTES:
+		levels[attribute] = int(saved_levels.get(String(attribute), 0))
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
 	dropped_amount = int(data.get("dropped_amount", 0))

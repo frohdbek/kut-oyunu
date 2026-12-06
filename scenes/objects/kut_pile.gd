@@ -11,6 +11,11 @@ var _time := 0.0
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	# Diriliş karesinde fizik motoru oyuncuyu hâlâ ölüm yerinde görür; hemen toplanmasın.
+	monitoring = false
+	for i in 2:
+		await get_tree().physics_frame
+	monitoring = true
 
 
 func _process(delta: float) -> void:

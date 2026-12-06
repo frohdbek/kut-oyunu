@@ -184,10 +184,10 @@ res://
 - [x] İlk düşman: Kara Gölge
 
 ### Aşama 3 — Souls döngüsü
-- [ ] Kut kazanma, ölümde düşürme ve geri alma
-- [ ] Kutsal ağaç: dinlenme, düşmanların yeniden doğması, kayıt
-- [ ] Kımız ile iyileşme
-- [ ] Seviye atlama menüsü
+- [x] Kut kazanma, ölümde düşürme ve geri alma
+- [x] Kutsal ağaç: dinlenme, düşmanların yeniden doğması, kayıt
+- [x] Kımız ile iyileşme
+- [x] Seviye atlama menüsü
 
 ### Aşama 4 — Dikey kesit
 - [ ] Bölge 1: Yağmalanmış Oba (tam bölüm, kısayol kapısı ile)

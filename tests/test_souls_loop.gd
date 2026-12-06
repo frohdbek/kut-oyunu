@@ -10,6 +10,7 @@ var _save: Node
 var _level: Node2D
 var _player: Node2D
 var _enemy: Node2D
+var _menu_opened := false
 
 
 func _initialize() -> void:
@@ -25,6 +26,7 @@ func _run() -> void:
 	await _test_kut_and_tree()
 	await _test_drop_and_recover()
 	await _test_flask()
+	await _test_level_up()
 	await _test_reload()
 	_test_broken_save()
 
@@ -43,6 +45,8 @@ func _test_kut_and_tree() -> void:
 	await _tap(KEY_E)
 	_check("ağaçtan uzakta dinlenilmiyor", _game.checkpoint_tree == "")
 	await _rest_at("TreeWest")
+	_check("menü açılıp oyunu durduruyor, Esc kapatıyor", _menu_opened
+			and not _level.rest_menu.visible and not paused)
 	_check("dinlenince can doluyor", _player.health.current == _player.health.max_health)
 	_check("dinlenince düşman doğuyor", not _enemy.is_dead() and _enemy.visible)
 	_check("dinlenince kayıt yazılıyor", FileAccess.file_exists(_save.save_path))
@@ -58,6 +62,7 @@ func _test_drop_and_recover() -> void:
 	_check("ölünce Kut düşüyor", _game.kut == 0 and _game.dropped_amount == kut)
 	await _frames(110)
 	_check("son ağaçta diriliyor", _player.position.distance_to(tree) < 4.0)
+	_check("Kut ölüm yerinde bekliyor", _game.kut == 0 and _game.dropped_amount == kut)
 	_player.respawn(Vector2(600.0, 256.0))
 	await _frames(10)
 	_check("Kut geri alınıyor", _game.kut == kut and _game.dropped_amount == 0)
@@ -96,13 +101,45 @@ func _test_flask() -> void:
 	_check("ağaçta kımız doluyor", flask.charges == flask.max_charges)
 
 
+func _test_level_up() -> void:
+	var cost: int = _game.level_up_cost()
+	var max_health: float = _player.health.max_health
+	_game.add_kut(cost + 5 - _game.kut)
+	_player.global_position = _level.get_node("TreeWest").global_position
+	await _frames(10)
+	await _tap(KEY_E)
+	await _tap(KEY_SPACE) # İlk satır: Can
+	_check("Can yükseliyor", _game.kut == 5 and _game.levels[&"vitality"] == 1
+			and _player.health.max_health == max_health + _game.PROGRESSION.health_per_level
+			and _player.health.current == _player.health.max_health)
+	_check("bedel artıyor", _game.level_up_cost() > cost)
+	await _tap(KEY_SPACE)
+	_check("Kut yetmeyince yükselmiyor", _game.levels[&"vitality"] == 1 and _game.kut == 5)
+
+	_game.add_kut(1000)
+	_level.rest_menu.open(_player)
+	await _tap(KEY_S)
+	await _tap(KEY_SPACE)
+	_check("S ile Güç seçilip yükseliyor", _game.levels[&"strength"] == 1 and _player.hitbox.power > 1.0)
+	await _tap(KEY_S)
+	await _tap(KEY_SPACE)
+	_check("Dayanıklılık yükseliyor", _game.levels[&"endurance"] == 1
+			and _player.stamina.max_stamina > 100.0)
+	await _tap(KEY_S)
+	await _tap(KEY_SPACE)
+	await _frames(5)
+	_check("Kalk menüyü kapatıyor, oyuncu zıplamıyor", not paused and _player.is_on_floor())
+
+
 func _test_reload() -> void:
-	_game.add_kut(75)
+	_game.add_kut(75 - _game.kut)
 	await _rest_at("TreeEast")
 	_level.free()
 	_game.new_game()
-	_check("kayıt yükleniyor", _save.load_game() and _game.kut == 75)
+	_check("kayıt yükleniyor", _save.load_game() and _game.kut == 75
+			and _game.levels[&"strength"] == 1)
 	await _open_level()
+	_check("yüklenen seviye uygulanıyor", _player.health.max_health > 100.0)
 	_check("oyun son ağaçta açılıyor",
 			_player.position.distance_to(_level.get_node("TreeEast").position) < 4.0)
 
@@ -127,6 +164,8 @@ func _rest_at(tree_name: String) -> void:
 	_player.global_position = _level.get_node(tree_name).global_position
 	await _frames(10)
 	await _tap(KEY_E)
+	_menu_opened = _level.rest_menu.visible and paused
+	await _tap(KEY_ESCAPE)
 
 
 func _until(condition: Callable, limit := 400) -> void:

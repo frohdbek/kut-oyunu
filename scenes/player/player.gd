@@ -20,11 +20,14 @@ var last_ground_position := Vector2.ZERO
 
 ## Eylem adı → erken basılan tuşun geçerli kalacağı süre.
 var _buffers: Dictionary[StringName, float] = {}
+var _base_health := 0.0
+var _base_stamina := 0.0
 var _coyote_left := 0.0
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
 var _parry_left := 0.0
 var _parry_cooldown_left := 0.0
+var _roll_armed := false
 var _roll_held := 0.0
 var _sprint_exhausted := false
 
@@ -39,6 +42,8 @@ var _sprint_exhausted := false
 
 
 func _ready() -> void:
+	_base_health = health.max_health
+	_base_stamina = stamina.max_stamina
 	hurtbox.handler = _receive_hit
 	state_machine.state_changed.connect(visual.play)
 	state_machine.start()
@@ -157,6 +162,7 @@ func die() -> void:
 
 ## Kutsal ağaçta dinlenince ve dirilince çağrılır.
 func restore() -> void:
+	_apply_attributes()
 	health.reset()
 	stamina.reset()
 	flask.refill()
@@ -171,6 +177,14 @@ func respawn(at: Vector2) -> void:
 	_hurt_protection_left = 0.0
 	state_machine.transition_to(&"Idle")
 	camera.reset_smoothing()
+
+
+func _apply_attributes() -> void:
+	var progression := GameManager.PROGRESSION
+	var levels := GameManager.levels
+	health.max_health = _base_health + levels[GameManager.VITALITY] * progression.health_per_level
+	stamina.max_stamina = _base_stamina + levels[GameManager.ENDURANCE] * progression.stamina_per_level
+	hitbox.power = 1.0 + levels[GameManager.STRENGTH] * progression.damage_per_level
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
@@ -230,8 +244,13 @@ func _read_input(delta: float) -> void:
 
 ## Kısa basış takla (tuş bırakılınca), basılı tutma koşma.
 func _read_roll_button(delta: float) -> void:
-	if Input.is_action_just_released(&"roll") and _roll_held < stats.sprint_hold_time:
-		_buffers[&"roll"] = stats.input_buffer_time
+	# Menüde basılıp oyunda bırakılan tuş (gamepad B) takla attırmasın.
+	if Input.is_action_just_pressed(&"roll"):
+		_roll_armed = true
+	if Input.is_action_just_released(&"roll"):
+		if _roll_armed and _roll_held < stats.sprint_hold_time:
+			_buffers[&"roll"] = stats.input_buffer_time
+		_roll_armed = false
 	if Input.is_action_pressed(&"roll"):
 		_roll_held += delta
 		_sprint_exhausted = _sprint_exhausted or stamina.is_empty()
