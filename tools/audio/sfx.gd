@@ -22,6 +22,8 @@ const PEAKS := {
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
 	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
+	yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
+	yelbegen_devour = -6.0, yelbegen_gulp = -6.0, yelbegen_kneel = -5.0, yelbegen_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0,
 }
@@ -453,6 +455,86 @@ func klon_vanish() -> Synth:
 
 
 # --- Dünya
+
+# --- Yelbegen
+
+## Yedi boğaz: hafifçe kayan perdelerden aynı kükreme.
+func yelbegen_roar() -> Synth:
+	var s := Synth.new(2.2)
+	_throats(s, 0.0, 1.7, [62.0, 88.0, 54.0], 1.0)
+	s.noise(0.05, 1.5, 700.0, 260.0, 1.2, 0.5, 0.2, 0.4)
+	s.reverb(0.4, 1.8)
+	return s
+
+
+func yelbegen_windup() -> Synth:
+	var s := Synth.new(0.8)
+	_throats(s, 0.0, 0.6, [52.0, 66.0], 0.7)
+	s.noise(0.0, 0.6, 300.0, 1300.0, 1.6, 0.4, 0.3, 0.1)
+	return s
+
+
+func yelbegen_bite() -> Synth:
+	var s := Synth.new(0.5)
+	s.noise(0.0, 0.16, 500.0, 1900.0, 1.2, 0.6, 0.06, 0.04)
+	for i in 5:
+		s.noise(0.1 + i * 0.022, 0.04, 2600.0 - i * 240.0, 900.0, 1.5, 0.8, 0.001, 0.01)
+		s.tone(0.1 + i * 0.022, 0.06, 240.0 - i * 18.0, 120.0, 0.5, 0.001, 0.015)
+	return s
+
+
+func yelbegen_pound() -> Synth:
+	var s := Synth.new(1.5)
+	s.drum(0.0, 1.0, 40.0, 0.3)
+	s.noise(0.0, 0.3, 1100.0, 200.0, 0.9, 0.9, 0.001, 0.08)
+	s.noise(0.08, 1.0, 320.0, 130.0, 1.0, 0.5, 0.05, 0.3)
+	_creak(s, 0.12, 0.3, 0.3)
+	s.reverb(0.3, 1.4)
+	return s
+
+
+## Ayı içine çeken uzun soluk.
+func yelbegen_devour() -> Synth:
+	var s := Synth.new(3.6)
+	s.noise(0.0, 3.3, 240.0, 2400.0, 2.2, 0.8, 2.6, 0.2)
+	_throats(s, 0.0, 3.2, [48.0, 58.0, 78.0], 0.6)
+	s.reverb(0.4, 2.0)
+	return s
+
+
+func yelbegen_gulp() -> Synth:
+	var s := Synth.new(1.3)
+	s.tone(0.0, 0.3, 190.0, 60.0, 0.9, 0.02, 0.1)
+	s.drum(0.2, 1.0, 44.0, 0.35)
+	s.noise(0.0, 0.25, 900.0, 250.0, 2.0, 0.6, 0.03, 0.06)
+	s.reverb(0.5, 1.6)
+	return s
+
+
+func yelbegen_kneel() -> Synth:
+	var s := Synth.new(1.6)
+	_throats(s, 0.0, 0.9, [74.0, 46.0], 0.8)
+	s.drum(0.3, 1.0, 46.0, 0.25)
+	s.drum(0.52, 0.7, 52.0, 0.2)
+	s.noise(0.3, 0.6, 500.0, 180.0, 1.0, 0.5, 0.01, 0.2)
+	return s
+
+
+func yelbegen_death() -> Synth:
+	var s := Synth.new(3.4)
+	_throats(s, 0.0, 2.4, [84.0, 60.0, 36.0], 1.0)
+	for i in 7:
+		s.drum(1.0 + i * 0.2, 0.8 - i * 0.08, 60.0 - i * 3.0, 0.16)
+	s.reverb(0.5, 2.4)
+	return s
+
+
+func _throats(s: Synth, at: float, duration: float, pitch: Array, level: float) -> void:
+	for i in 4:
+		var bent := pitch.map(func(value: float) -> float: return value * (1.0 + (i - 1.5) * 0.07))
+		s.voice(at + i * 0.03, duration - i * 0.03, bent, [[[420.0 + i * 70.0, 640.0, 360.0], 3.0, 1.0], [[1250.0, 900.0], 5.0, 0.4]],
+				level * 0.5, duration * 0.15, duration * 0.35, 0.03, 0.12)
+
 
 func kut() -> Synth:
 	var s := Synth.new(0.5)

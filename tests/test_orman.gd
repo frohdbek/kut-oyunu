@@ -94,8 +94,8 @@ func _test_placement() -> void:
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		if not enemy.is_on_floor() or enemy.state_machine.current.name != &"Idle":
 			misplaced.append(enemy.name)
-	_check("18 düşman yerinde bekliyor %s" % [misplaced],
-			get_node_count_in_group(&"enemies") == 18 and misplaced.is_empty())
+	_check("19 düşman yerinde bekliyor %s" % [misplaced],
+			get_node_count_in_group(&"enemies") == 19 and misplaced.is_empty())
 	var woken: Array[String] = []
 	for tree: Node2D in get_nodes_in_group(&"sacred_trees"):
 		_player.respawn(tree.position)

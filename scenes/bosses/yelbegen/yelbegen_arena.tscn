@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/boss_arena.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/fog_gate_frames.tres" id="frames"]
+
+[ext_resource type="Script" path="res://scenes/bosses/arena_darkness.gd" id="2"]
+
+[ext_resource type="Shader" path="res://scenes/bosses/darkness.gdshader" id="3"]
+
+[ext_resource type="PackedScene" path="res://scenes/bosses/yelbegen/yelbegen.tscn" id="4"]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="5"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen.wav" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen_ofke.wav" id="rage"]
+
+[sub_resource type="RectangleShape2D" id="door"]
+size = Vector2(14, 80)
+
+[sub_resource type="RectangleShape2D" id="trigger"]
+size = Vector2(60, 384)
+
+[sub_resource type="ShaderMaterial" id="dark"]
+shader = ExtResource("3")
+
+[node name="YelbegenArena" type="Node2D" groups=["boss_arenas"]]
+script = ExtResource("1")
+boss_id = "yelbegen"
+victory_text = "YELBEGEN YENİLDİ"
+bounds = Rect2(0, -384, 640, 384)
+darkness_strength = 0.86
+music = ExtResource("music")
+rage_music = ExtResource("rage")
+
+[node name="Braziers" type="Node2D" parent="."]
+
+[node name="Brazier1" parent="Braziers" instance=ExtResource("5")]
+position = Vector2(90, 0)
+
+[node name="Brazier2" parent="Braziers" instance=ExtResource("5")]
+position = Vector2(320, 0)
+
+[node name="Brazier3" parent="Braziers" instance=ExtResource("5")]
+position = Vector2(550, 0)
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(-8, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+position = Vector2(0, -40)
+shape = SubResource("door")
+
+[node name="Visual" type="Node2D" parent="Door"]
+
+[node name="Fog" type="AnimatedSprite2D" parent="Door/Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-16, -84)
+script = ExtResource("prop")
+
+[node name="Trigger" type="Area2D" parent="."]
+position = Vector2(80, -192)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+shape = SubResource("trigger")
+
+[node name="Boss" parent="." instance=ExtResource("4")]
+position = Vector2(400, 0)
+
+[node name="Darkness" type="ColorRect" parent="." node_paths=PackedStringArray("braziers")]
+visible = false
+z_index = 8
+material = SubResource("dark")
+offset_left = -420.0
+offset_top = -500.0
+offset_right = 1060.0
+offset_bottom = 300.0
+mouse_filter = 2
+script = ExtResource("2")
+braziers = NodePath("../Braziers")

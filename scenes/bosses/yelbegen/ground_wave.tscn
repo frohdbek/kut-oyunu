@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/ground_wave.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/objects/traps/hazard.gd" id="hazard"]
+[ext_resource type="Resource" path="res://data/attacks/yelbegen_wave.tres" id="attack"]
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(18, 12)
+
+[node name="GroundWave" type="Node2D" groups=["projectiles"]]
+z_index = 2
+script = ExtResource("1")
+
+[node name="Hazard" type="Area2D" parent="."]
+position = Vector2(0, -6)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hazard")
+attack = ExtResource("attack")
+repeat_delay = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]
+shape = SubResource("area")

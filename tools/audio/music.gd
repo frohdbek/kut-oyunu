@@ -2,7 +2,7 @@ extends RefCounted
 ## Müzikler: kopuz, kam davulu, hömey. Hepsi re üstüne beş sesli bozkır dizisi (re fa sol la do).
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0}
+const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0}
 
 const LOW_D := 73.42
 const BAR := 16 ## Bir ölçüdeki adım (on altılık) sayısı
@@ -14,6 +14,11 @@ const SCALE := {"d": 0, "f": 3, "g": 5, "a": 7, "c": 10, "D": 12, "F": 15, "G": 
 const BOSS_A := ["d.dd.dd.f.dd.dd.", "d.dd.dd.g.f.d.c.", "d.dd.dd.f.dd.dd.", "a.a.g.g.f.g.d..."]
 const BOSS_B := ["D.DD.cD.a.aa.ga.", "g.gg.ag.f.ff.gf.", "D.DD.cD.F.DD.cD.", "a.c.a.g.f.g.d..."]
 const BOSS_C := ["d.......d.......", "f.......g...f...", "d.......d.......", "c.......a...g..."]
+const GIANT_BARS := 24
+const GIANT_STEP := 4410.0 / Synth.RATE ## Albastı'dan ağır: dev yürüyüşü
+const GIANT_A := ["d..d..f.d..d..c.", "d..d..g.f...d...", "d..d..f.d..d..c.", "a...g...f..g.d.."]
+const GIANT_B := ["D..D..c.a..a..g.", "a..a..g.f..f..g.", "D..F..D.c..D..a.", "g..a..g.f...d..."]
+const GIANT_C := ["d...............", "....f...g.......", "d...............", "....c...a...g..."]
 const MENU := [
 	"d.....f...g.....", "a.....g...f.d...", "D.....c...a.....", "g...f.....d.....",
 	"d.....f...a.....", "c.....a...g.f...", "g.....f...d.....", "f.........d.....",
@@ -75,6 +80,51 @@ func albasti_ofke() -> Synth:
 	return s
 
 
+## Yelbegen: yürüyen devin ağır davulu, iki katlı pes hömey, altta kısık kopuz.
+func yelbegen() -> Synth:
+	var s := Synth.new(GIANT_BARS * BAR * GIANT_STEP, true, 31)
+	for bar in GIANT_BARS:
+		var start := bar * BAR * GIANT_STEP
+		var section := bar / 8
+		var is_calm := section == 1 and bar % 8 < 4
+		var line: String = (GIANT_C if is_calm else GIANT_B if section == 2 else GIANT_A)[bar % 4]
+		_drums(s, start, "X.......X......." if is_calm else "X.....x.X..x..x.", 1.0, 46.0, 0.26, GIANT_STEP)
+		if bar % 8 == 7:
+			_drums(s, start + 10 * GIANT_STEP, "xxxxxx", 0.9, 58.0, 0.18, GIANT_STEP)
+		_kopuz(s, start, line, 0.5, 2.0 if is_calm else 0.8, GIANT_STEP)
+		s.pluck(start, LOW_D * 0.5, 0.7, 2.4, 0.5, 0.998)
+	for phrase in GIANT_BARS / 2:
+		var length := 2 * BAR * GIANT_STEP
+		var root: float = LOW_D * [1.0, 1.0, 0.891, 1.0][phrase % 4]
+		s.voice(phrase * length, length, [root], [[[280.0, 420.0, 300.0], 3.5, 1.0], [[520.0, 700.0, 560.0], 12.0, 0.4]],
+				0.34, 0.3, 0.5, 0.01, 0.07)
+	s.squash(1.6)
+	s.reverb(0.2, 1.6)
+	return s
+
+
+## Faz 2: ay yutulunca binen katman. Sıklaşan davul, kemik çıngırak, tiz ıslık.
+func yelbegen_ofke() -> Synth:
+	var s := Synth.new(GIANT_BARS * BAR * GIANT_STEP, true, 32)
+	for bar in GIANT_BARS:
+		var start := bar * BAR * GIANT_STEP
+		_drums(s, start, "x.xx.xx.x.xx.xxx", 0.6, 88.0, 0.1, GIANT_STEP)
+		for step: int in [4, 12, 14]:
+			s.rattle(start + step * GIANT_STEP, 0.8)
+		var root := LOW_D * 4.0 * pow(2.0, [0, -2, 3, 0][bar % 4] / 12.0)
+		for step in range(0, BAR, 2):
+			s.pluck(start + step * GIANT_STEP, root, 0.4 if step % 8 == 0 else 0.26, 0.35, 0.8, 0.986)
+	for phrase in GIANT_BARS / 4:
+		var length := 4 * BAR * GIANT_STEP
+		var melody: Array[float] = []
+		for harmonic: int in [[8, 8, 9, 10, 12, 10], [12, 10, 9, 8, 9, 8]][phrase % 2]:
+			melody.append_array([harmonic * LOW_D, harmonic * LOW_D])
+		s.voice(phrase * length, length, [LOW_D], [[melody, 30.0, 2.0], [[420.0], 3.0, 0.6]], 0.45, 0.3, 0.4, 0.006, 0.05)
+	s.squash(1.3)
+	s.reverb(0.2, 1.4)
+	return s
+
+
 ## Ana menü: seyrek kopuz, uzun hömey, uzak davul.
 func ana_menu() -> Synth:
 	var step := 0.3
@@ -101,18 +151,18 @@ func ana_menu() -> Synth:
 	return s
 
 
-func _drums(s: Synth, start: float, pattern: String, level: float, frequency := 58.0, decay := 0.18) -> void:
+func _drums(s: Synth, start: float, pattern: String, level: float, frequency := 58.0, decay := 0.18, step := BOSS_STEP) -> void:
 	for i in pattern.length():
 		match pattern[i]:
 			"X":
-				s.drum(start + i * BOSS_STEP, level, frequency, decay)
+				s.drum(start + i * step, level, frequency, decay)
 			"x":
-				s.drum(start + i * BOSS_STEP, level * 0.5, frequency * 1.35, decay)
+				s.drum(start + i * step, level * 0.5, frequency * 1.35, decay)
 
 
-func _kopuz(s: Synth, start: float, line: String, level: float, length: float) -> void:
+func _kopuz(s: Synth, start: float, line: String, level: float, length: float, step := BOSS_STEP) -> void:
 	for i in line.length():
 		if line[i] != ".":
 			var accent := 1.0 if i % 8 == 0 else 0.75
-			s.pluck(start + i * BOSS_STEP, LOW_D * 2.0 * pow(2.0, SCALE[line[i]] / 12.0),
+			s.pluck(start + i * step, LOW_D * 2.0 * pow(2.0, SCALE[line[i]] / 12.0),
 					level * accent, length, 0.65, 0.993)

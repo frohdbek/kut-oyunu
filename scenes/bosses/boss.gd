@@ -18,6 +18,21 @@ func reset() -> void:
 	super()
 
 
+## Hamle adı → ağırlık listesinden rastgele seçer; barred listede olsa da seçilmez.
+func pick_move(moves: Dictionary[StringName, float], barred := &"") -> StringName:
+	var options := moves.duplicate()
+	options.erase(barred)
+	var total := 0.0
+	for weight: float in options.values():
+		total += weight
+	var roll := randf() * total
+	for move: StringName in options:
+		roll -= options[move]
+		if roll <= 0.0:
+			return move
+	return &"Chase"
+
+
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_intangible:
 		return Hurtbox.Result.IGNORED

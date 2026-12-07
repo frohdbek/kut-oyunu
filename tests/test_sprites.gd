@@ -46,6 +46,13 @@ func _run() -> void:
 	boss_attacks.append(boss.stats.slam_attack)
 	_check_coverage("albasti", boss, boss_attacks, ["Attack", "Slam"])
 	boss.free()
+	var giant: Node = load("res://scenes/bosses/yelbegen/yelbegen.tscn").instantiate()
+	var giant_attacks: Array[AttackData] = giant.stats.combo.duplicate()
+	giant_attacks.append_array([giant.stats.pound_attack, giant.stats.charge_attack])
+	for frames: SpriteFrames in [giant.get_node("Visual/Sprite").sprite_frames, giant.stats.wounded_frames]:
+		giant.get_node("Visual/Sprite").sprite_frames = frames
+		_check_coverage("yelbegen", giant, giant_attacks, ["Attack", "Pound", "Charge"])
+	giant.free()
 
 	_level = load(LEVEL).instantiate()
 	root.add_child(_level)

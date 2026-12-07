@@ -53,6 +53,7 @@ func show_boss(display_name: String, health: HealthComponent) -> void:
 	if not health.changed.is_connected(boss_bar.set_value):
 		health.changed.connect(boss_bar.set_value)
 	boss_bar.set_value(health.current, health.max_health)
+	subtitle_label.hide() # Aynı yerdedir; boss'un adını örtmesin.
 	boss_panel.show()
 
 

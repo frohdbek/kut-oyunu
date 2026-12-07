@@ -104,7 +104,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Dikey kesit (Bölge 1 + Albastı) bitti; sırada Bölge 2'nin boss'u Yelbegen var.**
+**Bölge 1 (Albastı) ve Bölge 2 (Yelbegen) bitti; sırada Bölge 3 var.**
 
 **Bölgeler arası geçiş:** Karşılıklı iki `LevelExit` (`scenes/objects/level_exit.tscn`) aynı `exit_id` değerini taşır. Can ve kımız geçişte olduğu gibi kalır. Yeni bölgede dinlenmeden ölen oyuncu son dinlendiği bölgede dirilir, Kut'u öldüğü bölgede kalır. Boss'un ardındaki yol `BossArena` içindeki isteğe bağlı `ExitDoor` ile kapalıdır, zaferle açılır
 
@@ -123,7 +123,8 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Kök tüneli:** Kazık çukuru → kütük → dipsiz çukur (üç çürük tahta) → ikinci kuyudan yüzeye
 3. **Kısayol:** Orman içi ağacının solundaki kapı yalnızca sağdan açılır, ormanın başına bağlar
 4. **Kök geçidi (isteğe bağlı, yalnızca ruhla):** İlk kuyunun solunda; dipsiz çukur ve kök köprü → düğümlü kütük → süreli düğümle açılan perde → Kalkanlı Gölge, Abası Okçu ve ikinci ata tılsımı
-5. **Dikenli duvar:** Yelbegen'in arenasına giden yol; arena yapılınca açılacak
+5. **Dikenli duvar** (`ThornWall`): Bedeni durdurur, ruhu geçirir. Ardındaki düğüm ruhla çözülünce dökülür
+6. **Yelbegen'in açıklığı:** Taş geçidin ardında, haritanın sağ ucu. Bölge 3'ün yolu buradan açılacak
 
 ### Tuzaklar (`scenes/objects/traps/`)
 | Tuzak | Davranış |
@@ -159,6 +160,13 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Boss can barı ekranın altında, adıyla birlikte
 - Savaş başlayınca arena kapısı kapanır; yenilen boss kayda geçer ve geri gelmez
 
+### Boss: Yelbegen
+- Yedi yılan boyunlu dev; sökülmüş ağaç gövdesini topuz gibi taşır. Savaş başlayana kadar uyur
+- **Deri ve soluk:** Derisi kılıcın yalnızca üçte birini geçirir. Tek soluğu (`YelbegenBreath`) başların arasında gezer, bedendeyken belli belirsiz görünür. Ruh onu koparınca dev diz çöker (`Breathless`): deri yumuşar, ilk vuruş kritiktir, vuruşlar açıklığı kısaltmaz. Doğrulunca soluk bir süre koparılamaz
+- **Faz 1:** Başların ısırık kombosu (parry edilir), yere inen topuz ve iki yana yürüyen toprak dalgası (zıplanır), arenayı boydan boya koşu (takla ile içinden geçilir, duvarda sersemler)
+- **Faz 2 (%50 can):** Üç başı düşer, ayı yutar (`Devour`): kesilmezse arena kararır ve vuruşları ağırlaşır. Yutarken soluğu koparılırsa ay kurtulur, dev daha uzun diz çöker
+- Ruhu çıkarmanın yeri uzun açıklıklardır: saplı kalan topuz, duvara çarpma ve ay yutma
+
 ## 7. Karakterler
 
 - **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk
@@ -176,8 +184,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak)
-- **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140)); sahnede `Sprite.offset = -foot`
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2)
+- **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`. Saldırının içinde ayrı poz gerekirse durum `visual.held_pose` atar (Albastı'nın yükselişi ve düşüşü)
 - **Yere serilme animasyonları** (`Fallen`, `Fallen_up`) elle çizilmez; `rig.gd` `all_animations()` onları `fall_angle()` ile türetir
@@ -296,16 +304,16 @@ res://
   - [x] Albastı ve gölge klonları
   - [x] Çevre: zemin, çadırlar, kutsal ağaç, Asena
 - [x] Ses ve müzik
-- [ ] Bölge 2
+- [x] Bölge 2
   - [x] Kara Orman: bölüm, bölge geçişi, tuzaklar, Arçura
-  - [ ] Boss: Yelbegen ve arenası
+  - [x] Boss: Yelbegen ve arenası
 - [ ] Bölge 3 ve sonrası
 
 ### Aşama 6 — Başyapıta doğru
 - [x] Bedenden ayrılma: Oba'da deneme (ata odası)
-- [ ] Bedenden ayrılmayı yayma
+- [x] Bedenden ayrılmayı yayma
   - [x] Kara Orman: kök geçidi, düğümlü kütükler, süreli düğüm
-  - [ ] Bosslar (Yelbegen ile başlar)
+  - [x] Bosslar: Yelbegen; sonraki bosslar da mekaniği kendince kullanmalı
 - [x] Dövüşün derinliği
   - [x] Yeni saldırılar ve bitirici vuruş
   - [x] İkinci silah: balta

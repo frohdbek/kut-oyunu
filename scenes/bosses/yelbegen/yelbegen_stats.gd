@@ -1,0 +1,38 @@
+class_name YelbegenStats
+extends EnemyStats
+## Yelbegen'in tüm sayıları. data/enemies/yelbegen.tres üzerinden ayarlanır.
+
+@export_group("Deri ve soluk")
+@export_range(0.0, 1.0) var hide_ratio := 0.35 ## Soluğu yerindeyken kılıcın geçen oranı
+@export var breathless_time := 4.2 ## Soluğu koparılınca diz çöktüğü süre, sn
+@export var breathless_bonus := 1.4 ## Ay yutarken koparılırsa eklenen süre, sn
+@export var breath_return_time := 8.0 ## Doğrulduktan sonra soluğun yeniden koparılabildiği ana kadar, sn
+@export var breath_hop_time := 2.2 ## Soluk bir başta bu kadar durur, sn
+@export var phase_two_hop_time := 1.5
+
+@export_group("Kararlar")
+@export var think_time := Vector2(0.7, 1.3) ## Hamleler arası en az / en çok bekleme, sn
+@export var phase_two_think_time := Vector2(0.4, 0.9)
+## Hamle (durum adı) → ağırlık. "Chase" yürümeye devam demektir.
+@export var close_moves: Dictionary[StringName, float] = {&"Attack": 3.0, &"Pound": 1.6}
+@export var far_moves: Dictionary[StringName, float] = {&"Chase": 1.2, &"Pound": 0.8, &"Charge": 1.4}
+
+@export_group("Topuz")
+@export var pound_attack: AttackData
+@export var wave_scene: PackedScene
+@export var wave_offset := 76.0 ## Topuzun indiği yer, px
+
+@export_group("Koşu")
+@export var charge_attack: AttackData
+@export var charge_speed := 260.0
+@export var charge_time := 2.6 ## Duvara varmasa da en geç bu sürede durur, sn
+@export var wall_margin := 46.0
+
+@export_group("Faz 2")
+@export_range(0.0, 1.0) var phase_two_ratio := 0.5
+@export var phase_shift_time := 2.2
+@export var wounded_frames: SpriteFrames ## Üç başı sarkan çizim
+@export var devour_time := 3.4 ## Ayı yutması; kesilmezse arena kararır, sn
+@export var devour_cooldown := 22.0
+@export var dark_time := 13.0 ## Ay bu kadar karnında kalır, sn
+@export var dark_power := 1.25 ## Ay karnındayken vuruş çarpanı

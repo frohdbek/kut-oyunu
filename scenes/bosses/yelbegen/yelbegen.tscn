@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/yelbegen.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/yelbegen.tres" id="stats"]
+[ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yelbegen_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/yelbegen_breath.gd" id="breath"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_idle.gd" id="Idle"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_rise.gd" id="Rise"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_stalk.gd" id="Chase"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="Attack"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_pound.gd" id="Pound"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_charge.gd" id="Charge"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_devour.gd" id="Devour"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_breathless.gd" id="Breathless"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_phase_shift.gd" id="PhaseShift"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="Hurt"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="Stunned"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="Dead"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(46, 92)
+
+[node name="Yelbegen" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 33
+floor_snap_length = 4.0
+script = ExtResource("1")
+stats = ExtResource("stats")
+
+[node name="Shadow" type="RayCast2D" parent="."]
+collision_mask = 1
+script = ExtResource("shadow_script")
+half_width = 34.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -46)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+telegraph_tint = Color(1.45, 1.05, 0.85, 1)
+stunned_tint = Color(1.35, 1.2, 0.85, 1)
+jolt_distances = Array[float]([1.0, 2.0, 2.0])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-104, -178)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -46)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(26, -4)
+target_position = Vector2(0, 12)
+enabled = false
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Breath" type="Node2D" parent="." groups=["spirit_seals", "spirit_sight"]]
+z_index = 9
+script = ExtResource("breath")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("Idle")
+
+[node name="Rise" type="Node" parent="StateMachine"]
+script = ExtResource("Rise")
+duration = 1.6
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("Chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("Attack")
+
+[node name="Pound" type="Node" parent="StateMachine"]
+script = ExtResource("Pound")
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("Charge")
+
+[node name="Devour" type="Node" parent="StateMachine"]
+script = ExtResource("Devour")
+
+[node name="Breathless" type="Node" parent="StateMachine"]
+script = ExtResource("Breathless")
+
+[node name="PhaseShift" type="Node" parent="StateMachine"]
+script = ExtResource("PhaseShift")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("Hurt")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("Stunned")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("Dead")

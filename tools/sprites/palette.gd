@@ -36,5 +36,13 @@ const BARK: Array[Color] = [Color("100c10"), Color("2b2220"), Color("4b3c31"), C
 const FOREST: Array[Color] = [Color("0c1612"), Color("1d3323"), Color("365333"), Color("69834a")]
 const WISP: Array[Color] = [Color("7d8f2e"), Color("d8e06a"), Color("fbffc4")]
 
+## Yelbegen: pas rengi kalın deri, solgun göbek, kehribar göz. HIDE_FAR gövdenin gerisinde kalanlar.
+const HIDE: Array[Color] = [Color("190d14"), Color("4a2329"), Color("7e4036"), Color("b96f4c")]
+const HIDE_FAR: Array[Color] = [Color("140b13"), Color("361c26"), Color("5c3032"), Color("8a5140")]
+const HIDE_DEAD: Array[Color] = [Color("121019"), Color("2b2530"), Color("463c45"), Color("655660")]
+const BELLY: Array[Color] = [Color("3a241f"), Color("7d5a42"), Color("b08a62"), Color("d8b98a")]
+const BRASS: Array[Color] = [Color("2c1c12"), Color("60431f"), Color("9a7130"), Color("d3a850")]
+const AMBER: Array[Color] = [Color("a3541a"), Color("ffb02e"), Color("fff0a0")]
+
 ## Asena'nın gök rengi kürkü.
 const SKY: Array[Color] = [Color("13233f"), Color("2f5482"), Color("6296c2"), Color("c4e6f5")]

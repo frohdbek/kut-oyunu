@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="YelbegenStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/yelbegen_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/yelbegen_bite_1.tres" id="b1"]
+[ext_resource type="Resource" path="res://data/attacks/yelbegen_bite_2.tres" id="b2"]
+[ext_resource type="Resource" path="res://data/attacks/yelbegen_pound.tres" id="pound"]
+[ext_resource type="Resource" path="res://data/attacks/yelbegen_charge.tres" id="charge"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/yelbegen/ground_wave.tscn" id="wave"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yelbegen_yarali_frames.tres" id="wounded"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Yelbegen"
+max_health = 780.0
+kut_reward = 900
+poise = 260.0
+poise_reset_time = 4.0
+heavy_stagger = 1.0
+can_be_ripped = false
+move_speed = 46.0
+turn_delay = 0.35
+vertical_range = 200.0
+attack_range = 96.0
+hurt_duration = 0.9
+stun_duration = 1.8
+death_duration = 2.8
+combo = Array[ExtResource("2")]([ExtResource("b1"), ExtResource("b2")])
+pound_attack = ExtResource("pound")
+charge_attack = ExtResource("charge")
+wave_scene = ExtResource("wave")
+wounded_frames = ExtResource("wounded")
+alert_sound = &"yelbegen_roar"
+death_sound = &"yelbegen_death"

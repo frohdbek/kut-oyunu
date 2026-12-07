@@ -27,22 +27,8 @@ func physics_update(delta: float) -> void:
 func _start_move(is_close: bool) -> void:
 	var move := &"Summon"
 	if not boss.can_summon():
-		move = _pick(boss.boss_stats().close_moves if is_close else boss.boss_stats().far_moves)
+		# Pençe dışındaki hamleler üst üste gelmez.
+		move = boss.pick_move(boss.boss_stats().close_moves if is_close else boss.boss_stats().far_moves,
+				&"" if _last_move == &"Attack" else _last_move)
 	_last_move = move
 	machine.transition_to(move)
-
-
-## Ağırlıklı rastgele seçim. Pençe dışındaki hamleler üst üste gelmez.
-func _pick(moves: Dictionary[StringName, float]) -> StringName:
-	var options := moves.duplicate()
-	if _last_move != &"Attack":
-		options.erase(_last_move)
-	var total := 0.0
-	for weight: float in options.values():
-		total += weight
-	var roll := randf() * total
-	for move: StringName in options:
-		roll -= options[move]
-		if roll <= 0.0:
-			return move
-	return &"Chase"

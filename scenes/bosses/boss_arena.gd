@@ -7,6 +7,7 @@ extends Node2D
 @export var victory_text := ""
 @export var bounds := Rect2(0, -224, 560, 224) ## Dövüş alanı, yerel koordinat; alt kenar zemindir
 @export var door_fade_time := 0.4
+@export_range(0.0, 1.0) var darkness_strength := 1.0 ## set_darkness() en çok bu kadar karartır
 @export var music: AudioStream
 @export var rage_music: AudioStream ## Müziğe eşlik eden katman; boss set_rage() ile açar
 
@@ -44,7 +45,7 @@ func reset() -> void:
 
 func set_darkness(active: bool) -> void:
 	if darkness != null:
-		darkness.fade_to(1.0 if active else 0.0)
+		darkness.fade_to(darkness_strength if active else 0.0)
 
 
 func set_rage(active: bool) -> void:
