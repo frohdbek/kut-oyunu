@@ -1,0 +1,55 @@
+extends PlayerState
+## Beden diz çöker, ruh dışarı çıkar. Aynı tuş, takla veya biten Tin ruhu geri çağırır.
+## Bu sırada beden savunmasızdır; vurulursa durum değişir ve ruh o an geri çekilir.
+
+var _is_returning := false
+
+
+func enter() -> void:
+	_is_returning = false
+	player.tin.is_draining = true
+	player.spirit.leave(player.facing)
+	player.set_spirit_sight(true)
+
+
+func exit() -> void:
+	player.tin.is_draining = false
+	player.spirit.vanish()
+	player.set_spirit_sight(false)
+	player.camera.position = player.camera_rest
+	AudioManager.play_at(&"spirit_return", player.global_position)
+
+
+func physics_update(delta: float) -> void:
+	player.apply_gravity(delta)
+	player.apply_friction(delta)
+	var spirit := player.spirit
+	if _is_returning:
+		if spirit.fly_home(delta):
+			transition_to_neutral()
+			return
+	else:
+		player.tin.drain(player.stats.spirit_drain * delta)
+		spirit.fly(delta)
+		if player.consume(&"light_attack"):
+			_grasp()
+		# Altındaki zemin çöken beden düşerken ruh dışarıda kalmaz.
+		if player.consume(&"spirit") or player.consume(&"roll") or player.tin.is_empty() or not player.is_on_floor():
+			_is_returning = true
+	player.camera.position = player.camera_rest + spirit.global_position - spirit.home()
+
+
+func _grasp() -> void:
+	var target := player.spirit.grasp()
+	if target == null:
+		return
+	if target is not Enemy:
+		target.untie()
+		return
+	player.tin.drain(player.stats.rip_cost)
+	target.rip_kut(player.stats.rip_stun)
+	GameFeel.hit_stop(player.stats.rip_hit_stop)
+	GameFeel.shake(player.stats.rip_shake)
+	var direction := 1 if player.spirit.global_position.x > target.global_position.x else -1
+	GameFeel.spawn_particles(player.get_parent(), player.spirit.point_of(target), direction, player.spirit.target_color)
+	AudioManager.play_at(&"kut_rip", target.global_position)

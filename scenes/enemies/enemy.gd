@@ -9,6 +9,7 @@ signal died(enemy: Enemy)
 
 var facing := -1
 var target: Player
+var stun_time := 0.0 ## Sıradaki sersemlemeye özel süre; 0 ise EnemyStats.stun_duration
 
 var _spawn_position: Vector2
 var _poise_left := 0.0
@@ -85,6 +86,24 @@ func die() -> void:
 	state_machine.transition_to(&"Dead")
 	AudioManager.play_at(stats.death_sound, global_position)
 	died.emit(self)
+
+
+func can_be_ripped() -> bool:
+	return (
+		stats.can_be_ripped
+		and not is_dead()
+		and state_machine.has_node(^"Stunned")
+		and state_machine.current.name != &"Stunned"
+	)
+
+
+## Oyuncunun ruhu kutunu koparır: kalkanı düşer, sıradaki vuruş kritik olur.
+func rip_kut(duration: float) -> void:
+	velocity.x = 0.0
+	stun_time = duration
+	state_machine.transition_to(&"Stunned")
+	visual.tint = visual.ripped_tint
+	visual.flash()
 
 
 ## Saldırı durumunun sırayla yapacağı vuruşlar. Bosslar faza göre değiştirir.

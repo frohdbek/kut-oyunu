@@ -20,7 +20,7 @@ size = Vector2(22, 66)
 
 [node name="GolgeKlon" type="CharacterBody2D" groups=["boss_minions", "hidden_in_dark"]]
 collision_layer = 4
-collision_mask = 1
+collision_mask = 33
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")

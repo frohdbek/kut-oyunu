@@ -1,11 +1,12 @@
 extends EnemyState
-## Parry yiyen düşman. Bu sırada yediği ilk vuruş kritiktir.
+## Parry yiyen veya kutu koparılan düşman. Bu sırada yediği ilk vuruş kritiktir.
 
 var _left := 0.0
 
 
 func enter() -> void:
-	_left = enemy.stats.stun_duration
+	_left = enemy.stun_time if enemy.stun_time > 0.0 else enemy.stats.stun_duration
+	enemy.stun_time = 0.0
 
 
 func physics_update(delta: float) -> void:

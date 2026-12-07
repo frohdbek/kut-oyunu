@@ -24,13 +24,24 @@
 [ext_resource type="Script" path="res://scenes/player/states/player_block.gd" id="block"]
 [ext_resource type="Script" path="res://scenes/player/states/player_heal.gd" id="heal"]
 [ext_resource type="Script" path="res://scripts/components/flask_component.gd" id="flask"]
+[ext_resource type="Script" path="res://scripts/components/tin_component.gd" id="tin"]
+[ext_resource type="Script" path="res://scenes/player/spirit.gd" id="spirit"]
+[ext_resource type="Script" path="res://scenes/player/states/player_spirit.gd" id="spirit_state"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_ruh_frames.tres" id="spirit_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="glow"]
+
+[sub_resource type="CircleShape2D" id="spirit_body"]
+radius = 6.0
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(16, 44)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
-collision_mask = 1
+collision_mask = 33
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("2")
@@ -76,6 +87,9 @@ script = ExtResource("stamina")
 [node name="Flask" type="Node" parent="."]
 script = ExtResource("flask")
 
+[node name="Tin" type="Node" parent="."]
+script = ExtResource("tin")
+
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("4")
 initial_state = NodePath("Idle")
@@ -110,6 +124,9 @@ script = ExtResource("block")
 [node name="Heal" type="Node" parent="StateMachine"]
 script = ExtResource("heal")
 
+[node name="Spirit" type="Node" parent="StateMachine"]
+script = ExtResource("spirit_state")
+
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("hurt")
 
@@ -124,3 +141,29 @@ drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_left_margin = 0.1
 drag_right_margin = 0.1
+
+[node name="SpiritSight" type="CanvasModulate" parent="."]
+
+[node name="Spirit" type="CharacterBody2D" parent="."]
+visible = false
+top_level = true
+z_index = 6
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("spirit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spirit"]
+shape = SubResource("spirit_body")
+
+[node name="Glow" type="Sprite2D" parent="Spirit"]
+modulate = Color(0.35, 0.7, 1, 0.4)
+material = SubResource("add")
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("glow")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Spirit"]
+self_modulate = Color(1.8, 1.5, 1.2, 1)
+sprite_frames = ExtResource("spirit_frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-48, -48)

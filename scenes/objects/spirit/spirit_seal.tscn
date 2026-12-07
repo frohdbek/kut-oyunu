@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/spirit/spirit_seal.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/sprites/spirit_seal.png" id="image"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="SpiritSeal" type="Node2D" groups=["spirit_seals", "spirit_sight"]]
+script = ExtResource("1")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Glow" type="Sprite2D" parent="Visual"]
+modulate = Color(0.35, 0.7, 1, 0.7)
+material = SubResource("add")
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+
+[node name="Sprite" type="Sprite2D" parent="Visual"]
+texture = ExtResource("image")

@@ -12,6 +12,7 @@ var _subtitle_tween: Tween
 
 @onready var health_bar: StatBar = $HealthBar
 @onready var stamina_bar: StatBar = $StaminaBar
+@onready var tin_bar: StatBar = $TinBar
 @onready var flask_label: Label = $FlaskLabel
 @onready var kut_label: Label = $KutLabel
 @onready var title_label: Label = $TitleLabel
@@ -24,12 +25,14 @@ var _subtitle_tween: Tween
 func bind(player: Player) -> void:
 	player.health.changed.connect(_show_bar.bind(health_bar))
 	player.stamina.changed.connect(_show_bar.bind(stamina_bar))
+	player.tin.changed.connect(_show_bar.bind(tin_bar))
 	GameManager.kut_changed.connect(_show_kut)
 	_show_kut(GameManager.kut)
 	player.flask.changed.connect(_show_flask)
 	_show_flask(player.flask.charges)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
+	_show_bar(player.tin.current, player.tin.max_tin, tin_bar)
 
 
 ## Bölgeye girince ekran ortasında beliren bölge adı.

@@ -9,6 +9,7 @@ const SLASH_STEPS := 8
 @export_range(1, 4) var slash_marks := 1 ## Hilal sayısı; pençede birden çok ince iz
 @export var telegraph_tint := Color.WHITE ## Saldırı hazırlığında karaktere binen renk
 @export var stunned_tint := Color(1.9, 1.6, 0.8)
+@export var ripped_tint := Color(0.75, 1.05, 1.6) ## Kutu koparılmış düşman
 @export var flash_time := 0.1
 
 var tint := Color.WHITE

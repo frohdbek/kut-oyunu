@@ -40,6 +40,16 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - Saldırılar iptal edilemez, animasyona bağlıdır (souls hissi için önemli)
 - Vuruş hissi: kısa ekran sarsıntısı, hit-stop (2–4 kare donma), parçacık efekti
 
+### Bedenden ayrılma (oyunun ana mekaniği — deneme aşamasında)
+- Alp'in kutu bedeninden kopuktur: Q ile ruhu çıkar, bedeni diz çöküp olduğu yerde kalır
+- **Ruh** uçar, bedene bir iple bağlıdır, duvardan geçemez ama **ruh perdesinden** geçer. Dünya gök rengine bürünür; ataların yankıları yalnızca o zaman görünür
+- **Tin:** Ruh dışarıdayken azalır; bedendeyken ve kılıçla vurdukça dolar. Bitince ruh döner
+- **Kut koparma:** Ruh yakındaki düşmanın kutunu koparır; düşman sersemler, kalkanı düşer, sıradaki vuruş kritiktir. Bosslara işlemez (`EnemyStats.can_be_ripped`)
+- **Bedeli:** Ruhsuz beden savunmasızdır, daha çok yaralanır ve vurulunca ruh geri çekilir
+- **Ruh mührü** (`SpiritSeal`) yalnızca ruhla çözülür, bağlı perdeyi (`SpiritVeil`) kalıcı açar. **Ata tılsımı** (`TinRelic`) Tin'i kalıcı artırır
+- Sayılar `PlayerStats` "Ruh" grubunda, `Spirit` ve `TinComponent` içinde. Nesneler `scenes/objects/spirit/`
+- `spirit_sight` grubundakilere ruh çıkınca ve dönünce `show_spirit(active)` çağrılır. Bedenleri durdurup ruhu geçiren engeller 6. fizik katmanındadır (`body_only`)
+
 ### Ölüm ve Kut
 - Düşman öldürünce **Kut** (ruh parası) kazanılır
 - Ölünce tüm Kut ölüm yerine düşer; oyuncu son dinlendiği ağaçta dirilir
@@ -97,7 +107,8 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
-5. **Orman geçidi:** Arenanın sağında; Albastı yenilince açılır, Kara Orman'a çıkar
+5. **Ata odası:** Sol kuyunun duvarında; ruh perdesi, mühür, Kalkanlı Gölge ve ata tılsımı. Bedenden ayrılmanın öğretildiği yer
+6. **Orman geçidi:** Arenanın sağında; Albastı yenilince açılır, Kara Orman'a çıkar
 
 ### Bölge 2 planı: Kara Orman
 `scenes/levels/orman/kara_orman.tscn`:
@@ -191,6 +202,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Ağır saldırı | K | Y |
 | Blok / Parry | L | LB |
 | Şifa (kımız) | R | RB |
+| Ruhunu ayır / bedene dön | Q | LT |
+| Ruh: uç / kut kopar | W A S D / J | Sol çubuk / X |
 | Etkileşim | E | Yukarı ok |
 | Duraklat | Esc | Start |
 | Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
@@ -273,3 +286,10 @@ res://
   - [x] Kara Orman: bölüm, bölge geçişi, tuzaklar, Arçura
   - [ ] Boss: Yelbegen ve arenası
 - [ ] Bölge 3 ve sonrası
+
+### Aşama 6 — Başyapıta doğru
+- [x] Bedenden ayrılma: Oba'da deneme (ata odası)
+- [ ] Oynanıp beğenilirse: Kara Orman'a, bosslara ve bölüm tasarımına yayma
+- [ ] Dövüşün derinliği: yeni saldırılar, farklı silahlar
+- [ ] Vuruş hissi ve animasyon
+- [ ] Görsel derinlik: üst yüzey, ön ve arka zemin, normal map ışığı

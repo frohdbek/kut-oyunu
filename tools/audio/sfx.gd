@@ -21,6 +21,7 @@ const PEAKS := {
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
+	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0,
 }
@@ -431,6 +432,43 @@ func asena() -> Synth:
 	s.voice(0.0, 2.0, [220.0, 392.0, 440.0, 432.0, 330.0], [[[500.0, 760.0, 800.0, 560.0], 4.0, 1.0]],
 			1.0, 0.35, 0.9, 0.004, 0.06)
 	s.reverb(0.9, 2.2)
+	return s
+
+
+## Ruhun bedenden çıkışı: içe çekilen nefes ve yükselen hömey.
+func spirit_leave() -> Synth:
+	var s := Synth.new(1.3)
+	s.noise(0.0, 0.7, 300.0, 2600.0, 2.2, 0.7, 0.4, 0.15)
+	s.voice(0.05, 1.1, [110.0, 146.8], [[[420.0], 4.0, 0.5], [[880.0, 1320.0], 18.0, 1.0]], 0.7, 0.3, 0.5, 0.004, 0.04)
+	s.reverb(0.6, 1.4)
+	return s
+
+
+func spirit_return() -> Synth:
+	var s := Synth.new(0.6)
+	s.noise(0.0, 0.35, 2600.0, 320.0, 2.0, 0.8, 0.04, 0.12)
+	s.drum(0.12, 0.7, 64.0, 0.16)
+	s.reverb(0.3, 0.6)
+	return s
+
+
+## Kutun bedenden sökülmesi: kopan tel, ağır vuruş ve uzaklaşan çığlık.
+func kut_rip() -> Synth:
+	var s := Synth.new(1.1)
+	s.pluck(0.0, 98.0, 1.0, 0.8, 0.9, 0.985)
+	s.drum(0.0, 0.9, 58.0, 0.2)
+	s.noise(0.0, 0.3, 3200.0, 700.0, 1.6, 0.7, 0.01, 0.08)
+	s.voice(0.04, 0.9, [392.0, 587.0, 220.0], [[[700.0, 1200.0, 500.0], 4.0, 1.0]], 0.4, 0.05, 0.4, 0.01, 0.1)
+	s.reverb(0.5, 1.2)
+	return s
+
+
+func seal_untie() -> Synth:
+	var s := Synth.new(2.2)
+	for note: Array in [[0.0, 220.0], [0.12, 293.7], [0.24, 349.2], [0.4, 440.0]]:
+		s.pluck(note[0], note[1], 0.7, 1.6, 0.6, 0.997)
+	s.noise(0.1, 1.2, 600.0, 3600.0, 2.0, 0.25, 0.4, 0.3)
+	s.reverb(0.6, 1.8)
 	return s
 
 

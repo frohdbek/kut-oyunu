@@ -298,41 +298,53 @@ region = Rect2(576, 1360, 96, 80)
 atlas = ExtResource("sheet")
 region = Rect2(672, 1360, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_0"]
+[sub_resource type="AtlasTexture" id="Spirit_0"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 1440, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_1"]
+[sub_resource type="AtlasTexture" id="Spirit_1"]
 atlas = ExtResource("sheet")
 region = Rect2(96, 1440, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_2"]
+[sub_resource type="AtlasTexture" id="Spirit_2"]
 atlas = ExtResource("sheet")
 region = Rect2(192, 1440, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_0"]
+[sub_resource type="AtlasTexture" id="Hurt_0"]
 atlas = ExtResource("sheet")
 region = Rect2(0, 1520, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_1"]
+[sub_resource type="AtlasTexture" id="Hurt_1"]
 atlas = ExtResource("sheet")
 region = Rect2(96, 1520, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_2"]
+[sub_resource type="AtlasTexture" id="Hurt_2"]
 atlas = ExtResource("sheet")
 region = Rect2(192, 1520, 96, 80)
 
+[sub_resource type="AtlasTexture" id="Dead_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1600, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Dead_1"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 1600, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Dead_2"]
+atlas = ExtResource("sheet")
+region = Rect2(192, 1600, 96, 80)
+
 [sub_resource type="AtlasTexture" id="Dead_3"]
 atlas = ExtResource("sheet")
-region = Rect2(288, 1520, 96, 80)
+region = Rect2(288, 1600, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Dead_4"]
 atlas = ExtResource("sheet")
-region = Rect2(384, 1520, 96, 80)
+region = Rect2(384, 1600, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Dead_5"]
 atlas = ExtResource("sheet")
-region = Rect2(480, 1520, 96, 80)
+region = Rect2(480, 1600, 96, 80)
 
 [resource]
 animations = [{
@@ -647,6 +659,20 @@ animations = [{
 "loop": false,
 "name": &"Heal",
 "speed": 7.3
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Spirit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Spirit_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Spirit_2")
+}],
+"loop": false,
+"name": &"Spirit",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,

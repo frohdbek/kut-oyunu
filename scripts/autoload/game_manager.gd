@@ -5,6 +5,7 @@ signal kut_changed(amount: int)
 
 const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
 const START_LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const TIN_RELIC := "tin:" ## Alınan ata tılsımlarının kayıt öneki
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
 const ENDURANCE := &"endurance" ## Dayanıklılık
@@ -88,6 +89,10 @@ func set_flag(flag: String) -> void:
 
 func has_flag(flag: String) -> bool:
 	return flags.has(flag)
+
+
+func count_flags(prefix: String) -> int:
+	return flags.keys().filter(func(flag: String) -> bool: return flag.begins_with(prefix)).size()
 
 
 func to_dict() -> Dictionary:

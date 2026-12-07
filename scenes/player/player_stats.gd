@@ -42,6 +42,19 @@ extends Resource
 @export var hurt_duration := 0.35
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
 
+@export_group("Ruh")
+@export var spirit_drain := 22.0 ## Ruh dışarıdayken saniyede giden Tin
+@export var rip_cost := 35.0 ## Kut koparmanın Tin bedeli
+@export var rip_stun := 2.8 ## Kutu koparılan düşmanın savunmasız kaldığı süre, sn
+@export var rip_hit_stop := 6
+@export var rip_shake := 2.0
+@export var body_hit_multiplier := 1.3 ## Ruhsuz bedenin aldığı hasar çarpanı
+@export var body_hit_tin := 30.0 ## Ruhsuz beden vurulunca giden Tin
+@export var tin_per_hit := 7.0 ## Kılıçla vurdukça dolan Tin
+@export var tin_per_relic := 35.0 ## Ata tılsımının kalıcı Tin artışı
+@export var sight_color := Color(0.42, 0.56, 0.82) ## Ruh gözüyle dünyanın rengi
+@export var sight_fade := 0.25
+
 @export_group("Kımız")
 @export var heal_duration := 1.1 ## İçme animasyonunun tamamı, sn
 @export var heal_moment := 0.7 ## Şifanın geldiği an, sn

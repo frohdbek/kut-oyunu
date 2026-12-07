@@ -1,0 +1,133 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/alp_ruh.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = ExtResource("sheet")
+region = Rect2(192, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = ExtResource("sheet")
+region = Rect2(288, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_4"]
+atlas = ExtResource("sheet")
+region = Rect2(384, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_5"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fly_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fly_1"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fly_2"]
+atlas = ExtResource("sheet")
+region = Rect2(192, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fly_3"]
+atlas = ExtResource("sheet")
+region = Rect2(288, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fly_4"]
+atlas = ExtResource("sheet")
+region = Rect2(384, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fly_5"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Rip_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Rip_1"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Rip_2"]
+atlas = ExtResource("sheet")
+region = Rect2(192, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Rip_3"]
+atlas = ExtResource("sheet")
+region = Rect2(288, 160, 96, 80)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_5")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Fly_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fly_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fly_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fly_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fly_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fly_5")
+}],
+"loop": true,
+"name": &"Fly",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Rip_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Rip_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Rip_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Rip_3")
+}],
+"loop": false,
+"name": &"Rip",
+"speed": 12.0
+}]

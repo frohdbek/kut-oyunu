@@ -25,7 +25,7 @@ size = Vector2(30, 92)
 
 [node name="Albasti" type="CharacterBody2D" groups=["enemies", "hidden_in_dark"]]
 collision_layer = 4
-collision_mask = 1
+collision_mask = 33
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")

@@ -8,6 +8,7 @@ const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
 	&"Roll": &"roll",
 	&"Heal": &"drink",
+	&"Spirit": &"spirit_leave",
 }
 const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
 
@@ -32,6 +33,8 @@ var _buffers: Dictionary[StringName, float] = {}
 var _last_state := &""
 var _base_health := 0.0
 var _base_stamina := 0.0
+var _base_tin := 0.0
+var _sight_tween: Tween
 var _coyote_left := 0.0
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
@@ -47,14 +50,19 @@ var _sprint_exhausted := false
 @onready var health: HealthComponent = $Health
 @onready var stamina: StaminaComponent = $Stamina
 @onready var flask: FlaskComponent = $Flask
+@onready var tin: TinComponent = $Tin
+@onready var spirit: Spirit = $Spirit
+@onready var sight: CanvasModulate = $SpiritSight
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var camera: Camera2D = $Camera2D
+@onready var camera_rest := camera.position ## Kameranın bedene göre yeri
 
 
 func _ready() -> void:
 	_base_health = health.max_health
 	_base_stamina = stamina.max_stamina
+	_base_tin = tin.max_tin
 	hurtbox.handler = _receive_hit
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
@@ -156,6 +164,33 @@ func try_heal() -> bool:
 	return flask.charges > 0 and health.current < health.max_health
 
 
+func try_spirit() -> bool:
+	return is_on_floor() and consume(&"spirit") and tin.can_leave()
+
+
+## Erken basılmış tuş varsa onu kullanır.
+func consume(action: StringName) -> bool:
+	if not _is_buffered(action):
+		return false
+	_buffers.erase(action)
+	return true
+
+
+## Ruh gözü: dünya gök rengine bürünür, yalnızca ruhun gördükleri belirir.
+func set_spirit_sight(active: bool) -> void:
+	get_tree().call_group(&"spirit_sight", &"show_spirit", active)
+	if _sight_tween != null:
+		_sight_tween.kill()
+	_sight_tween = create_tween()
+	_sight_tween.tween_property(sight, "color", stats.sight_color if active else Color.WHITE, stats.sight_fade)
+
+
+## Bulunan ata tılsımlarına göre Tin'i yeniden hesaplar ve doldurur.
+func refresh_tin() -> void:
+	tin.max_tin = _base_tin + GameManager.count_flags(GameManager.TIN_RELIC) * stats.tin_per_relic
+	tin.reset()
+
+
 func wants_sprint() -> bool:
 	return (
 		_roll_held >= stats.sprint_hold_time
@@ -189,6 +224,7 @@ func restore() -> void:
 	health.reset()
 	stamina.reset()
 	flask.refill()
+	refresh_tin()
 
 
 func respawn(at: Vector2) -> void:
@@ -215,7 +251,10 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return Hurtbox.Result.IGNORED
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
-	health.take_damage(hit.damage)
+	var is_empty_body := state_machine.current.name == &"Spirit"
+	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0))
+	if is_empty_body:
+		tin.drain(stats.body_hit_tin)
 	visual.flash()
 	AudioManager.play_at(&"hurt", global_position)
 	velocity.x = hit.direction * hit.attack.knockback
@@ -242,6 +281,8 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 	if result == Hurtbox.Result.BLOCKED:
 		hitbox.interrupt()
 		velocity.x = -facing * stats.recoil_speed
+	elif result == Hurtbox.Result.HIT:
+		tin.gain(stats.tin_per_hit)
 
 
 func _play_state_sound(state: StringName) -> void:
@@ -276,7 +317,7 @@ func _update_timers(delta: float) -> void:
 func _read_input(delta: float) -> void:
 	for action in _buffers:
 		_buffers[action] -= delta
-	for action: StringName in [&"jump", &"heal"]:
+	for action: StringName in [&"jump", &"heal", &"spirit"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack"]:

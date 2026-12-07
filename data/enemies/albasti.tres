@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("1")
+can_be_ripped = false
 slam_attack = ExtResource("slam")
 phase_two_combo = Array[ExtResource("2")]([ExtResource("c1"), ExtResource("c2"), ExtResource("c3")])
 clone_scene = ExtResource("clone")

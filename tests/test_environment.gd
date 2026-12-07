@@ -58,7 +58,7 @@ func _test_tiles(ground: TileMapLayer, place: String) -> void:
 func _test_shade() -> void:
 	var shade: Image = _level.tiles.get_node("Shade").texture.get_image()
 	_check("boşluk aydınlık, toprağın derini karanlık",
-			shade.get_pixel(22, 10).a < 0.01 and shade.get_pixel(22, 20).a < 0.01 and shade.get_pixel(22, 25).a > 0.8)
+			shade.get_pixel(40, 10).a < 0.01 and shade.get_pixel(40, 20).a < 0.01 and shade.get_pixel(40, 25).a > 0.8)
 
 
 func _test_asena() -> void:

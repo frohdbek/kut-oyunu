@@ -224,6 +224,7 @@ func animations() -> Dictionary:
 		Block = {fps = 4.0, loop = true, frames = _block_frames()},
 		Block_move = {fps = 8.0, loop = true, frames = _block_walk()},
 		Heal = {fps = 7.3, loop = false, frames = _heal()},
+		Spirit = {fps = 10.0, loop = false, frames = _kneel()},
 		Hurt = {fps = 12.0, loop = false, frames = [
 			pose({hip = Vector2(-2, -18.5), lean = -20.0, head = -14.0, near_foot = Vector2(-8, 0), far_foot = Vector2(6, 0), hand = Vector2(5, 8), far_hand = Vector2(9, 4), blade = 100.0, sway = -3.0}),
 			pose({hip = Vector2(-3, -17.5), lean = -14.0, head = -4.0, near_foot = Vector2(-9, 0), far_foot = Vector2(6, 0), hand = Vector2(4, 10), far_hand = Vector2(8, 7), blade = 120.0, sway = -2.0}),
@@ -289,6 +290,15 @@ func _heal() -> Array:
 		pose({hip = Vector2(0, -19), hand = Vector2(10, -4)}, drink), drink,
 		blend(down, drink, 0.5), down,
 	]
+
+
+## Ruh çıkınca beden kılıcına dayanıp diz çöker.
+func _kneel() -> Array:
+	var knees := pose({
+		hip = Vector2(-2, -11.5), lean = 10.0, head = 26.0, near_foot = Vector2(-11, -1), near_toe = 60.0,
+		far_foot = Vector2(5, 0), hand = Vector2(9, 3), far_hand = Vector2(8, 5), no_shield = true, blade = 178.0,
+	})
+	return [pose({hip = Vector2(-1, -16), lean = -8.0, head = -20.0, far_hand = Vector2(8, 6)}), blend(rest, knees, 0.6), knees]
 
 
 func _dead() -> Array:

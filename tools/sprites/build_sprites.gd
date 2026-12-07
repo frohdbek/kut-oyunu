@@ -9,6 +9,7 @@ const OUTPUT := "res://assets/sprites/"
 
 var _characters := {
 	alp = "res://tools/sprites/alp.gd",
+	alp_ruh = "res://tools/sprites/alp_ruh.gd",
 	kara_golge = "res://tools/sprites/kara_golge.gd",
 	kalkanli_golge = "res://tools/sprites/kalkanli_golge.gd",
 	abasi_okcu = "res://tools/sprites/abasi_okcu.gd",
@@ -37,6 +38,8 @@ var _props := {
 	swinging_log = "res://tools/environment/swinging_log.gd",
 	rotten_plank = "res://tools/environment/rotten_plank.gd",
 	spikes = "res://tools/environment/spikes.gd",
+	spirit_seal = "res://tools/environment/spirit_seal.gd",
+	tin_relic = "res://tools/environment/tin_relic.gd",
 }
 
 
