@@ -40,7 +40,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - Saldırılar iptal edilemez, animasyona bağlıdır (souls hissi için önemli)
 - Vuruş hissi: kısa ekran sarsıntısı, hit-stop (2–4 kare donma), parçacık efekti
 
-### Bedenden ayrılma (oyunun ana mekaniği — deneme aşamasında)
+### Bedenden ayrılma (oyunun ana mekaniği)
 - Alp'in kutu bedeninden kopuktur: Q ile ruhu çıkar, bedeni diz çöküp olduğu yerde kalır
 - **Ruh** uçar, bedene bir iple bağlıdır, duvardan geçemez ama **ruh perdesinden** geçer. Dünya gök rengine bürünür; ataların yankıları yalnızca o zaman görünür
 - **Tin:** Ruh dışarıdayken azalır; bedendeyken ve kılıçla vurdukça dolar. Bitince ruh döner
@@ -289,7 +289,7 @@ res://
 
 ### Aşama 6 — Başyapıta doğru
 - [x] Bedenden ayrılma: Oba'da deneme (ata odası)
-- [ ] Oynanıp beğenilirse: Kara Orman'a, bosslara ve bölüm tasarımına yayma
+- [ ] Bedenden ayrılmayı yayma: Kara Orman'a, bosslara ve bölüm tasarımına yayma
 - [ ] Dövüşün derinliği: yeni saldırılar, farklı silahlar
 - [ ] Vuruş hissi ve animasyon
 - [ ] Görsel derinlik: üst yüzey, ön ve arka zemin, normal map ışığı
