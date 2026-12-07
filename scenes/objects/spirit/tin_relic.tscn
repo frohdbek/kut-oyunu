@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/objects/spirit/tin_relic.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tin_relic.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tin_relic_lit.tres" id="image"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1

@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/orman_middle.png" id="middle"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/orman_near.png" id="near"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/orman_fog.png" id="fog"]
+[ext_resource type="Script" path="res://scenes/levels/foreground.gd" id="front_script"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/orman_front.png" id="front"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/kok_front.png" id="deep_front"]
 
 [node name="OrmanBackground" type="Node2D"]
 
@@ -64,9 +67,33 @@ scroll_scale = Vector2(1.15, 0)
 repeat_size = Vector2(640, 0)
 repeat_times = 3
 autoscroll = Vector2(-13, 0)
-modulate = Color(1, 1, 1, 0.24)
+modulate = Color(1, 1, 1, 0.17)
 scroll_offset = Vector2(200, 165)
 
 [node name="Image" type="Sprite2D" parent="MistFront"]
 texture = ExtResource("fog")
+centered = false
+
+[node name="Front" type="Parallax2D" parent="." groups=["foregrounds"]]
+z_index = 7
+scroll_scale = Vector2(1.35, 0)
+repeat_size = Vector2(1280, 0)
+repeat_times = 3
+script = ExtResource("front_script")
+
+[node name="Image" type="Sprite2D" parent="Front"]
+texture = ExtResource("front")
+centered = false
+
+[node name="DeepFront" type="Parallax2D" parent="." groups=["foregrounds"]]
+modulate = Color(1, 1, 1, 0)
+z_index = 7
+scroll_scale = Vector2(1.35, 0)
+repeat_size = Vector2(1280, 0)
+repeat_times = 3
+script = ExtResource("front_script")
+underground = true
+
+[node name="Image" type="Sprite2D" parent="DeepFront"]
+texture = ExtResource("deep_front")
 centered = false

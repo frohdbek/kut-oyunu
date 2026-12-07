@@ -180,6 +180,10 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Yere serilme animasyonları** (`Fallen`, `Fallen_up`) elle çizilmez; `rig.gd` `all_animations()` onları `fall_angle()` ile türetir
 - **Çevre nesneleri:** `tools/environment/` içindeki betikler (`prop.gd` tabanı); aynı `build_sprites.gd` ile üretilir. Yalnızca bazılarını üretmek için sona ad eklenir: `-- tug campfire`. Nesneler karakterlerden soluk renklidir
 - **Karolar:** `build_tiles.gd` karo resmini ve TileSet'i üretir. Toprak ve taş karosu komşularına göre seçilir: haritayı değiştirdikten sonra `godot --headless --path . -s res://tools/environment/paint_level.gd -- <bölüm.tscn>` çalıştır. Bölümde `Tiles`, `BackTiles`, `Weeds`, `Grass` katmanları olur; `Tiles/Shade` (`GroundShade`) toprağın içini karartır
+- **Derinlik katmanları** aynı boyama aracıyla kendiliğinden eklenir: `Tops` (ayakların gerisindeki üst yüzey), `Lips` (ayakların önü ve sarkan ot), `Bank` (yolun ardındaki sırt), `Tiles/Rocks` (toprağın yüzündeki kayalar). Çarpışma değişmez, ayak çizgisi yine karonun üst kenarıdır. Büyük dekor (`offset` ile) yüzeyin gerisinde durur
+- **Ön plan:** `front_layers.gd` → arka plan sahnesindeki `Front` ve yeraltı için `DeepFront` (`Foreground`). Yalnızca ekranın altında ve üst kenarında karaltı olur, dövüş alanını örtmez
+- **Normal map:** `tools/normal_map.gd` karoların ve sprite'ların kabartısını çizimden çıkarır (`<ad>_n.png`). Çok kareliler `<ad>_frames.tres` içinde, tek kareliler `<ad>_lit.tres` ile kullanılır; sahnede PNG yerine bunu bağla. Elle çizilmiş PNG'nin `_n.png` dosyası da yenilenmeli. Kendi parlayanlarda `is_lit = false`
+- **Işık:** Bölümün `ambient`, `deep_ambient` ve `moon_*` değerleri; yeraltında ay söner. `FlickerLight` hem hale hem gerçek ışıktır (`energy`, `reach`, `height`). Işık yalnızca -6 ile 6 arasındaki `z_index` değerlerine düşer. Karakterlerin ayak gölgesi `GroundShadow`
 - **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`); her tema kendi karo resmini ve TileSet'ini alır
 - **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder
 - **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
@@ -301,4 +305,4 @@ res://
   - [x] Yeni saldırılar ve bitirici vuruş
   - [x] İkinci silah: balta
 - [x] Vuruş hissi: düşman tepkileri, yere serilme, vuruş izi
-- [ ] Görsel derinlik: üst yüzey, ön ve arka zemin, normal map ışığı
+- [x] Görsel derinlik: üst yüzey, ön ve arka zemin, normal map ışığı

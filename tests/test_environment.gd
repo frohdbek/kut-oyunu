@@ -29,8 +29,11 @@ func _run() -> void:
 	_test_tiles(_level.tiles, "Oba")
 	var forest: Node = load(FOREST).instantiate()
 	_test_tiles(forest.get_node("Tiles"), "Kara Orman")
+	_test_depth(_level, "Oba")
+	_test_depth(forest, "Kara Orman")
 	forest.free()
 	_test_shade()
+	await _test_light()
 	await _test_asena()
 	await _test_active_tree()
 
@@ -53,6 +56,45 @@ func _test_tiles(ground: TileMapLayer, place: String) -> void:
 		if Tiles.masks()[ground.get_cell_atlas_coords(cell).x] != Tiles.clean_mask(mask):
 			wrong.append(cell)
 	_check("%s: toprak ve taş kenarları komşularına uyuyor %s" % [place, wrong.slice(0, 5)], wrong.is_empty())
+
+
+## Yürünebilen her karonun üst yüzeyi ve ön kenarı olmalı; başka yerde olmamalı.
+func _test_depth(level: Node, place: String) -> void:
+	var ground: TileMapLayer = level.get_node("Tiles")
+	var tops: TileMapLayer = level.get_node("Tops")
+	var lips: TileMapLayer = level.get_node("Lips")
+	var wrong: Array[Vector2i] = []
+	for cell in ground.get_used_cells():
+		if _kind(ground, cell) not in SOLID:
+			continue
+		var above := cell + Vector2i.UP
+		var is_floor := ground.get_used_rect().has_point(above) and _kind(ground, above) not in SOLID
+		var expected := "slab_" if _kind(ground, cell) == &"stone" else ""
+		if _kind(lips, cell) != (StringName(expected + "lip") if is_floor else &"") or (is_floor and _kind(tops, above) != StringName(expected + "top")):
+			wrong.append(cell)
+	_check("%s: zeminin üst yüzeyi eksiksiz %s" % [place, wrong.slice(0, 5)], wrong.is_empty())
+	var source: TileSetAtlasSource = ground.tile_set.get_source(0)
+	_check("%s: karoların normal map'i var" % place, source.texture is CanvasTexture and source.texture.normal_texture != null)
+
+
+func _test_light() -> void:
+	var front: Node2D = _level.get_node("Background/Front")
+	var deep_front: Node2D = _level.get_node("Background/DeepFront")
+	await _frames(60)
+	_check("yüzeyde ay ışığı ve yüzey ön planı", _level._moon.energy > 0.5 and front.modulate.a > 0.99
+			and deep_front.modulate.a < 0.01 and _player.sight.color.is_equal_approx(_level.ambient))
+	_player.respawn(Vector2(150 * 16, 35 * 16))
+	await _frames(70)
+	_check("kurganda ay söner, ön plan değişir", _level._moon.energy < 0.01 and front.modulate.a < 0.01
+			and deep_front.modulate.a > 0.99 and _player.sight.color.is_equal_approx(_level.deep_ambient))
+	_player.set_spirit_sight(true)
+	await _frames(40)
+	_check("ruh görüşü ortam renginin yerine geçer", _player.sight.color.is_equal_approx(_player.stats.sight_color))
+	_player.set_spirit_sight(false)
+	await _frames(40)
+	_check("ruh dönünce ortam rengi geri gelir", _player.sight.color.is_equal_approx(_level.deep_ambient))
+	_player.respawn(_level.spawn_point.global_position)
+	await _frames(70)
 
 
 func _test_shade() -> void:

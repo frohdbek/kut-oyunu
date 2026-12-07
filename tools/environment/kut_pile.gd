@@ -6,6 +6,7 @@ const SOUL: Array[Color] = [Color("6e4417"), Color("c98a2c"), Color("f6d36e"), C
 
 func _init() -> void:
 	super()
+	is_lit = false
 	frame_size = Vector2i(32, 40)
 	foot = Vector2(16, 38)
 

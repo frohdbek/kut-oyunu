@@ -32,8 +32,20 @@ const STRIPS: Dictionary[StringName, Vector2i] = {
 	&"weeds": Vector2i(11, 8), ## uzun ot, kemik, kırık ok
 	&"rubble": Vector2i(12, 5), ## taş zemindeki döküntü
 	&"hanging": Vector2i(13, 5), ## tavandan sarkan kök ve ağ
+	&"top": Vector2i(14, PHASES * ENDS), ## toprağın üst yüzeyi, ayakların arkası (bir üstteki hücrede)
+	&"lip": Vector2i(15, PHASES * ENDS), ## ayakların önü, sarkan ot ve altındaki gölge (toprağın üstünde)
+	&"slab_top": Vector2i(16, PHASES * ENDS), ## aynısı, taş döşeme
+	&"slab_lip": Vector2i(17, PHASES * ENDS),
+	&"boulder": Vector2i(18, 8), ## toprağın yüzünden çıkan kayalar, ikişer karo
+	&"bank": Vector2i(19, PHASES * ENDS), ## yolun ardındaki çalılık sırt, tepesi
+	&"bank_base": Vector2i(20, PHASES),
+	&"plank_top": Vector2i(21, 5), ## tahta platformun üst yüzeyi, wood ile aynı sıra
 }
-const ROWS := 14
+const ROWS := 22
+const PHASES := 8 ## Üst yüzey karoları yan yana dikişsiz sürer; hangisinin geleceğini sütun belirler
+const ENDS := 4 ## Uçların biçimi: 0 sürer, 1 solu boş, 2 sağı boş, 3 iki yanı boş
+const BACK_DEPTH := 16 ## Üst yüzeyin ayak çizgisinden geriye uzanan bölümü, px
+const FRONT_DEPTH := 8 ## Ayak çizgisinden öne uzanan bölümü, px
 
 ## Bölge → renkler. Karoların biçimi ortaktır; use() ile bölge seçilir.
 const THEMES := {
@@ -44,6 +56,8 @@ const THEMES := {
 		wall = [Color("0c0c15"), Color("12131e"), Color("181926"), Color("212333")],
 		timber = [Color("1a1115"), Color("37241f"), Color("5a3f2c"), Color("7e5c3c")],
 		moss = [Color("1f2d2c"), Color("33483f"), Color("4f6a56")],
+		path = [Color("332b33"), Color("45393d"), Color("594a47"), Color("725f54")],
+		bank = [Color("0e0f1c"), Color("151627"), Color("1d1e31"), Color("34324a")],
 	},
 	orman = {
 		soil = [Color("0d0f12"), Color("191b1c"), Color("262622"), Color("383529"), Color("524a37")],
@@ -52,6 +66,8 @@ const THEMES := {
 		wall = [Color("080b0d"), Color("0e1315"), Color("141b1c"), Color("1d2725")],
 		timber = [Color("12100f"), Color("2a231c"), Color("463a29"), Color("6b5a3c")],
 		moss = [Color("1d3323"), Color("365333"), Color("69834a")],
+		path = [Color("302f27"), Color("423d30"), Color("564e3b"), Color("6f6449")],
+		bank = [Color("0c1517"), Color("122124"), Color("182c2d"), Color("2a4640")],
 	},
 }
 const BONE: Array[Color] = [Color("3a3438"), Color("736a60"), Color("a89c84")]
@@ -78,6 +94,8 @@ static var rock_ramp: Array[Color] = []
 static var wall_ramp: Array[Color] = []
 static var timber_ramp: Array[Color] = []
 static var moss_ramp: Array[Color] = []
+static var path_ramp: Array[Color] = []
+static var bank_ramp: Array[Color] = []
 
 
 static func use(theme: String) -> void:
@@ -88,6 +106,8 @@ static func use(theme: String) -> void:
 	wall_ramp.assign(THEMES[theme].wall)
 	timber_ramp.assign(THEMES[theme].timber)
 	moss_ramp.assign(THEMES[theme].moss)
+	path_ramp.assign(THEMES[theme].path)
+	bank_ramp.assign(THEMES[theme].bank)
 
 
 ## 47 geçerli birleşim: köşe yalnızca iki yanı da doluysa sayılır.
@@ -116,6 +136,8 @@ static func atlas(theme: String) -> Image:
 	var painters: Dictionary[StringName, Callable] = {
 		&"wood": _wood, &"wall": _wall, &"rune": _rune, &"post": _post,
 		&"grass": _grass, &"weeds": _weeds, &"rubble": _rubble, &"hanging": _hanging,
+		&"top": _top, &"lip": _lip, &"slab_top": _slab_top, &"slab_lip": _slab_lip,
+		&"boulder": _boulder, &"bank": _bank, &"bank_base": _bank_base, &"plank_top": _plank_top,
 	}
 	for strip in STRIPS:
 		for i in STRIPS[strip].y:
@@ -498,4 +520,182 @@ static func _hanging(index: int) -> Image:
 		var length := 5 + int(_noise(i, index, 173) * 10.0)
 		for y in length:
 			tile.set_pixel(clampi(x + roundi(sin(y * 0.7 + i) * 0.9), 0, 15), y, soil_ramp[3 if y < length / 2 else 2])
+	return tile
+
+
+# --- Derinlik: üst yüzey, kayalar ve arkadaki sırt
+
+## Yatayda PHASES karoda bir başa dönen yumuşak gürültü; scale.x TILE'ı tam bölmeli.
+static func _smooth(x: float, y: float, scale: Vector2, salt: int) -> float:
+	var period := int(PHASES * TILE / scale.x)
+	var at := Vector2(x, y) / scale
+	var cell := at.floor()
+	var blend := Vector2(smoothstep(0.0, 1.0, at.x - cell.x), smoothstep(0.0, 1.0, at.y - cell.y))
+	var left := posmod(int(cell.x), period)
+	var right := posmod(int(cell.x) + 1, period)
+	return lerpf(
+			lerpf(_noise(left, int(cell.y), salt), _noise(right, int(cell.y), salt), blend.x),
+			lerpf(_noise(left, int(cell.y) + 1, salt), _noise(right, int(cell.y) + 1, salt), blend.x), blend.y)
+
+
+static func _pick(ramp: Array[Color], value: float) -> Color:
+	return ramp[clampi(int(value * ramp.size()), 0, ramp.size() - 1)]
+
+
+## Açık uca uzaklık, px; uç yoksa 99.
+static func _end_distance(x: int, index: int) -> int:
+	var ends := index / PHASES
+	return mini(x if ends & 1 else 99, TILE - 1 - x if ends & 2 else 99)
+
+
+## Yukarıdan görünen toprak: ortasında çiğnenmiş patika, iki yanında ot. depth: ayak çizgisine göre y.
+static func _turf_color(x: int, depth: int) -> Color:
+	var t := float(depth + BACK_DEPTH) / (BACK_DEPTH + FRONT_DEPTH)
+	var grain := _smooth(x, depth + 60, Vector2(4.0, lerpf(1.5, 2.5, t)), 211) * 0.65 + _noise(x, depth, 223) * 0.35
+	var from_path := absf(t - 0.56 + (_smooth(x, 0.0, Vector2(16, 1), 227) - 0.5) * 0.24)
+	var color := _pick(turf_ramp, clampf(grain * 0.8 + t * 0.1, 0.0, 0.99))
+	if from_path < 0.24 + (_noise(x, depth, 229) - 0.5) * 0.1:
+		color = _pick(path_ramp, grain * 0.95)
+		if _noise(x / 3, depth / 2, 233) > 0.955:
+			color = rock_ramp[4]
+	return color.darkened((1.0 - t) * 0.42)
+
+
+static func _top(index: int) -> Image:
+	var tile := _blank()
+	for x in TILE:
+		var wx := index % PHASES * TILE + x
+		var edge := _end_distance(x, index)
+		if edge < 1:
+			continue
+		var tuft := int(_noise(wx, 0, 239) * 4.5) if _noise(wx / 2, 0, 241) > 0.35 else 0
+		# Arka kenar düz değil; açık uçta yuvarlanarak biter.
+		for y in range(clampi(4 + maxi(0, 7 - edge) - tuft, 0, 15), TILE):
+			tile.set_pixel(x, y, _turf_color(wx, y - BACK_DEPTH))
+	return tile
+
+
+static func _lip(index: int) -> Image:
+	var tile := _blank()
+	for x in TILE:
+		var wx := index % PHASES * TILE + x
+		if _end_distance(x, index) < 1:
+			continue
+		var lip := FRONT_DEPTH - 2 + int(_smooth(wx, 3.0, Vector2(4, 1), 251) * 2.6) - maxi(0, 3 - _end_distance(x, index))
+		for y in lip:
+			tile.set_pixel(x, y, _turf_color(wx, y))
+		tile.set_pixel(x, lip, turf_ramp[3] if _noise(wx, 1, 257) > 0.35 else turf_ramp[2])
+		var blade := int(pow(_noise(wx, 2, 263), 2.0) * 5.5)
+		for i in range(1, TILE - lip):
+			if i <= blade:
+				tile.set_pixel(x, lip + i, turf_ramp[2 if i < blade else 1])
+			elif i < 8:
+				tile.set_pixel(x, lip + i, Color(soil_ramp[0], 0.8 * (1.0 - i / 8.0)))
+	return tile
+
+
+## Taş döşeme: geriye gittikçe daralan sıralar, sıralar arasında kaymış derzler.
+static func _slab_color(x: int, depth: int) -> Color:
+	var rows := [-BACK_DEPTH, -12, -7, -1, 99]
+	var row := 0
+	while depth >= rows[row + 1]:
+		row += 1
+	var shift: int = [5, 21, 11, 27][row]
+	var along := posmod(x + shift, 32)
+	var stone := posmod(x + shift, PHASES * TILE) / 32
+	var t := float(depth + BACK_DEPTH) / (BACK_DEPTH + FRONT_DEPTH)
+	var tone := 2 + int(_noise(stone, row, 269) > 0.45)
+	if depth == rows[row] or along == 0:
+		tone = 0
+	elif depth == rows[row] + 1 or along == 1:
+		tone += 1
+	elif _noise(x, depth, 271) < 0.12:
+		tone -= 1
+	var color := rock_ramp[tone]
+	if _smooth(x, depth + 40, Vector2(8, 4), 277) > 0.72 and tone > 0:
+		color = moss_ramp[1 if _noise(x, depth, 281) > 0.35 else 0]
+	return color.darkened((1.0 - t) * 0.45)
+
+
+static func _slab_top(index: int) -> Image:
+	var tile := _blank()
+	for x in TILE:
+		var edge := _end_distance(x, index)
+		for y in range(4 + maxi(0, 4 - edge), TILE):
+			if edge > 0:
+				tile.set_pixel(x, y, _slab_color(index % PHASES * TILE + x, y - BACK_DEPTH))
+	return tile
+
+
+static func _slab_lip(index: int) -> Image:
+	var tile := _blank()
+	for x in TILE:
+		var wx := index % PHASES * TILE + x
+		if _end_distance(x, index) < 1:
+			continue
+		var lip := FRONT_DEPTH - int(_noise(wx / 3, 5, 283) > 0.8)
+		var joint := posmod(wx + 27, 32) == 0
+		for y in lip:
+			tile.set_pixel(x, y, _slab_color(wx, y))
+		tile.set_pixel(x, lip - 1, rock_ramp[0 if joint else 5 if _noise(wx / 2, 7, 293) > 0.3 else 4])
+		for i in 3:
+			tile.set_pixel(x, lip + i, rock_ramp[0 if joint else 2 - i])
+		for i in range(3, 8):
+			if lip + i < TILE:
+				tile.set_pixel(x, lip + i, Color(rock_ramp[0], 0.85 * (1.0 - (i - 2) / 6.0)))
+	return tile
+
+
+static func _boulder(index: int) -> Image:
+	var tile := _blank()
+	var kind := index / 2
+	var stones: Array = [
+		[[16, 8, 10.5, 6.0]], [[11, 9, 7.0, 5.0], [22, 7, 6.0, 4.0]], [[17, 7, 8.0, 5.2], [8, 11, 4.0, 2.8]], [[15, 9, 6.0, 4.0], [24, 5, 3.6, 2.6], [6, 5, 3.0, 2.2]],
+	][kind]
+	for y in TILE:
+		for x in TILE:
+			var wx := x + index % 2 * TILE
+			for stone: Array in stones:
+				var offset := Vector2((wx - stone[0]) / stone[2], (y - stone[1]) / stone[3])
+				var edge := pow(absf(offset.x), 2.5) + pow(absf(offset.y), 2.5)
+				if edge < 1.0:
+					var value := 0.45 - offset.y * 0.3 - offset.x * 0.1 + (_noise(wx, y, 307 + kind) - 0.5) * 0.16
+					tile.set_pixel(x, y, rock_ramp[0] if edge > 0.8 and offset.y > 0.0 else _pick(rock_ramp, clampf(value, 0.18, 0.8)))
+				elif edge < 1.6 and offset.y > 0.0 and tile.get_pixel(x, y).a == 0.0:
+					tile.set_pixel(x, y, Color(soil_ramp[0], 0.7))
+	return tile
+
+
+static func _bank(index: int) -> Image:
+	var tile := _blank()
+	for x in TILE:
+		var wx := index % PHASES * TILE + x
+		var height := 2.0 + _smooth(wx, 0.0, Vector2(16, 1), 311) * 9.0 + _smooth(wx, 2.0, Vector2(4, 1), 313) * 3.0
+		height -= maxf(0.0, 12.0 - _end_distance(x, index)) * 1.1
+		var tuft := int(_noise(wx, 4, 317) * 4.0) if _noise(wx, 3, 331) > 0.6 else 0
+		for i in mini(int(height) + tuft, TILE):
+			var value := _smooth(wx, i, Vector2(4, 2), 337) * 0.6 + _noise(wx, i, 347) * 0.4
+			tile.set_pixel(x, 15 - i, bank_ramp[3] if i >= int(height) - 1 and height > 1.0 else bank_ramp[int(value * 2.99)])
+	return tile
+
+
+static func _bank_base(index: int) -> Image:
+	var tile := _blank()
+	for y in TILE:
+		for x in TILE:
+			var wx := index * TILE + x
+			tile.set_pixel(x, y, bank_ramp[int((_smooth(wx, y, Vector2(4, 2), 349) * 0.6 + _noise(wx, y, 353) * 0.4) * 2.2)])
+	return tile
+
+
+static func _plank_top(index: int) -> Image:
+	var tile := _blank()
+	var left := index == 0 or index == 4
+	var right := index == 3 or index == 4
+	for y in range(10, TILE):
+		for x in range(int(left) * (1 + (15 - y) / 2), TILE - int(right) * (1 + (15 - y) / 2)):
+			var tone := 2 if _noise(x / 4, y, 359 + index) > 0.4 else 1
+			if y == 12 or x == [10, 6, 12, 5, 8][index]:
+				tone = 0
+			tile.set_pixel(x, y, timber_ramp[tone].darkened((15 - y) * 0.06))
 	return tile

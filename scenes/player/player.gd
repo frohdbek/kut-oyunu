@@ -37,6 +37,8 @@ var _base_health := 0.0
 var _base_stamina := 0.0
 var _base_tin := 0.0
 var _sight_tween: Tween
+var _ambient := Color.WHITE
+var _in_spirit_sight := false
 var _coyote_left := 0.0
 var _air_attack_used := false
 var _roll_cooldown_left := 0.0
@@ -208,10 +210,15 @@ func consume(action: StringName) -> bool:
 ## Ruh gözü: dünya gök rengine bürünür, yalnızca ruhun gördükleri belirir.
 func set_spirit_sight(active: bool) -> void:
 	get_tree().call_group(&"spirit_sight", &"show_spirit", active)
-	if _sight_tween != null:
-		_sight_tween.kill()
-	_sight_tween = create_tween()
-	_sight_tween.tween_property(sight, "color", stats.sight_color if active else Color.WHITE, stats.sight_fade)
+	_in_spirit_sight = active
+	_fade_sight(stats.sight_color if active else _ambient, stats.sight_fade)
+
+
+## Bölümün ışık almayan yerlerinin rengi.
+func set_ambient(color: Color, duration: float) -> void:
+	_ambient = color
+	if not _in_spirit_sight:
+		_fade_sight(color, duration)
 
 
 ## Bulunan ata tılsımlarına göre Tin'i yeniden hesaplar ve doldurur.
@@ -342,6 +349,13 @@ func _try_switch_weapon() -> void:
 	if owned.size() > 1:
 		equip(owned[(owned.find(weapon) + 1) % owned.size()])
 		AudioManager.play_at(&"equip", global_position)
+
+
+func _fade_sight(color: Color, duration: float) -> void:
+	if _sight_tween != null:
+		_sight_tween.kill()
+	_sight_tween = create_tween()
+	_sight_tween.tween_property(sight, "color", color, duration)
 
 
 func _play_state_sound(state: StringName) -> void:

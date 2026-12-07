@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1"]
 [ext_resource type="Resource" path="res://data/player_stats.tres" id="2"]
 [ext_resource type="Script" path="res://scenes/player/player_visual.gd" id="3"]
@@ -52,6 +53,10 @@ script = ExtResource("1")
 stats = ExtResource("2")
 weapon = ExtResource("sword")
 weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe")])
+
+[node name="Shadow" type="RayCast2D" parent="."]
+collision_mask = 1
+script = ExtResource("shadow_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -22)
@@ -160,6 +165,16 @@ drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_left_margin = 0.1
 drag_right_margin = 0.1
+
+[node name="Aura" type="PointLight2D" parent="."]
+position = Vector2(0, -30)
+color = Color(0.95, 0.85, 0.72, 1)
+energy = 0.42
+range_z_min = -6
+range_z_max = 6
+texture = ExtResource("glow")
+texture_scale = 1.9
+height = 34.0
 
 [node name="SpiritSight" type="CanvasModulate" parent="."]
 

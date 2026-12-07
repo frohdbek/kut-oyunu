@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/objects/spirit/spirit_seal.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
-[ext_resource type="Texture2D" path="res://assets/sprites/spirit_seal.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/spirit_seal_lit.tres" id="image"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1

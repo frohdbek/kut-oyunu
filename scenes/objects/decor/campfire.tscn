@@ -19,6 +19,7 @@ position = Vector2(0, -12)
 scale = Vector2(1, 1)
 texture = ExtResource("light")
 script = ExtResource("flicker")
+energy = 0.9
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("frames")

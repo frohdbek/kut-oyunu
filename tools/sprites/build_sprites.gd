@@ -1,11 +1,13 @@
 extends SceneTree
-## Sprite sayfalarını ve SpriteFrames kaynaklarını üretir.
+## Sprite sayfalarını, normal map'lerini (<ad>_n.png) ve SpriteFrames kaynaklarını üretir.
 ## Çalıştırma: godot --headless --path . -s res://tools/sprites/build_sprites.gd
 ## Yalnızca bazılarını üretmek için sona adlarını ekle: ... -- albasti tug
 ## Sayfada her satır bir animasyondur; elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
 
 const Objects := preload("res://tools/sprites/objects.gd")
+const NormalMap := preload("res://tools/normal_map.gd")
 const OUTPUT := "res://assets/sprites/"
+const LIT := "diffuse_texture = ExtResource(\"sheet\")\nnormal_texture = ExtResource(\"normal\")\n"
 
 var _characters := {
 	alp = "res://tools/sprites/alp.gd",
@@ -76,16 +78,21 @@ func _build(id: String, rig: RefCounted) -> void:
 				glow_sheet.blit_rect(rig.render_glow(frame), Rect2i(Vector2i.ZERO, cell), Vector2i(column, row) * cell)
 		row += 1
 	sheet.save_png(OUTPUT + id + ".png")
-	if sheet.get_size() != cell: # Tek karelik nesneye SpriteFrames gerekmez.
-		_write_frames(id, animations, cell)
+	if rig.is_lit:
+		NormalMap.build(sheet, cell, 1.6, 0.9).save_png(OUTPUT + id + "_n.png")
+	if sheet.get_size() != cell:
+		_write_frames(id, animations, cell, rig.is_lit)
+	elif rig.is_lit:
+		_write_texture(id) # Tek karelik nesneye SpriteFrames gerekmez.
 	if glow_sheet != null:
 		glow_sheet.save_png(OUTPUT + id + "_glow.png")
-		_write_frames(id + "_glow", animations, cell)
+		_write_frames(id + "_glow", animations, cell, false)
 	print("%s: %d animasyon, %s px" % [id, animations.size(), sheet.get_size()])
 
 
-func _write_frames(id: String, animations: Dictionary, cell: Vector2i) -> void:
+func _write_frames(id: String, animations: Dictionary, cell: Vector2i, is_lit: bool) -> void:
 	var regions := ""
+	var atlas := "SubResource(\"lit\")" if is_lit else "ExtResource(\"sheet\")"
 	var entries: Array[String] = []
 	var row := 0
 	for animation_name: String in animations:
@@ -94,13 +101,26 @@ func _write_frames(id: String, animations: Dictionary, cell: Vector2i) -> void:
 		for column: int in animation.frames.size():
 			var region := "%s_%d" % [animation_name, column]
 			var at := Vector2i(column, row) * cell
-			regions += "[sub_resource type=\"AtlasTexture\" id=\"%s\"]\natlas = ExtResource(\"sheet\")\nregion = Rect2(%d, %d, %d, %d)\n\n" % [
-					region, at.x, at.y, cell.x, cell.y]
+			regions += "[sub_resource type=\"AtlasTexture\" id=\"%s\"]\natlas = %s\nregion = Rect2(%d, %d, %d, %d)\n\n" % [
+					region, atlas, at.x, at.y, cell.x, cell.y]
 			frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"%s\")\n}" % region)
 		entries.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %s\n}" % [
 				", ".join(frames), animation.loop, animation_name, animation.fps])
 		row += 1
 	var file := FileAccess.open(OUTPUT + id + "_frames.tres", FileAccess.WRITE)
 	file.store_string("[gd_resource type=\"SpriteFrames\" format=3]\n\n"
-			+ "[ext_resource type=\"Texture2D\" path=\"%s%s.png\" id=\"sheet\"]\n\n" % [OUTPUT, id]
+			+ _sources(id, is_lit)
+			+ ("[sub_resource type=\"CanvasTexture\" id=\"lit\"]\n%s\n" % LIT if is_lit else "")
 			+ regions + "[resource]\nanimations = [%s]\n" % ", ".join(entries))
+
+
+func _write_texture(id: String) -> void:
+	var file := FileAccess.open(OUTPUT + id + "_lit.tres", FileAccess.WRITE)
+	file.store_string("[gd_resource type=\"CanvasTexture\" format=3]\n\n" + _sources(id, true) + "[resource]\n" + LIT)
+
+
+func _sources(id: String, is_lit: bool) -> String:
+	var text := "[ext_resource type=\"Texture2D\" path=\"%s%s.png\" id=\"sheet\"]\n" % [OUTPUT, id]
+	if is_lit:
+		text += "[ext_resource type=\"Texture2D\" path=\"%s%s_n.png\" id=\"normal\"]\n" % [OUTPUT, id]
+	return text + "\n"

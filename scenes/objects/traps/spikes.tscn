@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/objects/traps/hazard.gd" id="hazard"]
 [ext_resource type="Resource" path="res://data/attacks/trap_spikes.tres" id="attack"]
-[ext_resource type="Texture2D" path="res://assets/sprites/spikes.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/spikes_lit.tres" id="image"]
 
 [sub_resource type="RectangleShape2D" id="area"]
 size = Vector2(28, 10)

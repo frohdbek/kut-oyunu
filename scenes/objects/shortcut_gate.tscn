@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/shortcut_gate.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/shortcut_gate_lit.tres" id="image"]
 [ext_resource type="Script" path="res://scenes/objects/shortcut_gate.gd" id="1"]
 
 [ext_resource type="Script" path="res://scripts/components/interactable.gd" id="2"]

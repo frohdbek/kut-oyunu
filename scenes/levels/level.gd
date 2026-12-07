@@ -13,7 +13,17 @@ const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 @export var deep_y := 0.0 ## Oyuncu bundan aşağıdaysa yeraltındadır, px
 @export var deep_margin := 24.0 ## Sınırda zıplarken ses gidip gelmesin diye pay, px
 
+@export_group("Işık")
+@export var ambient := Color.WHITE ## Işık almayan yerlerin rengi
+@export var deep_ambient := Color.WHITE
+@export var moon_energy := 0.0 ## Ay ışığı; yeraltında söner
+@export var moon_color := Color(0.62, 0.72, 1.0)
+@export var moon_angle := 35.0 ## Düşeyden sağa, derece
+@export var light_fade := 0.8
+
 var _bounds: Rect2i
+var _moon: DirectionalLight2D
+var _light_tween: Tween
 var _is_deep := false
 var _has_travelled := false ## Bölüme başka bölgeden yürüyerek gelindi
 var _kut_pile: KutPile
@@ -35,6 +45,7 @@ func _ready() -> void:
 	player.camera.limit_top = _bounds.position.y
 	player.camera.limit_right = _bounds.end.x
 	player.camera.limit_bottom = _bounds.end.y
+	_make_moon()
 	hud.bind(player)
 	player.died.connect(_on_player_died)
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
@@ -107,9 +118,30 @@ func _is_below(margin: float) -> bool:
 
 func _set_deep(deep: bool) -> void:
 	_is_deep = deep
+	_light_tween = _restart_tween(_light_tween)
+	_light_tween.tween_property(_moon, "energy", 0.0 if deep else moon_energy, light_fade)
+	player.set_ambient(deep_ambient if deep else ambient, light_fade)
+	get_tree().call_group(&"foregrounds", &"show_depth", deep)
 	AudioManager.play_ambience(deep_ambience if deep else ambience)
 	AudioManager.set_echo(deep)
 	player.step_sound = &"step_stone" if deep else &"step_earth"
+
+
+func _make_moon() -> void:
+	_moon = DirectionalLight2D.new()
+	_moon.color = moon_color
+	_moon.energy = 0.0
+	_moon.height = 0.45
+	_moon.rotation_degrees = moon_angle
+	_moon.range_z_min = FlickerLight.LIT_FROM
+	_moon.range_z_max = FlickerLight.LIT_TO
+	add_child(_moon)
+
+
+func _restart_tween(running: Tween) -> Tween:
+	if running != null:
+		running.kill()
+	return create_tween()
 
 
 func _reset_enemies() -> void:

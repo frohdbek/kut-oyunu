@@ -57,7 +57,7 @@ func _test_leave_and_return() -> void:
 	await _until(func() -> bool: return _state() == &"Idle", 60)
 	await _frames(30)
 	_check("Q ile bedene dönülüyor", _state() == &"Idle" and not _spirit.visible
-			and _player.camera.position == _player.camera_rest and _player.sight.color == Color.WHITE)
+			and _player.camera.position == _player.camera_rest and _player.sight.color.is_equal_approx(_level.ambient))
 	var tin: float = _player.tin.current
 	await _frames(60)
 	_check("bedende Tin doluyor", _player.tin.current > tin)
@@ -94,7 +94,7 @@ func _test_empty_body() -> void:
 	_check("ruh dışarıdayken ölünce de dönüyor", not _spirit.visible and _player.is_dead())
 	await _until(func() -> bool: return not _player.is_dead(), 900)
 	await _frames(60)
-	_check("dirilince dünya eski renginde", _player.sight.color == Color.WHITE and _player.tin.current == _player.tin.max_tin)
+	_check("dirilince dünya eski renginde", _player.sight.color.is_equal_approx(_level.ambient) and _player.tin.current == _player.tin.max_tin)
 
 
 func _test_room() -> void:

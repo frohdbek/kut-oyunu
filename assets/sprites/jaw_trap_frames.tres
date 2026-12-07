@@ -1,21 +1,26 @@
 [gd_resource type="SpriteFrames" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/jaw_trap.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/jaw_trap_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
 
 [sub_resource type="AtlasTexture" id="Idle_0"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(0, 0, 40, 24)
 
 [sub_resource type="AtlasTexture" id="Snap_0"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(0, 24, 40, 24)
 
 [sub_resource type="AtlasTexture" id="Snap_1"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(40, 24, 40, 24)
 
 [sub_resource type="AtlasTexture" id="Snap_2"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(80, 24, 40, 24)
 
 [resource]

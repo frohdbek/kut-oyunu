@@ -12,6 +12,7 @@ const LEVEL := "res://scenes/levels/test_level.tscn"
 const PHASES := ["_windup", "_active", "_recovery"]
 
 var _failures := 0
+var _sheets: Dictionary[Texture2D, Image] = {}
 var _level: Node2D
 var _player: CharacterBody2D
 var _sprite: AnimatedSprite2D
@@ -77,7 +78,7 @@ func _check_coverage(id: String, character: Node, attacks: Array[AttackData], at
 	var bad: Array[String] = []
 	for animation in frames.get_animation_names():
 		for i in frames.get_frame_count(animation):
-			var image := frames.get_frame_texture(animation, i).get_image()
+			var image := _image(frames.get_frame_texture(animation, i))
 			var used := image.get_used_rect()
 			# Boş kare, hücre kenarında kesilen parça veya yere gömülen ayak olmamalı.
 			var lowest := image.get_height() - 1 if animation in AIRBORNE else ground + 1
@@ -85,6 +86,22 @@ func _check_coverage(id: String, character: Node, attacks: Array[AttackData], at
 					or used.end.x == image.get_width() or used.end.y > lowest:
 				bad.append("%s/%d" % [animation, i])
 	_check("%s: kareler dolu, taşmıyor %s" % [id, bad], bad.is_empty())
+
+
+## CanvasTexture kendi resmini vermez; kare, renk sayfasından kesilir.
+func _image(texture: AtlasTexture) -> Image:
+	var source := texture.atlas
+	if source is CanvasTexture:
+		_check_normal(source)
+		source = source.diffuse_texture
+	if not _sheets.has(source):
+		_sheets[source] = source.get_image()
+	return _sheets[source].get_region(texture.region)
+
+
+func _check_normal(source: CanvasTexture) -> void:
+	if not _sheets.has(source.diffuse_texture) and source.normal_texture.get_size() != source.diffuse_texture.get_size():
+		_check("normal map çizimle aynı boyda: %s" % source.diffuse_texture.resource_path, false)
 
 
 func _test_movement() -> void:

@@ -16,6 +16,7 @@ const GLOW_RINGS: Dictionary[float, float] = {5.2: 0.12, 3.2: 0.28, 1.0: 0.8} ##
 var frame_size := Vector2i(96, 80)
 var foot := Vector2(48, 76) ## Ayak noktasının kare içindeki yeri; sahnede Sprite.offset = -foot
 var zoom := 1.0
+var is_lit := true ## Işık kabartısını göstersin mi? Kendi parlayan ruh, sis ve alevde kapalı
 ## Karanlıkta da parlayan renkler. Doluysa ayrı bir "<ad>_glow" sayfası üretilir.
 var glow_colors: Array[Color] = []
 

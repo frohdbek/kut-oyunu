@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/palisade.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/palisade_lit.tres" id="image"]
 
 [node name="Palisade" type="Node2D"]
 z_index = -2
@@ -8,4 +8,4 @@ z_index = -2
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("image")
 centered = false
-offset = Vector2(-38, -70)
+offset = Vector2(-38, -78)

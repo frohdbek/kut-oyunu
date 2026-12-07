@@ -6,6 +6,7 @@ const MIST: Array[Color] = [Color("2c2446"), Color("4a3d70"), Color("7565a0"), C
 
 func _init() -> void:
 	super()
+	is_lit = false
 	frame_size = Vector2i(32, 88)
 	foot = Vector2(16, 84)
 

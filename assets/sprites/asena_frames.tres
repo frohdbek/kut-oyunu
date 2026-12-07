@@ -1,125 +1,130 @@
 [gd_resource type="SpriteFrames" format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/asena.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asena_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
 
 [sub_resource type="AtlasTexture" id="Sit_0"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(0, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Sit_1"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(96, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Sit_2"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(192, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Sit_3"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(288, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Sit_4"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(384, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Sit_5"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(480, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Sit_6"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(576, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Sit_7"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(672, 0, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Appear_0"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(0, 80, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Appear_1"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(96, 80, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Appear_2"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(192, 80, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Appear_3"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(288, 80, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Appear_4"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(384, 80, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Appear_5"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(480, 80, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Vanish_0"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(0, 160, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Vanish_1"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(96, 160, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Vanish_2"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(192, 160, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Vanish_3"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(288, 160, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Vanish_4"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(384, 160, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Vanish_5"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(480, 160, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_0"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(0, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_1"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(96, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_2"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(192, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_3"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(288, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_4"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(384, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_5"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(480, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_6"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(576, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_7"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(672, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_8"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(768, 240, 96, 80)
 
 [sub_resource type="AtlasTexture" id="Howl_9"]
-atlas = ExtResource("sheet")
+atlas = SubResource("lit")
 region = Rect2(864, 240, 96, 80)
 
 [resource]

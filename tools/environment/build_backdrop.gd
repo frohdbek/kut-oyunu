@@ -5,6 +5,7 @@ extends SceneTree
 const BACKDROPS: Array[GDScript] = [
 	preload("res://tools/environment/backdrop.gd"),
 	preload("res://tools/environment/forest_backdrop.gd"),
+	preload("res://tools/environment/front_layers.gd"),
 ]
 
 

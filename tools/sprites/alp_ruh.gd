@@ -5,6 +5,10 @@ const FADE_START := -20.0 ## Bedenin dağılmaya başladığı yükseklik
 const WHITE := Color("eefaff")
 
 
+func _init() -> void:
+	is_lit = false
+
+
 func animations() -> Dictionary:
 	var hover := pose({
 		hip = Vector2(0, -22), lean = 6.0, near_foot = Vector2(-5, -3), far_foot = Vector2(2, -2), near_toe = 60.0, far_toe = 60.0,

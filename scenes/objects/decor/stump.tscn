@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/stump.png" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/stump_lit.tres" id="image"]
 
 [node name="Stump" type="Node2D"]
 z_index = -2
