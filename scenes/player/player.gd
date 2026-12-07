@@ -3,6 +3,7 @@ extends CharacterBody2D
 ## Alp. Ortak hareket ve dövüş yardımcıları burada, davranışlar StateMachine altındaki durumlarda.
 
 signal died
+signal weapon_changed(weapon: WeaponData)
 
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
@@ -13,7 +14,8 @@ const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
 
 @export var stats: PlayerStats
-@export var weapon: WeaponData
+@export var weapon: WeaponData ## Kuşanılan; başta ilk silah
+@export var weapons: Array[WeaponData] = [] ## Değiştirme sırası. İlki baştan vardır, kalanlar bulunur
 
 var facing := 1
 ## Takla i-frame'i sırasında true olur.
@@ -70,6 +72,9 @@ func _ready() -> void:
 	state_machine.state_changed.connect(_play_state_sound)
 	visual.sprite.frame_changed.connect(_play_step)
 	state_machine.start()
+	for owned in owned_weapons():
+		if owned.id == GameManager.weapon_id:
+			equip(owned)
 
 
 func _notification(what: int) -> void:
@@ -86,6 +91,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_update_timers(delta)
 	state_machine.physics_update(delta)
+	_try_switch_weapon()
 	move_and_slide()
 	visual.set_facing(facing)
 	visual.set_motion(velocity.x * facing)
@@ -214,6 +220,18 @@ func refresh_tin() -> void:
 	tin.reset()
 
 
+func owned_weapons() -> Array[WeaponData]:
+	return weapons.filter(func(item: WeaponData) -> bool:
+		return item == weapons[0] or GameManager.has_flag(GameManager.WEAPON + item.id))
+
+
+func equip(new_weapon: WeaponData) -> void:
+	weapon = new_weapon
+	GameManager.weapon_id = weapon.id
+	visual.set_frames(weapon.frames)
+	weapon_changed.emit(weapon)
+
+
 func wants_sprint() -> bool:
 	return (
 		_roll_held >= stats.sprint_hold_time
@@ -309,10 +327,21 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 			&"Execute":
 				tin.gain(stats.execute_tin)
 			&"AirAttack":
-				velocity.y = minf(velocity.y, -stats.air_hit_lift)
+				if is_zero_approx(hitbox.attack.plunge_speed):
+					velocity.y = minf(velocity.y, -stats.air_hit_lift)
 				tin.gain(stats.tin_per_hit)
 			_:
 				tin.gain(stats.tin_per_hit)
+
+
+## Silah yalnızca boştayken değişir; saldırı sırasında basılan tuş kısa süre bekler.
+func _try_switch_weapon() -> void:
+	if not can_interact() or not consume(&"switch_weapon"):
+		return
+	var owned := owned_weapons()
+	if owned.size() > 1:
+		equip(owned[(owned.find(weapon) + 1) % owned.size()])
+		AudioManager.play_at(&"equip", global_position)
 
 
 func _play_state_sound(state: StringName) -> void:
@@ -351,7 +380,7 @@ func _read_input(delta: float) -> void:
 	for action: StringName in [&"jump", &"heal", &"spirit"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.input_buffer_time
-	for action: StringName in [&"light_attack", &"heavy_attack"]:
+	for action: StringName in [&"light_attack", &"heavy_attack", &"switch_weapon"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.attack_buffer_time
 	if Input.is_action_just_pressed(&"block") and _parry_cooldown_left <= 0.0:

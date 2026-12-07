@@ -21,6 +21,8 @@
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
 [ext_resource type="Script" path="res://scripts/components/shake_camera.gd" id="camera"]
 [ext_resource type="Resource" path="res://data/weapons/sword.tres" id="sword"]
+[ext_resource type="Resource" path="res://data/weapons/axe.tres" id="axe"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon_data"]
 [ext_resource type="Script" path="res://scenes/player/states/player_block.gd" id="block"]
 [ext_resource type="Script" path="res://scenes/player/states/player_heal.gd" id="heal"]
 [ext_resource type="Script" path="res://scripts/components/flask_component.gd" id="flask"]
@@ -49,6 +51,7 @@ floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("2")
 weapon = ExtResource("sword")
+weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -22)

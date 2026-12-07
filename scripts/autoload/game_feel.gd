@@ -54,6 +54,9 @@ func play_hit(parent: Node, at: Vector2, hit: HitInfo, result: Hurtbox.Result) -
 			color = parry_color
 			sound = &"parry"
 			frames = parry_hit_stop_frames
+		Hurtbox.Result.GUARD_BROKEN:
+			color = block_color
+			sound = &"guard_break"
 	hit_stop(frames)
 	shake(hit.attack.shake)
 	_kick = hit.direction * hit.attack.shake * kick_ratio
@@ -73,6 +76,13 @@ func spawn_particles(parent: Node, at: Vector2, direction: int, color: Color, am
 	parent.add_child(particles)
 	particles.global_position = at
 	particles.emitting = true
+
+
+## Ağır silahın toprağa inişi.
+func slam(parent: Node, at: Vector2, strength: float) -> void:
+	shake(strength)
+	spawn_dust(parent, at)
+	AudioManager.play_at(&"axe_ground", at)
 
 
 ## Yere çarpınca iki yana kalkan toz.

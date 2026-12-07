@@ -206,6 +206,9 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if _guards_against(hit):
 		if state_machine.current.name == &"Idle":
 			notice_target()
+		if hit.attack.breaks_guard:
+			_break_guard(hit)
+			return Hurtbox.Result.GUARD_BROKEN
 		return Hurtbox.Result.BLOCKED
 	var was_stunned := state_machine.current.name == &"Stunned"
 	health.take_damage(hit.damage * (hit.critical_multiplier if was_stunned else 1.0))
@@ -228,6 +231,13 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		facing = -hit.direction
 		notice_target()
 	return Hurtbox.Result.HIT
+
+
+func _break_guard(hit: HitInfo) -> void:
+	visual.jolt(hit.direction, hit.attack.force)
+	velocity.x = hit.direction * hit.attack.knockback
+	stun_time = stats.guard_break_stun
+	state_machine.transition_to(&"Stunned")
 
 
 ## Duruşu kırılan düşmanın darbenin gücüne göre tepkisi.

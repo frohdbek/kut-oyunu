@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_frames.tres" id="frames"]
+[ext_resource type="Resource" path="res://data/attacks/axe_light_1.tres" id="light_1"]
+[ext_resource type="Resource" path="res://data/attacks/axe_light_2.tres" id="light_2"]
+[ext_resource type="Resource" path="res://data/attacks/axe_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/attacks/axe_air.tres" id="air"]
+[ext_resource type="Resource" path="res://data/attacks/axe_sprint.tres" id="sprint"]
+[ext_resource type="Resource" path="res://data/attacks/axe_roll.tres" id="roll"]
+[ext_resource type="Resource" path="res://data/attacks/axe_execute.tres" id="execute"]
+
+[resource]
+script = ExtResource("1")
+id = "balta"
+display_name = "Balta"
+frames = ExtResource("frames")
+light_combo = Array[ExtResource("2")]([ExtResource("light_1"), ExtResource("light_2")])
+heavy_attack = ExtResource("heavy")
+air_attack = ExtResource("air")
+sprint_attack = ExtResource("sprint")
+roll_attack = ExtResource("roll")
+execute_attack = ExtResource("execute")
+charge_time = 0.9

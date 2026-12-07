@@ -9,7 +9,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 const PEAKS := {
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	bow = -10.0, bow_draw = -15.0,
-	hit = -6.0, hit_heavy = -4.0, execute = -3.0, body_fall = -9.0, block = -7.0, parry = -5.0, guard_break = -5.0,
+	hit = -6.0, hit_heavy = -4.0, hit_axe = -4.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
 	step_stone_1 = -21.0, step_stone_2 = -21.0, step_stone_3 = -21.0,
 	jump = -19.0, land = -14.0, roll = -15.0, drink = -13.0, hurt = -9.0, charge = -16.0, player_death = -5.0,
@@ -70,6 +70,32 @@ func execute() -> Synth:
 	s.pluck(0.02, 73.4, 0.9, 1.2, 0.9, 0.994)
 	s.noise(0.05, 0.5, 900.0, 260.0, 1.5, 0.4, 0.02, 0.15)
 	s.reverb(0.45, 1.3)
+	return s
+
+
+## Etli, tok bir yarma sesi; ardından kısa demir tınısı.
+func hit_axe() -> Synth:
+	var s := Synth.new(0.55)
+	s.tone(0.0, 0.45, 140.0, 38.0, 1.4, 0.001, 0.12)
+	s.noise(0.0, 0.14, 2600.0, 300.0, 0.8, 1.5, 0.001, 0.03)
+	s.noise(0.03, 0.3, 380.0, 160.0, 1.2, 1.0, 0.008, 0.09)
+	s.tone(0.0, 0.3, 410.0, 400.0, 0.18, 0.001, 0.09, METAL)
+	s.squash(1.7)
+	return s
+
+
+func axe_ground() -> Synth:
+	var s := Synth.new(0.4)
+	s.drum(0.0, 0.9, 58.0, 0.12)
+	s.noise(0.0, 0.2, 1300.0, 300.0, 1.0, 0.8, 0.002, 0.05)
+	s.tone(0.0, 0.25, 620.0, 610.0, 0.12, 0.001, 0.06, METAL)
+	return s
+
+
+func equip() -> Synth:
+	var s := Synth.new(0.35)
+	s.noise(0.0, 0.14, 700.0, 1800.0, 1.4, 0.7, 0.04, 0.04)
+	s.tone(0.1, 0.24, 880.0, 870.0, 0.5, 0.001, 0.07, METAL)
 	return s
 
 

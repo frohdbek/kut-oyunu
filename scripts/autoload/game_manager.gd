@@ -6,6 +6,7 @@ signal kut_changed(amount: int)
 const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
 const START_LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 const TIN_RELIC := "tin:" ## Alınan ata tılsımlarının kayıt öneki
+const WEAPON := "weapon:" ## Bulunan silahların kayıt öneki
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
 const ENDURANCE := &"endurance" ## Dayanıklılık
@@ -14,6 +15,7 @@ const ATTRIBUTES: Array[StringName] = [VITALITY, STRENGTH, ENDURANCE]
 var kut := 0
 ## Özellik adı → satın alınan seviye sayısı.
 var levels: Dictionary[StringName, int] = {}
+var weapon_id := "" ## Kuşanılan silah; boşsa ilk silah
 ## Son dinlenilen ağaç. Boşsa oyuncu bölümün başlangıç noktasında doğar.
 var checkpoint_level := ""
 var checkpoint_tree := ""
@@ -99,6 +101,7 @@ func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
 		"levels": levels.duplicate(),
+		"weapon": weapon_id,
 		"checkpoint_level": checkpoint_level,
 		"checkpoint_tree": checkpoint_tree,
 		"dropped_amount": dropped_amount,
@@ -115,6 +118,7 @@ func from_dict(data: Dictionary) -> void:
 	var saved_levels: Dictionary = data.get("levels", {})
 	for attribute in ATTRIBUTES:
 		levels[attribute] = int(saved_levels.get(String(attribute), 0))
+	weapon_id = str(data.get("weapon", ""))
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
 	dropped_amount = int(data.get("dropped_amount", 0))

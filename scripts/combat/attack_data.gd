@@ -18,9 +18,11 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export var block_stamina_cost := 25.0 ## Bloklayanın kaybettiği stamina
 @export var can_be_parried := true
 @export var can_be_blocked := true ## Tuzaklarda kapalı: kalkan değil takla kurtarır
+@export var breaks_guard := false ## Kalkanı yarar: hasar vermez ama kalkanlı düşman sersemler
 @export var radial := false ## Yönü saldırandan değil hedefin konumundan alır (yere çakılma gibi)
 @export var lunge_speed := 50.0 ## Vuruş sırasında ileri atılma hızı
 @export var leap_speed := 0.0 ## 0 değilse vuruş anında bu hızla yukarı sıçrar (düşmanlar)
+@export var plunge_speed := 0.0 ## 0 değilse havadaki vuruş bu hızla aşağı dalar, yere değince biter (oyuncu)
 @export var projectile: PackedScene ## Atanırsa yakın vuruş yerine bunu fırlatır (düşmanlar)
 
 @export_group("Alan")
@@ -30,7 +32,6 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export_group("Görünüm")
 @export var animation := "" ## SpriteVisual için animasyon ön eki: <ad>_windup, _active, _recovery
 @export var slash_arc := true ## Vuruş sırasında hilal çizilsin mi? Isırma ve dürtmede kapalı
-
 @export var slash_reverse := false ## Hilal aşağıdan yukarı çizilsin
 
 @export_group("Ses")
@@ -41,3 +42,4 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export_group("Vuruş hissi")
 @export_range(0, 10) var hit_stop_frames := 3
 @export var shake := 2.0
+@export var impact_shake := 0.0 ## 0 değilse silah yere iner: toz kalkar, ekran bu kadar sarsılır

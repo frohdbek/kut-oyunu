@@ -57,6 +57,15 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
 text = "Kımız  0"
 
+[node name="WeaponLabel" type="Label" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 43.0
+offset_right = 108.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.66, 0.69, 0.76, 1)
+
 [node name="TitleLabel" type="Label" parent="."]
 visible = false
 anchor_right = 1.0

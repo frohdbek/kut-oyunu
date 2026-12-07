@@ -1,7 +1,9 @@
 class_name WeaponData
 extends Resource
 
+@export var id := "" ## Kayıtta kullanılır
 @export var display_name := ""
+@export var frames: SpriteFrames ## Bu silahı taşıyan alp
 @export var light_combo: Array[AttackData] = []
 @export var heavy_attack: AttackData
 @export var air_attack: AttackData

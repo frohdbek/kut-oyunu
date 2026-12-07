@@ -41,6 +41,8 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Dayanıklılık (stamina):** Saldırı, takla, koşma ve blok stamina harcar; kendiliğinden dolar
 - Saldırılar iptal edilemez, animasyona bağlıdır (souls hissi için önemli)
 - **Darbe gücü** (`AttackData.force`): `LIGHT` sarsar, `HEAVY` daha uzun sendeletir, `LAUNCH` savurup yere serer (`Fallen` durumu). Tepki için önce düşmanın duruşu (`poise`) kırılmalı. Yatan düşman yaralanır ama yeniden savrulmaz. Bosslarda `Fallen` yoktur, serilmezler
+- **Silahlar** `data/weapons/` içinde; her silahın kendi saldırıları ve kendi alp çizimi (`WeaponData.frames`) vardır. Oyuncu bulduğu silahları boştayken değiştirir; bulunan ve kuşanılan silah kayda geçer. Yeni silah: `Player.weapons` listesine ekle, `WeaponPickup` ile dünyaya koy
+- **Kalkan yarma** (`AttackData.breaks_guard`): Kalkanlı düşman hasar almaz ama sersemler, sıradaki vuruş kritiktir
 - Vuruş hissi: hit-stop (2–5 kare, bitiricide 9), ekran sarsıntısı ve darbe yönünde itilme, vuruş izi (`HitSpark`), güce göre parçacık; vurulanın çizimi geri esner (`CharacterVisual.jolt`)
 
 ### Bedenden ayrılma (oyunun ana mekaniği)
@@ -84,7 +86,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 | Silah | Özellik |
 |---|---|
 | Kılıç | Dengeli hız ve hasar |
-| Balta | Yavaş, yüksek hasar, düşmanı sersemletir |
+| Balta | Yavaş, yüksek hasar, düşmanı sersemletir; ilk hafif ve takla vuruşu dışında kalkanı yarar, havadan dalarak iner. Bölge 1'de kazıklı tepede bulunur |
 | Mızrak | Uzun menzil, hızlı dürtme |
 | Yay | Uzak mesafe, ok sayısı sınırlı |
 
@@ -106,7 +108,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 
 ### Bölge 1 planı: Yağmalanmış Oba
 Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
-1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi → kazıklı tepe (Kalkanlı Gölge) → bozkır (kurt sürüsü) → bozkır ağacı
+1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi → kazıklı tepe (Kalkanlı Gölge, ardında toprağa saplı **balta**) → bozkır (kurt sürüsü) → bozkır ağacı
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
@@ -171,7 +173,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak)
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak)
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`. Saldırının içinde ayrı poz gerekirse durum `visual.held_pose` atar (Albastı'nın yükselişi ve düşüşü)
@@ -208,6 +210,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Şifa (kımız) | R | RB |
 | Ruhunu ayır / bedene dön | Q | LT |
 | Ruh: uç / kut kopar | W A S D / J | Sol çubuk / X |
+| Silah değiştir | F | Sağ ok |
 | Etkileşim | E | Yukarı ok |
 | Duraklat | Esc | Start |
 | Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
@@ -294,8 +297,8 @@ res://
 ### Aşama 6 — Başyapıta doğru
 - [x] Bedenden ayrılma: Oba'da deneme (ata odası)
 - [ ] Bedenden ayrılmayı yayma: Kara Orman'a, bosslara ve bölüm tasarımına yayma
-- [ ] Dövüşün derinliği
+- [x] Dövüşün derinliği
   - [x] Yeni saldırılar ve bitirici vuruş
-  - [ ] İkinci silah: balta
+  - [x] İkinci silah: balta
 - [x] Vuruş hissi: düşman tepkileri, yere serilme, vuruş izi
 - [ ] Görsel derinlik: üst yüzey, ön ve arka zemin, normal map ışığı

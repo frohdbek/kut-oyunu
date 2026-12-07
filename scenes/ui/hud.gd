@@ -14,6 +14,7 @@ var _subtitle_tween: Tween
 @onready var stamina_bar: StatBar = $StaminaBar
 @onready var tin_bar: StatBar = $TinBar
 @onready var flask_label: Label = $FlaskLabel
+@onready var weapon_label: Label = $WeaponLabel
 @onready var kut_label: Label = $KutLabel
 @onready var title_label: Label = $TitleLabel
 @onready var subtitle_label: Label = $SubtitleLabel
@@ -30,6 +31,8 @@ func bind(player: Player) -> void:
 	_show_kut(GameManager.kut)
 	player.flask.changed.connect(_show_flask)
 	_show_flask(player.flask.charges)
+	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
+	_show_weapon(player)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
 	_show_bar(player.tin.current, player.tin.max_tin, tin_bar)
@@ -77,6 +80,12 @@ func _show_kut(amount: int) -> void:
 
 func _show_flask(charges: int) -> void:
 	flask_label.text = "Kımız  %d" % charges
+
+
+## Tek silah varken adını göstermeye gerek yok.
+func _show_weapon(player: Player) -> void:
+	weapon_label.visible = player.owned_weapons().size() > 1
+	weapon_label.text = player.weapon.display_name
 
 
 func _show_bar(current: float, maximum: float, bar: StatBar) -> void:

@@ -37,6 +37,13 @@ func play(animation: StringName) -> void:
 	_play_state(true)
 
 
+## Aynı animasyon adlarını taşıyan başka bir çizime geçer (silah değişince).
+func set_frames(frames: SpriteFrames) -> void:
+	if frames != sprite.sprite_frames:
+		sprite.sprite_frames = frames
+		_play_state(true)
+
+
 func set_motion(forward_speed: float) -> void:
 	_forward_speed = forward_speed
 	if not _is_attacking:

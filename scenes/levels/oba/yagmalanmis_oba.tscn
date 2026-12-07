@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_seal.tscn" id="21_l7wk4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_gbiqn"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/tin_relic.tscn" id="23_r7003"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="axe"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="death"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="deep"]
@@ -312,8 +313,12 @@ line = "Kalkan bedeni korur, kutu değil. Önce kutunu kopar."
 
 [node name="TinRelic1" parent="." unique_id=543321274 instance=ExtResource("23_r7003")]
 position = Vector2(512, 416)
+title = "ATA TILSIMI"
 relic_id = "ata_odasi"
 description = "Atalarının nefesi. Kutun bedeninden daha uzun ayrı kalır."
+
+[node name="PlantedAxe" parent="." instance=ExtResource("axe")]
+position = Vector2(2016, 288)
 
 [node name="Balbal13" parent="." unique_id=247095228 instance=ExtResource("8_xoo4k")]
 position = Vector2(288, 416)
