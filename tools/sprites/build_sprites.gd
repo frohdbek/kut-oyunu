@@ -42,6 +42,7 @@ var _props := {
 	rotten_plank = "res://tools/environment/rotten_plank.gd",
 	spikes = "res://tools/environment/spikes.gd",
 	spirit_seal = "res://tools/environment/spirit_seal.gd",
+	root_bridge = "res://tools/environment/root_bridge.gd",
 	tin_relic = "res://tools/environment/tin_relic.gd",
 	planted_axe = "res://tools/environment/planted_axe.gd",
 }

@@ -17,11 +17,11 @@ const PEAKS := {
 	okcu_alert = -13.0,
 	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
 	arcura_alert = -9.0, arcura_windup = -14.0, arcura_death = -9.0,
-	trap_snap = -6.0, log_creak = -18.0, plank_crack = -10.0,
+	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
-	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0,
+	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0,
 }
@@ -354,6 +354,24 @@ func log_creak() -> Synth:
 	return s
 
 
+func log_fall() -> Synth:
+	var s := Synth.new(0.9)
+	s.drum(0.0, 1.0, 62.0, 0.16)
+	s.noise(0.0, 0.2, 900.0, 260.0, 1.0, 0.8, 0.001, 0.05)
+	s.drum(0.2, 0.35, 74.0, 0.1)
+	_creak(s, 0.25, 0.3, 0.25)
+	return s
+
+
+func root_grow() -> Synth:
+	var s := Synth.new(1.6)
+	_creak(s, 0.0, 1.1, 0.8)
+	_creak(s, 0.2, 0.8, 0.5)
+	s.noise(0.0, 1.2, 180.0, 520.0, 1.4, 0.6, 0.5, 0.2)
+	s.drum(1.1, 0.5, 58.0, 0.12)
+	return s
+
+
 func plank_crack() -> Synth:
 	var s := Synth.new(0.6)
 	for at: float in [0.0, 0.13, 0.2, 0.42]:
@@ -515,6 +533,16 @@ func seal_untie() -> Synth:
 		s.pluck(note[0], note[1], 0.7, 1.6, 0.6, 0.997)
 	s.noise(0.1, 1.2, 600.0, 3600.0, 2.0, 0.25, 0.4, 0.3)
 	s.reverb(0.6, 1.8)
+	return s
+
+
+## Geri bağlanan düğüm: çözülüşün inen hâli.
+func seal_tie() -> Synth:
+	var s := Synth.new(1.4)
+	for note: Array in [[0.0, 349.2], [0.1, 293.7], [0.2, 220.0]]:
+		s.pluck(note[0], note[1], 0.7, 1.0, 0.5, 0.994)
+	s.noise(0.0, 0.5, 2800.0, 500.0, 2.0, 0.2, 0.05, 0.15)
+	s.reverb(0.5, 1.2)
 	return s
 
 

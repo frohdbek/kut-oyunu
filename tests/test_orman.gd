@@ -94,8 +94,8 @@ func _test_placement() -> void:
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		if not enemy.is_on_floor() or enemy.state_machine.current.name != &"Idle":
 			misplaced.append(enemy.name)
-	_check("16 düşman yerinde bekliyor %s" % [misplaced],
-			get_node_count_in_group(&"enemies") == 16 and misplaced.is_empty())
+	_check("18 düşman yerinde bekliyor %s" % [misplaced],
+			get_node_count_in_group(&"enemies") == 18 and misplaced.is_empty())
 	var woken: Array[String] = []
 	for tree: Node2D in get_nodes_in_group(&"sacred_trees"):
 		_player.respawn(tree.position)
@@ -111,11 +111,12 @@ func _test_placement() -> void:
 				unsafe.append(trap.name)
 	_check("ağaçların dibinde tuzak yok %s" % [unsafe], unsafe.is_empty())
 	var in_reach: Array[String] = []
-	for i in 4:
+	for i in 5:
 		var log_trap: Node2D = _level.get_node("SwingingLog%d" % (i + 1))
 		for enemy: Node2D in get_nodes_in_group(&"enemies"):
-			var away: Vector2 = (enemy.position - log_trap.position).abs()
-			if away.x < 100.0 and away.y < 160.0:
+			# Kütük yalnızca asıldığı yerin altına erişir.
+			var away: Vector2 = enemy.position - log_trap.position
+			if absf(away.x) < 100.0 and away.y > 0.0 and away.y < 160.0:
 				in_reach.append(enemy.name)
 	_check("bekleyen düşmanlar kütüklerin erişiminde değil %s" % [in_reach], in_reach.is_empty())
 

@@ -1,6 +1,6 @@
 class_name SpiritVeil
 extends StaticBody2D
-## Ruh perdesi: bedeni durdurur, ruhu geçirir. Bağlı mührü (SpiritSeal) çözülünce dağılır.
+## Ruh perdesi: bedeni durdurur, ruhu geçirir. Bağlı mührü (SpiritSeal) çözülünce dağılır, süreli mühürde geri örülür.
 
 @export var size := Vector2(10, 64) ## Alt kenarı zemine oturur
 @export var open_time := 0.8
@@ -9,6 +9,7 @@ extends StaticBody2D
 var is_open := false
 
 var _time := 0.0
+var _tween: Tween
 
 @onready var shape: CollisionShape2D = $CollisionShape2D
 
@@ -40,6 +41,19 @@ func open(instant := false) -> void:
 	if instant:
 		hide()
 		return
-	var tween := create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, open_time)
-	tween.tween_callback(hide)
+	_fade(0.0)
+	_tween.tween_callback(hide)
+
+
+func close() -> void:
+	is_open = false
+	shape.set_deferred("disabled", false)
+	show()
+	_fade(1.0)
+
+
+func _fade(alpha: float) -> void:
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "modulate:a", alpha, open_time)

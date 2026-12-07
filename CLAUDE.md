@@ -51,7 +51,9 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Tin:** Ruh dışarıdayken azalır; bedendeyken ve kılıçla vurdukça dolar. Bitince ruh döner
 - **Kut koparma:** Ruh yakındaki düşmanın kutunu koparır; düşman sersemler, kalkanı düşer, sıradaki vuruş kritiktir. Bosslara işlemez (`EnemyStats.can_be_ripped`)
 - **Bedeli:** Ruhsuz beden savunmasızdır, daha çok yaralanır ve vurulunca ruh geri çekilir
-- **Ruh mührü** (`SpiritSeal`) yalnızca ruhla çözülür, bağlı perdeyi (`SpiritVeil`) kalıcı açar. **Ata tılsımı** (`TinRelic`) Tin'i kalıcı artırır
+- **Ruh mührü** (`SpiritSeal`) yalnızca ruhla çözülür, bağladığı nesneyi (`bound`) kalıcı açar: perde (`SpiritVeil`), kök köprü (`RootBridge`) veya sallanan kütük. Yeni nesne bağlamak için `open(instant)` yeter
+- **Süreli düğüm** (`hold_time`, altın rengi) bir süre sonra geri bağlanır (`close()`); beden o arada perdeyi geçerse kalıcı çözülür. Düğüm, perdenin dibindeki bedenin erişiminden (252 px) uzağa konur
+- **Ata tılsımı** (`TinRelic`) Tin'i kalıcı artırır
 - Sayılar `PlayerStats` "Ruh" grubunda, `Spirit` ve `TinComponent` içinde. Nesneler `scenes/objects/spirit/`
 - `spirit_sight` grubundakilere ruh çıkınca ve dönünce `show_spirit(active)` çağrılır. Bedenleri durdurup ruhu geçiren engeller 6. fizik katmanındadır (`body_only`)
 
@@ -120,13 +122,14 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 1. **Yüzey (soldan sağa):** Mağara ağzı → orman ağzı ağacı → kapan ve kurtlar → kazıklı çukur (çürük tahtalar) → sallanan kütükler ve okçu kulesi → ilk kuyu
 2. **Kök tüneli:** Kazık çukuru → kütük → dipsiz çukur (üç çürük tahta) → ikinci kuyudan yüzeye
 3. **Kısayol:** Orman içi ağacının solundaki kapı yalnızca sağdan açılır, ormanın başına bağlar
-4. **Dikenli duvar:** Yelbegen'in arenasına giden yol; arena yapılınca açılacak
+4. **Kök geçidi (isteğe bağlı, yalnızca ruhla):** İlk kuyunun solunda; dipsiz çukur ve kök köprü → düğümlü kütük → süreli düğümle açılan perde → Kalkanlı Gölge, Abası Okçu ve ikinci ata tılsımı
+5. **Dikenli duvar:** Yelbegen'in arenasına giden yol; arena yapılınca açılacak
 
 ### Tuzaklar (`scenes/objects/traps/`)
 | Tuzak | Davranış |
 |---|---|
 | **Kapan** | Basana kapanır; takla zararsız kapatır |
-| **Sallanan kütük** | Hızlıyken vurur ve savurur, yavaşladığı uçlarda zararsızdır |
+| **Sallanan kütük** | Hızlıyken vurur ve savurur, yavaşladığı uçlarda zararsızdır. Düğümü varsa ruh çözer: düşer, altındakini ezer, bir daha sallanmaz |
 | **Çürük tahta** | Basınca çatırdar, yarım saniye sonra düşer, sonra yerine gelir |
 | **Kazıklar** | Değdikçe yaralar |
 
@@ -300,7 +303,9 @@ res://
 
 ### Aşama 6 — Başyapıta doğru
 - [x] Bedenden ayrılma: Oba'da deneme (ata odası)
-- [ ] Bedenden ayrılmayı yayma: Kara Orman'a, bosslara ve bölüm tasarımına yayma
+- [ ] Bedenden ayrılmayı yayma
+  - [x] Kara Orman: kök geçidi, düğümlü kütükler, süreli düğüm
+  - [ ] Bosslar (Yelbegen ile başlar)
 - [x] Dövüşün derinliği
   - [x] Yeni saldırılar ve bitirici vuruş
   - [x] İkinci silah: balta

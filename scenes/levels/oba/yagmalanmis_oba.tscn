@@ -327,10 +327,10 @@ arrival_offset = Vector2(-44, 0)
 [node name="SpiritVeil1" parent="." unique_id=1020125656 instance=ExtResource("20_ddmsk")]
 position = Vector2(312, 416)
 
-[node name="SpiritSeal1" parent="." unique_id=1244869684 node_paths=PackedStringArray("veil") instance=ExtResource("21_l7wk4")]
+[node name="SpiritSeal1" parent="." unique_id=1244869684 node_paths=PackedStringArray("bound") instance=ExtResource("21_l7wk4")]
 position = Vector2(368, 379.2)
 seal_id = "ata_muhru"
-veil = NodePath("../SpiritVeil1")
+bound = NodePath("../SpiritVeil1")
 
 [node name="SpiritEcho1" parent="." unique_id=857046665 instance=ExtResource("22_gbiqn")]
 position = Vector2(340.8, 416)

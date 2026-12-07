@@ -1,23 +1,60 @@
 class_name SpiritSeal
 extends Node2D
-## Yalnızca ruhun çözebildiği düğüm. Çözülünce perdesi açılır ve kayıtta açık kalır.
+## Yalnızca ruhun çözebildiği düğüm. Çözülünce bağladığı şey açılır ve kayıtta açık kalır.
+## `hold_time` verilen düğüm bir süre sonra yeniden bağlanır; beden o arada perdeyi geçerse bir daha bağlanmaz.
+
+const CROSS_RANGE := 48.0 ## Beden perdeye bundan yakınken öte yana geçerse geçmiş sayılır, px
+const CLEAR_MARGIN := 16.0 ## Beden bu kadar yakınken perde üstüne kapanmaz, px
 
 @export var seal_id := "" ## Bölüm içinde benzersiz olmalı; kayıtta kullanılır
-@export var veil: SpiritVeil
+@export var bound: Node2D ## open(instant) bilen nesne: perde, sallanan kütük, kök köprü
+@export var hold_time := 0.0 ## 0 ise kalıcı. Değilse bağlı nesne close() da bilmeli
 @export var dormant_alpha := 0.3 ## Bedendeyken belli belirsiz görünür
 @export var untie_time := 0.5
+@export var timer_color := Color(1.0, 0.68, 0.2)
+@export var timed_tint := Color(2.6, 1.0, 0.3) ## Süreli düğüm altın rengi görünür
 
 var is_untied := false
+
+var _hold_left := 0.0
+var _start_side := 0.0
 
 @onready var visual: Node2D = $Visual
 
 
 func _ready() -> void:
 	visual.modulate.a = dormant_alpha
+	if hold_time > 0.0:
+		visual.modulate = Color(timed_tint, dormant_alpha)
 	if GameManager.has_flag(_flag()):
 		is_untied = true
 		hide()
-		veil.open.call_deferred(true)
+		bound.open.call_deferred(true)
+
+
+func _physics_process(delta: float) -> void:
+	if _hold_left <= 0.0:
+		return
+	_hold_left = maxf(_hold_left - delta, 0.0)
+	queue_redraw()
+	var player: Player = get_tree().get_first_node_in_group(&"player")
+	var away := player.global_position - bound.global_position
+	var is_near := away.length() < CROSS_RANGE
+	if is_near and absf(away.x) > CLEAR_MARGIN and signf(away.x) != _start_side:
+		_hold_left = 0.0
+		_settle()
+	elif _hold_left == 0.0:
+		if is_near and absf(away.x) <= CLEAR_MARGIN:
+			_hold_left = delta
+			return
+		is_untied = false
+		bound.close()
+		AudioManager.play_at(&"seal_tie", bound.global_position)
+
+
+func _draw() -> void:
+	if _hold_left > 0.0:
+		draw_arc(Vector2.ZERO, 17.0, -PI * 0.5, -PI * 0.5 + TAU * _hold_left / hold_time, 24, timer_color, 2.0)
 
 
 func show_spirit(active: bool) -> void:
@@ -30,10 +67,20 @@ func can_be_untied() -> bool:
 
 func untie() -> void:
 	is_untied = true
+	AudioManager.play_at(&"seal_untie", global_position)
+	bound.open()
+	if hold_time > 0.0:
+		var player: Player = get_tree().get_first_node_in_group(&"player")
+		_start_side = signf(player.global_position.x - bound.global_position.x)
+		_hold_left = hold_time
+	else:
+		_settle()
+
+
+# Artık geri bağlanmaz.
+func _settle() -> void:
 	GameManager.set_flag(_flag())
 	SaveManager.save_game()
-	AudioManager.play_at(&"seal_untie", global_position)
-	veil.open()
 	create_tween().tween_property(self, "modulate:a", 0.0, untie_time)
 
 
