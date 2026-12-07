@@ -27,4 +27,10 @@ func physics_update(delta: float) -> void:
 	if _elapsed < stats.roll_duration:
 		return
 	player.velocity.x = player.facing * stats.move_speed
-	transition_to_neutral()
+	if player.try_execute():
+		machine.transition_to(&"Execute")
+	elif player.try_attack(&"light_attack", player.weapon.roll_attack):
+		player.face_input()
+		machine.transition_to(&"RollAttack")
+	else:
+		transition_to_neutral()

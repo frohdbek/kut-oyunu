@@ -205,6 +205,69 @@ func animations() -> Dictionary:
 			pose({hip = Vector2(3, -18.5), lean = 6.0, far_foot = Vector2(11, 0), hand = Vector2(9, 1), blade = 55.0, far_hand = Vector2(0, 10)}, ready),
 			pose({hip = Vector2(1, -19), lean = 6.0, far_foot = Vector2(7, 0), hand = Vector2(6, 9), blade = 105.0, far_hand = Vector2(3, 11)}, ready),
 		]},
+		light_3_windup = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(1, -18), lean = 4.0, far_foot = Vector2(10, 0), hand = Vector2(2, -8), blade = -10.0, far_hand = Vector2(8, 4)}, ready),
+			pose({hip = Vector2(-2, -16.5), lean = -10.0, hand = Vector2(-9, -5), blade = -80.0, far_hand = Vector2(10, 1), sway = -2.0}, ready),
+			pose({hip = Vector2(-4, -15.5), lean = -14.0, hand = Vector2(-11, 0), blade = -105.0, far_hand = Vector2(11, 0), sway = -3.0}, ready),
+		]},
+		light_3_active = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(3, -16), lean = 20.0, far_foot = Vector2(15, 0), near_foot = Vector2(-12, 0), hand = Vector2(13, -3), blade = 60.0, far_hand = Vector2(-6, 6), sway = 5.0}, ready),
+			pose({hip = Vector2(4, -14.5), lean = 26.0, head = -10.0, far_foot = Vector2(16, 0), near_foot = Vector2(-12, 0), hand = Vector2(13, 4), blade = 98.0, far_hand = Vector2(-9, 5), sway = 6.0}, ready),
+		]},
+		light_3_recovery = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(5, -14), lean = 30.0, head = -10.0, far_foot = Vector2(18, 0), near_foot = Vector2(-11, 0), hand = Vector2(7, 11), blade = 150.0, far_hand = Vector2(-6, 8), sway = 3.0}, ready),
+			pose({hip = Vector2(6, -15), lean = 26.0, head = -8.0, far_foot = Vector2(16, 0), hand = Vector2(4, 12), blade = 160.0, far_hand = Vector2(-2, 10)}, ready),
+			pose({hip = Vector2(2, -18), lean = 12.0, far_foot = Vector2(9, 0), hand = Vector2(5, 11), blade = 132.0, far_hand = Vector2(3, 11)}, ready),
+		]},
+		air_windup = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(0, -22), lean = -4.0, near_foot = Vector2(-6, -7), far_foot = Vector2(7, -9), near_toe = 30.0, hand = Vector2(-3, -10), blade = -35.0, far_hand = Vector2(8, 4), sway = 2.0}),
+			pose({hip = Vector2(0, -22), lean = -10.0, near_foot = Vector2(-7, -7), far_foot = Vector2(7, -10), near_toe = 30.0, hand = Vector2(-6, -10), blade = -65.0, far_hand = Vector2(9, 2), sway = 3.0}),
+		]},
+		air_active = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(1, -22), lean = 20.0, near_foot = Vector2(-9, -8), far_foot = Vector2(5, -9), near_toe = 40.0, hand = Vector2(13, 0), blade = 75.0, far_hand = Vector2(-3, 7), sway = 4.0}),
+			pose({hip = Vector2(1, -22), lean = 28.0, near_foot = Vector2(-10, -9), far_foot = Vector2(4, -8), near_toe = 40.0, hand = Vector2(10, 9), blade = 130.0, far_hand = Vector2(-5, 6), sway = 5.0}),
+		]},
+		air_recovery = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(0, -21), lean = 22.0, near_foot = Vector2(-8, -6), far_foot = Vector2(5, -5), near_toe = 30.0, hand = Vector2(4, 12), blade = 165.0, far_hand = Vector2(0, 9), sway = 3.0}),
+			pose({hip = Vector2(0, -20), lean = 10.0, near_foot = Vector2(-6, -3), far_foot = Vector2(6, -2), hand = Vector2(3, 12), blade = 145.0, far_hand = Vector2(4, 9), sway = 2.0}),
+		]},
+		dash_windup = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(1, -17), lean = 26.0, head = -10.0, near_foot = Vector2(-11, 0), far_foot = Vector2(9, 0), hand = Vector2(-9, 8), blade = 245.0, far_hand = Vector2(8, 6), sway = 4.0}),
+			pose({hip = Vector2(2, -15.5), lean = 30.0, head = -14.0, near_foot = Vector2(-13, 0), far_foot = Vector2(11, 0), hand = Vector2(-11, 6), blade = 262.0, far_hand = Vector2(9, 5), sway = 5.0}),
+		]},
+		dash_active = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(5, -14), lean = 30.0, head = -14.0, near_foot = Vector2(-13, 0), far_foot = Vector2(17, 0), hand = Vector2(12, 6), blade = 100.0, far_hand = Vector2(-8, 4), sway = 6.0}),
+			pose({hip = Vector2(6, -14.5), lean = 24.0, head = -10.0, near_foot = Vector2(-13, 0), far_foot = Vector2(18, 0), hand = Vector2(12, -4), blade = 48.0, far_hand = Vector2(-9, 4), sway = 6.0}),
+		]},
+		dash_recovery = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(6, -14.5), lean = 12.0, near_foot = Vector2(-11, 0), far_foot = Vector2(17, 0), hand = Vector2(7, -9), blade = 10.0, far_hand = Vector2(-6, 7), sway = 3.0}),
+			pose({hip = Vector2(5, -15.5), lean = 10.0, near_foot = Vector2(-9, 0), far_foot = Vector2(14, 0), hand = Vector2(10, 2), blade = 70.0, far_hand = Vector2(-2, 9)}),
+			pose({hip = Vector2(1, -18.5), lean = 8.0, near_foot = Vector2(-7, 0), far_foot = Vector2(8, 0), hand = Vector2(6, 10), blade = 115.0, far_hand = Vector2(3, 11)}),
+		]},
+		roll_cut_windup = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(0, -12.5), lean = 30.0, near_foot = Vector2(-9, 0), far_foot = Vector2(8, 0), hand = Vector2(-5, 10), blade = 225.0, far_hand = Vector2(7, 7), sway = 2.0}),
+		]},
+		roll_cut_active = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(3, -14), lean = 20.0, near_foot = Vector2(-10, 0), far_foot = Vector2(12, 0), hand = Vector2(12, 5), blade = 100.0, far_hand = Vector2(-4, 7), sway = 3.0}),
+			pose({hip = Vector2(3, -17), lean = 6.0, near_foot = Vector2(-9, 0), far_foot = Vector2(12, 0), hand = Vector2(10, -8), blade = 30.0, far_hand = Vector2(-6, 6), sway = 4.0}),
+		]},
+		roll_cut_recovery = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(3, -17.5), lean = 4.0, near_foot = Vector2(-8, 0), far_foot = Vector2(11, 0), hand = Vector2(7, -7), blade = 25.0, far_hand = Vector2(-3, 8), sway = 1.5}),
+			pose({hip = Vector2(1, -18.5), lean = 6.0, near_foot = Vector2(-7, 0), far_foot = Vector2(8, 0), hand = Vector2(8, 6), blade = 85.0, far_hand = Vector2(2, 10)}),
+		]},
+		execute_windup = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(0, -18), lean = 4.0, hand = Vector2(2, 4), blade = 60.0, far_hand = Vector2(8, 4)}, ready),
+			pose({hip = Vector2(-3, -16), lean = -6.0, hand = Vector2(-8, 2), blade = 82.0, far_hand = Vector2(11, 2), sway = -2.0}, ready),
+			pose({hip = Vector2(-5, -15), lean = -8.0, hand = Vector2(-12, 1), blade = 88.0, far_hand = Vector2(12, 1), sway = -3.0}, ready),
+		]},
+		execute_active = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(4, -14.5), lean = 20.0, head = -8.0, near_foot = Vector2(-13, 0), far_foot = Vector2(15, 0), hand = Vector2(12, 1), blade = 92.0, far_hand = Vector2(-9, 4), sway = 6.0}, ready),
+		]},
+		execute_recovery = {fps = 10.0, loop = false, frames = [
+			pose({hip = Vector2(4, -14.5), lean = 20.0, head = -8.0, near_foot = Vector2(-13, 0), far_foot = Vector2(15, 0), hand = Vector2(12, 1), blade = 92.0, far_hand = Vector2(-9, 4), sway = 2.0}, ready),
+			pose({hip = Vector2(5, -15.5), lean = 10.0, far_foot = Vector2(15, 0), hand = Vector2(2, 5), blade = 88.0, far_hand = Vector2(8, 6)}, ready),
+			pose({hip = Vector2(2, -18), lean = 6.0, far_foot = Vector2(9, 0), hand = Vector2(10, 9), blade = 160.0, far_hand = Vector2(3, 11), sway = 2.0}, ready),
+		]},
 		heavy_windup = {fps = 10.0, loop = false, frames = [
 			pose({hip = Vector2(-1, -18), lean = 2.0, hand = Vector2(6, 2), blade = 60.0, far_hand = Vector2(7, 4)}, ready),
 			pose({hip = Vector2(-2, -17.5), lean = -4.0, hand = Vector2(2, -9), blade = 0.0, far_hand = Vector2(5, -5)}, ready),

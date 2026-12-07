@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_fallen.gd" id="fallen"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(28, 22)
@@ -99,6 +100,9 @@ script = ExtResource("hurt")
 
 [node name="Stunned" type="Node" parent="StateMachine"]
 script = ExtResource("stunned")
+
+[node name="Fallen" type="Node" parent="StateMachine"]
+script = ExtResource("fallen")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("dead")

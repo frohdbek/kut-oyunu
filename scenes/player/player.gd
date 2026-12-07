@@ -36,6 +36,7 @@ var _base_stamina := 0.0
 var _base_tin := 0.0
 var _sight_tween: Tween
 var _coyote_left := 0.0
+var _air_attack_used := false
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
 var _parry_left := 0.0
@@ -155,6 +156,28 @@ func try_attack(action: StringName, attack: AttackData) -> bool:
 		return false
 	_buffers.erase(action)
 	return stamina.try_spend(attack.stamina_cost)
+
+
+func try_air_attack() -> bool:
+	if _air_attack_used or not _is_buffered(&"light_attack"):
+		return false
+	_buffers.erase(&"light_attack")
+	_air_attack_used = stamina.try_spend(weapon.air_attack.stamina_cost)
+	return _air_attack_used
+
+
+## Yakında kutu koparılmış düşman varsa ona döner.
+func try_execute() -> bool:
+	if not _is_buffered(&"light_attack") or not is_on_floor():
+		return false
+	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		var offset := enemy.global_position - global_position
+		if enemy.is_ripped and absf(offset.x) <= stats.execute_range and absf(offset.y) <= stats.execute_height:
+			_buffers.erase(&"light_attack")
+			if not is_zero_approx(offset.x):
+				facing = 1 if offset.x > 0.0 else -1
+			return true
+	return false
 
 
 func try_heal() -> bool:
@@ -282,7 +305,14 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 		hitbox.interrupt()
 		velocity.x = -facing * stats.recoil_speed
 	elif result == Hurtbox.Result.HIT:
-		tin.gain(stats.tin_per_hit)
+		match state_machine.current.name:
+			&"Execute":
+				tin.gain(stats.execute_tin)
+			&"AirAttack":
+				velocity.y = minf(velocity.y, -stats.air_hit_lift)
+				tin.gain(stats.tin_per_hit)
+			_:
+				tin.gain(stats.tin_per_hit)
 
 
 func _play_state_sound(state: StringName) -> void:
@@ -308,6 +338,7 @@ func _update_timers(delta: float) -> void:
 	_coyote_left = stats.coyote_time if is_on_floor() else _coyote_left - delta
 	if is_on_floor():
 		last_ground_position = global_position
+		_air_attack_used = false
 	_roll_cooldown_left -= delta
 	_hurt_protection_left -= delta
 	_parry_left -= delta

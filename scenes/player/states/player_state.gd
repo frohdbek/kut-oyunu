@@ -9,6 +9,8 @@ extends State
 func handle_ground_transitions() -> bool:
 	if player.try_roll():
 		machine.transition_to(&"Roll")
+	elif player.try_execute():
+		machine.transition_to(&"Execute")
 	elif player.try_attack(&"light_attack", player.weapon.light_combo[0]):
 		machine.transition_to(&"LightAttack")
 	elif player.try_attack(&"heavy_attack", player.weapon.heavy_attack):

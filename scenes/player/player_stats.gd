@@ -39,6 +39,7 @@ extends Resource
 @export var parry_cooldown := 0.5 ## Tuşa art arda basarak parry yapılmasını engeller, sn
 @export var guard_break_duration := 0.9 ## Blokta stamina bitince sersemleme, sn
 @export var recoil_speed := 110.0 ## Vuruş kalkana çarpınca geri sekme hızı
+@export var air_hit_lift := 120.0 ## Havadaki vuruş isabet edince yukarı itme hızı
 @export var hurt_duration := 0.35
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
 
@@ -46,6 +47,9 @@ extends Resource
 @export var spirit_drain := 22.0 ## Ruh dışarıdayken saniyede giden Tin
 @export var rip_cost := 35.0 ## Kut koparmanın Tin bedeli
 @export var rip_stun := 2.8 ## Kutu koparılan düşmanın savunmasız kaldığı süre, sn
+@export var execute_range := 52.0 ## Kutsuz düşmana bitirici vuruş mesafesi, px
+@export var execute_height := 24.0
+@export var execute_tin := 30.0 ## Bitirici vuruşun kazandırdığı Tin
 @export var rip_hit_stop := 6
 @export var rip_shake := 2.0
 @export var body_hit_multiplier := 1.3 ## Ruhsuz bedenin aldığı hasar çarpanı

@@ -28,9 +28,8 @@ func _run() -> void:
 	save.load_game()
 
 	var player: Node = load(PLAYER).instantiate()
-	var attacks: Array[AttackData] = player.weapon.light_combo.duplicate()
-	attacks.append(player.weapon.heavy_attack)
-	_check_coverage("alp", player, attacks, ["LightAttack", "HeavyAttack"])
+	_check_coverage("alp", player, player.weapon.all_attacks(),
+			["LightAttack", "HeavyAttack", "SprintAttack", "RollAttack", "AirAttack", "Execute"])
 	player.free()
 	for id: String in ENEMIES:
 		var enemy: Node = load("res://scenes/enemies/%s/%s.tscn" % [id, id]).instantiate()

@@ -26,6 +26,11 @@ func _run() -> void:
 	_level.get_node("KaraGolge3").free()
 
 	await _test_light_combo()
+	await _test_finisher()
+	await _test_air_attack()
+	await _test_sprint_attack()
+	await _test_roll_attack()
+	await _test_execute()
 	await _test_heavy()
 	await _test_stamina_gate()
 	await _test_enemy_attack()
@@ -63,6 +68,120 @@ func _test_light_combo() -> void:
 	_check("iki vuruşluk kombo",
 			is_equal_approx(_enemy.health.current, hp - combo[0].damage - combo[1].damage))
 	_check("hit-stop başlıyor ve bitiyor", froze and not root.get_node("GameFeel").is_frozen())
+
+
+func _test_finisher() -> void:
+	await _setup(34.0, false)
+	_enemy.health.max_health = 400.0
+	_enemy.health.reset()
+	_enemy.set_physics_process(true)
+	var start: float = _enemy.position.x
+	var highest: float = _enemy.position.y
+	var fell := false
+	var presses := 0
+	for i in 160:
+		if i % 10 == 0 and presses < 12:
+			_key(KEY_J, true)
+			presses += 1
+		elif i % 10 == 3:
+			_key(KEY_J, false)
+		await physics_frame
+		highest = minf(highest, _enemy.position.y)
+		if _state(_enemy) == "Fallen":
+			fell = true
+			break
+	_key(KEY_J, false)
+	_check("üçüncü vuruş düşmanı yere seriyor", fell)
+	for i in 40:
+		await physics_frame
+		highest = minf(highest, _enemy.position.y)
+	_check("serilen düşman havalanıp geriye savruluyor (%.0f px)" % (_enemy.position.x - start),
+			highest < ARENA.y - 8.0 and _enemy.position.x > start + 20.0)
+	_check("yere düşüp yatıyor", _enemy.is_on_floor() and _enemy.visual.sprite.animation == &"Fallen")
+	var hp: float = _enemy.health.current
+	var hit := HitInfo.new()
+	hit.attack = _player.weapon.light_combo[2]
+	hit.damage = 10.0
+	_enemy.hurtbox.receive(hit)
+	_check("yatan düşman yaralanır ama yeniden savrulmaz", _enemy.health.current == hp - 10.0
+			and _state(_enemy) == "Fallen" and _enemy.velocity.y >= 0.0)
+	await _until(func() -> bool: return _state(_enemy) != "Fallen", 120)
+	_check("sonra doğrulup savaşa dönüyor", _state(_enemy) in ["Chase", "Attack"])
+	_enemy.health.max_health = _enemy.stats.max_health
+
+
+func _test_air_attack() -> void:
+	await _setup(30.0, false)
+	var hp: float = _enemy.health.current
+	var damage: float = _player.weapon.air_attack.damage
+	_key(KEY_SPACE, true)
+	await _frames(22)
+	_key(KEY_SPACE, false)
+	await _tap(KEY_J)
+	_check("havada saldırılıyor", _state(_player) == "AirAttack")
+	await _until(func() -> bool: return _enemy.health.current < hp, 40)
+	_check("hava vuruşu isabet ediyor", is_equal_approx(_enemy.health.current, hp - damage))
+	await _frames(8)
+	var stamina: float = _player.stamina.current
+	await _tap(KEY_J)
+	var repeated := false
+	for i in 60:
+		await physics_frame
+		repeated = repeated or (_state(_player) == "AirAttack" and _player.stamina.current < stamina - 5.0)
+		if _player.is_on_floor():
+			break
+	_check("yere basmadan yinelenmiyor", not repeated)
+
+
+func _test_sprint_attack() -> void:
+	await _setup(150.0, false)
+	var hp: float = _enemy.health.current
+	_key(KEY_D, true)
+	_key(KEY_SHIFT, true)
+	await _until(func() -> bool: return _enemy.position.x - _player.position.x < 70.0, 120)
+	await _tap(KEY_J)
+	_check("koşarken atılarak vuruluyor", _state(_player) == "SprintAttack")
+	await _frames(25)
+	_key(KEY_SHIFT, false)
+	_key(KEY_D, false)
+	_check("koşu vuruşu uzaktan yetişiyor",
+			is_equal_approx(_enemy.health.current, hp - _player.weapon.sprint_attack.damage))
+
+
+func _test_roll_attack() -> void:
+	await _setup(110.0, false)
+	var hp: float = _enemy.health.current
+	_key(KEY_D, true)
+	await _tap(KEY_SHIFT)
+	await _until(func() -> bool: return _state(_player) == "Roll", 20)
+	await _frames(14)
+	await _tap(KEY_J)
+	_key(KEY_D, false)
+	await _until(func() -> bool: return _state(_player) == "RollAttack", 30)
+	_check("takladan çıkarken vuruluyor", _state(_player) == "RollAttack")
+	await _frames(20)
+	_check("takla vuruşu isabet ediyor",
+			is_equal_approx(_enemy.health.current, hp - _player.weapon.roll_attack.damage))
+
+
+func _test_execute() -> void:
+	await _setup(44.0, false)
+	_enemy.health.max_health = 400.0
+	_enemy.health.reset()
+	_enemy.rip_kut(3.0)
+	_enemy.set_physics_process(true)
+	_player.tin.drain(60.0)
+	var tin: float = _player.tin.current
+	var weapon: Resource = _player.weapon
+	await _tap(KEY_J)
+	_check("kutsuz düşmana bitirici vuruş", _state(_player) == "Execute" and _player.is_invulnerable)
+	await _until(func() -> bool: return _enemy.health.current < 400.0, 60)
+	_check("bitirici kritik vuruyor ve yere seriyor", _state(_enemy) == "Fallen" and not _enemy.is_ripped
+			and is_equal_approx(_enemy.health.current, 400.0 - weapon.execute_attack.damage * weapon.critical_multiplier))
+	_check("bitirici Tin kazandırıyor", _player.tin.current > tin + _player.stats.execute_tin * 0.9)
+	await _until(func() -> bool: return _state(_player) != "Execute", 90)
+	_check("bitiriciden sonra dokunulmazlık bitiyor", not _player.is_invulnerable)
+	_enemy.health.max_health = _enemy.stats.max_health
 
 
 func _test_heavy() -> void:
@@ -174,7 +293,7 @@ func _test_player_death() -> void:
 
 ## Oyuncuyu arenaya, düşmanı `gap` px sağına koyar. enemy_active false ise düşman kıpırdamaz.
 func _setup(gap: float, enemy_active: bool) -> void:
-	for code: Key in [KEY_A, KEY_D, KEY_J, KEY_K, KEY_L, KEY_SHIFT]:
+	for code: Key in [KEY_A, KEY_D, KEY_J, KEY_K, KEY_L, KEY_SHIFT, KEY_SPACE]:
 		_key(code, false)
 	_enemy.reset()
 	_enemy.set_physics_process(false)

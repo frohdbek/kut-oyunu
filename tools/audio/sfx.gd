@@ -9,7 +9,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 const PEAKS := {
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	bow = -10.0, bow_draw = -15.0,
-	hit = -6.0, hit_heavy = -4.0, block = -7.0, parry = -5.0, guard_break = -5.0,
+	hit = -6.0, hit_heavy = -4.0, execute = -3.0, body_fall = -9.0, block = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
 	step_stone_1 = -21.0, step_stone_2 = -21.0, step_stone_3 = -21.0,
 	jump = -19.0, land = -14.0, roll = -15.0, drink = -13.0, hurt = -9.0, charge = -16.0, player_death = -5.0,
@@ -58,6 +58,26 @@ func swing_claw() -> Synth:
 func swing_thrust() -> Synth:
 	var s := Synth.new(0.18)
 	s.noise(0.0, 0.18, 2400.0, 900.0, 2.2, 1.0, 0.03, 0.04)
+	return s
+
+
+## Bitirici vuruş: kemiğe inen darbe, kopan kopuz teli ve uzayan yankı.
+func execute() -> Synth:
+	var s := Synth.new(1.5)
+	s.noise(0.0, 0.12, 4200.0, 500.0, 1.0, 1.0, 0.001, 0.035)
+	s.drum(0.0, 1.0, 52.0, 0.35)
+	s.drum(0.05, 0.6, 78.0, 0.18)
+	s.pluck(0.02, 73.4, 0.9, 1.2, 0.9, 0.994)
+	s.noise(0.05, 0.5, 900.0, 260.0, 1.5, 0.4, 0.02, 0.15)
+	s.reverb(0.45, 1.3)
+	return s
+
+
+func body_fall() -> Synth:
+	var s := Synth.new(0.4)
+	s.drum(0.0, 0.9, 66.0, 0.1)
+	s.noise(0.0, 0.25, 700.0, 240.0, 1.0, 0.8, 0.003, 0.06)
+	s.noise(0.09, 0.15, 900.0, 400.0, 1.2, 0.35, 0.003, 0.04)
 	return s
 
 

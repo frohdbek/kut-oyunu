@@ -168,3 +168,7 @@ func _breathe(base: Dictionary) -> Array:
 		var breath: float = [0.0, 0.5, 1.0, 0.5][i]
 		frames.append(pose({hip = base.hip + Vector2(0, breath), lean = base.lean + breath * 2.0, wave = i / 4.0}, base))
 	return frames
+
+
+func fall_angle() -> float:
+	return -84.0

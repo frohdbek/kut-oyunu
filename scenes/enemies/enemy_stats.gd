@@ -41,6 +41,8 @@ extends Resource
 
 @export_group("Tepki")
 @export var hurt_duration := 0.4
+@export var heavy_stagger := 1.4 ## Ağır vuruşla sarsılınca hurt_duration çarpanı
+@export var launch_speed := 170.0 ## Yere serilirken yukarı savrulma hızı
 @export var stun_duration := 1.6 ## Parry sonrası sersemleme, sn
 @export var can_be_ripped := true ## Oyuncunun ruhu kutunu koparabilir mi?
 @export var death_duration := 0.6

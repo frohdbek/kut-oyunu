@@ -34,11 +34,14 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - Kenara tutunma (ileride)
 
 ### Dövüş
-- **Hafif saldırı** ve **ağır saldırı** (şarj edilebilir)
+- **Hafif saldırı** (üç vuruşluk kombo, üçüncüsü yere serer) ve **ağır saldırı** (şarj edilebilir)
+- **Duruma bağlı saldırılar:** Havada (yere basmadan bir kez, isabet oyuncuyu kaldırır), koşarken (atılarak) ve takladan çıkarken. Hepsi hafif saldırı tuşuyla; her silah kendi saldırılarını `WeaponData` içinde verir
+- **Bitirici vuruş:** Kutu koparılmış düşmanın yanında hafif saldırı. Oyuncu bu sırada yaralanmaz, vuruş kritiktir, Tin kazandırır
 - **Kalkan / savuşturma (parry):** Doğru zamanlamada düşmanı sersemletir, ardından kritik vuruş
 - **Dayanıklılık (stamina):** Saldırı, takla, koşma ve blok stamina harcar; kendiliğinden dolar
 - Saldırılar iptal edilemez, animasyona bağlıdır (souls hissi için önemli)
-- Vuruş hissi: kısa ekran sarsıntısı, hit-stop (2–4 kare donma), parçacık efekti
+- **Darbe gücü** (`AttackData.force`): `LIGHT` sarsar, `HEAVY` daha uzun sendeletir, `LAUNCH` savurup yere serer (`Fallen` durumu). Tepki için önce düşmanın duruşu (`poise`) kırılmalı. Yatan düşman yaralanır ama yeniden savrulmaz. Bosslarda `Fallen` yoktur, serilmezler
+- Vuruş hissi: hit-stop (2–5 kare, bitiricide 9), ekran sarsıntısı ve darbe yönünde itilme, vuruş izi (`HitSpark`), güce göre parçacık; vurulanın çizimi geri esner (`CharacterVisual.jolt`)
 
 ### Bedenden ayrılma (oyunun ana mekaniği)
 - Alp'in kutu bedeninden kopuktur: Q ile ruhu çıkar, bedeni diz çöküp olduğu yerde kalır
@@ -172,6 +175,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`. Saldırının içinde ayrı poz gerekirse durum `visual.held_pose` atar (Albastı'nın yükselişi ve düşüşü)
+- **Yere serilme animasyonları** (`Fallen`, `Fallen_up`) elle çizilmez; `rig.gd` `all_animations()` onları `fall_angle()` ile türetir
 - **Çevre nesneleri:** `tools/environment/` içindeki betikler (`prop.gd` tabanı); aynı `build_sprites.gd` ile üretilir. Yalnızca bazılarını üretmek için sona ad eklenir: `-- tug campfire`. Nesneler karakterlerden soluk renklidir
 - **Karolar:** `build_tiles.gd` karo resmini ve TileSet'i üretir. Toprak ve taş karosu komşularına göre seçilir: haritayı değiştirdikten sonra `godot --headless --path . -s res://tools/environment/paint_level.gd -- <bölüm.tscn>` çalıştır. Bölümde `Tiles`, `BackTiles`, `Weeds`, `Grass` katmanları olur; `Tiles/Shade` (`GroundShade`) toprağın içini karartır
 - **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`); her tema kendi karo resmini ve TileSet'ini alır
@@ -198,7 +202,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Zıpla | Space | A |
 | Takla | Shift (kısa basış) | B (kısa basış) |
 | Koşma | Shift (basılı tut) | B (basılı tut) |
-| Hafif saldırı | J | X |
+| Hafif saldırı (havada, koşarken, takladan çıkarken, kutsuz düşmana bitirici) | J | X |
 | Ağır saldırı | K | Y |
 | Blok / Parry | L | LB |
 | Şifa (kımız) | R | RB |
@@ -290,6 +294,8 @@ res://
 ### Aşama 6 — Başyapıta doğru
 - [x] Bedenden ayrılma: Oba'da deneme (ata odası)
 - [ ] Bedenden ayrılmayı yayma: Kara Orman'a, bosslara ve bölüm tasarımına yayma
-- [ ] Dövüşün derinliği: yeni saldırılar, farklı silahlar
-- [ ] Vuruş hissi ve animasyon
+- [ ] Dövüşün derinliği
+  - [x] Yeni saldırılar ve bitirici vuruş
+  - [ ] İkinci silah: balta
+- [x] Vuruş hissi: düşman tepkileri, yere serilme, vuruş izi
 - [ ] Görsel derinlik: üst yüzey, ön ve arka zemin, normal map ışığı

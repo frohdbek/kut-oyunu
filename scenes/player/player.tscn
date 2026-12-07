@@ -25,6 +25,9 @@
 [ext_resource type="Script" path="res://scenes/player/states/player_heal.gd" id="heal"]
 [ext_resource type="Script" path="res://scripts/components/flask_component.gd" id="flask"]
 [ext_resource type="Script" path="res://scripts/components/tin_component.gd" id="tin"]
+[ext_resource type="Script" path="res://scenes/player/states/player_special_attack.gd" id="special"]
+[ext_resource type="Script" path="res://scenes/player/states/player_air_attack.gd" id="air"]
+[ext_resource type="Script" path="res://scenes/player/states/player_execute.gd" id="execute"]
 [ext_resource type="Script" path="res://scenes/player/spirit.gd" id="spirit"]
 [ext_resource type="Script" path="res://scenes/player/states/player_spirit.gd" id="spirit_state"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_ruh_frames.tres" id="spirit_frames"]
@@ -117,6 +120,19 @@ script = ExtResource("light")
 
 [node name="HeavyAttack" type="Node" parent="StateMachine"]
 script = ExtResource("heavy")
+
+[node name="SprintAttack" type="Node" parent="StateMachine"]
+script = ExtResource("special")
+
+[node name="RollAttack" type="Node" parent="StateMachine"]
+script = ExtResource("special")
+attack_property = &"roll_attack"
+
+[node name="AirAttack" type="Node" parent="StateMachine"]
+script = ExtResource("air")
+
+[node name="Execute" type="Node" parent="StateMachine"]
+script = ExtResource("execute")
 
 [node name="Block" type="Node" parent="StateMachine"]
 script = ExtResource("block")

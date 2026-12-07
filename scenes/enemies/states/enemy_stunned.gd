@@ -9,6 +9,10 @@ func enter() -> void:
 	enemy.stun_time = 0.0
 
 
+func exit() -> void:
+	enemy.is_ripped = false
+
+
 func physics_update(delta: float) -> void:
 	_left -= delta
 	enemy.apply_friction(delta)

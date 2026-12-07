@@ -58,7 +58,7 @@ func _initialize() -> void:
 
 
 func _build(id: String, rig: RefCounted) -> void:
-	var animations: Dictionary = rig.animations()
+	var animations: Dictionary = rig.all_animations()
 	var columns := 0
 	for animation: Dictionary in animations.values():
 		columns = maxi(columns, animation.frames.size())

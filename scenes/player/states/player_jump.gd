@@ -15,5 +15,7 @@ func physics_update(delta: float) -> void:
 		player.velocity.y *= player.stats.jump_cut_multiplier
 	player.apply_gravity(delta)
 	player.apply_air_movement(delta)
-	if player.velocity.y >= 0.0:
+	if player.try_air_attack():
+		machine.transition_to(&"AirAttack")
+	elif player.velocity.y >= 0.0:
 		machine.transition_to(&"Fall")

@@ -5,9 +5,18 @@
 [ext_resource type="Resource" path="res://data/attacks/sword_light_1.tres" id="3"]
 [ext_resource type="Resource" path="res://data/attacks/sword_light_2.tres" id="4"]
 [ext_resource type="Resource" path="res://data/attacks/sword_heavy.tres" id="5"]
+[ext_resource type="Resource" path="res://data/attacks/sword_light_3.tres" id="light_3"]
+[ext_resource type="Resource" path="res://data/attacks/sword_air.tres" id="air"]
+[ext_resource type="Resource" path="res://data/attacks/sword_sprint.tres" id="sprint"]
+[ext_resource type="Resource" path="res://data/attacks/sword_roll.tres" id="roll"]
+[ext_resource type="Resource" path="res://data/attacks/sword_execute.tres" id="execute"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Kılıç"
-light_combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+light_combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("light_3")])
 heavy_attack = ExtResource("5")
+air_attack = ExtResource("air")
+sprint_attack = ExtResource("sprint")
+roll_attack = ExtResource("roll")
+execute_attack = ExtResource("execute")

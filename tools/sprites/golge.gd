@@ -154,3 +154,7 @@ func crumble(base: Dictionary) -> Array:
 		pose({lean = 48.0, dissolve = 0.78}, base),
 		pose({lean = 50.0, dissolve = 0.93}, base),
 	]
+
+
+func fall_angle() -> float:
+	return -86.0

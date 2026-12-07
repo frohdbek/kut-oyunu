@@ -34,6 +34,29 @@ func animations() -> Dictionary:
 	return {}
 
 
+## Yere serilince gövdenin döndüğü açı; 0 ise serilme çizilmez.
+func fall_angle() -> float:
+	return 0.0
+
+
+## animations() ve vurulma pozundan türetilen serilme kareleri.
+func all_animations() -> Dictionary:
+	var result := animations()
+	if is_zero_approx(fall_angle()):
+		return result
+	var struck: Dictionary = result.Hurt.frames[0]
+	result.Fallen = {fps = 12.0, loop = false, frames = _turned(struck, [0.3, 0.65, 1.0])}
+	result.Fallen_up = {fps = 9.0, loop = false, frames = _turned(struck, [1.0, 0.6, 0.25])}
+	return result
+
+
+func _turned(struck: Dictionary, amounts: Array) -> Array:
+	var frames := []
+	for amount: float in amounts:
+		frames.append(pose({spin = fall_angle() * amount, pivot = Vector2(0, -20), grounded = true}, struck))
+	return frames
+
+
 func draw(_canvas: Canvas, _pose: Dictionary) -> void:
 	pass
 

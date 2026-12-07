@@ -75,3 +75,7 @@ func _dead() -> Array:
 		pose({dissolve = 0.12}, lying), pose({dissolve = 0.32}, lying), pose({dissolve = 0.55}, lying),
 		pose({dissolve = 0.78}, lying), pose({dissolve = 0.93}, lying),
 	]
+
+
+func fall_angle() -> float:
+	return -165.0

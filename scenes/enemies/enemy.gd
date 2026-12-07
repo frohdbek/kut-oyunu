@@ -9,6 +9,8 @@ signal died(enemy: Enemy)
 
 var facing := -1
 var target: Player
+var is_ripped := false ## Kutu koparıldı; bitirici vuruşa açık
+var stagger_scale := 1.0 ## Sıradaki Hurt durumunun süre çarpanı
 var stun_time := 0.0 ## Sıradaki sersemlemeye özel süre; 0 ise EnemyStats.stun_duration
 
 var _spawn_position: Vector2
@@ -93,7 +95,7 @@ func can_be_ripped() -> bool:
 		stats.can_be_ripped
 		and not is_dead()
 		and state_machine.has_node(^"Stunned")
-		and state_machine.current.name != &"Stunned"
+		and state_machine.current.name not in [&"Stunned", &"Fallen"]
 	)
 
 
@@ -102,6 +104,7 @@ func rip_kut(duration: float) -> void:
 	velocity.x = 0.0
 	stun_time = duration
 	state_machine.transition_to(&"Stunned")
+	is_ripped = true
 	visual.tint = visual.ripped_tint
 	visual.flash()
 
@@ -208,21 +211,40 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	health.take_damage(hit.damage * (hit.critical_multiplier if was_stunned else 1.0))
 	_show_health_bar(true)
 	visual.flash()
+	visual.jolt(hit.direction, hit.attack.force)
 	if is_dead():
-		velocity.x = hit.direction * hit.attack.knockback
+		_throw(hit)
 		die()
 		return Hurtbox.Result.HIT
+	if state_machine.current.name == &"Fallen":
+		return Hurtbox.Result.HIT # Yerde yatan yeniden savrulmaz.
 	_poise_left -= hit.attack.poise_damage
 	_poise_reset_left = stats.poise_reset_time
 	if _poise_left <= 0.0 or was_stunned:
 		_poise_left = stats.poise
-		velocity.x = hit.direction * hit.attack.knockback
-		state_machine.transition_to(&"Hurt")
+		_react(hit)
 	elif state_machine.current.name == &"Idle":
 		# Arkadan vurulan düşman uyanır.
 		facing = -hit.direction
 		notice_target()
 	return Hurtbox.Result.HIT
+
+
+## Duruşu kırılan düşmanın darbenin gücüne göre tepkisi.
+func _react(hit: HitInfo) -> void:
+	_throw(hit)
+	if hit.attack.force == AttackData.Force.LAUNCH and state_machine.has_node(^"Fallen"):
+		facing = -hit.direction
+		state_machine.transition_to(&"Fallen")
+		return
+	stagger_scale = 1.0 if hit.attack.force == AttackData.Force.LIGHT else stats.heavy_stagger
+	state_machine.transition_to(&"Hurt")
+
+
+func _throw(hit: HitInfo) -> void:
+	velocity.x = hit.direction * hit.attack.knockback
+	if hit.attack.force == AttackData.Force.LAUNCH and state_machine.has_node(^"Fallen"):
+		velocity.y = -stats.launch_speed
 
 
 func _show_health_bar(shown: bool) -> void:
@@ -235,7 +257,7 @@ func _guards_against(hit: HitInfo) -> bool:
 		stats.guards_front
 		and hit.attack.can_be_blocked
 		and hit.direction != facing
-		and state_machine.current.name not in [&"Hurt", &"Stunned"]
+		and state_machine.current.name not in [&"Hurt", &"Stunned", &"Fallen"]
 	)
 
 

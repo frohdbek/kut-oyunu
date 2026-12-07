@@ -2,6 +2,8 @@ class_name AttackData
 extends Resource
 ## Tek bir saldırının tüm sayıları. Oyuncu, düşman ve bosslar aynı yapıyı kullanır.
 
+enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
+
 @export_group("Zamanlama")
 @export var windup := 0.15 ## Hazırlık (telegraph), sn
 @export var active := 0.08 ## Vuruşun geçerli olduğu süre, sn
@@ -11,6 +13,7 @@ extends Resource
 @export var damage := 20.0
 @export var poise_damage := 20.0 ## Düşmanın duruşunu kırma gücü
 @export var knockback := 70.0
+@export var force := Force.LIGHT ## Duruşu kırılan düşmanın tepkisi; vuruş izi ve parçacıklar da buna göre büyür
 @export var stamina_cost := 16.0 ## Yalnızca oyuncu harcar
 @export var block_stamina_cost := 25.0 ## Bloklayanın kaybettiği stamina
 @export var can_be_parried := true
@@ -27,6 +30,8 @@ extends Resource
 @export_group("Görünüm")
 @export var animation := "" ## SpriteVisual için animasyon ön eki: <ad>_windup, _active, _recovery
 @export var slash_arc := true ## Vuruş sırasında hilal çizilsin mi? Isırma ve dürtmede kapalı
+
+@export var slash_reverse := false ## Hilal aşağıdan yukarı çizilsin
 
 @export_group("Ses")
 @export var windup_sound := &"" ## Hazırlıkta; görmeden de kaçılabilsin diye

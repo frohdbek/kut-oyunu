@@ -194,6 +194,30 @@ region = Rect2(480, 720, 96, 80)
 atlas = ExtResource("sheet")
 region = Rect2(576, 720, 96, 80)
 
+[sub_resource type="AtlasTexture" id="Fallen_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_1"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_2"]
+atlas = ExtResource("sheet")
+region = Rect2(192, 800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_up_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 880, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_up_1"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 880, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_up_2"]
+atlas = ExtResource("sheet")
+region = Rect2(192, 880, 96, 80)
+
 [resource]
 animations = [{
 "frames": [{
@@ -389,4 +413,32 @@ animations = [{
 "loop": false,
 "name": &"Dead",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Fallen_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fallen_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fallen_2")
+}],
+"loop": false,
+"name": &"Fallen",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Fallen_up_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fallen_up_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Fallen_up_2")
+}],
+"loop": false,
+"name": &"Fallen_up",
+"speed": 9.0
 }]
