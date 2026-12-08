@@ -3,9 +3,21 @@
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 [ext_resource type="Texture2D" path="res://assets/sprites/burnt_yurt_lit.tres" id="image"]
+[ext_resource type="Shader" path="res://scenes/objects/world/sparks.gdshader" id="sparks"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
+[ext_resource type="Shader" path="res://scenes/objects/world/smoke.gdshader" id="smoke"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="spark"]
+shader = ExtResource("sparks")
+shader_parameter/width = 44.0
+shader_parameter/rise = 40.0
+shader_parameter/lifetime = 2.8
+
+[sub_resource type="ShaderMaterial" id="smoke"]
+shader = ExtResource("smoke")
 
 [node name="BurntYurt" type="Node2D"]
 z_index = -2
@@ -24,32 +36,15 @@ texture = ExtResource("light")
 script = ExtResource("flicker")
 energy = 0.65
 
-[node name="Embers" type="CPUParticles2D" parent="."]
-position = Vector2(6, -4)
-amount = 10
-lifetime = 1.6
-preprocess = 2
-emission_shape = 3
-emission_rect_extents = Vector2(22, 1)
-direction = Vector2(0.2, -1)
-spread = 20
-gravity = Vector2(0, -14)
-initial_velocity_min = 8
-initial_velocity_max = 22
-color = Color(0.95, 0.5, 0.18, 0.9)
+[node name="Embers" type="MeshInstance2D" parent="."]
+material = SubResource("spark")
+position = Vector2(14, -4)
+script = ExtResource("swarm")
+count = 14
 
-[node name="Smoke" type="CPUParticles2D" parent="."]
-position = Vector2(8, -46)
-amount = 9
-lifetime = 4
-preprocess = 4
-emission_shape = 3
-emission_rect_extents = Vector2(8, 2)
-direction = Vector2(0.3, -1)
-spread = 12
-gravity = Vector2(4, -4)
-initial_velocity_min = 8
-initial_velocity_max = 14
-scale_amount_min = 3
-scale_amount_max = 6
-color = Color(0.3, 0.3, 0.38, 0.22)
+[node name="Smoke" type="MeshInstance2D" parent="."]
+material = SubResource("smoke")
+position = Vector2(8, -50)
+script = ExtResource("swarm")
+count = 10
+bounds = Rect2(-60, -130, 190, 150)

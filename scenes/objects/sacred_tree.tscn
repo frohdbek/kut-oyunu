@@ -6,12 +6,35 @@
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/sacred_tree_frames.tres" id="frames"]
+[ext_resource type="Shader" path="res://scenes/objects/world/wind_prop.gdshader" id="wind"]
+[ext_resource type="Shader" path="res://scenes/objects/world/sparks.gdshader" id="sparks"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="area"]
 size = Vector2(44, 40)
+
+[sub_resource type="ShaderMaterial" id="wind"]
+shader = ExtResource("wind")
+shader_parameter/frame = Vector2(152, 140)
+shader_parameter/foot = Vector2(76, 137)
+shader_parameter/stiff = 6.0
+shader_parameter/spread = 30.0
+shader_parameter/low = 40.0
+shader_parameter/high = 85.0
+shader_parameter/bend = Vector2(2.6, 1.8)
+shader_parameter/ripple = 0.05
+
+[sub_resource type="ShaderMaterial" id="motes"]
+shader = ExtResource("sparks")
+shader_parameter/width = 116.0
+shader_parameter/rise = -74.0
+shader_parameter/lifetime = 7.0
+shader_parameter/hot = Color(1, 0.86, 0.5, 1)
+shader_parameter/cold = Color(0.85, 0.6, 0.25, 1)
+shader_parameter/halo = 0.7
 
 [node name="SacredTree" type="Area2D" groups=["sacred_trees"]]
 z_index = -1
@@ -27,7 +50,7 @@ shape = SubResource("area")
 [node name="Light" type="Node2D" parent="."]
 
 [node name="Glow" type="Sprite2D" parent="Light"]
-modulate = Color(0.85, 0.7, 0.35, 0.13)
+modulate = Color(1, 0.74, 0.34, 0.3)
 material = SubResource("add")
 position = Vector2(0, -64)
 scale = Vector2(2, 2)
@@ -35,25 +58,20 @@ texture = ExtResource("light")
 script = ExtResource("flicker")
 flicker = 0.3
 speed = 1.6
+energy = 1.5
 
-[node name="Motes" type="CPUParticles2D" parent="Light"]
+[node name="Motes" type="MeshInstance2D" parent="Light"]
 z_index = 2
-position = Vector2(0, -66)
-amount = 16
-lifetime = 5.0
-preprocess = 5.0
-emission_shape = 3
-emission_rect_extents = Vector2(54, 34)
-direction = Vector2(0.3, 1)
-spread = 30.0
-gravity = Vector2(1, 2)
-initial_velocity_min = 3.0
-initial_velocity_max = 9.0
-color = Color(0.98, 0.83, 0.45, 0.8)
+material = SubResource("motes")
+position = Vector2(-8, -96)
+script = ExtResource("swarm")
+count = 40
+bounds = Rect2(-90, -10, 190, 130)
 
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+material = SubResource("wind")
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false

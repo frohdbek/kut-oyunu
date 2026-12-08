@@ -29,6 +29,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="death"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="deep"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="water"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="brazier"]
 
 [node name="YagmalanmisOba" type="Node2D" unique_id=487611634]
 script = ExtResource("1_nuy0i")
@@ -188,6 +191,21 @@ scale = Vector2(-1, 1)
 
 [node name="Balbal12" parent="." unique_id=1185993794 instance=ExtResource("8_xoo4k")]
 position = Vector2(976, 880)
+
+[node name="Brazier1" parent="." instance=ExtResource("brazier")]
+position = Vector2(560, 560)
+
+[node name="Brazier2" parent="." instance=ExtResource("brazier")]
+position = Vector2(1104, 560)
+
+[node name="Brazier3" parent="." instance=ExtResource("brazier")]
+position = Vector2(1576, 560)
+
+[node name="Brazier4" parent="." instance=ExtResource("brazier")]
+position = Vector2(1880, 560)
+
+[node name="Brazier5" parent="." instance=ExtResource("brazier")]
+position = Vector2(2360, 560)
 
 [node name="TreeEntrance" parent="." unique_id=735463679 instance=ExtResource("9_cm6wm")]
 position = Vector2(544, 320)
@@ -354,6 +372,76 @@ position = Vector2(288, 416)
 
 [node name="KalkanliGolge4" parent="." unique_id=1676807657 instance=ExtResource("14_r7003")]
 position = Vector2(448, 416)
+
+[node name="Pond1" parent="." instance=ExtResource("water")]
+position = Vector2(1350, 320)
+size = Vector2(320, 78)
+reed_tint = Color(0.58, 0.5, 0.56, 1)
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+
+[node name="Pond2" parent="." instance=ExtResource("water")]
+position = Vector2(2300, 320)
+size = Vector2(370, 78)
+reed_tint = Color(0.58, 0.5, 0.56, 1)
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+
+[node name="Puddle1" parent="." instance=ExtResource("water")]
+position = Vector2(392, 320)
+size = Vector2(74, 11)
+is_puddle = true
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+
+[node name="Puddle2" parent="." instance=ExtResource("water")]
+position = Vector2(1540, 320)
+size = Vector2(92, 12)
+is_puddle = true
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+
+[node name="Puddle3" parent="." instance=ExtResource("water")]
+position = Vector2(2464, 560)
+size = Vector2(96, 12)
+is_puddle = true
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+drip_interval = 2.6
+
+[node name="Puddle4" parent="." instance=ExtResource("water")]
+position = Vector2(1724, 560)
+size = Vector2(84, 11)
+is_puddle = true
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+drip_interval = 3.4
+
+[node name="Puddle5" parent="." instance=ExtResource("water")]
+position = Vector2(1190, 560)
+size = Vector2(124, 13)
+is_puddle = true
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+drip_interval = 2.2
+
+[node name="Puddle6" parent="." instance=ExtResource("water")]
+position = Vector2(660, 560)
+size = Vector2(100, 12)
+is_puddle = true
+deep = Color(0.014, 0.018, 0.05, 1)
+tint = Color(0.72, 0.78, 0.98, 1)
+shine = Color(0.5, 0.6, 0.86, 1)
+drip_interval = 3
+
+[node name="Air" parent="." instance=ExtResource("air")]
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

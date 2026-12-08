@@ -2,11 +2,24 @@
 
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/tug_frames.tres" id="frames"]
+[ext_resource type="Shader" path="res://scenes/objects/world/wind_prop.gdshader" id="wind"]
+
+[sub_resource type="ShaderMaterial" id="wind"]
+shader = ExtResource("wind")
+shader_parameter/frame = Vector2(52, 96)
+shader_parameter/foot = Vector2(22, 94)
+shader_parameter/stiff = 2.0
+shader_parameter/spread = 18.0
+shader_parameter/low = 20.0
+shader_parameter/high = 40.0
+shader_parameter/bend = Vector2(3, -5)
+shader_parameter/ripple = 0.04
 
 [node name="Tug" type="Node2D"]
 z_index = -2
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("wind")
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false

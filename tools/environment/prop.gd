@@ -11,6 +11,7 @@ const BRASS: Array[Color] = [Color("2c1c12"), Color("60431f"), Color("9a7130"), 
 const ROPE: Array[Color] = [Color("2c2727"), Color("4e453d"), Color("776a56"), Color("a09274")]
 const LICHEN: Array[Color] = [Color("16211f"), Color("263632"), Color("3c5346"), Color("5d7a60")]
 const EMBER: Array[Color] = [Color("5e1512"), Color("b23a17"), Color("ee7a22"), Color("ffc95c")]
+const WHITE_HOT := Color("fff2c4")
 
 
 func _init() -> void:
@@ -33,20 +34,27 @@ func noise(x: float, salt: float) -> float:
 	return fposmod(sin(x * 127.1 + salt * 311.7) * 43758.5453, 1.0)
 
 
-## Alev: tabanı geniş, tepesi dalgalanan dil. Dıştan içe kor, turuncu, sarı.
+## Alev: yükselen gürültünün yırttığı damla biçimi. Dıştan içe kor, turuncu, sarı, akkor. wave 0–1 bir tam döngüdür.
 func flame(canvas: Canvas, base: Vector2, size: Vector2, wave: float) -> void:
-	for layer: Array in [[1.0, 0], [0.82, 1], [0.6, 2], [0.36, 3]]:
-		var scale: float = layer[0]
-		for tongue: Array in [[0.0, 1.0, 0.0], [-0.42, 0.62, 0.37], [0.44, 0.7, 0.71]]:
-			var flicker := 0.86 + 0.14 * sin((wave + tongue[2]) * TAU)
-			var height: float = size.y * tongue[1] * scale * flicker
-			for y in int(height):
-				var t := y / height
-				var width: float = size.x * 0.5 * scale * (1.0 - t) * (0.62 + 0.38 * sin(minf(t * 4.0, PI)))
-				var lean := sin((wave * 2.0 + tongue[2] - t * 0.9) * TAU) * t * size.x * 0.16
-				var middle: float = base.x + tongue[0] * size.x * 0.5 * (1.0 - t * 0.4) + lean
-				for x in range(roundi(middle - width), roundi(middle + width) + 1):
-					canvas.dot(Vector2(x, base.y - y - 1), EMBER[layer[1]])
+	for y in int(size.y * 1.35):
+		var t := y / size.y
+		var lean := sin((wave - t * 0.7) * TAU) * t * size.x * 0.13
+		var half := size.x * 0.58 * (0.72 + 0.5 * sin(minf(t * 3.4, PI)) * (1.0 - t * 0.5)) * clampf(1.45 - t, 0.0, 1.0)
+		for x in range(-ceili(size.x), ceili(size.x) + 1):
+			var across := absf(x - lean) / maxf(half, 0.5)
+			var tear := _rising(x / 3.6, y / 5.5, wave, 5, 1.0) * 0.65 + _rising(x / 1.9, y / 3.0, wave, 11, 5.0) * 0.35
+			var heat := 1.12 - across * 0.8 - t * 0.72 + (tear - 0.5) * (0.55 + t * 1.5)
+			if heat > 0.2:
+				canvas.dot(base + Vector2(x, -y - 1), WHITE_HOT if heat > 1.02 and t < 0.5 else EMBER[3 if heat > 0.76 else 2 if heat > 0.5 else 1 if heat > 0.31 else 0])
+
+
+## Aşağıdan yukarı akan yumuşak gürültü; bir döngüde turns hücre ilerleyip başa döner.
+func _rising(x: float, y: float, wave: float, turns: int, salt: float) -> float:
+	var row := y - wave * turns
+	var cell := Vector2(floorf(x), floorf(row))
+	var blend := Vector2(smoothstep(0.0, 1.0, x - cell.x), smoothstep(0.0, 1.0, row - cell.y))
+	var corner := func(dx: int, dy: int) -> float: return noise(cell.x + dx + posmod(int(cell.y) + dy, turns) * 13.0, salt)
+	return lerpf(lerpf(corner.call(0, 0), corner.call(1, 0), blend.x), lerpf(corner.call(0, 1), corner.call(1, 1), blend.x), blend.y)
 
 
 ## Ahşap kazık veya direk: kabuk çizgili, ışık sağdan.

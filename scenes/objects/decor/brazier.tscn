@@ -4,38 +4,51 @@
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/brazier_frames.tres" id="frames"]
+[ext_resource type="Shader" path="res://scenes/objects/world/wind_prop.gdshader" id="wind"]
+[ext_resource type="Shader" path="res://scenes/objects/world/sparks.gdshader" id="sparks"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="wind"]
+shader = ExtResource("wind")
+shader_parameter/frame = Vector2(48, 72)
+shader_parameter/foot = Vector2(24, 70)
+shader_parameter/stiff = -1.0
+shader_parameter/low = 30.0
+shader_parameter/high = 62.0
+shader_parameter/bend = Vector2(5, 0)
+shader_parameter/ripple = 0.05
+
+[sub_resource type="ShaderMaterial" id="spark"]
+shader = ExtResource("sparks")
+shader_parameter/width = 14.0
+shader_parameter/rise = 62.0
 
 [node name="Brazier" type="Node2D"]
 z_index = -2
 
 [node name="Glow" type="Sprite2D" parent="."]
-modulate = Color(0.95, 0.45, 0.15, 0.4)
+modulate = Color(1, 0.5, 0.15, 0.48)
 material = SubResource("add")
 position = Vector2(0, -36)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("light")
 script = ExtResource("flicker")
+reach = 2.6
+casts_shadow = true
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("wind")
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-24, -62)
+offset = Vector2(-24, -70)
 script = ExtResource("prop")
 
-[node name="Embers" type="CPUParticles2D" parent="."]
-position = Vector2(0, -40)
-amount = 8
-lifetime = 1.4
-preprocess = 2.0
-emission_shape = 3
-emission_rect_extents = Vector2(5, 1)
-direction = Vector2(0.2, -1)
-spread = 20.0
-gravity = Vector2(0, -14)
-initial_velocity_min = 8.0
-initial_velocity_max = 22.0
-color = Color(0.95, 0.5, 0.18, 0.9)
+[node name="Embers" type="MeshInstance2D" parent="."]
+material = SubResource("spark")
+position = Vector2(0, -38)
+script = ExtResource("swarm")
+count = 18
