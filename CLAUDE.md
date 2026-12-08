@@ -43,7 +43,9 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Darbe gücü** (`AttackData.force`): `LIGHT` sarsar, `HEAVY` daha uzun sendeletir, `LAUNCH` savurup yere serer (`Fallen` durumu). Tepki için önce düşmanın duruşu (`poise`) kırılmalı. Yatan düşman yaralanır ama yeniden savrulmaz. Bosslarda `Fallen` yoktur, serilmezler
 - **Silahlar** `data/weapons/` içinde; her silahın kendi saldırıları ve kendi alp çizimi (`WeaponData.frames`) vardır. Oyuncu bulduğu silahları boştayken değiştirir; bulunan ve kuşanılan silah kayda geçer. Yeni silah: `Player.weapons` listesine ekle, `WeaponPickup` ile dünyaya koy
 - **Kalkan yarma** (`AttackData.breaks_guard`): Kalkanlı düşman hasar almaz ama sersemler, sıradaki vuruş kritiktir
-- Vuruş hissi: hit-stop (2–5 kare, bitiricide 9), ekran sarsıntısı ve darbe yönünde itilme, vuruş izi (`HitSpark`), güce göre parçacık; vurulanın çizimi geri esner (`CharacterVisual.jolt`)
+- **Vuruş hissi:** Her darbe türünün sayıları `data/impacts/` içinde (`ImpactData`): hafif < ağır < seren < kritik; parry en parlağı, boss'un ölümü hepsinin üstünde. `GameFeel.play_hit` seçer ve oynatır; saldırının kendi `hit_stop_frames` ve `shake` değerlerine eklenir
+- **Ağır çekim** kare atlayarak yapılır (`GameFeel.slow_motion`), `Engine.time_scale` kullanılmaz. Yeni karakter ve nesne `GameFeel.is_frozen()` iken ilerlememeli. Bitiriciye eklenen duruş oyuncuyu kilitler, uzatma
+- **Sarsıntı** tek sayıdan ayarlanır: `GameFeel.shake_strength` (0 kapatır)
 
 ### Bedenden ayrılma (oyunun ana mekaniği)
 - Alp'in kutu bedeninden kopuktur: Q ile ruhu çıkar, bedeni diz çöküp olduğu yerde kalır
@@ -74,6 +76,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 ### Menüler ve Kayıt
 - **Ana menü:** Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Çıkış
 - **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır. Müzik ve ses gürlüğü buradan ayarlanır
+- **Efektler** (Düşük / Orta / Yüksek) duraklatma menüsünde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi yoktur; yeni efektler de buna uymalı
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
 
@@ -150,6 +153,8 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 
 Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegraph)** olmalı.
 
+**Uyarı parıltısı:** Vuruştan hemen önce silahta veya gözde çakar (`AttackData.glint_offset`). Altın yıldız parry edilir; kızıl halkalı yıldız ve kızıl çevre çizgisi edilmez. Yeni düşman saldırısına `glint_offset` ver.
+
 ### Boss: Albastı
 - Uzun saçlı, gölgeden oluşan dişi bir ruh
 - **Faz 1:** Pençe kombosu, havaya sıçrayıp üstüne iniş, kısa ışınlanma
@@ -178,7 +183,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 ## 8. Görsel Stil ve Teknik Kurallar
 
 - **Oyun çözünürlüğü:** 480×270, tam sayı ölçekle büyütülür (pixel-perfect)
-- Godot ayarları: `stretch mode = viewport`, `texture filter = nearest`
+- Godot ayarları: `stretch mode = canvas_items`, `texture filter = nearest`. Çizimler keskin kalır, ışık ve gölgelendiriciler pencere çözünürlüğündedir. `snap_2d_transforms_to_pixel` kapalı kalmalı, açılırsa paralaks titrer
 - **Karakter boyutu:** Oyuncu ~32×48 px, normal düşmanlar 32–64 px, bosslar 96–160 px
 - **Tile boyutu:** 16×16 px
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
@@ -187,6 +192,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2)
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
+- **Karakter boyası:** Bütün karakterler `character.gdshader` kullanır: kenar ışığı, vuruş parlaması, durum rengi, tehlike çevresi, dağılma. Ölüm ve ışınlanma karelerine dağılma çizilmez, `visual.dissolve` yapar
+- **Vuruş parçaları:** Kan, kıvılcım, toz, köz ve Kut taneleri tek düğümdedir (`HitDebris`), sayıları sınırlıdır; `GameFeel` üzerinden çağrılır
 - **Animasyon adları:** Durum adı (`Idle`), hareket ederken `<Durum>_move`, saldırıda `<AttackData.animation>_windup / _active / _recovery`. Saldırının içinde ayrı poz gerekirse durum `visual.held_pose` atar (Albastı'nın yükselişi ve düşüşü)
 - **Yere serilme animasyonları** (`Fallen`, `Fallen_up`) elle çizilmez; `rig.gd` `all_animations()` onları `fall_angle()` ile türetir
 - **Çevre nesneleri:** `tools/environment/` içindeki betikler (`prop.gd` tabanı); aynı `build_sprites.gd` ile üretilir. Yalnızca bazılarını üretmek için sona ad eklenir: `-- tug campfire`. Nesneler karakterlerden soluk renklidir
@@ -195,8 +202,14 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Ön plan:** `front_layers.gd` → arka plan sahnesindeki `Front` ve yeraltı için `DeepFront` (`Foreground`). Yalnızca ekranın altında ve üst kenarında karaltı olur, dövüş alanını örtmez
 - **Normal map:** `tools/normal_map.gd` karoların ve sprite'ların kabartısını çizimden çıkarır (`<ad>_n.png`). Çok kareliler `<ad>_frames.tres` içinde, tek kareliler `<ad>_lit.tres` ile kullanılır; sahnede PNG yerine bunu bağla. Elle çizilmiş PNG'nin `_n.png` dosyası da yenilenmeli. Kendi parlayanlarda `is_lit = false`
 - **Işık:** Bölümün `ambient`, `deep_ambient` ve `moon_*` değerleri; yeraltında ay söner. `FlickerLight` hem hale hem gerçek ışıktır (`energy`, `reach`, `height`). Işık yalnızca -6 ile 6 arasındaki `z_index` değerlerine düşer. Karakterlerin ayak gölgesi `GroundShadow`
+- **Ateşin gölgesi:** `FlickerLight.casts_shadow` açık ateşlerin ışığını karakterler keser (yalnızca arkadaki yüzeylerde), `GroundShadow` ateşten öteye uzar
+- **Hava** (`Atmosphere`, `scenes/levels/atmosphere/`): Arka plan sahnesinde durur; pus, ay huzmesi, alçak sis, ışıma ve renk ayarı. Değerler bölge ve yeraltı başına `AtmosphereData` (`oba`, `kurgan`, `orman`, `kok`). Yeni bölge: arka plana `atmosphere.tscn` koy, `surface` ve `deep` ver. `mist_behind` artınca düşmanlar silikleşir, `back_shade` onları öne çıkarır
+- **Ortak gölgelendirici değerleri:** `rim_color`, `rim_strength`, `wind_strength` havadan gelir, yeraltında kısılır
+- **Yaşayan dünya** (`scenes/objects/world/`): Her bölümde bir `Air` düğümü (`LivingWorld`; `oba_air.tscn`, `orman_air.tscn`) bulunur. Otlara rüzgârı verir, otu yürüyenlerden eğer, uçuşanları (`Swarm`) kameranın çevresinde tutar. `BackTiles` duvarı olan boşluk kapalı yer sayılır
+- **Rüzgâr:** Ortak esinti `wind.gdshaderinc` içinde. Yeni nesneye `wind_prop.gdshader` verilir (`frame`, `foot`, `stiff`, `bend`). `wind_tiles.gdshader` karo türünü `STRIPS` satır numarasından tanır; satırlar değişirse orası da değişmeli
+- **Su** (`Water`): Zeminin üst çizgisine konur, çarpışması yoktur. Gölet zeminin önünde durur ve altı dolu toprak olmalıdır; `is_puddle` yürünen yüzeydedir, yüksekliği 10–14 px. Yerleşimi `tests/test_dunya.gd` denetler
 - **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`); her tema kendi karo resmini ve TileSet'ini alır
-- **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder
+- **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder. Uzak katmanlar `SOFTNESS` ile önceden bulanıklaştırılır, sahnede `texture_filter = Linear`
 - **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
 - **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
 
@@ -207,6 +220,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Gürlük dengesi** her betiğin `PEAKS` tablosunda (dB). Müzik vuruş seslerini örtmemeli
 - **Çalma:** `AudioManager.play_at(&"ad", konum)` dünyadaki, `play(&"ad")` konumsuz sesler. `<ad>_1, _2...` dosyaları çeşittir, rastgele seçilir. Dosyası olmayan ses sessizce atlanır
 - **Saldırı sesleri** `AttackData` içinde (`windup_sound`, `swing_sound`, `hit_sound`), fark etme ve ölüm sesleri `EnemyStats` içinde. Blok ve parry sesini `GameFeel.play_hit` çalar
+- **Vuruş sesleri** katmanlıdır. Kritik, öldürme ve boss ölümü sesi `ImpactData.stinger_sound` ile üstüne biner; ağır darbede `AudioManager.duck()` müziği kısar, ayardaki gürlüğe dokunmaz
 - **Ortam:** Bölümün `ambience`, `deep_ambience`, `deep_y` değerleri; yeraltında dünya sesleri yankılanır ve adımlar taşa döner
 - **Boss müziği:** `BossArena.music` savaşla başlar, ölünce veya zaferde susar. `rage_music` aynı uzunlukta ikinci katmandır, boss `arena.set_rage(true)` ile açar (Albastı faz 2)
 - **Kanallar:** Music, Sound (altında Ambience ve World). Gürlük duraklatma menüsünden ayarlanır, `user://settings.cfg` içinde durur
@@ -247,7 +261,7 @@ res://
 ├── scripts/
 │   ├── components/     # HealthComponent, StaminaComponent, Hitbox, Hurtbox
 │   ├── state_machine/  # Genel durum makinesi
-│   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager
+│   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager, GraphicsSettings
 ├── tools/
 │   ├── sprites/        # Karakter çizim betikleri
 │   ├── environment/    # Karo, çevre nesnesi ve arka plan betikleri
@@ -267,7 +281,7 @@ res://
 - Sayısal değerler (hasar, hız, stamina maliyeti) koda gömülmesin; `@export` değişkenler veya Resource dosyalarında dursun
 - Kayıt sistemi JSON ile `user://` klasörüne
 - Her çalışan özellikten sonra git commit at
-- Testler `tests/` klasöründe; değişiklikten sonra çalıştır: `godot --headless --fixed-fps 60 --path . -s res://tests/test_<ad>.gd`
+- Testler `tests/` klasöründe; değişiklikten sonra çalıştır: `godot --headless --fixed-fps 60 --path . -s res://tests/test_<ad>.gd`. `user://` gerçek kaydı da tutar: aynı anda iki oyun çalışacaksa her birine ayrı `APPDATA` ver
 - **Paketleme (Windows):** `godot --headless --path . --export-pack Windows build/KUT/KUT.pck`, yanına Godot programının kopyası `KUT.exe` adıyla konur; ikisi aynı klasörde durmalı. `build/` git'e girmez. Yayın için dışa aktarma şablonları kurulup `--export-release Windows` kullanılmalı
 - Yeni bosslar `Boss` sınıfından türesin ve bir `BossArena` sahnesine konsun (`scenes/bosses/`)
 
@@ -319,3 +333,6 @@ res://
   - [x] İkinci silah: balta
 - [x] Vuruş hissi: düşman tepkileri, yere serilme, vuruş izi
 - [x] Görsel derinlik: üst yüzey, ön ve arka zemin, normal map ışığı
+- [x] Işık ve hava: ay huzmeleri, sis, ışıma, efekt ayarı
+- [x] Yaşayan dünya: rüzgâr, uçuşanlar, yansımalı su, ateş gölgesi
+- [x] Vuruş hissi 2: darbe türleri, ağır çekim, dağılarak ölüm, uyarı parıltısı, katmanlı sesler
