@@ -34,7 +34,7 @@ shader_parameter/rise = -74.0
 shader_parameter/lifetime = 7.0
 shader_parameter/hot = Color(1, 0.86, 0.5, 1)
 shader_parameter/cold = Color(0.85, 0.6, 0.25, 1)
-shader_parameter/halo = 0.45
+shader_parameter/halo = 0.7
 
 [node name="SacredTree" type="Area2D" groups=["sacred_trees"]]
 z_index = -1
@@ -50,7 +50,7 @@ shape = SubResource("area")
 [node name="Light" type="Node2D" parent="."]
 
 [node name="Glow" type="Sprite2D" parent="Light"]
-modulate = Color(0.85, 0.7, 0.35, 0.13)
+modulate = Color(1, 0.74, 0.34, 0.3)
 material = SubResource("add")
 position = Vector2(0, -64)
 scale = Vector2(2, 2)
@@ -58,13 +58,14 @@ texture = ExtResource("light")
 script = ExtResource("flicker")
 flicker = 0.3
 speed = 1.6
+energy = 1.5
 
 [node name="Motes" type="MeshInstance2D" parent="Light"]
 z_index = 2
 material = SubResource("motes")
 position = Vector2(-8, -96)
 script = ExtResource("swarm")
-count = 26
+count = 40
 bounds = Rect2(-90, -10, 190, 130)
 
 [node name="Visual" type="Node2D" parent="."]

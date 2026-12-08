@@ -47,6 +47,7 @@ var _props := {
 	root_bridge = "res://tools/environment/root_bridge.gd",
 	tin_relic = "res://tools/environment/tin_relic.gd",
 	planted_axe = "res://tools/environment/planted_axe.gd",
+	reeds = "res://tools/environment/reeds.gd",
 }
 
 

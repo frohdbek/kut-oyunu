@@ -5,7 +5,7 @@ extends Node2D
 const WIND := preload("res://scenes/objects/world/wind_tiles.gdshader")
 const WIND_LAYERS: Array[String] = ["Weeds", "Grass", "Lips", "Bank"]
 const MAX_WALKERS := 6 ## wind_tiles.gdshader ile aynı
-const VIEW_REACH := 300.0 ## Kameradan bu kadar uzaktakiler otu eğmez, px
+const VIEW_REACH := Vector2(290, 170) ## Kameradan bu kadar uzaktakiler otu eğmez, px
 const LOW_AIR := 9.0 ## Zemine yakın sayılan yükseklik, karo
 
 @export var has_fern := false ## Ormanın son ot karosu eğreltidir
@@ -47,12 +47,19 @@ func _process(_delta: float) -> void:
 
 ## Kameranın yakınında yere basanlar: ayak noktası, otu eğdiği yarıçap ve hız oranı.
 func walkers() -> PackedVector4Array:
-	var found := PackedVector4Array()
+	var near: Array[GroundShadow] = []
 	for shadow: GroundShadow in get_tree().get_nodes_in_group(&"ground_shadows"):
+		var offset := (shadow.global_position - global_position).abs()
+		if offset.x < VIEW_REACH.x and offset.y < VIEW_REACH.y and shadow.is_grounded():
+			near.append(shadow)
+	if near.size() > MAX_WALKERS:
+		near.sort_custom(func(a: GroundShadow, b: GroundShadow) -> bool:
+			return a.global_position.distance_squared_to(global_position) < b.global_position.distance_squared_to(global_position))
+	var found := PackedVector4Array()
+	for shadow in near.slice(0, MAX_WALKERS):
 		var body: CharacterBody2D = shadow.get_parent()
-		if found.size() < MAX_WALKERS and shadow.is_grounded() and absf(body.global_position.x - global_position.x) < VIEW_REACH:
-			found.append(Vector4(body.global_position.x, body.global_position.y, shadow.half_width * walker_reach,
-					clampf(body.velocity.x / full_speed, -1.0, 1.0)))
+		found.append(Vector4(body.global_position.x, body.global_position.y, shadow.half_width * walker_reach,
+				clampf(body.velocity.x / full_speed, -1.0, 1.0)))
 	found.resize(MAX_WALKERS)
 	return found
 
