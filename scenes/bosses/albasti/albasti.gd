@@ -18,7 +18,8 @@ func _physics_process(delta: float) -> void:
 	_clone_cooldown_left -= delta
 	# Karanlıkta görünmese de saldırı hazırlığında gözleri parlar. Göz katmanı gövdeyle aynı kareyi gösterir.
 	eye_glow.visible = phase == 2 and (hitbox.phase == Hitbox.Phase.WINDUP or is_casting)
-	eye_glow.scale.x = facing
+	eye_glow.modulate.a = 1.0 - visual.dissolve
+	eye_glow.scale = visual.sprite.scale * Vector2(facing, 1)
 	eye_glow.animation = visual.sprite.animation
 	eye_glow.frame = visual.sprite.frame
 

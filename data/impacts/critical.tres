@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ImpactData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/impact_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+extra_stop = 4
+slow_time = 0.22
+shake_scale = 1.25
+kick_scale = 1.3
+zoom = 0.045
+reach = 40.0
+width = 9.0
+cross_arm = 0.35
+rays = 12
+duration = 0.3
+drops = 28
+sparks = 8
+light_energy = 1.5
+light_scale = 1.4
+flash_time = 0.14
+stinger_sound = &"critical"
+duck_db = -8.0
+rumble = Vector2(0.7, 0.9)
+rumble_time = 0.26

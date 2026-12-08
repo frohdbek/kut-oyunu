@@ -33,6 +33,9 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export var animation := "" ## SpriteVisual için animasyon ön eki: <ad>_windup, _active, _recovery
 @export var slash_arc := true ## Vuruş sırasında hilal çizilsin mi? Isırma ve dürtmede kapalı
 @export var slash_reverse := false ## Hilal aşağıdan yukarı çizilsin
+@export var slash_angles := Vector2(-95, 70) ## Hilalin üst ve alt ucu, derece: 0 ileri, -90 yukarı, 90 aşağı
+@export var slash_thrust := false ## Hilal yerine düz dürtüş izi
+@export var glint_offset := Vector2.ZERO ## Vuruştan hemen önce parlayan nokta (silahın ucu, göz); sıfırsa parlamaz
 
 @export_group("Ses")
 @export var windup_sound := &"" ## Hazırlıkta; görmeden de kaçılabilsin diye
@@ -43,3 +46,7 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export_range(0, 10) var hit_stop_frames := 3
 @export var shake := 2.0
 @export var impact_shake := 0.0 ## 0 değilse silah yere iner: toz kalkar, ekran bu kadar sarsılır
+
+
+func leaves_trail() -> bool:
+	return (slash_arc or slash_thrust) and projectile == null

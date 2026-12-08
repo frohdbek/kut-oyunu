@@ -40,6 +40,8 @@ shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("visual")
+dissolve_color = Color(0.8, 0.95, 0.35, 1)
+softness = 0.6
 random_phase = true
 telegraph_tint = Color(1.5, 1.35, 0.9, 1)
 

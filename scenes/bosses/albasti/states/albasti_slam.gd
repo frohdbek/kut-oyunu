@@ -11,6 +11,8 @@ const AIR_POSES: Dictionary[Step, StringName] = {
 	Step.DROP: &"Slam_drop",
 }
 
+@export var landing_squash := 0.2
+
 var _step := Step.CROUCH
 var _elapsed := 0.0
 
@@ -47,6 +49,7 @@ func physics_update(delta: float) -> void:
 				boss.velocity = Vector2.ZERO
 				boss.slam_marker.global_position = Vector2(boss.global_position.x, boss.floor_y())
 				boss.slam_marker.show()
+				boss.visual.warn(stats.slam_attack)
 		Step.HOVER:
 			boss.velocity = Vector2.ZERO
 			if _elapsed >= stats.slam_hover_time:
@@ -74,5 +77,7 @@ func _set_step(step: Step) -> void:
 func _play_landing() -> void:
 	GameFeel.shake(boss.boss_stats().slam_attack.shake)
 	AudioManager.play_at(&"albasti_slam", boss.global_position)
+	GameFeel.spawn_dust(boss.arena, boss.global_position, 2.0)
+	boss.visual.squash(landing_squash)
 	for side: int in [-1, 1]:
 		GameFeel.spawn_particles(boss.arena, boss.global_position, side, boss.visual.slash_color)

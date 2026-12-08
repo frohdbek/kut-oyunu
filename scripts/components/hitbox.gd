@@ -69,6 +69,15 @@ func is_windup_done() -> bool:
 	return phase != Phase.WINDUP or _elapsed >= attack.windup
 
 
+func windup_left() -> float:
+	return attack.windup - _elapsed
+
+
+## Bu saldırı birine değdi mi?
+func has_connected() -> bool:
+	return not _already_hit.is_empty()
+
+
 ## Geçerli fazın 0–1 arası ilerlemesi (görseller için).
 func progress() -> float:
 	var duration := 0.0

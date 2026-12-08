@@ -1,44 +1,61 @@
 class_name HitSpark
 extends Node2D
-## Vuruş anında çakan iz: darbe yönünde uzun bir kesik, çevresinde kısa ışınlar, ağır vuruşta halka.
+## Vuruş anında çakan iz ve kısa ışığı. Biçimi ImpactData'dan gelir, çizimi hit_spark.gdshader yapar.
+## Hit-stop sırasında da sönmeye devam eder.
 
-@export var duration := 0.15
-@export var lengths: Array[float] = [13.0, 20.0, 28.0] ## AttackData.Force sırasıyla yarım uzunluk
+const SHADER := preload("res://scenes/objects/hit_spark.gdshader")
+const LIGHT := preload("res://assets/sprites/light.png")
 
+var impact: ImpactData
 var color := Color.WHITE
-var force := 0
 var direction := 1
+var has_light := true
 
 var _left := 0.0
-var _tilt := 0.0
+var _light: PointLight2D
+var _material := ShaderMaterial.new()
 
 
 func _ready() -> void:
-	_left = duration
-	_tilt = randf_range(-0.45, 0.25) * direction
+	_left = impact.duration
+	_material.shader = SHADER
+	material = _material
+	var tilt := randf_range(-0.5, 0.2)
+	_material.set_shader_parameter(&"along", Vector2(cos(tilt) * direction, sin(tilt)))
+	_material.set_shader_parameter(&"reach", impact.reach)
+	_material.set_shader_parameter(&"width", impact.width)
+	_material.set_shader_parameter(&"cross_arm", impact.cross_arm)
+	_material.set_shader_parameter(&"rays", float(impact.rays))
+	_material.set_shader_parameter(&"ring", impact.ring)
+	_material.set_shader_parameter(&"seed", randf() * 100.0)
+	_material.set_shader_parameter(&"color", color)
+	if has_light and impact.light_energy > 0.0:
+		_add_light()
 
 
 func _process(delta: float) -> void:
 	_left -= delta
 	if _left <= 0.0:
 		queue_free()
-	queue_redraw()
+		return
+	var life := _left / impact.duration
+	_material.set_shader_parameter(&"life", life)
+	if _light != null:
+		_light.energy = impact.light_energy * life * life
 
 
 func _draw() -> void:
-	var life := clampf(_left / duration, 0.0, 1.0)
-	var reach := lengths[force] * (1.35 - life * 0.35)
-	var along := Vector2(direction, 0).rotated(_tilt)
-	_blade(along, reach, 3.0 * life + force)
-	_blade(along.orthogonal(), reach * 0.45, 2.0 * life + force * 0.5)
-	for i in 3 + force * 2:
-		var ray := along.rotated((i - 1.0 - force) * 0.42)
-		draw_line((ray * reach * (1.0 - life) * 0.9).round(), (ray * reach * (1.2 - life * 0.5)).round(), Color(color, life), 1.0)
-	if force > 0:
-		draw_arc(Vector2.ZERO, reach * (1.1 - life * 0.8), 0.0, TAU, 20, Color(color, life * 0.7), 1.0)
+	var half := Vector2.ONE * ceilf(impact.reach * maxf(1.6, impact.ring * 1.2) + 2.0)
+	draw_rect(Rect2(-half, half * 2.0), Color.WHITE)
 
 
-func _blade(along: Vector2, reach: float, width: float) -> void:
-	var side := along.orthogonal() * width * 0.5
-	if width > 0.5:
-		draw_colored_polygon([along * reach, side, -along * reach * 0.7, -side], Color(color.lightened(0.6), 0.95))
+func _add_light() -> void:
+	_light = PointLight2D.new()
+	_light.texture = LIGHT
+	_light.texture_scale = impact.light_scale
+	_light.color = color.lerp(Color(1.0, 0.92, 0.8), 0.6)
+	_light.energy = impact.light_energy
+	_light.height = 18.0
+	_light.range_z_min = FlickerLight.LIT_FROM
+	_light.range_z_max = FlickerLight.LIT_TO
+	add_child(_light)

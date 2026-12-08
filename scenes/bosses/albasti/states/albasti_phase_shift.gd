@@ -16,20 +16,20 @@ func enter() -> void:
 func exit() -> void:
 	boss.is_intangible = false
 	boss.is_casting = false
-	boss.visual.tint.a = 1.0
+	boss.visual.dissolve = 0.0
 
 
 func physics_update(delta: float) -> void:
 	var half := boss.boss_stats().phase_shift_time * 0.5
 	_elapsed += delta
 	boss.velocity = Vector2.ZERO
-	boss.visual.tint.a = clampf(absf(_elapsed - half) / half, 0.0, 1.0)
+	boss.visual.dissolve = 1.0 - clampf(absf(_elapsed - half) / half, 0.0, 1.0)
 	if not _moved and _elapsed >= half:
 		_moved = true
 		boss.global_position = Vector2(boss.arena.center_x(), boss.floor_y())
 		boss.arena.set_darkness(true)
 		boss.arena.set_rage(true)
 		AudioManager.play_at(&"albasti_scream", boss.global_position)
-		GameFeel.shake(5.0)
+		GameFeel.moment(5.0)
 	if _elapsed >= half * 2.0:
 		machine.transition_to(&"Summon" if boss.can_summon() else &"Chase")

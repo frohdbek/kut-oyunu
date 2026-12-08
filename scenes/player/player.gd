@@ -41,6 +41,7 @@ var _ambient := Color.WHITE
 var _in_spirit_sight := false
 var _coyote_left := 0.0
 var _air_attack_used := false
+var _fall_speed := 0.0 ## Son havada kalışın düşme hızı; inişin ağırlığı
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
 var _parry_left := 0.0
@@ -72,8 +73,10 @@ func _ready() -> void:
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
 	state_machine.state_changed.connect(_play_state_sound)
+	state_machine.state_changed.connect(_react_to_state)
 	visual.sprite.frame_changed.connect(_play_step)
 	state_machine.start()
+	_show_weapon()
 	for owned in owned_weapons():
 		if owned.id == GameManager.weapon_id:
 			equip(owned)
@@ -92,6 +95,7 @@ func _physics_process(delta: float) -> void:
 	if GameFeel.is_frozen():
 		return
 	_update_timers(delta)
+	_fall_speed = maxf(velocity.y, 0.0) if not is_on_floor() else _fall_speed
 	state_machine.physics_update(delta)
 	_try_switch_weapon()
 	move_and_slide()
@@ -235,7 +239,7 @@ func owned_weapons() -> Array[WeaponData]:
 func equip(new_weapon: WeaponData) -> void:
 	weapon = new_weapon
 	GameManager.weapon_id = weapon.id
-	visual.set_frames(weapon.frames)
+	_show_weapon()
 	weapon_changed.emit(weapon)
 
 
@@ -303,7 +307,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0))
 	if is_empty_body:
 		tin.drain(stats.body_hit_tin)
-	visual.flash()
+	visual.take_hit(hit)
 	AudioManager.play_at(&"hurt", global_position)
 	velocity.x = hit.direction * hit.attack.knockback
 	_hurt_protection_left = stats.hurt_protection
@@ -341,6 +345,12 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 				tin.gain(stats.tin_per_hit)
 
 
+func _show_weapon() -> void:
+	visual.set_frames(weapon.frames)
+	visual.slash_color = weapon.slash_color
+	visual.slash_thickness = weapon.slash_thickness
+
+
 ## Silah yalnızca boştayken değişir; saldırı sırasında basılan tuş kısa süre bekler.
 func _try_switch_weapon() -> void:
 	if not can_interact() or not consume(&"switch_weapon"):
@@ -362,6 +372,31 @@ func _play_state_sound(state: StringName) -> void:
 	var landed := _last_state == &"Fall" and is_on_floor()
 	_last_state = state
 	AudioManager.play_at(&"land" if landed else STATE_SOUNDS.get(state, &""), global_position)
+
+
+## Ağırlık hissi: kalkışta ve duruşta toz, zıplarken uzayıp inerken ezilme.
+func _react_to_state(state: StringName) -> void:
+	var was_airborne := _fall_speed > 0.0
+	if is_on_floor() and was_airborne and state not in [&"Jump", &"Fall"]:
+		var weight := clampf(_fall_speed / stats.max_fall_speed, 0.0, 1.0)
+		visual.squash(stats.land_squash * weight)
+		GameFeel.spawn_dust(get_parent(), global_position, 0.5 + weight)
+	_fall_speed = 0.0
+	match state:
+		&"Jump":
+			visual.squash(-stats.jump_stretch)
+			GameFeel.puff(get_parent(), global_position, -facing, 4, 0.7)
+		&"Roll":
+			visual.squash(stats.land_squash * 0.5)
+			GameFeel.puff(get_parent(), global_position, -facing, 8, 1.2)
+		&"Sprint":
+			GameFeel.puff(get_parent(), global_position, -facing, 6, 1.1)
+		&"Run":
+			if absf(velocity.x) < stats.move_speed * 0.4 and is_on_floor():
+				GameFeel.puff(get_parent(), global_position, -facing, 3, 0.7)
+		&"Idle":
+			if absf(velocity.x) > stats.move_speed * 0.6 and is_on_floor():
+				GameFeel.puff(get_parent(), global_position, signi(int(velocity.x)), 4, 0.8)
 
 
 ## Koşu döngüsünde ayaklar ilk karede ve tam ortada yere basar.

@@ -21,6 +21,8 @@ extends Resource
 @export_range(0.0, 1.0) var jump_cut_multiplier := 0.45 ## Tuş erken bırakılınca kalan hız oranı
 @export var coyote_time := 0.08 ## Kenardan düştükten sonra zıplama payı, sn
 @export var input_buffer_time := 0.12 ## Erken basılan tuşun geçerli kaldığı süre, sn
+@export var jump_stretch := 0.13 ## Zıplarken uzama oranı
+@export var land_squash := 0.24 ## En hızlı inişte yassılma oranı
 
 @export_group("Takla")
 @export var roll_speed := 165.0

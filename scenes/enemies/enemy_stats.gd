@@ -8,6 +8,8 @@ extends Resource
 @export var poise_reset_time := 2.5 ## Vurulmadan geçen bu süre sonunda duruş yenilenir, sn
 @export var guards_front := false ## Önden gelen vuruşları kalkanla karşılar
 
+@export var blood_color := Color(0.72, 0.1, 0.12) ## Vurulunca sıçrayan
+
 @export_group("Hareket")
 @export var move_speed := 38.0
 @export var turn_delay := 0.0 ## Arkasına geçen hedefe dönmeden önceki gecikme, sn
@@ -46,4 +48,4 @@ extends Resource
 @export var stun_duration := 1.6 ## Parry sonrası sersemleme, sn
 @export var guard_break_stun := 1.1 ## Kalkanı yarılınca sersemleme, sn
 @export var can_be_ripped := true ## Oyuncunun ruhu kutunu koparabilir mi?
-@export var death_duration := 0.6
+@export var death_duration := 0.75 ## Düşüp dağılması, sn

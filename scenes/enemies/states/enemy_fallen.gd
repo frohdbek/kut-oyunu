@@ -5,6 +5,9 @@ extends EnemyState
 @export var rise_time := 0.35
 @export var min_air_time := 0.08 ## İlk karelerde eski zemin bilgisi yere çarptı sanılmasın
 
+@export var land_shake := 1.2
+@export var land_squash := 0.2
+
 var _time := 0.0
 var _left := 0.0
 var _has_landed := false
@@ -39,4 +42,6 @@ func _land() -> void:
 	_has_landed = true
 	_left = lie_time
 	AudioManager.play_at(&"body_fall", enemy.global_position)
-	GameFeel.spawn_dust(enemy.get_parent(), enemy.global_position)
+	GameFeel.spawn_dust(enemy.get_parent(), enemy.global_position, 1.3)
+	GameFeel.shake(land_shake)
+	enemy.visual.squash(land_squash)
