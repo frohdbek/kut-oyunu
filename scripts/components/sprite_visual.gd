@@ -5,6 +5,7 @@ extends CharacterVisual
 ## - Saldırı: AttackData.animation + "_windup", "_active", "_recovery". Kare, fazın ilerlemesinden
 ##   seçilir; saldırı süreleri değişince animasyon kendiliğinden uyar.
 
+const SHADER := preload("res://scripts/components/character.gdshader")
 const MOVE_THRESHOLD := 5.0
 const PHASE_SUFFIXES: Dictionary[Hitbox.Phase, String] = {
 	Hitbox.Phase.WINDUP: "_windup",
@@ -22,12 +23,25 @@ var _state := &""
 var _is_attacking := false
 var _forward_speed := 0.0
 
+var _paint := ShaderMaterial.new()
+
 @onready var sprite: AnimatedSprite2D = $Sprite
+
+
+func _ready() -> void:
+	super()
+	_paint.shader = SHADER
+	_paint.set_shader_parameter(&"dissolve_color", dissolve_color)
+	sprite.material = _paint
 
 
 func _process(delta: float) -> void:
 	super(delta)
 	sprite.speed_scale = 0.0 if GameFeel.is_frozen() else 1.0
+	# Ayak noktası sprite'ın başlangıcıdır; ezilen ve eğilen gövde yerden kopmaz.
+	sprite.scale = Vector2(1.0 + _squash, 1.0 - _squash)
+	sprite.skew = _lean
+	_update_paint()
 
 
 func play(animation: StringName) -> void:
@@ -63,7 +77,22 @@ func show_attack(hitbox: Hitbox) -> void:
 	var count := sprite.sprite_frames.get_frame_count(animation)
 	sprite.pause()
 	sprite.animation = animation
-	sprite.frame = mini(int(hitbox.progress() * count), count - 1)
+	var progress := hitbox.progress()
+	# İsabet eden silah hit-stop'ta hedefin içinden geçmiş durur, havada asılı kalmaz.
+	if hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.has_connected():
+		progress = 1.0
+	sprite.frame = mini(int(progress * count), count - 1)
+
+
+func _update_paint() -> void:
+	var flash_color := flash_paint()
+	var edge := edge_paint()
+	_paint.set_shader_parameter(&"body", body_paint())
+	_paint.set_shader_parameter(&"flash", flash_color)
+	_paint.set_shader_parameter(&"edge", edge)
+	_paint.set_shader_parameter(&"dissolve", dissolve)
+	if flash_color.a > 0.0 or edge.a > 0.0 or dissolve > 0.0:
+		_paint.set_shader_parameter(&"gain", GameFeel.ambient_gain())
 
 
 func _play_state(restart := false) -> void:

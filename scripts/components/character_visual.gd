@@ -1,42 +1,69 @@
 class_name CharacterVisual
 extends Node2D
-## Karakter görsellerinin ortak tabanı: yön, renk, vurulma parlaması ve vuruş hilali.
-## Karakterin kendisini türeyen sınıf çizer (SpriteVisual).
-
-const SLASH_STEPS := 10
-const SLASH_ANGLE := 1.45
+## Karakter görsellerinin ortak tabanı: yön, durum rengi, vurulma tepkisi, silah izi ve saldırı uyarısı.
+## Burada yalnızca değerler hesaplanır; karakterin kendisini türeyen sınıf çizer (SpriteVisual).
 
 @export var slash_color := Color(0.87, 0.83, 0.73, 0.75)
-@export_range(1, 4) var slash_marks := 1 ## Hilal sayısı; pençede birden çok ince iz
+@export_range(0.05, 0.9) var slash_thickness := 0.42 ## İzin en kalın yeri, boyuna oranla
+@export_range(1, 4) var slash_marks := 1 ## İz sayısı; pençede birden çok ince iz
+@export var slash_fade_time := 0.12 ## Vuruş bitince kuyruğun ucuna yetişme süresi, sn
+
+@export_group("Renk")
 @export var telegraph_tint := Color.WHITE ## Saldırı hazırlığında karaktere binen renk
 @export var stunned_tint := Color(1.9, 1.6, 0.8)
 @export var ripped_tint := Color(0.75, 1.05, 1.6) ## Kutu koparılmış düşman
-@export var slash_fade_time := 0.1 ## Vuruş bitince hilalin sönme süresi, sn
+@export var danger_color := Color(1.0, 0.1, 0.07) ## Parry edilemeyen saldırıya hazırlanırken çevre çizgisi
+@export var dissolve_color := Color(1.0, 0.42, 0.18) ## Dağılırken yanan kenar
+
+@export_group("Tepki")
 @export var jolt_distances: Array[float] = [2.0, 4.0, 5.0] ## Vurulunca itilme, AttackData.Force sırasıyla, px
 @export var jolt_recovery := 28.0 ## İtilmenin saniyede toparlanan miktarı, px
 @export var flash_time := 0.1
+@export_range(0.0, 1.5) var softness := 1.0 ## Ezilme ve eğilme oranı; devlerde küçük
+@export var squash_hits: Array[float] = [0.07, 0.12, 0.17] ## Darbeyle yassılma, Force sırasıyla
+@export var lean_hits: Array[float] = [0.1, 0.16, 0.21] ## Darbe yönüne eğilme, radyan
+@export var spring := 420.0 ## Ezilen gövdenin toparlanma sertliği
+@export var spring_damping := 22.0
+
+@export_group("Uyarı")
+@export var glint_lead := 0.22 ## Parıltı vuruştan bu kadar önce çakar, sn
+@export var danger_lead := 0.36 ## Parry edilemeyende
+@export var glint_scale := 1.0
 
 var tint := Color.WHITE
 var visibility := 1.0 ## Karanlık arenada ışık dışında kalan karakter görünmez olur
+var dissolve := 0.0 ## 0 bütün, 1 tamamen dağılmış
+
+var trail := HitTrail.new()
+var glint := HitGlint.new()
 
 var _flash_left := 0.0
+var _flash_total := 1.0
+var _flash_end := Color.WHITE
 var _telegraph := 0.0
-var _slash: AttackData
-var _slash_sweep := 0.0 ## Hilalin çizilen oranı
-var _slash_left := 0.0
+var _is_danger := false
+var _warned: AttackData ## Bu hazırlıkta parıltısı çakan saldırı
+var _pulse := 0.0
+var _pulse_color := Color.WHITE
 var _jolt := 0.0
+var _squash := 0.0 ## Artı: yassı ve geniş, eksi: uzun ve ince
+var _squash_speed := 0.0
+var _lean := 0.0
+var _lean_speed := 0.0
+
+
+func _ready() -> void:
+	trail.fade_time = slash_fade_time
+	add_child(trail)
+	add_child(glint)
 
 
 func _process(delta: float) -> void:
 	_update_jolt(delta)
-	_fade_slash(delta)
+	_update_spring(delta)
 	_flash_left -= delta
-	if _flash_left > 0.0:
-		# Vurulan düşman karanlıkta bile bir an belirir.
-		modulate = Color(4, 4, 4, tint.a * maxf(visibility, 0.6))
-	else:
-		modulate = tint * Color.WHITE.lerp(telegraph_tint, _telegraph)
-		modulate.a *= visibility
+	_pulse = move_toward(_pulse, 0.0, delta * 2.5)
+	trail.modulate.a = visibility
 
 
 ## Durum değişince çağrılır; animasyon adı durumun adıdır.
@@ -53,66 +80,95 @@ func set_motion(_forward_speed: float) -> void:
 	pass
 
 
-func flash() -> void:
-	_flash_left = flash_time
+## Karakter düz beyaz silüete döner, `end` renginde söner.
+func flash(duration := flash_time, end := Color.WHITE) -> void:
+	_flash_left = duration
+	_flash_total = duration
+	_flash_end = end
+
+
+## Vurulan gövdenin bütün tepkisi: parlama, itilme, ezilme ve eğilme.
+func take_hit(hit: HitInfo) -> void:
+	var impact := GameFeel.impact_for(hit, Hurtbox.Result.HIT)
+	flash(impact.flash_time, hit.blood.darkened(0.8 if hit.is_kill else 0.45))
+	jolt(hit.direction, hit.attack.force)
 
 
 ## Vurulan gövde darbe yönünde itilir, hit-stop sürerken titrer.
 func jolt(direction: int, force: int) -> void:
 	_jolt = direction * jolt_distances[force]
+	_squash = squash_hits[force] * softness
+	_lean = direction * signf(scale.x) * lean_hits[force] * softness
+	_squash_speed = 0.0
+	_lean_speed = 0.0
+
+
+## Artı değer ezer (iniş), eksi değer uzatır (zıplama, atılma).
+func squash(amount: float) -> void:
+	_squash = amount * softness
+	_squash_speed = 0.0
+
+
+## Çevresi bir an verilen renkte parlar.
+func pulse(color: Color, strength := 1.0) -> void:
+	_pulse = strength
+	_pulse_color = color
 
 
 func show_attack(hitbox: Hitbox) -> void:
-	_telegraph = hitbox.progress() if hitbox.phase == Hitbox.Phase.WINDUP else 0.0
-	if hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.attack.slash_arc and hitbox.attack.projectile == null:
-		_slash = hitbox.attack
-		# Hilal vuruşun ilk yarısında tamamlanır ki kılıç hızlı görünsün.
-		_slash_sweep = minf(0.35 + hitbox.progress() * 1.6, 1.0)
-		_slash_left = slash_fade_time
-		queue_redraw()
+	var is_winding_up := hitbox.phase == Hitbox.Phase.WINDUP
+	_telegraph = hitbox.progress() if is_winding_up else 0.0
+	_is_danger = is_winding_up and not hitbox.attack.can_be_parried
+	if not is_winding_up:
+		_warned = null
+	elif _warned != hitbox.attack and hitbox.windup_left() <= (danger_lead if _is_danger else glint_lead):
+		warn(hitbox.attack)
+	if hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.attack.leaves_trail():
+		# İsabet anında iz tamamlanır; hit-stop, silahın vardığı yerde durur.
+		trail.follow(hitbox.attack, 1.0 if hitbox.has_connected() else hitbox.progress(),
+				slash_color, slash_thickness, slash_marks)
 
 
-func _draw() -> void:
-	if _slash == null:
-		return
-	# Vuruş alanını kaplayan hilal; birden çok iz iç içe ve ince çizilir.
-	var outer := Vector2(_slash.offset.x + _slash.size.x * 0.5, _slash.size.y * 0.5)
-	var thickness := Vector2(0.65, 0.9) if slash_marks == 1 else Vector2(0.91, 0.96)
-	for mark in slash_marks:
-		_draw_crescent(Vector2(0, _slash.offset.y), outer * (1.0 - mark * 0.2), thickness)
+## Vuruştan hemen önceki parıltı. Yeri AttackData.glint_offset; sıfırsa yoktur.
+func warn(attack: AttackData) -> void:
+	_warned = attack
+	if attack.glint_offset != Vector2.ZERO:
+		glint.position = attack.glint_offset
+		glint.play(not attack.can_be_parried, glint_scale)
+
+
+## Silüet parlamasının rengi ve oranı: önce düz beyaz, sonra kan renginde sönen.
+func flash_paint() -> Color:
+	var left := clampf(_flash_left / _flash_total, 0.0, 1.0)
+	return Color(Color.WHITE if left > 0.5 else _flash_end, minf(left * 1.9, 1.0))
+
+
+func edge_paint() -> Color:
+	if _is_danger:
+		return Color(danger_color, 0.15 + 0.7 * _telegraph)
+	return Color(_pulse_color, minf(_pulse, 1.0))
+
+
+func body_paint() -> Color:
+	var color := tint * Color.WHITE.lerp(telegraph_tint, _telegraph)
+	# Vurulan düşman karanlıkta bile bir an belirir.
+	color.a = tint.a * (maxf(visibility, 0.6) if _flash_left > 0.0 else visibility)
+	return color
 
 
 func _update_jolt(delta: float) -> void:
-	if GameFeel.is_frozen():
+	if GameFeel.is_stopped():
 		_jolt = -_jolt
-	else:
+	elif not GameFeel.is_frozen():
 		_jolt = move_toward(_jolt, 0.0, jolt_recovery * delta)
 	position.x = roundf(_jolt)
 
 
-func _fade_slash(delta: float) -> void:
-	if _slash == null or GameFeel.is_frozen():
+func _update_spring(delta: float) -> void:
+	if GameFeel.is_frozen():
 		return
-	_slash_left -= delta
-	if _slash_left <= 0.0:
-		_slash = null
-	queue_redraw()
-
-
-func _draw_crescent(center: Vector2, outer: Vector2, thickness: Vector2) -> void:
-	var points := PackedVector2Array()
-	var edge := PackedVector2Array()
-	for i in SLASH_STEPS + 1:
-		edge.append(center + _slash_direction(i) * outer)
-	points.append_array(edge)
-	# Kuyruk ince, uç kalın.
-	for i in range(SLASH_STEPS - 1, 0, -1):
-		points.append(center + _slash_direction(i) * outer * Vector2.ONE.lerp(thickness, float(i) / SLASH_STEPS))
-	var alpha := clampf(_slash_left / slash_fade_time, 0.0, 1.0)
-	draw_colored_polygon(points, Color(slash_color, slash_color.a * alpha))
-	draw_polyline(edge, Color(slash_color.lightened(0.6), alpha), 1.0)
-
-
-func _slash_direction(step: int) -> Vector2:
-	var angle := lerpf(-SLASH_ANGLE, SLASH_ANGLE, float(step) / SLASH_STEPS * _slash_sweep)
-	return Vector2.from_angle(-angle if _slash.slash_reverse else angle)
+	var step := minf(delta, 1.0 / 60.0)
+	_squash_speed += (-spring * _squash - spring_damping * _squash_speed) * step
+	_squash += _squash_speed * step
+	_lean_speed += (-spring * 0.6 * _lean - spring_damping * _lean_speed) * step
+	_lean += _lean_speed * step

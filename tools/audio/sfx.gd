@@ -9,7 +9,8 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 const PEAKS := {
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	bow = -10.0, bow_draw = -15.0,
-	hit = -6.0, hit_heavy = -4.0, hit_axe = -4.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block = -7.0, parry = -5.0, guard_break = -5.0,
+	hit_1 = -6.0, hit_2 = -6.0, hit_3 = -6.0, hit_heavy_1 = -4.0, hit_heavy_2 = -4.0, hit_axe_1 = -4.0, hit_axe_2 = -4.0,
+	critical = -6.0, kill = -8.0, boss_kill = -3.0, heartbeat = -19.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block_1 = -7.0, block_2 = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
 	step_stone_1 = -21.0, step_stone_2 = -21.0, step_stone_3 = -21.0,
 	jump = -19.0, land = -14.0, roll = -15.0, drink = -13.0, hurt = -9.0, charge = -16.0, player_death = -5.0,
@@ -75,14 +76,22 @@ func execute() -> Synth:
 	return s
 
 
-## Etli, tok bir yarma sesi; ardından kısa demir tınısı.
-func hit_axe() -> Synth:
-	var s := Synth.new(0.55)
-	s.tone(0.0, 0.45, 140.0, 38.0, 1.4, 0.001, 0.12)
-	s.noise(0.0, 0.14, 2600.0, 300.0, 0.8, 1.5, 0.001, 0.03)
-	s.noise(0.03, 0.3, 380.0, 160.0, 1.2, 1.0, 0.008, 0.09)
-	s.tone(0.0, 0.3, 410.0, 400.0, 0.18, 0.001, 0.09, METAL)
-	s.squash(1.7)
+func hit_axe_1() -> Synth: return _chop(31, 1.0)
+func hit_axe_2() -> Synth: return _chop(32, 0.9)
+
+
+## Etli, tok bir yarma sesi; çatırdayan kemik, ardından kısa demir tınısı.
+func _chop(random_seed: int, pitch: float) -> Synth:
+	var s := Synth.new(0.7, false, random_seed)
+	s.noise(0.0, 0.04, 3600.0 * pitch, 1500.0, 0.8, 1.5, 0.0006, 0.009)
+	s.tone(0.0, 0.35, 150.0 * pitch, 48.0, 1.4, 0.001, 0.09)
+	s.tone(0.004, 0.6, 78.0, 33.0, 1.6, 0.002, 0.16)
+	s.noise(0.004, 0.16, 2300.0 * pitch, 300.0, 0.8, 1.2, 0.001, 0.03)
+	for i in 3:
+		s.noise(0.028 + i * 0.026 * s.rng.randf_range(0.8, 1.2), 0.04, 2600.0 * pitch - i * 500.0, 900.0, 2.6, 0.8 - i * 0.2, 0.001, 0.01)
+	s.noise(0.05, 0.4, 380.0, 160.0, 1.3, 0.9, 0.012, 0.1)
+	s.tone(0.0, 0.35, 410.0 * pitch, 400.0, 0.16, 0.001, 0.1, METAL)
+	s.squash(1.8)
 	return s
 
 
@@ -134,38 +143,118 @@ func bow_draw() -> Synth:
 	return s
 
 
-func hit() -> Synth:
-	var s := Synth.new(0.28)
-	s.tone(0.0, 0.2, 190.0, 65.0, 1.0, 0.001, 0.05)
-	s.noise(0.0, 0.16, 1700.0, 500.0, 0.8, 1.3, 0.001, 0.03)
-	s.noise(0.015, 0.2, 600.0, 300.0, 1.5, 0.6, 0.01, 0.05)
+# Vuruşlar dört kattan kurulur: deriyi yaran tıkırtı, gövdenin tok sesi, göğüste duyulan alçak darbe ve kuyruk.
+# Ağırlık arttıkça alçak darbe derinleşir, kuyruk uzar.
+
+func hit_1() -> Synth: return _cut(11, 1.0)
+func hit_2() -> Synth: return _cut(12, 0.9)
+func hit_3() -> Synth: return _cut(13, 1.12)
+
+
+func _cut(random_seed: int, pitch: float) -> Synth:
+	var s := Synth.new(0.3, false, random_seed)
+	s.noise(0.0, 0.03, 5200.0 * pitch, 2600.0, 0.8, 1.1, 0.0006, 0.005)
+	s.tone(0.0, 0.18, 230.0 * pitch, 85.0, 0.9, 0.001, 0.04)
+	s.tone(0.004, 0.2, 105.0, 52.0, 0.8, 0.002, 0.055)
+	s.noise(0.006, 0.12, 1500.0 * pitch, 480.0, 1.0, 0.9, 0.002, 0.026)
+	s.noise(0.03, 0.2, 720.0 * pitch, 300.0, 2.2, 0.45, 0.012, 0.05)
+	s.squash(1.3)
 	return s
 
 
-func hit_heavy() -> Synth:
-	var s := Synth.new(0.45)
-	s.tone(0.0, 0.4, 170.0, 45.0, 1.3, 0.001, 0.1)
-	s.noise(0.0, 0.2, 1500.0, 350.0, 0.7, 1.4, 0.001, 0.04)
-	s.noise(0.02, 0.3, 450.0, 200.0, 1.2, 0.9, 0.01, 0.08)
-	s.squash(1.6)
+func hit_heavy_1() -> Synth: return _gash(21, 1.0)
+func hit_heavy_2() -> Synth: return _gash(22, 0.88)
+
+
+## Derin yarık: iki aşamalı yırtılma ve kılıcın kısa tınısı.
+func _gash(random_seed: int, pitch: float) -> Synth:
+	var s := Synth.new(0.62, false, random_seed)
+	s.noise(0.0, 0.035, 4600.0 * pitch, 2000.0, 0.8, 1.3, 0.0006, 0.007)
+	s.tone(0.0, 0.3, 190.0 * pitch, 60.0, 1.1, 0.001, 0.07)
+	s.tone(0.003, 0.5, 92.0, 37.0, 1.4, 0.002, 0.13)
+	s.noise(0.004, 0.2, 1400.0 * pitch, 340.0, 0.8, 1.1, 0.002, 0.04)
+	for i in 4:
+		s.noise(0.035 + i * 0.022 * s.rng.randf_range(0.8, 1.2), 0.05, 1900.0 * pitch - i * 280.0, 600.0, 1.8, 0.55 - i * 0.1, 0.002, 0.014)
+	s.noise(0.06, 0.4, 420.0, 190.0, 1.6, 0.6, 0.02, 0.1)
+	s.tone(0.0, 0.5, 1240.0 * pitch, 1225.0, 0.07, 0.001, 0.12, METAL)
+	s.squash(1.7)
 	return s
 
 
-func block() -> Synth:
-	var s := Synth.new(0.4)
-	s.tone(0.0, 0.35, 520.0, 500.0, 0.5, 0.001, 0.06, METAL)
-	s.tone(0.0, 0.2, 180.0, 110.0, 1.0, 0.001, 0.05)
-	s.noise(0.0, 0.06, 2200.0, 900.0, 0.8, 1.0, 0.001, 0.015)
+## Kritik vuruşun üstüne binen kat: kopan kopuz teli, göğse inen davul ve uzayan yankı.
+func critical() -> Synth:
+	var s := Synth.new(1.0)
+	s.noise(0.0, 0.03, 6500.0, 3000.0, 0.8, 0.8, 0.0006, 0.006)
+	s.drum(0.0, 1.0, 46.0, 0.24)
+	s.pluck(0.008, 110.0, 0.6, 0.8, 0.95, 0.99)
+	s.pluck(0.02, 146.8, 0.35, 0.8, 0.95, 0.988)
+	s.noise(0.02, 0.4, 2600.0, 500.0, 1.6, 0.35, 0.004, 0.09)
+	s.reverb(0.35, 0.9)
 	return s
 
 
+## Öldüren vuruş: çatlayan kemik ve bedenden kopan son soluk.
+func kill() -> Synth:
+	var s := Synth.new(0.95)
+	for i in 5:
+		s.noise(0.004 + i * 0.017 * s.rng.randf_range(0.7, 1.3), 0.03, 3400.0 - i * 420.0, 1300.0, 2.4, 0.9 - i * 0.13, 0.0008, 0.007)
+	s.drum(0.0, 0.9, 50.0, 0.17)
+	s.voice(0.05, 0.75, [130.0, 92.0, 58.0], [[[700.0, 420.0, 260.0], 4.0, 0.7], [[1500.0, 900.0], 5.0, 0.3]], 0.5, 0.05, 0.5, 0.2, 1.4)
+	s.noise(0.06, 0.8, 1700.0, 380.0, 1.3, 0.3, 0.06, 0.22)
+	s.reverb(0.3, 0.9)
+	return s
+
+
+## Boss'u bitiren vuruş: yarılan gök, peş peşe çöken davul ve sönen hömey.
+func boss_kill() -> Synth:
+	var s := Synth.new(3.4)
+	s.noise(0.0, 0.05, 6000.0, 2200.0, 0.8, 1.2, 0.0006, 0.01)
+	s.noise(0.003, 0.7, 1600.0, 180.0, 0.8, 1.0, 0.003, 0.14)
+	s.drum(0.0, 1.5, 38.0, 0.55)
+	s.drum(0.34, 0.7, 44.0, 0.4)
+	s.drum(0.78, 0.4, 40.0, 0.45)
+	s.tone(0.0, 1.8, 880.0, 868.0, 0.16, 0.001, 0.5, METAL)
+	s.pluck(0.01, 73.4, 0.8, 2.2, 0.9, 0.996)
+	s.voice(0.25, 2.9, [98.0, 82.0, 61.0, 49.0], [[[480.0, 300.0], 5.0, 0.8], [[1470.0, 980.0, 590.0], 14.0, 0.7]], 1.0, 0.3, 1.9, 0.02, 0.15)
+	s.reverb(0.5, 2.2)
+	return s
+
+
+## Canı azalan alp'in kalbi: güm-güm.
+func heartbeat() -> Synth:
+	var s := Synth.new(0.5)
+	s.tone(0.0, 0.2, 78.0, 46.0, 1.0, 0.008, 0.05)
+	s.tone(0.17, 0.26, 66.0, 40.0, 0.7, 0.01, 0.06)
+	s.noise(0.0, 0.06, 220.0, 120.0, 1.0, 0.18, 0.004, 0.02)
+	return s
+
+
+func block_1() -> Synth: return _clank(41, 1.0)
+func block_2() -> Synth: return _clank(42, 0.91)
+
+
+## Kalkan: demirin tınısı, altında tahtanın tok sesi.
+func _clank(random_seed: int, pitch: float) -> Synth:
+	var s := Synth.new(0.48, false, random_seed)
+	s.noise(0.0, 0.04, 3800.0, 1600.0, 0.8, 1.1, 0.0006, 0.008)
+	s.tone(0.0, 0.42, 540.0 * pitch, 520.0 * pitch, 0.45, 0.001, 0.08, METAL)
+	s.tone(0.0, 0.22, 210.0 * pitch, 120.0, 0.9, 0.001, 0.045)
+	s.tone(0.004, 0.28, 98.0, 58.0, 0.8, 0.002, 0.07)
+	s.noise(0.01, 0.1, 900.0, 500.0, 2.0, 0.4, 0.002, 0.025)
+	return s
+
+
+## Parry: çan gibi açılan çelik, altında tek bir derin vuruş. Öteki her sesten tiz ve uzundur.
 func parry() -> Synth:
-	var s := Synth.new(1.1)
-	s.tone(0.0, 1.0, 1180.0, 1170.0, 0.7, 0.001, 0.28, METAL)
-	s.tone(0.0, 0.9, 1766.0, 1760.0, 0.4, 0.001, 0.2)
-	s.tone(0.0, 0.2, 240.0, 90.0, 0.9, 0.001, 0.05)
-	s.noise(0.0, 0.05, 4500.0, 2500.0, 0.8, 1.0, 0.001, 0.012)
-	s.reverb(0.3, 0.8)
+	var s := Synth.new(1.5)
+	s.noise(0.0, 0.04, 7200.0, 3800.0, 0.8, 1.1, 0.0005, 0.007)
+	s.tone(0.0, 1.3, 1180.0, 1172.0, 0.6, 0.0008, 0.34, METAL)
+	s.tone(0.0, 1.2, 1770.0, 1762.0, 0.36, 0.0008, 0.26)
+	s.tone(0.002, 1.3, 2360.0, 2376.0, 0.2, 0.004, 0.3)
+	s.tone(0.0, 0.2, 260.0, 95.0, 0.9, 0.001, 0.05)
+	s.tone(0.003, 0.5, 88.0, 42.0, 1.1, 0.002, 0.13)
+	s.noise(0.02, 0.5, 5200.0, 7800.0, 3.0, 0.12, 0.05, 0.14)
+	s.reverb(0.34, 1.1)
 	return s
 
 

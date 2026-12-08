@@ -213,8 +213,11 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	var was_stunned := state_machine.current.name == &"Stunned"
 	health.take_damage(hit.damage * (hit.critical_multiplier if was_stunned else 1.0))
 	_show_health_bar(true)
-	visual.flash()
-	visual.jolt(hit.direction, hit.attack.force)
+	hit.blood = stats.blood_color
+	hit.is_critical = hit.is_critical or (was_stunned and hit.critical_multiplier > 1.0)
+	hit.is_kill = is_dead()
+	hit.is_boss_kill = is_dead() and self is Boss
+	visual.take_hit(hit)
 	if is_dead():
 		_throw(hit)
 		die()

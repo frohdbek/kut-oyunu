@@ -298,7 +298,7 @@ func animations() -> Dictionary:
 		Breathless = {fps = 5.0, loop = true, frames = _breathe(kneeling, 6, 1.0)},
 		Hurt = _once([struck, pose({hip = struck.hip + Vector2(-2, 1)}, struck)] + _tween(struck, ready, 3), 7.0),
 		Stunned = {fps = 5.0, loop = true, frames = _breathe(kneeling, 6, 1.0)},
-		Dead = _once([struck] + _tween(struck, kneeling, 2) + _tween(kneeling, fallen, 2) + [pose({dissolve = 0.15}, fallen), pose({dissolve = 0.5}, fallen), pose({dissolve = 0.85}, fallen)], 3.2),
+		Dead = _once([struck] + _tween(struck, kneeling, 2) + _tween(kneeling, fallen, 2) + [fallen, fallen, fallen], 3.2),
 	}
 
 

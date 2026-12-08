@@ -21,3 +21,5 @@ shake = 3.5
 windup_sound = &"golge_windup"
 swing_sound = &"swing_thrust"
 hit_sound = &"hit_heavy"
+glint_offset = Vector2(10, -25)
+slash_thrust = true

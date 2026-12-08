@@ -148,11 +148,11 @@ func rocking(base: Dictionary) -> Array:
 ## Ölüm: diz çöktüğü yerde öne yıkılırken toza dönüşür.
 func crumble(base: Dictionary) -> Array:
 	return [
-		pose({dissolve = 0.12, glow = 1.0}, base),
-		pose({lean = 34.0, dissolve = 0.32, glow = 1.0}, base),
-		pose({lean = 42.0, dissolve = 0.55, glow = 1.0}, base),
-		pose({lean = 48.0, dissolve = 0.78}, base),
-		pose({lean = 50.0, dissolve = 0.93}, base),
+		pose({glow = 1.0}, base),
+		pose({lean = 34.0, glow = 1.0}, base),
+		pose({lean = 42.0, glow = 1.0}, base),
+		pose({lean = 48.0}, base),
+		pose({lean = 50.0}, base),
 	]
 
 

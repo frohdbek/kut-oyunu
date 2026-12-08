@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ImpactData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/impact_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+reach = 15.0
+width = 3.0
+drops = 7
+light_energy = 0.5
+rumble = Vector2(0.25, 0)
+rumble_time = 0.08
+flash_time = 0.08

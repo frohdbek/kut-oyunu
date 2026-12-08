@@ -119,9 +119,11 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	var is_open := state() in [&"Breathless", &"Stunned"]
 	if not is_open:
 		hit.damage *= boss_stats().hide_ratio
+		hit.is_glancing = true
 	elif is_ripped:
 		# Diz çöktükten sonraki ilk vuruş kritiktir; bitirici vuruş da buna girer.
 		hit.damage *= hit.critical_multiplier
+		hit.is_critical = true
 		is_ripped = false
 	var result := super(hit)
 	if phase == 1 and not is_dead() and health.current <= health.max_health * boss_stats().phase_two_ratio:

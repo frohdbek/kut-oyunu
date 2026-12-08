@@ -18,6 +18,8 @@ const SILENT_DB := -60.0
 @export var repeat_gap := 3 ## Aynı ses bu kadar fizik karesi içinde yinelenmez
 @export var fade := 1.2
 @export var intensity_fade := 1.5
+@export var duck_attack := 600.0 ## Ağır darbede müziğin kısılma hızı, dB/sn
+@export var duck_release := 22.0 ## Geri açılma hızı, dB/sn
 @export var layer_db := 0.0 ## Öfke katmanının açıkken gürlüğü
 
 var settings_path := "user://settings.cfg"
@@ -32,6 +34,9 @@ var _music_player: AudioStreamPlayer
 var _ambience_player: AudioStreamPlayer
 var _layers: AudioStreamSynchronized
 var _intensity_tween: Tween
+var _duckers: Array[AudioEffectAmplify] = [] ## Müzik ve ortam; ayardaki gürlüğe dokunmadan kısar
+var _duck_db := 0.0
+var _duck_hold := 0.0
 
 
 func _ready() -> void:
@@ -47,9 +52,22 @@ func _ready() -> void:
 		voice.bus = SOUND
 		add_child(voice)
 		_flat.append(voice)
+	for bus: StringName in [MUSIC, AMBIENCE]:
+		var ducker := AudioEffectAmplify.new()
+		AudioServer.add_bus_effect(AudioServer.get_bus_index(bus), ducker)
+		_duckers.append(ducker)
 	load_settings()
 	get_tree().node_added.connect(_on_node_added)
 	get_viewport().gui_focus_changed.connect(_on_focus_changed)
+
+
+func _process(delta: float) -> void:
+	_duck_hold -= delta
+	if _duck_hold <= 0.0:
+		_duck_db = 0.0
+	for ducker in _duckers:
+		var speed := duck_attack if _duck_db < ducker.volume_db else duck_release
+		ducker.volume_db = move_toward(ducker.volume_db, _duck_db, speed * delta)
 
 
 ## Dünyadaki bir noktadan gelen ses.
@@ -113,6 +131,13 @@ func play_ambience(stream: AudioStream) -> void:
 	_ambience_player = _crossfade(_ambience_player, stream, AMBIENCE)
 
 
+## Ağır darbede müzik ve ortam bir an çekilir; darbe öne çıkar.
+func duck(db: float, hold: float) -> void:
+	if db < _duck_db or _duck_hold <= 0.0 and db < 0.0:
+		_duck_db = db
+		_duck_hold = hold
+
+
 ## Yeraltında dünya sesleri yankılanır.
 func set_echo(active: bool) -> void:
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index(WORLD), 0, active)
@@ -146,14 +171,19 @@ func load_settings() -> void:
 
 
 ## Çalınacak dosyayı seçer. Ses yoksa veya az önce çalındıysa null döner.
+## Sesi çalmadan önce diskten okur.
+func prepare(id: StringName) -> void:
+	if not id.is_empty() and not _streams.has(id):
+		_streams[id] = _load_variants(id)
+
+
 func _request(id: StringName) -> AudioStream:
 	if id.is_empty():
 		return null
 	var now := Engine.get_physics_frames()
 	if now - _last_played.get(id, -repeat_gap) < repeat_gap:
 		return null
-	if not _streams.has(id):
-		_streams[id] = _load_variants(id)
+	prepare(id)
 	if _streams[id].is_empty():
 		return null
 	_last_played[id] = now

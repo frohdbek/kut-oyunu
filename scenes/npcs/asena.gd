@@ -18,6 +18,8 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.material = ShaderMaterial.new()
+	sprite.material.shader = SpriteVisual.SHADER # Kenar ışığı
 
 
 func _process(_delta: float) -> void:

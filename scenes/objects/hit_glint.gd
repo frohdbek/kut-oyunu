@@ -1,0 +1,61 @@
+class_name HitGlint
+extends Node2D
+## Vuruştan hemen önce silahta veya gözde çakan uyarı. Kemik beyazı dört kollu yıldız parry edilir;
+## kızıl, halkalı ve daha uzun olanı edilmez: takla atılmalı.
+
+const SHADER := preload("res://scenes/objects/hit_spark.gdshader")
+
+@export var safe_color := Color(0.98, 0.84, 0.5)
+@export var danger_color := Color(1.0, 0.12, 0.08)
+@export var safe_time := 0.2
+@export var danger_time := 0.34
+@export var safe_reach := 8.0
+@export var danger_reach := 15.0
+
+var is_danger := false
+
+var _size := 1.0
+var _time := 0.0
+var _left := 0.0
+var _material := ShaderMaterial.new()
+
+
+func _ready() -> void:
+	z_index = 9
+	_material.shader = SHADER
+	material = _material
+	hide()
+
+
+func _process(delta: float) -> void:
+	if not visible or GameFeel.is_frozen():
+		return
+	_left -= delta
+	if _left <= 0.0:
+		hide()
+		return
+	# Açılıp kapanan parıltı: ortasında en parlak.
+	var peak := sin(PI * _left / _time)
+	_material.set_shader_parameter(&"reach", (danger_reach if is_danger else safe_reach) * (0.4 + 0.6 * peak) * _size)
+	_material.set_shader_parameter(&"width", 1.0 + 2.6 * peak * _size)
+
+
+func play(danger: bool, size := 1.0) -> void:
+	_size = size
+	is_danger = danger
+	_time = danger_time if danger else safe_time
+	_left = _time
+	_material.set_shader_parameter(&"life", 0.9)
+	_material.set_shader_parameter(&"along", Vector2.RIGHT)
+	_material.set_shader_parameter(&"cross_arm", 1.0)
+	_material.set_shader_parameter(&"ring", 1.5 if danger else 0.0)
+	_material.set_shader_parameter(&"rays", 0.0)
+	_material.set_shader_parameter(&"color", danger_color if danger else safe_color)
+	_material.set_shader_parameter(&"core", Color(1.0, 0.78, 0.68) if danger else Color(1.0, 0.99, 0.94))
+	show()
+	queue_redraw()
+
+
+func _draw() -> void:
+	var half := Vector2.ONE * (danger_reach * 2.0 * _size + 2.0)
+	draw_rect(Rect2(-half, half * 2.0), Color.WHITE)

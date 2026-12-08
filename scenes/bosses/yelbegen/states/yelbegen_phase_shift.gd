@@ -12,7 +12,8 @@ func enter() -> void:
 	boss.is_ripped = false
 	boss.shed_heads()
 	boss.release_moon()
-	GameFeel.shake(5.0)
+	GameFeel.moment(6.0)
+	GameFeel.spawn_dust(boss.arena, boss.global_position, 2.0)
 	AudioManager.play_at(&"yelbegen_kneel", boss.global_position)
 
 

@@ -14,14 +14,14 @@ func enter() -> void:
 
 func exit() -> void:
 	boss.is_intangible = false
-	boss.visual.tint.a = 1.0
+	boss.visual.dissolve = 0.0
 
 
 func physics_update(delta: float) -> void:
 	var fade := boss.boss_stats().teleport_fade
 	_elapsed += delta
 	boss.velocity.x = 0.0
-	boss.visual.tint.a = clampf(absf(_elapsed - fade) / fade, 0.0, 1.0)
+	boss.visual.dissolve = 1.0 - clampf(absf(_elapsed - fade) / fade, 0.0, 1.0)
 	if not _moved and _elapsed >= fade:
 		_moved = true
 		boss.teleport_behind_target()
