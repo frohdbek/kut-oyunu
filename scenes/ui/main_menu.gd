@@ -12,6 +12,7 @@ extends Node2D
 @onready var confirm_panel: Control = %ConfirmPanel
 @onready var confirm_button: Button = %ConfirmButton
 @onready var cancel_button: Button = %CancelButton
+@onready var atmosphere: Atmosphere = $Background/Atmosphere
 @onready var tree: SacredTree = $Scenery/SacredTree
 
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 	AudioManager.play_music(music)
 	AudioManager.play_ambience(ambience)
 	AudioManager.set_echo(false)
+	atmosphere.set_ground($Scenery/Ground/Tiles)
 	tree.set_active(true)
 	tree.asena.appear()
 	continue_button.pressed.connect(_continue_game)

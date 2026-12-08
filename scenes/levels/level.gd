@@ -3,6 +3,7 @@ extends Node2D
 ## Bölüm tabanı: kamera sınırları, ölüm ve diriliş, kutsal ağaçlar, yere düşen Kut, ortam sesi.
 
 const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
+const ATMOSPHERE := preload("res://scenes/levels/atmosphere/atmosphere.tscn")
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
@@ -29,6 +30,7 @@ var _has_travelled := false ## Bölüme başka bölgeden yürüyerek gelindi
 var _kut_pile: KutPile
 
 @onready var tiles: TileMapLayer = $Tiles
+@onready var atmosphere: Atmosphere = get_node_or_null(^"Background/Atmosphere")
 @onready var player: Player = $Player
 @onready var hud: HUD = $HUD
 @onready var rest_menu: RestMenu = $RestMenu
@@ -46,6 +48,11 @@ func _ready() -> void:
 	player.camera.limit_right = _bounds.end.x
 	player.camera.limit_bottom = _bounds.end.y
 	_make_moon()
+	if atmosphere == null: # Arka planı olmayan bölüm
+		atmosphere = ATMOSPHERE.instantiate()
+		add_child(atmosphere)
+	atmosphere.set_ground(tiles)
+	atmosphere.set_moon(moon_color)
 	hud.bind(player)
 	player.died.connect(_on_player_died)
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
@@ -121,6 +128,7 @@ func _set_deep(deep: bool) -> void:
 	_light_tween = _restart_tween(_light_tween)
 	_light_tween.tween_property(_moon, "energy", 0.0 if deep else moon_energy, light_fade)
 	player.set_ambient(deep_ambient if deep else ambient, light_fade)
+	atmosphere.set_deep(deep, light_fade)
 	get_tree().call_group(&"foregrounds", &"show_depth", deep)
 	AudioManager.play_ambience(deep_ambience if deep else ambience)
 	AudioManager.set_echo(deep)

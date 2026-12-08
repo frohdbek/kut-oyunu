@@ -8,6 +8,9 @@
 [ext_resource type="Script" path="res://scenes/levels/foreground.gd" id="front_script"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/orman_front.png" id="front"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/kok_front.png" id="deep_front"]
+[ext_resource type="PackedScene" path="res://scenes/levels/atmosphere/atmosphere.tscn" id="atmosphere"]
+[ext_resource type="Resource" path="res://scenes/levels/atmosphere/orman.tres" id="surface"]
+[ext_resource type="Resource" path="res://scenes/levels/atmosphere/kok.tres" id="deep"]
 
 [node name="OrmanBackground" type="Node2D"]
 
@@ -15,6 +18,7 @@
 layer = -10
 
 [node name="Sky" type="Sprite2D" parent="SkyLayer"]
+texture_filter = 2
 texture = ExtResource("sky")
 centered = false
 
@@ -25,6 +29,7 @@ repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Image" type="Sprite2D" parent="Far"]
+texture_filter = 2
 texture = ExtResource("far")
 centered = false
 
@@ -35,6 +40,7 @@ repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Image" type="Sprite2D" parent="Middle"]
+texture_filter = 2
 texture = ExtResource("middle")
 centered = false
 
@@ -48,6 +54,7 @@ modulate = Color(1, 1, 1, 0.4)
 scroll_offset = Vector2(0, 120)
 
 [node name="Image" type="Sprite2D" parent="MistBehind"]
+texture_filter = 2
 texture = ExtResource("fog")
 centered = false
 
@@ -58,20 +65,8 @@ repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Image" type="Sprite2D" parent="Near"]
+texture_filter = 2
 texture = ExtResource("near")
-centered = false
-
-[node name="MistFront" type="Parallax2D" parent="."]
-z_index = 7
-scroll_scale = Vector2(1.15, 0)
-repeat_size = Vector2(640, 0)
-repeat_times = 3
-autoscroll = Vector2(-13, 0)
-modulate = Color(1, 1, 1, 0.17)
-scroll_offset = Vector2(200, 165)
-
-[node name="Image" type="Sprite2D" parent="MistFront"]
-texture = ExtResource("fog")
 centered = false
 
 [node name="Front" type="Parallax2D" parent="." groups=["foregrounds"]]
@@ -97,3 +92,7 @@ underground = true
 [node name="Image" type="Sprite2D" parent="DeepFront"]
 texture = ExtResource("deep_front")
 centered = false
+
+[node name="Atmosphere" parent="." instance=ExtResource("atmosphere")]
+surface = ExtResource("surface")
+deep = ExtResource("deep")

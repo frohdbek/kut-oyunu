@@ -1,6 +1,6 @@
 extends RefCounted
 ## Bölge 1 arka planı: gece göğü, bulut, karlı dağlar, çamlı sırtlar, uzaktaki yanık obalar.
-## Gök ekrana sabittir; öbür katmanlar WIDTH pikselde bir dikişsiz tekrar eder.
+## Gök ekrana sabittir, tonları desensizdir; öbür katmanlar WIDTH pikselde bir dikişsiz tekrar eder.
 
 const SCREEN := Vector2i(480, 270)
 const WIDTH := 640
@@ -33,6 +33,12 @@ static func _dither(value: float, x: int, y: int) -> int:
 	return int(floorf(value + (BAYER[posmod(y, 4) * 4 + posmod(x, 4)] + 0.5) / 16.0))
 
 
+## Tonlar arasında desensiz geçiş.
+static func _blend(ramp: Array[Color], value: float) -> Color:
+	value = clampf(value, 0.0, ramp.size() - 1.001)
+	return ramp[int(value)].lerp(ramp[int(value) + 1], fposmod(value, 1.0))
+
+
 ## WIDTH'te başa dönen dalga toplamı. waves: [devir sayısı, yükseklik, kayma]
 static func _wave(x: float, waves: Array) -> float:
 	var total := 0.0
@@ -50,7 +56,7 @@ static func _sky() -> Image:
 			var band := absf((y - 95.0) + (x - 120.0) * 0.42)
 			var value := height * height * (SKY.size() - 1.0) * 0.55 + height * (SKY.size() - 1.0) * 0.45 + maxf(0.0, 1.0 - band / 46.0) * 0.7
 			value += maxf(0.0, 1.0 - Vector2(x, y).distance_to(MOON) / 95.0) * 1.5
-			image.set_pixel(x, y, SKY[clampi(_dither(value, x, y), 0, SKY.size() - 1)])
+			image.set_pixel(x, y, _blend(SKY, value))
 	var random := RandomNumberGenerator.new()
 	random.seed = 7
 	for i in 190:

@@ -8,6 +8,9 @@
 [ext_resource type="Script" path="res://scenes/levels/foreground.gd" id="front_script"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/oba_front.png" id="front"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/kurgan_front.png" id="deep_front"]
+[ext_resource type="PackedScene" path="res://scenes/levels/atmosphere/atmosphere.tscn" id="atmosphere"]
+[ext_resource type="Resource" path="res://scenes/levels/atmosphere/oba.tres" id="surface"]
+[ext_resource type="Resource" path="res://scenes/levels/atmosphere/kurgan.tres" id="deep"]
 
 [node name="ObaBackground" type="Node2D"]
 
@@ -15,6 +18,7 @@
 layer = -10
 
 [node name="Sky" type="Sprite2D" parent="SkyLayer"]
+texture_filter = 2
 texture = ExtResource("sky")
 centered = false
 
@@ -26,6 +30,7 @@ repeat_times = 3
 autoscroll = Vector2(-2.5, 0)
 
 [node name="Image" type="Sprite2D" parent="Clouds"]
+texture_filter = 2
 texture = ExtResource("clouds")
 centered = false
 
@@ -36,6 +41,7 @@ repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Image" type="Sprite2D" parent="Mountains"]
+texture_filter = 2
 texture = ExtResource("mountains")
 centered = false
 
@@ -46,6 +52,7 @@ repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Image" type="Sprite2D" parent="Ridge"]
+texture_filter = 2
 texture = ExtResource("ridge")
 centered = false
 
@@ -56,6 +63,7 @@ repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Image" type="Sprite2D" parent="Steppe"]
+texture_filter = 2
 texture = ExtResource("steppe")
 centered = false
 
@@ -82,3 +90,7 @@ underground = true
 [node name="Image" type="Sprite2D" parent="DeepFront"]
 texture = ExtResource("deep_front")
 centered = false
+
+[node name="Atmosphere" parent="." instance=ExtResource("atmosphere")]
+surface = ExtResource("surface")
+deep = ExtResource("deep")

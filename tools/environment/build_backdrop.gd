@@ -1,5 +1,5 @@
 extends SceneTree
-## Arka plan resimlerini üretir.
+## Arka plan resimlerini üretir. Uzak katmanlar burada, önceden bulanıklaştırılır; oyun sırasında bedeli yoktur.
 ## Çalıştırma: godot --headless --path . -s res://tools/environment/build_backdrop.gd (ardından --import)
 
 const BACKDROPS: Array[GDScript] = [
@@ -7,6 +7,10 @@ const BACKDROPS: Array[GDScript] = [
 	preload("res://tools/environment/forest_backdrop.gd"),
 	preload("res://tools/environment/front_layers.gd"),
 ]
+const SOFTNESS: Dictionary[String, float] = { ## Gauss genişliği, px; uzaktaki katman daha bulanık
+	oba_clouds = 2.2, oba_mountains = 1.5, oba_ridge = 1.1, oba_steppe = 0.7,
+	orman_sky = 2.5, orman_far = 2.4, orman_middle = 1.6, orman_near = 1.0, orman_fog = 2.5,
+}
 
 
 func _initialize() -> void:
@@ -14,5 +18,39 @@ func _initialize() -> void:
 	for backdrop in BACKDROPS:
 		var images: Dictionary[String, Image] = backdrop.images()
 		for id in images:
+			if SOFTNESS.has(id):
+				images[id] = _soften(images[id], SOFTNESS[id])
 			images[id].save_png("res://assets/backgrounds/%s.png" % id)
 		print("Arka plan yazıldı: ", images.keys())
+
+
+## Yatayda başa döner, dikişi görünmez; saydam pikselin rengi kenara bulaşmaz.
+func _soften(image: Image, sigma: float) -> Image:
+	var size := image.get_size()
+	var reach := ceili(sigma * 2.5)
+	var weights: Array[float] = []
+	var sum := 0.0
+	for i in range(-reach, reach + 1):
+		weights.append(exp(-i * i / (2.0 * sigma * sigma)))
+		sum += weights[-1]
+	var pixels: Array[Color] = []
+	for y in size.y:
+		for x in size.x:
+			var color := image.get_pixel(x, y)
+			pixels.append(Color(color.r * color.a, color.g * color.a, color.b * color.a, color.a))
+	for step: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+		var source := pixels.duplicate()
+		for y in size.y:
+			for x in size.x:
+				var total := Color(0, 0, 0, 0)
+				for i in weights.size():
+					var at := Vector2i(x, y) + step * (i - reach)
+					total += source[clampi(at.y, 0, size.y - 1) * size.x + posmod(at.x, size.x)] * weights[i]
+				pixels[y * size.x + x] = total / sum
+	var result := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for y in size.y:
+		for x in size.x:
+			var color := pixels[y * size.x + x]
+			if color.a > 0.001:
+				result.set_pixel(x, y, Color(color.r / color.a, color.g / color.a, color.b / color.a, color.a))
+	return result
