@@ -4,8 +4,9 @@
 
 [resource]
 script = ExtResource("1")
-extra_stop = 4
-slow_time = 0.22
+extra_stop = 2
+slow_time = 0.16
+slow_rate = 0.4
 shake_scale = 1.25
 kick_scale = 1.3
 zoom = 0.045

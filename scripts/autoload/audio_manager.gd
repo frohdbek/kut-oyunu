@@ -170,14 +170,19 @@ func load_settings() -> void:
 
 
 ## Çalınacak dosyayı seçer. Ses yoksa veya az önce çalındıysa null döner.
+## Sesi çalmadan önce diskten okur.
+func prepare(id: StringName) -> void:
+	if not id.is_empty() and not _streams.has(id):
+		_streams[id] = _load_variants(id)
+
+
 func _request(id: StringName) -> AudioStream:
 	if id.is_empty():
 		return null
 	var now := Engine.get_physics_frames()
 	if now - _last_played.get(id, -repeat_gap) < repeat_gap:
 		return null
-	if not _streams.has(id):
-		_streams[id] = _load_variants(id)
+	prepare(id)
 	if _streams[id].is_empty():
 		return null
 	_last_played[id] = now

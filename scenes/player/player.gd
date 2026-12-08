@@ -80,6 +80,7 @@ func _ready() -> void:
 	for owned in owned_weapons():
 		if owned.id == GameManager.weapon_id:
 			equip(owned)
+	GameFeel.warm_up.call_deferred(get_parent(), weapon.light_combo[0])
 
 
 func _notification(what: int) -> void:

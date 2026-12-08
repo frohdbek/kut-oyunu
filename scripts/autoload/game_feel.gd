@@ -247,6 +247,22 @@ func burst(parent: Node, at: Vector2, color: Color) -> void:
 			field.sparks(at, side, color, BURST.sparks)
 
 
+## İlk vuruşta takılma olmasın: iz ve çakış bölüm açılırken gözle görülmeyecek kadar saydam çizilir.
+func warm_up(parent: Node, attack: AttackData) -> void:
+	if not parent.is_inside_tree():
+		return
+	debris(parent)
+	var at: Vector2 = get_tree().get_first_node_in_group(&"player").global_position
+	var spark := _spawn_spark(parent, at, 1, Color.WHITE, GLANCE, false)
+	spark.modulate.a = 0.01
+	var trail := HitTrail.new()
+	trail.modulate.a = 0.01
+	spark.add_child(trail)
+	trail.follow(attack, 0.5, Color.WHITE, 0.4, 1)
+	for id: StringName in [attack.hit_sound, &"block", &"parry", KILL.stinger_sound, CRITICAL.stinger_sound]:
+		AudioManager.prepare(id)
+
+
 func kut_arrived(collector: Node2D) -> void:
 	collector.visual.pulse(kut_color, 0.4)
 
@@ -298,11 +314,12 @@ func _is_near_screen(at: Vector2) -> bool:
 	return away.x <= screen_range.x and away.y <= screen_range.y
 
 
-func _spawn_spark(parent: Node, at: Vector2, direction: int, color: Color, impact: ImpactData) -> void:
+func _spawn_spark(parent: Node, at: Vector2, direction: int, color: Color, impact: ImpactData, has_light := true) -> HitSpark:
 	var spark: HitSpark = SPARK.instantiate()
 	spark.impact = impact
 	spark.color = color
 	spark.direction = direction
-	spark.has_light = effects_level() > 0
+	spark.has_light = has_light and effects_level() > 0
 	parent.add_child(spark)
 	spark.global_position = at.round()
+	return spark
