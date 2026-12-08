@@ -304,13 +304,13 @@ func animations() -> Dictionary:
 		Slam_rise = {fps = 10.0, loop = true, frames = waving(rising, 4, 0.0)},
 		Slam_hover = {fps = 12.0, loop = true, frames = waving(hovering, 6, 1.0)},
 		Slam_drop = {fps = 14.0, loop = true, frames = waving(diving, 4, 0.0)},
-		Teleport = _once(_vanish([stalk, curled], 4) + _appear([curled, stalk], 4), 16.0),
+		Teleport = _once(_tween([stalk, curled], 4) + _tween([curled, stalk], 4), 16.0),
 		Summon = _once(_tween([curled, calling], 3) + _waved(calling, 5), 10.0),
-		PhaseShift = _once(_tween([struck, curled], 3) + _vanish([curled, curled], 5) + _appear([curled, curled], 2)
+		PhaseShift = _once(_tween([struck, curled], 3) + _tween([curled, curled], 5) + _tween([curled, curled], 2)
 				+ _tween([curled, calling], 2) + _waved(calling, 4), 7.3),
 		Hurt = _once([struck, pose({hip = struck.hip + Vector2(-2, 1)}, struck)] + _tween([struck, slumped], 3) + _tween([slumped, stalk], 2), 8.0),
 		Stunned = {fps = 6.0, loop = true, frames = waving(slumped, 6, 1.0)},
-		Dead = _once(_tween([struck, calling], 3) + _waved(calling, 3) + _vanish([calling, slumped], 10), 7.0),
+		Dead = _once(_tween([struck, calling], 3) + _waved(calling, 3) + _tween([calling, slumped], 10), 7.0),
 	}
 
 
@@ -333,20 +333,6 @@ func _waved(base: Dictionary, count: int) -> Array:
 	for i in count:
 		var shake := 1.0 if i % 2 == 0 else -1.0
 		frames.append(pose({wave = base.wave + i * 0.08, head = base.head + shake * 3.0, hip = base.hip + Vector2(shake * 0.5, 0)}, base))
-	return frames
-
-
-func _vanish(ends: Array, count: int) -> Array:
-	var frames := _tween(ends, count)
-	for i in count:
-		frames[i] = pose({dissolve = (i + 1.0) / (count + 0.4)}, frames[i])
-	return frames
-
-
-func _appear(ends: Array, count: int) -> Array:
-	var frames := _tween(ends, count)
-	for i in count:
-		frames[i] = pose({dissolve = 1.0 - (i + 1.0) / (count + 0.4)}, frames[i])
 	return frames
 
 

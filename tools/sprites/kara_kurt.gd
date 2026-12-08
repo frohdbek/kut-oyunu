@@ -72,8 +72,8 @@ func _dead() -> Array:
 	return [
 		pose({chest = Vector2(6, -14), rump = Vector2(-11, -13), head = Vector2(5, -8), head_angle = -34.0, jaw = 36.0, tail = 70.0}),
 		pose({chest = Vector2(8, -10), rump = Vector2(-10, -10), head = Vector2(9, -3), head_angle = 10.0, jaw = 16.0}, lying),
-		pose({dissolve = 0.12}, lying), pose({dissolve = 0.32}, lying), pose({dissolve = 0.55}, lying),
-		pose({dissolve = 0.78}, lying), pose({dissolve = 0.93}, lying),
+		lying, lying, lying,
+		lying, lying,
 	]
 
 

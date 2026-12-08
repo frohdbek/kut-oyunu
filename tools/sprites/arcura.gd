@@ -154,10 +154,10 @@ func animations() -> Dictionary:
 		Dead = {fps = 10.0, loop = false, frames = [
 			pose({hip = Vector2(-4, -17), lean = -12.0, hand = Vector2(12, 8), far_hand = Vector2(18, 4), eyes = 1.0}),
 			pose({eyes = 0.0}, bent),
-			pose({eyes = 0.0, lean = 46.0, dissolve = 0.2}, bent),
-			pose({eyes = 0.0, lean = 52.0, dissolve = 0.45}, bent),
-			pose({eyes = 0.0, lean = 56.0, dissolve = 0.7}, bent),
-			pose({eyes = 0.0, lean = 58.0, dissolve = 0.92}, bent),
+			pose({eyes = 0.0, lean = 46.0}, bent),
+			pose({eyes = 0.0, lean = 52.0}, bent),
+			pose({eyes = 0.0, lean = 56.0}, bent),
+			pose({eyes = 0.0, lean = 58.0}, bent),
 		]},
 	}
 

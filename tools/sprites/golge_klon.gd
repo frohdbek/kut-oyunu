@@ -46,5 +46,5 @@ func animations() -> Dictionary:
 	result.Hurt = boss.Hurt
 	result.Stunned = boss.Stunned
 	# 0,4 saniyede dağılır.
-	result.Dead = _once(_vanish([boss.Hurt.frames[0], boss.Stunned.frames[0]], 6), 15.0)
+	result.Dead = _once(_tween([boss.Hurt.frames[0], boss.Stunned.frames[0]], 6), 15.0)
 	return result
