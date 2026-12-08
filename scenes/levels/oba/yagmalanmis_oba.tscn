@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="death"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="deep"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 
 [node name="YagmalanmisOba" type="Node2D" unique_id=487611634]
 script = ExtResource("1_nuy0i")
@@ -354,6 +355,8 @@ position = Vector2(288, 416)
 
 [node name="KalkanliGolge4" parent="." unique_id=1676807657 instance=ExtResource("14_r7003")]
 position = Vector2(448, 416)
+
+[node name="Air" parent="." instance=ExtResource("air")]
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

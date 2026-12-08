@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/world/living_world.gd" id="world"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
+[ext_resource type="Shader" path="res://scenes/objects/world/fireflies.gdshader" id="glow"]
+[ext_resource type="Shader" path="res://scenes/objects/world/flakes.gdshader" id="flakes"]
+
+[sub_resource type="ShaderMaterial" id="fly"]
+shader = ExtResource("glow")
+shader_parameter/drift = Vector2(3, 0)
+shader_parameter/wander = Vector2(26, 15)
+shader_parameter/wander_speed = 0.5
+shader_parameter/near_ground = 0.7
+shader_parameter/size = 9.0
+shader_parameter/halo = 0.42
+
+[sub_resource type="ShaderMaterial" id="leaf"]
+shader = ExtResource("flakes")
+shader_parameter/tint = Color(0.42, 0.44, 0.2, 1)
+shader_parameter/other_tint = Color(0.5, 0.28, 0.14, 1)
+shader_parameter/drift = Vector2(13, 17)
+shader_parameter/wander = Vector2(20, 5)
+shader_parameter/wander_speed = 1.2
+shader_parameter/size = Vector2(3, 2)
+shader_parameter/tumble = 3.2
+
+[sub_resource type="ShaderMaterial" id="dust"]
+shader = ExtResource("flakes")
+shader_parameter/tint = Color(0.9, 0.85, 0.75, 0.16)
+shader_parameter/other_tint = Color(0.7, 0.8, 0.85, 0.12)
+shader_parameter/drift = Vector2(2.5, 2)
+shader_parameter/wander = Vector2(12, 8)
+shader_parameter/wander_speed = 0.3
+shader_parameter/indoors = true
+shader_parameter/glint = 5.0
+
+[node name="Air" type="Node2D"]
+script = ExtResource("world")
+has_fern = true
+
+[node name="FirefliesBehind" type="MeshInstance2D" parent="."]
+z_index = -2
+material = SubResource("fly")
+position = Vector2(0, 0)
+script = ExtResource("swarm")
+count = 60
+bounds = Rect2(-300, -190, 600, 380)
+
+[node name="FirefliesFront" type="MeshInstance2D" parent="."]
+z_index = 5
+material = SubResource("fly")
+position = Vector2(0, 0)
+script = ExtResource("swarm")
+count = 22
+bounds = Rect2(-300, -190, 600, 380)
+
+[node name="Leaves" type="MeshInstance2D" parent="."]
+z_index = 1
+material = SubResource("leaf")
+position = Vector2(0, 0)
+script = ExtResource("swarm")
+count = 12
+bounds = Rect2(-300, -190, 600, 380)
+
+[node name="Dust" type="MeshInstance2D" parent="."]
+z_index = 5
+material = SubResource("dust")
+position = Vector2(0, 0)
+script = ExtResource("swarm")
+count = 70
+bounds = Rect2(-300, -190, 600, 380)

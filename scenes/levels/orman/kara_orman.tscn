@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="28_us4pt"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/tin_relic.tscn" id="28_ym2js"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/yelbegen/yelbegen_arena.tscn" id="29_s1em3"]
+[ext_resource type="PackedScene" path="res://scenes/objects/world/orman_air.tscn" id="air"]
 
 [node name="KaraOrman" type="Node2D" unique_id=388304673]
 script = ExtResource("1_q42sa")
@@ -501,6 +502,8 @@ position = Vector2(3142.4, 384)
 
 [node name="Balbal7" parent="." unique_id=1692287921 instance=ExtResource("10_ym2js")]
 position = Vector2(3704, 384)
+
+[node name="Air" parent="." instance=ExtResource("air")]
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=379085059]
 position = Vector2(144, 384)

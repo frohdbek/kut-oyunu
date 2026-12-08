@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/world/living_world.gd" id="world"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
+[ext_resource type="Shader" path="res://scenes/objects/world/fireflies.gdshader" id="glow"]
+[ext_resource type="Shader" path="res://scenes/objects/world/flakes.gdshader" id="flakes"]
+
+[sub_resource type="ShaderMaterial" id="ash"]
+shader = ExtResource("flakes")
+shader_parameter/tint = Color(0.62, 0.6, 0.66, 0.75)
+shader_parameter/other_tint = Color(0.3, 0.28, 0.33, 0.8)
+shader_parameter/drift = Vector2(15, 9)
+shader_parameter/wander = Vector2(14, 5)
+shader_parameter/wander_speed = 0.8
+
+[sub_resource type="ShaderMaterial" id="ember"]
+shader = ExtResource("glow")
+shader_parameter/tint = Color(1, 0.5, 0.16, 1)
+shader_parameter/other_tint = Color(1, 0.72, 0.3, 1)
+shader_parameter/drift = Vector2(22, -7)
+shader_parameter/wander = Vector2(16, 9)
+shader_parameter/wander_speed = 1.1
+shader_parameter/size = 4.0
+shader_parameter/halo = 0.3
+shader_parameter/blink = 2.4
+shader_parameter/near_ground = 0.8
+
+[sub_resource type="ShaderMaterial" id="dust"]
+shader = ExtResource("flakes")
+shader_parameter/tint = Color(0.9, 0.85, 0.75, 0.16)
+shader_parameter/other_tint = Color(0.7, 0.8, 0.85, 0.12)
+shader_parameter/drift = Vector2(2.5, 2)
+shader_parameter/wander = Vector2(12, 8)
+shader_parameter/wander_speed = 0.3
+shader_parameter/indoors = true
+shader_parameter/glint = 5.0
+
+[node name="Air" type="Node2D"]
+script = ExtResource("world")
+
+[node name="Ash" type="MeshInstance2D" parent="."]
+z_index = -1
+material = SubResource("ash")
+position = Vector2(0, 0)
+script = ExtResource("swarm")
+count = 46
+bounds = Rect2(-300, -190, 600, 380)
+
+[node name="Embers" type="MeshInstance2D" parent="."]
+z_index = 5
+material = SubResource("ember")
+position = Vector2(0, 0)
+script = ExtResource("swarm")
+count = 16
+bounds = Rect2(-300, -190, 600, 380)
+
+[node name="Dust" type="MeshInstance2D" parent="."]
+z_index = 5
+material = SubResource("dust")
+position = Vector2(0, 0)
+script = ExtResource("swarm")
+count = 70
+bounds = Rect2(-300, -190, 600, 380)

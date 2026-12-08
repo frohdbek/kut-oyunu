@@ -4,12 +4,12 @@ extends "res://tools/environment/prop.gd"
 
 func _init() -> void:
 	super()
-	frame_size = Vector2i(48, 64)
-	foot = Vector2(24, 62)
+	frame_size = Vector2i(48, 72)
+	foot = Vector2(24, 70)
 
 
 func animations() -> Dictionary:
-	return waves(8, 11.0)
+	return waves(12, 13.0)
 
 
 func draw(canvas: Canvas, _p: Dictionary) -> void:
