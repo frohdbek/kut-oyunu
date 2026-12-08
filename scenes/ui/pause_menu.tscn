@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1"]
 [ext_resource type="Theme" path="res://assets/ui_theme.tres" id="2"]
 [ext_resource type="Script" path="res://scenes/ui/volume_slider.gd" id="3"]
+[ext_resource type="Script" path="res://scenes/ui/effects_button.gd" id="4"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -74,6 +75,11 @@ size_flags_vertical = 4
 max_value = 10.0
 script = ExtResource("3")
 bus = &"Sound"
+
+[node name="EffectsButton" type="Button" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("4")
 
 [node name="MainMenuButton" type="Button" parent="Center/Panel/Rows"]
 unique_name_in_owner = true

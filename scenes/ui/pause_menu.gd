@@ -5,6 +5,7 @@ extends CanvasLayer
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 
 @onready var resume_button: Button = %ResumeButton
+@onready var effects_button: EffectsButton = %EffectsButton
 @onready var main_menu_button: Button = %MainMenuButton
 
 

@@ -21,6 +21,7 @@ GameManager="*res://scripts/autoload/game_manager.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
 ScreenFade="*res://scripts/autoload/screen_fade.gd"
 AudioManager="*res://scripts/autoload/audio_manager.gd"
+GraphicsSettings="*res://scripts/autoload/graphics_settings.gd"
 
 [display]
 
@@ -179,7 +180,6 @@ textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.051, 0.063, 0.122, 1)
-2d/snap/snap_2d_transforms_to_pixel=true
 
 [shader_globals]
 

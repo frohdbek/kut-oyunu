@@ -125,7 +125,7 @@ func _test_return_to_menu() -> void:
 	_game.add_kut(75)
 	current_scene.player.respawn(Vector2(1500.0, 320.0))
 	await _tap(KEY_ESCAPE)
-	for i in 3: # Aradaki iki ses ayarı geçilir.
+	for i in 4: # Aradaki iki ses ayarı ve efekt düzeyi geçilir.
 		await _tap(KEY_S)
 	await _tap(KEY_ENTER)
 	await _tap(KEY_ESCAPE)
