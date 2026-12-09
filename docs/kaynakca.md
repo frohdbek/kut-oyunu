@@ -1,0 +1,245 @@
+# KUT — Kaynakça ve kaynak denetimi
+
+Oyundaki mitolojik ve kültürel unsurların kaynakları. Tasarım kararları `CLAUDE.md`'de durur; burada yalnızca notlar var.
+Kitaplar projeye kopyalanmaz. Alıntılar kısa tutulur, gerisi özettir.
+
+## Etiketler
+
+- **(Yazar, Kitap, s. N):** Kaynakta doğrudan geçiyor. Sayfa, kitabın basılı sayfa numarasıdır.
+- **[YORUM]:** Kaynaktan esinlenip oyuna uyarlandı.
+- **[UYDURMA]:** Oyun için icat edildi.
+- **[DOĞRULANMADI]:** Eldeki kitaplarda bulunamadı. Başka bir kaynak gerekiyor.
+
+## Kitaplar ve kısaltmalar
+
+| Kısaltma | Kitap | Not |
+|---|---|---|
+| Ögel M1 / M2 | Bahaeddin Ögel, *Türk Mitolojisi* I ve II | Metni aranabilir |
+| Ögel TKTG 1–9 | Bahaeddin Ögel, *Türk Kültür Tarihine Giriş* 1–9 | Metni aranabilir |
+| Esin | Emel Esin, *Türk Kozmolojisine Giriş* | Metni aranabilir |
+| DK | Muharrem Ergin, *Dede Korkut Kitabı* | Taranmış görüntü, sayfa sayfa okunmalı |
+| İnan | Abdülkadir İnan, *Tarihte ve Bugün Şamanizm* | Taranmış görüntü, sayfa sayfa okunmalı |
+
+Esin'in *Türk Sanatında İkonografik Motifler* ve Fuzuli Bayat'ın *Türk Mitolojik Sistemi* kitapları klasörde yok.
+
+## 1. Kaynak denetimi (Aralık 2026)
+
+Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve öneri. Öneriler kullanıcı onayı bekler. Hiçbir ad ya da hikâye değiştirilmedi.
+
+### Evren
+
+**Gök – Yer – Yeraltı**
+- **Kaynak:** Gök katlıdır; Altay destanlarında "yedi kat gök" geçer (Ögel M2, s. 231). Yer ve yeraltı ayrı bir bölümde işlenir (Ögel M2, s. 244–265). Yeraltı sözü bütün Türklükte ortaktır ve fiziksel olmanın yanında manevi bir anlamı da vardır (Ögel TKTG2, s. 98).
+- **Oyunda:** Üç katman.
+- **Uyum:** Uyumlu, sadeleştirilmiş.
+- **Öneri:** Gök katlarının sayısı (7 ya da 9) ileride Bölge 4'ün iç yapısında kullanılabilir.
+
+**Bayterek (hayat ağacı)**
+- **Kaynak:**
+  - Gök ağacına bazen "Pay-Terek", yani Bay-Terek ya da "Baykavak" denir; tepesinde bir kuş bulunur (Ögel M2, s. 176).
+  - Yakutlara göre dünyanın ortasından Kutup yıldızına uzanan bir demir ağaç yerle göğü birleştirir (Ögel M2, s. 172).
+  - Ruhlar ağacın dallarında küçük kuşlar gibi yaşar. Çocuk doğunca kam göğe çıkar ve dallardan bir ruh, yani kut getirir (Ögel M2, s. 179).
+  - Hayat ağacı inançları Orta Asya'da çok eskidir (Ögel M1, s. 96, 101).
+- **Oyunda:** Evreni birbirine bağlayan ağaç. Erlik köklerini zehirlemiş.
+- **Uyum:** Güçlü uyum. Kutun ağaçtan gelmesi, oyunun kutun bedenden kopması fikrine kaynak sağlıyor.
+- **Not:** Köklerin zehirlenmesi [UYDURMA].
+- **Öneri:** Bölge 4'te kutların dallarda kuş biçiminde gösterilmesi [YORUM].
+
+**Tamu**
+- **Kaynak:**
+  - "Tamu" cehennem anlamındaki Türkçe sözdür. Kökü yakmakla ilgili "tamdu", yani güçlü alevli ateş sözüne bağlanır (Ögel TKTG4, s. 45).
+  - Altay yaratılış destanında cehennemin adı "Tüpken-Kara Tamu" ya da "Mangız-Toçiri-Tamu" diye geçer (Ögel M1, s. 434–435).
+  - "Yedi Tamu" deyimi Bektaşi şiirinde geçer ve İran etkisi taşır (Ögel M1, s. 132).
+- **Oyunda:** Bölge 5, kızıl ve karanlık yeraltı.
+- **Uyum:** Uyumlu. Ateş ve kızıl renk kaynağa uyuyor.
+- **Öneri:** "Yedi Tamu" yerine Altay biçimi "Kara Tamu" kullanılmalı. Yedi Tamu Anadolu ve İslam etkili bir deyim.
+
+### Tanrılar ve ruhlar
+
+**Ülgen**
+- **Kaynak:**
+  - Altay yaratılış destanlarında gök tanrısıdır, Erlik'ten güçlüdür (Ögel M1, s. 425).
+  - Bazı anlatılarda ikinci derecede bir yaratıcıdır: Ak-Ana'nın öğüdüyle yeri yaratır (Ögel M1, s. 427, 433).
+  - İnsanı topraktan ve taştan yapar, ama ruh vermek için ayrıca çaba ister (Ögel M1, s. 465).
+- **Oyunda:** Gök Ülgen'in katıdır.
+- **Uyum:** Uyumlu.
+- **Not:** Ülgen Altay ve Sibirya inancıdır. Kaynak kuralına uyuyor.
+
+**Erlik (Erlik Han)**
+- **Kaynak:**
+  - Başlangıçta Ülgen'in yanındadır ve ondan güçsüzdür (Ögel M1, s. 425).
+  - Ögel, Erlik'in Maniheizm yoluyla gelen İran Ehrimen'iyle bağlantılı olabileceğini söyler (Ögel M1, s. 429).
+  - Kitaplarda "Erlik" geçiyor, "Erlik Han" kalıbı bulunamadı.
+- **Oyunda:** Yeraltının efendisi, ana kötü.
+- **Uyum:** Uyumlu.
+- **Not:** "Han" unvanı [YORUM]. Ögel'in İran etkisi notu kaynakçada kalsın, oyunda değişiklik gerekmiyor.
+
+**Umay Ana**
+- **Kaynak:**
+  - Kök Türk yazıtlarında "Umay Katun" diye geçer. Kağanın eşine benzetilir, adı doğumdaki çocuk zarı anlamına gelir. İlk dönemde kozmik bir yönü görülmez (Esin, s. 60).
+  - Altay şamanlarına göre insanlar türediğinde Umay Ana'yla birlikte iki kayın ağacı da yere indi (Ögel M1, s. 94).
+- **Oyunda:** Gizli NPC, kutsama verir.
+- **Uyum:** Uyumlu.
+- **Öneri:** Kutsaması doğum, çocuk ve yeniden doğuşla ilgili olsun. Örneğin ölümde düşen Kut'un bir kısmını koruyabilir [YORUM]. Kayın ağacı yanında görünebilir.
+
+**Albastı**
+- **Kaynak:**
+  - Orta ve Kuzey Asya'nın uzak köşelerinde bile bilinen eski bir ruhtur; "Al karısı" da denir (Ögel TKTG6, s. 405).
+  - Kara Albastı ve Sarı Albastı diye iki türü vardır. Kitanlarda ölüm veren ama insanlığın da anası olan "Kırmızı kadın" ile karşılaştırılır (Ögel M1, s. 300).
+  - Loğusaların ciğerini çalar. Keçi ya da tilki donuna girebilir. Baksı kopuzla onu kovar (Ögel TKTG9, s. 12).
+  - Demirciden korkar. Kazaklar loğusayı korumak için demir ya da çekiç tutup "Demirci geldi!" diye bağırır (Ögel M1, s. 69).
+- **Oyunda:** Uzun saçlı, gölgeden dişi ruh. Mezar odasında, ışınlanır, karanlıkta gizlenir.
+- **Uyum:** Ana çizgide uyumlu: dişi, karanlık, insanı yıkan bir ruh.
+- **Not:** Uzun saç kaynaklarda bulunamadı [YORUM]. "Kara Albastı" adı kaynakta var.
+- **Öneri:**
+  - Albastı'nın eşya açıklamasına ya da ağaç sözlerine "ciğer çalan", "Kara Albastı" ve "demirden korkar" ayrıntıları eklenebilir.
+  - İleride demirci NPC'si Albastı'ya karşı bir şey verebilir [YORUM].
+
+**Yelbegen**
+- **Kaynak:**
+  - Altay masallarında devin adıdır. İnsan biçimli ve insan yiyen bir devdir; üç, yedi ya da on iki başlıdır, siyah ya da sarıdır. Ay ve güneş tutulması devin onları yemesiyle açıklanır (Ögel M2, s. 561, 565).
+  - Yedi başlı Yelbegen göklerde yıldızlara ve aya zarar verir, ayı defalarca yer. Ülgen ayın yaralarını sarar (Ögel M2, s. 199).
+  - "Demir-Yelbegen karaçam boylu, kara atlı ve çokmarlıdır", yani topuzludur (Ögel M2, s. 562).
+  - Oğuz destanında bir dumana "yedi yüz devin (yilbegen) nefesi (tınığı)" denir (Ögel M2, s. 7).
+- **Oyunda:** Yedi başlı dev; ağaç gövdesini topuz gibi taşır; faz 2'de ayı yutar; ruh onun soluğunu koparır.
+- **Uyum:** Çok güçlü uyum: yedi baş, ay yeme, topuz ve hatta soluk.
+- **Not:** "Tınık" sözü oyunun Tin adıyla da bağ kuruyor.
+- **Öneri:** Yok. Eşya açıklamasında "tınık" sözü kullanılabilir.
+
+**Arçura**
+- **Kaynak:**
+  - Ad eldeki kitaplarda geçmiyor [DOĞRULANMADI].
+  - Yalnızca genel bir "orman iyesi", yani ormanın sahibi ruh var. Kuzeydoğu Türklerinde ev iyesiyle yan yana anılır (Ögel M2, s. 486, 489).
+- **Oyunda:** Kütük kılığındaki orman ruhu düşman.
+- **Uyum:** Davranış "orman iyesi"yle uyumlu. Adın kaynağı yok.
+- **Not:** Ad bilinen haliyle İdil-Ural (Tatar, Çuvaş) halk inancından geliyor. Kaynak kuralı 3'e göre bu sınırda bir durum.
+- **Öneri (onay bekliyor):**
+  - (a) Bayat ya da İnan'da doğrulanırsa kalsın.
+  - (b) Doğrulanmazsa ad "Orman İyesi" olsun ya da [YORUM] olarak etiketlenip kalsın.
+
+**Abası (Abası Okçu)**
+- **Kaynak:** "Abaası" (Yakut kötü ruhları) eldeki aranabilir kitaplarda bulunamadı [DOĞRULANMADI].
+- **Oyunda:** Boynuzlu kukuletalı, tek gözlü okçu.
+- **Uyum:** Ad Yakut inancından gelir ve kural 3'e uyar, ama sayfa gösterilemiyor.
+- **Öneri:** İnan'ın *Şamanizm*'i taranmış olduğu için ayrıca okunmalı. Bulunursa sayfası eklenir, bulunmazsa [YORUM] olarak kalır.
+
+**Tepegöz**
+- **Kaynak:**
+  - Ögel kitabında Tepegöz'e ayrı bir bölüm ayırır (Ögel M2, s. 65–70).
+  - Tepegöz bir çobanla peri kızının birleşmesinden, bir pınar başında doğar. Pınar, yeryüzüyle yeraltı arasında bir kapı sayılır (Ögel M2, s. 67, 69).
+  - Anadolu masallarındaki "Tepedengöz"de kahraman keçi postuna bürünüp kaçar, devin gözüne kızgın şiş sokar. Bu motifler Dede Korkut'ta da var (Ögel M2, s. 66).
+  - Er Töştük destanındaki dev yalnızca kahramanın ruhunu ister (Ögel M2, s. 69).
+- **Oyunda (taslak):** Peri anasının yüzüğü derisini korur, tek gözü yaralanabilir, göz ruhu görür, faz 2'de kör olur.
+- **Uyum:** Uyumlu.
+- **Not:** Yüzük ayrıntısı Dede Korkut metninden doğrulanacak (DK taranmış, 2. işte okunacak). Göz-ruh ilişkisi [YORUM]. Er Töştük'teki ruh isteyen dev buna kaynak sağlıyor.
+- **Öneri:**
+  - Arenada bir pınar olsun, yeraltı kapısı olarak.
+  - Keçi postu ve kızgın şiş motifleri faz 2'de kullanılabilir. Örneğin körken postla gizlenme.
+
+**Kara Kuş**
+- **Kaynak:**
+  - Kaşgarlı'da Müşteri (Jüpiter) gezegeninin adıdır; gece ile gündüzü ölçer (Esin, s. 47; Ögel M2, s. 217).
+  - Rüya yorumlarında kara kuş kartaldan ve doğandan büyük, tehlikeli bir yırtıcıdır (Ögel M2, s. 573).
+  - Gök ağacının tepesinde bir kuş bulunur. Kamların direğinin tepesindeki kuşa "gök kuşu" denir (Ögel M2, s. 176, 179).
+- **Oyunda:** Bölge 4'ün (Bayterek'in Dalları) bossu.
+- **Uyum:** Uyumlu. Ağacın tepesindeki kuşla birleştirmek [YORUM].
+- **Öneri:** Kara Kuş'u ağacın tepe kuşunun Erlik'le kararmış hali olarak kurmak. Gece-gündüz ölçüsünden bir zaman mekaniği türetmek de mümkün [YORUM].
+
+**Asena**
+- **Kaynak:**
+  - Göktürk soy efsanesinde dişi kurt, kolları ve bacakları kesilen çocuğu besler; soy bir mağarada türer (Ögel M1, s. 20–21, 28).
+  - "Aşina" kurdun değil, Göktürk hükümdar ailesinin adıdır (Ögel M1, s. 28).
+  - "Börte" sözü eski Moğolcada gök rengi demektir ve "gök yeleli" kurtla birlikte yorumlanır (Ögel M2, s. 120).
+- **Oyunda:** Gök renkli bozkurt, rehber.
+- **Uyum:** Kurt ve gök rengi uyumlu. "Asena"nın kurdun adı olması kaynakta yok; bu sonraki dönemlerin yaygın kullanımı.
+- **Öneri (onay bekliyor):**
+  - (a) Ad kalsın, [YORUM] olarak yazılsın. Ağaç sözlerinden birinde "Aşina'nın anası" denebilir.
+  - (b) Kaynaklı bir adla değiştirilsin, örneğin "Börte" ya da "Gök Börü".
+  - Benim önerim (a): oyuncular adı tanıyor, değiştirmenin maliyeti büyük.
+- **Not:** Göktürklerin "ata mağarası" (Ögel M1, s. 21) Bölge 3 için güzel bir bağ.
+
+### Kavramlar
+
+**Kut**
+- **Kaynak:**
+  - Tanrı'nın verdiği talih, güç ve meşruiyettir; Uygur metinlerinde "ilahi kut" geçer (Esin, s. 153).
+  - Yerde "sayısız kut" vardır; yer-su ruhları insanlara kut verir (Esin, s. 79, 99).
+  - Doğan çocuğa ruh, yani kut, hayat ağacından getirilir (Ögel M2, s. 179).
+- **Oyunda:** Kut hem ruh parasıdır hem de alp'in bedeninden kopan şeydir.
+- **Uyum:** Kutun ağaçtan gelen ruh olması uyumlu.
+- **Not:** Para olarak toplanması souls türünün mekaniğidir [YORUM].
+
+**Tin**
+- **Kaynak:**
+  - "Tın / tınık" soluk ve nefes demektir: "yedi yüz devin nefesi (tınığı)" (Ögel M2, s. 7).
+  - "Tınlıg" canlı, insan anlamında geçer (Ögel M1, dizin).
+- **Oyunda:** Ruhun dışarıda kalma gücü.
+- **Uyum:** Uyumlu. Soluk ile ruh gücünün bağı yerinde.
+
+**Kam**
+- **Kaynak:**
+  - Her şamanın kendisine yardım eden bir ana-hayvanı vardır (Ögel M1, s. 36).
+  - Kamlar ve baksılar ruhları kopuz ve davulla çağırır ya da kovar (Ögel TKTG9, s. 5–12).
+- **Oyunda:** Yaşlı Kam, davul çalar.
+- **Uyum:** Uyumlu.
+- **Öneri:** Yaşlı Kam'ın bir ana-hayvanı olabilir; kartal ya da geyik "iyi" ana-hayvanlardır [YORUM].
+
+**Kutsal dilek ağacı**
+- **Kaynak:** Kutlu ağaçlara paçavra bağlamak Orta Asya Türklerinde çok yaygındır ve kurbanla birlikte yapılır. Gelenek Anadolu'da da sürer (Ögel M2, s. 472).
+- **Oyunda:** Bez bağlı dinlenme ağaçları.
+- **Uyum:** Güçlü uyum. Kural 3'e uyuyor, kaynak gelenek Orta Asya'ya bağlıyor.
+- **Öneri:** Bez bulunamazsa at yelesinden kıl bağlanır; bu bir görsel ayrıntı olabilir (Ögel M2, s. 472).
+
+**Kımız**
+- **Kaynak:**
+  - Kısrak sütü, önceden mayalanmış kımızla deri torbada ("saba") mayalanır (Ögel TKTG4, s. 55–56).
+  - Kımızla tedavi geleneği vardır (Ögel TKTG4, s. 59–61).
+- **Oyunda:** Şifa veren kımız tulumu.
+- **Uyum:** Güçlü uyum.
+- **Öneri:** Eşya açıklamasında "saba" sözü kullanılabilir.
+
+**Kurgan**
+- **Kaynak:** Daha çok Doğu Türk deyimidir. Barthold'a göre mezar, kale ve ölü evi anlamlarına gelir (Ögel TKTG7, s. 161–162).
+- **Oyunda:** Kurgan tüneli, mezar odası.
+- **Uyum:** Uyumlu.
+
+**Balbal**
+- **Kaynak:**
+  - Mezara ölenin savaşta öldürdüğü kişi sayısınca taş dikilir. Bu ruhlar öbür dünyada ölüye hizmet eder (Esin, s. 167).
+  - Balbal dikmek, öldürülenleri saymanın bir yoludur (Ögel TKTG6, s. 149).
+- **Oyunda:** Motif.
+- **Uyum:** Uyumlu.
+- **Öneri:** Kara Gölgeler, öbür dünyada hizmete zorlanan balbal ruhları olarak anlatılabilir [YORUM]. "Kutu çalınmış savaşçı" fikriyle çatışmıyor.
+
+**Göktürk yazısı**
+- **Kaynak:** Kül Tegin yazıtı ve yazıtlardaki deyimler (Ögel TKTG1, s. 197, 212).
+- **Oyunda:** Duvar yazıları: *kut*, *alp*, *kök*.
+- **Uyum:** Uyumlu.
+- **Not:** Harf biçimleri ve yazının sağdan sola okunması genel bilgidir; eldeki kitaplarda sayfa gösterilmedi.
+
+### Kişiler ve giyim
+
+**Alp**
+- **Kaynak:** Bir alpte bulunması gerekenler: sağlam yürek, bilek gücü, iyi at, özel giysi, yay ve iyi kılıç. Yiğitlik eden alplere kutas işareti verilir (Esin, s. 146).
+- **Oyunda:** İsimsiz genç savaşçı.
+- **Uyum:** Uyumlu.
+- **Öneri:** Bu liste ileride at, yay ve takılar için bir çerçeve olabilir.
+
+**Börk**
+- **Kaynak:** 11. yüzyılda börkçü dükkânı geçer; "kelin geleceği yer börkçü dükkânıdır" atasözü bilinir (Ögel M2, s. 78–80).
+- **Oyunda:** Alp'in sivri börkü.
+- **Uyum:** Uyumlu.
+
+**Kaftan**
+- **Kaynak:**
+  - Kaftanın kolları, ilikleri ve kuşağı vardır (Ögel TKTG5, s. 6).
+  - Dede Korkut'ta kırmızı ve ak kaftan, mutlu gün kaftanı geçer (Ögel TKTG6, s. 420).
+- **Oyunda:** Kürk yakalı kaftan.
+- **Uyum:** Uyumlu.
+
+## Sonraki okumalar
+
+- **Dede Korkut, Tepegöz boyu:** yüzük, pınar, Basat. 2. işten önce okunacak.
+- **İnan, *Şamanizm*:** abaası, Albastı ("Al ruhu hakkında"), kut ve ruh anlayışı.
+- **Ögel TKTG5:** takı ve küpe, 4. iş için. Kemer ve kemer tokası da aynı ciltte.
+- **Ögel M1:** demircilik ve Ergenekon, 7. iş için. Demirci ile Albastı bağı s. 69'da.

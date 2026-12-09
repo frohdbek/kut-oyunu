@@ -21,6 +21,8 @@ Oyuncu, kutu bedeninden ayrılmış ama ölmeyen genç bir **alp**tir. Bozkurt *
 
 **Anlatım tarzı:** Az konuşma, çevreden ve eşya açıklamalarından anlaşılan hikâye (souls tarzı). Diyaloglar kısa ve gizemli.
 
+**Kaynaklar:** Mitolojik unsurların kaynakları ve denetimi `docs/kaynakca.md` içindedir. Yeni bir unsur eklenince oraya kaynağı (yazar, kitap, sayfa) ya da `[YORUM]` / `[UYDURMA]` etiketiyle yazılır. Odak İslam öncesi Orta Asya, Göktürk, Uygur, Oğuz ve Altay-Sibirya inançlarıdır
+
 ## 3. Temel Oynanış Döngüsü
 
 Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen → Gelişim yap → Boss'u yen → Yeni bölgeyi aç
