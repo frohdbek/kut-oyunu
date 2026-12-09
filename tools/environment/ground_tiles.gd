@@ -69,6 +69,16 @@ const THEMES := {
 		path = [Color("302f27"), Color("423d30"), Color("564e3b"), Color("6f6449")],
 		bank = [Color("0c1517"), Color("122124"), Color("182c2d"), Color("2a4640")],
 	},
+	magara = { ## Bölge 3: kuru dağ otu, ılık gri kaya, kemik rengi toprak
+		soil = [Color("0f0d10"), Color("1c1719"), Color("2b2324"), Color("3e322e"), Color("5a4a3f")],
+		turf = [Color("1d1c18"), Color("37352a"), Color("5a5539"), Color("8a8150")],
+		rock = [Color("100f14"), Color("1c1a20"), Color("29262c"), Color("39353a"), Color("544e50"), Color("7d7470")],
+		wall = [Color("0a090c"), Color("100e12"), Color("161318"), Color("1e1a1f")],
+		timber = [Color("161010"), Color("32231d"), Color("553c2b"), Color("7c5a3c")],
+		moss = [Color("2a2620"), Color("403a2d"), Color("5f5640")],
+		path = [Color("342c29"), Color("463b35"), Color("5c4d43"), Color("776557")],
+		bank = [Color("0e0c10"), Color("161318"), Color("1e1a20"), Color("352f33")],
+	},
 }
 const BONE: Array[Color] = [Color("3a3438"), Color("736a60"), Color("a89c84")]
 const CARVING: Array[Color] = [Color("8c6b34"), Color("b98f45")]

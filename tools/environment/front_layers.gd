@@ -6,12 +6,14 @@ const WIDE := 1280
 const OBA: Array[Color] = [Color("05060e"), Color("0a0b16")]
 const FOREST: Array[Color] = [Color("03080a"), Color("081114")]
 const TOMB: Array[Color] = [Color("04040a"), Color("0a0a13")]
+const CAVE: Array[Color] = [Color("050406"), Color("0b090c")]
 
 
 static func images() -> Dictionary[String, Image]:
 	return {
 		oba_front = _steppe_front(), orman_front = _forest_front(),
 		kurgan_front = _cave_front(TOMB, 3), kok_front = _cave_front(FOREST, 5),
+		dag_front = _mountain_front(), magara_front = _cave_front(CAVE, 7),
 	}
 
 
@@ -121,4 +123,17 @@ static func _cave_front(ramp: Array[Color], salt: int) -> Image:
 		for y in int(length):
 			for thick in 1 + int((1.0 - y / length) * 2.5):
 				_dot(image, x + sin(y * 0.16 + i) * 2.0 + thick, y, ramp[int(thick == 0 and i % 3 == 0)])
+	return image
+
+
+## Dağ eteği: kaya blokları ve kuru dikenler; ortası boş kalır.
+static func _mountain_front() -> Image:
+	var image := _empty()
+	_edge(image, 5.0, CAVE, 6)
+	for stone: Array in [[120, 34, 18], [160, 18, 10], [520, 28, 14], [830, 40, 20], [870, 20, 11], [1180, 26, 13]]:
+		_stone(image, Vector2(stone[0], 270), Vector2(stone[1], stone[2]), CAVE)
+	for i in 90:
+		var x := _noise(i, 1, 61) * WIDE
+		if sin(x / WIDE * TAU * 4.0 + 2.0) > 0.0:
+			_blade(image, Vector2(x, 270), 8.0 + _noise(i, 2, 61) * 18.0, (_noise(i, 3, 61) - 0.5) * 18.0, 1.6, CAVE[i % 2])
 	return image

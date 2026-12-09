@@ -19,6 +19,7 @@ const PEAKS := {
 	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
 	arcura_alert = -9.0, arcura_windup = -14.0, arcura_death = -9.0,
 	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0,
+	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
@@ -772,4 +773,45 @@ func ui_select() -> Synth:
 	var s := Synth.new(0.4)
 	s.pluck(0.0, 146.8, 0.8, 0.4, 0.6, 0.985)
 	s.pluck(0.03, 220.0, 0.8, 0.36, 0.6, 0.985)
+	return s
+
+
+# --- Mağara
+
+## Sarkıt kopmadan önce: taşın içinden gelen kuru çıtırtılar ve dökülen çakıl.
+func stone_crack() -> Synth:
+	var s := Synth.new(0.7)
+	for at: float in [0.0, 0.11, 0.17, 0.33, 0.41]:
+		s.noise(at, 0.05, 2600.0, 900.0, 2.2, 0.9, 0.001, 0.015)
+		s.tone(at, 0.04, 420.0, 190.0, 0.35, 0.001, 0.012)
+	var at := 0.1
+	while at < 0.6:
+		s.noise(at, 0.03, s.rng.randf_range(1800.0, 4200.0), 1500.0, 3.0, s.rng.randf_range(0.15, 0.4), 0.001, 0.01)
+		at += s.rng.randf_range(0.02, 0.06)
+	return s
+
+
+## Sarkıt yere çakılır, parçalanır.
+func stone_shatter() -> Synth:
+	var s := Synth.new(1.2)
+	s.drum(0.0, 1.0, 70.0, 0.22)
+	s.noise(0.0, 0.25, 1600.0, 380.0, 1.2, 1.0, 0.001, 0.08)
+	var at := 0.03
+	while at < 0.7:
+		s.noise(at, 0.05, s.rng.randf_range(1200.0, 3600.0), 900.0, 2.5, s.rng.randf_range(0.2, 0.6) * (1.0 - at), 0.001, 0.02)
+		at += s.rng.randf_range(0.015, 0.05)
+	s.reverb(0.35, 1.0)
+	return s
+
+
+## Kaya tıkacı yerinden oynayıp yuvarlanır.
+func boulder_roll() -> Synth:
+	var s := Synth.new(2.0)
+	s.noise(0.0, 1.5, 90.0, 260.0, 1.2, 1.0, 0.3, 0.4)
+	var at := 0.0
+	while at < 1.4:
+		s.drum(at, s.rng.randf_range(0.25, 0.5), s.rng.randf_range(45.0, 70.0), 0.12)
+		at += s.rng.randf_range(0.12, 0.22)
+	s.drum(1.5, 1.0, 52.0, 0.3)
+	s.reverb(0.4, 1.4)
 	return s

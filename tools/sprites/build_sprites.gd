@@ -48,6 +48,10 @@ var _props := {
 	tin_relic = "res://tools/environment/tin_relic.gd",
 	planted_axe = "res://tools/environment/planted_axe.gd",
 	reeds = "res://tools/environment/reeds.gd",
+	boulder = "res://tools/environment/boulder.gd",
+	rock_crack = "res://tools/environment/rock_crack.gd",
+	stalactite = "res://tools/environment/stalactite.gd",
+	bone_pile = "res://tools/environment/bone_pile.gd",
 }
 
 

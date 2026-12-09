@@ -53,11 +53,11 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Tin:** Ruh dışarıdayken azalır; bedendeyken ve kılıçla vurdukça dolar. Bitince ruh döner
 - **Kut koparma:** Ruh yakındaki düşmanın kutunu koparır; düşman sersemler, kalkanı düşer, sıradaki vuruş kritiktir. Bosslara işlemez (`EnemyStats.can_be_ripped`)
 - **Bedeli:** Ruhsuz beden savunmasızdır, daha çok yaralanır ve vurulunca ruh geri çekilir
-- **Ruh mührü** (`SpiritSeal`) yalnızca ruhla çözülür, bağladığı nesneyi (`bound`) kalıcı açar: perde (`SpiritVeil`), kök köprü (`RootBridge`) veya sallanan kütük. Yeni nesne bağlamak için `open(instant)` yeter
+- **Ruh mührü** (`SpiritSeal`) yalnızca ruhla çözülür, bağladığı nesneyi (`bound`) kalıcı açar: perde (`SpiritVeil`), kök köprü (`RootBridge`), sallanan kütük veya kaya tıkacı (`RockPlug`). Yeni nesne bağlamak için `open(instant)` yeter
 - **Süreli düğüm** (`hold_time`, altın rengi) bir süre sonra geri bağlanır (`close()`); beden o arada perdeyi geçerse kalıcı çözülür. Düğüm, perdenin dibindeki bedenin erişiminden (252 px) uzağa konur
 - **Ata tılsımı** (`TinRelic`) Tin'i kalıcı artırır
 - Sayılar `PlayerStats` "Ruh" grubunda, `Spirit` ve `TinComponent` içinde. Nesneler `scenes/objects/spirit/`
-- `spirit_sight` grubundakilere ruh çıkınca ve dönünce `show_spirit(active)` çağrılır. Bedenleri durdurup ruhu geçiren engeller 6. fizik katmanındadır (`body_only`)
+- `spirit_sight` grubundakilere ruh çıkınca ve dönünce `show_spirit(active)` çağrılır. Bedenleri durdurup ruhu geçiren engeller (diken duvarı, dar yarık `rock_crack.tscn`) 6. fizik katmanındadır (`body_only`)
 
 ### Ölüm ve Kut
 - Düşman öldürünce **Kut** (ruh parası) kazanılır
@@ -107,7 +107,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Bölge 1 (Albastı) ve Bölge 2 (Yelbegen) bitti; sırada Bölge 3 var.**
+**Bölge 1 (Albastı) ve Bölge 2 (Yelbegen) bitti. Bölge 3 kuruldu, boss Tepegöz sırada.**
 
 **Bölgeler arası geçiş:** Karşılıklı iki `LevelExit` (`scenes/objects/level_exit.tscn`) aynı `exit_id` değerini taşır. Can ve kımız geçişte olduğu gibi kalır. Yeni bölgede dinlenmeden ölen oyuncu son dinlendiği bölgede dirilir, Kut'u öldüğü bölgede kalır. Boss'un ardındaki yol `BossArena` içindeki isteğe bağlı `ExitDoor` ile kapalıdır, zaferle açılır
 
@@ -127,7 +127,17 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 3. **Kısayol:** Orman içi ağacının solundaki kapı yalnızca sağdan açılır, ormanın başına bağlar
 4. **Kök geçidi (isteğe bağlı, yalnızca ruhla):** İlk kuyunun solunda; dipsiz çukur ve kök köprü → düğümlü kütük → süreli düğümle açılan perde → Kalkanlı Gölge, Abası Okçu ve ikinci ata tılsımı
 5. **Dikenli duvar** (`ThornWall`): Bedeni durdurur, ruhu geçirir. Ardındaki düğüm ruhla çözülünce dökülür
-6. **Yelbegen'in açıklığı:** Taş geçidin ardında, haritanın sağ ucu. Bölge 3'ün yolu buradan açılacak
+6. **Yelbegen'in açıklığı:** Taş geçidin ardında, haritanın sağ ucu. Yelbegen yenilince arenanın sağ kapısı açılır, Tepegöz'ün Mağarası'na çıkar
+
+### Bölge 3 planı: Tepegöz'ün Mağarası
+`scenes/levels/magara/tepegoz_magarasi.tscn`. Dede Korkut'taki Tepegöz: çobanın ve perinin oğlu, yurdun koyununu ve insanını yiyen tek gözlü dev.
+1. **Dağ eteği (yüzey, soldan sağa):** Orman çıkışı → yağmalanmış çoban ağılı (kırık çit, koyun kemikleri) → ağıl ağacı → kayalık yamaç (okçular) → mağara ağzı
+2. **Mağara (yeraltı):** Üst mağara sağa ve aşağı iner (kemik odası, düşen sarkıtlar). Kuyudan inilen derin geçit sola döner: kemik köprü (dipsiz yarığın üstünde çürük tahtalar), okçu kayası, mağara ağacı, kazıklı çukur
+3. **Kısayol:** Derin geçidin sol ucundaki kapı yalnızca içeriden açılır, ağıldan inen kuyuya bağlar
+4. **Dar yarık (isteğe bağlı, yalnızca ruhla):** Kapının solunda. Ruh, bedenin sığmadığı yarıktan geçip düğümü çözer; kaya tıkacı yuvarlanır, kısayol kuyusunun dibindeki alt yol açılır. Ardında üçüncü ata tılsımı
+5. **Tepegöz'ün yatağı:** Mağara ağacının odasındaki dar kuyudan inilir; ocak ve kemik yığınları. Boss arenası buraya kurulacak
+
+**Tepegöz (boss, taslak):** Peri anasının yüzüğü derisini kılıca kapatır; yalnızca tek gözü yaralanır, göz eğildiğinde (yumruk, yakalama, sersemleme) erişilir. Göz ruhu da görür: yakına gelen ruhu yakalayıp Tin'ini emer; bakmıyorken ruh yüzüğü koparırsa deri bir süre kesilir. **Faz 2:** Kör olur, sese saldırır; koşmak, takla ve vuruş ses çıkarır, ruh sessizdir
 
 ### Tuzaklar (`scenes/objects/traps/`)
 | Tuzak | Davranış |
@@ -136,6 +146,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 | **Sallanan kütük** | Hızlıyken vurur ve savurur, yavaşladığı uçlarda zararsızdır. Düğümü varsa ruh çözer: düşer, altındakini ezer, bir daha sallanmaz |
 | **Çürük tahta** | Basınca çatırdar, yarım saniye sonra düşer, sonra yerine gelir |
 | **Kazıklar** | Değdikçe yaralar |
+| **Sarkıt** | Altına yaklaşanı sezer: çatırdar, toz döker, sonra düşüp parçalanır. Yürüyen yaralanır; duran veya koşan kurtulur. Dinlenince yerine gelir |
 
 - Tuzaklar bloklanamaz (`AttackData.can_be_blocked = false`) ve düşmanları da yaralar. Düşmanı kütüğün erişiminden (yaklaşık 6 karo) uzağa yerleştir
 - `traps` grubundakiler dinlenince `reset()` ile yeniden kurulur; vuruş alanı `Hazard` sınıfıdır
@@ -203,13 +214,13 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Normal map:** `tools/normal_map.gd` karoların ve sprite'ların kabartısını çizimden çıkarır (`<ad>_n.png`). Çok kareliler `<ad>_frames.tres` içinde, tek kareliler `<ad>_lit.tres` ile kullanılır; sahnede PNG yerine bunu bağla. Elle çizilmiş PNG'nin `_n.png` dosyası da yenilenmeli. Kendi parlayanlarda `is_lit = false`
 - **Işık:** Bölümün `ambient`, `deep_ambient` ve `moon_*` değerleri; yeraltında ay söner. `FlickerLight` hem hale hem gerçek ışıktır (`energy`, `reach`, `height`). Işık yalnızca -6 ile 6 arasındaki `z_index` değerlerine düşer. Karakterlerin ayak gölgesi `GroundShadow`
 - **Ateşin gölgesi:** `FlickerLight.casts_shadow` açık ateşlerin ışığını karakterler keser (yalnızca arkadaki yüzeylerde), `GroundShadow` ateşten öteye uzar
-- **Hava** (`Atmosphere`, `scenes/levels/atmosphere/`): Arka plan sahnesinde durur; pus, ay huzmesi, alçak sis, ışıma ve renk ayarı. Değerler bölge ve yeraltı başına `AtmosphereData` (`oba`, `kurgan`, `orman`, `kok`). Yeni bölge: arka plana `atmosphere.tscn` koy, `surface` ve `deep` ver. `mist_behind` artınca düşmanlar silikleşir, `back_shade` onları öne çıkarır
+- **Hava** (`Atmosphere`, `scenes/levels/atmosphere/`): Arka plan sahnesinde durur; pus, ay huzmesi, alçak sis, ışıma ve renk ayarı. Değerler bölge ve yeraltı başına `AtmosphereData` (`oba`, `kurgan`, `orman`, `kok`, `dag`, `magara`). Yeni bölge: arka plana `atmosphere.tscn` koy, `surface` ve `deep` ver. `mist_behind` artınca düşmanlar silikleşir, `back_shade` onları öne çıkarır
 - **Ortak gölgelendirici değerleri:** `rim_color`, `rim_strength`, `wind_strength` havadan gelir, yeraltında kısılır
 - **Yaşayan dünya** (`scenes/objects/world/`): Her bölümde bir `Air` düğümü (`LivingWorld`; `oba_air.tscn`, `orman_air.tscn`) bulunur. Otlara rüzgârı verir, otu yürüyenlerden eğer, uçuşanları (`Swarm`) kameranın çevresinde tutar. `BackTiles` duvarı olan boşluk kapalı yer sayılır
 - **Rüzgâr:** Ortak esinti `wind.gdshaderinc` içinde. Yeni nesneye `wind_prop.gdshader` verilir (`frame`, `foot`, `stiff`, `bend`). `wind_tiles.gdshader` karo türünü `STRIPS` satır numarasından tanır; satırlar değişirse orası da değişmeli
 - **Su** (`Water`): Zeminin üst çizgisine konur, çarpışması yoktur. Gölet zeminin önünde durur ve altı dolu toprak olmalıdır; `is_puddle` yürünen yüzeydedir, yüksekliği 10–14 px. Yerleşimi `tests/test_dunya.gd` denetler
-- **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`); her tema kendi karo resmini ve TileSet'ini alır
-- **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder. Uzak katmanlar `SOFTNESS` ile önceden bulanıklaştırılır, sahnede `texture_filter = Linear`
+- **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`, `magara`); her tema kendi karo resmini ve TileSet'ini alır
+- **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`, dağ: `mountain_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder. Uzak katmanlar `SOFTNESS` ile önceden bulanıklaştırılır, sahnede `texture_filter = Linear`
 - **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
 - **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
 
@@ -322,6 +333,9 @@ res://
   - [x] Kara Orman: bölüm, bölge geçişi, tuzaklar, Arçura
   - [x] Boss: Yelbegen ve arenası
 - [ ] Bölge 3 ve sonrası
+  - [x] Tepegöz'ün Mağarası: bölüm, bölge geçişi, sarkıt, dar yarık ve kaya tıkacı
+  - [ ] Yeni düşman
+  - [ ] Boss: Tepegöz ve arenası
 
 ### Aşama 6 — Başyapıta doğru
 - [x] Bedenden ayrılma: Oba'da deneme (ata odası)
