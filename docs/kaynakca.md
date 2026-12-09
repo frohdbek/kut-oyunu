@@ -166,10 +166,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - "Börte" sözü eski Moğolcada gök rengi demektir ve "gök yeleli" kurtla birlikte yorumlanır (Ögel M2, s. 120).
 - **Oyunda:** Gök renkli bozkurt, rehber.
 - **Uyum:** Uyumlu. Kurt ve gök rengi kaynakta var. Adın dişi kurda ait olması Esin'in okumasıyla destekleniyor; "Asena" yazımı ise sonraki dönemin yaygın biçimi [YORUM].
-- **Öneri (onay bekliyor):**
-  - (a) Ad kalsın, [YORUM] olarak yazılsın. Ağaç sözlerinden birinde "Aşina" biçimi geçebilir.
-  - (b) Kaynaklı bir adla değiştirilsin, örneğin "Börte" ya da "Gök Börü".
-  - Benim önerim (a): Esin'in okuması adı destekliyor, oyuncular adı tanıyor.
+- **Karar (Aralık 2026):** Ad korunur, [YORUM] olarak işaretlenir. Ağaç sözlerinden birinde "Aşina" biçimi geçebilir.
 - **Not:** Göktürklerin "ata mağarası" (Ögel M1, s. 21) Bölge 3 için güzel bir bağ.
 
 ### Kavramlar
