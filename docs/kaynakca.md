@@ -116,9 +116,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 - **Oyunda:** Kütük kılığındaki orman ruhu düşman.
 - **Uyum:** Davranış "orman iyesi"yle uyumlu. Adın kaynağı yok.
 - **Not:** Ad bilinen haliyle İdil-Ural (Tatar, Çuvaş) halk inancından geliyor. Kaynak kuralı 3'e göre bu sınırda bir durum.
-- **Öneri (onay bekliyor):**
-  - (a) Bayat ya da İnan'da doğrulanırsa kalsın.
-  - (b) Doğrulanmazsa ad "Orman İyesi" olsun ya da [YORUM] olarak etiketlenip kalsın.
+- **Karar (Aralık 2026):** Ad korunur, [YORUM] olarak işaretlenir. Bayat'ın *Türk Mitolojik Sistemi* eklenirse yeniden bakılır.
 
 **Abası (Abası Okçu)**
 - **Kaynak:**
