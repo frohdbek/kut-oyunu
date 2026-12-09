@@ -146,6 +146,11 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Arenada bir pınar olsun, yeraltı kapısı olarak.
   - Keçi postu ve kızgın şiş motifleri faz 2'de kullanılabilir. Örneğin körken postla gizlenme.
 
+**Kazancı**
+- **Kaynak:** Oğuz, Tepegöz'e "Yünlü Koca ile Yapağılı Koca" adlı iki adamı aşçı olarak verir (DK, s. 106).
+- **Oyunda:** Sırtında kaynar kazan, elinde kepçe taşıyan kambur ihtiyar. Kepçe sallar, uzaktakinin önüne kaynar çorba döker; kutu koparılınca kazanı devrilir.
+- **Uyum:** Ad ve görevi kaynaktan, kişiliği ve dövüşü [YORUM].
+
 **Kara Kuş**
 - **Kaynak:**
   - Kaşgarlı'da Müşteri (Jüpiter) gezegeninin adıdır; gece ile gündüzü ölçer (Esin, s. 47; Ögel M2, s. 217).

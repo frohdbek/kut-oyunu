@@ -23,6 +23,7 @@ var _characters := {
 	yelbegen = "res://tools/sprites/yelbegen.gd",
 	yelbegen_yarali = "res://tools/sprites/yelbegen_yarali.gd",
 	asena = "res://tools/sprites/asena.gd",
+	kazanci = "res://tools/sprites/kazanci.gd",
 }
 var _props := {
 	sacred_tree = "res://tools/environment/sacred_tree.gd",

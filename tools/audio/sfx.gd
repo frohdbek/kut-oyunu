@@ -18,6 +18,7 @@ const PEAKS := {
 	okcu_alert = -13.0,
 	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
 	arcura_alert = -9.0, arcura_windup = -14.0, arcura_death = -9.0,
+	kazanci_alert = -11.0, kazanci_windup = -16.0, kazanci_death = -10.0, broth_pour = -9.0, broth_sizzle = -17.0,
 	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0,
 	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
@@ -416,6 +417,52 @@ func arcura_death() -> Synth:
 	s.voice(0.0, 1.0, [90.0, 60.0, 38.0], [[[480.0, 220.0], 5.0, 1.0], [[1000.0, 600.0], 7.0, 0.4]], 1.4, 0.03, 0.6, 0.08, 0.4)
 	for i in 9:
 		s.noise(0.05 + i * 0.08 + s.rng.randf() * 0.04, 0.07, s.rng.randf_range(500.0, 1600.0), 400.0, 2.5, 0.7 - i * 0.05, 0.001, 0.016)
+	return s
+
+
+## Kazancı: öksüren, hırıldayan ihtiyar.
+func kazanci_alert() -> Synth:
+	var s := Synth.new(1.0)
+	s.voice(0.0, 0.25, [150.0, 120.0], [[[520.0, 700.0], 4.0, 1.0], [[1500.0, 1200.0], 5.0, 0.5]],
+			1.0, 0.01, 0.08, 0.35, 0.35)
+	s.voice(0.32, 0.55, [135.0, 160.0, 95.0], [[[600.0, 820.0, 420.0], 4.0, 1.0], [[1400.0, 1000.0], 6.0, 0.4]],
+			0.9, 0.04, 0.25, 0.3, 0.3)
+	return s
+
+
+func kazanci_windup() -> Synth:
+	var s := Synth.new(0.45)
+	s.voice(0.0, 0.42, [110.0, 140.0], [[[480.0, 760.0], 4.0, 1.0]], 1.0, 0.1, 0.1, 0.4, 0.5)
+	return s
+
+
+func kazanci_death() -> Synth:
+	var s := Synth.new(1.3)
+	s.voice(0.0, 0.8, [160.0, 120.0, 70.0], [[[700.0, 420.0], 4.0, 1.0], [[1300.0, 800.0], 6.0, 0.4]],
+			1.0, 0.02, 0.5, 0.35, 0.4)
+	s.tone(0.6, 0.7, 210.0, 205.0, 0.35, 0.002, 0.5, METAL) # Yere düşen kazan
+	s.noise(0.2, 1.0, 700.0, 3200.0, 1.6, 0.12, 0.25, 0.25)
+	return s
+
+
+## Kazandan dökülen kaynar çorba: şıpırtı ve cızırtı.
+func broth_pour() -> Synth:
+	var s := Synth.new(1.2, false, 71)
+	s.noise(0.0, 1.1, 500.0, 260.0, 1.2, 0.8, 0.04, 0.6)
+	s.noise(0.05, 1.1, 3500.0, 5200.0, 2.0, 0.35, 0.1, 0.8)
+	for i in 9:
+		var at := 0.05 + s.rng.randf() * 0.8
+		var pitch := s.rng.randf_range(300.0, 700.0)
+		s.tone(at, 0.06, pitch, pitch * 1.8, 0.25, 0.002, 0.03)
+	return s
+
+
+func broth_sizzle() -> Synth:
+	var s := Synth.new(0.8, false, 72)
+	s.noise(0.0, 0.8, 4200.0, 3800.0, 1.5, 1.0, 0.05, 0.5)
+	for i in 6:
+		var pitch := s.rng.randf_range(400.0, 900.0)
+		s.tone(s.rng.randf() * 0.6, 0.05, pitch, pitch * 1.6, 0.3, 0.002, 0.03)
 	return s
 
 

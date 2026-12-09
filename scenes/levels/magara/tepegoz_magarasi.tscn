@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/abasi_okcu/abasi_okcu.tscn" id="24_p80yb"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="25_l2kpe"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="26_ciyd1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/kazanci.tscn" id="kazanci"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="27_y7ikn"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="29_aax0l"]
@@ -263,19 +264,19 @@ position = Vector2(2112, 816)
 [node name="KaraGolge1" parent="." unique_id=225217345 instance=ExtResource("25_l2kpe")]
 position = Vector2(1376, 480)
 
-[node name="KaraGolge2" parent="." unique_id=292883904 instance=ExtResource("25_l2kpe")]
+[node name="Kazanci1" parent="." unique_id=292883904 instance=ExtResource("kazanci")]
 position = Vector2(1920, 528)
 
-[node name="KaraGolge3" parent="." unique_id=1277363742 instance=ExtResource("25_l2kpe")]
+[node name="KaraGolge2" parent="." unique_id=1277363742 instance=ExtResource("25_l2kpe")]
 position = Vector2(2720, 672)
 
-[node name="KaraGolge4" parent="." unique_id=838809478 instance=ExtResource("25_l2kpe")]
+[node name="Kazanci2" parent="." unique_id=838809478 instance=ExtResource("kazanci")]
 position = Vector2(2848, 864)
 
-[node name="KaraGolge5" parent="." unique_id=1717346408 instance=ExtResource("25_l2kpe")]
+[node name="KaraGolge3" parent="." unique_id=1717346408 instance=ExtResource("25_l2kpe")]
 position = Vector2(1280, 864)
 
-[node name="KaraGolge6" parent="." unique_id=579199521 instance=ExtResource("25_l2kpe")]
+[node name="KaraGolge4" parent="." unique_id=579199521 instance=ExtResource("25_l2kpe")]
 position = Vector2(384, 992)
 start_facing = 1
 

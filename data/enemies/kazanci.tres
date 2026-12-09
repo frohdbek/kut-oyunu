@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/kazanci_ladle_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/kazanci_ladle_2.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kazancı"
+max_health = 115.0
+kut_reward = 60
+poise = 45.0
+blood_color = Color(0.55, 0.1, 0.1, 1)
+move_speed = 30.0
+turn_delay = 0.35
+detection_range = 130.0
+lose_range = 220.0
+attack_range = 84.0
+attack_cooldown = 0.9
+cooldown_variance = 0.4
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+alert_sound = &"kazanci_alert"
+death_sound = &"kazanci_death"
+hurt_duration = 0.35

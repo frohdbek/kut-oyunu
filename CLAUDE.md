@@ -164,6 +164,8 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 
 **Bölge 2'de ayrıca:** **Arçura** (orman ruhu): kütük kılığında bekler, yaklaşınca doğrulur (`Rise` durumu), yavaş ama uzun kollu ve ağır vurur. Gerçek kütüklerin arasına konur.
 
+**Bölge 3'te ayrıca:** **Kazancı** (Tepegöz'ün aşçısı): sırtında kaynar kazan, elinde kepçe. Yakındakine iki vuruşluk kepçe kombosu (parry edilir), uzaktakinin önüne kaynar çorba döker (`BoilingSpill`): yere yayılır, birkaç saniye basanı haşlar, kalkan ve parry işlemez. Kutu koparılınca kazan devrilir, çorba kendi ayağına dökülür, bir daha dökemez.
+
 Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegraph)** olmalı.
 
 **Uyarı parıltısı:** Vuruştan hemen önce silahta veya gözde çakar (`AttackData.glint_offset`). Altın yıldız parry edilir; kızıl halkalı yıldız ve kızıl çevre çizgisi edilmez. Yeni düşman saldırısına `glint_offset` ver.
@@ -336,7 +338,7 @@ res://
   - [x] Boss: Yelbegen ve arenası
 - [ ] Bölge 3 ve sonrası
   - [x] Tepegöz'ün Mağarası: bölüm, bölge geçişi, sarkıt, dar yarık ve kaya tıkacı
-  - [ ] Yeni düşman
+  - [x] Yeni düşman: Kazancı
   - [ ] Boss: Tepegöz ve arenası
 
 ### Aşama 6 — Başyapıta doğru
