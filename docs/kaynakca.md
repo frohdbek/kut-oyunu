@@ -17,10 +17,11 @@ Kitaplar projeye kopyalanmaz. Alıntılar kısa tutulur, gerisi özettir.
 | Ögel M1 / M2 | Bahaeddin Ögel, *Türk Mitolojisi* I ve II | Metni aranabilir |
 | Ögel TKTG 1–9 | Bahaeddin Ögel, *Türk Kültür Tarihine Giriş* 1–9 | Metni aranabilir |
 | Esin | Emel Esin, *Türk Kozmolojisine Giriş* | Metni aranabilir |
-| DK | Muharrem Ergin, *Dede Korkut Kitabı* | Taranmış görüntü, sayfa sayfa okunmalı |
-| İnan | Abdülkadir İnan, *Tarihte ve Bugün Şamanizm* | Taranmış görüntü, sayfa sayfa okunmalı |
+| Esin İkon | Emel Esin, *Türk Sanatında İkonografik Motifler* (Kabalcı) | Metni aranabilir |
+| DK | *Dede Korkut Kitabı* (M. Ergin'den günümüz Türkçesine sadeleştirilmiş, hisargazetesi.com baskısı) | Metni aranabilir. Tepegöz boyunda s. 108 ile 109 arası eksik (göz kör etme ve koç postu) |
+| İnan | Abdülkadir İnan, *Tarihte ve Bugün Şamanizm: Materyaller ve Araştırmalar* | Metni aranabilir |
 
-Esin'in *Türk Sanatında İkonografik Motifler* ve Fuzuli Bayat'ın *Türk Mitolojik Sistemi* kitapları klasörde yok.
+Fuzuli Bayat'ın *Türk Mitolojik Sistemi* klasörde yok.
 
 ## 1. Kaynak denetimi (Aralık 2026)
 
@@ -78,6 +79,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 - **Kaynak:**
   - Kök Türk yazıtlarında "Umay Katun" diye geçer. Kağanın eşine benzetilir, adı doğumdaki çocuk zarı anlamına gelir. İlk dönemde kozmik bir yönü görülmez (Esin, s. 60).
   - Altay şamanlarına göre insanlar türediğinde Umay Ana'yla birlikte iki kayın ağacı da yere indi (Ögel M1, s. 94).
+  - Kül Tegin yazıtında Bilge Kağan, annesini "Umay gibi" diye anar. Tonyukuk yazıtında "Tanrı, Umay ve kutsal Yer-Su" Türklere yardım eder. Umay çocukları koruyan dişi bir ruhtur; Kaşgarlı'ya göre "Umay'a tapınan oğul sahibi olur" (İnan, s. 35–36).
 - **Oyunda:** Gizli NPC, kutsama verir.
 - **Uyum:** Uyumlu.
 - **Öneri:** Kutsaması doğum, çocuk ve yeniden doğuşla ilgili olsun. Örneğin ölümde düşen Kut'un bir kısmını koruyabilir [YORUM]. Kayın ağacı yanında görünebilir.
@@ -88,9 +90,10 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Kara Albastı ve Sarı Albastı diye iki türü vardır. Kitanlarda ölüm veren ama insanlığın da anası olan "Kırmızı kadın" ile karşılaştırılır (Ögel M1, s. 300).
   - Loğusaların ciğerini çalar. Keçi ya da tilki donuna girebilir. Baksı kopuzla onu kovar (Ögel TKTG9, s. 12).
   - Demirciden korkar. Kazaklar loğusayı korumak için demir ya da çekiç tutup "Demirci geldi!" diye bağırır (Ögel M1, s. 69).
+  - Dağınık saçlı bir kocakarı biçiminde düşünülür. Demirden, kırmızı renkten ve tüfek sesinden korkar; dağ kayalarında ve nehir kıyılarında yolculara oyun oynar. Bütün Türk boylarında aynı kötü ruhun adıdır (İnan, s. 169–171).
 - **Oyunda:** Uzun saçlı, gölgeden dişi ruh. Mezar odasında, ışınlanır, karanlıkta gizlenir.
 - **Uyum:** Ana çizgide uyumlu: dişi, karanlık, insanı yıkan bir ruh.
-- **Not:** Uzun saç kaynaklarda bulunamadı [YORUM]. "Kara Albastı" adı kaynakta var.
+- **Not:** Saç kaynakta var ("dağınık saçlı"); gençlik ve gölge biçimi [YORUM]. "Kara Albastı" adı kaynakta var.
 - **Öneri:**
   - Albastı'nın eşya açıklamasına ya da ağaç sözlerine "ciğer çalan", "Kara Albastı" ve "demirden korkar" ayrıntıları eklenebilir.
   - İleride demirci NPC'si Albastı'ya karşı bir şey verebilir [YORUM].
@@ -108,7 +111,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 
 **Arçura**
 - **Kaynak:**
-  - Ad eldeki kitaplarda geçmiyor [DOĞRULANMADI].
+  - Ad eldeki kitaplarda geçmiyor; İnan'da da yok [DOĞRULANMADI].
   - Yalnızca genel bir "orman iyesi", yani ormanın sahibi ruh var. Kuzeydoğu Türklerinde ev iyesiyle yan yana anılır (Ögel M2, s. 486, 489).
 - **Oyunda:** Kütük kılığındaki orman ruhu düşman.
 - **Uyum:** Davranış "orman iyesi"yle uyumlu. Adın kaynağı yok.
@@ -118,10 +121,13 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - (b) Doğrulanmazsa ad "Orman İyesi" olsun ya da [YORUM] olarak etiketlenip kalsın.
 
 **Abası (Abası Okçu)**
-- **Kaynak:** "Abaası" (Yakut kötü ruhları) eldeki aranabilir kitaplarda bulunamadı [DOĞRULANMADI].
+- **Kaynak:**
+  - Yakut Türklerinde adı ve karakteriyle Albastı'yı andıran "abası" ruhları vardır. Kötü ve obur ruhlardır (İnan, s. 171).
+  - En belirgin işleri insanın kutunu, yani ruhunu alıp götürmektir. Öbür Türklerde Albastı bunun yerine ciğeri alır (İnan, s. 171).
 - **Oyunda:** Boynuzlu kukuletalı, tek gözlü okçu.
-- **Uyum:** Ad Yakut inancından gelir ve kural 3'e uyar, ama sayfa gösterilemiyor.
-- **Öneri:** İnan'ın *Şamanizm*'i taranmış olduğu için ayrıca okunmalı. Bulunursa sayfası eklenir, bulunmazsa [YORUM] olarak kalır.
+- **Uyum:** Güçlü uyum. Kut çalan bir ruh, kut üstüne kurulu bir oyuna tam oturuyor. Ad Yakut inancından, kural 3'e uyuyor.
+- **Not:** Boynuz, tek göz ve okçuluk [YORUM].
+- **Öneri:** Eşya açıklamasında ya da ağaç sözünde "kut kapan" yönü vurgulanabilir. Okçunun oku isabet edince az miktarda Tin ya da Kut çalması ileride düşünülebilir [YORUM].
 
 **Tepegöz**
 - **Kaynak:**
@@ -129,9 +135,15 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Tepegöz bir çobanla peri kızının birleşmesinden, bir pınar başında doğar. Pınar, yeryüzüyle yeraltı arasında bir kapı sayılır (Ögel M2, s. 67, 69).
   - Anadolu masallarındaki "Tepedengöz"de kahraman keçi postuna bürünüp kaçar, devin gözüne kızgın şiş sokar. Bu motifler Dede Korkut'ta da var (Ögel M2, s. 66).
   - Er Töştük destanındaki dev yalnızca kahramanın ruhunu ister (Ögel M2, s. 69).
+  - **Dede Korkut:**
+    - Çoban, Uzun Pınar'daki peri kızlarından birini tutar. Peri bir yıl sonra parlayan bir kütle bırakır; kütle tekme yedikçe büyür, yarılınca içinden tepesinde tek gözü olan bir oğlan çıkar (DK, s. 104–105).
+    - Emzirdiği dadıların önce sütünü, sonra kanını, sonra canını alır (DK, s. 105).
+    - Kovulunca peri anası parmağına bir yüzük takar: ona ok batmaz, kılıç kesmez (DK, s. 105).
+    - Bir ağacı söküp atarak elli altmış kişiyi öldürür. Oğuz'dan günde iki adam ve beş yüz koyun ister; aşçıları vardır (DK, s. 105–106).
+    - Basat'ın okları sırtında parçalanır; Tepegöz onları sinek sanır. Ölümünü getiren kınsız kılıç mağaradadır; Tepegöz "gözüm, yalnız gözüm" diye ağlar (DK, s. 108–110).
 - **Oyunda (taslak):** Peri anasının yüzüğü derisini korur, tek gözü yaralanabilir, göz ruhu görür, faz 2'de kör olur.
-- **Uyum:** Uyumlu.
-- **Not:** Yüzük ayrıntısı Dede Korkut metninden doğrulanacak (DK taranmış, 2. işte okunacak). Göz-ruh ilişkisi [YORUM]. Er Töştük'teki ruh isteyen dev buna kaynak sağlıyor.
+- **Uyum:** Güçlü uyum. Yüzük ve işlemeyen silahlar kaynakta aynen var.
+- **Not:** Göz-ruh ilişkisi [YORUM]. Er Töştük'teki ruh isteyen dev buna kaynak sağlıyor. Göz kör etme ve koç postu sahneleri bu DK baskısında eksik; Ögel M2, s. 66 kullanılır.
 - **Öneri:**
   - Arenada bir pınar olsun, yeraltı kapısı olarak.
   - Keçi postu ve kızgın şiş motifleri faz 2'de kullanılabilir. Örneğin körken postla gizlenme.
@@ -141,6 +153,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Kaşgarlı'da Müşteri (Jüpiter) gezegeninin adıdır; gece ile gündüzü ölçer (Esin, s. 47; Ögel M2, s. 217).
   - Rüya yorumlarında kara kuş kartaldan ve doğandan büyük, tehlikeli bir yırtıcıdır (Ögel M2, s. 573).
   - Gök ağacının tepesinde bir kuş bulunur. Kamların direğinin tepesindeki kuşa "gök kuşu" denir (Ögel M2, s. 176, 179).
+  - Uygur metinlerinde Garuda'nın karşılığıdır: "altın kanatlı telim karakuş". Karakuş Karahanlıların ongunudur; Çin hükümdarı Hotan hakanına "hakan ve altın kanatlı kuş" diye seslenir (Esin İkon, s. 102, 171). Kitapta "Tuğrıl ve Karakuş" adlı ayrı bir bölüm var (Esin İkon, s. 203–226).
 - **Oyunda:** Bölge 4'ün (Bayterek'in Dalları) bossu.
 - **Uyum:** Uyumlu. Ağacın tepesindeki kuşla birleştirmek [YORUM].
 - **Öneri:** Kara Kuş'u ağacın tepe kuşunun Erlik'le kararmış hali olarak kurmak. Gece-gündüz ölçüsünden bir zaman mekaniği türetmek de mümkün [YORUM].
@@ -148,14 +161,15 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 **Asena**
 - **Kaynak:**
   - Göktürk soy efsanesinde dişi kurt, kolları ve bacakları kesilen çocuğu besler; soy bir mağarada türer (Ögel M1, s. 20–21, 28).
-  - "Aşina" kurdun değil, Göktürk hükümdar ailesinin adıdır (Ögel M1, s. 28).
+  - Ögel'e göre "Aşina" Göktürk hükümdar ailesinin adıdır (Ögel M1, s. 28).
+  - Esin, kağan soyunu "Çinlilerin Aşina dediği efsanevi dişi börünün oğulları" diye anar. Pritsak'a göre ad "kurt" anlamına gelir (Esin İkon, s. 31, 36).
   - "Börte" sözü eski Moğolcada gök rengi demektir ve "gök yeleli" kurtla birlikte yorumlanır (Ögel M2, s. 120).
 - **Oyunda:** Gök renkli bozkurt, rehber.
-- **Uyum:** Kurt ve gök rengi uyumlu. "Asena"nın kurdun adı olması kaynakta yok; bu sonraki dönemlerin yaygın kullanımı.
+- **Uyum:** Uyumlu. Kurt ve gök rengi kaynakta var. Adın dişi kurda ait olması Esin'in okumasıyla destekleniyor; "Asena" yazımı ise sonraki dönemin yaygın biçimi [YORUM].
 - **Öneri (onay bekliyor):**
-  - (a) Ad kalsın, [YORUM] olarak yazılsın. Ağaç sözlerinden birinde "Aşina'nın anası" denebilir.
+  - (a) Ad kalsın, [YORUM] olarak yazılsın. Ağaç sözlerinden birinde "Aşina" biçimi geçebilir.
   - (b) Kaynaklı bir adla değiştirilsin, örneğin "Börte" ya da "Gök Börü".
-  - Benim önerim (a): oyuncular adı tanıyor, değiştirmenin maliyeti büyük.
+  - Benim önerim (a): Esin'in okuması adı destekliyor, oyuncular adı tanıyor.
 - **Not:** Göktürklerin "ata mağarası" (Ögel M1, s. 21) Bölge 3 için güzel bir bağ.
 
 ### Kavramlar
@@ -239,7 +253,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 
 ## Sonraki okumalar
 
-- **Dede Korkut, Tepegöz boyu:** yüzük, pınar, Basat. 2. işten önce okunacak.
-- **İnan, *Şamanizm*:** abaası, Albastı ("Al ruhu hakkında"), kut ve ruh anlayışı.
+- **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).
+- **Arçura:** Bayat'ın *Türk Mitolojik Sistemi* ya da başka bir İdil-Ural kaynağı gerekiyor.
 - **Ögel TKTG5:** takı ve küpe, 4. iş için. Kemer ve kemer tokası da aynı ciltte.
 - **Ögel M1:** demircilik ve Ergenekon, 7. iş için. Demirci ile Albastı bağı s. 69'da.
