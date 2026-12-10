@@ -233,6 +233,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Bölge 2'de ayrıca:** **Arçura** (orman ruhu): kütük kılığında bekler, yaklaşınca doğrulur (`Rise` durumu), yavaş ama uzun kollu ve ağır vurur. Gerçek kütüklerin arasına konur.
 
+**Üzüt** (`scenes/enemies/uzut/`, ölünün serseri ruhu): Oba'nın kurgan tünelinde ve Kurgan Yazısı'nın gizli kurganında. Yere basmaz, duvardan geçer; bedene süzülür, değince Tin emer ve alp'i ağırlaştırır (`Player.slow`, `PlayerStats.slow_scale`). Kılıç içinden geçer: ruh kutunu koparınca dağılır ve Tin verir, ya da büyü (`AttackData.is_spell`) dağıtır. Bedendeyken belli belirsiz, ruh çıkınca açık görünür. Şimdilik gölge klonunun çizimini soluk boyayla kullanır.
+
 **Mini boss: Balbal Beyi** (`scenes/enemies/balbal_beyi/`, Oba'nın gizli odası): Hanın ilk öldürdüğü bey, balbalların başı. Kara Gölge'nin iri, taş kabuklu biçimi; iki vuruşluk kombo. Canı %66 ve %33'e inince yere vurur (`call_attack`, parry edilmez) ve en yakın iki uyuyan balbalı (`SleepingBalbal`) Kara Gölge olarak kaldırır. Ruh, balbalın düğümünü çözerse o balbal yatışır, bir daha uyanmaz. Bir kez yenilir (`<bölüm>:balbal_beyi`); ödüller `Pickup.needs_flag` ile o an belirir.
 
 **Bölge 3'te ayrıca:** **Kazancı** (Tepegöz'ün aşçısı): sırtında kaynar kazan, elinde kepçe. Yakındakine iki vuruşluk kepçe kombosu (parry edilir), uzaktakinin önüne kaynar çorba döker (`BoilingSpill`): yere yayılır, birkaç saniye basanı haşlar, kalkan ve parry işlemez. Kutu koparılınca kazan devrilir, çorba kendi ayağına dökülür, bir daha dökemez.

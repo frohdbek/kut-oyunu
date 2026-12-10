@@ -64,6 +64,7 @@ var _roll_armed := false
 var _just_unpaused := false
 var _roll_held := 0.0
 var _sprint_exhausted := false
+var _slow_left := 0.0 ## Üzüt değdikçe alp ağırlaşır
 
 @onready var state_machine: StateMachine = $StateMachine
 @onready var visual: PlayerVisual = $Visual
@@ -112,6 +113,7 @@ func _notification(what: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_slow_left = maxf(_slow_left - delta, 0.0)
 	# Menüyü kapatan basış (gamepad B) aynı karede oyuna da geçmesin.
 	if not _just_unpaused and not input_locked:
 		_read_input(delta)
@@ -145,7 +147,18 @@ func apply_gravity(delta: float) -> void:
 	velocity.y = minf(velocity.y + gravity * delta, stats.max_fall_speed)
 
 
+## Alp bu süre boyunca ağır yürür (üzüt değince).
+func slow(duration: float) -> void:
+	_slow_left = maxf(_slow_left, duration)
+
+
+func is_slowed() -> bool:
+	return _slow_left > 0.0
+
+
 func apply_ground_movement(delta: float, speed := stats.move_speed) -> void:
+	if is_slowed():
+		speed *= stats.slow_scale
 	var direction := move_input()
 	var rate := stats.ground_friction if is_zero_approx(direction) else stats.ground_acceleration
 	velocity.x = move_toward(velocity.x, direction * speed, rate * delta)
@@ -154,7 +167,7 @@ func apply_ground_movement(delta: float, speed := stats.move_speed) -> void:
 
 func apply_air_movement(delta: float) -> void:
 	var direction := move_input()
-	var speed := stats.move_speed
+	var speed := stats.move_speed * (stats.slow_scale if is_slowed() else 1.0)
 	# Koşarak zıplayınca hız havada korunur.
 	if direction * velocity.x > 0.0:
 		speed = maxf(speed, absf(velocity.x))

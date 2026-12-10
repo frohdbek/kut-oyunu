@@ -42,16 +42,20 @@ func _run() -> void:
 func _test_placement() -> void:
 	var misplaced: Array[String] = []
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
+		if enemy.name.begins_with("Uzut"):
+			continue # Üzüt yere basmaz
 		var start := enemy.position
 		await _frames(1)
 		if not enemy.is_on_floor() and enemy.position.distance_to(start) > 3.0:
 			misplaced.append(enemy.name)
 	await _frames(30)
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
+		if enemy.name.begins_with("Uzut"):
+			continue
 		if not enemy.is_on_floor() or enemy.state_machine.current.name != &"Idle":
 			misplaced.append(enemy.name)
-	_check("19 düşman ve boss yerinde bekliyor %s" % [misplaced],
-			get_node_count_in_group(&"enemies") == 20 and misplaced.is_empty())
+	_check("21 düşman ve boss yerinde bekliyor %s" % [misplaced],
+			get_node_count_in_group(&"enemies") == 22 and misplaced.is_empty())
 	_check("oyuncu yerde başlıyor", _player.is_on_floor()
 			and absf(_player.position.y - SURFACE) < 1.0)
 

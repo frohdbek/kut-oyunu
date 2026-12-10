@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/bone_pile.tscn" id="33_ngqjn"]
 [ext_resource type="Resource" path="res://data/spells/davul.tres" id="34_r800y"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/tin_relic.tscn" id="34_u6ca6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="35_r800y"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="36_gykk3"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="39_brxjx"]
 [ext_resource type="Resource" path="res://data/talismans/yele_bagi.tres" id="41_v6sls"]
@@ -316,6 +317,9 @@ position = Vector2(2128, 320)
 spell = ExtResource("34_r800y")
 title = "KAM DAVULU"
 description = "C: Davul  ·  V: büyü değiştir  ·  I: Heybe, Kam"
+
+[node name="Uzut1" parent="." unique_id=281892252 instance=ExtResource("35_r800y")]
+position = Vector2(3184, 472)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1607534123]
 position = Vector2(144, 320)

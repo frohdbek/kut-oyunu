@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/balbal_beyi/balbal_beyi.tscn" id="39_x2su1"]
 [ext_resource type="Resource" path="res://data/spells/kut_cekme.tres" id="40_bqfv7"]
 [ext_resource type="Resource" path="res://data/items/balbal_tasi.tres" id="41_7nn3s"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="42_x2su1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="axe"]
@@ -555,6 +556,12 @@ goods = ExtResource("41_7nn3s")
 title = "BALBAL TAŞI PARÇASI"
 description = "Hanın gömülen satırı.  I: Heybe"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
+
+[node name="Uzut1" parent="." unique_id=484264100 instance=ExtResource("42_x2su1")]
+position = Vector2(1600, 552)
+
+[node name="Uzut2" parent="." unique_id=738628195 instance=ExtResource("42_x2su1")]
+position = Vector2(1936, 552)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

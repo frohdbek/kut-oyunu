@@ -63,6 +63,7 @@ extends Resource
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
 
 @export_group("Ruh")
+@export_range(0.1, 1.0) var slow_scale := 0.55 ## Üzüt değerken yürüyüş hızı çarpanı
 @export var spirit_drain := 22.0 ## Ruh dışarıdayken saniyede giden Tin
 @export var rip_cost := 35.0 ## Kut koparmanın Tin bedeli
 @export var rip_stun := 2.8 ## Kutu koparılan düşmanın savunmasız kaldığı süre, sn

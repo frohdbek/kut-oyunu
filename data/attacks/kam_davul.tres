@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+is_spell = true
 damage = 2.0
 poise_damage = 60.0
 knockback = 150.0

@@ -18,6 +18,7 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export var block_stamina_cost := 25.0 ## Bloklayanın kaybettiği stamina
 @export var can_be_parried := true
 @export var can_be_blocked := true ## Tuzaklarda kapalı: kalkan değil takla kurtarır
+@export var is_spell := false ## Kam büyüsünün vuruşu; kılıcın geçtiği üzüt yalnızca buna dağılır
 @export var is_spirit := false ## Ruhani bir yaratığın vuruşu (Albastı, klonlar); Kızıl Şerit buna karşı korur
 @export var breaks_guard := false ## Kalkanı yarar: hasar vermez ama kalkanlı düşman sersemler
 @export var radial := false ## Yönü saldırandan değil hedefin konumundan alır (yere çakılma gibi)
