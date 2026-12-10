@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="35_r800y"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/bezirgan/bezirgan.tscn" id="36_e3qvs"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="36_gykk3"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/tilki/siyah_tilki.tscn" id="37_ihnyp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="39_brxjx"]
 [ext_resource type="Resource" path="res://data/talismans/yele_bagi.tres" id="41_v6sls"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/keregu.tscn" id="42_h1dm1"]
@@ -324,6 +325,9 @@ position = Vector2(3184, 472)
 
 [node name="Bezirgan" parent="." unique_id=1203884755 instance=ExtResource("36_e3qvs")]
 position = Vector2(3984, 320)
+
+[node name="SiyahTilki" parent="." unique_id=1351240034 instance=ExtResource("37_ihnyp")]
+position = Vector2(1600, 304)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1607534123]
 position = Vector2(144, 320)
