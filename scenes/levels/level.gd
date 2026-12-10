@@ -75,6 +75,7 @@ func _ready() -> void:
 		post.travel_requested.connect(_on_travel_requested)
 	player.died.connect(_on_player_died)
 	player.spirit_refused.connect(_on_spirit_refused)
+	player.spell_refused.connect(_on_spell_refused)
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.died.connect(_on_enemy_died)
 	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
@@ -304,7 +305,7 @@ func _on_player_died() -> void:
 ## Ölen düşman taşıdığı eşyayı olasılığına göre düşürür. Sahip olunan ya da zaten yerde duran eşya düşmez.
 func _drop_items(enemy: Enemy) -> void:
 	for item: ItemData in enemy.stats.drops:
-		if item.is_owned() or _is_lying(item) or drop_rng.randf() >= enemy.stats.drops[item]:
+		if not item.can_drop() or _is_lying(item) or drop_rng.randf() >= enemy.stats.drops[item]:
 			continue
 		var drop: ItemDrop = ITEM_DROP.instantiate()
 		drop.item = item
@@ -315,6 +316,11 @@ func _drop_items(enemy: Enemy) -> void:
 func _is_lying(item: ItemData) -> bool:
 	return get_tree().get_nodes_in_group(&"item_drops").any(
 			func(drop: ItemDrop) -> bool: return drop.item == item and not drop.is_queued_for_deletion())
+
+
+func _on_spell_refused(spell: SpellData) -> void:
+	hud.show_subtitle("%s için Tin yetmiyor." % spell.display_name)
+	AudioManager.play(&"ui_move")
 
 
 func _on_spirit_refused(talisman: TalismanData) -> void:

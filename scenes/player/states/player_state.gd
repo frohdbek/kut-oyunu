@@ -19,6 +19,8 @@ func handle_ground_transitions() -> bool:
 		machine.transition_to(&"Heal")
 	elif player.try_spirit():
 		machine.transition_to(&"Spirit")
+	elif player.try_cast():
+		machine.transition_to(&"Cast")
 	elif player.try_jump():
 		machine.transition_to(&"Jump")
 	elif not player.is_on_floor():

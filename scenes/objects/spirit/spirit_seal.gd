@@ -18,6 +18,7 @@ var is_untied := false
 
 var _hold_left := 0.0
 var _start_side := 0.0
+var _hold_total := 1.0
 
 @onready var visual: Node2D = $Visual
 
@@ -54,7 +55,7 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	if _hold_left > 0.0:
-		draw_arc(Vector2.ZERO, 17.0, -PI * 0.5, -PI * 0.5 + TAU * _hold_left / hold_time, 24, timer_color, 2.0)
+		draw_arc(Vector2.ZERO, 17.0, -PI * 0.5, -PI * 0.5 + TAU * _hold_left / _hold_total, 24, timer_color, 2.0)
 
 
 func show_spirit(active: bool) -> void:
@@ -72,7 +73,8 @@ func untie() -> void:
 	if hold_time > 0.0:
 		var player: Player = get_tree().get_first_node_in_group(&"player")
 		_start_side = signf(player.global_position.x - bound.global_position.x)
-		_hold_left = hold_time
+		_hold_total = hold_time * (1.0 + player.talisman_total(&"knot_hold_bonus"))
+		_hold_left = _hold_total
 	else:
 		_settle()
 
@@ -85,4 +87,4 @@ func _settle() -> void:
 
 
 func _flag() -> String:
-	return "%s:%s" % [owner.scene_file_path, seal_id]
+	return "%s:%s" % [owner.scene_file_path if owner != null else "", seal_id]

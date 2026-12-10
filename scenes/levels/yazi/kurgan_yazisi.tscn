@@ -24,7 +24,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/offering.tscn" id="31_0k82p"]
 [ext_resource type="PackedScene" path="res://scenes/objects/shortcut_gate.tscn" id="31_glr7p"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/campfire.tscn" id="32_pjhvj"]
+[ext_resource type="PackedScene" path="res://scenes/objects/spell_pickup.tscn" id="33_aacgs"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/bone_pile.tscn" id="33_ngqjn"]
+[ext_resource type="Resource" path="res://data/spells/davul.tres" id="34_r800y"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/tin_relic.tscn" id="34_u6ca6"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="36_gykk3"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="39_brxjx"]
@@ -300,6 +302,20 @@ position = Vector2(5632, 304)
 offering_id = "kurgan_tas_yigini"
 line = "Taş üstüne taş. Yığının dibinde atların nal izleri."
 tin = 40.0
+
+[node name="KamMezari" parent="." unique_id=1079267512 instance=ExtResource("33_ngqjn")]
+position = Vector2(2080, 320)
+
+[node name="KamMezariLore" parent="." unique_id=1714715850 instance=ExtResource("20_d3t4f")]
+position = Vector2(2080, 320)
+lines = PackedStringArray("Bir kamın mezarı. Davulunun sapına ölmüş bir kamın yüzü oyulmuş.", "Davul ölmüş bir atanın izniyle alınır. Bu davul seni bekliyor.")
+flag = "yazi:kam_mezari"
+
+[node name="Davul" parent="." unique_id=986714602 instance=ExtResource("33_aacgs")]
+position = Vector2(2128, 320)
+spell = ExtResource("34_r800y")
+title = "KAM DAVULU"
+description = "C: Davul  ·  V: büyü değiştir  ·  I: Heybe, Kam"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1607534123]
 position = Vector2(144, 320)

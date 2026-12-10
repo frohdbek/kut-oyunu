@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
 [ext_resource type="Resource" path="res://data/attacks/abasi_okcu_arrow.tres" id="3"]
 [ext_resource type="Resource" path="res://data/armors/abasi.tres" id="abasi"]
+[ext_resource type="Resource" path="res://data/items/kurut.tres" id="kurut"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Abası Okçu"
 drops = Dictionary[Resource, float]({
+ExtResource("kurut"): 0.12,
 ExtResource("abasi"): 0.12
 })
 max_health = 45.0

@@ -32,7 +32,7 @@ const PEAKS := {
 	tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
-	birds_flush = -14.0, offering = -12.0,
+	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0,
 }
 
 
@@ -1016,5 +1016,17 @@ func offering() -> Synth:
 	s.noise(0.05, 0.4, 3000.0, 1200.0, 1.5, 0.25, 0.05, 0.3)
 	s.pluck(0.18, 146.8, 0.6, 1.6, 0.5, 0.997)
 	s.pluck(0.3, 220.0, 0.5, 1.4, 0.45, 0.997)
+	s.reverb(0.5, 1.6)
+	return s
+
+
+## Kam davulu: iki derin vuruş, kasnağın çıngırakları, ardından yayılan uğultu.
+func kam_davul() -> Synth:
+	var s := Synth.new(1.8)
+	s.drum(0.0, 0.9, 62.0, 0.45)
+	s.drum(0.14, 0.9, 58.0, 0.5)
+	for i in 8:
+		s.noise(0.02 + i * 0.03, 0.08, 5200.0, 3800.0, 2.0, 0.25, 0.002, 0.05)
+	s.voice(0.1, 1.2, [65.4], [[[320.0], 4.0, 0.6], [[700.0, 900.0], 14.0, 0.5]], 0.3, 0.2, 0.8, 0.003, 0.03)
 	s.reverb(0.5, 1.6)
 	return s

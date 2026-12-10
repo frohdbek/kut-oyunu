@@ -4,9 +4,9 @@ extends CanvasLayer
 ## Silahlar iki yuvaya kuşanılır (F aralarında geçer), zırh tek yuvadır, takılar iki yuvaya takılır; hepsi ancak dururken değişir.
 ## Solda sekmenin eşyaları (simge, ad, yuva işareti), sağda seçilenin büyük simgesi, durumu, sayıları ve hikâyesi.
 
-enum Tab { WEAPONS, ARMORS, TALISMANS, GOODS }
+enum Tab { WEAPONS, ARMORS, TALISMANS, GOODS, SPELLS }
 
-const TAB_NAMES: Array[String] = ["Silahlar", "Zırhlar", "Takılar", "Eşyalar"]
+const TAB_NAMES: Array[String] = ["Silahlar", "Zırhlar", "Takılar", "Eşyalar", "Kam"]
 const SLOT_MARKS: Array[String] = ["I", "II"]
 const EQUIPPED := preload("res://assets/ui/frames/equipped.png")
 const ROW_HEIGHT := 26
@@ -45,6 +45,7 @@ func bind(player: Player) -> void:
 	player.weapon_changed.connect(_refresh.unbind(1))
 	player.armor_changed.connect(_refresh.unbind(1))
 	player.talismans_changed.connect(_refresh)
+	player.spells_changed.connect(_refresh)
 
 
 func _process(delta: float) -> void:
@@ -130,14 +131,20 @@ func use_selected() -> void:
 	var item := selected()
 	if item == null or item == _player.weapon or item == _player.armor:
 		return
-	if item is not WeaponData and item is not ArmorData and item is not TalismanData:
+	if item is ConsumableData:
+		_consume(item)
+		return
+	if item is not WeaponData and item is not ArmorData and item is not TalismanData and item is not SpellData:
 		return
 	if not _player.can_interact():
-		var kind := "Silah" if item is WeaponData else "Zırh" if item is ArmorData else "Takı"
+		var kind := "Silah" if item is WeaponData else "Zırh" if item is ArmorData else "Büyü" if item is SpellData else "Takı"
 		_show_hint("%s ancak dururken değişir" % kind)
 		return
 	if item is TalismanData:
 		_toggle_talisman(item)
+		return
+	if item is SpellData:
+		_toggle_spell(item)
 		return
 	if item is WeaponData:
 		_player.equip(item)
@@ -146,11 +153,30 @@ func use_selected() -> void:
 	AudioManager.play(&"equip")
 
 
+## Sarf eşyası yalnızca dururken kullanılır; biterse satırı düşer.
+func _consume(item: ConsumableData) -> void:
+	if not _player.can_interact():
+		_show_hint("Ancak dururken kullanılır")
+		return
+	if item.use(_player):
+		_show_hint("%s kullanıldı" % item.display_name)
+		_refresh()
+
+
 func _toggle_talisman(talisman: TalismanData) -> void:
 	if talisman in _player.worn_talismans():
 		_player.take_off(talisman)
 	elif not _player.put_on(talisman):
 		_show_hint("İki takı yuvası dolu; önce birini çıkar")
+		return
+	AudioManager.play(&"equip")
+
+
+func _toggle_spell(spell: SpellData) -> void:
+	if spell.id in GameManager.spell_slots:
+		_player.take_spell(spell)
+	elif not _player.put_spell(spell):
+		_show_hint("İki büyü yuvası dolu; önce birini çıkar")
 		return
 	AudioManager.play(&"equip")
 
@@ -166,6 +192,8 @@ func _tab_items() -> Array[ItemData]:
 			found.assign(_player.owned_talismans())
 		Tab.GOODS:
 			found.assign(goods.filter(func(item: ItemData) -> bool: return item.is_owned()))
+		Tab.SPELLS:
+			found.assign(_player.owned_spells())
 	return found
 
 
@@ -240,6 +268,9 @@ func _mark(item: ItemData) -> String:
 		return SLOT_MARKS[slot] + (" *" if item == _player.weapon else "")
 	if item is ArmorData:
 		return "*" if item == _player.armor else ""
+	if item is SpellData:
+		var at := GameManager.spell_slots.find(item.id)
+		return SLOT_MARKS[at] if at != -1 else ""
 	if item is TalismanData:
 		var worn := GameManager.talisman_slots.find(item.id)
 		return SLOT_MARKS[worn] if worn != -1 else ""
@@ -254,6 +285,8 @@ func _is_worn(item: ItemData) -> bool:
 		return item == _player.armor
 	if item is TalismanData:
 		return GameManager.talisman_slots.has(item.id)
+	if item is SpellData:
+		return GameManager.spell_slots.has(item.id)
 	return false
 
 
@@ -276,6 +309,9 @@ func _status(item: ItemData) -> String:
 		return "%s. yuvada" % SLOT_MARKS[slot] if slot != -1 else "Heybede"
 	if item is ArmorData:
 		return "Giyili" if item == _player.armor else "Heybede"
+	if item is SpellData:
+		var at := GameManager.spell_slots.find(item.id)
+		return "Takılı  ·  %s. yuva" % SLOT_MARKS[at] if at != -1 else "Öğrenildi"
 	if item is TalismanData:
 		var worn := GameManager.talisman_slots.find(item.id)
 		return "Takılı  ·  %s. yuva" % SLOT_MARKS[worn] if worn != -1 else "Heybede"
@@ -289,6 +325,10 @@ func _stats(item: ItemData) -> String:
 	if item is ArmorData:
 		var armor := item as ArmorData
 		return "Savunma %d%%\n%s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
+	if item is ConsumableData:
+		return _consumable_stats(item)
+	if item is SpellData:
+		return "Tin %d" % roundi((item as SpellData).tin_cost)
 	if item is not WeaponData:
 		return ""
 	var weapon := item as WeaponData
@@ -298,6 +338,21 @@ func _stats(item: ItemData) -> String:
 	if weapon.all_attacks().any(func(attack: AttackData) -> bool: return attack != null and attack.breaks_guard):
 		lines += "\nKalkan yarar"
 	return lines
+
+
+func _consumable_stats(item: ConsumableData) -> String:
+	var parts: Array[String] = []
+	if item.heal > 0.0:
+		parts.append("Can +%d" % roundi(item.heal))
+	if item.heal_over > 0.0:
+		parts.append("Can +%d, %d sn" % [roundi(item.heal_over), roundi(item.heal_time)])
+	if item.tin > 0.0:
+		parts.append("Tin +%d" % roundi(item.tin))
+	if item.stamina_boost > 1.0:
+		parts.append("Stamina dolumu +%d%%, %d sn" % [roundi((item.stamina_boost - 1.0) * 100.0), roundi(item.boost_time)])
+	if item.power_boost > 1.0:
+		parts.append("Hasar +%d%%, %d sn" % [roundi((item.power_boost - 1.0) * 100.0), roundi(item.boost_time)])
+	return "\n".join(parts)
 
 
 func _talisman_stats(talisman: TalismanData) -> String:
@@ -310,6 +365,14 @@ func _talisman_stats(talisman: TalismanData) -> String:
 		parts.append("Kritik +%d%%" % roundi(talisman.critical_bonus / _player.weapon.critical_multiplier * 100.0))
 	if talisman.kill_tin > 0.0:
 		parts.append("Öldürünce Tin +%d" % roundi(talisman.kill_tin))
+	if talisman.tether_bonus > 0.0:
+		parts.append("Ruh ipi +%d%%" % roundi(talisman.tether_bonus * 100.0))
+	if talisman.knot_hold_bonus > 0.0:
+		parts.append("Düğüm süresi +%d%%" % roundi(talisman.knot_hold_bonus * 100.0))
+	if talisman.spirit_drain_cut > 0.0:
+		parts.append("Ruh Tin'i %d%% yavaş harcar" % roundi(talisman.spirit_drain_cut * 100.0))
+	if talisman.spirit_foe_defense > 0.0:
+		parts.append("Ruhani yaratıklara %d%%" % roundi(talisman.spirit_foe_defense * 100.0))
 	if talisman.seals_spirit:
 		parts.append("Ruh çıkamaz")
 	return "\n".join(parts)
@@ -319,8 +382,10 @@ func _default_hint() -> String:
 	match tab:
 		Tab.WEAPONS, Tab.ARMORS:
 			return UI.hint([["accept", "kuşan"], ["tab", "sekme"], ["back", "kapat"]])
-		Tab.TALISMANS:
+		Tab.TALISMANS, Tab.SPELLS:
 			return UI.hint([["accept", "tak / çıkar"], ["tab", "sekme"], ["back", "kapat"]])
+	if selected() is ConsumableData:
+		return UI.hint([["accept", "kullan"], ["tab", "sekme"], ["back", "kapat"]])
 	return UI.hint([["tab", "sekme"], ["back", "kapat"]])
 
 

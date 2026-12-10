@@ -439,6 +439,25 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Ağaca bez bağlamak:** Kutlu ağaca kurban kesilirken paçavra bağlanır; bez yoksa at yelesinden kıl bırakılır (Ögel M2, s. 472). Ağaca ve davula bağlanan paçavraya "yalama" denir (İnan, s. 98).
 - Adağın karşılığı (Tin, Kut, eşya, açılan yol): [UYDURMA].
 
+### Sarf eşyaları (`ConsumableData`)
+- **Kurut:** Kurutulmuş yoğurt; ordunun savaş ve kış azığı (Ögel TKTG4, s. 32–33). Etkisi (stamina dolumu) [YORUM].
+- **Kak et:** Kurutulmuş et, akın azığı (Ögel TKTG4, s. 379–380). Etkisi (hasar) [YORUM].
+- **Ardıç tütsüsü:** Kam davulu ardıçla tütsülenir (İnan, s. 94); ateşe artış otu atılır (İnan, s. 67). Tin doldurması [YORUM].
+- **Dağ çiçeği merhemi:** Boğaç Han'ın yarasına dağ çiçeği ile ana sütü merhem olur (Dede Korkut, Ergin, s. 18–19).
+- **Keçe külü:** Karacık Çoban yarasına keçe yakıp külünü basar (Dede Korkut, Ergin, s. 25).
+- Taşıma sınırları, düşme olasılıkları: [UYDURMA].
+
+### Yeni takılar
+- **Bakır Ayna:** Mezara konan ayna ruha aydınlık verir (Esin, *Türk Kozmolojisine Giriş*, s. 52–53). Ruh ipini uzatması [YORUM]. Ak Yazı'daki küçük kurganda.
+- **Dokuz Düğümlü Börk:** Kam külahı ve düğümleri (İnan, s. 93). Düğüm süresi ve Tin etkisi [YORUM]. Mağaranın dar yarığının ötesinde.
+- **Kızıl Şerit:** Albastı kırmızıdan korkar (İnan, s. 170–171); ıdığın yelesine kızıl şerit bağlanır (İnan, s. 98–99). Ruhani yaratıklara koruması [YORUM]. Oba'nın gizli odasında (DT-10).
+
+### Kam yetenekleri (`SpellData`)
+- **Tin büyünün kaynağı:** Tın nefes ve can demektir (İnan, s. 176). Büyülerin Tin harcaması [YORUM].
+- **Davul:** Kam davulu kamın bineği ve silahıdır; onunla göğe çıkar, kötü ruhu kovar; ardıçla tütsülenir (İnan, s. 93–96). Kopuz ve davul kötü ruhları kaçırır (Ögel TKTG9, s. 6, 12). Oyunda çevredeki düşmanın duruşunu kırar [YORUM].
+- **Kam mezarı (Kurgan Yazısı):** Kam ancak ölmüş akraba kamın izniyle davul sahibi olur, davul ilahi bir armağandır; davulun sapında ölmüş bir kamın resmi bulunur (Ögel TKTG8, s. 205). Davulun ata kamın mezarından alınması bu inanca dayanır [YORUM].
+- İki büyü yuvası, C/V tuşları, büyünün vurulunca boşa gitmesi: [UYDURMA].
+
 ### Bozkır geçitlerinin arazisi
 - **Ölü yeri (Kurgan Yazısı):** Yenisey Kırgızları ölülerini yakıyordu; bir Çin kaynağı Göktürklerin bu geleneği bıraktığını yazar (Ögel M2, s. 522–523). Oyunda kemik ve kül yığını, yanında kısa bir söz.
 - Sırtlar, hendekler ve yazıtın sırtın üstüne alınması: [UYDURMA] (at için ritim).

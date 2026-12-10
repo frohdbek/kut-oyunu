@@ -17,6 +17,11 @@ func is_owned() -> bool:
 	return save_flag().is_empty() or GameManager.has_flag(save_flag())
 
 
+## Düşmandan düşebilir mi: sahip olunan eşya bir daha düşmez.
+func can_drop() -> bool:
+	return not is_owned()
+
+
 ## Heybede adın yanında görünen sayı; boşsa sayı yazılmaz.
 func amount_text(_player: Player) -> String:
 	return ""

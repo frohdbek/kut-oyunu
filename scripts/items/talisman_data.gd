@@ -8,6 +8,10 @@ extends ItemData
 @export var kill_tin := 0.0 ## Düşman öldürünce dolan Tin
 @export var seals_spirit := false ## Ruh bedenden çıkamaz
 @export var ride_guard := 0 ## Atlıyken kaç vuruşta düşülmez; dinlenince dolar
+@export var tether_bonus := 0.0 ## Ruh ipine eklenen oran
+@export var knot_hold_bonus := 0.0 ## Süreli düğümlerin tutma süresine eklenen oran
+@export_range(0.0, 1.0) var spirit_drain_cut := 0.0 ## Ruh dışarıdayken Tin'in daha yavaş gitmesi, oran
+@export_range(0.0, 1.0) var spirit_foe_defense := 0.0 ## Ruhani yaratıkların vuruşundan düşülen oran
 
 
 func save_flag() -> String:

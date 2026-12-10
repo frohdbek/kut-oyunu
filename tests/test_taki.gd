@@ -6,6 +6,7 @@ extends SceneTree
 const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 const BLADE := "res://data/attacks/kara_golge_1.tres"
 const CRUSH := "res://data/attacks/tepegoz_grab.tres"
+const CLAW := "res://data/attacks/albasti_claw_1.tres"
 
 var _failures := 0
 var _save: Node
@@ -33,6 +34,7 @@ func _run() -> void:
 	await _test_muska()
 	await _test_full_slots()
 	await _test_save()
+	await _test_spirit_talismans()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
@@ -126,6 +128,63 @@ func _test_save() -> void:
 	await _open_level()
 	_check("takılar kayıtta kalıyor %s" % [_game.talisman_slots], _game.talisman_slots == worn)
 	_check("alınan kutas yerde yeniden belirmiyor", not _level.has_node("Kutas"))
+
+
+class Door:
+	extends Node2D
+	func open(_instant := false) -> void:
+		pass
+	func close() -> void:
+		pass
+
+
+## Bakır Ayna ruh ipini uzatır; Dokuz Düğümlü Börk süreli düğümü uzatır, Tin'i yavaş harcatır; Kızıl Şerit ruhani vuruşa korur.
+func _test_spirit_talismans() -> void:
+	for id: String in _game.talisman_slots.duplicate():
+		if not id.is_empty():
+			_player.take_off(_player.talismans.filter(func(t: Resource) -> bool: return t.id == id)[0])
+	_player.respawn(_level.spawn_point.global_position)
+	var bare_tether: float = _player.spirit.tether_length()
+	var bare_drain := await _spirit_drain()
+	var bare_claw := await _hit(load(CLAW), false)
+	var ayna: Resource = load("res://data/talismans/bakir_ayna.tres")
+	ayna.grant(_player)
+	_check("Bakır Ayna ruh ipini %%30 uzatıyor (%.0f → %.0f)" % [bare_tether, _player.spirit.tether_length()],
+			is_equal_approx(_player.spirit.tether_length(), bare_tether * 1.3))
+	_player.take_off(ayna)
+	load("res://data/talismans/dokuz_dugum.tres").grant(_player)
+	var drain := await _spirit_drain()
+	_check("Börk ruhun Tin'ini yavaş harcatıyor (%.1f → %.1f)" % [bare_drain, drain], drain < bare_drain * 0.85 and drain > 0.0)
+	var seal: Node2D = load("res://scenes/objects/spirit/spirit_seal.tscn").instantiate()
+	var door := Door.new()
+	_level.add_child(door)
+	seal.bound = door
+	seal.hold_time = 4.0
+	seal.seal_id = "deneme_bork"
+	_level.add_child(seal)
+	seal.owner = _level
+	seal.untie()
+	_check("Börk süreli düğümü uzun tutuyor", is_equal_approx(seal._hold_left, 6.4))
+	load("res://data/talismans/kizil_serit.tres").grant(_player)
+	var guarded := await _hit(load(CLAW), false)
+	_check("Kızıl Şerit Albastı'nın pençesine korur (%.1f → %.1f)" % [bare_claw, guarded], is_equal_approx(guarded, bare_claw * 0.8))
+	var blade := await _hit(load(BLADE), false)
+	_check("Kızıl Şerit sıradan kılıca korumuyor", is_equal_approx(blade, 30.0))
+
+
+## Ruh yarım saniye dışarıdayken giden Tin.
+func _spirit_drain() -> float:
+	_player.restore()
+	_player.tin.reset()
+	await _frames(5)
+	await _tap(KEY_Q)
+	await _until(func() -> bool: return _player.state_machine.current.name == &"Spirit", 30)
+	var before: float = _player.tin.current
+	await _frames(30)
+	var spent: float = before - _player.tin.current
+	await _tap(KEY_Q)
+	await _until(func() -> bool: return _player.state_machine.current.name == &"Idle", 120)
+	return spent
 
 
 ## Alp'in bir vuruştan kaybettiği can. empty_body ise vuruş ruh dışarıdayken gelir.

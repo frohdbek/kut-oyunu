@@ -6,7 +6,9 @@ signal died
 signal weapon_changed(weapon: WeaponData)
 signal armor_changed(armor: ArmorData)
 signal talismans_changed
+signal spells_changed
 signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
+signal spell_refused(spell: SpellData) ## Tin yetmiyor
 
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
@@ -21,6 +23,7 @@ const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint", &"Ride_move"]
 @export var weapons: Array[WeaponData] = [] ## Oyundaki bütün silahlar. İlki baştan vardır, kalanlar bulunur
 @export var armors: Array[ArmorData] = [] ## Oyundaki bütün zırhlar. İlki baştan giyilidir, kalanlar bulunur
 @export var talismans: Array[TalismanData] = [] ## Oyundaki bütün takılar; bulunanlar iki yuvaya takılır
+@export var spells: Array[SpellData] = [] ## Oyundaki bütün kam yetenekleri; öğrenilenler iki yuvaya takılır
 
 var armor: ArmorData ## Giyilen zırh
 var horse: Horse ## Binilen at; yoksa yaya
@@ -68,6 +71,7 @@ var _sprint_exhausted := false
 @onready var stamina: StaminaComponent = $Stamina
 @onready var flask: FlaskComponent = $Flask
 @onready var tin: TinComponent = $Tin
+@onready var boons := Boons.new()
 @onready var spirit: Spirit = $Spirit
 @onready var sight: CanvasModulate = $SpiritSight
 @onready var hitbox: Hitbox = $Hitbox
@@ -80,6 +84,8 @@ func _ready() -> void:
 	_base_health = health.max_health
 	_base_stamina = stamina.max_stamina
 	_base_tin = tin.max_tin
+	add_child(boons)
+	boons.setup(health, stamina, hitbox)
 	hurtbox.handler = _receive_hit
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
@@ -118,6 +124,7 @@ func _physics_process(delta: float) -> void:
 	_fall_speed = maxf(velocity.y, 0.0) if not is_on_floor() else _fall_speed
 	state_machine.physics_update(delta)
 	_try_switch_weapon()
+	_try_switch_spell()
 	move_and_slide()
 	visual.set_facing(facing)
 	visual.set_motion(velocity.x * facing)
@@ -219,6 +226,19 @@ func try_heal() -> bool:
 	return flask.charges > 0 and health.current < health.max_health
 
 
+## Büyü yalnızca bedendeyken, yerde ve dururken; Tin yetmiyorsa başlamaz.
+func try_cast() -> bool:
+	if not is_on_floor() or not consume(&"spell"):
+		return false
+	var chosen := spell
+	if chosen == null:
+		return false
+	if tin.current < chosen.tin_cost:
+		spell_refused.emit(chosen)
+		return false
+	return true
+
+
 func try_spirit() -> bool:
 	if not is_on_floor() or not consume(&"spirit"):
 		return false
@@ -265,6 +285,41 @@ func worn_talismans() -> Array[TalismanData]:
 	return talismans.filter(func(item: TalismanData) -> bool: return item.id in GameManager.talisman_slots)
 
 
+func owned_spells() -> Array[SpellData]:
+	return spells.filter(func(item: SpellData) -> bool: return item.is_owned())
+
+
+func slot_spell(slot: int) -> SpellData:
+	for item in spells:
+		if item.id == GameManager.spell_slots[slot] and item.is_owned():
+			return item
+	return null
+
+
+## Seçili yuvadaki büyü; o yuva boşsa öbürü.
+var spell: SpellData:
+	get:
+		var chosen := slot_spell(GameManager.active_spell)
+		return chosen if chosen != null else slot_spell(1 - GameManager.active_spell)
+
+
+## Büyüyü boş yuvaya takar. Yuvalar doluysa ya da zaten takılıysa false döner.
+func put_spell(item: SpellData) -> bool:
+	var empty := GameManager.spell_slots.find("")
+	if empty == -1 or item.id in GameManager.spell_slots:
+		return false
+	GameManager.spell_slots[empty] = item.id
+	spells_changed.emit()
+	return true
+
+
+func take_spell(item: SpellData) -> void:
+	var slot := GameManager.spell_slots.find(item.id)
+	if slot != -1:
+		GameManager.spell_slots[slot] = ""
+		spells_changed.emit()
+
+
 ## Takıyı boş yuvaya takar. Yuvalar doluysa ya da zaten takılıysa false döner.
 func put_on(talisman: TalismanData) -> bool:
 	var empty := GameManager.talisman_slots.find("")
@@ -297,6 +352,8 @@ func talisman_ratio(hit: HitInfo, is_empty_body: bool) -> float:
 		ratio *= 1.0 - minf(talisman_total(&"weapon_defense"), 0.9)
 	if is_empty_body:
 		ratio *= 1.0 - minf(talisman_total(&"empty_body_defense"), 0.9)
+	if hit.attack != null and hit.attack.is_spirit:
+		ratio *= 1.0 - minf(talisman_total(&"spirit_foe_defense"), 0.9)
 	return ratio
 
 
@@ -466,6 +523,7 @@ func restore() -> void:
 	health.reset()
 	stamina.reset()
 	flask.refill()
+	boons.clear()
 	refresh_tin()
 	_ride_guard_used = 0
 
@@ -592,6 +650,16 @@ func _try_switch_weapon() -> void:
 		AudioManager.play_at(&"equip", global_position)
 
 
+## İki büyü yuvası arasında geçer; öbür yuva boşsa geçmez.
+func _try_switch_spell() -> void:
+	if not consume(&"switch_spell"):
+		return
+	if slot_spell(1 - GameManager.active_spell) != null:
+		GameManager.active_spell = 1 - GameManager.active_spell
+		spells_changed.emit()
+		AudioManager.play(&"ui_tab")
+
+
 func _fade_sight(color: Color, duration: float) -> void:
 	if _sight_tween != null:
 		_sight_tween.kill()
@@ -657,7 +725,7 @@ func _update_timers(delta: float) -> void:
 func _read_input(delta: float) -> void:
 	for action in _buffers:
 		_buffers[action] -= delta
-	for action: StringName in [&"jump", &"heal", &"spirit", &"interact"]:
+	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"switch_spell"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack", &"switch_weapon"]:

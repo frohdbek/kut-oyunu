@@ -26,6 +26,15 @@ var _icons := {
 	muska = _muska,
 	yele_bagi = _yele_bagi,
 	kirik_tamga = _kirik_tamga,
+	kurut = _kurut,
+	kak_et = _kak_et,
+	ardic = _ardic,
+	merhem = _merhem,
+	kece_kulu = _kece_kulu,
+	bakir_ayna = _bakir_ayna,
+	dokuz_dugum = _dokuz_dugum,
+	kizil_serit = _kizil_serit,
+	davul = _davul,
 }
 
 
@@ -220,3 +229,94 @@ func _kirik_tamga(canvas: Canvas) -> void:
 		for i in points.size() - 1:
 			canvas.capsule(points[i], points[i + 1], 1.0, 1.0, Palette.IRON)
 	canvas.dot(Vector2(4, -6), Palette.EMBER[2])
+
+
+## Kurut: kurutulmuş yoğurt topakları, bez üstünde.
+func _kurut(canvas: Canvas) -> void:
+	canvas.cloth(PackedVector2Array([Vector2(-10, 4), Vector2(10, 4), Vector2(8, 9), Vector2(-8, 9)]), Palette.RAG, 1)
+	for at: Vector2 in [Vector2(-5, 2), Vector2(1, 3), Vector2(6, 1), Vector2(-2, -3), Vector2(4, -4)]:
+		canvas.ellipse(at, Vector2(3.2, 2.8), Palette.BONE)
+
+
+## Kak et: ipe dizilmiş kurutulmuş et şeritleri.
+func _kak_et(canvas: Canvas) -> void:
+	canvas.line(Vector2(-10, -8), Vector2(10, -6), Palette.LEATHER[3])
+	for i in 4:
+		var x := -7.0 + i * 5.0
+		canvas.capsule(Vector2(x, -7 + i * 0.5), Vector2(x + 1.0, 7 - (i % 2) * 2.0), 1.8, 1.4, Palette.CRIMSON)
+		canvas.dot(Vector2(x - 0.5, -2 + i), Palette.BONE[1])
+
+
+## Ardıç tütsüsü: bağlanmış ardıç dalı, ucunda köz ve duman.
+func _ardic(canvas: Canvas) -> void:
+	canvas.capsule(Vector2(-7, 8), Vector2(3, -2), 1.6, 1.2, Palette.MOSS)
+	for i in 5:
+		var t := i / 4.0
+		canvas.line(Vector2(-7, 8).lerp(Vector2(3, -2), t), Vector2(-7, 8).lerp(Vector2(3, -2), t) + Vector2(-3, -2), Palette.MOSS[2])
+	canvas.line(Vector2(-3, 5), Vector2(-1, 3), Palette.CRIMSON[2])
+	canvas.dot(Vector2(4, -3), Palette.EMBER[3])
+	canvas.dot(Vector2(5, -4), Palette.EMBER[2])
+	for i in 4:
+		canvas.dot(Vector2(6 + sin(i * 1.7) * 1.5, -6 - i * 2), Palette.ASH[3 - i % 2])
+
+
+## Dağ çiçeği merhemi: ağzı bezle bağlı küçük çömlek, üstünde çiçek.
+func _merhem(canvas: Canvas) -> void:
+	canvas.ellipse(Vector2(0, 4), Vector2(7, 6), Palette.BARK)
+	canvas.ellipse(Vector2(0, -2), Vector2(5, 2), Palette.RAG)
+	canvas.line(Vector2(-5, -1), Vector2(5, -1), Palette.CRIMSON[2])
+	for angle in 5:
+		canvas.dot(Vector2(0, -7) + Vector2.from_angle(angle * TAU / 5.0) * 2.0, Palette.PALE[3])
+	canvas.dot(Vector2(0, -7), Palette.GOLD[3])
+
+
+## Keçe külü: yanık keçe parçası, üstünde gri kül.
+func _kece_kulu(canvas: Canvas) -> void:
+	canvas.cloth(PackedVector2Array([Vector2(-9, -3), Vector2(8, -6), Vector2(9, 6), Vector2(-7, 8)]), Palette.FUR, 1)
+	canvas.ellipse(Vector2(0, 1), Vector2(5, 3.5), Palette.ASH)
+	canvas.dot(Vector2(2, 0), Palette.EMBER[2])
+
+
+## Bakır ayna: yuvarlak, parlak yüz, arkasında kulplu ip.
+func _bakir_ayna(canvas: Canvas) -> void:
+	canvas.line(Vector2(0, -10), Vector2(-3, -7), Palette.RAG[2])
+	canvas.line(Vector2(0, -10), Vector2(3, -7), Palette.RAG[2])
+	canvas.ellipse(Vector2(0, 1), Vector2(8, 8), Palette.BRASS)
+	canvas.ellipse(Vector2(0, 1), Vector2(5.5, 5.5), [Palette.BRASS[2], Palette.BRASS[3], Palette.AMBER[1], Palette.AMBER[2]])
+	canvas.dot(Vector2(-2, -2), Color("fff4d8"))
+	canvas.dot(Vector2(-1, -3), Palette.GOLD[3])
+
+
+## Kam börkü: sivri keçe külah, alnında dokuz düğümlü şerit, tepesinde baykuş tüyü.
+func _dokuz_dugum(canvas: Canvas) -> void:
+	canvas.cloth(PackedVector2Array([Vector2(-8, 7), Vector2(8, 7), Vector2(2, -8), Vector2(-1, -9)]), Palette.NAVY, 1)
+	canvas.line(Vector2(-8, 4), Vector2(8, 4), Palette.CRIMSON[2])
+	for i in 9:
+		canvas.dot(Vector2(-8 + i * 2, 4), Palette.BONE[2 if i % 2 else 3])
+	canvas.line(Vector2(0, -9), Vector2(4, -11), Palette.BONE[3])
+	canvas.line(Vector2(0, -9), Vector2(3, -12), Palette.ASH[2])
+
+
+## Kızıl şerit: dalgalı, uçları püsküllü kırmızı kurdele.
+func _kizil_serit(canvas: Canvas) -> void:
+	for i in 12:
+		var t := i / 11.0
+		var at := Vector2(-9 + t * 18, sin(t * TAU) * 4.0)
+		canvas.capsule(at, at + Vector2(1.6, 0.4), 1.6, 1.6, Palette.CRIMSON)
+	for side: float in [-1.0, 1.0]:
+		for i in 3:
+			canvas.line(Vector2(side * 9, 0), Vector2(side * (9 + i), 4 + i), Palette.CRIMSON[3 - i % 2])
+
+
+## Kam davulu: yuvarlak kasnak, derisinde kızıl çizgiler, kenarda çıngıraklar, yanında tokmak.
+func _davul(canvas: Canvas) -> void:
+	canvas.ellipse(Vector2(-1, 0), Vector2(9, 9.5), Palette.LEATHER)
+	canvas.ellipse(Vector2(-1, 0), Vector2(7.5, 8), Palette.BONE)
+	canvas.line(Vector2(-1, -7), Vector2(-1, 7), Palette.CRIMSON[2])
+	canvas.line(Vector2(-8, 0), Vector2(6, 0), Palette.CRIMSON[2])
+	canvas.ellipse(Vector2(-4, -4), Vector2(1.4, 1.4), Palette.CRIMSON)
+	canvas.ellipse(Vector2(2, 3), Vector2(1.4, 1.4), Palette.CRIMSON)
+	for angle in 6:
+		canvas.dot(Vector2(-1, 0) + Vector2.from_angle(angle * TAU / 6.0 + 0.3) * 9.5, Palette.GOLD[3])
+	canvas.line(Vector2(6, 10), Vector2(11, 3), Palette.BARK[3])
+	canvas.ellipse(Vector2(11, 3), Vector2(1.6, 1.6), Palette.FUR)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/talisman_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/dokuz_dugum.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+knot_hold_bonus = 0.6
+spirit_drain_cut = 0.2
+id = "dokuz_dugum"
+display_name = "Dokuz Düğümlü Börk"
+description = "Kam külahı; dokuz düğümün her biri bir yardımcı ruhu bağlar.\n\nÇözülen düğümler daha uzun açık kalır, ruh dışarıda Tin'i yavaş harcar."
+icon = ExtResource("icon")

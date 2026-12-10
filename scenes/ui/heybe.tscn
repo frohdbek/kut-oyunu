@@ -5,15 +5,21 @@
 [ext_resource type="Resource" path="res://data/items/kimiz.tres" id="kimiz"]
 [ext_resource type="Resource" path="res://data/items/ata_tilsimi.tres" id="relic"]
 [ext_resource type="Resource" path="res://data/items/kirik_tamga.tres" id="tamga"]
+[ext_resource type="Resource" path="res://data/items/kece_kulu.tres" id="kece_kulu"]
+[ext_resource type="Resource" path="res://data/items/merhem.tres" id="merhem"]
+[ext_resource type="Resource" path="res://data/items/kurut.tres" id="kurut"]
+[ext_resource type="Resource" path="res://data/items/kak_et.tres" id="kak_et"]
+[ext_resource type="Resource" path="res://data/items/ardic.tres" id="ardic"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/tab_weapons.png" id="tw"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/tab_armors.png" id="ta"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/tab_talismans.png" id="tt"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/tab_goods.png" id="tg"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/tab_kam.png" id="tk"]
 
 [node name="Heybe" type="CanvasLayer"]
 layer = 15
 script = ExtResource("1")
-goods = Array[Resource]([ExtResource("kimiz"), ExtResource("relic"), ExtResource("tamga")])
+goods = Array[Resource]([ExtResource("kimiz"), ExtResource("kece_kulu"), ExtResource("merhem"), ExtResource("kurut"), ExtResource("kak_et"), ExtResource("ardic"), ExtResource("relic"), ExtResource("tamga")])
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -72,6 +78,14 @@ theme_type_variation = &"TabButton"
 toggle_mode = true
 text = "Eşyalar"
 icon = ExtResource("tg")
+
+[node name="Kam" type="Button" parent="Center/Panel/Body/TabRow"]
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
+text = "Kam"
+icon = ExtResource("tk")
 
 [node name="Divider" type="TextureRect" parent="Center/Panel/Body"]
 layout_mode = 2

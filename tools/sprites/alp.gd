@@ -164,7 +164,9 @@ func _near_arm(canvas: Canvas, p: Dictionary) -> void:
 	var start := shoulder(p) + Vector2(-2.5, 2.0)
 	var hand := reach(start, start + p.hand, UPPER_ARM + FOREARM)
 	var elbow := joint(start, hand, UPPER_ARM, FOREARM, -1.0)
-	if p.get("flask", false):
+	if p.get("stick", false):
+		_stick(canvas, hand, p.blade)
+	elif p.get("flask", false):
 		_flask(canvas, hand, p.blade)
 	elif not p.get("no_blade", false):
 		_blade(canvas, hand, p.blade)
@@ -176,7 +178,9 @@ func _far_arm(canvas: Canvas, p: Dictionary) -> void:
 	var hand := reach(start, start + p.far_hand, UPPER_ARM + FOREARM)
 	var elbow := joint(start, hand, UPPER_ARM, FOREARM, -1.0)
 	_sleeve(canvas, start, elbow, hand)
-	if not p.get("no_shield", false):
+	if p.get("drum", false):
+		_drum(canvas, hand)
+	elif not p.get("no_shield", false):
 		_shield(canvas, hand, p.get("shield_width", 3.6))
 
 
@@ -217,6 +221,23 @@ func _flask(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	var direction := blade_direction(angle)
 	canvas.capsule(hand + direction * 1.0, hand - direction * 3.5, 2.2, 3.4, Palette.BONE)
 	canvas.line(hand + direction * 2.5, hand + direction * 5.0, Palette.LEATHER[3])
+
+
+## Kam davulu: tek yüzlü, kasnağı yuvarlak; kenarında çıngıraklar.
+func _drum(canvas: Canvas, at: Vector2) -> void:
+	canvas.ellipse(at + Vector2(1, 0), Vector2(4.2, 8.0), Palette.LEATHER)
+	canvas.ellipse(at + Vector2(1.6, 0), Vector2(3.0, 6.6), Palette.BONE)
+	canvas.line(at + Vector2(1.6, -5), at + Vector2(1.6, 5), Palette.CRIMSON[2], true)
+	canvas.line(at + Vector2(0, 0), at + Vector2(3, 0), Palette.CRIMSON[2], true)
+	for y: float in [-6.0, 0.0, 6.0]:
+		canvas.dot(at + Vector2(-2.6, y), Palette.GOLD[3], true)
+
+
+## Davul tokmağı: kısa, ucu keçe sarılı.
+func _stick(canvas: Canvas, hand: Vector2, angle: float) -> void:
+	var direction := blade_direction(angle)
+	canvas.line(hand - direction * 2.0, hand + direction * 7.0, Palette.BARK[2])
+	canvas.capsule(hand + direction * 7.0, hand + direction * 8.5, 1.5, 1.5, Palette.FUR)
 
 
 func animations() -> Dictionary:
@@ -345,6 +366,7 @@ func animations() -> Dictionary:
 		Block = {fps = 4.0, loop = true, frames = _block_frames()},
 		Block_move = {fps = 8.0, loop = true, frames = _block_walk()},
 		Heal = {fps = 7.3, loop = false, frames = _heal()},
+		Cast = {fps = 10.0, loop = false, frames = _cast()},
 		Spirit = {fps = 10.0, loop = false, frames = _kneel()},
 		Hurt = {fps = 12.0, loop = false, frames = [
 			pose({hip = Vector2(-2, -18.5), lean = -20.0, head = -14.0, near_foot = Vector2(-8, 0), far_foot = Vector2(6, 0), hand = Vector2(5, 8), far_hand = Vector2(9, 4), blade = 100.0, sway = -3.0}),
@@ -454,6 +476,15 @@ func _heal() -> Array:
 		pose({hip = Vector2(0, -19), hand = Vector2(10, -4)}, drink), drink,
 		blend(down, drink, 0.5), down,
 	]
+
+
+## Kam davulu: davul kalkar, tokmak iki kez iner. Büyü dördüncü karede (0.4 sn) çıkar.
+func _cast() -> Array:
+	var base := {drum = true, stick = true, no_blade = true, no_shield = true, far_hand = Vector2(9, -5), head = -10.0}
+	var lifted := pose(base.merged({lean = -4.0, hand = Vector2(-3, -9), blade = -80.0}))
+	var struck := pose(base.merged({lean = 6.0, hand = Vector2(6, -3), blade = 20.0, sway = 1.0}))
+	var low := pose(base.merged({far_hand = Vector2(6, 2), hand = Vector2(2, 6), blade = 60.0, head = 0.0}))
+	return [low, blend(low, lifted, 0.5), lifted, struck, struck, lifted, struck, blend(struck, low, 0.5), low]
 
 
 ## Ruh çıkınca beden kılıcına dayanıp diz çöker.

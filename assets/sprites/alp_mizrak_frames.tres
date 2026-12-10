@@ -403,125 +403,161 @@ region = Rect2(576, 2560, 96, 80)
 atlas = SubResource("lit")
 region = Rect2(672, 2560, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Spirit_0"]
+[sub_resource type="AtlasTexture" id="Cast_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2640, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Spirit_1"]
+[sub_resource type="AtlasTexture" id="Cast_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 2640, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Spirit_2"]
+[sub_resource type="AtlasTexture" id="Cast_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 2640, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_0"]
+[sub_resource type="AtlasTexture" id="Cast_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 2640, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Cast_4"]
+atlas = SubResource("lit")
+region = Rect2(384, 2640, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Cast_5"]
+atlas = SubResource("lit")
+region = Rect2(480, 2640, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Cast_6"]
+atlas = SubResource("lit")
+region = Rect2(576, 2640, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Cast_7"]
+atlas = SubResource("lit")
+region = Rect2(672, 2640, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Cast_8"]
+atlas = SubResource("lit")
+region = Rect2(768, 2640, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Spirit_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2720, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_1"]
+[sub_resource type="AtlasTexture" id="Spirit_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 2720, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_2"]
+[sub_resource type="AtlasTexture" id="Spirit_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 2720, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_0"]
+[sub_resource type="AtlasTexture" id="Hurt_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2800, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_1"]
+[sub_resource type="AtlasTexture" id="Hurt_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 2800, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_2"]
+[sub_resource type="AtlasTexture" id="Hurt_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 2800, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_3"]
-atlas = SubResource("lit")
-region = Rect2(288, 2800, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Dead_4"]
-atlas = SubResource("lit")
-region = Rect2(384, 2800, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Dead_5"]
-atlas = SubResource("lit")
-region = Rect2(480, 2800, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Ride_0"]
+[sub_resource type="AtlasTexture" id="Dead_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2880, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_1"]
+[sub_resource type="AtlasTexture" id="Dead_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 2880, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_2"]
+[sub_resource type="AtlasTexture" id="Dead_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 2880, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_3"]
+[sub_resource type="AtlasTexture" id="Dead_3"]
 atlas = SubResource("lit")
 region = Rect2(288, 2880, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_move_0"]
+[sub_resource type="AtlasTexture" id="Dead_4"]
+atlas = SubResource("lit")
+region = Rect2(384, 2880, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Dead_5"]
+atlas = SubResource("lit")
+region = Rect2(480, 2880, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Ride_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2960, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_move_1"]
+[sub_resource type="AtlasTexture" id="Ride_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 2960, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_move_2"]
+[sub_resource type="AtlasTexture" id="Ride_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 2960, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_move_3"]
+[sub_resource type="AtlasTexture" id="Ride_3"]
 atlas = SubResource("lit")
 region = Rect2(288, 2960, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Ride_move_4"]
-atlas = SubResource("lit")
-region = Rect2(384, 2960, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Ride_move_5"]
-atlas = SubResource("lit")
-region = Rect2(480, 2960, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Ride_move_6"]
-atlas = SubResource("lit")
-region = Rect2(576, 2960, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Ride_move_7"]
-atlas = SubResource("lit")
-region = Rect2(672, 2960, 96, 80)
-
-[sub_resource type="AtlasTexture" id="ride_windup_0"]
+[sub_resource type="AtlasTexture" id="Ride_move_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3040, 96, 80)
 
-[sub_resource type="AtlasTexture" id="ride_windup_1"]
+[sub_resource type="AtlasTexture" id="Ride_move_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 3040, 96, 80)
 
-[sub_resource type="AtlasTexture" id="ride_active_0"]
+[sub_resource type="AtlasTexture" id="Ride_move_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 3040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Ride_move_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 3040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Ride_move_4"]
+atlas = SubResource("lit")
+region = Rect2(384, 3040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Ride_move_5"]
+atlas = SubResource("lit")
+region = Rect2(480, 3040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Ride_move_6"]
+atlas = SubResource("lit")
+region = Rect2(576, 3040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Ride_move_7"]
+atlas = SubResource("lit")
+region = Rect2(672, 3040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_windup_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3120, 96, 80)
 
-[sub_resource type="AtlasTexture" id="ride_active_1"]
+[sub_resource type="AtlasTexture" id="ride_windup_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 3120, 96, 80)
 
-[sub_resource type="AtlasTexture" id="ride_recovery_0"]
+[sub_resource type="AtlasTexture" id="ride_active_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3200, 96, 80)
 
-[sub_resource type="AtlasTexture" id="ride_recovery_1"]
+[sub_resource type="AtlasTexture" id="ride_active_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 3200, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3280, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 3280, 96, 80)
 
 [resource]
 animations = [{
@@ -986,6 +1022,38 @@ animations = [{
 "loop": false,
 "name": &"Heal",
 "speed": 7.3
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Cast_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cast_8")
+}],
+"loop": false,
+"name": &"Cast",
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,

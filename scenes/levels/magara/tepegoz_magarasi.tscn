@@ -32,7 +32,11 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="30_yoy7e"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="31_fcc40"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="32_ac8r2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="32_kls46"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="33_fbq68"]
+[ext_resource type="Resource" path="res://data/items/merhem.tres" id="33_imm6n"]
+[ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="34_6qvu3"]
+[ext_resource type="Resource" path="res://data/talismans/dokuz_dugum.tres" id="35_dl5rd"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fallen_kuyak.tscn" id="fallen_kuyak"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/kazanci.tscn" id="kazanci"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/tepegoz_arena.tscn" id="tepegoz_arena"]
@@ -325,6 +329,20 @@ exit_id = "magara_yazi"
 arrival_offset = Vector2(-56, 0)
 
 [node name="Air" parent="." unique_id=917712218 instance=ExtResource("28_wwlm6")]
+
+[node name="Merhem1" parent="." unique_id=280550334 instance=ExtResource("32_kls46")]
+position = Vector2(552, 384)
+goods = ExtResource("33_imm6n")
+pickup_flag = "sarf:dag_merhem_1"
+amount = 2
+title = "DAĞ ÇİÇEĞİ MERHEMİ"
+description = "Çobanın bıraktığı çömlek. Heybeye girdi.  I: Heybe"
+
+[node name="DokuzDugum" parent="." unique_id=1024087647 instance=ExtResource("34_6qvu3")]
+position = Vector2(320, 992)
+talisman = ExtResource("35_dl5rd")
+title = "DOKUZ DÜĞÜMLÜ BÖRK"
+description = "Düğümler uzun tutar.  I: Heybe"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(144, 384)

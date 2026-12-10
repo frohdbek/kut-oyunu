@@ -1,0 +1,4 @@
+# DT-07: balbal dizisinin dibinde bir kamın mezarı; davulu ata ruhlarının izinde
+add KamMezari res://scenes/objects/decor/bone_pile.tscn 2080 320
+add KamMezariLore res://scenes/objects/lore_spot.tscn 2080 320 flag="yazi:kam_mezari" lines=PackedStringArray("Bir\skamın\smezarı.\sDavulunun\ssapına\sölmüş\sbir\skamın\syüzü\soyulmuş.","Davul\sölmüş\sbir\satanın\sizniyle\salınır.\sBu\sdavul\sseni\sbekliyor.")
+add Davul res://scenes/objects/spell_pickup.tscn 2128 320 spell=Resource("res://data/spells/davul.tres") title="KAM\sDAVULU" description="C:\sDavul\s\s·\s\sV:\sbüyü\sdeğiştir\s\s·\s\sI:\sHeybe,\sKam"

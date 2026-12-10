@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ardic.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = "ardic"
+display_name = "Ardıç tütsüsü"
+description = "Kurumuş ardıç dalı. Kam davulunu çalmadan önce ardıçla tütsüler, kötü ruhları dağıtır.\n\nDumanını soluyanın ruhu toparlanır."
+icon = ExtResource("icon")
+max_carry = 5
+tin = 40.0
+use_sound = &"seal_tie"

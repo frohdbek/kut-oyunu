@@ -15,6 +15,7 @@ var _subtitle_tween: Tween
 @onready var tin_bar: StatBar = $TinBar
 @onready var flask_label: Label = $FlaskLabel
 @onready var weapon_label: Label = $WeaponLabel
+@onready var spell_label: Label = $SpellLabel
 @onready var kut_label: Label = $KutLabel
 @onready var title_label: Label = $TitleLabel
 @onready var subtitle_label: Label = $SubtitleLabel
@@ -33,6 +34,8 @@ func bind(player: Player) -> void:
 	_show_flask(player.flask.charges)
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
 	_show_weapon(player)
+	player.spells_changed.connect(_show_spell.bind(player))
+	_show_spell(player)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
 	_show_bar(player.tin.current, player.tin.max_tin, tin_bar)
@@ -88,6 +91,14 @@ func _show_flask(charges: int) -> void:
 func _show_weapon(player: Player) -> void:
 	weapon_label.visible = player.owned_weapons().size() > 1
 	weapon_label.text = player.weapon.display_name
+
+
+## Seçili kam yeteneği ve Tin bedeli; büyü öğrenilmeden görünmez.
+func _show_spell(player: Player) -> void:
+	var chosen := player.spell
+	spell_label.visible = chosen != null
+	if chosen != null:
+		spell_label.text = "%s  %d" % [chosen.display_name, roundi(chosen.tin_cost)]
 
 
 func _show_bar(current: float, maximum: float, bar: StatBar) -> void:

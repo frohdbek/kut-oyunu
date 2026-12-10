@@ -56,6 +56,7 @@ var _art := {
 	tab_armors = _tab_icon.bind(TAB_ARMORS),
 	tab_talismans = _tab_icon.bind(TAB_TALISMANS),
 	tab_goods = _tab_icon.bind(TAB_GOODS),
+	tab_kam = _tab_icon.bind(TAB_KAM),
 	logo = _logo,
 }
 
@@ -504,6 +505,17 @@ const TAB_GOODS := [ # Heybe: iki gözlü torba
 	"xllx..xllx",
 	"xlkx..xlkx",
 	".xx....xx.",
+]
+const TAB_KAM := [ # Kam davulu: kasnak, ortada kızıl çapraz
+	"..xxxxx..",
+	".x32223x.",
+	"x3BBrBB3x",
+	"x2BBrBB2x",
+	"x2rrrrr2x",
+	"x2BBrBB2x",
+	"x1BBrBB1x",
+	".x11111x.",
+	"..xxxxx..",
 ]
 
 

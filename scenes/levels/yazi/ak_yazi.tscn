@@ -25,7 +25,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/offering.tscn" id="26_wkw3e"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/bone_pile.tscn" id="27_lrww1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/root_gate.tscn" id="28_as8vk"]
+[ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="28_wkw3e"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="29_2rfs5"]
+[ext_resource type="Resource" path="res://data/talismans/bakir_ayna.tres" id="29_lrww1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
@@ -202,6 +204,12 @@ flag = "yazi:tamga_mezari"
 
 [node name="KurtTug" parent="." unique_id=121858725 instance=ExtResource("21_d1knc")]
 position = Vector2(3328, 320)
+
+[node name="BakirAyna" parent="." unique_id=1648828837 instance=ExtResource("28_wkw3e")]
+position = Vector2(3056, 432)
+talisman = ExtResource("29_lrww1")
+title = "BAKIR AYNA"
+description = "Ruhun ipi uzar.  I: Heybe"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

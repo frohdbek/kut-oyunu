@@ -91,6 +91,12 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - Sayılar `PlayerStats` "Ruh" grubunda, `Spirit` ve `TinComponent` içinde. Nesneler `scenes/objects/spirit/`
 - `spirit_sight` grubundakilere ruh çıkınca ve dönünce `show_spirit(active)` çağrılır. Bedenleri durdurup ruhu geçiren engeller (diken duvarı, dar yarık `rock_crack.tscn`) 6. fizik katmanındadır (`body_only`)
 
+### Kam yetenekleri
+- **Büyüler** (`data/spells/`, `SpellData`): Tin harcar; iki yuva (`GameManager.spell_slots`, `active_spell`). C (RT) seçili büyüyü yapar, V (sol ok) yuvalar arasında geçer; Heybe'nin **Kam** sekmesinden takılır, çıkarılır. Yalnızca bedendeyken, yerde başlar (`Cast` durumu, alp davul çalar); etki `cast_moment` anında çıkar, Tin o an ödenir; önce vurulursa boşa gider. Tin yetmezse başlamaz (`Player.spell_refused`)
+- İlke: büyü hasar değil açıklık yaratır. Yeni büyü: `SpellData.Effect` ekle, `cast` içinde işle, `Player.spells` listesine koy, simgesini çiz. Öğrenilen yerde `SpellPickup` (`kam:<id>`)
+- **Davul** (35 Tin): Çevredeki düşmanların duruşunu kırar, kalkanı düşürür, uyuyanı uyandırır (`data/attacks/kam_davul.tres`, bosslara işlemez). Kurgan Yazısı'nda balbal dizisinin dibindeki kam mezarında
+- HUD'da seçili büyünün adı ve bedeli (`SpellLabel`); alp'in `Cast` satırı `alp.gd` içinde (davul ve tokmak)
+
 ### At
 - **Boz At** (`scenes/objects/horse/`): Oba bozkırında kutu koparılmış, başıboş otlar. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
 - Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at, inen ya da düşen alp'ten sonra kazığına döner. Dinlenince ve dirilince kazığındadır. Binilen yerler: Oba bozkırı, Kurgan Yazısı ve Ak Yazı; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bölgeye kazık: `needs_seal` kapalı `Horse`, at bulunmuşsa görünür
@@ -123,8 +129,10 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Zırh** (`data/armors/`, `ArmorData`): Tek yuva, tam takım; `Player.armors` listesinin ilki (kürk yakalı kaftan, savunması 0) baştan giyilidir. `defense` gelen hasardan oran düşer. `weight` (hafif, orta, ağır) takla hızını ve stamina bedelini değiştirir; çarpanlar `PlayerStats` "Zırh" grubunda. Zırh alp'in çizimini de değiştirir: `ArmorData.frames` silah kimliğine göre sayfa verir (yoksa silahın kendi çizimi). Yeni zırh: `alp.gd` içindeki `armor` dalına çizim ekle, her silah için `alp_<silah>_<zırh>.gd` sayfası üret. Dünyaya `ArmorPickup` ile konur; bulunan ve giyilen zırh kayda geçer. Zırh yalnızca dururken değişir
   - Zırhlar: kürk yakalı kaftan (hafif, başlangıç), keçe aba (hafif, `projectile_defense` ile oka karşı ayrıca korur; Abası Okçu'dan düşer), gölge zırhı (orta, `rip_cost_scale` ile kut koparma ucuzlar; Kalkanlı Gölge'den düşer), demir kuyak (ağır, mağaranın kemik odasında)
 - **Ganimet:** `EnemyStats.drops` eşya → düşme olasılığı. Ölen düşman sahip olunmayan eşyayı zar tutarsa düşürür (`ItemDrop`, `scenes/objects/item_drop.tscn`): yere düşüp parıldar, E ile alınır, heybeye girer (`ItemData.grant`). Silah boş yuva varsa oraya girer, eldeki değişmez. Düşen eşya dinlenince kaybolur; düşman yeniden doğduğu için yine avlanabilir. Olasılıklar düşük tutulur (yaklaşık 1/10)
-- **Takılar** (`data/talismans/`, `TalismanData`): İki takı yuvası (`GameManager.talisman_slots`). Heybe'nin Takılar sekmesinden Enter ile takılır ve çıkarılır, yalnızca dururken. Bulunan takı boş yuva varsa kendiliğinden takılır; yerdeki takı `TalismanPickup`. Etkiler sayıdır: `weapon_defense` (bloklanabilen ve fırlatılan vuruşa), `empty_body_defense`, `critical_bonus`, `kill_tin`, `seals_spirit`. Yeni takı: `Player.talismans` listesine ekle, simgesini çiz
-  - Takılar: **Peri Yüzüğü** (silah ve ok %25 az yaralar, ama ruh bedenden çıkamaz; Tepegöz'ün ödülü), **Kutas** (kritik ve bitirici güçlenir, öldürmek Tin doldurur; Oba'da gözcü kulesinin tepesinde), **Muska** (ruh dışarıdayken beden yarı yarıya az yaralanır; Kara Orman'ın kök geçidinde), **Yele Bağı** (atlıyken ilk vuruşta düşmezsin; Kurgan Yazısı'nın gizli kurganında)
+- **Sarf eşyaları** (`ConsumableData`, `data/items/`): Heybe'nin Eşyalar sekmesinde sayısıyla durur, Enter ile ve yalnızca dururken kullanılır; dinlenince dolmaz. Sayılar `GameManager.goods` ile kayda geçer, `max_carry` dolunca düşman düşürmez (`ItemData.can_drop`). Etkiler sayıdır: `heal`, `heal_over`/`heal_time`, `tin`, `stamina_boost`, `power_boost`/`boost_time`; süreliler `Boons` (oyuncunun çocuğu) ile yürür, dinlenince biter. Yerdeki tane `GoodsPickup` (`pickup_flag`, `amount`). Keçe külü (Oba çadırları), dağ çiçeği merhemi (dağ eteği), kurut (Abası Okçu), kak et (Kara Kurt), ardıç tütsüsü (Arçura)
+- **Adak** (`Offering`, `scenes/objects/offering.tscn`): E ile taş koy, ok bırak, saçı saç (bir yudum kımız) ya da bez bağla; bir kez yapılır (`adak:<id>`), karşılığı Kut, Tin, eşya ya da `bound.open()`
+- **Takılar** (`data/talismans/`, `TalismanData`): İki takı yuvası (`GameManager.talisman_slots`). Heybe'nin Takılar sekmesinden Enter ile takılır ve çıkarılır, yalnızca dururken. Bulunan takı boş yuva varsa kendiliğinden takılır; yerdeki takı `TalismanPickup`. Etkiler sayıdır: `weapon_defense` (bloklanabilen ve fırlatılan vuruşa), `empty_body_defense`, `critical_bonus`, `kill_tin`, `seals_spirit`, `tether_bonus`, `knot_hold_bonus`, `spirit_drain_cut`, `spirit_foe_defense` (`AttackData.is_spirit` vuruşlara). Yeni takı: `Player.talismans` listesine ekle, simgesini çiz
+  - Takılar: **Peri Yüzüğü** (silah ve ok %25 az yaralar, ama ruh bedenden çıkamaz; Tepegöz'ün ödülü), **Kutas** (kritik ve bitirici güçlenir, öldürmek Tin doldurur; Oba'da gözcü kulesinin tepesinde), **Muska** (ruh dışarıdayken beden yarı yarıya az yaralanır; Kara Orman'ın kök geçidinde), **Yele Bağı** (atlıyken ilk vuruşta düşmezsin; Kurgan Yazısı'nın gizli kurganında), **Bakır Ayna** (ruh ipi %30 uzun; Ak Yazı'nın sırt altı kurganı), **Dokuz Düğümlü Börk** (süreli düğümler uzun tutar, ruh Tin'i yavaş harcar; mağaranın dar yarığının ötesi), **Kızıl Şerit** (ruhani yaratıklar az yaralar; Oba'nın gizli odası)
 - **Efektler** (Düşük / Orta / Yüksek) Ayarlar'ın Görüntü sekmesinde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi ve menü kıpırtısı yoktur; yeni efektler de buna uymalı
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
@@ -134,7 +142,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
   - **Can** (Yaşam)
   - **Güç** (hasar)
   - **Dayanıklılık** (stamina)
-  - **Tin** (büyü / kam yetenekleri — ileride)
+  - **Tin** (bedenden ayrılma ve kam yetenekleri)
 
 ### Silahlar (başlangıç seti)
 | Silah | Özellik |
@@ -326,6 +334,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Ruhunu ayır / bedene dön | Q | LT |
 | Ruh: uç / kut kopar | W A S D / J | Sol çubuk / X |
 | Silah değiştir | F | Sağ ok |
+| Kam yeteneği (büyü) | C | RT |
+| Büyü değiştir | V | Sol ok |
 | Heybe (envanter) | I / Tab | Select |
 | Etkileşim / ata bin, in | E | Yukarı ok |
 | Duraklat | Esc | Start |

@@ -9,6 +9,7 @@ const TIN_RELIC := "tin:" ## Alınan ata tılsımlarının kayıt öneki
 const WEAPON := "weapon:" ## Bulunan silahların kayıt öneki
 const ARMOR := "armor:" ## Bulunan zırhların kayıt öneki
 const TALISMAN := "taki:" ## Bulunan takıların kayıt öneki
+const SPELL := "kam:" ## Öğrenilen kam yeteneklerinin kayıt öneki
 const POST := "kazik:" ## Bağlanan at kazıklarının kayıt öneki
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
@@ -22,6 +23,8 @@ var weapon_slots: Array[String] = ["", ""] ## İki eldeki silahlar; F aralarınd
 var active_slot := 0 ## Kuşanılan yuva
 var armor_id := "" ## Giyilen zırh; boşsa ilk zırh
 var talisman_slots: Array[String] = ["", ""] ## Takılı takılar
+var spell_slots: Array[String] = ["", ""] ## Takılı kam yetenekleri
+var active_spell := 0 ## Seçili büyü yuvası
 ## Son dinlenilen ağaç. Boşsa oyuncu bölümün başlangıç noktasında doğar.
 var checkpoint_level := ""
 var checkpoint_tree := ""
@@ -31,6 +34,7 @@ var dropped_level := ""
 var dropped_position := Vector2.ZERO
 ## Dünyadaki kalıcı değişiklikler: açılan kapılar, ileride yenilen bosslar.
 var flags: Dictionary[String, bool] = {}
+var goods: Dictionary[String, int] = {} ## Sarf eşyalarının sayısı
 ## Bölge geçişinde taşınanlar. Yeni bölüm okuyunca boşalır, kayda yazılmaz.
 var travel_exit := ""
 var travel_health := 0.0
@@ -111,6 +115,22 @@ func has_flag(flag: String) -> bool:
 	return flags.has(flag)
 
 
+func goods_count(id: String) -> int:
+	return goods.get(id, 0)
+
+
+## Sarf eşyası ekler; most sayıyı geçmez.
+func add_goods(id: String, amount := 1, most := 99) -> void:
+	goods[id] = mini(goods_count(id) + amount, most)
+
+
+func take_goods(id: String) -> bool:
+	if goods_count(id) <= 0:
+		return false
+	goods[id] -= 1
+	return true
+
+
 func count_flags(prefix: String) -> int:
 	return flags.keys().filter(func(flag: String) -> bool: return flag.begins_with(prefix)).size()
 
@@ -123,6 +143,8 @@ func to_dict() -> Dictionary:
 		"active_slot": active_slot,
 		"armor": armor_id,
 		"talisman_slots": talisman_slots.duplicate(),
+		"spell_slots": spell_slots.duplicate(),
+		"active_spell": active_spell,
 		"checkpoint_level": checkpoint_level,
 		"checkpoint_tree": checkpoint_tree,
 		"dropped_amount": dropped_amount,
@@ -130,6 +152,7 @@ func to_dict() -> Dictionary:
 		"dropped_x": dropped_position.x,
 		"dropped_y": dropped_position.y,
 		"flags": flags.keys(),
+		"goods": goods.duplicate(),
 	}
 
 
@@ -151,11 +174,20 @@ func from_dict(data: Dictionary) -> void:
 	var saved_talismans: Array = data.get("talisman_slots", [])
 	for i in mini(saved_talismans.size(), 2):
 		talisman_slots[i] = str(saved_talismans[i])
+	spell_slots = ["", ""]
+	var saved_spells: Array = data.get("spell_slots", [])
+	for i in mini(saved_spells.size(), 2):
+		spell_slots[i] = str(saved_spells[i])
+	active_spell = clampi(int(data.get("active_spell", 0)), 0, 1)
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
 	dropped_amount = int(data.get("dropped_amount", 0))
 	dropped_level = str(data.get("dropped_level", ""))
 	flags.clear()
+	goods.clear()
+	var saved_goods: Dictionary = data.get("goods", {})
+	for id in saved_goods:
+		goods[str(id)] = int(saved_goods[id])
 	for flag in data.get("flags", []):
 		set_flag(str(flag))
 	dropped_position = Vector2(float(data.get("dropped_x", 0.0)), float(data.get("dropped_y", 0.0)))

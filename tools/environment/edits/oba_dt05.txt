@@ -1,0 +1,3 @@
+# DT-05: yanmış çadırların külünde keçe külü
+add KeceKulu1 res://scenes/objects/goods_pickup.tscn 1080 320 goods=Resource("res://data/items/kece_kulu.tres") pickup_flag="sarf:oba_kece_1" amount=2 title="KEÇE\sKÜLÜ" description="Yanmış\sçadırın\skeçesi.\sHeybeye\sgirdi.\s\sI:\sHeybe"
+add KeceKulu2 res://scenes/objects/goods_pickup.tscn 1760 320 goods=Resource("res://data/items/kece_kulu.tres") pickup_flag="sarf:oba_kece_2" amount=2 title="KEÇE\sKÜLÜ" description="Yanmış\sçadırın\skeçesi.\sHeybeye\sgirdi.\s\sI:\sHeybe"

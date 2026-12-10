@@ -3,10 +3,14 @@
 [ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
 [ext_resource type="Resource" path="res://data/attacks/kara_kurt_leap.tres" id="3"]
+[ext_resource type="Resource" path="res://data/items/kak_et.tres" id="kak_et"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Kara Kurt"
+drops = Dictionary[Resource, float]({
+ExtResource("kak_et"): 0.1
+})
 max_health = 40.0
 kut_reward = 25
 poise = 15.0

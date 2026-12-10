@@ -37,8 +37,14 @@
 [ext_resource type="Resource" path="res://data/talismans/kutas.tres" id="kutas"]
 [ext_resource type="Resource" path="res://data/talismans/muska.tres" id="muska"]
 [ext_resource type="Resource" path="res://data/talismans/yele_bagi.tres" id="yele_bagi"]
+[ext_resource type="Resource" path="res://data/talismans/bakir_ayna.tres" id="bakir_ayna"]
+[ext_resource type="Resource" path="res://data/talismans/dokuz_dugum.tres" id="dokuz_dugum"]
+[ext_resource type="Resource" path="res://data/talismans/kizil_serit.tres" id="kizil_serit"]
 [ext_resource type="Script" path="res://scenes/player/states/player_block.gd" id="block"]
 [ext_resource type="Script" path="res://scenes/player/states/player_heal.gd" id="heal"]
+[ext_resource type="Script" path="res://scenes/player/states/player_cast.gd" id="cast"]
+[ext_resource type="Resource" path="res://data/spells/davul.tres" id="davul"]
+[ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="spell_data"]
 [ext_resource type="Script" path="res://scripts/components/flask_component.gd" id="flask"]
 [ext_resource type="Script" path="res://scripts/components/tin_component.gd" id="tin"]
 [ext_resource type="Script" path="res://scenes/player/states/player_special_attack.gd" id="special"]
@@ -73,7 +79,8 @@ stats = ExtResource("2")
 weapon = ExtResource("sword")
 weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe"), ExtResource("spear")])
 armors = Array[ExtResource("armor_data")]([ExtResource("kaftan"), ExtResource("kuyak"), ExtResource("abasi"), ExtResource("golge_zirhi")])
-talismans = Array[ExtResource("talisman_data")]([ExtResource("peri_yuzugu"), ExtResource("kutas"), ExtResource("muska"), ExtResource("yele_bagi")])
+talismans = Array[ExtResource("talisman_data")]([ExtResource("peri_yuzugu"), ExtResource("kutas"), ExtResource("muska"), ExtResource("yele_bagi"), ExtResource("bakir_ayna"), ExtResource("dokuz_dugum"), ExtResource("kizil_serit")])
+spells = Array[ExtResource("spell_data")]([ExtResource("davul")])
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
@@ -168,6 +175,9 @@ script = ExtResource("block")
 
 [node name="Heal" type="Node" parent="StateMachine"]
 script = ExtResource("heal")
+
+[node name="Cast" type="Node" parent="StateMachine"]
+script = ExtResource("cast")
 
 [node name="Spirit" type="Node" parent="StateMachine"]
 script = ExtResource("spirit_state")

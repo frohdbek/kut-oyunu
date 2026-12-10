@@ -29,7 +29,7 @@ func physics_update(delta: float) -> void:
 			transition_to_neutral()
 			return
 	else:
-		player.tin.drain(player.stats.spirit_drain * delta)
+		player.tin.drain(player.stats.spirit_drain * (1.0 - minf(player.talisman_total(&"spirit_drain_cut"), 0.9)) * delta)
 		spirit.fly(delta)
 		if player.consume(&"light_attack"):
 			_grasp()

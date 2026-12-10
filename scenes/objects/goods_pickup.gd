@@ -4,6 +4,8 @@ extends Pickup
 
 @export var goods: GoodsData
 @export var hover_height := 12.0
+@export var pickup_flag := "" ## Sarf eşyası için: bu yerdeki tanenin alındığını gösteren kayıt adı
+@export var amount := 1
 
 var _time := 0.0
 
@@ -22,4 +24,9 @@ func _process(delta: float) -> void:
 
 
 func flag() -> String:
-	return goods.save_flag()
+	return pickup_flag if not pickup_flag.is_empty() else goods.save_flag()
+
+
+func grant(player: Player) -> void:
+	for i in amount:
+		goods.grant(player)

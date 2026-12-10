@@ -104,11 +104,17 @@ func point_of(node: Node2D) -> Vector2:
 # İp gerilince dışarı doğru hız kesilir, yanlara kaymak serbesttir.
 func _hold_tether() -> void:
 	var away := global_position - home()
-	if away.length() < tether:
+	var length := tether_length()
+	if away.length() < length:
 		return
 	var outward := away.normalized()
 	velocity -= outward * maxf(velocity.dot(outward), 0.0)
-	global_position = home() + outward * tether
+	global_position = home() + outward * length
+
+
+## İpin boyu: takılar uzatır (Bakır Ayna).
+func tether_length() -> float:
+	return tether * (1.0 + body.talisman_total(&"tether_bonus"))
 
 
 func _find_target() -> Node2D:

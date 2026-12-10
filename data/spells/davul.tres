@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/kam_davul.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/davul.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+effect = 0
+tin_cost = 35.0
+radius = 96.0
+attack = ExtResource("2")
+id = "davul"
+display_name = "Davul"
+description = "Kam davulu kamın atıdır; onunla göğe çıkar, onunla kötü ruhu kovar. Kasnağı ardıçla tütsülenir, derisine ata ruhları bağlanır.\n\nYakındakilerin duruşunu kırar, kalkanı düşürür, uyuyanı uyandırır."
+icon = ExtResource("icon")

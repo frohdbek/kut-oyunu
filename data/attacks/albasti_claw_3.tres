@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+is_spirit = true
 windup = 0.42
 active = 0.12
 recovery = 0.8

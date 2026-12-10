@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/merhem.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = "merhem"
+display_name = "Dağ çiçeği merhemi"
+description = "Dağ çiçeği, ana sütüyle ezilmiş. Boğaç Han'ın anası oğlunun yarasına böyle bir merhem koymuş.\n\nYarayı yavaş yavaş kapatır."
+icon = ExtResource("icon")
+max_carry = 3
+heal_over = 60.0
+heal_time = 8.0
+use_sound = &"drink"

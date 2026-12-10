@@ -10,6 +10,7 @@ enum Phase { IDLE, WINDUP, ACTIVE, RECOVERY }
 var attack: AttackData
 var phase := Phase.IDLE
 var power := 1.0 ## Sahibinin kalıcı hasar çarpanı (Güç özelliği)
+var boost := 1.0 ## Süreli hasar çarpanı (sarf eşyaları)
 var damage_multiplier := 1.0 ## Tek saldırıya özel çarpan (şarj)
 var critical_multiplier := 1.0
 
@@ -103,7 +104,7 @@ func _hit_overlapping() -> void:
 			continue
 		var hit := HitInfo.new()
 		hit.attack = attack
-		hit.damage = attack.damage * damage_multiplier * power
+		hit.damage = attack.damage * damage_multiplier * power * boost
 		hit.critical_multiplier = critical_multiplier
 		hit.direction = _facing
 		if attack.radial:
