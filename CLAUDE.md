@@ -299,6 +299,13 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür. Ruh zincirin düğümünü çözer (`SwordKnot`), kılıç düşüp saplanır (`KinsizKilic`); E ile alınır, devin yanında hafif saldırı başını keser
 - **Ödül:** Peri Yüzüğü (`taki:peri_yuzugu`), Heybe'den takılır
 
+### Boss: Kara Kuş
+- Bayterek'in tepesindeki gök kuşu (`scenes/bosses/kara_kus/`, çizimi `tools/sprites/kara_kus.gd`, Kuzgun iskeleti). Yuvada oturur, arenaya girilince havalanır
+- **Havada tüyü kılıcı geçirmez** (`air_ratio`, %20). Yuvanın iki ucunda kara düğümlü yavrular (`ChickKnot`): ruh düğümü çözünce ana yavrusuna iner, diz çöker (`descend`, `kneel_time`); yerde tam yaralanır. Düğüm bir süre sonra yeniden bağlanır
+- Alp'in tepesinde süzülür, dalar (parry edilir); dibe inince yakındakini kanatla savurur (`kara_kus_wing`, bloklanmaz, parry edilmez, yere serer)
+- **Faz 2 (%50 can):** Öfke müziği; dalışların arasında yelpaze gibi beş tüy atar
+- **Ödül:** Yada taşı (hikâye eşyası, yuvada belirir). Yer Ucu'na taşınma DT-22 ile gelir
+
 ## 7. Karakterler
 
 - **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk. Kam soyundandır, ata ruhları onu seçmiştir

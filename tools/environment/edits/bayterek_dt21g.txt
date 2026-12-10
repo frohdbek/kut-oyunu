@@ -1,0 +1,3 @@
+# DT-21g: Kara Kuş'un arenası yuvada; yenilince yavruların altında yada taşı
+add KaraKusArena res://scenes/bosses/kara_kus/kara_kus_arena.tscn 320 256
+add YadaTasi res://scenes/objects/goods_pickup.tscn 1104 256 goods=Resource("res://data/items/yada_tasi.tres") title="YADA\sTAŞI" description="Yağmur\staşı.\s\sI:\sHeybe" needs_flag="res://scenes/levels/bayterek/bayterek_dallari.tscn:kara_kus"

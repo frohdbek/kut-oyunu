@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/yada_tasi.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "esya:yada_tasi"
+id = "yada_tasi"
+display_name = "Yada taşı"
+description = "Kara Kuş'un yuvasında, yavruların altında bulunan yağmur taşı. Yatçı onu suya batırıp okur, gökten yağmur ve kar indirir.\n\nYuvadaki yavrular üşümesin diye mi saklanmış? Ana, kara düğümü çözeni yargılamadı."
+icon = ExtResource("icon")

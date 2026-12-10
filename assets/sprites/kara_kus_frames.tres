@@ -1,0 +1,361 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kara_kus.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kara_kus_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 0, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = SubResource("lit")
+region = Rect2(416, 0, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = SubResource("lit")
+region = Rect2(624, 0, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Chase_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 160, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Chase_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 160, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Chase_2"]
+atlas = SubResource("lit")
+region = Rect2(416, 160, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Chase_3"]
+atlas = SubResource("lit")
+region = Rect2(624, 160, 208, 160)
+
+[sub_resource type="AtlasTexture" id="dive_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 320, 208, 160)
+
+[sub_resource type="AtlasTexture" id="dive_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 320, 208, 160)
+
+[sub_resource type="AtlasTexture" id="dive_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 480, 208, 160)
+
+[sub_resource type="AtlasTexture" id="dive_active_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 480, 208, 160)
+
+[sub_resource type="AtlasTexture" id="dive_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 640, 208, 160)
+
+[sub_resource type="AtlasTexture" id="dive_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 640, 208, 160)
+
+[sub_resource type="AtlasTexture" id="dive_recovery_2"]
+atlas = SubResource("lit")
+region = Rect2(416, 640, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Perch_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 800, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Perch_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 800, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Perch_2"]
+atlas = SubResource("lit")
+region = Rect2(416, 800, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Perch_3"]
+atlas = SubResource("lit")
+region = Rect2(624, 800, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Hurt_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 960, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Hurt_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 960, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Stunned_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 1120, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Stunned_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 1120, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Dead_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 1280, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Dead_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 1280, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Dead_2"]
+atlas = SubResource("lit")
+region = Rect2(416, 1280, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 1440, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 1440, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_2"]
+atlas = SubResource("lit")
+region = Rect2(416, 1440, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_3"]
+atlas = SubResource("lit")
+region = Rect2(624, 1440, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_move_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 1600, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_move_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 1600, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_move_2"]
+atlas = SubResource("lit")
+region = Rect2(416, 1600, 208, 160)
+
+[sub_resource type="AtlasTexture" id="Landed_move_3"]
+atlas = SubResource("lit")
+region = Rect2(624, 1600, 208, 160)
+
+[sub_resource type="AtlasTexture" id="wing_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 1760, 208, 160)
+
+[sub_resource type="AtlasTexture" id="wing_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 1760, 208, 160)
+
+[sub_resource type="AtlasTexture" id="wing_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 1920, 208, 160)
+
+[sub_resource type="AtlasTexture" id="wing_active_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 1920, 208, 160)
+
+[sub_resource type="AtlasTexture" id="wing_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 2080, 208, 160)
+
+[sub_resource type="AtlasTexture" id="wing_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(208, 2080, 208, 160)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Chase_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_3")
+}],
+"loop": true,
+"name": &"Chase",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dive_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("dive_windup_1")
+}],
+"loop": false,
+"name": &"dive_windup",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dive_active_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("dive_active_1")
+}],
+"loop": false,
+"name": &"dive_active",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("dive_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("dive_recovery_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("dive_recovery_2")
+}],
+"loop": false,
+"name": &"dive_recovery",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Perch_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Perch_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Perch_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Perch_3")
+}],
+"loop": true,
+"name": &"Perch",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Hurt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hurt_1")
+}],
+"loop": false,
+"name": &"Hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Stunned_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Stunned_1")
+}],
+"loop": true,
+"name": &"Stunned",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Dead_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Dead_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Dead_2")
+}],
+"loop": false,
+"name": &"Dead",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Landed_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Landed_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Landed_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Landed_3")
+}],
+"loop": true,
+"name": &"Landed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Landed_move_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Landed_move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Landed_move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Landed_move_3")
+}],
+"loop": true,
+"name": &"Landed_move",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("wing_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("wing_windup_1")
+}],
+"loop": false,
+"name": &"wing_windup",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("wing_active_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("wing_active_1")
+}],
+"loop": false,
+"name": &"wing_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("wing_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("wing_recovery_1")
+}],
+"loop": false,
+"name": &"wing_recovery",
+"speed": 8.0
+}]

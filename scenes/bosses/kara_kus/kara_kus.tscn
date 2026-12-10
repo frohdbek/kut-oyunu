@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/kara_kus/kara_kus.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/kara_kus.tres" id="stats"]
+[ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kus_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_idle.gd" id="idle"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase_s"]
+[ext_resource type="Resource" path="res://data/attacks/kara_kus_dive.tres" id="dive"]
+[ext_resource type="Resource" path="res://data/attacks/kara_kus_wing.tres" id="wing"]
+[ext_resource type="Resource" path="res://data/attacks/kara_kus_feather.tres" id="feather"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(56, 36)
+
+[node name="KaraKus" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1")
+stats = ExtResource("stats")
+dive_attack = ExtResource("dive")
+wing_attack = ExtResource("wing")
+feather_attack = ExtResource("feather")
+start_facing = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+dissolve_color = Color(0.25, 0.22, 0.35, 1)
+random_phase = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-104, -150)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -30)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+target_position = Vector2(0, 12)
+enabled = false
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("idle")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("idle")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("hurt")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("stunned")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("dead")

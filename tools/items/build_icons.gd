@@ -34,6 +34,7 @@ var _icons := {
 	kazan_kulpu = _kazan_kulpu,
 	kara_polad = _kara_polad,
 	kartal_tuyu = _kartal_tuyu,
+	yada_tasi = _yada_tasi,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -432,3 +433,11 @@ func _kartal_tuyu(canvas: Canvas) -> void:
 		canvas.line(at, at + Vector2(2, 3), Palette.LEATHER[1 if i < 6 else 3])
 	canvas.dot(Vector2(-7, 8), Palette.OUTLINE)
 	canvas.dot(Vector2(-6, 8), Palette.OUTLINE)
+
+
+## Yada taşı: yumurta biçimli boz taş, içinde mavi damar.
+func _yada_tasi(canvas: Canvas) -> void:
+	canvas.ellipse(Vector2(0, 1), Vector2(7, 8), Palette.ASH)
+	canvas.line(Vector2(-3, -4), Vector2(2, 4), Color("5e8fb8"))
+	canvas.line(Vector2(-1, -4), Vector2(3, 1), Color("8ab8dc"))
+	canvas.dot(Vector2(-3, -3), Palette.BONE[3])

@@ -1,0 +1,89 @@
+extends SceneTree
+## Kara Kuş testi: savaş yuvada başlar; havadayken kılıç az işler; ruh yavrunun kara düğümünü çözünce
+## ana iner ve yerde tam yaralanır; can yarıya inince tüy atar; yenilince kayda geçer, yada taşı belirir.
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_kara_kus.gd
+
+const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
+
+var _failures := 0
+var _level: Node
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var game: Node = root.get_node("GameManager")
+	var save: Node = root.get_node("SaveManager")
+	save.save_path = "user://test_save.json"
+	save.delete_save()
+	save.load_game()
+	_level = load(BAYTEREK).instantiate()
+	root.add_child(_level)
+	await _frames(10)
+	var player: CharacterBody2D = _level.player
+	var arena: Node = _level.get_node("KaraKusArena")
+	var bird: Node = arena.get_node("Boss")
+	var chick: Node = arena.get_node("Chick1")
+	var reward: Node = _level.get_node("YadaTasi")
+	_check("yada taşı baştan gizli", not reward.visible)
+	_check("savaştan önce yavrunun düğümü çözülmez", not chick.can_be_untied())
+	player.health.max_health = 99999.0
+	player.health.reset()
+	player.respawn(arena.global_position + Vector2(480, 0))
+	await _frames(20)
+	_check("savaş başlıyor", arena.is_fighting)
+	await _frames(120)
+	_check("kuş havada", not bird.is_grounded() and bird.global_position.y < arena.global_position.y - 40.0)
+	var before: float = bird.health.current
+	var hit := HitInfo.new()
+	hit.attack = load("res://data/attacks/sword_heavy.tres")
+	hit.damage = 100.0
+	hit.direction = 1
+	bird.hurtbox.receive(hit)
+	var air_loss: float = before - bird.health.current
+	_check("havada kılıç az işliyor (%.0f)" % air_loss, air_loss > 0.0 and air_loss <= 30.0)
+	_check("yavrunun düğümü çözülebilir", chick.can_be_untied())
+	chick.untie()
+	await _frames(90)
+	_check("ana yere iniyor", bird.is_grounded() and bird.is_on_floor())
+	_check("düğüm yeniden bağlanana dek çözülmez", not chick.can_be_untied())
+	before = bird.health.current
+	hit = HitInfo.new()
+	hit.attack = load("res://data/attacks/sword_heavy.tres")
+	hit.damage = 100.0
+	hit.direction = 1
+	bird.hurtbox.receive(hit)
+	_check("yerde tam yaralanıyor (%.0f)" % (before - bird.health.current), before - bird.health.current >= 100.0)
+	bird.health.take_damage(bird.health.current - bird.health.max_health * 0.4)
+	await _frames(400)
+	_check("faz 2", bird.phase == 2)
+	var feathers := 0
+	for i in 900:
+		await physics_frame
+		var count := 0
+		for node in _level.get_tree().get_nodes_in_group(&"projectiles"):
+			if node.scene_file_path.ends_with("feather.tscn"):
+				count += 1
+		feathers = maxi(feathers, count)
+	_check("fırtınada tüy atıyor (%d)" % feathers, feathers >= 5)
+	bird.die()
+	await _frames(150)
+	_check("yenilince kayda geçiyor", game.has_flag(BAYTEREK + ":kara_kus"))
+	_check("savaş bitiyor", not arena.is_fighting)
+	_check("yada taşı beliriyor", game.has_flag("esya:yada_tasi") or (is_instance_valid(reward) and reward.visible))
+	_level.queue_free()
+	save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(label: String, passed: bool) -> void:
+	print("%s  %s" % ["OK  " if passed else "HATA", label])
+	_failures += int(not passed)

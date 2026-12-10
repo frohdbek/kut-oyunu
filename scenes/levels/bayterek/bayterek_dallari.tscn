@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/tugrul/tugrul.tscn" id="13_7hpvs"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="14_n0jrp"]
 [ext_resource type="Resource" path="res://data/items/kartal_tuyu.tres" id="15_5e2f5"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/kara_kus/kara_kus_arena.tscn" id="16_5e2f5"]
+[ext_resource type="Resource" path="res://data/items/yada_tasi.tres" id="17_27oab"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
@@ -132,6 +134,16 @@ goods = ExtResource("15_5e2f5")
 title = "KARTAL TÜYÜ"
 description = "Dibinde kara bir düğüm.  I: Heybe"
 needs_flag = "res://scenes/levels/bayterek/bayterek_dallari.tscn:tugrul"
+
+[node name="KaraKusArena" parent="." unique_id=1961570455 instance=ExtResource("16_5e2f5")]
+position = Vector2(320, 256)
+
+[node name="YadaTasi" parent="." unique_id=1572731031 instance=ExtResource("14_n0jrp")]
+position = Vector2(1104, 256)
+goods = ExtResource("17_27oab")
+title = "YADA TAŞI"
+description = "Yağmur taşı.  I: Heybe"
+needs_flag = "res://scenes/levels/bayterek/bayterek_dallari.tscn:kara_kus"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 1984)

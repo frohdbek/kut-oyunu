@@ -38,18 +38,19 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası)
 - [x] DT-19 Demirci Tarkan Usta ve silah geliştirme
 - [x] DT-20 Çomak ve Yay
-- [ ] DT-21 Bayterek'in Dalları
+- [x] DT-21 Bayterek'in Dalları
   - [x] DT-21a Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
   - [x] DT-21b Kuzgun
   - [x] DT-21c Kara Kız
   - [x] DT-21d Hollotuk
   - [x] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
   - [x] DT-21f Tuğrul (mini boss)
-  - [ ] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma
+  - [x] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
 - [ ] DT-22 Yer Ucu ve Tamu
 
 ## Kararlar
 
+- **Kara Kuş (DT-21g):** Savaşın anahtarı ruh: havadayken kılıç %20 işler, yavrunun kara düğümünü ruh çözünce ana iner ve beş saniye yerde kalır. Düğümler yeniden bağlanır, böylece savaş birkaç döngü sürer. Hikâyedeki "suçun alp'te olmadığını anlar" sonu zafer yazısıyla ("KARA KUŞ YATIŞTI") ve yada taşının açıklamasıyla verildi. Müzik Yelbegen'inki. Alp'i Yer Ucu'na taşıması, Yer Ucu yapılınca (DT-22) arenanın çıkış kapısına bağlanacak.
 - **Tuğrul (DT-21f):** Kendi çizimi yok: Kuzgun'un çizimi 2,2 kat büyük ve kızıl kahve boyayla. Kara polad sayısı beşte kaldı; ödül yalnızca kartal tüyü ve 900 Kut.
 - **Bayterek çevresi (DT-21e):** Kendi karo teması (ak kayın kabuğu, öz odunu, solgun yosun) ve öğle havası (`bayterek.tres`: güçlü rüzgâr, açık pus) yapıldı. Arka plan Ak Yazı'nın sabah göğünden türedi, ufuktaki ağaç çıkarıldı. Bulut basamakları şimdilik tahta.
 - **Hollotuk (DT-21d):** Yalnızca ruhla yenilir (kılıç ve büyü işlemez); ilk karşılaşmada alp'i ruhu kullanmaya zorlar. Yel Soluğu'nun onu itmesi planlanmıştı, yapılmadı: büyüler ona hiç işlemiyor.
@@ -98,3 +99,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Bayterek'in kendi göğü ve bulut basamakları (DT-21e):** Gök katına özgü bulutlu arka plan (`build_backdrop.gd`) ve bulut biçimli basamak karosu yapılmadı; Ak Yazı'nın göğü ve tahta basamaklar kullanılıyor.
 
 - **Tuğrul'un kendi çizimi (DT-21f):** Kuzgun çizimi büyütülüp boyanıyor; anka gibi, uzun kuyruklu, alacalı kanatlı bir kuş çizilmeli.
+
+- **Kara Kuş'un kendi müziği, yavru çizimi ve fırtınası (DT-21g):** Yelbegen'in müziği kullanılıyor; yavrular kodla çizilen yuvarlaklar. Planlanan fırtına (rüzgârın alp'i itmesi) yapılmadı, faz 2 yalnızca tüy atışı.

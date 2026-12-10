@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kara Kuş"
+max_health = 900.0
+kut_reward = 1500
+poise = 140.0
+move_speed = 150.0
+detection_range = 600.0
+lose_range = 2000.0
+vertical_range = 600.0
+attack_cooldown = 1.1
+can_be_ripped = false
+death_duration = 2.0
+alert_sound = &"birds_flush"
+death_sound = &"kurt_death"
+blood_color = Color(0.35, 0.08, 0.12, 1)
