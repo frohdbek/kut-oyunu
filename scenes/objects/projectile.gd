@@ -10,6 +10,10 @@ var attack: AttackData
 var _velocity := Vector2.ZERO
 
 
+func _ready() -> void:
+	add_to_group(&"projectiles")
+
+
 func launch(new_attack: AttackData, direction: Vector2) -> void:
 	attack = new_attack
 	_velocity = direction.normalized() * speed

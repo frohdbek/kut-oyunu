@@ -2,6 +2,7 @@ extends Node
 ## Bölümler arasında yaşayan oyun durumu: Kut, düşen Kut ve son dinlenilen ağaç.
 
 signal kut_changed(amount: int)
+signal flag_set(flag: String)
 
 const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
 const START_LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
@@ -108,7 +109,10 @@ func start_post_travel(post_id: String, health: float, flasks: int) -> void:
 
 
 func set_flag(flag: String) -> void:
+	var is_new := not flags.has(flag)
 	flags[flag] = true
+	if is_new:
+		flag_set.emit(flag)
 
 
 func has_flag(flag: String) -> bool:

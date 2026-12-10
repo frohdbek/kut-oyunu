@@ -34,7 +34,9 @@ func _run() -> void:
 	await _test_refused()
 	await _test_interrupted()
 	await _test_heybe()
+	await _test_other_spells()
 	await _close()
+	await _test_gated()
 	await _test_pickup()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
@@ -123,6 +125,78 @@ func _test_heybe() -> void:
 	_check("büyü yuvaları kayda geçiyor", _game.spell_slots[0] == "davul")
 	_game.from_dict({"kut": 0})
 	_check("eski kayıtta büyü yuvası boş", _game.spell_slots == ["", ""])
+
+
+## Büyüyü doğrudan yapar (girdi ve animasyon beklemeden) ve sonucunu döndürür.
+func _cast(path: String) -> bool:
+	return load(path).cast(_player)
+
+
+func _test_other_spells() -> void:
+	_player.facing = 1
+	# Alazlama ruhani yaratığı çok yakar
+	var golge: Node2D = _spawn(GOLGE, 40.0)
+	var klon: Node2D = _spawn("res://scenes/bosses/albasti/golge_klon.tscn", -40.0)
+	await _frames(4)
+	var golge_hp: float = golge.health.current
+	_cast("res://data/spells/alazlama.tres")
+	await _frames(2)
+	var golge_lost: float = golge_hp - golge.health.current
+	_check("Alazlama yakındakini yakıyor (%.1f)" % golge_lost, golge_lost > 0.0)
+	_check("Alazlama gölge klonunu dağıtıyor", klon.is_dead() or not is_instance_valid(klon))
+	golge.queue_free()
+	# Aba Töz: hasar azalır, sendelenmez
+	await _until(func() -> bool: return _player.state_machine.current.name == &"Idle", 120)
+	_player.restore()
+	_cast("res://data/spells/aba_toz.tres")
+	var before: float = _player.health.current
+	var hit := HitInfo.new()
+	hit.attack = load(BLADE)
+	hit.damage = 20.0
+	hit.direction = 1
+	_player.hurtbox.receive(hit)
+	await _frames(2)
+	_check("Aba Töz hasarı azaltıyor (%.1f)" % (before - _player.health.current), is_equal_approx(before - _player.health.current, 12.0))
+	_check("Aba Töz sürerken alp sendelenmiyor", _player.state_machine.current.name != &"Hurt")
+	await _frames(320)
+	_check("Aba Töz süresi bitiyor", not _player.boons.is_guarded())
+	# Kut Çekme
+	_player.restore()
+	_player.health.take_damage(60.0)
+	_check("kutu koparılmış düşman yokken Kut Çekme boşa gitmiyor", not _cast("res://data/spells/kut_cekme.tres"))
+	var ripped: Node2D = _spawn(GOLGE, 40.0)
+	await _frames(4)
+	ripped.rip_kut(3.0)
+	before = _player.health.current
+	_check("Kut Çekme kutu koparılmış düşmandan can çekiyor", _cast("res://data/spells/kut_cekme.tres")
+			and _player.health.current >= before + 39.0 and not ripped.is_ripped)
+	ripped.queue_free()
+	# Yel Soluğu: öndekini savurur, arkadakine dokunmaz, oku siler
+	var ahead: Node2D = _spawn(GOLGE, 50.0)
+	var behind: Node2D = _spawn(GOLGE, -50.0)
+	var arrow: Node2D = load("res://scenes/objects/arrow.tscn").instantiate()
+	_level.add_child(arrow)
+	arrow.global_position = _player.global_position + Vector2(90, -20)
+	arrow.launch(load("res://data/attacks/abasi_okcu_arrow.tres"), Vector2.LEFT)
+	await _frames(4)
+	_cast("res://data/spells/yel_solugu.tres")
+	await _frames(3)
+	_check("Yel Soluğu öndekini savuruyor", absf(ahead.velocity.x) > 100.0 or ahead.state_machine.current.name == &"Hurt")
+	_check("Yel Soluğu arkadakine dokunmuyor", behind.health.current == behind.health.max_health)
+	if true:
+		_check("Yel Soluğu oku savuruyor", not is_instance_valid(arrow) or arrow.is_queued_for_deletion())
+	ahead.queue_free()
+	behind.queue_free()
+
+
+## Boss yenilmeden Alazlama ata odasında görünmez, yenilince belirir.
+func _test_gated() -> void:
+	await _open(OBA)
+	var pickup: Node2D = _level.get_node("Alazlama")
+	_check("Albastı yenilmeden Alazlama görünmüyor", not pickup.visible)
+	_game.set_flag("res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti")
+	_check("Albastı yenilince Alazlama beliriyor", pickup.visible)
+	await _close()
 
 
 func _test_pickup() -> void:

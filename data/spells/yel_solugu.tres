@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/yel_solugu.png" id="icon"]
+[ext_resource type="Resource" path="res://data/attacks/kam_yel.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+effect = 4
+tin_cost = 30.0
+radius = 110.0
+attack = ExtResource("2")
+front_only = true
+sound = &"kam_yel"
+ring_color = Color(0.8, 0.9, 1, 1)
+id = "yel_solugu"
+display_name = "Yel Soluğu"
+description = "Tın soluk demektir, rüzgâr demektir. Yedi başlı devin son soluğu alp'te kaldı.\n\nÖndeki düşmanları ve okları savurur."
+icon = ExtResource("icon")

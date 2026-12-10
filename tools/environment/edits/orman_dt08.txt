@@ -1,0 +1,3 @@
+# DT-08: kök geçidinde, muskanın yanında ayı tözü; Yelbegen'in ardında Yel Soluğu
+add AbaToz res://scenes/objects/spell_pickup.tscn 1150 592 spell=Resource("res://data/spells/aba_toz.tres") title="ABA\sTÖZ" description="Ayı\stözü\skorur.\s\sI:\sHeybe,\sKam"
+add YelSolugu res://scenes/objects/spell_pickup.tscn 3700 384 spell=Resource("res://data/spells/yel_solugu.tres") needs_flag="res://scenes/levels/orman/kara_orman.tscn:yelbegen" title="YEL\sSOLUĞU" description="Devin\sson\ssoluğu.\s\sI:\sHeybe,\sKam"

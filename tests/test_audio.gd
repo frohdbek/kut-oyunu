@@ -72,11 +72,11 @@ func _test_files() -> void:
 ## Verideki ve koddaki her ses adı bir dosyaya çıkmalı; kullanılmayan dosya da kalmamalı.
 func _test_names() -> void:
 	var used: Dictionary[String, bool] = {}
-	for folder: String in ["res://data/attacks/", "res://data/enemies/", "res://data/impacts/"]:
+	for folder: String in ["res://data/attacks/", "res://data/enemies/", "res://data/impacts/", "res://data/spells/", "res://data/items/"]:
 		for file in DirAccess.get_files_at(folder):
 			var data := load(folder + file)
 			for property: Dictionary in data.get_property_list():
-				if property.name.ends_with("_sound") and not data.get(property.name).is_empty():
+				if (property.name.ends_with("_sound") or property.name == "sound") and not String(data.get(property.name)).is_empty():
 					used[String(data.get(property.name))] = true
 	var literal := RegEx.create_from_string("&\"([a-z_]+)\"")
 	for path in _scripts("res://scenes/") + _scripts("res://scripts/"):

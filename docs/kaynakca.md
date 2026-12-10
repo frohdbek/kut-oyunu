@@ -456,6 +456,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Tin büyünün kaynağı:** Tın nefes ve can demektir (İnan, s. 176). Büyülerin Tin harcaması [YORUM].
 - **Davul:** Kam davulu kamın bineği ve silahıdır; onunla göğe çıkar, kötü ruhu kovar; ardıçla tütsülenir (İnan, s. 93–96). Kopuz ve davul kötü ruhları kaçırır (Ögel TKTG9, s. 6, 12). Oyunda çevredeki düşmanın duruşunu kırar [YORUM].
 - **Kam mezarı (Kurgan Yazısı):** Kam ancak ölmüş akraba kamın izniyle davul sahibi olur, davul ilahi bir armağandır; davulun sapında ölmüş bir kamın resmi bulunur (Ögel TKTG8, s. 205). Davulun ata kamın mezarından alınması bu inanca dayanır [YORUM].
+- **Alazlama:** Yağlı paçavrayı yakıp çevrede dolaştırarak ateşle arıtma (İnan, s. 68); Albastı ateşten ve kırmızıdan korkar (İnan, s. 170–171). Ruhani yaratıklara fazla yakması [YORUM]. Ata odasında, Albastı yenilince.
+- **Aba Töz:** Ayı tözü "aba tös" (İnan, s. 45–46). Koruma etkisi [YORUM]. Kara Orman'ın kök geçidinde.
+- **Kut Çekme:** Kurbanın kutu yakalanıp ekmeğe katılır, halka dağıtılır (İnan, s. 104) [YORUM]. Balbal Beyi'nin ödülü (DT-11).
+- **Yel Soluğu:** Tın soluk ve rüzgâr demektir (İnan, s. 176); Yelbegen'in soluğu oyunda zaten var. Yelbegen yenilince arenanın ardında [YORUM].
 - İki büyü yuvası, C/V tuşları, büyünün vurulunca boşa gitmesi: [UYDURMA].
 
 ### Bozkır geçitlerinin arazisi

@@ -44,6 +44,10 @@
 [ext_resource type="Script" path="res://scenes/player/states/player_heal.gd" id="heal"]
 [ext_resource type="Script" path="res://scenes/player/states/player_cast.gd" id="cast"]
 [ext_resource type="Resource" path="res://data/spells/davul.tres" id="davul"]
+[ext_resource type="Resource" path="res://data/spells/alazlama.tres" id="alazlama"]
+[ext_resource type="Resource" path="res://data/spells/aba_toz.tres" id="aba_toz"]
+[ext_resource type="Resource" path="res://data/spells/kut_cekme.tres" id="kut_cekme"]
+[ext_resource type="Resource" path="res://data/spells/yel_solugu.tres" id="yel_solugu"]
 [ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="spell_data"]
 [ext_resource type="Script" path="res://scripts/components/flask_component.gd" id="flask"]
 [ext_resource type="Script" path="res://scripts/components/tin_component.gd" id="tin"]
@@ -80,7 +84,7 @@ weapon = ExtResource("sword")
 weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe"), ExtResource("spear")])
 armors = Array[ExtResource("armor_data")]([ExtResource("kaftan"), ExtResource("kuyak"), ExtResource("abasi"), ExtResource("golge_zirhi")])
 talismans = Array[ExtResource("talisman_data")]([ExtResource("peri_yuzugu"), ExtResource("kutas"), ExtResource("muska"), ExtResource("yele_bagi"), ExtResource("bakir_ayna"), ExtResource("dokuz_dugum"), ExtResource("kizil_serit")])
-spells = Array[ExtResource("spell_data")]([ExtResource("davul")])
+spells = Array[ExtResource("spell_data")]([ExtResource("davul"), ExtResource("alazlama"), ExtResource("aba_toz"), ExtResource("kut_cekme"), ExtResource("yel_solugu")])
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1

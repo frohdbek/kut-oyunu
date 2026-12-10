@@ -29,6 +29,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/offering.tscn" id="30_rgu5g"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="31_ey5vg"]
 [ext_resource type="Resource" path="res://data/items/kece_kulu.tres" id="32_8cvb8"]
+[ext_resource type="PackedScene" path="res://scenes/objects/spell_pickup.tscn" id="33_28sba"]
+[ext_resource type="Resource" path="res://data/spells/alazlama.tres" id="34_esg4b"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="axe"]
@@ -492,6 +494,13 @@ pickup_flag = "sarf:oba_kece_2"
 amount = 2
 title = "KEÇE KÜLÜ"
 description = "Yanmış çadırın keçesi. Heybeye girdi.  I: Heybe"
+
+[node name="Alazlama" parent="." unique_id=1090032777 instance=ExtResource("33_28sba")]
+position = Vector2(448, 416)
+spell = ExtResource("34_esg4b")
+needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
+title = "ALAZLAMA"
+description = "Ateşle arıtma.  I: Heybe, Kam"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/aba_toz.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+effect = 2
+tin_cost = 40.0
+radius = 40.0
+guard_time = 5.0
+guard_ratio = 0.4
+sound = &"kam_davul"
+ring_color = Color(0.7, 0.55, 0.35, 1)
+id = "aba_toz"
+display_name = "Aba Töz"
+description = "Ayı tözü. Keçeden ya da deriden yapılıp çadırda saklanır, sahibini korur; ona da yağ ve kımız sürülür.\n\nBeş saniye gelen hasar azalır, alp sendelenmez."
+icon = ExtResource("icon")

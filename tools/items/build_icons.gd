@@ -35,6 +35,10 @@ var _icons := {
 	dokuz_dugum = _dokuz_dugum,
 	kizil_serit = _kizil_serit,
 	davul = _davul,
+	alazlama = _alazlama,
+	aba_toz = _aba_toz,
+	kut_cekme = _kut_cekme,
+	yel_solugu = _yel_solugu,
 }
 
 
@@ -320,3 +324,43 @@ func _davul(canvas: Canvas) -> void:
 		canvas.dot(Vector2(-1, 0) + Vector2.from_angle(angle * TAU / 6.0 + 0.3) * 9.5, Palette.GOLD[3])
 	canvas.line(Vector2(6, 10), Vector2(11, 3), Palette.BARK[3])
 	canvas.ellipse(Vector2(11, 3), Vector2(1.6, 1.6), Palette.FUR)
+
+
+## Alazlama: yanan paçavralı sopa, alev dilleri.
+func _alazlama(canvas: Canvas) -> void:
+	canvas.line(Vector2(-6, 10), Vector2(1, -1), Palette.BARK[3])
+	canvas.ellipse(Vector2(2, -2), Vector2(3, 2.4), Palette.RAG)
+	for i in 5:
+		var x := -1.0 + i * 1.6
+		canvas.capsule(Vector2(x, -3), Vector2(x + sin(i * 2.1) * 2.0, -9 - (i % 3) * 2.0), 1.4, 0.5, Palette.EMBER)
+	canvas.dot(Vector2(3, -6), Color("ffe9a0"))
+
+
+## Aba töz: keçeden ayı tözü, iki boncuk göz.
+func _aba_toz(canvas: Canvas) -> void:
+	canvas.ellipse(Vector2(0, 3), Vector2(7, 7), Palette.FUR)
+	canvas.ellipse(Vector2(0, -5), Vector2(5, 4.5), Palette.FUR)
+	canvas.ellipse(Vector2(-4, -8), Vector2(1.8, 1.8), Palette.FUR)
+	canvas.ellipse(Vector2(4, -8), Vector2(1.8, 1.8), Palette.FUR)
+	canvas.dot(Vector2(-2, -5), Palette.BONE[3])
+	canvas.dot(Vector2(2, -5), Palette.BONE[3])
+	canvas.line(Vector2(-5, 2), Vector2(5, 2), Palette.CRIMSON[2])
+
+
+## Kut çekme: açık avuca akan gök rengi kıvılcım.
+func _kut_cekme(canvas: Canvas) -> void:
+	canvas.capsule(Vector2(-8, 8), Vector2(6, 6), 2.6, 2.6, Palette.SKIN)
+	for i in 4:
+		canvas.line(Vector2(-4 + i * 3, 5), Vector2(-3 + i * 3, 1), Palette.SKIN[2])
+	for i in 5:
+		canvas.dot(Vector2(-1 + sin(i * 1.3) * 3.0, -2 - i * 2), Palette.SKY[2 + i % 2])
+	canvas.ellipse(Vector2(1, -10), Vector2(2.2, 2.2), Palette.SKY)
+
+
+## Yel soluğu: üç kıvrımlı rüzgâr çizgisi.
+func _yel_solugu(canvas: Canvas) -> void:
+	for row in 3:
+		var y := -6.0 + row * 6.0
+		for i in 14:
+			var t := i / 13.0
+			canvas.dot(Vector2(-9 + t * 18 - row * 1.5, y + sin(t * PI * 1.5 + row) * 1.8), Palette.PALE[1 + (i + row) % 3])

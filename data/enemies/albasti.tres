@@ -10,6 +10,7 @@
 
 [resource]
 script = ExtResource("1")
+is_spirit = true
 can_be_ripped = false
 heavy_stagger = 1.0
 slam_attack = ExtResource("slam")

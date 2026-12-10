@@ -19,8 +19,7 @@ func physics_update(delta: float) -> void:
 	player.apply_friction(delta)
 	if not _done and _elapsed >= _spell.cast_moment:
 		_done = true
-		if player.tin.current >= _spell.tin_cost:
+		if player.tin.current >= _spell.tin_cost and _spell.cast(player):
 			player.tin.drain(_spell.tin_cost)
-			_spell.cast(player)
 	if _elapsed >= _spell.cast_duration:
 		transition_to_neutral()

@@ -7,6 +7,8 @@ var heal_rate := 0.0
 var heal_left := 0.0
 var stamina_left := 0.0
 var power_left := 0.0
+var guard_left := 0.0 ## Aba Töz
+var guard_ratio := 0.0
 
 var _stamina: StaminaComponent
 var _health: HealthComponent
@@ -31,7 +33,18 @@ func apply(item: ConsumableData) -> void:
 		power_left = item.boost_time
 
 
+## Aba Töz: süre boyunca gelen hasar azalır, alp sendelenmez.
+func guard(ratio: float, duration: float) -> void:
+	guard_ratio = ratio
+	guard_left = duration
+
+
+func is_guarded() -> bool:
+	return guard_left > 0.0
+
+
 func clear() -> void:
+	guard_left = 0.0
 	heal_left = 0.0
 	stamina_left = 0.0
 	power_left = 0.0
@@ -41,12 +54,13 @@ func clear() -> void:
 
 
 func is_active() -> bool:
-	return heal_left > 0.0 or stamina_left > 0.0 or power_left > 0.0
+	return heal_left > 0.0 or stamina_left > 0.0 or power_left > 0.0 or guard_left > 0.0
 
 
 func _physics_process(delta: float) -> void:
 	if _health == null or GameFeel.is_frozen():
 		return
+	guard_left -= delta
 	if heal_left > 0.0:
 		heal_left -= delta
 		if not _health.is_empty():

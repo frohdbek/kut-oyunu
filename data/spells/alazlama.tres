@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/alazlama.png" id="icon"]
+[ext_resource type="Resource" path="res://data/attacks/kam_alaz.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+effect = 1
+tin_cost = 30.0
+radius = 72.0
+attack = ExtResource("2")
+spirit_bonus = 4.0
+sound = &"kam_alaz"
+ring_color = Color(1, 0.55, 0.25, 1)
+id = "alazlama"
+display_name = "Alazlama"
+description = "Yağlı paçavrayı yakıp hastanın, evin, sürünün çevresinde dolaştırmak: ateşle arıtma. Kötü ruh ateşten kaçar; al karısı ateşten korkar.\n\nÇevrede kısa bir ateş halkası. Ruhani yaratıkları çok yakar."
+icon = ExtResource("icon")

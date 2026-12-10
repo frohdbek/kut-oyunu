@@ -50,4 +50,5 @@ extends Resource
 @export var stun_duration := 1.6 ## Parry sonrası sersemleme, sn
 @export var guard_break_stun := 1.1 ## Kalkanı yarılınca sersemleme, sn
 @export var can_be_ripped := true ## Oyuncunun ruhu kutunu koparabilir mi?
+@export var is_spirit := false ## Ruhani yaratık (Albastı, klonlar): Alazlama onu daha çok yakar
 @export var death_duration := 0.75 ## Düşüp dağılması, sn

@@ -32,7 +32,7 @@ const PEAKS := {
 	tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
-	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0,
+	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0, kam_alaz = -8.0, kam_yel = -8.0,
 }
 
 
@@ -1029,4 +1029,25 @@ func kam_davul() -> Synth:
 		s.noise(0.02 + i * 0.03, 0.08, 5200.0, 3800.0, 2.0, 0.25, 0.002, 0.05)
 	s.voice(0.1, 1.2, [65.4], [[[320.0], 4.0, 0.6], [[700.0, 900.0], 14.0, 0.5]], 0.3, 0.2, 0.8, 0.003, 0.03)
 	s.reverb(0.5, 1.6)
+	return s
+
+
+## Alazlama: tutuşan paçavranın hışırtısı, yükselen alev.
+func kam_alaz() -> Synth:
+	var s := Synth.new(1.4)
+	s.noise(0.0, 0.25, 600.0, 2600.0, 1.2, 0.8, 0.01, 0.2)
+	s.noise(0.08, 1.0, 1800.0, 700.0, 0.7, 0.6, 0.05, 0.6)
+	for i in 10:
+		s.noise(0.1 + i * 0.07, 0.03, 4000.0, 3000.0, 2.0, 0.3, 0.001, 0.02)
+	s.drum(0.0, 0.5, 70.0, 0.3)
+	s.reverb(0.3, 0.9)
+	return s
+
+
+## Yel Soluğu: gırtlaktan çıkan uzun soluk, ardından savuran rüzgâr.
+func kam_yel() -> Synth:
+	var s := Synth.new(1.6)
+	s.voice(0.0, 0.5, [98.0, 82.0], [[[400.0, 300.0], 4.0, 0.6], [[900.0, 1300.0], 10.0, 0.4]], 0.4, 0.05, 0.2, 0.01, 0.5)
+	s.noise(0.15, 1.1, 300.0, 2400.0, 0.6, 0.9, 0.08, 0.7)
+	s.reverb(0.4, 1.2)
 	return s

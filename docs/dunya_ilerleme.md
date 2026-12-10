@@ -25,7 +25,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-05 Sarf eşyaları: GoodsData kullanımı (Heybe Enter), etkiler (Kurut, Kak Et, Ardıç Tütsüsü, Dağ Çiçeği Merhemi, Keçe Külü), simgeler, ganimet, dünyaya yerleşim, test
 - [x] DT-06 Yeni takılar: Bakır Ayna, Dokuz Düğümlü Börk, Kızıl Şerit; simgeler, yerleşim, test
 - [x] DT-07 Kam yetenekleri sistemi: SpellData, iki yuva, C/RT ve V/sol ok, Heybe Kam sekmesi, Tin bedeli, Davul büyüsü, kayıt, test
-- [ ] DT-08 Büyüler: Alazlama, Aba Töz, Kut Çekme, Yel Soluğu; yerleşim, test
+- [x] DT-08 Büyüler: Alazlama, Aba Töz, Kut Çekme, Yel Soluğu; yerleşim, test
 - [ ] DT-09 Geyik Boynuzu Tokmak takısı
 - [ ] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (iskelet)
 - [ ] DT-11 Balbal Beyi mini boss ve OBA-18 ödülleri (Kızıl Şerit taşınırsa, Balbal Taşı Parçası)
@@ -43,6 +43,9 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
+- **Büyülerin öğrenildiği yerler (DT-08):** Boss sonrası büyüler `SpellPickup.needs_flag` ile boss bayrağına bağlandı (yeni `GameManager.flag_set` sinyali). Kut Çekme Balbal Beyi ile birlikte DT-11'de yerleşecek.
+- **Davul ve kalkan:** Davul vuruşu `can_be_blocked` açık bırakıldı; böylece kalkanlı düşman önden vurulunca `breaks_guard` ile sersemler.
+
 - **Sarf eşyası kullanımı (DT-05):** Hızlı yuva yerine Heybe'den Enter ile, yalnızca dururken kullanılır. Dövüş ortasında kullanmak riskli kalır, yeni tuş gerekmez. Sayılar `GameManager.goods` ile kayda girer; eski kayıtta alan yoksa boş başlar.
 - **Kızıl Şerit'in yeri (DT-06):** Planda Oba'nın gizli odası (OBA-18). Oda DT-10'da yapılacağı için takı orada yerleşecek; o zamana kadar dünyada yok.
 - **Ak Yazı'daki kurgan (DT-04/06):** Bakır Ayna planda Kurgan Yazısı'nın gizli kurganındaydı; o odada zaten Yele Bağı var. Ayna, sözünün geçtiği Ak Yazı'daki tamga sahibinin kurganına alındı.
@@ -57,3 +60,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 ## Kullanıcıya sorular
 
 ## Ertelenenler
+
+- **Ocak yakma (Alazlama):** Planda Alazlama sönmüş ocak ve mangalları yakıp karanlık geçidi aydınlatıyordu. Sönük ocak nesnesi henüz yok; Tamu ile (DT-22) ya da Oba gizli odasıyla (DT-10) birlikte yapılacak.

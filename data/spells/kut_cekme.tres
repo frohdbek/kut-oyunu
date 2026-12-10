@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kut_cekme.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+effect = 3
+tin_cost = 25.0
+radius = 80.0
+heal_per_kut = 40.0
+sound = &"kut_recover"
+ring_color = Color(0.75, 0.9, 1, 1)
+id = "kut_cekme"
+display_name = "Kut Çekme"
+description = "Kurbanın kutu yakalanır, kam onu ekmeğe katıp halka dağıtır. Kopan kut boşa gitmez.\n\nKutu koparılmış her düşmandan can çeker; bitirici vuruşu harcar."
+icon = ExtResource("icon")

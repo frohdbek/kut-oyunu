@@ -557,9 +557,16 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if horse != null:
 		return _brace_on_horse(hit) if ride_guard_left() > 0 else _fall_from_horse(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"
-	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body))
+	var guarded := boons.is_guarded() and not is_empty_body
+	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body)
+			* (1.0 - boons.guard_ratio if guarded else 1.0))
 	if is_empty_body:
 		tin.drain(stats.body_hit_tin)
+	if guarded and not is_dead():
+		visual.take_hit(hit)
+		AudioManager.play_at(&"block_1", global_position)
+		_hurt_protection_left = stats.hurt_protection
+		return Hurtbox.Result.HIT
 	visual.take_hit(hit)
 	AudioManager.play_at(&"hurt", global_position)
 	velocity.x = hit.direction * hit.attack.knockback

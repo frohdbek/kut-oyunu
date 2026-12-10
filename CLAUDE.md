@@ -95,6 +95,10 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Büyüler** (`data/spells/`, `SpellData`): Tin harcar; iki yuva (`GameManager.spell_slots`, `active_spell`). C (RT) seçili büyüyü yapar, V (sol ok) yuvalar arasında geçer; Heybe'nin **Kam** sekmesinden takılır, çıkarılır. Yalnızca bedendeyken, yerde başlar (`Cast` durumu, alp davul çalar); etki `cast_moment` anında çıkar, Tin o an ödenir; önce vurulursa boşa gider. Tin yetmezse başlamaz (`Player.spell_refused`)
 - İlke: büyü hasar değil açıklık yaratır. Yeni büyü: `SpellData.Effect` ekle, `cast` içinde işle, `Player.spells` listesine koy, simgesini çiz. Öğrenilen yerde `SpellPickup` (`kam:<id>`)
 - **Davul** (35 Tin): Çevredeki düşmanların duruşunu kırar, kalkanı düşürür, uyuyanı uyandırır (`data/attacks/kam_davul.tres`, bosslara işlemez). Kurgan Yazısı'nda balbal dizisinin dibindeki kam mezarında
+- **Alazlama** (30 Tin): Kısa ateş halkası; ruhani yaratıkları (`EnemyStats.is_spirit`, klonlar dahil) dört kat yakar. Ata odasında, Albastı yenilince belirir (`SpellPickup.needs_flag`)
+- **Aba Töz** (40 Tin): Beş saniye gelen hasar %40 az, alp sendelenmez (`Boons.guard`). Kara Orman'ın kök geçidinde
+- **Kut Çekme** (25 Tin): Kutu koparılmış her yakın düşmandan 40 can çeker, bitiriciyi harcar; hedef yoksa Tin gitmez. Balbal Beyi'nin ödülü
+- **Yel Soluğu** (30 Tin): Öndeki düşmanları ve okları (`projectiles` grubu) savurur. Yelbegen yenilince arenanın ardında
 - HUD'da seçili büyünün adı ve bedeli (`SpellLabel`); alp'in `Cast` satırı `alp.gd` içinde (davul ve tokmak)
 
 ### At
