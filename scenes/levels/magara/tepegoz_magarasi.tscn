@@ -41,6 +41,7 @@
 [ext_resource type="Resource" path="res://data/items/kazan_kulpu.tres" id="37_pf734"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/tarkan/tarkan.tscn" id="38_ntyd0"]
 [ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="39_77g02"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planted_comak.tscn" id="40_77g02"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fallen_kuyak.tscn" id="fallen_kuyak"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/kazanci.tscn" id="kazanci"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/tepegoz_arena.tscn" id="tepegoz_arena"]
@@ -372,6 +373,9 @@ goods = ExtResource("39_77g02")
 pickup_flag = "polad:yarik"
 title = "KARA POLAD"
 description = "Demirci ister.  I: Heybe"
+
+[node name="PlantedComak" parent="." unique_id=927106771 instance=ExtResource("40_77g02")]
+position = Vector2(500, 384)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(144, 384)

@@ -154,7 +154,8 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 | Kılıç | Dengeli hız ve hasar |
 | Balta | Yavaş, yüksek hasar, düşmanı sersemletir; ilk hafif ve takla vuruşu dışında kalkanı yarar, havadan dalarak iner. Bölge 1'de kazıklı tepede bulunur |
 | Mızrak | Uzun menzil, hızlı dürtme, kılıçtan az hasar; üçüncü dürtüş yere serer. Kalkanlı Gölge'den düşer |
-| Yay | Uzak mesafe, ok sayısı sınırlı |
+| Çomak | Kısa, hızlı, kesmez ezer: her vuruş duruşu çok kırar, ağır vuruş kalkanı yarar. Mağara ağılında çobanın mezarına saplı |
+| Yay | Uzaktan ok (`AttackData.projectile` → `Player.release_arrow`, `player_arrow.tscn`); sadakta `PlayerStats.arrow_capacity` ok, ağaçta dolar, bitince atış boşa gider. Attan da atılır, şarjlı ağır atış güçlüdür; bitirici yayın ucuyla dürtüş. Ak Yazı'nın sırt altı kurganında |
 
 ## 5. Dünya ve Bölgeler
 
@@ -306,7 +307,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd`, `alp_mizrak.gd` (silah başına ayrı sayfa; silah çizimleri `axe.gd`, `spear.gd`), `alp_<silah>_<zırh>.gd` (zırh başına ayrı sayfa: `kuyak`, `abasi`, `golge`); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `at.gd` (Boz At, eyerli; binen alp ayrı çizilir) → `yilki.gd`, `yilki_kara.gd` (eyersiz yılkı); `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`, `ocak_iyesi.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd`, `alp_mizrak.gd` (silah başına ayrı sayfa; silah çizimleri `axe.gd`, `spear.gd`, `club.gd`, `bow.gd`; `alp_comak.gd` kılıcın, `alp_yay.gd` mızrağın saldırılarından türer), `alp_<silah>_<zırh>.gd` (zırh başına ayrı sayfa: `kuyak`, `abasi`, `golge`); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `at.gd` (Boz At, eyerli; binen alp ayrı çizilir) → `yilki.gd`, `yilki_kara.gd` (eyersiz yılkı); `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`, `ocak_iyesi.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178); Tepegöz 216×176, ayak (96, 170)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Karakter boyası:** Bütün karakterler `character.gdshader` kullanır: kenar ışığı, vuruş parlaması, durum rengi, tehlike çevresi, dağılma. Ölüm ve ışınlanma karelerine dağılma çizilmez, `visual.dissolve` yapar

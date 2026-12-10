@@ -7,6 +7,8 @@ const Palette := preload("res://tools/sprites/palette.gd")
 const Canvas := preload("res://tools/sprites/pixel_canvas.gd")
 const Axe := preload("res://tools/sprites/axe.gd")
 const Spear := preload("res://tools/sprites/spear.gd")
+const Club := preload("res://tools/sprites/club.gd")
+const Bow := preload("res://tools/sprites/bow.gd")
 const OUTPUT := "res://assets/ui/icons/"
 const SIZE := Vector2i(24, 24)
 const CENTER := Vector2(12, 12) ## Çizim koordinatlarının sıfırı simgenin ortasıdır
@@ -20,6 +22,8 @@ var _icons := {
 	kaftan = _kaftan,
 	kuyak = _kuyak,
 	mizrak = _mizrak,
+	comak = _comak,
+	yay = _yay,
 	abasi = _abasi,
 	golge_zirhi = _golge_zirhi,
 	kutas = _kutas,
@@ -150,6 +154,14 @@ func _belt(canvas: Canvas) -> void:
 	canvas.line(Vector2(-7, 3), Vector2(7, 3), Palette.LEATHER[1], true)
 	canvas.dot(Vector2(1, 2), Palette.GOLD[3], true)
 	canvas.dot(Vector2(1, 3), Palette.GOLD[2], true)
+
+
+func _yay(canvas: Canvas) -> void:
+	Bow.draw(canvas, Vector2(3, -1), Vector2(1, 0.4).normalized(), 2.0)
+
+
+func _comak(canvas: Canvas) -> void:
+	Club.draw(canvas, Vector2(-7, 8), Vector2(1, -1.3).normalized())
 
 
 func _mizrak(canvas: Canvas) -> void:

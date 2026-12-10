@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/objects/player_arrow.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.16
+active = 0.06
+recovery = 0.22
+damage = 16
+poise_damage = 12
+knockback = 40
+force = 0
+stamina_cost = 12
+lunge_speed = 0
+projectile = ExtResource("2")
+size = Vector2(30, 30)
+offset = Vector2(14, -28)
+animation = "dash"
+slash_arc = false
+hit_stop_frames = 2
+shake = 0.8
+swing_sound = &"swing_light"

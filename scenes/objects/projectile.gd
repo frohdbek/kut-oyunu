@@ -6,6 +6,7 @@ extends Area2D
 @export var lifetime := 3.0
 
 var attack: AttackData
+var power := 1.0 ## Atanın hasar çarpanı (oyuncunun oku: Güç, kademe, şarj, at hızı)
 
 var _velocity := Vector2.ZERO
 
@@ -37,7 +38,7 @@ func _physics_process(delta: float) -> void:
 func _try_hit(hurtbox: Hurtbox) -> bool:
 	var hit := HitInfo.new()
 	hit.attack = attack
-	hit.damage = attack.damage
+	hit.damage = attack.damage * power
 	hit.direction = 1 if _velocity.x > 0.0 else -1
 	var result := hurtbox.receive(hit)
 	if result == Hurtbox.Result.IGNORED:

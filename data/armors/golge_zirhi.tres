@@ -5,6 +5,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_golge_frames.tres" id="sword"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_golge_frames.tres" id="axe"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_mizrak_golge_frames.tres" id="spear"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_golge_frames.tres" id="club"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_golge_frames.tres" id="bow"]
 
 [resource]
 script = ExtResource("1")
@@ -13,8 +15,10 @@ weight = 1
 rip_cost_scale = 0.6
 frames = Dictionary[String, SpriteFrames]({
 "balta": ExtResource("axe"),
+"comak": ExtResource("club"),
 "kilic": ExtResource("sword"),
-"mizrak": ExtResource("spear")
+"mizrak": ExtResource("spear"),
+"yay": ExtResource("bow")
 })
 id = "golge_zirhi"
 display_name = "Gölge zırhı"

@@ -28,7 +28,10 @@ func physics_update(delta: float) -> void:
 func advance(delta: float) -> void:
 	var hitbox := player.hitbox
 	var was_active := hitbox.phase == Hitbox.Phase.ACTIVE
+	var was_windup := hitbox.phase == Hitbox.Phase.WINDUP
 	hitbox.advance(delta, holds_windup(delta))
+	if was_windup and hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.attack.projectile != null:
+		player.release_arrow(hitbox.attack)
 	if was_active and hitbox.phase == Hitbox.Phase.RECOVERY:
 		slam()
 

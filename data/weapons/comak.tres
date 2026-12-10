@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/comak.png" id="icon"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/comak_light_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/comak_light_2.tres" id="4"]
+[ext_resource type="Resource" path="res://data/attacks/comak_heavy.tres" id="5"]
+[ext_resource type="Resource" path="res://data/attacks/comak_light_3.tres" id="light_3"]
+[ext_resource type="Resource" path="res://data/attacks/comak_air.tres" id="air"]
+[ext_resource type="Resource" path="res://data/attacks/comak_sprint.tres" id="sprint"]
+[ext_resource type="Resource" path="res://data/attacks/comak_roll.tres" id="roll"]
+[ext_resource type="Resource" path="res://data/attacks/comak_execute.tres" id="execute"]
+
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_frames.tres" id="frames"]
+[ext_resource type="Resource" path="res://data/attacks/comak_ride.tres" id="ride"]
+
+[resource]
+script = ExtResource("1")
+id = "comak"
+frames = ExtResource("frames")
+display_name = "Çomak"
+description = "Çobanın eğri başlı ardıç çomağı. Vurmayı bilen yiğide çomak, ok ve kılıçtan iyidir, derlerdi.\n\nKısa ve hızlıdır, kesmez, ezer: her vuruşu duruşu kırar, ağır vuruşu kalkanı sarsar."
+icon = ExtResource("icon")
+light_combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("light_3")])
+heavy_attack = ExtResource("5")
+air_attack = ExtResource("air")
+sprint_attack = ExtResource("sprint")
+roll_attack = ExtResource("roll")
+ride_attack = ExtResource("ride")
+execute_attack = ExtResource("execute")

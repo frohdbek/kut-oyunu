@@ -472,6 +472,8 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Bezirgan:** Dede Korkut'ta bezirgan kervanı (Ergin, *Dede Korkut Kitabı*, s. 38, 47); arkış kervanı ve kervan vergisi (Ögel, *Türk Kültür Tarihine Giriş* I, s. 368, 375). Sözleri [YORUM].
 - **Siyah Tilki:** Ölülerin hanı Irle Han'ın kızı siyah tilki kılığında yiğitleri yer altına çeker (Ögel, *Türk Mitolojisi* II, s. 263); bir bilgenin eş-ruhu kızıl tilki (İnan, s. 82). Atlı kovalamaca ve üç yakalanış [YORUM].
 - **Tarkan Usta ve kara polad:** Kam ile demirci bir yuvadandır (Ögel, *Türk Mitolojisi* I, s. 68; İnan, s. 84); Manas'ta demirciye tarkan denir (Ögel, *Türk Mitolojisi* I, s. 69); kara polad (Ögel, *Türk Kültür Tarihine Giriş* VI, s. 442). Tepegöz'den kaçması ve kınsız kılıcı dövmesi [YORUM]; kademeler [UYDURMA].
+- **Çomak:** "Vurmayı bilen yiğide çomak, ok ve kılıçtan iyidir" sözü ve Karacık Çoban'ın çomağı (Dede Korkut, Ergin, s. 9, 24–25). Çobanın mezarı ağılda [YORUM].
+- **Yay:** Teke boynuzundan yay (Dede Korkut, Ergin, s. 106); ak kirişli yay (s. 38). Yayın ölüyle gömülmesi [YORUM]; ok sayısı ve ağaçta dolması [UYDURMA].
 - **Balbal Beyi:** Balbal ruhlarının öbür dünyada ölüye hizmet etmesi (Esin, s. 165–167; İnan, s. 178); balbalların başı olan bey ve yere vurunca balbalların kalkması [YORUM].
 - **Balbal taşı parçası:** Hanın zafer yazıtının gömülü satırı; Göktürk yazıtlarının sağdan sola okunuşu gerçek, satırın içeriği [UYDURMA] (hikâyenin omurgası).
 - Kırılan duvar: [UYDURMA] (souls geleneği).

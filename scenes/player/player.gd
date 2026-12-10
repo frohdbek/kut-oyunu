@@ -9,6 +9,7 @@ signal talismans_changed
 signal spells_changed
 signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 signal spell_refused(spell: SpellData) ## Tin yetmiyor
+signal arrows_changed(count: int)
 
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
@@ -70,6 +71,7 @@ var _slow_left := 0.0 ## Üzüt değdikçe alp ağırlaşır
 @onready var visual: PlayerVisual = $Visual
 @onready var health: HealthComponent = $Health
 @onready var stamina: StaminaComponent = $Stamina
+var arrows := 0 ## Yayın kalan oku
 @onready var flask: FlaskComponent = $Flask
 @onready var tin: TinComponent = $Tin
 @onready var boons := Boons.new()
@@ -202,6 +204,20 @@ func try_roll() -> bool:
 		return false
 	_buffers.erase(&"roll")
 	return stamina.try_spend(stats.roll_stamina_cost * stats.weight_roll_cost[armor.weight])
+
+
+## Yayın oku: sayılıdır, ağaçta dolar. Ok kalmamışsa kiriş boş çınlar.
+func release_arrow(attack: AttackData) -> void:
+	if arrows <= 0:
+		AudioManager.play_at(&"ui_back", global_position)
+		return
+	arrows -= 1
+	arrows_changed.emit(arrows)
+	var arrow: Projectile = attack.projectile.instantiate()
+	arrow.position = position + Vector2(attack.offset.x * facing, attack.offset.y)
+	get_parent().add_child(arrow)
+	arrow.power = hitbox.power * hitbox.damage_multiplier
+	arrow.launch(attack, Vector2(facing, 0))
 
 
 func try_attack(action: StringName, attack: AttackData) -> bool:
@@ -542,6 +558,8 @@ func restore() -> void:
 	health.reset()
 	stamina.reset()
 	flask.refill()
+	arrows = stats.arrow_capacity
+	arrows_changed.emit(arrows)
 	boons.clear()
 	refresh_tin()
 	_ride_guard_used = 0

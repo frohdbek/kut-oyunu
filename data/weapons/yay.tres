@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/yay.png" id="icon"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_frames.tres" id="frames"]
+[ext_resource type="Resource" path="res://data/attacks/yay_light_1.tres" id="light_1"]
+[ext_resource type="Resource" path="res://data/attacks/yay_light_2.tres" id="light_2"]
+[ext_resource type="Resource" path="res://data/attacks/yay_light_3.tres" id="light_3"]
+[ext_resource type="Resource" path="res://data/attacks/yay_heavy.tres" id="heavy"]
+[ext_resource type="Resource" path="res://data/attacks/yay_air.tres" id="air"]
+[ext_resource type="Resource" path="res://data/attacks/yay_sprint.tres" id="sprint"]
+[ext_resource type="Resource" path="res://data/attacks/yay_roll.tres" id="roll"]
+[ext_resource type="Resource" path="res://data/attacks/yay_execute.tres" id="execute"]
+[ext_resource type="Resource" path="res://data/attacks/yay_ride.tres" id="ride"]
+
+[resource]
+script = ExtResource("1")
+frames = ExtResource("frames")
+slash_color = Color(0.8, 0.82, 0.9, 0.65)
+light_combo = Array[ExtResource("2")]([ExtResource("light_1"), ExtResource("light_2"), ExtResource("light_3")])
+heavy_attack = ExtResource("heavy")
+air_attack = ExtResource("air")
+sprint_attack = ExtResource("sprint")
+roll_attack = ExtResource("roll")
+ride_attack = ExtResource("ride")
+execute_attack = ExtResource("execute")
+id = "yay"
+display_name = "Yay"
+description = "Teke boynuzundan yay, ak kirişli. Kurganın ölüsü onu göğsüne basmıştı; yay ölüyle gömülür, ölüyle uyanır.\n\nUzaktan vurur, attan da atılır. Sadakta on altı ok, ağaçta dolar."
+icon = ExtResource("icon")

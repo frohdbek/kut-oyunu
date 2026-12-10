@@ -150,7 +150,7 @@ func _test_warning() -> void:
 	for file in DirAccess.get_files_at("res://data/attacks/"):
 		var data: Resource = load("res://data/attacks/" + file)
 		# Toprak dalgasını topuzun kendi uyarısı haber verir.
-		var is_exempt := file.begins_with("sword") or file.begins_with("axe") or file.begins_with("spear") or file == "yelbegen_wave.tres" or file.begins_with("kam_")
+		var is_exempt := file.begins_with("sword") or file.begins_with("axe") or file.begins_with("spear") or file.begins_with("comak") or file.begins_with("yay_") or file == "yelbegen_wave.tres" or file.begins_with("kam_")
 		if not is_exempt and data.windup > 0.0 and data.can_be_blocked and data.glint_offset == Vector2.ZERO:
 			silent.append(file)
 	_check("her düşman saldırısının parıltısı var %s" % [silent], silent.is_empty())

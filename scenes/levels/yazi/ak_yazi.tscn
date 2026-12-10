@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/lever.tscn" id="32_28ua7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_seal.tscn" id="33_2fvuq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fallen_yay.tscn" id="34_28ua7"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
@@ -235,6 +236,9 @@ position = Vector2(3264, 408)
 seal_id = "ak_kurgan_kol"
 bound = NodePath("../KurganKolu")
 hold_time = 5.0
+
+[node name="FallenYay" parent="." unique_id=1598926352 instance=ExtResource("34_28ua7")]
+position = Vector2(3232, 432)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

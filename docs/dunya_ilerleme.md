@@ -37,12 +37,13 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-17 Kol nesnesi ve ruh + kol bulmacası
 - [x] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası)
 - [x] DT-19 Demirci Tarkan Usta ve silah geliştirme
-- [ ] DT-20 Çomak ve Yay
+- [x] DT-20 Çomak ve Yay
 - [ ] DT-21 Bayterek'in Dalları: harita iskeleti ve geçiş → düşmanlar → çevre → Tuğrul → Kara Kuş
 - [ ] DT-22 Yer Ucu ve Tamu
 
 ## Kararlar
 
+- **Çomak ve Yay (DT-20):** Çomak kılıcın pozlarını kullanır (yeni çizim yalnızca silah). Yay nişan pozlarını kendisi çizer, bitirici mızrağın dürtüşüdür. Ok sayısı kayda geçmez: yükleyince ve dinlenince sadak doludur. Yay Bezirgan'da satılmıyor, kurganda bulunuyor; HUD'da ok sayacı yok, sayı Heybe'de görünür.
 - **Demirci (DT-19):** Yalnızca silah güçlenir; zırh geliştirme Ertelenenler'de. Beş kara polad var, bu da bir silahı +5'e ya da iki silahı kısmen yükseltmeye yeter. Bedeller 300–2200 Kut.
 - **Siyah Tilki (DT-18):** Ödülü şimdilik 800 Kut ve üç söz. Plandaki "tilkinin açtığı ikinci kurgan odası" ve "yaya kovalayanı çukura çekmesi" Ertelenenler'de. Mini boss değil, kovalamaca: düşman grubuna girmez, can barı yoktur.
 - **Kol bulmacası (DT-17):** Ak Yazı'nın sırt altı kurganına kondu, Bakır Ayna kapının ardına taşındı. Ruhun kapıdan geçmesi için kapı 6. katmana (`body_only`) alındı. Süreli düğüm 5 sn tutar; kol düğüme ruh ipinden uzaktadır.
@@ -76,3 +77,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Siyah Tilki'nin kurganı ve tuzağı (DT-18):** Tilkinin açacağı ikinci kurgan odası (KY-09 altı) ve yaya kovalayanı dipsiz çukura çekmesi yapılmadı; şimdilik ödül Kut. Kurgan Yazısı'nın yeraltı haritası genişletilince eklenecek.
 
 - **Zırh geliştirme (DT-19):** Planda demirci zırhı da güçlendiriyordu; şimdilik yalnızca silah. Zırhın savunma oranı kademeyle artırılabilir.
+
+- **Ok sayacı ve ok türleri (DT-20):** HUD'da ok sayısı gösterilmiyor (Heybe'de var). Yanan ok, ıslık oku (Ögel ordu cildi) ileride sarf olarak eklenebilir.

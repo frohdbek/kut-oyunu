@@ -5,6 +5,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_kuyak_frames.tres" id="sword"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_kuyak_frames.tres" id="axe"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_mizrak_kuyak_frames.tres" id="spear"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_kuyak_frames.tres" id="club"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_kuyak_frames.tres" id="bow"]
 
 [resource]
 script = ExtResource("1")
@@ -12,8 +14,10 @@ defense = 0.3
 weight = 2
 frames = Dictionary[String, SpriteFrames]({
 "balta": ExtResource("axe"),
+"comak": ExtResource("club"),
 "kilic": ExtResource("sword"),
-"mizrak": ExtResource("spear")
+"mizrak": ExtResource("spear"),
+"yay": ExtResource("bow")
 })
 id = "kuyak"
 display_name = "Demir kuyak"

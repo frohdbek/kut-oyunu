@@ -32,6 +32,9 @@ extends Resource
 @export var iframe_start := 0.04 ## Takla başladıktan kaç sn sonra dokunulmazlık başlar
 @export var iframe_duration := 0.25
 
+@export_group("Yay")
+@export var arrow_capacity := 16 ## Sadaktaki ok; ağaçta dolar
+
 @export_group("Demirci")
 @export var upgrade_damage := 0.08 ## Her silah kademesinin hasar artışı
 @export var upgrade_costs: PackedInt32Array = [300, 600, 1000, 1500, 2200] ## Kademe başına Kut; her biri bir kara polad da ister
