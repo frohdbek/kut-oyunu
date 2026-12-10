@@ -115,15 +115,17 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - İçme animasyonu sırasında oyuncu savunmasızdır
 
 ### Menüler ve Kayıt
-- **Ana menü:** Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Çıkış
-- **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır. Müzik ve ses gürlüğü buradan ayarlanır
-- **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler: Silahlar, Zırhlar, Takılar, Eşyalar. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`), takılar `TalismanData`. Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
+- **Ana menü:** Logo (Göktürk harfleriyle *kut*), Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Ayarlar, Çıkış
+- **Açılış sahnesi** (`scenes/ui/intro.tscn`): İlk Yeni Oyun'da, bölgeden önce beş kare ve beş kısa söz; Enter, Esc, Start ya da A tek basışta atlar. Görüldüğü `settings.cfg` içinde `[progress] intro_seen` olarak durur (kayda değil), bir daha gösterilmez. Kareler bölgelerin arka plan çizimlerinden kurulur; Düşük efektte kayma ve geçiş yoktur
+- **Duraklatma:** Devam Et, Ayarlar, Kaydet ve Ana Menüye Dön. Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır
+- **Ayarlar** (`scenes/ui/settings_menu.tscn`, ana menüden ve duraklatmadan açılır): Sekmeler Q / E (LB / RB) ile geçilir. Ses: Müzik, Bütün sesler, Ortam, Dünya. Görüntü: Efektler, Sarsıntı (`GraphicsSettings.shake` → `GameFeel.shake_strength`), Tam ekran. Kontroller: tuş tablosu (salt okunur). Her değişiklik anında `user://settings.cfg` dosyasına yazılır; eski dosyada olmayan değerler varsayılanda kalır
+- **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler simgelidir: Silahlar, Zırhlar, Takılar, Eşyalar; Q / E, LB / RB ya da A / D ile geçilir. Solda eşya satırları (simge, ad, yuva ya da sayı), kuşanılanın yanında altın toka rozeti; sağda büyük simge, durum (Elde, Giyili, Takılı), satır satır sayılar ve keçe kutuda açıklama. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`), takılar `TalismanData`. Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
 - **Zırh** (`data/armors/`, `ArmorData`): Tek yuva, tam takım; `Player.armors` listesinin ilki (kürk yakalı kaftan, savunması 0) baştan giyilidir. `defense` gelen hasardan oran düşer. `weight` (hafif, orta, ağır) takla hızını ve stamina bedelini değiştirir; çarpanlar `PlayerStats` "Zırh" grubunda. Zırh alp'in çizimini de değiştirir: `ArmorData.frames` silah kimliğine göre sayfa verir (yoksa silahın kendi çizimi). Yeni zırh: `alp.gd` içindeki `armor` dalına çizim ekle, her silah için `alp_<silah>_<zırh>.gd` sayfası üret. Dünyaya `ArmorPickup` ile konur; bulunan ve giyilen zırh kayda geçer. Zırh yalnızca dururken değişir
   - Zırhlar: kürk yakalı kaftan (hafif, başlangıç), keçe aba (hafif, `projectile_defense` ile oka karşı ayrıca korur; Abası Okçu'dan düşer), gölge zırhı (orta, `rip_cost_scale` ile kut koparma ucuzlar; Kalkanlı Gölge'den düşer), demir kuyak (ağır, mağaranın kemik odasında)
 - **Ganimet:** `EnemyStats.drops` eşya → düşme olasılığı. Ölen düşman sahip olunmayan eşyayı zar tutarsa düşürür (`ItemDrop`, `scenes/objects/item_drop.tscn`): yere düşüp parıldar, E ile alınır, heybeye girer (`ItemData.grant`). Silah boş yuva varsa oraya girer, eldeki değişmez. Düşen eşya dinlenince kaybolur; düşman yeniden doğduğu için yine avlanabilir. Olasılıklar düşük tutulur (yaklaşık 1/10)
 - **Takılar** (`data/talismans/`, `TalismanData`): İki takı yuvası (`GameManager.talisman_slots`). Heybe'nin Takılar sekmesinden Enter ile takılır ve çıkarılır, yalnızca dururken. Bulunan takı boş yuva varsa kendiliğinden takılır; yerdeki takı `TalismanPickup`. Etkiler sayıdır: `weapon_defense` (bloklanabilen ve fırlatılan vuruşa), `empty_body_defense`, `critical_bonus`, `kill_tin`, `seals_spirit`. Yeni takı: `Player.talismans` listesine ekle, simgesini çiz
   - Takılar: **Peri Yüzüğü** (silah ve ok %25 az yaralar, ama ruh bedenden çıkamaz; Tepegöz'ün ödülü), **Kutas** (kritik ve bitirici güçlenir, öldürmek Tin doldurur; Oba'da gözcü kulesinin tepesinde), **Muska** (ruh dışarıdayken beden yarı yarıya az yaralanır; Kara Orman'ın kök geçidinde), **Yele Bağı** (atlıyken ilk vuruşta düşmezsin; Kurgan Yazısı'nın gizli kurganında)
-- **Efektler** (Düşük / Orta / Yüksek) duraklatma menüsünde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi yoktur; yeni efektler de buna uymalı
+- **Efektler** (Düşük / Orta / Yüksek) Ayarlar'ın Görüntü sekmesinde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi ve menü kıpırtısı yoktur; yeni efektler de buna uymalı
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
 
@@ -291,6 +293,9 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`, `magara`); her tema kendi karo resmini ve TileSet'ini alır
 - **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`, dağ: `mountain_backdrop.gd`, bozkır geçitleri ve Bayterek: `steppe_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder. Uzak katmanlar `SOFTNESS` ile önceden bulanıklaştırılır, sahnede `texture_filter = Linear`
 - **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
+- **Arayüz çizimleri:** `tools/ui/build_ui.gd` → `assets/ui/frames/` (üretim: `godot --headless --path . -s res://tools/ui/build_ui.gd`, sona ad eklenirse yalnızca onlar). Keçe zemin, dikişli deri kenar, köşelerde koçboynuzu (`panel`), altın kemer tokası seçili düğme (`button_focus`), kilim şeridi (`divider`), koçboynuzlu boss barı (`bar_boss`, boyu 14 px sabit), kurt başı madalyonu, Kut ve kımız simgeleri, Heybe sekme simgeleri, logo. Dokuz dilimli çizimlerin kenar payı betikteki `MARGINS` ile `ui_theme.tres` içinde aynı olmalı (`tests/test_arayuz.gd` denetler)
+- **Ortak tema:** `assets/ui_theme.tres` proje geneline bağlıdır (`gui/theme/custom`); sahneler kendi temasını vermez, yazı rengi ve boyu için tür çeşitlerini kullanır: `TitleLabel`, `HeaderLabel`, `HintLabel`, `StatLabel`, `LoreLabel`, `FadedLabel`, `TabButton`, `InsetPanel` (açıklama kutusu), `StripPanel` (söz şeridi). Seçili düğme her zaman altın tokadadır; fareyle üstüne gelinen düğme seçilir. `StatBar` çerçeveyi `frame` ve `frame_margins` ile çizer
+- **`UI` autoload'u** (`scripts/autoload/ui.gd`): Son giriş cihazı (`device`, `device_changed`) ve ona göre ipucu satırı (`UI.hint([["accept", "seç"], ...])`, adlar `KEYS` içinde); panel açılışı `UI.pop_in(control)`: kısa kayma ve belirme, Düşük efektte anında (`UI.is_calm()`); konumu kapsayıcının yönetmediği düğüm verilir (CanvasLayer'ın `Center`'ı). Yeni menü açılışta `ui_open`, geri dönüşte `ui_back` çalar
 - **Geçici grafik:** Gerçek sprite'lar gelene kadar renkli dikdörtgenler/basit şekiller kullan. Kod, sprite'lar sonradan kolayca değiştirilebilecek şekilde yazılsın.
 
 ## 9. Ses
@@ -303,7 +308,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Vuruş sesleri** katmanlıdır. Kritik, öldürme ve boss ölümü sesi `ImpactData.stinger_sound` ile üstüne biner; ağır darbede `AudioManager.duck()` müziği kısar, ayardaki gürlüğe dokunmaz
 - **Ortam:** Bölümün `ambience`, `deep_ambience`, `deep_y` değerleri; yeraltında dünya sesleri yankılanır ve adımlar taşa döner
 - **Boss müziği:** `BossArena.music` savaşla başlar, ölünce veya zaferde susar. `rage_music` aynı uzunlukta ikinci katmandır, boss `arena.set_rage(true)` ile açar (Albastı, Yelbegen ve Tepegöz faz 2)
-- **Kanallar:** Music, Sound (altında Ambience ve World). Gürlük duraklatma menüsünden ayarlanır, `user://settings.cfg` içinde durur
+- **Kanallar:** Music, Sound (altında Ambience ve World). Dördünün gürlüğü de Ayarlar'ın Ses sekmesinden ayarlanır, `user://settings.cfg` içinde durur
+- **Menü sesleri:** `ui_move` (gezinme), `ui_select` (onay, her düğmede kendiliğinden), `ui_back` (geri, kapatma), `ui_tab` (sekme), `ui_open` (panel açılışı), `intro_drum` (açılışın her karesi)
 
 ## 10. Kontroller
 
@@ -324,6 +330,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Etkileşim / ata bin, in | E | Yukarı ok |
 | Duraklat | Esc | Start |
 | Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
+| Menü sekmesi (Ayarlar, Heybe) | Q / E | LB / RB |
 
 Tüm tuşlar Godot **Input Map** üzerinden tanımlansın (sabit tuş kodu yok).
 
@@ -342,11 +349,12 @@ res://
 ├── scripts/
 │   ├── components/     # HealthComponent, StaminaComponent, Hitbox, Hurtbox
 │   ├── state_machine/  # Genel durum makinesi
-│   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager, GraphicsSettings
+│   └── autoload/       # GameManager, SaveManager, ScreenFade, AudioManager, GraphicsSettings, UI
 ├── tools/
 │   ├── sprites/        # Karakter çizim betikleri
 │   ├── environment/    # Karo, çevre nesnesi ve arka plan betikleri
 │   └── audio/          # Ses ve müzik üretim betikleri
+│   └── ui/             # Arayüz çizimleri (çerçeve, logo, HUD simgeleri)
 ├── assets/
 │   ├── sprites/
 │   ├── tiles/
@@ -434,6 +442,7 @@ res://
 ### Aşama 8 — İhtişam (`.claude/commands/ihtisam.md`)
 - [x] Hikâyenin omurgası: kam sınavı, hanın suçu, alacaklı Erlik, Asena'nın sırrı; ilk parçalar Bölge 1–3'te
 - [x] Atla gezilen bozkır geçitleri: Kurgan Yazısı, Ak Yazı, Kazık Yolu, ufuktaki Bayterek
+- [x] Arayüz: keçe ve koçboynuzu teması, başlangıç ekranı ve açılış sahnesi, sekmeli ayarlar, HUD ve boss barı, Heybe
 - [ ] Binişi derinleştirme
 - [ ] Büyük anlar: boss girişleri, ölçek, dinamik müzik
 - [ ] Bölge 4: Bayterek'in Dalları (Kara Kuş)
