@@ -184,7 +184,7 @@ position = Vector2(5880, 320)
 
 [node name="RootGateLore" parent="." unique_id=1436216917 instance=ExtResource("29_2rfs5")]
 position = Vector2(5880, 320)
-lines = PackedStringArray("Kökler taş kapıyı sarmış. Ardından derin, soğuk bir soluk geliyor.", "Bezler köklere bağlanmış, hepsi solmuş. Biri yeni gibi.", "Kökün düğümü buradan çözülmez.")
+lines = PackedStringArray("Kökler taş kapıyı sarmış. Arasından insan geçecek kadar aralık kalmış.", "Bezler köklere bağlanmış, hepsi solmuş. Biri yeni gibi.", "Kamlar göğe bu kapıdan girer, ağacın içinden çıkardı.")
 flag = "yazi:kok_kapisi"
 
 [node name="Air" parent="." unique_id=171477088 instance=ExtResource("31_d6cpq")]
@@ -239,6 +239,12 @@ hold_time = 5.0
 
 [node name="FallenYay" parent="." unique_id=1598926352 instance=ExtResource("34_28ua7")]
 position = Vector2(3232, 432)
+
+[node name="ExitToBayterek" parent="." unique_id=2107533906 instance=ExtResource("6_w7jqi")]
+position = Vector2(5980, 320)
+target_level = "res://scenes/levels/bayterek/bayterek_dallari.tscn"
+exit_id = "yazi_bayterek"
+arrival_offset = Vector2(-72, 0)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

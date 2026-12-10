@@ -1,0 +1,3 @@
+# DT-21a: kök kapısı Bayterek'in Dalları'na açılıyor
+add ExitToBayterek res://scenes/objects/level_exit.tscn 5980 320 target_level="res://scenes/levels/bayterek/bayterek_dallari.tscn" exit_id="yazi_bayterek" arrival_offset=Vector2(-72,\s0)
+set RootGateLore lines=PackedStringArray("Kökler\staş\skapıyı\ssarmış.\sArasından\sinsan\sgeçecek\skadar\saralık\skalmış.","Bezler\sköklere\sbağlanmış,\shepsi\ssolmuş.\sBiri\syeni\sgibi.","Kamlar\sgöğe\sbu\skapıdan\sgirer,\sağacın\siçinden\sçıkardı.")

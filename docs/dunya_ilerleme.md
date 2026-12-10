@@ -38,11 +38,19 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası)
 - [x] DT-19 Demirci Tarkan Usta ve silah geliştirme
 - [x] DT-20 Çomak ve Yay
-- [ ] DT-21 Bayterek'in Dalları: harita iskeleti ve geçiş → düşmanlar → çevre → Tuğrul → Kara Kuş
+- [ ] DT-21 Bayterek'in Dalları
+  - [x] DT-21a Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
+  - [ ] DT-21b Kuzgun
+  - [ ] DT-21c Kara Kız
+  - [ ] DT-21d Hollotuk
+  - [ ] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
+  - [ ] DT-21f Tuğrul (mini boss)
+  - [ ] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma
 - [ ] DT-22 Yer Ucu ve Tamu
 
 ## Kararlar
 
+- **Bayterek iskeleti (DT-21a):** Harita 100 × 130 karo (planda 110 × 170); önce tırmanış yolu kuruldu, katlar düşmanlarla birlikte genişleyecek. Şimdilik Oba'nın karo takımı ve Ak Yazı'nın sabah göğü kullanılıyor (DT-21e'de kendi teması). Gövdenin içi tahta basamaklı bir baca, dalların altındaki basamaklar aralığın altına dizili; tırmanılabilirlik `test_bayterek` içinde karo haritasında aranarak denetleniyor. Bölümde at yok: atlı gelen alp yaya varır.
 - **Çomak ve Yay (DT-20):** Çomak kılıcın pozlarını kullanır (yeni çizim yalnızca silah). Yay nişan pozlarını kendisi çizer, bitirici mızrağın dürtüşüdür. Ok sayısı kayda geçmez: yükleyince ve dinlenince sadak doludur. Yay Bezirgan'da satılmıyor, kurganda bulunuyor; HUD'da ok sayacı yok, sayı Heybe'de görünür.
 - **Demirci (DT-19):** Yalnızca silah güçlenir; zırh geliştirme Ertelenenler'de. Beş kara polad var, bu da bir silahı +5'e ya da iki silahı kısmen yükseltmeye yeter. Bedeller 300–2200 Kut.
 - **Siyah Tilki (DT-18):** Ödülü şimdilik 800 Kut ve üç söz. Plandaki "tilkinin açtığı ikinci kurgan odası" ve "yaya kovalayanı çukura çekmesi" Ertelenenler'de. Mini boss değil, kovalamaca: düşman grubuna girmez, can barı yoktur.

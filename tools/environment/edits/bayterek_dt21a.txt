@@ -1,0 +1,60 @@
+# DT-21a: Bayterek'in Dalları iskeleti. Kök dibi → gövdenin içi → bulut katı → beşinci kat → yuva
+fill 0 124 99 129 #
+fill 0 0 0 118 S
+fill 99 0 99 123 S
+fill 14 122 19 123 #
+fill 22 123 26 123 #
+fill 30 60 33 118 S
+fill 66 60 69 123 S
+fill 34 60 65 123 w
+fill 35 121 42 121 =
+fill 46 118 53 118 =
+fill 57 115 64 115 =
+fill 46 112 53 112 =
+fill 35 109 42 109 =
+fill 46 106 53 106 =
+fill 57 103 64 103 =
+fill 46 100 53 100 =
+fill 35 97 42 97 =
+fill 46 94 53 94 =
+fill 57 91 64 91 =
+fill 46 88 53 88 =
+fill 35 85 42 85 =
+fill 46 82 53 82 =
+fill 57 79 64 79 =
+fill 46 76 53 76 =
+fill 35 73 42 73 =
+fill 46 70 53 70 =
+fill 57 67 64 67 =
+fill 46 64 53 64 =
+fill 35 61 42 61 =
+fill 34 103 40 104 S
+fill 59 82 65 83 S
+fill 6 60 33 61 #
+fill 66 57 93 58 #
+fill 38 57 44 57 =
+fill 48 54 54 54 =
+fill 38 51 44 51 =
+fill 48 48 54 48 =
+fill 38 45 44 45 =
+fill 48 42 54 42 =
+fill 12 55 20 55 =
+fill 80 52 88 52 =
+fill 30 40 69 41 S
+fill 48 40 54 41 _
+fill 48 40 54 40 =
+fill 58 37 64 37 =
+fill 48 34 54 34 =
+fill 36 31 42 31 =
+fill 48 28 54 28 =
+fill 58 25 64 25 =
+fill 48 22 54 22 =
+fill 38 19 44 19 =
+fill 20 16 79 18 #
+fill 46 16 53 18 _
+fill 46 16 53 16 =
+add ExitToYazi res://scenes/objects/level_exit.tscn 24 1984 target_level="res://scenes/levels/yazi/ak_yazi.tscn" exit_id="yazi_bayterek" arrival_offset=Vector2(56,\s0)
+add TreeKok res://scenes/objects/sacred_tree.tscn 288 1984 tree_id="bayterek_kok" guide_lines=PackedStringArray("Ağacın içi kuru. Özü yukarı çekilmiş, kök susuz kalmış.",\s"Kamlar göğe bu kertiklerden çıkardı. Sen de çık.")
+add TreeFifth res://scenes/objects/sacred_tree.tscn 704 640 tree_id="bayterek_besinci" guide_lines=PackedStringArray("Beşinci kat. Buradan aşağısı yer, yukarısı gök.",\s"Yuvada bir kuş bekliyor. Seni boyunla bir sayacak.")
+move SpawnPoint 200 1984
+move Player 200 1984
