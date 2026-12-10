@@ -1,0 +1,2 @@
+# DT-19: Balbal Beyi yenilince kara polad
+add PoladBalbal res://scenes/objects/goods_pickup.tscn 2740 656 goods=Resource("res://data/items/kara_polad.tres") title="KARA\sPOLAD" description="Demirci\sister.\s\sI:\sHeybe" pickup_flag="polad:balbal" needs_flag="res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"

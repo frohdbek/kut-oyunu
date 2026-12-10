@@ -1,0 +1,4 @@
+# DT-19: ağılda demirci; Aşçıbaşı yenilince ve dar yarığın ötesinde kara polad
+add TarkanUsta res://scenes/npcs/tarkan/tarkan.tscn 400 384
+add PoladAsci res://scenes/objects/goods_pickup.tscn 2912 864 goods=Resource("res://data/items/kara_polad.tres") title="KARA\sPOLAD" description="Demirci\sister.\s\sI:\sHeybe" pickup_flag="polad:asci" needs_flag="res://scenes/levels/magara/tepegoz_magarasi.tscn:asci_basi"
+add PoladYarik res://scenes/objects/goods_pickup.tscn 352 992 goods=Resource("res://data/items/kara_polad.tres") title="KARA\sPOLAD" description="Demirci\sister.\s\sI:\sHeybe" pickup_flag="polad:yarik"

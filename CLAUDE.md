@@ -290,6 +290,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 
 - **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk. Kam soyundandır, ata ruhları onu seçmiştir
 - **Bezirgan** (`scenes/npcs/bezirgan/`): Kervandan kalmış tüccar; Kurgan Yazısı'nın ıssız obasında ve Ak Yazı'nın kervan konağında oturur. E ile alışveriş menüsü (`ShopMenu`, oyun durur): `stock` ve `prices` ile sarf eşyası satar, Kut düşer, heybe dolunca satmaz. Her açılışta sıradaki sözü (`lines`). Çizimi `tools/environment/bezirgan.gd`
+- **Tarkan Usta** (`scenes/npcs/tarkan/`, demirci): Tepegöz'ün Mağarası'nın ağılında, örsün başında. E ile örs menüsü (`SmithMenu`): sahip olunan silah Kut ve bir **kara polad** karşılığı +1…+5 güçlenir (her kademe %8 hasar, `PlayerStats.upgrade_damage`, `upgrade_costs`). Kademe kayda geçer (`GameManager.weapon_levels`), Heybe'de görünür. Kara polad (`usable = false` sarf) beş yerde: Balbal Beyi, Ulu Arçura, Aşçıbaşı ödülleri, gizli kurgan, dar yarığın ötesi
 - **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir. Oyuncu yaklaşınca belirir, uzaklaşınca kaybolur; her belirişinde ağacın `guide_lines` listesindeki sıradaki sözü söyler (ekranın altında). Boyun ata kurdu, alp'in ana-hayvanı; sırrı sonda açılır
 - **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar. Alp'in "ata" kamı olur: ruhların adlarını öğretir, sınavı tanır
 - **Umay Ana:** Gizli NPC, oyuncuya kutsama verir (ileride). Kesilen kayından elini çekmiştir

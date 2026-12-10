@@ -28,6 +28,7 @@ var _icons := {
 	kirik_tamga = _kirik_tamga,
 	balbal_tasi = _balbal_tasi,
 	kazan_kulpu = _kazan_kulpu,
+	kara_polad = _kara_polad,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -399,3 +400,11 @@ func _kazan_kulpu(canvas: Canvas) -> void:
 	canvas.capsule(Vector2(-9, 4), Vector2(-4, 8), 2.0, 1.6, Palette.BRASS)
 	canvas.capsule(Vector2(4, 8), Vector2(9, 4), 2.0, 1.6, Palette.BRASS)
 	canvas.dot(Vector2(0, -4), Palette.EMBER[2])
+
+
+## Kara polad: koyu çelik külçe, ağzında közün yansıması.
+func _kara_polad(canvas: Canvas) -> void:
+	canvas.cloth(PackedVector2Array([Vector2(-9, 5), Vector2(-6, -3), Vector2(8, -5), Vector2(10, 3)]), Palette.IRON, 2)
+	canvas.line(Vector2(-6, -3), Vector2(8, -5), Palette.STEEL[3])
+	canvas.dot(Vector2(3, -4), Palette.EMBER[3])
+	canvas.dot(Vector2(-3, 1), Palette.STEEL[2])

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/npcs/tarkan/tarkan.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="interact"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/tarkan_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://scenes/ui/smith_menu.tscn" id="menu"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+
+[sub_resource type="RectangleShape2D" id="near"]
+size = Vector2(64, 40)
+
+[node name="TarkanUsta" type="Node2D"]
+z_index = -1
+script = ExtResource("1")
+lines = PackedStringArray("Kam ile demirci bir yuvadandır, derlerdi. Ben dövdüm, o ruhları bağladı.", "Dev, kılıcımı duvarına astı. Onu ben dövmüştüm, kınsız bıraktım.", "Kara polad getir. Kut'u da getir; ocak boş yanmaz.")
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 0.55, 0.25, 0.6)
+position = Vector2(26, -12)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+autoplay = "Idle"
+centered = false
+offset = Vector2(-40, -52)
+
+[node name="Look" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Look"]
+position = Vector2(0, -20)
+shape = SubResource("near")
+
+[node name="Prompt" type="Label" parent="Look"]
+visible = false
+z_index = 10
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 60.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "E: Örse yaklaş"
+horizontal_alignment = 1
+
+[node name="SmithMenu" parent="." instance=ExtResource("menu")]

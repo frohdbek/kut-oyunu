@@ -1,0 +1,2 @@
+# DT-19: Ulu Arçura yenilince kara polad
+add PoladUlu res://scenes/objects/goods_pickup.tscn 2896 384 goods=Resource("res://data/items/kara_polad.tres") title="KARA\sPOLAD" description="Demirci\sister.\s\sI:\sHeybe" pickup_flag="polad:ulu" needs_flag="res://scenes/levels/orman/kara_orman.tscn:ulu_arcura"

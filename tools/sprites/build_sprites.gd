@@ -69,6 +69,7 @@ var _props := {
 	hitching_post = "res://tools/environment/hitching_post.gd",
 	bezirgan = "res://tools/environment/bezirgan.gd",
 	lever = "res://tools/environment/lever.gd",
+	tarkan = "res://tools/environment/tarkan.gd",
 	reeds = "res://tools/environment/reeds.gd",
 	boulder = "res://tools/environment/boulder.gd",
 	rock_crack = "res://tools/environment/rock_crack.gd",

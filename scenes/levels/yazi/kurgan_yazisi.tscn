@@ -32,7 +32,9 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/bezirgan/bezirgan.tscn" id="36_e3qvs"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="36_gykk3"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/tilki/siyah_tilki.tscn" id="37_ihnyp"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="38_bmvbm"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="39_brxjx"]
+[ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="39_s3ggk"]
 [ext_resource type="Resource" path="res://data/talismans/yele_bagi.tres" id="41_v6sls"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/keregu.tscn" id="42_h1dm1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/burnt_yurt.tscn" id="43_gvi4n"]
@@ -328,6 +330,13 @@ position = Vector2(3984, 320)
 
 [node name="SiyahTilki" parent="." unique_id=1351240034 instance=ExtResource("37_ihnyp")]
 position = Vector2(1600, 304)
+
+[node name="PoladKurgan" parent="." unique_id=1798461932 instance=ExtResource("38_bmvbm")]
+position = Vector2(3248, 480)
+goods = ExtResource("39_s3ggk")
+pickup_flag = "polad:kurgan"
+title = "KARA POLAD"
+description = "Demirci ister.  I: Heybe"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1607534123]
 position = Vector2(144, 320)

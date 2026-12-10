@@ -39,6 +39,8 @@
 [ext_resource type="Resource" path="res://data/talismans/dokuz_dugum.tres" id="35_dl5rd"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/asci_basi/asci_basi.tscn" id="36_hp02a"]
 [ext_resource type="Resource" path="res://data/items/kazan_kulpu.tres" id="37_pf734"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/tarkan/tarkan.tscn" id="38_ntyd0"]
+[ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="39_77g02"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fallen_kuyak.tscn" id="fallen_kuyak"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/kazanci.tscn" id="kazanci"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/tepegoz_arena.tscn" id="tepegoz_arena"]
@@ -352,6 +354,24 @@ goods = ExtResource("37_pf734")
 title = "KAZAN KULPU"
 description = "Dokuz kulptan biri.  I: Heybe"
 needs_flag = "res://scenes/levels/magara/tepegoz_magarasi.tscn:asci_basi"
+
+[node name="TarkanUsta" parent="." unique_id=1626057782 instance=ExtResource("38_ntyd0")]
+position = Vector2(400, 384)
+
+[node name="PoladAsci" parent="." unique_id=690502585 instance=ExtResource("32_kls46")]
+position = Vector2(2912, 864)
+goods = ExtResource("39_77g02")
+pickup_flag = "polad:asci"
+title = "KARA POLAD"
+description = "Demirci ister.  I: Heybe"
+needs_flag = "res://scenes/levels/magara/tepegoz_magarasi.tscn:asci_basi"
+
+[node name="PoladYarik" parent="." unique_id=1028726301 instance=ExtResource("32_kls46")]
+position = Vector2(352, 992)
+goods = ExtResource("39_77g02")
+pickup_flag = "polad:yarik"
+title = "KARA POLAD"
+description = "Demirci ister.  I: Heybe"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(144, 384)

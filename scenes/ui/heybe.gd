@@ -332,8 +332,9 @@ func _stats(item: ItemData) -> String:
 	if item is not WeaponData:
 		return ""
 	var weapon := item as WeaponData
-	var power := _player.hitbox.power
-	var lines := "Hafif %d   Ağır %d" % [
+	var level := GameManager.weapon_level(weapon.id)
+	var power := _player.hitbox.power / _player.weapon_power() * (1.0 + level * _player.stats.upgrade_damage)
+	var lines := ("Kademe +%d\n" % level if level > 0 else "") + "Hafif %d   Ağır %d" % [
 		roundi(weapon.light_combo[0].damage * power), roundi(weapon.heavy_attack.damage * power)]
 	if weapon.all_attacks().any(func(attack: AttackData) -> bool: return attack != null and attack.breaks_guard):
 		lines += "\nKalkan yarar"
@@ -386,7 +387,7 @@ func _default_hint() -> String:
 			return UI.hint([["accept", "kuşan"], ["tab", "sekme"], ["back", "kapat"]])
 		Tab.TALISMANS, Tab.SPELLS:
 			return UI.hint([["accept", "tak / çıkar"], ["tab", "sekme"], ["back", "kapat"]])
-	if selected() is ConsumableData:
+	if selected() is ConsumableData and (selected() as ConsumableData).usable:
 		return UI.hint([["accept", "kullan"], ["tab", "sekme"], ["back", "kapat"]])
 	return UI.hint([["tab", "sekme"], ["back", "kapat"]])
 

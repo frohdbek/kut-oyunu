@@ -89,6 +89,7 @@ func _ready() -> void:
 	boons.setup(health, stamina, hitbox)
 	hurtbox.handler = _receive_hit
 	hitbox.hit_resolved.connect(_on_hit_resolved)
+	GameManager.weapon_upgraded.connect(_apply_attributes.unbind(1))
 	state_machine.state_changed.connect(visual.play)
 	state_machine.state_changed.connect(_play_state_sound)
 	state_machine.state_changed.connect(_react_to_state)
@@ -564,7 +565,12 @@ func _apply_attributes() -> void:
 	var levels := GameManager.levels
 	health.max_health = _base_health + levels[GameManager.VITALITY] * progression.health_per_level
 	stamina.max_stamina = _base_stamina + levels[GameManager.ENDURANCE] * progression.stamina_per_level
-	hitbox.power = 1.0 + levels[GameManager.STRENGTH] * progression.damage_per_level
+	hitbox.power = (1.0 + levels[GameManager.STRENGTH] * progression.damage_per_level) * weapon_power()
+
+
+## Demircinin kademesi: her kademe hasarı biraz artırır.
+func weapon_power() -> float:
+	return 1.0 + (GameManager.weapon_level(weapon.id) * stats.upgrade_damage if weapon != null else 0.0)
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
@@ -625,6 +631,7 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 
 func _wield(new_weapon: WeaponData) -> void:
 	weapon = new_weapon
+	_apply_attributes()
 	_show_weapon()
 	weapon_changed.emit(weapon)
 

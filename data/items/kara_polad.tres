@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kara_polad.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+max_carry = 9
+usable = false
+id = "kara_polad"
+display_name = "Kara polad"
+description = "Kara çelik külçesi. Kılıcın ağzını yalnızca bununla yeniden döverler.\n\nDemirci ister: her kademeye bir külçe."
+icon = ExtResource("icon")

@@ -4,6 +4,7 @@ extends GoodsData
 ## düşmandan düşer, yerde bulunur ya da tüccardan alınır. Etkiler sayıdır, süreli olanları `Boons` yürütür.
 
 @export var max_carry := 5 ## Taşınabilecek en çok sayı; dolunca düşmanlar düşürmez
+@export var usable := true ## Malzeme (kara polad) kullanılmaz, yalnızca harcanır
 @export var heal := 0.0 ## Anında dolan can
 @export var heal_over := 0.0 ## heal_time boyunca yavaş yavaş dolan can
 @export var heal_time := 0.0
@@ -40,7 +41,7 @@ func grant(_player: Player) -> void:
 
 ## Bir tane harcar ve etkisini verir. Hiç kalmamışsa false.
 func use(player: Player) -> bool:
-	if not GameManager.take_goods(id):
+	if not usable or not GameManager.take_goods(id):
 		return false
 	if heal > 0.0:
 		player.health.heal(heal)

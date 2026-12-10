@@ -36,6 +36,8 @@ var dropped_position := Vector2.ZERO
 ## Dünyadaki kalıcı değişiklikler: açılan kapılar, ileride yenilen bosslar.
 var flags: Dictionary[String, bool] = {}
 var goods: Dictionary[String, int] = {} ## Sarf eşyalarının sayısı
+var weapon_levels: Dictionary[String, int] = {} ## Demircinin güçlendirdiği silahlar: kimlik → kademe
+signal weapon_upgraded(id: String)
 ## Bölge geçişinde taşınanlar. Yeni bölüm okuyunca boşalır, kayda yazılmaz.
 var travel_exit := ""
 var travel_health := 0.0
@@ -119,6 +121,15 @@ func has_flag(flag: String) -> bool:
 	return flags.has(flag)
 
 
+func weapon_level(id: String) -> int:
+	return weapon_levels.get(id, 0)
+
+
+func upgrade_weapon(id: String) -> void:
+	weapon_levels[id] = weapon_level(id) + 1
+	weapon_upgraded.emit(id)
+
+
 func goods_count(id: String) -> int:
 	return goods.get(id, 0)
 
@@ -157,6 +168,7 @@ func to_dict() -> Dictionary:
 		"dropped_y": dropped_position.y,
 		"flags": flags.keys(),
 		"goods": goods.duplicate(),
+		"weapon_levels": weapon_levels.duplicate(),
 	}
 
 
@@ -188,6 +200,10 @@ func from_dict(data: Dictionary) -> void:
 	dropped_amount = int(data.get("dropped_amount", 0))
 	dropped_level = str(data.get("dropped_level", ""))
 	flags.clear()
+	weapon_levels.clear()
+	var saved_levels_w: Dictionary = data.get("weapon_levels", {})
+	for id in saved_levels_w:
+		weapon_levels[str(id)] = int(saved_levels_w[id])
 	goods.clear()
 	var saved_goods: Dictionary = data.get("goods", {})
 	for id in saved_goods:

@@ -32,6 +32,10 @@ extends Resource
 @export var iframe_start := 0.04 ## Takla başladıktan kaç sn sonra dokunulmazlık başlar
 @export var iframe_duration := 0.25
 
+@export_group("Demirci")
+@export var upgrade_damage := 0.08 ## Her silah kademesinin hasar artışı
+@export var upgrade_costs: PackedInt32Array = [300, 600, 1000, 1500, 2200] ## Kademe başına Kut; her biri bir kara polad da ister
+
 @export_group("Zırh")
 ## Hafif, orta, ağır zırhta takla hızının çarpanı
 @export var weight_roll_speed: Array[float] = [1.0, 0.92, 0.8]

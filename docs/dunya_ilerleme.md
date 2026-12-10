@@ -36,13 +36,14 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-16 Bezirgan (tüccar NPC, alış menüsü)
 - [x] DT-17 Kol nesnesi ve ruh + kol bulmacası
 - [x] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası)
-- [ ] DT-19 Demirci Tarkan Usta ve silah geliştirme
+- [x] DT-19 Demirci Tarkan Usta ve silah geliştirme
 - [ ] DT-20 Çomak ve Yay
 - [ ] DT-21 Bayterek'in Dalları: harita iskeleti ve geçiş → düşmanlar → çevre → Tuğrul → Kara Kuş
 - [ ] DT-22 Yer Ucu ve Tamu
 
 ## Kararlar
 
+- **Demirci (DT-19):** Yalnızca silah güçlenir; zırh geliştirme Ertelenenler'de. Beş kara polad var, bu da bir silahı +5'e ya da iki silahı kısmen yükseltmeye yeter. Bedeller 300–2200 Kut.
 - **Siyah Tilki (DT-18):** Ödülü şimdilik 800 Kut ve üç söz. Plandaki "tilkinin açtığı ikinci kurgan odası" ve "yaya kovalayanı çukura çekmesi" Ertelenenler'de. Mini boss değil, kovalamaca: düşman grubuna girmez, can barı yoktur.
 - **Kol bulmacası (DT-17):** Ak Yazı'nın sırt altı kurganına kondu, Bakır Ayna kapının ardına taşındı. Ruhun kapıdan geçmesi için kapı 6. katmana (`body_only`) alındı. Süreli düğüm 5 sn tutar; kol düğüme ruh ipinden uzaktadır.
 - **Bezirgan (DT-16):** İki yerde aynı tüccar duruyor (Kurgan Yazısı ıssız oba, Ak Yazı kervan konağı). Planda ok, kapama ve yay da vardı; ok ve yay henüz yok (DT-20), kapama atılabilir eşyası yok: şimdilik yalnızca beş sarf satıyor. Fiyatlar 50–120 Kut.
@@ -73,3 +74,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Ocak yakma (Alazlama):** Planda Alazlama sönmüş ocak ve mangalları yakıp karanlık geçidi aydınlatıyordu. Sönük ocak nesnesi henüz yok; Tamu ile (DT-22) ya da Oba gizli odasıyla (DT-10) birlikte yapılacak.
 
 - **Siyah Tilki'nin kurganı ve tuzağı (DT-18):** Tilkinin açacağı ikinci kurgan odası (KY-09 altı) ve yaya kovalayanı dipsiz çukura çekmesi yapılmadı; şimdilik ödül Kut. Kurgan Yazısı'nın yeraltı haritası genişletilince eklenecek.
+
+- **Zırh geliştirme (DT-19):** Planda demirci zırhı da güçlendiriyordu; şimdilik yalnızca silah. Zırhın savunma oranı kademeyle artırılabilir.
