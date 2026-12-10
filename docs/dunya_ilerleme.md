@@ -42,7 +42,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
   - [x] DT-21a Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
   - [x] DT-21b Kuzgun
   - [x] DT-21c Kara Kız
-  - [ ] DT-21d Hollotuk
+  - [x] DT-21d Hollotuk
   - [ ] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
   - [ ] DT-21f Tuğrul (mini boss)
   - [ ] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma
@@ -50,6 +50,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
+- **Hollotuk (DT-21d):** Yalnızca ruhla yenilir (kılıç ve büyü işlemez); ilk karşılaşmada alp'i ruhu kullanmaya zorlar. Yel Soluğu'nun onu itmesi planlanmıştı, yapılmadı: büyüler ona hiç işlemiyor.
 - **Kara Kız (DT-21c):** Üzüt'ün ruha dönük biçimi; kendi çizimi yok, Ocak İyesi'nin kadın iskeleti koyu boyayla kullanılıyor (Ertelenenler). Ruhu "yanlış yöne" çekmesi, ruhu kendi yerine sürüklemek olarak yapıldı: alp ruhu kızın yerinden uzak tutarak geçmeli.
 - **Kuzgun (DT-21b):** Uçarken çarpışmasız gider (bacadaki tahtalara takılmasın diye); yalnızca düşerken yere çarpar. Gagalama alp'in savunmasını aşar (doğrudan can), takla silkeler. Bayterek'te dört tane: bacada, iki dalda, yuva basamaklarında. Kendi çığlık sesi yok, `birds_flush` kullanılıyor.
 - **Bayterek iskeleti (DT-21a):** Harita 100 × 130 karo (planda 110 × 170); önce tırmanış yolu kuruldu, katlar düşmanlarla birlikte genişleyecek. Şimdilik Oba'nın karo takımı ve Ak Yazı'nın sabah göğü kullanılıyor (DT-21e'de kendi teması). Gövdenin içi tahta basamaklı bir baca, dalların altındaki basamaklar aralığın altına dizili; tırmanılabilirlik `test_bayterek` içinde karo haritasında aranarak denetleniyor. Bölümde at yok: atlı gelen alp yaya varır.

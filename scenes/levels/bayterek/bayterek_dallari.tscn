@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="9_p71k0"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kuzgun/kuzgun.tscn" id="10_p71k0"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_kiz/kara_kiz.tscn" id="11_hvntg"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollotuk/hollotuk.tscn" id="12_i2rbm"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
@@ -112,6 +113,12 @@ position = Vector2(600, 780)
 
 [node name="KaraKiz2" parent="." unique_id=1069813090 instance=ExtResource("11_hvntg")]
 position = Vector2(1000, 600)
+
+[node name="Hollotuk1" parent="." unique_id=1430710054 instance=ExtResource("12_i2rbm")]
+position = Vector2(300, 960)
+
+[node name="Hollotuk2" parent="." unique_id=321777798 instance=ExtResource("12_i2rbm")]
+position = Vector2(1280, 912)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 1984)

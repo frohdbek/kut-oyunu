@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+is_spirit = true
+display_name = "Hollotuk"
+max_health = 1.0
+kut_reward = 80
+poise = 999.0
+move_speed = 42.0
+detection_range = 150.0
+lose_range = 260.0
+vertical_range = 80.0
+death_duration = 0.6
+alert_sound = &"kam_yel"
+death_sound = &"klon_vanish"
+blood_color = Color(0.55, 0.55, 0.6, 1)
