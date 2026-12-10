@@ -397,6 +397,37 @@ Tasarım `CLAUDE.md` §2'de. Burada yalnızca dayanaklar var.
 **Kök kapısı**
 - **Oyunda:** Ak Yazı'nın doğu ucunda, Bayterek'in dibinde kökle sarılmış, bezli bir taş kapı. Bölge 4'e açılacak. [UYDURMA]
 
+## 4. Arayüz motifleri (Aralık 2026)
+
+Arayüz çizimleri `tools/ui/build_ui.gd` ile üretilir. Motifler süsleme içindir; hikâye anlatmaz.
+
+**Keçe dokusu**
+- **Kaynak:** Keçenin yapılışı, ak, alaca ve nakışlı keçe çeşitleri (Ögel TKTG 3, s. 175–181). Çadır, yaygı ve giysi keçeleri (Ögel TKTG 3, s. 182–185).
+- **Oyunda:** Panellerin ve açıklama kutularının zemini koyu lacivert keçe gibi dövülmüş lif dokusudur. Rengi oyunun paletinden [YORUM].
+
+**Kilim şeridi**
+- **Kaynak:** İslam öncesi Türklerde halı ve kilim anlayışı (Ögel TKTG 3, s. 153–167).
+- **Oyunda:** Başlıkların altındaki ayırıcı: kızıl ve altın baklavalar, içinde göz. Desenin kendisi [UYDURMA]; kaynakta bu desen yok.
+
+**Koçboynuzu**
+- **Kaynak:** [DOĞRULANMADI] Koçboynuzu Anadolu kilimlerinin bilinen motifidir, ama eldeki kitaplarda kilim motifi olarak bulunamadı. TKTG 2'de "koç boynuzu" yalnızca bir yonca adı olarak geçer. Dağ keçisinin çok eskiden beri Kök Türk hanedan simgesi olduğu Esin'de geçer (Esin İkon, s. 206).
+- **Oyunda:** Panellerin köşelerinde ve boss barının uçlarında geometrik boynuz kancaları; logonun iki yanında kıvrık boynuzlar [YORUM].
+
+**Kurt başı madalyonu**
+- **Kaynak:** Göktürklerde "altın kurt başlı bayrak" ve ordu (Ögel TKTG 6, s. 87).
+- **Oyunda:** HUD'un sol üstünde altın halka içinde gök renkli kurt başı. Kurdun gök rengi Asena'dan gelir [YORUM].
+
+**Altın kemer tokası**
+- **Kaynak:** Esik savaşçısının altın kemer tokası ve kılıç kabzasındaki hayvan başı motifleri (Esin İkon, s. 206). Kemer ve kemer tokası Ögel TKTG 5'te de var, ama metin katmanı olmadığı için sayfa gösterilemedi.
+- **Oyunda:** Seçili düğme altın bir toka çerçevesine girer, solunda tokanın dili durur. Kuşanılan eşyanın rozeti ve ses kaydırıcısının tutamağı da tokadır. Biçimleri [YORUM].
+
+**Göktürk harfleriyle logo**
+- **Kaynak:** §1 "Göktürk yazısı". Esik mezarındaki gümüş kadehin yazıtı Kök Türk alfabesinin eski bir biçimiyle yazılmış sayılır (Esin İkon, s. 206).
+- **Oyunda:** Logonun üstünde sağdan sola *kut*; harfler duvar yazılarındakiyle aynı çizimdir (`ground_tiles.gd`).
+
+**Açılış sahnesi**
+- **Oyunda:** Beş kare: Bayterek'in dallarında doğan kutlar, çürüyen kök, yanan oba, kutu kopan alp, Asena'nın sözü. Kutların dallarda doğması §1'deki Bayterek maddesine dayanır. Sözlerin kendisi [UYDURMA]; hikâyenin hiçbir sırrını açmaz.
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).
