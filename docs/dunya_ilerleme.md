@@ -31,7 +31,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-11 Balbal Beyi mini boss ve OBA-18 ödülleri (Kızıl Şerit taşınırsa, Balbal Taşı Parçası)
 - [x] DT-12 Üzüt düşmanı (sprite, ses, davranış, yerleşim, test)
 - [x] DT-13 Azgın Ocak İyesi ve ocağa saçı
-- [ ] DT-14 Düşman karışımının bölgeselleşmesi (Orman, Mağara)
+- [x] DT-14 Düşman karışımının bölgeselleşmesi (Orman, Mağara)
 - [ ] DT-15 Ulu Arçura ve Aşçıbaşı mini bossları
 - [ ] DT-16 Bezirgan (tüccar NPC, alış menüsü)
 - [ ] DT-17 Kol nesnesi ve ruh + kol bulmacası

@@ -276,9 +276,6 @@ position = Vector2(1376, 480)
 [node name="Kazanci1" parent="." unique_id=292883904 instance=ExtResource("kazanci")]
 position = Vector2(1920, 528)
 
-[node name="KaraGolge2" parent="." unique_id=1277363742 instance=ExtResource("25_l2kpe")]
-position = Vector2(2720, 672)
-
 [node name="Kazanci2" parent="." unique_id=838809478 instance=ExtResource("kazanci")]
 position = Vector2(2848, 864)
 
@@ -291,9 +288,6 @@ start_facing = 1
 
 [node name="KalkanliGolge1" parent="." unique_id=1916550721 instance=ExtResource("26_ciyd1")]
 position = Vector2(1488, 480)
-
-[node name="KalkanliGolge2" parent="." unique_id=1001062995 instance=ExtResource("26_ciyd1")]
-position = Vector2(2400, 624)
 
 [node name="KalkanliGolge3" parent="." unique_id=169270138 instance=ExtResource("26_ciyd1")]
 position = Vector2(1952, 864)
@@ -343,6 +337,12 @@ position = Vector2(320, 992)
 talisman = ExtResource("35_dl5rd")
 title = "DOKUZ DÜĞÜMLÜ BÖRK"
 description = "Düğümler uzun tutar.  I: Heybe"
+
+[node name="Kazanci3" parent="." unique_id=1446122094 instance=ExtResource("kazanci")]
+position = Vector2(2720, 672)
+
+[node name="Kazanci4" parent="." unique_id=1767175234 instance=ExtResource("kazanci")]
+position = Vector2(2400, 624)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(144, 384)

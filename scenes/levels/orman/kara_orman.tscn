@@ -20,7 +20,6 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="18_n0r52"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_kurt/kara_kurt.tscn" id="19_cbo66"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/arcura/arcura.tscn" id="20_ccq7l"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="21_0wv02"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/abasi_okcu/abasi_okcu.tscn" id="22_ig4el"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="23_mk2bb"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/root_bridge.tscn" id="24_2ocea"]
@@ -386,12 +385,6 @@ start_facing = 1
 [node name="Arcura5" parent="." unique_id=2096799716 instance=ExtResource("20_ccq7l")]
 position = Vector2(2832, 384)
 
-[node name="KaraGolge1" parent="." unique_id=1034601697 instance=ExtResource("21_0wv02")]
-position = Vector2(1452.8, 320)
-
-[node name="KaraGolge2" parent="." unique_id=552028679 instance=ExtResource("21_0wv02")]
-position = Vector2(2284.8, 688)
-
 [node name="AbasiOkcu1" parent="." unique_id=2100090082 instance=ExtResource("22_ig4el")]
 position = Vector2(1456, 256)
 
@@ -568,15 +561,21 @@ description = "Ayı tözü korur.  I: Heybe, Kam"
 [node name="YelSolugu" parent="." unique_id=503917848 instance=ExtResource("32_5jajs")]
 position = Vector2(3700, 384)
 spell = ExtResource("34_ulkd3")
-needs_flag = "res://scenes/levels/orman/kara_orman.tscn:yelbegen"
 title = "YEL SOLUĞU"
 description = "Devin son soluğu.  I: Heybe, Kam"
+needs_flag = "res://scenes/levels/orman/kara_orman.tscn:yelbegen"
 
 [node name="GeyikTokmak" parent="." unique_id=777301401 instance=ExtResource("talisman_pickup")]
 position = Vector2(1040, 592)
 talisman = ExtResource("36_32p1l")
 title = "GEYİK BOYNUZU TOKMAK"
 description = "Büyüler ucuzlar.  I: Heybe"
+
+[node name="Arcura6" parent="." unique_id=2062866681 instance=ExtResource("20_ccq7l")]
+position = Vector2(1472, 320)
+
+[node name="Arcura7" parent="." unique_id=114820944 instance=ExtResource("20_ccq7l")]
+position = Vector2(2284.8, 688)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=379085059]
 position = Vector2(144, 384)

@@ -231,6 +231,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 | **Abası Okçu** (boynuzlu kukuleta, tek göz) | Uzaktan ok atar, yaklaşınca geri kaçar |
 | **Kalkanlı Gölge** (yüz maskeli miğfer, mızrak) | Önden saldırıya bağışık, arkadan vurulmalı veya parry |
 
+**Bölgelere dağılım:** Kara Gölgeler hanın zaferlerinin balbal ruhlarıdır, kurgan ve oba çevresinde kalır; ormanda yerlerini Arçura alır. Mağaranın içinde gölgeler azalır, yerlerine Kazancı gelir.
+
 **Bölge 2'de ayrıca:** **Arçura** (orman ruhu): kütük kılığında bekler, yaklaşınca doğrulur (`Rise` durumu), yavaş ama uzun kollu ve ağır vurur. Gerçek kütüklerin arasına konur.
 
 **Üzüt** (`scenes/enemies/uzut/`, ölünün serseri ruhu): Oba'nın kurgan tünelinde ve Kurgan Yazısı'nın gizli kurganında. Yere basmaz, duvardan geçer; bedene süzülür, değince Tin emer ve alp'i ağırlaştırır (`Player.slow`, `PlayerStats.slow_scale`). Kılıç içinden geçer: ruh kutunu koparınca dağılır ve Tin verir, ya da büyü (`AttackData.is_spell`) dağıtır. Bedendeyken belli belirsiz, ruh çıkınca açık görünür. Şimdilik gölge klonunun çizimini soluk boyayla kullanır.
