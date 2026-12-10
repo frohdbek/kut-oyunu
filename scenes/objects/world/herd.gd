@@ -20,6 +20,8 @@ enum Mode { GRAZE, FLEE, RUN_WITH, RETURN }
 var animals: Array[Dictionary] = []
 
 var _random := RandomNumberGenerator.new()
+var _tiles: TileMapLayer
+var _heights: Dictionary[int, float] = {}
 
 
 func _ready() -> void:
@@ -103,7 +105,27 @@ func is_running() -> bool:
 
 
 func _place(animal: Dictionary) -> void:
-	animal.sprite.position = Vector2(roundf(animal.x), animal.y)
+	animal.sprite.position = Vector2(roundf(animal.x), animal.y + _ground(animal.x))
+
+
+## Yürüdüğü yerdeki zeminin yuvaya göre yüksekliği, px. Bozkır basamaklı inip çıkar; sürü de onunla.
+func _ground(x: float) -> float:
+	if _tiles == null:
+		_tiles = get_parent().get_node_or_null(^"Tiles") as TileMapLayer
+		if _tiles == null:
+			return 0.0
+	var column := floori((global_position.x + x) / 16.0)
+	if _heights.has(column):
+		return _heights[column]
+	var home := _tiles.local_to_map(_tiles.to_local(global_position))
+	var height := 0.0
+	for dy in range(-4, 5):
+		var cell := Vector2i(column, home.y + dy)
+		if _tiles.get_cell_source_id(cell) != -1 and _tiles.get_cell_source_id(cell + Vector2i.UP) == -1:
+			height = dy * 16.0
+			break
+	_heights[column] = height
+	return height
 
 
 func _set_anim(animal: Dictionary, animation: StringName) -> void:

@@ -439,6 +439,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Ağaca bez bağlamak:** Kutlu ağaca kurban kesilirken paçavra bağlanır; bez yoksa at yelesinden kıl bırakılır (Ögel M2, s. 472). Ağaca ve davula bağlanan paçavraya "yalama" denir (İnan, s. 98).
 - Adağın karşılığı (Tin, Kut, eşya, açılan yol): [UYDURMA].
 
+### Bozkır geçitlerinin arazisi
+- **Ölü yeri (Kurgan Yazısı):** Yenisey Kırgızları ölülerini yakıyordu; bir Çin kaynağı Göktürklerin bu geleneği bıraktığını yazar (Ögel M2, s. 522–523). Oyunda kemik ve kül yığını, yanında kısa bir söz.
+- Sırtlar, hendekler ve yazıtın sırtın üstüne alınması: [UYDURMA] (at için ritim).
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).

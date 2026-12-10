@@ -1,0 +1,33 @@
+# DT-03: Kurgan Yazısı'nın arazisi. Düzlük uzun basamaklarla inip çıkar; hendekler dörtnalda aşılır,
+# yaya dipteki basamak taşından çıkar. Yazıt ve balbal dizisi bir sırtın üstüne alındı.
+# KY-02 Eski Tümsekler: alçak sırt, ilk hendek
+fill 44 19 50 19 #
+fill 53 20 58 22 _
+fill 57 22 58 22 S
+fill 86 19 126 19 #
+# KY-09 Doğu Düzlüğü: hendek, sırt, ölü yeri sırtı, taş yığını sırtı
+fill 276 20 281 22 _
+fill 280 22 281 22 S
+fill 282 19 291 19 #
+fill 313 19 324 19 #
+fill 346 19 358 19 #
+# Yazıt ve balballar sırtın üstüne
+move Stele 1600 304
+move Inscription 1600 304
+move Balbal1 1660 304
+move Balbal2 1698 304
+move Balbal3 1736 304
+move Balbal4 1774 304
+move Balbal5 1812 304
+move Balbal6 1850 304
+move Balbal7 1888 304
+move Balbal8 1926 304
+move Balbal9 1964 304
+move SpiritEcho1 1830 284
+# Adaklar
+add KurganOk res://scenes/objects/offering.tscn 1992 304 offering_id="kurgan_balbal_ok" gift=1 kut=60 line="Okluğundan\sbir\sok.\sBalballar\sbakmaz;\sbakan\shanın\skendisiydi."
+add IssizObaOcak res://scenes/objects/decor/campfire.tscn 3920 320
+add IssizObaSaci res://scenes/objects/offering.tscn 3920 320 offering_id="kurgan_issiz_ocak" gift=2 kut=50 line="Kımız\sköze\sdeğince\stısladı.\sOcak\sbu\sobadan\sgöçenleri\sanıyor."
+add OluYeri res://scenes/objects/decor/bone_pile.tscn 5152 304
+add OluYeriLore res://scenes/objects/lore_spot.tscn 5152 304 flag="yazi:olu_yeri" lines=PackedStringArray("Ölüleri\sburada\syakmışlar.\sKülün\sarasında\syanmamış\sbir\sat\skemiği.","Eskiler\sölüsünü\syakardı.\sSonra\sbu\sâdeti\sbıraktılar.")
+add TasYigini2 res://scenes/objects/offering.tscn 5632 304 offering_id="kurgan_tas_yigini" tin=40.0 line="Taş\süstüne\staş.\sYığının\sdibinde\satların\snal\sizleri."

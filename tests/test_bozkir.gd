@@ -276,6 +276,10 @@ func _hit() -> void:
 ## Hikâye parçaları: hanın yazıtı, kesik kayın, kök kapısı, kırık tamga.
 func _test_story() -> void:
 	await _open(KURGAN)
+	_check("Kurgan Yazısı inişli çıkışlı (düz y 20 payı %75'in altında)", _flat_share(_level.tiles, 20) < 0.75)
+	_check("Kurgan Yazısı'nda yaya her yükseltiyi aşıyor", _max_rise(_level.tiles, 6, 185) <= 3 and _max_rise(_level.tiles, 192, 375) <= 3)
+	var offerings := _level.get_children().filter(func(n: Node) -> bool: return n.scene_file_path.ends_with("offering.tscn"))
+	_check("Kurgan Yazısı'nda adaklar var (taş, ok, saçı)", offerings.size() >= 3)
 	var stele: Node = _level.get_node("Inscription")
 	_player.respawn(stele.global_position)
 	await _frames(10)
@@ -356,3 +360,15 @@ func _max_rise(tiles: TileMapLayer, x0: int, x1: int) -> int:
 			worst = maxi(worst, previous - top)
 		previous = top
 	return worst
+
+
+## Yüzey karolarının kaçta kaçı tam bu satırda (düzlük ölçüsü).
+func _flat_share(tiles: TileMapLayer, row: int) -> float:
+	var rect := tiles.get_used_rect()
+	var flat := 0
+	for x in range(rect.position.x, rect.end.x):
+		for y in range(rect.position.y, rect.end.y):
+			if tiles.get_cell_source_id(Vector2i(x, y)) != -1:
+				flat += int(y == row)
+				break
+	return float(flat) / rect.size.x
