@@ -456,3 +456,266 @@ Diyagramın notları:
 - Yankılar (15): Oba 4, Orman 3, Mağara 2, Kurgan 4, Ak 2. Kara Orman yüzeyinde (ORM-01…07) hiç yankı yok. Üçü de kök geçidinde ve dikenli duvarda.
 - Su: Oba 6, Orman 6, Mağara 3. Hepsi dekor (gölet ve birikinti), hiçbiri oynanışa girmiyor.
 - Ak Yazı'nın doğu ucu (kök kapısı, x 367) Bölge 4'e açılmayı bekliyor. Bayterek'e giden yol şimdilik burada bitiyor.
+
+---
+
+## Bölüm B — Tasarım (Aralık 2026)
+
+Araştırma `docs/arastirma_dunya.md` (web) ve `docs/kaynak_notlari/` (kitaplar) içindedir. Her önerinin yanında **yer** (harita ve oda yuvası), **sistem** (kullandığı mevcut sistem ya da gereken yeni sistem) ve **kaynak** yazılıdır. Kaynak kısaltmaları `docs/kaynakca.md` ile aynıdır; oyuna giren her unsur uygulanırken kaynakçaya taşınır.
+
+**Teknik ölçüler (tasarımın sınırı):** Karo 16 px; eğim karosu yok, her yükselti bir basamaktır. Yaya zıplama 56 px (3 karo), atlı zıplama yaklaşık 58 px ama dörtnalda (240 px/s) yaklaşık 10 karo uzağa düşer; yaya yaklaşık 5 karo. Ruh ipi 210 px (13 karo). Ekran 30 × 17 karo.
+
+### B.0 Dünya yapısı
+
+**Karar:** Mevcut zincir korunur, sonuna iki savaş bölgesi ve bir bozkır eklenir; dünyanın iki ucu Tamu'da birbirine bağlanır. Böylece yolculuk hikâyeyi izler (bozkır → orman → dağ → Bayterek'in dalları → kökün dibi → Tamu) ve son bölge oyuncuyu başladığı yere, hanın kurganının altına geri getirir.
+
+| # | Bölge | Tür | Saat | Boss / mini boss | Değişiklik |
+|---|---|---|---|---|---|
+| 1 | Yağmalanmış Oba | savaş | gece | Albastı / **Balbal Beyi** | Korunur. Taş kütlenin içine gizli oda (B.2) |
+| Y1 | Kurgan Yazısı | bozkır | yıldızlı gece | **Siyah Tilki** (kovalamaca) | Arazi yeniden: sırtlar, hendekler, sapaklar (B.3) |
+| 2 | Kara Orman | savaş | alacakaranlık | Yelbegen / **Ulu Arçura** | Korunur, düşman karışımı bölgeselleşir |
+| 3 | Tepegöz'ün Mağarası | savaş | şafak / mağara | Tepegöz / **Aşçıbaşı** | Korunur, Kazancı ailesi büyür |
+| Y2 | Ak Yazı | bozkır | sabah sisi | — | Arazi yeniden; yaya yolu açılır |
+| 4 | **Bayterek'in Dalları** | savaş, dikey | öğle | Kara Kuş / **Tuğrul** | Yeni. Ak Yazı'nın kök kapısından girilir |
+| Y3 | **Yer Ucu** | bozkır | kararmış gün | — | Yeni. Kökün doğusu, "yerin bittiği yer" |
+| 5 | **Tamu** | savaş, katlı | günsüz | Erlik Han / **Yutpa**, **Temir Kan** | Yeni. Üst katı Oba'nın altına çıkar |
+
+Neden böyle:
+- **Savaş ↔ bozkır dönüşümü** korunur: 1 · Y1 · 2 · 3 · Y2 · 4 · Y3 · 5. (2 ile 3 arasında bozkır yok; dağ eteği kısa ve kuyulu kalır, bu kural CLAUDE.md'de zaten var.)
+- **Bayterek'e dışarıdan girilir, kökten çıkılır.** Kam göğe ağacın basamaklarından çıkar (İnan s. 103, 106); Kara Kuş yeneni yutup yeryüzüne taşır (Ögel M1 s. 546–547). Kara Kuş yenilince alp'i köke, Yer Ucu'na bırakır. Ağaca geri dönüş Kazık Yolu ile olur.
+- **Yer Ucu:** Yer Kara Alp "yerin bittiği yerde" oturur, yeraltı orada başlar (Ögel M2 s. 265). Kökün çevresindeki kararmış düzlük atla geçilir; doğu ucundaki uçurumun dibinde ata mağarası ve Tamu'nun ağzı vardır (Ergenekon motifi, Esin s. 169; Ögel M1 s. 61–63).
+- **Tamu ↔ Oba kısayolu:** Tamu'nun üst katından çıkan tek yönlü kapı, Oba'nın taş kütlesindeki gizli odaya (B.2, `OBA-18`) açılır. Hanın kurganı Tamu'nun üstündedir; oyuncu son bölgede ilk bölgenin altına çıkar ("eve dönüş" anı, araştırma ilke 1-2).
+- Kazık Yolu'na `bayterek_kok` (Ak Yazı kök kapısı önü) ve `yer_ucu` kazıkları eklenir.
+
+```mermaid
+flowchart LR
+    OBA["1 Yağmalanmış Oba"] -->|oba_yazi| KY["Y1 Kurgan Yazısı"]
+    KY -->|yazi_orman| ORM["2 Kara Orman"]
+    ORM -.->|"yazi_kapisi (tek yön)"| KY
+    OBA -->|"oba_orman (Albastı sonrası)"| ORM
+    ORM -->|"orman_magara (Yelbegen sonrası)"| MAG["3 Tepegöz'ün Mağarası"]
+    MAG -->|"magara_yazi (Tepegöz sonrası)"| AY["Y2 Ak Yazı"]
+    AY -->|yazi_bayterek| B4["4 Bayterek'in Dalları"]
+    B4 ==>|"Kara Kuş taşır (boss sonrası)"| YU["Y3 Yer Ucu"]
+    AY -.-|"kök yolu (Kara Kuş sonrası açılır)"| YU
+    YU -->|yer_tamu| T["5 Tamu"]
+    T -.->|"tamu_oba (tek yön, kısayol)"| OBA
+    KZ(("Kazık Yolu")) -.-|at| OBA
+    KZ -.-|at| KY
+    KZ -.-|at| AY
+    KZ -.-|at| YU
+    linkStyle 3,4,5,7 stroke:#c04036
+```
+
+### B.1 Bölgeye özgü düşmanlar
+
+İlke: her bölgenin kendi ailesi olsun; ortak dört tür (Kara Gölge, Kara Kurt, Abası Okçu, Kalkanlı Gölge) hikâyedeki yerlerine çekilsin. Kara Gölgeler hanın zaferlerinin balbal ruhlarıdır (CLAUDE.md §2; Esin s. 165–167): kurgan ve oba çevresinde kalırlar. Kurtlar bozkırda ve orman kıyısında, okçular obada ve ormanda.
+
+| Bölge | Kalan ortaklar | Yeni / bölgeye özgü | Çıkan |
+|---|---|---|---|
+| Oba, Kurgan Yazısı | Kara Gölge, Kalkanlı Gölge, Kara Kurt, Abası Okçu | **Üzüt**, **Azgın Ocak İyesi**; mini boss **Balbal Beyi**, **Siyah Tilki** | — |
+| Kara Orman | Kara Kurt, Abası Okçu | Arçura, **Ulu Arçura** (mini boss) | Kara Gölge ormandan çekilir (2 → 0), yerine Arçura |
+| Mağara | Abası Okçu (yamaçta) | Kazancı, **Aşçıbaşı** (mini boss) | Kalkanlı ve Kara Gölge mağaranın içinden azalır, yerine Kazancı |
+| Bayterek | — | **Kuzgun**, **Kara Kız**, **Hollotuk**, mini boss **Tuğrul** | ortaklar yok |
+| Tamu | Kara Gölge (hanın balbalları burada da) | **Yek**, **Örs Kurbağası**, **Kordoy**, **Aldaçı**; mini boss **Yutpa**, **Temir Kan** | |
+
+**Üzüt** (serseri ölü ruhu) — Oba tüneli, Kurgan Yazısı gizli kurganları
+- Kaynak: Altaylılar ölülerin serseri ruhuna üzüt der (İnan s. 177); ölmüş kamların ruhları da ruhlar arasına karışır (İnan s. 39).
+- Görünüş: bedenken yarı saydam, sisli bir yüz ve uzun kollar; ruh çıkınca açıkça görünür (`spirit_sight`). Ayağı yere değmez, yavaş süzülür. `golge_klon.gd` çiziminden türer.
+- Davranış: Bedene doğru süzülür; değince Tin emer (`TinComponent.drain`), alp'i yavaşlatır. Kılıç içinden geçer, yalnızca ruhla kutu koparılınca dağılır (ödül: Tin) ya da kam davulu büyüsüyle (B.6) dağılır.
+- Ruh ilişkisi: Ruh dışarıdayken bedene yönelir — bedeni korumak için hızlı dönmek gerekir. Bulmaca: üzüt yolunu kapatırsa ruh çıkıp onu dağıtmak gerekir.
+- Düşürdüğü: ardıç tütsüsü (0.1).
+- Sistem: `Enemy` (yeni `uzut.gd`: yerçekimsiz süzülme, `hurtbox` yalnız ruha), `EnemyStats.can_be_ripped`.
+
+**Azgın Ocak İyesi** — Oba'nın yanmış çadırları (OBA-03, KY-08 ıssız oba)
+- Kaynak: az beslenen ocağın ruhu azgınlaşır, evi yakar; ocak ruhu ipek kaftanlı alevler ya da ak saçlı kadın olarak görülür (Ögel M2 s. 517–518); ilk lokma ocağın hakkıdır (M2 s. 514).
+- Görünüş: sönmüş ocağın külünden doğrulan, ipek kaftan gibi dalgalanan kızıl alev.
+- Davruş: Küllerin içinde bekler (`Rise` durumu, Arçura gibi); yakına gelene alev savurur (parry edilmez, kızıl parıltı), yere yanan iz bırakır (`BoilingSpill` benzeri).
+- Etkileşim: Ocağına E ile **saçı** yapılırsa (bir kımız yudumu harcanır) yatışır, düşman olmaktan çıkar ve ocak dinlenmeye kadar alp'e küçük ısı (yavaş can) verir. Kutu koparılırsa söner.
+- Sistem: `Enemy` + yeni `Offering` nesnesi (B.4).
+
+**Balbal Beyi** (mini boss, Oba gizli odası OBA-18)
+- Kaynak: Kök Türk mezarında öldürülen düşman sayısınca taş dikilir, balbal ruhları öbür dünyada ölüye hizmet eder (Esin s. 165–167; İnan s. 178). Hanın zafer yazıtı ve balbal dizisi oyunda var. Beyi [YORUM]: balbalların başı, hanın ilk öldürdüğü bey.
+- Görünüş: Kara Gölge'nin iri (1.35 kat) ve taş kabuklu biçimi; boynunda kırık tamga.
+- Davranış: Kara Gölge kombosu + yere vurup odadaki balbalları uyandırma (iki Kara Gölge doğar). Balballar ruhla koparılırsa uyanmaz.
+- Ödül: Hanın balbal yazıtının ikinci yarısı (hikâye eşyası "Balbal Taşı Parçası") ve büyü **Davul** değil; **Kut Çekme** (B.6).
+- Sistem: mevcut `kara_golge` sahnesi ölçeklenir, yeni `EnemyStats`; balbal uyandırma için küçük bir betik.
+
+**Siyah Tilki** (Kurgan Yazısı, atlı kovalamaca)
+- Kaynak: ölülerin hanı Irle Han'ın kızı siyah tilki kılığına girip yiğitleri yeraltına çeker (Ögel M2 s. 263); Kazak arvak inancında bir bilgenin eş-ruhu kızıl tilkidir (İnan s. 82).
+- Davranış: Gece ufukta görünür, atlı alp'ten kaçar, tümseklerin arasında kaybolur. Üç kez yakalanırsa (atlı vuruş) gizli bir kurganın ağzını açar; yaya kovalanırsa alp'i dipsiz çukura çeker.
+- Sistem: `kurt.gd` iskeletinden `tilki.gd`; `Herd` kaçış mantığı.
+
+**Ulu Arçura** (mini boss, Kara Orman ORM-15)
+- Kaynak: Arçura zaten var; Yakut avcıları dokuz orman tanrısı tanır, avcılar ormanda ölçülü olmalıdır (Ögel M2 s. 486, 489). Ulu [YORUM].
+- Davranış: Dikenli duvarın önündeki büyük kütük; Arçura'nın kollarına ek olarak kök fırlatır (yerden çıkan kök, zıplanır). Kutu koparılınca kökleri kurur.
+
+**Aşçıbaşı** (mini boss, Mağara MAG-08)
+- Kaynak: kurban etini "kazancı" denen uzmanlar pişirir, kazana onlardan başkası yaklaşamaz (İnan s. 105); Yer Kara Alp'in bir aşçısı vardır (Ögel M2 s. 264–265); kutlu kazanlar dokuz kulpludur (M2 s. 585).
+- Davranış: Kazancı'nın iri biçimi; iki kazan taşır, ikisini sırayla döker. Ruh birini koparır, öteki kalır.
+
+**Bayterek düşmanları**
+- **Kuzgun:** Kuzgun gök tanrısının kuşudur (Esin s. 88). Çürüyen dallarda kara kanatlılar: havadan dalar, bedenin başına konup gözünü oyar (kör ekran kenarı). Dar dallarda tehlikeli.
+- **Kara Kız:** Kam göğe çıkarken Erlik'in kızları onu yolundan şaşırtır (İnan s. 40). Yalnızca ruh dışarıdayken saldırır; ruhun ipini dolar, ruhu yanlış yöne çeker. Bedenle vurulmaz, ruhla koparılır.
+- **Hollotuk:** Hortumun içindeki ruh (Ögel M2 s. 307). Dallarda gezen hortum; bedeni savurur, ruh içine girip ortadaki iyeyi koparırsa dağılır.
+- **Tuğrul** (mini boss): Anka gibi korkunç kuş (Ögel M2 s. 131–132); Kara Kuş'un kanat bekçisi.
+
+**Tamu düşmanları**
+- **Yek (kara neme):** Erlik'e bağlı kötü ruhların genel adı (İnan s. 41). Tamu'nun temel düşmanı; Kara Gölge'nin kızıl, boynuzlu biçimi.
+- **Örs Kurbağası:** Erlik örse vurdukça kurbağa, yılan, ayı, domuz çıkar (İnan s. 17–18; Ögel M1 s. 462). Sıçrayıp üstüne iner, ölünce kızgın demire döner (basanı yakar).
+- **Kordoy:** Erlik'in körüğünden doğan, bataklığı kokutan dişi kuş (Ögel M1 s. 462). Zehirli bulut bırakır.
+- **Aldaçı:** Erlik'in elçisi; yaklaştığı yerde davul kirlenir (İnan s. 94–95). Yakınındayken büyüler susar.
+- **Yutpa** (mini boss): "diri diri yutan" yeraltı canavarı (Ögel M1 s. 441). Alp'i yutar; ruh içeriden çıkıp kutunu koparmazsa beden sindirilir.
+- **Temir Kan** (mini boss): Erlik'in oğullarından (İnan s. 40); demirhanenin bekçisi.
+
+### B.2 Haritaların büyüklüğü ve çeşitliliği
+
+- **Oba — gizli oda OBA-18 "Balbal Beyinin Odası"** (taş kütle x 79–175, y 36–65): Ölümcül çukurlardan birinin (x 128–130) duvarına bir çıkıntı ve kırılan duvar (B.4) eklenir. Çukura düşen ölür, ama duvara tutunup inen alp ağır vuruşla duvarı kırar ve uzun, alçak tavanlı bir mezar salonuna girer: balbal sırası, Balbal Beyi, sonunda Tamu'dan gelecek kısayolun kapısı (şimdilik kapalı). Ağır düşman için geniş arena, pusucu için alçak tavan.
+- **Oba yüzeyi OBA-03:** Azgın Ocak İyesi ile canlanır (21 karoda tek düşman sorunu).
+- **Kurgan Yazısı yeraltı (y 30–45):** Gizli kurganlar zinciri: Siyah Tilki'nin açtığı ikinci kurgan odası (KY-09 altında).
+- **Ak Yazı yeraltı (y 21–40):** Sırtın altında kısa bir kurgan (kırık tamganın sahibinin mezarı) — atla bulunan sapak ödülü.
+- **Bayterek'in Dalları:** Dikey harita (yaklaşık 110 × 170 karo). Katlar: Kök kapısı → gövdenin içi (dar, merdiven gibi dallar; İnan s. 103: dokuz kertikli kayın) → 1. kat bulut ve yıldırım (açık, rüzgârlı) → kaz geçidi (ruh) → 5. kat Demir Kazık ve Yayuçı (İnan s. 32, 106) → ay dalı → güneş dalı → yuva (Kara Kuş arenası). Her katın ışığı ve tehlikesi farklı; aynı oda tipi arka arkaya gelmez.
+- **Tamu:** Üç kat (İnan s. 16): kıl köprüler katı (İnan s. 107, 125), Erlik'in demirhanesi (Temir Kan), Pay-Tengis kıyısı (Ögel M1 s. 441) ve Erlik'in otağı.
+
+### B.3 Çevre düzenlemesi
+
+**Bozkırlar (at için).** Dörtnalda 240 px/s ile 40–60 karo yaklaşık 3–4 saniyedir; her 40–60 karoda gözü tutan bir şey (balbal, tuğ, ocak kalıntısı, kurgan, sürü, ağaç), her 100–150 karoda yoldan sapınca bulunan bir ödül olur (araştırma ilke 7.x). Eğim olmadığından arazi **uzun basamaklarla** inip çıkar: bir karoluk yükselişler dörtnalda zıplanır, inişler akar. Hendekler 6–8 karo geniş, 3 karo derin: dörtnalda aşılır; yaya ortadaki basamaktan iner çıkar (hiçbir yer yalnızca atla erişilir olmamalı).
+
+*Kurgan Yazısı yeni profili* (KY oda kimlikleri korunur):
+- KY-02 (x 41–99): iki sırt ve aralarında ilk hendek; tümsekte balbal. Kurgan tümseklerine "selam" (B.4 Adak, Ögel M1 s. 325).
+- KY-03/04: yazıt ve balbal dizisi alçak bir sırtın üstünde, ağaç onun doğu eteğinde (manzara: yazıt gökyüzüne karşı).
+- KY-08/09 (x 227–379): üç dalga halinde inişli çıkışlı arazi; ortada yakılmış ölü yeri (Ögel M2 s. 522–523), taş yığını oba (M2 s. 463), Siyah Tilki'nin göründüğü yüksek tümsek, kurgan heykeline ok bırakma (İnan s. 179).
+*Ak Yazı yeni profili:*
+- AY-02: hafif dalgalar, bir ocak kalıntısı ve ateşi sönmüş kervan konağı (tüccar ilerde).
+- AY-03 Hendek: ortasına basamak taşı (yaya yolu).
+- AY-05 (x 151–260): iki sırt, aralarında kurumuş dere yatağı; sırtın altında küçük kurgan (sapak ödülü); kurt başlı tuğ (TKTG6 s. 309).
+- x 276–320: Bayterek'e yaklaşırken toprak köklerle kabarır, yerden çıkan kökler basamak olur (ufuktaki ağaç büyür).
+- Yılkı sürüleri düzlükte, toygarlar ot yamaçlarında kalır.
+
+**Savaş bölgeleri.** Kara Orman yüzeyine yankı (ORM-03 ve ORM-12), dağ eteğine çoban ağılının yankısı (MAG-01: "Çoban peri kızını tuttu", DK s. 104–105), boss önlerine birer kısa, düşmansız gerilim koridoru (zaten var: OBA-15, ORM-16, MAG-11 kuyusu).
+
+### B.4 Çevre etkileşimi
+
+Genelleştirilen mevcut nesneler: `SpiritSeal` (ruh), `RockPlug` (yuvarlanan), `ThornWall` (beden durur, ruh geçer), tuzaklar (`traps`). Yeni nesneler aynı `open(instant)` sözleşmesine uyar ki mühürlerle ve kollarla bağlanabilsin.
+
+| Nesne | Kim | Ne yapar | Kaynak | Sistem |
+|---|---|---|---|---|
+| **Adak** (`Offering`) | beden | E ile bir şey bırakılır: taş yığınına taş, balbala ya da taş heykele ok, ocağa kımız saçısı, ağaca bez. Bir kez: Tin, küçük kutsama ya da yol açar (`bound.open`) | Taş yığını oba (Ögel M2 s. 463); heykele ok bırakma (İnan s. 179); ocağa ilk lokma (M2 s. 514); ağaca bez (M2 s. 472) | Yeni, `Interactable` + `bound` |
+| **Kırılan duvar** (`BreakableWall`) | beden | Ağır vuruş ya da balta ile kırılır, kayıtta açık kalır | [UYDURMA] (souls geleneği) | Yeni, `Hurtbox` |
+| **Kol** (`Lever`) | beden | Çekilince bağladığını açar | [UYDURMA] | Yeni |
+| **Ruhla birlikte kol** | ikisi | Kol çekilirken açılan kapı, ruh öbür yandaki düğümü tutmazsa geri kapanır (süreli düğüm + kol) | [YORUM] süreli düğümün tersi | `SpiritSeal.hold_time` + `Lever` |
+| **Ocak / mangal yakma** | beden (alazlama büyüsüyle) | Yakılan ocak Albastı türü ruhları ve üzütleri uzak tutar; dikenleri yakar | Albastı ocaklı adamdan korkar (İnan s. 170–171); ateşle arıtma (İnan s. 68) | `FlickerLight` + yeni alan |
+| **Rüzgâr esintisi** (`WindZone`) | ikisi | Bedeni biraz, ruhu çok iter; okları savurur | Yel hem rüzgâr hem cin (Ögel M2 s. 302) | Yeni (Bölge 4) |
+| **Kıl köprü** | beden (hafif zırhla) / ruh | Ağır zırhlı beden geçerken kopar | Dokuz kıl köprü (İnan s. 107, 125) | Çürük tahta + `ArmorData.weight` (Tamu) |
+| **Tuzaklar düşmana** | beden | Kütük, sarkıt ve kapan düşmanı da yaralar (zaten); düşmanı tuzağa çekecek yerleşim | — | mevcut |
+
+### B.5 Eşya çeşitliliği
+
+**Silahlar** (alp çizimi pahalı: her silah × 4 zırh sayfa; az ama farklı)
+| Silah | Oynanış | Nerede | Kaynak |
+|---|---|---|---|
+| **Çomak** (eğri başlı) | Kısa, hızlı, her vuruş duruş kırar; kesmez, ezer (kalkanı sarsar) | Mağara dağ eteği, ağılda çobanın mezarı | "Vurmayı bilen yiğide çomak, ok ve kılıçtan iyidir" (DK s. 9); Karacık Çoban'ın çomağı (DK s. 24–25) |
+| **Yay** | Uzak; ok sayısı sınırlı, ağaçta dolar; atlıyken de atılır | Tüccardan ya da Ak Yazı kurganı | Teke boynuzundan yay (DK s. 106); ak kirişli yay (DK s. 38) |
+| **Altı Kanatlı Gürz** | Ağır, yavaş; her vuruş kalkan yarar ve sarsar, üçüncü vuruş yere serer | Bayterek | Beyrek'in seçtiği altı kanatlı gürz (DK s. 38–39) |
+
+**Zırhlar**
+| Zırh | Etki | Nerede | Kaynak |
+|---|---|---|---|
+| **Kam Elbisesi** (manyak) | Hafif; büyülerin Tin bedeli %20 az, ruh dışarıdayken Tin yavaş azalır; savunma düşük | Bayterek, Yayuçı'nın katı | Kam elbisesi, çıngıraklar ve dokuz kukla (İnan s. 91–92; TKTG8 s. 302) |
+| **Kapama** (pamuk dolgulu kaftan) | Orta; oka ve darbeye karşı dengeli | Tüccar | Kapama, kemsel (TKTG5 s. 7) |
+
+**Takılar** (çizim istemez, yalnızca simge; ucuz)
+| Takı | Etki | Nerede | Kaynak |
+|---|---|---|---|
+| **Geyik Boynuzu Tokmak** | Büyülerin Tin bedeli %25 az | Kara Orman, ruhla erişilen dokunulmamış kayın | Tokmak sığın boynuzundan (İnan s. 95); davul ağacı dokunulmamış ağaçtan (İnan s. 94) |
+| **Bakır Ayna** | Ruh ipi %30 uzun | Kurgan Yazısı gizli kurgan | Mezara konan bakır ayna ruha aydınlık verir (Esin s. 52–53) |
+| **Dokuz Düğümlü Börk** | Süreli düğümler 1.6 kat uzun tutar, ruh Tin'i %20 yavaş harcar | Mağara dar yarığın ötesi | Kam külahının dokuz düğümü (İnan s. 93) |
+| **Kızıl Şerit** | Ruhani düşmanlar (Albastı, klonlar, üzüt, kara kız) %20 az yaralar | Oba gizli odası | Albastı kırmızıdan korkar (İnan s. 170–171); ıdığın yelesine kızıl şerit (İnan s. 98–99) |
+
+**Sarf malzemeleri** (Heybe'nin Eşyalar sekmesinden Enter ile kullanılır; oyun durmaz, kullanırken alp durur — souls bedeli)
+| Sarf | Etki | Nereden | Kaynak |
+|---|---|---|---|
+| **Kurut** | 30 sn stamina daha hızlı dolar | Abası Okçu (0.12), tüccar | Kurut ordunun savaş ve kış azığı (TKTG4 s. 32–33) |
+| **Kak Et** | 60 sn Güç +%15 | Kara Kurt (0.1), tüccar | Kak et, akın azığı (TKTG4 s. 379–380) |
+| **Ardıç Tütsüsü** | Anında 40 Tin | Arçura (0.12), Üzüt | Davul ardıçla tütsülenir (İnan s. 94); ateşe artış otu atılır (İnan s. 67) |
+| **Dağ Çiçeği Merhemi** | 8 sn içinde 60 can (kımızdan yavaş, sayısı sınırsız değil) | Mağara dağ eteği, tüccar | Dağ çiçeği ile ana sütü yaraya merhem (DK s. 18–19) |
+| **Keçe Külü** | Anında 20 can, kanamayı (ileride) durdurur | Oba yanmış çadırları | Karacık Çoban keçe külünü yarasına basar (DK s. 25) |
+
+**Hikâye eşyaları:** Balbal Taşı Parçası (hanın ikinci yazıtı, Oba gizli oda), Kazan Kulpu (Aşçıbaşı; "kazanın kulpunu tutmak toplulukta yer almaktır", Ögel M2 s. 585), Kartal Tüyü (Bayterek; kartal adına içilen and, İnan s. 118), Yada Taşı (Kara Kuş yuvası; İnan s. 160–164).
+
+**Silah ve zırh geliştirme — Demirci "Tarkan Usta":** Mağara ağılında, Tepegöz'den kaçmış yaşlı demirci. Kut ve **kara polad** parçasıyla silahı +1…+5 güçlendirir (her kademe %8 hasar). Kaynak: kam ile demirci bir yuvadandır (Ögel M1 s. 68; İnan s. 84); Manas demircisine tarkan der (M1 s. 69); kara polad (TKTG6 s. 442). Kara polad parçaları mini bosslardan ve gizli odalardan çıkar.
+
+### B.6 Büyüler ve kam yetenekleri
+
+**Sistem:** Tin, bedenden ayrılmanın yanında kam yeteneklerinin de kaynağıdır (tın = nefes, İnan s. 176). Büyüler **iki yuvaya** takılır (`GameManager.spell_slots`), Heybe'de yeni **Kam** sekmesinden seçilir. **C** (gamepad RT) yuvadaki büyüyü yapar, **V** (gamepad sol ok) yuvalar arasında geçer. Büyü yalnızca bedendeyken, yerde ve dururken başlar; hazırlığı vardır (kesilebilir, souls bedeli). Tin bedeli büyü başına; Tin bedendeyken ve kılıçla vurdukça dolduğu için büyü dövüşün içinden beslenir. İlke: **büyü hasar değil açık yaratır** (araştırma ilke 9): sersemletir, iter, korur, kutu çeker. Hasar kılıçta kalır.
+
+| Büyü | Etki | Tin | Öğrenme | Dövüşte | Bulmacada | Kaynak |
+|---|---|---|---|---|---|---|
+| **Davul** | Çevredeki düşmanların duruşunu kırar (yakındakiler sendeler), üzüt ve klonları dağıtır | 35 | Kurgan Yazısı, balbal dizisinin dibindeki kam mezarı (ata yankısı verir) | Sürüden kurtulma, kalkanlıyı açma | Kütük kılığındaki Arçurayı ve uyuyan düşmanı uzaktan uyandırır (pusuyu bozar) | Davul ayinin taşıtı ve silahı (İnan s. 93–96); kopuz kötü ruhu kovar (TKTG9 s. 6, 12) |
+| **Alazlama** | Çevrede kısa ateş halkası; ruhani düşmanları iter ve yakar, sönmüş ocakları ve mangalları yakar, dikenleri tutuşturur | 30 | Oba, ata odasının ocağında (Albastı'dan sonra) | Albastı ve klonlarına karşı | Ocak yakma, diken yakma | Yağlı paçavrayla ateşle arıtma (İnan s. 68); Albastı ateşten korkar (İnan s. 170–171) |
+| **Aba Töz** | 5 sn gelen hasar %40 az, duruş kırılmaz | 40 | Kara Orman, ruhla erişilen ayı tözü | Ağır vuruşu karşılamak | Sallanan kütüğe dayanmak | Ayı tözü "aba tös" (İnan s. 45–46) |
+| **Kut Çekme** | Kutu koparılmış düşmandan can çeker (kut başına 40 can) | 25 | Balbal Beyi | Bitiriciye seçenek: öldürmek yerine iyileşmek | — | Kurbanın kutu yakalanıp ekmeğe katılır (İnan s. 104) [YORUM] |
+| **Yel Soluğu** | Önündeki düşmanı ve okları savurur | 30 | Yelbegen yenilince yankısından | Okçu ve sürüye | Bayterek'te rüzgâr düğümleri, Hollotuk | Tın rüzgâr demektir (İnan s. 176); Yelbegen |
+| **Böri Çağrısı** | Asena'nın gölgesi ileri atılıp ilk düşmanı yere serer | 50 | Bayterek, Yayuçı ad sorusundan sonra | Açık yaratma (yere serme) | — | Ana-hayvan ije-kil (İnan s. 81); Kök Türk böri bayrağı (Esin s. 89–91) |
+
+Yuva sayısı: 2 (Heybe'de değişir; dururken). Takı **Geyik Boynuzu Tokmak** ve zırh **Kam Elbisesi** bedeli düşürür. Yaşlı Kam (B.7) yuva sayısını 3'e çıkarabilir (kam bakşı toy ayini, İnan s. 76).
+
+### B.7 Gelecek içerik ve sürpriz yenilikler
+
+**Mini bosslar:** Oba — Balbal Beyi; Kurgan Yazısı — Siyah Tilki; Orman — Ulu Arçura; Mağara — Aşçıbaşı; Bayterek — Tuğrul; Tamu — Yutpa, Temir Kan. Hepsi yukarıda (B.1).
+
+**NPC'ler**
+| NPC | Nerede | Ne yapar | Kaynak |
+|---|---|---|---|
+| **Bezirgan** (tüccar) | Kurgan Yazısı, ıssız oba (KY-08); sonra Ak Yazı kervan konağı | Kut karşılığı sarf, ok, kapama, yay satar; sözleri tüccara güvensizliği ve kervan vergisini anar | Bezirgan kervanı (DK s. 38, 47; TKTG1 s. 375); arkış kervan ve vergi (TKTG1 s. 368) |
+| **Tarkan Usta** (demirci) | Mağara ağılı (MAG-01) | Silah geliştirme | B.5 |
+| **Yaşlı Kam** | Ak Yazı kök ağacı | Ruhların adlarını öğretir (yeni büyü yuvası), "ata" kam olur | İnan s. 76–78 |
+| **Umay Ana** | Kara Orman, gizli kutsal kayın | Bir kez kutsama: Tin kalıcı artar | Umay iki kayınla iner (İnan s. 35); ayısıt kutu yapar (İnan s. 37) |
+
+**Bulmacalar**
+- **Ruh + kol** (Oba gizli oda): beden kolu tutarken kapı açık; ruh düğümü çözmezse kapanır.
+- **Ocak yakma** (Oba, Tamu): alazlamayla ocakları sırayla yakıp karanlık geçidi aydınlatmak.
+- **Yayuçı'nın sorusu** (Bayterek 5. kat): doğru soy sözü (oyun boyunca yankılardan toplanan) seçilmezse geçit kapanır (İnan s. 106).
+- **Kartal sureti** (Bayterek yuvası): kara düğümlü yavrunun düğümü, çürük ağaçtan yapılmış surete taşınarak çözülür (İnan s. 119).
+
+**Sürpriz mekanikler (inançtan sisteme)**
+1. **Adak / saçı** (B.4): kansız kurban — taş, ok, kımız, bez (İnan s. 98, 100).
+2. **Ağaca bez bağlamak:** Her dinlenişte ağaca bir bez daha bağlanır; çok bezli ağaç görsel olarak eskir (Ögel M2 s. 472). Küçük, görsel.
+3. **Ocak sönmesin:** Yanmış obadaki ocaklar beslenmezse azgın iyeye döner (B.1).
+4. **Erlik'e borç:** Tamu'da her geçit bir bedel ister (can, Tin ya da Kut); ödenmeyen borç bir gölge olarak alp'i izler (İnan s. 39–40).
+5. **Kutu uçmak:** Korkutulan düşman kaçar (davul büyüsünün ikinci etkisi; İnan s. 177).
+6. **At sahibini diriltir:** Boz At bulunduktan sonra bir kez, ölüm yerine kazığında dirilme (Ögel M1 s. 545; M2 s. 586–587).
+7. **Kara Kuş'a kendi etini vermek:** Kara Kuş'un uçuşunda Tin biter, alp canından verir (Ögel M1 s. 546–547).
+
+**Bayterek'in Dalları ve Tamu (taslak)**
+- *Bayterek:* giriş `yazi_bayterek` (Ak Yazı kök kapısı). Kutsal ağaçlar: gövde dibi, 5. kat. Düşmanlar Kuzgun, Kara Kız, Hollotuk; mini boss Tuğrul; boss Kara Kuş (yuvada kara düğümlü iki yavru; ruh düğümü çözünce ana iner; faz 2 fırtına; sonunda alp'i Yer Ucu'na taşır). Eşyalar: Kam Elbisesi, Altı Kanatlı Gürz, Kartal Tüyü, Yada Taşı, Böri Çağrısı.
+- *Tamu:* giriş Yer Ucu'nun uçurumu, ata mağarası. Kutsal ağaç yok, yerine "ocak" (Erlik'in sönmez ateşi; İnan s. 17). Düşmanlar Yek, Örs Kurbağası, Kordoy, Aldaçı; mini boss Yutpa, Temir Kan; boss Erlik Han (alacaklı). Kısayol `tamu_oba`.
+
+### B.8 Öncelik sırası
+
+Önce oyuna en çok değer katan ve mevcut sistemlerle en kolay kurulanlar. Büyüklük: K (küçük), O (orta), B (büyük).
+
+| Sıra | İş | Büyüklük | Neden önce |
+|---|---|---|---|
+| 1 | Ak Yazı yaya yolu (hendekte basamak) | K | Atı bulmamış oyuncu doğuya geçemiyor |
+| 2 | Adak nesnesi (`Offering`) | K | Bozkır ilgi noktalarının ve saçının temeli |
+| 3 | Kurgan Yazısı arazisi ve ilgi noktaları | O | Kullanıcının belirttiği en büyük sorun |
+| 4 | Ak Yazı arazisi, ilgi noktaları, sapak kurganı | O | Aynı |
+| 5 | Sarf eşyaları (kullanım + 5 sarf + ganimet) | O | Heybe hazır, dövüşe çeşit katar |
+| 6 | Yeni takılar (Bakır Ayna, Dokuz Düğümlü Börk, Kızıl Şerit) | K | Ucuz, ruh oynanışını çeşitlendirir |
+| 7 | Kam yetenekleri sistemi + Davul | O | Tin statının "ileride" kısmı |
+| 8 | Alazlama, Aba Töz, Kut Çekme, Yel Soluğu | O | Sistem üstüne veri |
+| 9 | Geyik Boynuzu Tokmak | K | Büyülerle anlamlı |
+| 10 | Kırılan duvar + Oba gizli odası (OBA-18) | O | Boş taş kütlesi, sapak ödülü |
+| 11 | Balbal Beyi (mini boss) | O | Gizli odanın ödülü |
+| 12 | Üzüt | O | Bölgeye özgü aile, ruh-beden ikilemi |
+| 13 | Azgın Ocak İyesi + ocağa saçı | O | OBA-03 zayıflığı |
+| 14 | Düşman karışımının bölgeselleşmesi (Orman, Mağara) | K | Var olanla yapılır |
+| 15 | Ulu Arçura, Aşçıbaşı | O | Mini boss her bölgede |
+| 16 | Bezirgan (tüccar) | O | Sarfların kaynağı |
+| 17 | Kol nesnesi ve ruh + kol bulmacası | K | Etkileşim çeşidi |
+| 18 | Siyah Tilki | B | Bozkırda atlı içerik |
+| 19 | Demirci ve geliştirme | B | Build derinliği |
+| 20 | Çomak, Yay | B | Sprite maliyeti |
+| 21 | Bayterek'in Dalları (iskelet → düşmanlar → Tuğrul → Kara Kuş) | B | Hikâye |
+| 22 | Yer Ucu ve Tamu | B | Hikâye |

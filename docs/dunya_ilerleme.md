@@ -4,21 +4,46 @@
 
 ## Aşamalar
 
-- [ ] 1. arastirma → `docs/arastirma_dunya.md` (web) ve kitap notları
+- [x] 1. arastirma → `docs/arastirma_dunya.md` (web) ve kitap notları
   - [x] Web araştırması (`docs/arastirma_dunya.md`)
   - [x] Ögel, Türk Mitolojisi I–II (yaratıklar, Bayterek, Tamu, demircilik)
   - [x] İnan ve Esin (kam araçları, ayinler, gök ve yeraltı yolculuğu)
   - [x] Ögel, Kültür Tarihine Giriş ve Dede Korkut (silah, zırh, yemek, tüccar)
   - Kitap notları: `docs/kaynak_notlari/` (ogel_mitoloji, inan_esin, ogel_kultur)
-- [ ] 2. dokum → `docs/dunya_plani.md` (mevcut dünya)
-- [ ] 3. tasarim → `docs/dunya_plani.md` (öneriler, öncelik sırası)
+- [x] 2. dokum → `docs/dunya_plani.md` (mevcut dünya, Bölüm A)
+- [x] 3. tasarim → `docs/dunya_plani.md` Bölüm B (öneriler, B.8 öncelik sırası)
 - [ ] 4. uygula → aşağıdaki DT maddeleri
 
 ## Uygulama maddeleri
 
-(Tasarım bitince doldurulur.)
+Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler → commit `[DT-xx] ...`.
+
+- [ ] DT-01 Ak Yazı: hendeğe yaya basamağı, yaya yolunu test et
+- [ ] DT-02 Adak nesnesi (`Offering`): taş yığını, heykele ok, ocağa saçı, ağaca bez; kayıt bayrağı, ödül (Tin / bound.open); test
+- [ ] DT-03 Kurgan Yazısı arazisi: sırtlar, hendekler, yükseltiler; ilgi noktaları ve adaklar; paint_level; testler
+- [ ] DT-04 Ak Yazı arazisi: sırtlar, dere yatağı, kök basamakları, ilgi noktaları; sapak kurganı
+- [ ] DT-05 Sarf eşyaları: GoodsData kullanımı (Heybe Enter), etkiler (Kurut, Kak Et, Ardıç Tütsüsü, Dağ Çiçeği Merhemi, Keçe Külü), simgeler, ganimet, dünyaya yerleşim, test
+- [ ] DT-06 Yeni takılar: Bakır Ayna, Dokuz Düğümlü Börk, Kızıl Şerit; simgeler, yerleşim, test
+- [ ] DT-07 Kam yetenekleri sistemi: SpellData, iki yuva, C/RT ve V/sol ok, Heybe Kam sekmesi, Tin bedeli, Davul büyüsü, kayıt, test
+- [ ] DT-08 Büyüler: Alazlama, Aba Töz, Kut Çekme, Yel Soluğu; yerleşim, test
+- [ ] DT-09 Geyik Boynuzu Tokmak takısı
+- [ ] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (iskelet)
+- [ ] DT-11 Balbal Beyi mini boss ve OBA-18 ödülleri (Kızıl Şerit taşınırsa, Balbal Taşı Parçası)
+- [ ] DT-12 Üzüt düşmanı (sprite, ses, davranış, yerleşim, test)
+- [ ] DT-13 Azgın Ocak İyesi ve ocağa saçı
+- [ ] DT-14 Düşman karışımının bölgeselleşmesi (Orman, Mağara)
+- [ ] DT-15 Ulu Arçura ve Aşçıbaşı mini bossları
+- [ ] DT-16 Bezirgan (tüccar NPC, alış menüsü)
+- [ ] DT-17 Kol nesnesi ve ruh + kol bulmacası
+- [ ] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası)
+- [ ] DT-19 Demirci Tarkan Usta ve silah geliştirme
+- [ ] DT-20 Çomak ve Yay
+- [ ] DT-21 Bayterek'in Dalları: harita iskeleti ve geçiş → düşmanlar → çevre → Tuğrul → Kara Kuş
+- [ ] DT-22 Yer Ucu ve Tamu
 
 ## Kararlar
+
+- **Harita aracı:** Haritalar `tools/environment/level_map.gd` ile ASCII dökülür ve bir düzenleme dosyasıyla değiştirilir (editörsüz, tekrarlanabilir). Düzenleme dosyaları `tools/environment/edits/` altında saklanır.
 
 - **Commit'lerde Claude ortak yazar satırı yok:** Kullanıcının kalıcı isteği (commitler yalnızca kendi adıyla).
 - **Kitap metinleri:** Önceki oturumda çıkarılan düz metinler (`pdftotext` ve OCR) kullanıldı; sayfa numarası olarak basılı sayfa verilir, bulunamazsa `pdfN` yazılır. Metin dosyasında basılı sayfa: İnan = form-feed sayısı − 5, Ögel M1 = pdf − 13, M2 = pdf − 17, Esin Kozmoloji = form-feed sayısı, Esin İkon = form-feed − 1 (sayfa başlıklarıyla denetlendi).
