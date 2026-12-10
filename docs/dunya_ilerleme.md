@@ -18,7 +18,7 @@
 
 Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler → commit `[DT-xx] ...`.
 
-- [ ] DT-01 Ak Yazı: hendeğe yaya basamağı, yaya yolunu test et
+- [x] DT-01 Ak Yazı: hendeğe yaya basamağı, yaya yolunu test et
 - [ ] DT-02 Adak nesnesi (`Offering`): taş yığını, heykele ok, ocağa saçı, ağaca bez; kayıt bayrağı, ödül (Tin / bound.open); test
 - [ ] DT-03 Kurgan Yazısı arazisi: sırtlar, hendekler, yükseltiler; ilgi noktaları ve adaklar; paint_level; testler
 - [ ] DT-04 Ak Yazı arazisi: sırtlar, dere yatağı, kök basamakları, ilgi noktaları; sapak kurganı

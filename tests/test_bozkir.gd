@@ -297,6 +297,7 @@ func _test_story() -> void:
 	_check("kırık tamga alınıyor", _game.has_flag("esya:kirik_tamga"))
 	var ditch: Vector2i = _level.tiles.local_to_map(Vector2(1840, 336))
 	_check("sırtın önünde hendek var", _level.tiles.get_cell_source_id(ditch) == -1)
+	_check("hendekten yaya çıkılıyor (hiçbir yükselti 3 karoyu geçmiyor)", _max_rise(_level.tiles, 6, 375) <= 3)
 	_check("kök kapısı Bayterek'in dibinde", _level.has_node("RootGate") and _level.has_node("RootGateLore"))
 	await _close()
 
@@ -338,3 +339,20 @@ func _frames(count: int) -> void:
 func _check(label: String, passed: bool) -> void:
 	print("%s  %s" % ["OK  " if passed else "HATA", label])
 	_failures += int(not passed)
+
+
+## Yüzeyin x0–x1 arasında soldan sağa yürürken karşılaşılan en büyük yükselti, karo.
+func _max_rise(tiles: TileMapLayer, x0: int, x1: int) -> int:
+	var rect := tiles.get_used_rect()
+	var worst := 0
+	var previous := -1
+	for x in range(x0, x1 + 1):
+		var top := -1
+		for y in range(rect.position.y, rect.end.y):
+			if tiles.get_cell_source_id(Vector2i(x, y)) != -1:
+				top = y
+				break
+		if top != -1 and previous != -1:
+			worst = maxi(worst, previous - top)
+		previous = top
+	return worst
