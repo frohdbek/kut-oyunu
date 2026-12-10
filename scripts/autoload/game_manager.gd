@@ -9,6 +9,7 @@ const TIN_RELIC := "tin:" ## Alınan ata tılsımlarının kayıt öneki
 const WEAPON := "weapon:" ## Bulunan silahların kayıt öneki
 const ARMOR := "armor:" ## Bulunan zırhların kayıt öneki
 const TALISMAN := "taki:" ## Bulunan takıların kayıt öneki
+const POST := "kazik:" ## Bağlanan at kazıklarının kayıt öneki
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
 const ENDURANCE := &"endurance" ## Dayanıklılık
@@ -34,6 +35,8 @@ var flags: Dictionary[String, bool] = {}
 var travel_exit := ""
 var travel_health := 0.0
 var travel_flasks := 0
+var travel_post := "" ## Kazıklar arası yolculukta varılacak kazık
+var travel_mounted := false ## Oyuncu bölge geçişine atlı girdi
 
 
 func new_game() -> void:
@@ -84,10 +87,18 @@ func current_level() -> String:
 	return checkpoint_level if ResourceLoader.exists(checkpoint_level) else START_LEVEL
 
 
-func start_travel(exit_id: String, health: float, flasks: int) -> void:
+func start_travel(exit_id: String, health: float, flasks: int, mounted := false) -> void:
 	travel_exit = exit_id
 	travel_health = health
 	travel_flasks = flasks
+	travel_mounted = mounted
+
+
+## Kazıktan kazığa yolculuk: can ve kımız geldiği gibi kalır, alp hedef kazıkta atının yanında belirir.
+## Kazıklar arası yolculuk atla yapılır: alp varılan kazığın yanında atının üstünde belirir.
+func start_post_travel(post_id: String, health: float, flasks: int) -> void:
+	start_travel("", health, flasks, true)
+	travel_post = post_id
 
 
 func set_flag(flag: String) -> void:
@@ -123,6 +134,8 @@ func to_dict() -> Dictionary:
 func from_dict(data: Dictionary) -> void:
 	kut = int(data.get("kut", 0))
 	travel_exit = ""
+	travel_post = ""
+	travel_mounted = false
 	var saved_levels: Dictionary = data.get("levels", {})
 	for attribute in ATTRIBUTES:
 		levels[attribute] = int(saved_levels.get(String(attribute), 0))

@@ -4,11 +4,12 @@
 [ext_resource type="Theme" path="res://assets/ui_theme.tres" id="2"]
 [ext_resource type="Resource" path="res://data/items/kimiz.tres" id="kimiz"]
 [ext_resource type="Resource" path="res://data/items/ata_tilsimi.tres" id="relic"]
+[ext_resource type="Resource" path="res://data/items/kirik_tamga.tres" id="tamga"]
 
 [node name="Heybe" type="CanvasLayer"]
 layer = 15
 script = ExtResource("1")
-goods = Array[Resource]([ExtResource("kimiz"), ExtResource("relic")])
+goods = Array[Resource]([ExtResource("kimiz"), ExtResource("relic"), ExtResource("tamga")])
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15

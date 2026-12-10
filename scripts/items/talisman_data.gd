@@ -7,6 +7,7 @@ extends ItemData
 @export var critical_bonus := 0.0 ## Kritik ve bitirici vuruş çarpanına eklenir
 @export var kill_tin := 0.0 ## Düşman öldürünce dolan Tin
 @export var seals_spirit := false ## Ruh bedenden çıkamaz
+@export var ride_guard := 0 ## Atlıyken kaç vuruşta düşülmez; dinlenince dolar
 
 
 func save_flag() -> String:

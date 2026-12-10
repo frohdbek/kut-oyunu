@@ -1,0 +1,25 @@
+class_name GoodsPickup
+extends Pickup
+## Yerde parıldayan eşya (GoodsData): alınınca heybenin Eşyalar sekmesinde görünür. Hikâyeyi açıklaması anlatır.
+
+@export var goods: GoodsData
+@export var hover_height := 12.0
+
+var _time := 0.0
+
+@onready var visual: Node2D = $Visual
+
+
+func _ready() -> void:
+	super()
+	if not is_queued_for_deletion():
+		$Visual/Icon.texture = goods.icon
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	visual.position.y = roundf(-hover_height + sin(_time * 2.2) * 2.0)
+
+
+func flag() -> String:
+	return goods.save_flag()

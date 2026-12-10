@@ -3,6 +3,7 @@ extends Resource
 ## Bir yerin havası. Alan adları gölgelendiricilerdeki uniform adlarıdır; yüzeyden yeraltına hepsi birlikte geçer.
 
 @export var wind_strength := 1.0
+@export var wind_wave := 0.0 ## Otların üstünden yürüyen geniş dalga; bozkırda açılır
 @export var rim_strength := 0.3 ## Karakterlerin kenarına düşen ay ışığı
 
 @export_group("Uzaklık")

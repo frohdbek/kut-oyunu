@@ -359,6 +359,44 @@ Tasarım `CLAUDE.md` §2'de. Burada yalnızca dayanaklar var.
 **Kazancı (ek not)**
 - Altay kurbanında eti pişiren iki uzmana "kazancı" denir. Kazana onlardan başkası yaklaşamaz (İnan, s. 105). Tepegöz'ün aşçısının adına ikinci bir dayanak.
 
+## 3. Bozkır geçitleri (Aralık 2026, ihtişam aşama 2)
+
+**Yazı (ova)**
+- **Kaynak:** Bir alkışta Tanrı "ovaları (yazıyı), dağları, denizi" yaratır (Ögel M2, s. 427). Dizinde "Şandung Yazısı (ovası)" geçer.
+- **Oyunda:** Geçitlerin adı: Kurgan Yazısı, Ak Yazı. Adların kendisi [UYDURMA].
+
+**Kuş Yolu**
+- **Kaynak:** Samanyolu'na "Kuş yolu" denir; göçmen kuşlar onu izler. Kazan Türklerinde "yaban kazlarının yolu"dur (Ögel M2, s. 219–220).
+- **Oyunda:** Kurgan Yazısı'nın göğünü Kuş Yolu keser, yaban kazları onun boyunca Bayterek'e doğru uçar. Asena bunu söyler. Kazların ağaca gitmesi [YORUM].
+
+**Ufuktaki Bayterek**
+- **Oyunda:** Ağaç bozkırın her yerinden görünür, doğuya gidildikçe büyür. Dünyanın ortasındaki ağaç fikri §1'deki kaynaklara dayanır; ufukta görünmesi ve büyümesi [UYDURMA].
+
+**Yılkı**
+- **Kaynak:** "Yılkı" at sürüsüdür; "yılkı yallı kök börü", at yeleli gök kurt demektir (Ögel M2, s. 114).
+- **Oyunda:** Bozkırda başıboş otlayan at sürüleri. Yayadan kaçar, dörtnalda geçenle koşar [YORUM].
+
+**Hanın zafer yazıtı ve kurbanın başı**
+- **Kaynak:**
+  - Altay kurbanında Ülgen'e sunulan kurbanın başı doğuya, Erlik'e sunulanınki batıya çevrilir (İnan, s. 105).
+  - Mezara ölenin öldürdüğü kişi sayısınca taş dikilir (Esin, s. 167).
+- **Oyunda:** Kurgan Yazısı'nda balbal dizisinin başında bir yazıt: han düşmanlarını balbal dizdiğini ve "kurbanının başını batıya çevirdiğini" yazar, kurbanın adı kazınmıştır. Oyuncu kurbanın Erlik'e verildiğini buradan sezer. Yazıtın metni [UYDURMA], yönün anlamı kaynaktan.
+
+**Kesik kutlu kayın**
+- **Kaynak:** Kam ayininde kayın ağaçlarına şerit bağlanır (İnan, s. 54).
+- **Oyunda:** Oba'nın yüzeyinde bezleri solmuş kesik bir kayın ve yankısı: "Bu kayına bez bağlardık. Kim kesti, kime verdi?" Kesilmesi §2'deki gibi [UYDURMA].
+
+**Kırık tamga**
+- **Kaynak:** Tamga eski Türklerde mühürdür; hayvan, eşya ve silah damgalanır (Ögel TKTG 2, s. 43).
+- **Oyunda:** Ak Yazı'daki ıssız obanın ocağında kalan boy damgası. Hanın adağından sonra göçenlerin o boydan sayılmak istemediği [YORUM].
+
+**Yele Bağı**
+- **Kaynak:** Bez bulunamazsa ağaca at yelesinden kıl bağlanır (Ögel M2, s. 472).
+- **Oyunda:** Gizli kurganda atıyla gömülmüş birinin başucundaki yele tutamı. Atlıyken ilk vuruşta düşürmez [YORUM]. Sagaylarda ölü atının eğer takımıyla gömülür; at öldürme âdeti unutulmaktadır (İnan, s. 186).
+
+**Kök kapısı**
+- **Oyunda:** Ak Yazı'nın doğu ucunda, Bayterek'in dibinde kökle sarılmış, bezli bir taş kapı. Bölge 4'e açılacak. [UYDURMA]
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).

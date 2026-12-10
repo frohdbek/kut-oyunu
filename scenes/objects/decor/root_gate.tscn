@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/root_gate_lit.tres" id="image"]
+
+[node name="RootGate" type="Node2D"]
+z_index = -2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("image")
+centered = false
+offset = Vector2(-64, -109)

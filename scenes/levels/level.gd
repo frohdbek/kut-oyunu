@@ -6,6 +6,9 @@ const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 const ATMOSPHERE := preload("res://scenes/levels/atmosphere/atmosphere.tscn")
 const HEYBE := preload("res://scenes/ui/heybe.tscn")
 const ITEM_DROP := preload("res://scenes/objects/item_drop.tscn")
+const TRAVEL_MENU := preload("res://scenes/ui/travel_menu.tscn")
+const AWAKE_REACH := 480.0 ## Bu kadar yakında uyanık düşman varsa kazıktan yola çıkılmaz, px
+const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığa bağlanır
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
@@ -40,6 +43,7 @@ var _kut_pile: KutPile
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var spawn_point: Marker2D = $SpawnPoint
 var heybe: Heybe
+var travel_menu: TravelMenu
 var drop_rng := RandomNumberGenerator.new() ## Düşmanların eşya düşürmesi
 
 
@@ -61,6 +65,11 @@ func _ready() -> void:
 	heybe = HEYBE.instantiate()
 	add_child(heybe)
 	heybe.bind(player)
+	travel_menu = TRAVEL_MENU.instantiate()
+	add_child(travel_menu)
+	travel_menu.chosen.connect(travel_to)
+	for post: HitchingPost in get_tree().get_nodes_in_group(&"hitching_posts"):
+		post.travel_requested.connect(_on_travel_requested)
 	player.died.connect(_on_player_died)
 	player.spirit_refused.connect(_on_spirit_refused)
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
@@ -106,14 +115,73 @@ func restart() -> void:
 
 ## Başka bölgeden gelen oyuncuyu geçide koyar; canı ve kımızı geldiği gibi kalır.
 func _arrive() -> void:
+	var arrival := Vector2.INF
 	for exit: LevelExit in get_tree().get_nodes_in_group(&"level_exits"):
-		if exit.exit_id != GameManager.travel_exit:
-			continue
+		if not GameManager.travel_exit.is_empty() and exit.exit_id == GameManager.travel_exit:
+			arrival = exit.global_position + exit.arrival_offset
+	for post: HitchingPost in get_tree().get_nodes_in_group(&"hitching_posts"):
+		if not GameManager.travel_post.is_empty() and post.post_id == GameManager.travel_post:
+			arrival = post.global_position + post.arrival_offset
+	if arrival != Vector2.INF:
 		_has_travelled = true
-		player.respawn(exit.global_position + exit.arrival_offset)
+		player.respawn(arrival)
 		player.health.take_damage(player.health.max_health - GameManager.travel_health)
 		player.flask.set_charges(GameManager.travel_flasks)
+		if GameManager.travel_mounted:
+			_mount_on_arrival()
 	GameManager.travel_exit = ""
+	GameManager.travel_post = ""
+	GameManager.travel_mounted = false
+
+
+## Bozkır çıkışına atlı giren alp öbür bölgede de atlı başlar; at o bölgenin kazığından gelir.
+func _mount_on_arrival() -> void:
+	for horse: Horse in get_tree().get_nodes_in_group(&"horses"):
+		if horse.is_free() and horse.zone != null and horse.zone.contains(player.global_position):
+			horse.global_position = player.global_position
+			var post := _nearest_post(player.global_position)
+			if post != null:
+				horse.home = post.global_position + Vector2(-32, 0)
+			player.mount_horse(horse, true)
+			return
+
+
+## At, varılan yere en yakın kazığa bağlanır; inince oraya döner.
+func _nearest_post(at: Vector2) -> HitchingPost:
+	var nearest: HitchingPost = null
+	for post: HitchingPost in get_tree().get_nodes_in_group(&"hitching_posts"):
+		if post.global_position.distance_to(at) < POST_REACH and (nearest == null or post.global_position.distance_to(at) < nearest.global_position.distance_to(at)):
+			nearest = post
+	return nearest
+
+
+## Kazıktan yol menüsü: yakında uyanık düşman varsa açılmaz.
+func _on_travel_requested(post: HitchingPost) -> void:
+	if _enemy_awake_near(post.global_position):
+		hud.show_subtitle("Peşinde düşman varken yola çıkılmaz.")
+		AudioManager.play(&"ui_move")
+		return
+	travel_menu.open(post)
+
+
+func _enemy_awake_near(at: Vector2) -> bool:
+	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		if enemy.is_dead() or not enemy.visible or enemy.state_machine.current.name == &"Idle":
+			continue
+		if enemy.global_position.distance_to(at) < AWAKE_REACH:
+			return true
+	return false
+
+
+## Seçilen kazığa gider: kayıt alınır, ekran kararır, alp kazıkta atının yanında belirir.
+func travel_to(post_id: String) -> void:
+	var level := HitchingPost.post_level(post_id)
+	if level.is_empty() or ScreenFade.is_busy:
+		return
+	GameManager.start_post_travel(post_id, player.health.current, player.flask.charges)
+	SaveManager.save_game()
+	get_tree().paused = true
+	ScreenFade.change_scene(level)
 
 
 func rest(tree: SacredTree) -> void:
@@ -139,6 +207,7 @@ func _set_deep(deep: bool) -> void:
 	player.set_ambient(deep_ambient if deep else ambient, light_fade)
 	atmosphere.set_deep(deep, light_fade)
 	get_tree().call_group(&"foregrounds", &"show_depth", deep)
+	get_tree().call_group(&"landmarks", &"show_depth", deep)
 	AudioManager.play_ambience(deep_ambience if deep else ambience)
 	AudioManager.set_echo(deep)
 	player.step_sound = &"step_stone" if deep else &"step_earth"

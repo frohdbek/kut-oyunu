@@ -54,6 +54,7 @@ var _air_attack_used := false
 var _fall_speed := 0.0 ## Son havada kalışın düşme hızı; inişin ağırlığı
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
+var _ride_guard_used := 0 ## Son dinlenmeden beri atlıyken düşmeden savuşturulan vuruşlar
 var _parry_left := 0.0
 var _parry_cooldown_left := 0.0
 var _roll_armed := false
@@ -393,10 +394,12 @@ func start_roll_cooldown() -> void:
 
 
 ## Ata biner: at alp'i izler, alp "Ride" durumunda eyerde oturur.
-func mount_horse(new_horse: Horse) -> void:
-	if not can_interact() or horse != null:
+func mount_horse(new_horse: Horse, arriving := false) -> void:
+	if horse != null or (not arriving and not can_interact()):
 		return
 	horse = new_horse
+	if arriving: # Bölge geçişi: at alp'in altına gelir
+		horse.global_position = global_position
 	global_position.x = horse.global_position.x
 	velocity = Vector2.ZERO
 	_buffers.erase(&"interact")
@@ -426,6 +429,24 @@ func _fall_from_horse(hit: HitInfo) -> Hurtbox.Result:
 	return Hurtbox.Result.HIT
 
 
+## Yele Bağı: atlıyken kaç vuruşta daha düşülmez. Dinlenince dolar.
+func ride_guard_left() -> int:
+	return maxi(int(talisman_total(&"ride_guard")) - _ride_guard_used, 0)
+
+
+## Yele Bağı tutar: alp yaralanır ve sendeler ama eyerde kalır.
+func _brace_on_horse(hit: HitInfo) -> Hurtbox.Result:
+	health.take_damage(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
+	if is_dead():
+		return _fall_from_horse(hit)
+	_ride_guard_used += 1
+	visual.take_hit(hit)
+	AudioManager.play_at(&"hurt", global_position)
+	velocity.x *= 0.4
+	_hurt_protection_left = stats.hurt_protection
+	return Hurtbox.Result.HIT
+
+
 func can_interact() -> bool:
 	return is_on_floor() and state_machine.current.name in [&"Idle", &"Run"]
 
@@ -446,6 +467,7 @@ func restore() -> void:
 	stamina.reset()
 	flask.refill()
 	refresh_tin()
+	_ride_guard_used = 0
 
 
 func respawn(at: Vector2) -> void:
@@ -475,7 +497,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
 	if horse != null:
-		return _fall_from_horse(hit)
+		return _brace_on_horse(hit) if ride_guard_left() > 0 else _fall_from_horse(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"
 	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body))
 	if is_empty_body:

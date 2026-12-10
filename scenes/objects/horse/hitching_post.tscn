@@ -1,7 +1,50 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/hitching_post_lit.tres" id="1"]
+[ext_resource type="Script" path="res://scenes/objects/horse/hitching_post.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="interact"]
+
+[sub_resource type="RectangleShape2D" id="touch"]
+size = Vector2(40, 48)
+
+[sub_resource type="RectangleShape2D" id="road"]
+size = Vector2(22, 40)
 
 [node name="HitchingPost" type="Sprite2D"]
 texture = ExtResource("1")
 offset = Vector2(0, -22)
+script = ExtResource("2")
+
+[node name="Touch" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Touch"]
+position = Vector2(0, -24)
+shape = SubResource("touch")
+
+[node name="Road" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("interact")
+enabled = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Road"]
+position = Vector2(10, -20)
+shape = SubResource("road")
+
+[node name="Prompt" type="Label" parent="Road"]
+visible = false
+z_index = 10
+offset_left = -50.0
+offset_top = -64.0
+offset_right = 70.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "E: Yola çık"
+horizontal_alignment = 1

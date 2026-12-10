@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/talisman_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/yele_bagi.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+ride_guard = 1
+id = "yele_bagi"
+display_name = "Yele Bağı"
+description = "Ak boz bir atın yelesinden örülmüş, kızıl bezle düğümlenmiş kıl. Bez bulamayan yolcu, kutlu ağaca atının kılını bağlardı. Bu bağı ağaçtan değil, bir kurganın dibinden aldın.\n\nAtlıyken ilk vuruşta attan düşmezsin, yalnızca sendelersin. Dinlenince yeniden tutar."
+icon = ExtResource("icon")

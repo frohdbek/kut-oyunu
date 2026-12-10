@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/lore_spot.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="interact"]
+
+[sub_resource type="RectangleShape2D" id="near"]
+size = Vector2(40, 40)
+
+[node name="LoreSpot" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Look" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Look"]
+position = Vector2(0, -20)
+shape = SubResource("near")
+
+[node name="Prompt" type="Label" parent="Look"]
+visible = false
+z_index = 10
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 60.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "E: Bak"
+horizontal_alignment = 1

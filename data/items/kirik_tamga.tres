@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kirik_tamga.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "esya:kirik_tamga"
+id = "kirik_tamga"
+display_name = "Kırık tamga"
+description = "Boyun damgası, sapı kırık bir demir. Sürüye, kapıya, taşa vurulurdu: bu bizimdir diye.\n\nIssız obanın ocağında bulundu. Buradakiler hanın adağından sonra göçmüş, damgayı bırakmışlar. O boydan sayılmak istememişler."
+icon = ExtResource("icon")

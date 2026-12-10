@@ -92,6 +92,7 @@ func _apply() -> void:
 	RenderingServer.global_shader_parameter_set(&"rim_color", rim_color)
 	RenderingServer.global_shader_parameter_set(&"rim_strength", rim_strength)
 	RenderingServer.global_shader_parameter_set(&"wind_strength", wind_strength)
+	RenderingServer.global_shader_parameter_set(&"wind_wave", lerpf(surface.wind_wave, target.wind_wave, depth))
 
 
 func _set_uniform(veil: ColorRect, uniform_name: StringName, value: Variant) -> void:

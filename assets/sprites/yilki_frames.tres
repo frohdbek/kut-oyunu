@@ -1,0 +1,157 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/yilki.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/yilki_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 0, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Graze_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Graze_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Graze_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Graze_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 80, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_4"]
+atlas = SubResource("lit")
+region = Rect2(384, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_5"]
+atlas = SubResource("lit")
+region = Rect2(480, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_6"]
+atlas = SubResource("lit")
+region = Rect2(576, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Gallop_7"]
+atlas = SubResource("lit")
+region = Rect2(672, 160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Jump_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 240, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Jump_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 240, 96, 80)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Graze_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Graze_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Graze_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Graze_3")
+}],
+"loop": true,
+"name": &"Graze",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Gallop_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_7")
+}],
+"loop": true,
+"name": &"Gallop",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Jump_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jump_1")
+}],
+"loop": false,
+"name": &"Jump",
+"speed": 8.0
+}]

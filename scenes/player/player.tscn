@@ -36,6 +36,7 @@
 [ext_resource type="Resource" path="res://data/talismans/peri_yuzugu.tres" id="peri_yuzugu"]
 [ext_resource type="Resource" path="res://data/talismans/kutas.tres" id="kutas"]
 [ext_resource type="Resource" path="res://data/talismans/muska.tres" id="muska"]
+[ext_resource type="Resource" path="res://data/talismans/yele_bagi.tres" id="yele_bagi"]
 [ext_resource type="Script" path="res://scenes/player/states/player_block.gd" id="block"]
 [ext_resource type="Script" path="res://scenes/player/states/player_heal.gd" id="heal"]
 [ext_resource type="Script" path="res://scripts/components/flask_component.gd" id="flask"]
@@ -72,7 +73,7 @@ stats = ExtResource("2")
 weapon = ExtResource("sword")
 weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe"), ExtResource("spear")])
 armors = Array[ExtResource("armor_data")]([ExtResource("kaftan"), ExtResource("kuyak"), ExtResource("abasi"), ExtResource("golge_zirhi")])
-talismans = Array[ExtResource("talisman_data")]([ExtResource("peri_yuzugu"), ExtResource("kutas"), ExtResource("muska")])
+talismans = Array[ExtResource("talisman_data")]([ExtResource("peri_yuzugu"), ExtResource("kutas"), ExtResource("muska"), ExtResource("yele_bagi")])
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1

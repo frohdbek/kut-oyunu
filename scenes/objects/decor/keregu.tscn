@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/keregu_frames.tres" id="frames"]
+
+[node name="Keregu" type="Node2D"]
+z_index = -2
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-48, -53)
+script = ExtResource("prop")

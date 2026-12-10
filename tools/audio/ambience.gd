@@ -2,7 +2,7 @@ extends RefCounted
 ## Döngülü ortam sesleri. Sessizliğe yakın: rüzgâr, ateş, uzak sesler.
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0}
+const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0, yazi_gece = -20.0, yazi_sabah = -20.0}
 
 
 func build(id: String) -> Synth:
@@ -98,3 +98,31 @@ func _wind(s: Synth, center: float, swing: float, q: float, level: float) -> voi
 		if i >= 0:
 			layer[i] = v * k * level * (0.25 + gust)
 	s.mix(layer, 0.0)
+
+
+## Kurgan Yazısı, yıldızlı gece: uzun soluklu açık rüzgâr, otların hışırtısı, seyrek cırcır, uzakta kişneyen yılkı.
+func yazi_gece() -> Synth:
+	var s := Synth.new(36.0, true, 21)
+	_wind(s, 220.0, 170.0, 0.8, 1.0)
+	_wind(s, 1400.0, 700.0, 3.0, 0.3)
+	for at: float in [2.2, 2.9, 11.4, 12.0, 22.8, 23.5, 31.0]:
+		for i in 4:
+			s.tone(at + i * 0.06, 0.035, 4300.0, 4250.0, 0.01, 0.008, 0.02)
+	# Uzak kişneme: titreşen, inen ses
+	s.voice(17.0, 1.4, [700.0, 900.0, 820.0, 600.0, 420.0], [[[900.0, 1500.0, 2600.0], 6.0, 1.0]], 0.03, 0.2, 0.6, 0.02, 0.3)
+	s.reverb(0.6, 3.0)
+	return s
+
+
+## Ak Yazı, sabah: ılık esinti, tarla kuşlarının cıvıltısı, sisin içinde uzak bir turna sesi.
+func yazi_sabah() -> Synth:
+	var s := Synth.new(34.0, true, 22)
+	_wind(s, 300.0, 160.0, 0.9, 0.85)
+	for at: float in [1.5, 6.8, 7.3, 15.9, 21.2, 27.6, 28.0]:
+		for i in s.rng.randi_range(3, 6):
+			var pitch := s.rng.randf_range(3200.0, 5200.0)
+			s.tone(at + i * 0.09, 0.06, pitch, pitch * 1.25, 0.014, 0.004, 0.04)
+	for at: float in [10.5, 11.1]:
+		s.voice(at, 0.45, [520.0, 600.0, 560.0], [[[700.0, 1300.0], 5.0, 1.0]], 0.035, 0.05, 0.15, 0.01, 0.1)
+	s.reverb(0.7, 3.2)
+	return s

@@ -24,6 +24,8 @@ var _icons := {
 	golge_zirhi = _golge_zirhi,
 	kutas = _kutas,
 	muska = _muska,
+	yele_bagi = _yele_bagi,
+	kirik_tamga = _kirik_tamga,
 }
 
 
@@ -186,3 +188,35 @@ func _muska(canvas: Canvas) -> void:
 	for mark: Array in [[Vector2(-3, 2), Vector2(-3, 7)], [Vector2(-3, 4), Vector2(-1, 2)], [Vector2(1, 2), Vector2(1, 7)],
 			[Vector2(1, 4), Vector2(3, 6)], [Vector2(4, 2), Vector2(4, 5)]]:
 		canvas.line(mark[0], mark[1], Palette.BONE[2], true)
+
+
+## Yele Bağı: örülmüş at kılı, ortasında kızıl bez düğümü; iki ucu serbest sarkar.
+func _yele_bagi(canvas: Canvas) -> void:
+	for strand in 3:
+		var shift := (strand - 1) * 1.6
+		for i in 7:
+			var t := i / 6.0
+			var from := Vector2(-8 + t * 16, -6 + sin(t * PI) * 5 + shift)
+			var to := Vector2(-8 + (t + 1.0 / 6.0) * 16, -6 + sin((t + 1.0 / 6.0) * PI) * 5 + shift)
+			if i < 6:
+				canvas.capsule(from, to, 0.9, 0.9, Palette.HAIR if (i + strand) % 2 else Palette.ASH)
+	for side: float in [-1.0, 1.0]:
+		for i in 3:
+			canvas.line(Vector2(side * 8, -5 + i), Vector2(side * (8.5 + i), 6 + i), Palette.ASH[1 + i % 2])
+	canvas.cloth(PackedVector2Array([Vector2(-3, -1), Vector2(3, -1), Vector2(4, 4), Vector2(0, 2), Vector2(-4, 4)]), Palette.CRIMSON, 1)
+	canvas.ellipse(Vector2(0, -0.5), Vector2(1.6, 1.4), Palette.CRIMSON)
+
+
+## Damga demiri: kırık sapın ucunda koçboynuzu biçimli boy damgası.
+func _kirik_tamga(canvas: Canvas) -> void:
+	canvas.capsule(Vector2(-9, 9), Vector2(-1, 1), 1.3, 1.1, Palette.LEATHER)
+	canvas.line(Vector2(-10, 8), Vector2(-8, 10), Palette.LEATHER[0])
+	canvas.capsule(Vector2(-1, 1), Vector2(2, -2), 1.0, 1.0, Palette.IRON)
+	for side: float in [-1.0, 1.0]:
+		var points: Array[Vector2] = []
+		for i in 7:
+			var angle := lerpf(0.0, PI * 1.3, i / 6.0)
+			points.append(Vector2(3, -3) + Vector2(side * (sin(angle) * 4.5), -cos(angle) * 4.0 - 3.0).rotated(-0.7))
+		for i in points.size() - 1:
+			canvas.capsule(points[i], points[i + 1], 1.0, 1.0, Palette.IRON)
+	canvas.dot(Vector2(4, -6), Palette.EMBER[2])

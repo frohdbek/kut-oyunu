@@ -6,12 +6,15 @@ const BACKDROPS: Array[GDScript] = [
 	preload("res://tools/environment/backdrop.gd"),
 	preload("res://tools/environment/forest_backdrop.gd"),
 	preload("res://tools/environment/mountain_backdrop.gd"),
+	preload("res://tools/environment/steppe_backdrop.gd"),
 	preload("res://tools/environment/front_layers.gd"),
 ]
 const SOFTNESS: Dictionary[String, float] = { ## Gauss genişliği, px; uzaktaki katman daha bulanık
 	oba_clouds = 2.2, oba_mountains = 1.5, oba_ridge = 1.1, oba_steppe = 0.7,
 	orman_sky = 2.5, orman_far = 2.4, orman_middle = 1.6, orman_near = 1.0, orman_fog = 2.5,
 	magara_sky = 1.0, magara_far = 1.4, magara_middle = 0.9, magara_near = 0.5,
+	yazi_gece_sky = 0.6, yazi_gece_far = 1.4, yazi_gece_near = 0.7, yazi_sabah_sky = 1.2, yazi_sabah_far = 1.6, yazi_sabah_near = 0.8,
+	bayterek = 0.9,
 }
 
 

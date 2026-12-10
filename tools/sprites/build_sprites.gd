@@ -37,6 +37,8 @@ var _characters := {
 	kazanci = "res://tools/sprites/kazanci.gd",
 	tepegoz = "res://tools/sprites/tepegoz.gd",
 	tepegoz_kor = "res://tools/sprites/tepegoz_kor.gd",
+	yilki = "res://tools/sprites/yilki.gd",
+	yilki_kara = "res://tools/sprites/yilki_kara.gd",
 }
 var _props := {
 	sacred_tree = "res://tools/environment/sacred_tree.gd",
@@ -68,6 +70,10 @@ var _props := {
 	rock_crack = "res://tools/environment/rock_crack.gd",
 	stalactite = "res://tools/environment/stalactite.gd",
 	bone_pile = "res://tools/environment/bone_pile.gd",
+	cut_birch = "res://tools/environment/cut_birch.gd",
+	stele = "res://tools/environment/stele.gd",
+	keregu = "res://tools/environment/keregu.gd",
+	root_gate = "res://tools/environment/root_gate.gd",
 }
 
 

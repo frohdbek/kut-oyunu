@@ -123,6 +123,21 @@ centered = false
 offset = Vector2(-16, -84)
 script = ExtResource("prop")
 
+[node name="ExitDoor" type="StaticBody2D" parent="."]
+position = Vector2(792, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
+position = Vector2(0, -40)
+shape = SubResource("door")
+
+[node name="Fog" type="AnimatedSprite2D" parent="ExitDoor"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-16, -84)
+script = ExtResource("prop")
+
 [node name="Trigger" type="Area2D" parent="."]
 position = Vector2(150, -128)
 collision_layer = 0

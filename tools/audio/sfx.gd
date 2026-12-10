@@ -32,6 +32,7 @@ const PEAKS := {
 	tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0,
+	birds_flush = -14.0,
 }
 
 
@@ -958,4 +959,17 @@ func _hoof(random_seed: int, frequency: float) -> Synth:
 	for at: float in [0.0, 0.07]:
 		s.noise(at, 0.1, frequency, frequency * 0.4, 0.8, 1.0, 0.002, 0.035)
 		s.tone(at, 0.08, 95.0, 55.0, 0.8, 0.002, 0.03)
+	return s
+
+
+# --- Bozkır
+
+## Otların arasından havalanan toygar bölüğü: hızlı, kuru kanat çırpışları.
+func birds_flush() -> Synth:
+	var s := Synth.new(0.9, false, 41)
+	for i in 26:
+		var at := i * 0.028 + s.rng.randf() * 0.02
+		s.noise(at, 0.035, 1600.0, 900.0, 1.2, 0.5 * (1.0 - i / 30.0), 0.001, 0.02)
+	for i in 3:
+		s.tone(0.05 + i * 0.12, 0.05, 4200.0, 3600.0, 0.05, 0.002, 0.03)
 	return s
