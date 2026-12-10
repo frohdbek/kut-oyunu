@@ -65,12 +65,18 @@ func _test_travel() -> void:
 	_player.health.take_damage(40.0)
 	_player.flask.set_charges(1)
 	var health: float = _player.health.current
+	var preloaded := [false]
 	_key(KEY_D, true)
-	await _until(func() -> bool: return _fade.is_busy, 600)
-	_key(KEY_D, false)
+	await _until(func() -> bool:
+		preloaded[0] = preloaded[0] or _fade.is_preloading(ORMAN)
+		return _fade.is_busy, 600)
 	_check("geçide yürünüyor", _fade.is_busy)
+	_check("orman geçide varmadan yükleniyor", preloaded[0])
+	_check("geçişte ekran kararmıyor, hız taşınıyor", not _fade._black.visible and _game.travel_speed > 0.0)
 	await _scene_ready()
+	_key(KEY_D, false)
 	_check("geçit Kara Orman'a çıkıyor", _level.scene_file_path == ORMAN and not paused)
+	_check("alp aynı yöne bakıyor", _player.facing == 1)
 	_check("can ve kımız taşınıyor", is_equal_approx(_player.health.current, health)
 			and _player.flask.charges == 1)
 	await _frames(60)

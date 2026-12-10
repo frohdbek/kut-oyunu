@@ -37,6 +37,7 @@ var travel_health := 0.0
 var travel_flasks := 0
 var travel_post := "" ## Kazıklar arası yolculukta varılacak kazık
 var travel_mounted := false ## Oyuncu bölge geçişine atlı girdi
+var travel_speed := 0.0 ## Geçide giriş hızı; alp öbür yanda bu hızla, aynı yöne yürümeye devam eder
 
 
 func new_game() -> void:
@@ -92,6 +93,7 @@ func start_travel(exit_id: String, health: float, flasks: int, mounted := false)
 	travel_health = health
 	travel_flasks = flasks
 	travel_mounted = mounted
+	travel_speed = 0.0
 
 
 ## Kazıktan kazığa yolculuk: can ve kımız geldiği gibi kalır, alp hedef kazıkta atının yanında belirir.

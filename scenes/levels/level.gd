@@ -116,9 +116,11 @@ func restart() -> void:
 ## Başka bölgeden gelen oyuncuyu geçide koyar; canı ve kımızı geldiği gibi kalır.
 func _arrive() -> void:
 	var arrival := Vector2.INF
+	var heading := 0
 	for exit: LevelExit in get_tree().get_nodes_in_group(&"level_exits"):
 		if not GameManager.travel_exit.is_empty() and exit.exit_id == GameManager.travel_exit:
 			arrival = exit.global_position + exit.arrival_offset
+			heading = int(signf(exit.arrival_offset.x))
 	for post: HitchingPost in get_tree().get_nodes_in_group(&"hitching_posts"):
 		if not GameManager.travel_post.is_empty() and post.post_id == GameManager.travel_post:
 			arrival = post.global_position + post.arrival_offset
@@ -129,7 +131,11 @@ func _arrive() -> void:
 		player.flask.set_charges(GameManager.travel_flasks)
 		if GameManager.travel_mounted:
 			_mount_on_arrival()
+		if heading != 0: # Geçitten yürüyerek gelen alp durmadan, aynı yöne devam eder
+			player.facing = heading
+			player.velocity.x = heading * GameManager.travel_speed
 	GameManager.travel_exit = ""
+	GameManager.travel_speed = 0.0
 	GameManager.travel_post = ""
 	GameManager.travel_mounted = false
 

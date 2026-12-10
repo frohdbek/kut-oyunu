@@ -1,11 +1,19 @@
 extends CanvasLayer
-## Sahneler arasında kararma geçişi. Geçiş sürerken tuşlar menülere ve dünyaya ulaşmaz.
+## Sahneler arasında geçiş. Geçiş sürerken tuşlar menülere ve dünyaya ulaşmaz.
+## İki tür: kararma (`change_scene`; menüler, ölüm, kazık yolu) ve süpürme (`sweep_scene`; bölge geçitleri).
+## Süpürmede ekran kararmaz: son kare donar, yeni bölüm hemen açılır, eski kare tozlu bir kenarla
+## gidiş yönünde silinir. Bölüm önceden `preload_scene` ile arka planda yüklenmişse bekleme olmaz.
+
+const SWEEP_SHADER := preload("res://scenes/ui/sweep.gdshader")
 
 @export var duration := 0.35
+@export var sweep_duration := 0.45
 
 var is_busy := false
 
 var _black := ColorRect.new()
+var _shot := TextureRect.new()
+var _requested: Dictionary[String, bool] = {}
 
 
 func _ready() -> void:
@@ -16,11 +24,39 @@ func _ready() -> void:
 	_black.modulate.a = 0.0
 	_black.hide()
 	add_child(_black)
+	_shot.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_shot.stretch_mode = TextureRect.STRETCH_SCALE
+	_shot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var material := ShaderMaterial.new()
+	material.shader = SWEEP_SHADER
+	_shot.material = material
+	_shot.hide()
+	add_child(_shot)
+
+
+## Oyun kapanırken arka planda süren yükleme yarıda kesilmesin diye bitmesi beklenir.
+func _exit_tree() -> void:
+	for path: String in _requested:
+		ResourceLoader.load_threaded_get(path)
+	_requested.clear()
 
 
 func _input(_event: InputEvent) -> void:
 	if is_busy:
 		get_viewport().set_input_as_handled()
+
+
+## Bölümü arka planda yüklemeye başlar; geçide varılınca hazır olur.
+func preload_scene(path: String) -> void:
+	if path.is_empty() or _requested.has(path) or ResourceLoader.has_cached(path):
+		return
+	if ResourceLoader.load_threaded_request(path) == OK:
+		_requested[path] = true
+
+
+func is_preloading(path: String) -> bool:
+	return _requested.has(path)
 
 
 ## Ekranı karartır, sahneyi değiştirir, duraklatmayı kaldırır ve yeniden açar.
@@ -30,15 +66,58 @@ func change_scene(path: String) -> void:
 	is_busy = true
 	_black.show()
 	await _fade_to(1.0)
-	var error := get_tree().change_scene_to_file(path)
-	if error == OK:
-		await get_tree().scene_changed
-	else:
-		push_error("Sahne açılamadı: %s (%s)" % [path, error_string(error)])
+	await _switch(path)
 	get_tree().paused = false
 	await _fade_to(0.0)
 	_black.hide()
 	is_busy = false
+
+
+## Kararmadan geçer: son kare yeni bölümün üstünde kalır ve `direction` yönünde silinir.
+## Düşük efektte doğrudan kesilir.
+func sweep_scene(path: String, direction: int) -> void:
+	if is_busy:
+		return
+	is_busy = true
+	await get_tree().process_frame # Geçide fizik sırasında girilir; bölüm o sırada silinmemeli
+	var headless := DisplayServer.get_name() == "headless"
+	var image := null if UI.is_calm() or headless else get_viewport().get_texture().get_image()
+	var calm := image == null or image.is_empty() # Çizim yapılmayan (headless) oyunda da kesilir
+	if not calm:
+		_shot.texture = ImageTexture.create_from_image(image)
+		_shot.material.set_shader_parameter(&"progress", 0.0)
+		_shot.material.set_shader_parameter(&"direction", float(signi(direction) if direction != 0 else 1))
+		_shot.show()
+	await _switch(path)
+	get_tree().paused = false
+	if not calm:
+		var tween := create_tween()
+		tween.tween_method(func(value: float) -> void:
+			_shot.material.set_shader_parameter(&"progress", value), 0.0, 1.0, sweep_duration) \
+			.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+		await tween.finished
+		_shot.hide()
+		_shot.texture = null
+	is_busy = false
+
+
+func _switch(path: String) -> void:
+	var packed := _take(path)
+	var error := get_tree().change_scene_to_packed(packed) if packed != null else ERR_CANT_OPEN
+	if error == OK:
+		await get_tree().scene_changed
+	else:
+		push_error("Sahne açılamadı: %s (%s)" % [path, error_string(error)])
+
+
+## Önceden istenmişse arka plandaki yüklemeyi alır (bitmediyse bekler), yoksa hemen yükler.
+func _take(path: String) -> PackedScene:
+	if _requested.has(path):
+		_requested.erase(path)
+		var loaded := ResourceLoader.load_threaded_get(path)
+		if loaded is PackedScene:
+			return loaded
+	return load(path) as PackedScene
 
 
 func _fade_to(alpha: float) -> void:
