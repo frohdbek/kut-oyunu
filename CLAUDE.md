@@ -103,9 +103,9 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 
 ### At
 - **Boz At** (`scenes/objects/horse/`): Oba bozkırında kutu koparılmış, başıboş otlar. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
-- Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at, inen ya da düşen alp'ten sonra kazığına döner. Dinlenince ve dirilince kazığındadır. Binilen yerler: Oba bozkırı, Kurgan Yazısı ve Ak Yazı; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bölgeye kazık: `needs_seal` kapalı `Horse`, at bulunmuşsa görünür
+- Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at, inen ya da düşen alp'ten sonra kazığına döner. Dinlenince ve dirilince kazığındadır. Binilen yerler: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bölgeye kazık: `needs_seal` kapalı `Horse`, at bulunmuşsa görünür
 - **Atlı bölge geçişi:** Bozkır çıkışına atlı giren alp öbür bölgede de atlı başlar (`GameManager.travel_mounted`); varış yeri o bölgenin `HorseZone` alanında olmalı. At o bölgenin kazığından gelir, en yakın kazığa bağlanır
-- **Kazık Yolu** (`HitchingPost`, `TravelMenu`): Dokunulan kazık bağlanır (`kazik:<id>`). At bulunmuşsa ve başka bağlı kazık varsa E ile yol menüsü açılır; alp seçilen kazığa atlı varır. Can ve kımız dolmaz, düşmanlar doğmaz ama bölüm yeniden yüklenir; yolculuk kaydeder. 480 px içinde uyanık düşman varsa yola çıkılmaz. Kutsal ağaçlar dinlenme ve diriliş yeri olarak kalır, her geçidin ağacının yanında bir kazık durur. Kazıklar `HitchingPost.POSTS` listesindedir: `oba_bozkir`, `kurgan_bati`, `kurgan_agac`, `ak_bati`, `ak_dogu`
+- **Kazık Yolu** (`HitchingPost`, `TravelMenu`): Dokunulan kazık bağlanır (`kazik:<id>`). At bulunmuşsa ve başka bağlı kazık varsa E ile yol menüsü açılır; alp seçilen kazığa atlı varır. Can ve kımız dolmaz, düşmanlar doğmaz ama bölüm yeniden yüklenir; yolculuk kaydeder. 480 px içinde uyanık düşman varsa yola çıkılmaz. Kutsal ağaçlar dinlenme ve diriliş yeri olarak kalır, her geçidin ağacının yanında bir kazık durur. Kazıklar `HitchingPost.POSTS` listesindedir: `oba_bozkir`, `kurgan_bati`, `kurgan_agac`, `ak_bati`, `ak_dogu`, `yer_ucu`
 - **Atlı** (`Ride`): Dörtnal stamina harcamaz, at yavaş hızlanır ve dönerken önce yavaşlar, zıplanır. Hafif saldırı atlı vuruştur (`WeaponData.ride_attack`, `RideAttack`): hasar hızla artar (`ride_damage_min`–`max`), isabet yere serer. Takla, blok, kımız ve ruh yoktur. Sayılar `PlayerStats` "At" grubunda
 - **Bedeli:** Atlıyken vurulan alp attan düşer (`ride_fall_duration` sersem kalır), at kaçıp kazığına döner. Yele Bağı takılıysa ilk vuruş yalnızca yaralar (`TalismanData.ride_guard`), dinlenince yeniden tutar
 - Atın çizimi `at.gd`; binen alp her alp sayfasının `Ride`, `Ride_move`, `ride_*` satırlarıdır, at ayrı çizilir ve dörtnalda karesi binenin karesini izler
@@ -217,6 +217,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
    - **Gizli kurgan:** Tümseğin tepesindeki kapak taşını (`RockPlug`) ruh düğümü tutar. Ruh çözünce kuyudan mezar odasına inilir: Kalkanlı Gölge, dördüncü ata tılsımı ve **Yele Bağı**. Odadan yüzeye çıkan dromosun kapısı yalnızca içeriden açılır
 2. **Ak Yazı** (`ak_yazi.tscn`, sabah sisi): Tepegöz'ün yatağının ardındaki mağara ağzından Bayterek'in dibine. Batı kazığı → hendek ve ardındaki sırt (yalnızca dörtnalda atlanır; ıssız oba ve **kırık tamga**) → balballar → kök ağacı ve kazığı → kökle sarılı **kök kapısı**, Bayterek'in Dalları'na açılır
 
+3. **Yer Ucu** (`scenes/levels/yer_ucu/yer_ucu.tscn`, kararmış gün, `yer_ucu` havası): Kara Kuş yenilince yuvanın doğu kapısı açılır, kuş alp'i kökün yanına bırakır (`kus_yerucu`). Kökün yanında ağaç ve kazık (`yer_ucu`) → tümsekler → hendek → tümsek → doğuda uçurum ve ata mağarasının ağzı. Ufuktaki Bayterek geride kalır (`near_from` 1 → `near_to` 0.85)
+
 ### Kol
 - `Lever` (`scenes/objects/lever.tscn`): Beden E ile çeker, `bound` nesnesini açar (`open(instant)`), kayda geçer (`kol:<bölüm>:<id>`). `partner` düğümü varsa kol takılıdır; düğüm (`SpiritSeal`, `bound` = kol) çözülüyken çekilir, süreli düğüm geri bağlanınca yine takılır
 - `ShortcutGate.opens_from = 0`: kapı elle açılmaz, yalnızca kol açar. 6. katmana (`collision_layer = 32`) konan kapı bedeni durdurur, ruhu aralığından geçirir
@@ -304,7 +306,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Havada tüyü kılıcı geçirmez** (`air_ratio`, %20). Yuvanın iki ucunda kara düğümlü yavrular (`ChickKnot`): ruh düğümü çözünce ana yavrusuna iner, diz çöker (`descend`, `kneel_time`); yerde tam yaralanır. Düğüm bir süre sonra yeniden bağlanır
 - Alp'in tepesinde süzülür, dalar (parry edilir); dibe inince yakındakini kanatla savurur (`kara_kus_wing`, bloklanmaz, parry edilmez, yere serer)
 - **Faz 2 (%50 can):** Öfke müziği; dalışların arasında yelpaze gibi beş tüy atar
-- **Ödül:** Yada taşı (hikâye eşyası, yuvada belirir). Yer Ucu'na taşınma DT-22 ile gelir
+- **Ödül:** Yada taşı (hikâye eşyası, yuvada belirir). Zaferle yuvanın doğu kapısı açılır, ardındaki çıkış Yer Ucu'na iner
 
 ## 7. Karakterler
 

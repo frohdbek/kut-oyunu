@@ -1,0 +1,15 @@
+# DT-22a: Yer Ucu. Kara Kuş'un bıraktığı kökün yanından doğudaki uçuruma, ata mağarasının ağzına
+fill 0 20 259 40 #
+fill 0 0 5 13 S
+fill 0 14 2 19 S
+fill 58 19 76 19 #
+fill 62 18 72 18 #
+fill 118 19 142 19 #
+fill 178 20 182 23 _
+fill 210 19 226 19 #
+fill 214 18 222 18 #
+fill 244 0 259 11 S
+fill 250 12 259 15 S
+fill 259 16 259 19 S
+fill 244 12 249 19 w
+add PostYerUcu res://scenes/objects/horse/hitching_post.tscn 496 320 post_id="yer_ucu"

@@ -47,9 +47,13 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
   - [x] DT-21f Tuğrul (mini boss)
   - [x] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
 - [ ] DT-22 Yer Ucu ve Tamu
+  - [x] DT-22a Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
+  - [ ] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
+  - [ ] DT-22c Erlik Han
 
 ## Kararlar
 
+- **Yer Ucu (DT-22a):** Ak Yazı'nın altyapısından kuruldu (260 × 41 karo): kökün yanında ağaç, kazık ve Boz At'ın yeri, iki tümsek, dörtnalda atlanan hendek, doğuda uçurum. Kara Kuş'un "taşıması" yuvanın doğu kapısının ardındaki iniş çıkışıyla yapıldı (ayrı uçuş sahnesi yok). Ak Yazı ile kök yolu yapılmadı; dönüş Kazık Yolu ile. Yer Kara Alp NPC'si yok.
 - **Kara Kuş (DT-21g):** Savaşın anahtarı ruh: havadayken kılıç %20 işler, yavrunun kara düğümünü ruh çözünce ana iner ve beş saniye yerde kalır. Düğümler yeniden bağlanır, böylece savaş birkaç döngü sürer. Hikâyedeki "suçun alp'te olmadığını anlar" sonu zafer yazısıyla ("KARA KUŞ YATIŞTI") ve yada taşının açıklamasıyla verildi. Müzik Yelbegen'inki. Alp'i Yer Ucu'na taşıması, Yer Ucu yapılınca (DT-22) arenanın çıkış kapısına bağlanacak.
 - **Tuğrul (DT-21f):** Kendi çizimi yok: Kuzgun'un çizimi 2,2 kat büyük ve kızıl kahve boyayla. Kara polad sayısı beşte kaldı; ödül yalnızca kartal tüyü ve 900 Kut.
 - **Bayterek çevresi (DT-21e):** Kendi karo teması (ak kayın kabuğu, öz odunu, solgun yosun) ve öğle havası (`bayterek.tres`: güçlü rüzgâr, açık pus) yapıldı. Arka plan Ak Yazı'nın sabah göğünden türedi, ufuktaki ağaç çıkarıldı. Bulut basamakları şimdilik tahta.

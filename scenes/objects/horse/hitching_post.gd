@@ -10,6 +10,7 @@ const POSTS := {
 	"kurgan_agac": ["Kurgan Yazısı: Balbal dizisi", "res://scenes/levels/yazi/kurgan_yazisi.tscn"],
 	"ak_bati": ["Ak Yazı: Dağın ardı", "res://scenes/levels/yazi/ak_yazi.tscn"],
 	"ak_dogu": ["Ak Yazı: Bayterek'in dibi", "res://scenes/levels/yazi/ak_yazi.tscn"],
+	"yer_ucu": ["Yer Ucu: Kökün yanı", "res://scenes/levels/yer_ucu/yer_ucu.tscn"],
 }
 
 signal travel_requested(post: HitchingPost)

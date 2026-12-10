@@ -145,6 +145,12 @@ title = "YADA TAŞI"
 description = "Yağmur taşı.  I: Heybe"
 needs_flag = "res://scenes/levels/bayterek/bayterek_dallari.tscn:kara_kus"
 
+[node name="ExitToYerUcu" parent="." unique_id=2076935491 instance=ExtResource("8_n13we")]
+position = Vector2(1300, 288)
+target_level = "res://scenes/levels/yer_ucu/yer_ucu.tscn"
+exit_id = "kus_yerucu"
+arrival_offset = Vector2(-48, -32)
+
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 1984)
 
