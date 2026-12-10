@@ -258,6 +258,18 @@ func wear(new_armor: ArmorData) -> void:
 	armor_changed.emit(armor)
 
 
+func rip_cost() -> float:
+	return stats.rip_cost * armor.rip_cost_scale
+
+
+## Zırhın gelen vuruştan geçirdiği oran; ok ve fırlatılanlara ayrıca korur.
+func armor_ratio(hit: HitInfo) -> float:
+	var ratio := 1.0 - armor.defense
+	if hit.attack != null and hit.attack.projectile != null:
+		ratio *= 1.0 - armor.projectile_defense
+	return ratio
+
+
 func roll_speed() -> float:
 	return stats.roll_speed * stats.weight_roll_speed[armor.weight]
 
@@ -283,6 +295,14 @@ func equip(new_weapon: WeaponData) -> void:
 		slots[other] = slots[GameManager.active_slot]
 	slots[GameManager.active_slot] = new_weapon.id
 	_wield(new_weapon)
+
+
+## Silahı eldekine dokunmadan boş yuvaya koyar; boş yuva yoksa yalnızca heybede durur.
+func stow_weapon(new_weapon: WeaponData) -> void:
+	var empty := GameManager.weapon_slots.find("")
+	if empty != -1 and new_weapon.id not in GameManager.weapon_slots:
+		GameManager.weapon_slots[empty] = new_weapon.id
+		weapon_changed.emit(weapon)
 
 
 ## Yeni bulunan silah boş yuvaya girer, yoksa eldekinin yerini alır; her iki durumda kuşanılır.
@@ -359,7 +379,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"
-	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * (1.0 - armor.defense))
+	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit))
 	if is_empty_body:
 		tin.drain(stats.body_hit_tin)
 	visual.take_hit(hit)

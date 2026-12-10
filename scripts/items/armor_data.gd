@@ -8,6 +8,8 @@ const WEIGHT_NAMES: Array[String] = ["Hafif", "Orta", "Ağır"]
 
 @export_range(0.0, 0.9) var defense := 0.0 ## Gelen hasardan düşülen oran
 @export var weight := Weight.LIGHT ## Takla hızını ve bedelini belirler (PlayerStats "Zırh" grubu)
+@export_range(0.0, 0.9) var projectile_defense := 0.0 ## Ok ve fırlatılanlara karşı ayrıca düşülen oran
+@export var rip_cost_scale := 1.0 ## Kut koparmanın Tin bedelinin çarpanı
 ## Silah kimliği → bu zırhla o silahı taşıyan alp çizimi. Silah listede yoksa silahın kendi çizimi kullanılır.
 @export var frames: Dictionary[String, SpriteFrames] = {}
 

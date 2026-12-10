@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/golge_zirhi.png" id="icon"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_golge_frames.tres" id="sword"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_golge_frames.tres" id="axe"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_mizrak_golge_frames.tres" id="spear"]
+
+[resource]
+script = ExtResource("1")
+defense = 0.16
+weight = 1
+rip_cost_scale = 0.6
+frames = Dictionary[String, SpriteFrames]({
+"balta": ExtResource("axe"),
+"kilic": ExtResource("sword"),
+"mizrak": ExtResource("spear")
+})
+id = "golge_zirhi"
+display_name = "Gölge zırhı"
+description = "Kutu çalınmış bir kalkanlının zırhı. Sahibi ruhsuz yürürken bile sırtından çıkarmadı.\n\nOrta ağırlık. Giyen, kut koparmaya daha az Tin harcar."
+icon = ExtResource("icon")

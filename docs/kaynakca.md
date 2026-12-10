@@ -266,6 +266,20 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Savaşçının mağarada ölmesi [UYDURMA].
 - **Uyum:** Zırh uyumlu; biçim ve ad denetlenecek.
 
+**Mızrak**
+- **Kaynak:** Dede Korkut'ta savaşlarda mızraklar saplanır (DK, s. 35); "alaca ejder sivri mızraklar" (DK, s. 64); kargı mızrak oynatanlar (DK, s. 66).
+- **Oyunda:** Kalkanlı Gölge'nin mızrağı; ölünce bazen düşer. Ucun altındaki kızıl püskül [YORUM].
+- **Uyum:** Uyumlu.
+
+**Keçe aba**
+- **Kaynak:** [DOĞRULANMADI] Aba (kalın keçe ya da yün üstlük) eldeki kitaplarda aranarak bulunamadı; Ögel TKTG5'in metin katmanında "keçe" ve "aba" çıkmadı.
+- **Oyunda:** Abası Okçu'dan düşen hafif, oka dayanıklı keçe üstlük. "Abası" ruh adıyla karışmasın diye giysinin adı "aba"dır. Oka karşı koruması [UYDURMA].
+- **Uyum:** Denetlenecek.
+
+**Gölge zırhı**
+- **Kaynak:** [UYDURMA] Kutu çalınmış kalkanlı savaşçının zırhı; kut koparmayı ucuzlatması oyunun kendi kuralıdır.
+- **Uyum:** Oyunun kut kavramına bağlı.
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).

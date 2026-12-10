@@ -20,3 +20,9 @@ func is_owned() -> bool:
 ## Heybede adın yanında görünen sayı; boşsa sayı yazılmaz.
 func amount_text(_player: Player) -> String:
 	return ""
+
+
+## Eşya bulununca: kayda geçer. Türeyenler gerekirse kendi yerine de koyar.
+func grant(_player: Player) -> void:
+	if not save_flag().is_empty():
+		GameManager.set_flag(save_flag())

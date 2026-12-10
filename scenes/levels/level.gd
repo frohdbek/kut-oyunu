@@ -5,6 +5,7 @@ extends Node2D
 const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 const ATMOSPHERE := preload("res://scenes/levels/atmosphere/atmosphere.tscn")
 const HEYBE := preload("res://scenes/ui/heybe.tscn")
+const ITEM_DROP := preload("res://scenes/objects/item_drop.tscn")
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
@@ -39,6 +40,7 @@ var _kut_pile: KutPile
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var spawn_point: Marker2D = $SpawnPoint
 var heybe: Heybe
+var drop_rng := RandomNumberGenerator.new() ## Düşmanların eşya düşürmesi
 
 
 func _ready() -> void:
@@ -118,6 +120,7 @@ func rest(tree: SacredTree) -> void:
 	GameManager.set_checkpoint(scene_file_path, tree.tree_id)
 	player.restore()
 	_reset_enemies()
+	get_tree().call_group(&"item_drops", &"queue_free")
 	_update_active_tree()
 	SaveManager.save_game()
 	AudioManager.play(&"rest")
@@ -193,6 +196,7 @@ func _place_kut_pile() -> void:
 
 func _on_enemy_died(enemy: Enemy) -> void:
 	GameManager.add_kut(enemy.stats.kut_reward)
+	_drop_items(enemy)
 	AudioManager.play(&"kut")
 
 
@@ -214,3 +218,19 @@ func _on_player_died() -> void:
 		return
 	restart()
 	death_screen.finish()
+
+
+## Ölen düşman taşıdığı eşyayı olasılığına göre düşürür. Sahip olunan ya da zaten yerde duran eşya düşmez.
+func _drop_items(enemy: Enemy) -> void:
+	for item: ItemData in enemy.stats.drops:
+		if item.is_owned() or _is_lying(item) or drop_rng.randf() >= enemy.stats.drops[item]:
+			continue
+		var drop: ItemDrop = ITEM_DROP.instantiate()
+		drop.item = item
+		add_child(drop)
+		drop.global_position = enemy.global_position + Vector2(0.0, -16.0)
+
+
+func _is_lying(item: ItemData) -> bool:
+	return get_tree().get_nodes_in_group(&"item_drops").any(
+			func(drop: ItemDrop) -> bool: return drop.item == item and not drop.is_queued_for_deletion())

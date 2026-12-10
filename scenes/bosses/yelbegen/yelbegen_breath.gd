@@ -62,7 +62,7 @@ func untie() -> void:
 	_return_left = boss.boss_stats().breath_return_time
 	hide()
 	var player := boss.target
-	player.tin.drain(player.stats.rip_cost)
+	player.tin.drain(player.rip_cost())
 	GameFeel.hit_stop(player.stats.rip_hit_stop)
 	GameFeel.shake(player.stats.rip_shake * 2.0)
 	GameFeel.spawn_particles(boss.arena, global_position, -boss.facing, color, 20)

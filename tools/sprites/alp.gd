@@ -20,7 +20,8 @@ const HEAD := [
 ]
 const HEAD_ANCHOR := Vector2(5, 13)
 
-## Kaftanın üstündeki zırh: "" kürk yakalı kaftan, "kuyak" demir pullu zırh. Silah sayfaları zırh başına ayrı üretilir.
+## Kaftanın üstündeki zırh: "" kürk yakalı kaftan, "kuyak" demir pullu zırh, "abasi" keçe aba, "golge" gölge zırhı.
+## Silah sayfaları zırh başına ayrı üretilir.
 var armor := ""
 
 var _head_colors := {
@@ -75,10 +76,10 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 		Vector2(front, lerpf(hip.y, hem, 0.75)), Vector2(front - 0.5, hem),
 		Vector2((front + back) * 0.5 + 1.0, hem + 1.0), Vector2(back, hem + 1.0),
 	])
-	canvas.cloth(skirt, Palette.CRIMSON, 3)
+	canvas.cloth(skirt, _coat(), 3)
 	canvas.line(Vector2(back + 0.5, hem), Vector2(front - 1.0, hem - 0.5), Palette.GOLD[1], true)
 	# Önde açılan yaka çizgisi
-	canvas.line(waist + Vector2(3, 0), Vector2(lerpf(hip.x + 3.0, front, 0.5), hem), Palette.CRIMSON[0], true)
+	canvas.line(waist + Vector2(3, 0), Vector2(lerpf(hip.x + 3.0, front, 0.5), hem), _coat()[0], true)
 	if armor == "kuyak":
 		_kuyak_skirt(canvas, waist, front, back, hem)
 
@@ -88,9 +89,9 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 		top + across * 4.0 + Vector2(0, -1.5), top + across * 6.4 + Vector2(0, 2),
 		waist + Vector2(5.6, 0.5), waist + Vector2(-5.2, 0.5),
 	])
-	canvas.cloth(body, Palette.CRIMSON)
+	canvas.cloth(body, _coat())
 	canvas.line(top + across * 3.5 + Vector2(0, 3), waist + Vector2(3.5, 0), Palette.GOLD[1], true)
-	if armor == "kuyak":
+	if armor in ["kuyak", "golge"]:
 		_kuyak_body(canvas, top, across, waist)
 	# Kemer ve toka
 	for row in 3:
@@ -105,6 +106,16 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	for i in 6:
 		canvas.dot(top + across * (i * 2.2 - 6.5) + Vector2(0, 4.2 if i % 2 == 0 else 3.4), Palette.FUR[2], true)
 		canvas.dot(top + across * (i * 2.2 - 5.5) + Vector2(0, 1.0), Palette.FUR[1], true)
+
+
+## Kaftanın, kolların ve eteğin rengi: keçe aba yosun rengi, gölge zırhı gece moru, ötekiler kızıl.
+func _coat() -> Array[Color]:
+	match armor:
+		"abasi":
+			return Palette.MOSS
+		"golge":
+			return Palette.SHADE
+	return Palette.CRIMSON
 
 
 ## Göktürk tipi pullu zırh: sıra sıra demir pullar, kenarı deri bağlı.
@@ -170,10 +181,10 @@ func _far_arm(canvas: Canvas, p: Dictionary) -> void:
 
 
 func _sleeve(canvas: Canvas, start: Vector2, elbow: Vector2, hand: Vector2) -> void:
-	canvas.capsule(start, elbow, 3.0, 2.5, Palette.CRIMSON)
+	canvas.capsule(start, elbow, 3.0, 2.5, _coat())
 	var wrist := elbow.lerp(hand, 0.72)
-	canvas.capsule(elbow, wrist, 2.5, 2.2, Palette.CRIMSON)
-	if armor == "kuyak":
+	canvas.capsule(elbow, wrist, 2.5, 2.2, _coat())
+	if armor in ["kuyak", "golge"]:
 		# Omuzluk ve demir kolluk
 		canvas.capsule(start, start.lerp(elbow, 0.5), 3.4, 3.0, Palette.IRON)
 		canvas.capsule(elbow.lerp(wrist, 0.3), wrist, 2.7, 2.5, Palette.IRON)

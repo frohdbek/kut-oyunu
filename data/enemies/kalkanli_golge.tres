@@ -3,10 +3,16 @@
 [ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
 [ext_resource type="Resource" path="res://data/attacks/kalkanli_golge_thrust.tres" id="3"]
+[ext_resource type="Resource" path="res://data/weapons/spear.tres" id="spear"]
+[ext_resource type="Resource" path="res://data/armors/golge_zirhi.tres" id="golge_zirhi"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Kalkanlı Gölge"
+drops = Dictionary[Resource, float]({
+ExtResource("spear"): 0.12,
+ExtResource("golge_zirhi"): 0.1
+})
 max_health = 90.0
 kut_reward = 60
 poise = 50.0

@@ -6,6 +6,7 @@ extends SceneTree
 const Palette := preload("res://tools/sprites/palette.gd")
 const Canvas := preload("res://tools/sprites/pixel_canvas.gd")
 const Axe := preload("res://tools/sprites/axe.gd")
+const Spear := preload("res://tools/sprites/spear.gd")
 const OUTPUT := "res://assets/ui/icons/"
 const SIZE := Vector2i(24, 24)
 const CENTER := Vector2(12, 12) ## Çizim koordinatlarının sıfırı simgenin ortasıdır
@@ -18,6 +19,9 @@ var _icons := {
 	peri_yuzugu = _peri_yuzugu,
 	kaftan = _kaftan,
 	kuyak = _kuyak,
+	mizrak = _mizrak,
+	abasi = _abasi,
+	golge_zirhi = _golge_zirhi,
 }
 
 
@@ -125,3 +129,31 @@ func _belt(canvas: Canvas) -> void:
 	canvas.line(Vector2(-7, 3), Vector2(7, 3), Palette.LEATHER[1], true)
 	canvas.dot(Vector2(1, 2), Palette.GOLD[3], true)
 	canvas.dot(Vector2(1, 3), Palette.GOLD[2], true)
+
+
+func _mizrak(canvas: Canvas) -> void:
+	Spear.draw(canvas, Vector2(-9, 9), Vector2(1, -1).normalized())
+
+
+## Keçe aba: yosun rengi kalın keçe, kenarları kemik rengi dikişli.
+func _abasi(canvas: Canvas) -> void:
+	_coat(canvas, Palette.MOSS)
+	canvas.line(Vector2(0, -6), Vector2(0, 10), Palette.MOSS[0], true)
+	for y in range(-6, 10, 3):
+		canvas.dot(Vector2(-1, y), Palette.BONE[1], true)
+		canvas.dot(Vector2(1, y + 1), Palette.BONE[1], true)
+	_belt(canvas)
+	canvas.capsule(Vector2(-5, -8), Vector2(5, -8), 2.4, 2.4, Palette.MOSS)
+
+
+## Gölge zırhı: gece moru kaftan, göğsünde demir pullar.
+func _golge_zirhi(canvas: Canvas) -> void:
+	_coat(canvas, Palette.SHADE)
+	var plates := PackedVector2Array([Vector2(-6, -7), Vector2(6, -7), Vector2(6, 1), Vector2(-6, 1)])
+	canvas.cloth(plates, Palette.IRON)
+	for row in 4:
+		var y := -5.0 + row * 2.0
+		canvas.line(Vector2(-6, y), Vector2(6, y), Palette.IRON[0], true)
+	for side: float in [-1.0, 1.0]:
+		canvas.capsule(Vector2(side * 7.5, -6), Vector2(side * 8.5, -2), 2.6, 2.2, Palette.IRON)
+	_belt(canvas)

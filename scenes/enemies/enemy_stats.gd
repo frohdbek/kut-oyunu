@@ -9,6 +9,8 @@ extends Resource
 @export var guards_front := false ## Önden gelen vuruşları kalkanla karşılar
 
 @export var blood_color := Color(0.72, 0.1, 0.12) ## Vurulunca sıçrayan
+## Eşya → düşme olasılığı (0–1). Sahip olunan eşya düşmez; düşen eşya dinlenene kadar yerde kalır
+@export var drops: Dictionary[ItemData, float] = {}
 
 @export_group("Hareket")
 @export var move_speed := 38.0

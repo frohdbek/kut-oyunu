@@ -38,7 +38,7 @@ func can_be_untied() -> bool:
 
 func untie() -> void:
 	var player := boss.target
-	player.tin.drain(player.stats.rip_cost)
+	player.tin.drain(player.rip_cost())
 	GameFeel.hit_stop(player.stats.rip_hit_stop)
 	GameFeel.shake(player.stats.rip_shake * 2.0)
 	GameFeel.spawn_particles(boss.get_parent(), global_position, -boss.facing, color, 20)

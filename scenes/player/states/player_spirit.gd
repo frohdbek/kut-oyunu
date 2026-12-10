@@ -46,7 +46,7 @@ func _grasp() -> void:
 	if target is not Enemy:
 		target.untie()
 		return
-	player.tin.drain(player.stats.rip_cost)
+	player.tin.drain(player.rip_cost())
 	target.rip_kut(player.stats.rip_stun)
 	GameFeel.hit_stop(player.stats.rip_hit_stop)
 	GameFeel.shake(player.stats.rip_shake)
