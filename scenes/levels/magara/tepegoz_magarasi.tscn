@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="31_fcc40"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="32_ac8r2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="33_fbq68"]
+[ext_resource type="PackedScene" path="res://scenes/objects/fallen_kuyak.tscn" id="fallen_kuyak"]
 
 [node name="TepegozMagarasi" type="Node2D" unique_id=379125551]
 script = ExtResource("1_mnrlh")
@@ -235,6 +236,9 @@ roll_distance = -60.0
 position = Vector2(328, 824)
 seal_id = "kaya_tikaci"
 bound = NodePath("../RockPlug")
+
+[node name="FallenKuyak" parent="." instance=ExtResource("fallen_kuyak")]
+position = Vector2(2544, 624)
 
 [node name="TinRelic1" parent="." unique_id=437900535 instance=ExtResource("21_w0eoy")]
 position = Vector2(272, 992)

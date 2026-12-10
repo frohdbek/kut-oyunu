@@ -32,6 +32,12 @@ extends Resource
 @export var iframe_start := 0.04 ## Takla başladıktan kaç sn sonra dokunulmazlık başlar
 @export var iframe_duration := 0.25
 
+@export_group("Zırh")
+## Hafif, orta, ağır zırhta takla hızının çarpanı
+@export var weight_roll_speed: Array[float] = [1.0, 0.92, 0.8]
+## Hafif, orta, ağır zırhta takla stamina bedelinin çarpanı
+@export var weight_roll_cost: Array[float] = [1.0, 1.15, 1.4]
+
 @export_group("Dövüş")
 @export var attack_buffer_time := 0.3 ## Erken basılan saldırı tuşunun geçerli kaldığı süre, sn
 @export var action_friction := 600.0 ## Saldırı ve yaralanma sırasındaki yavaşlama

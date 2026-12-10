@@ -1,0 +1,20 @@
+class_name ArmorData
+extends ItemData
+## Tam zırh takımı: tek yuvaya kuşanılır, alp'in görünüşünü de değiştirir.
+
+enum Weight { LIGHT, MEDIUM, HEAVY }
+
+const WEIGHT_NAMES: Array[String] = ["Hafif", "Orta", "Ağır"]
+
+@export_range(0.0, 0.9) var defense := 0.0 ## Gelen hasardan düşülen oran
+@export var weight := Weight.LIGHT ## Takla hızını ve bedelini belirler (PlayerStats "Zırh" grubu)
+## Silah kimliği → bu zırhla o silahı taşıyan alp çizimi. Silah listede yoksa silahın kendi çizimi kullanılır.
+@export var frames: Dictionary[String, SpriteFrames] = {}
+
+
+func save_flag() -> String:
+	return GameManager.ARMOR + id
+
+
+func frames_for(weapon: WeaponData) -> SpriteFrames:
+	return frames.get(weapon.id, weapon.frames)

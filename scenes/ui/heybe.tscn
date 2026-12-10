@@ -50,6 +50,10 @@ theme_override_constants/separation = 18
 layout_mode = 2
 text = "Silahlar"
 
+[node name="Armors" type="Label" parent="Center/Panel/Body/TabRow"]
+layout_mode = 2
+text = "Zırhlar"
+
 [node name="Talismans" type="Label" parent="Center/Panel/Body/TabRow"]
 layout_mode = 2
 text = "Takılar"

@@ -7,6 +7,7 @@ const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
 const START_LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 const TIN_RELIC := "tin:" ## Alınan ata tılsımlarının kayıt öneki
 const WEAPON := "weapon:" ## Bulunan silahların kayıt öneki
+const ARMOR := "armor:" ## Bulunan zırhların kayıt öneki
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
 const ENDURANCE := &"endurance" ## Dayanıklılık
@@ -17,6 +18,7 @@ var kut := 0
 var levels: Dictionary[StringName, int] = {}
 var weapon_slots: Array[String] = ["", ""] ## İki eldeki silahlar; F aralarında geçer
 var active_slot := 0 ## Kuşanılan yuva
+var armor_id := "" ## Giyilen zırh; boşsa ilk zırh
 ## Son dinlenilen ağaç. Boşsa oyuncu bölümün başlangıç noktasında doğar.
 var checkpoint_level := ""
 var checkpoint_tree := ""
@@ -104,6 +106,7 @@ func to_dict() -> Dictionary:
 		"levels": levels.duplicate(),
 		"weapon_slots": weapon_slots.duplicate(),
 		"active_slot": active_slot,
+		"armor": armor_id,
 		"checkpoint_level": checkpoint_level,
 		"checkpoint_tree": checkpoint_tree,
 		"dropped_amount": dropped_amount,
@@ -125,6 +128,7 @@ func from_dict(data: Dictionary) -> void:
 	for i in mini(saved_slots.size(), 2):
 		weapon_slots[i] = str(saved_slots[i])
 	active_slot = clampi(int(data.get("active_slot", 0)), 0, 1)
+	armor_id = str(data.get("armor", ""))
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
 	dropped_amount = int(data.get("dropped_amount", 0))

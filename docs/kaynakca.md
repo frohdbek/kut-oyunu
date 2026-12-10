@@ -255,8 +255,16 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 - **Kaynak:**
   - Kaftanın kolları, ilikleri ve kuşağı vardır (Ögel TKTG5, s. 6).
   - Dede Korkut'ta kırmızı ve ak kaftan, mutlu gün kaftanı geçer (Ögel TKTG6, s. 420).
-- **Oyunda:** Kürk yakalı kaftan.
+- **Oyunda:** Kürk yakalı kaftan. Heybede ilk zırh, hafif.
 - **Uyum:** Uyumlu.
+
+**Zırh (demir kuyak)**
+- **Kaynak:** Dede Korkut'ta savaşçılar baskın sırasında zırh giyer (DK, s. 69); zırh başka boylarda da geçer (DK, s. 86).
+- **Oyunda:**
+  - Mağarada ölmüş bir savaşçının kalıntısından alınan ağır demir zırh. Hasarı azaltır, taklayı ağırlaştırır.
+  - Sıra sıra demir pullu (lamel) biçimi ve "kuyak" adı [DOĞRULANMADI]: eldeki kitaplarda bulunamadı. Göktürk dönemi pullu zırh için arkeoloji kaynağı gerekiyor.
+  - Savaşçının mağarada ölmesi [UYDURMA].
+- **Uyum:** Zırh uyumlu; biçim ve ad denetlenecek.
 
 ## Sonraki okumalar
 

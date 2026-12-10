@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/armor_pickup.gd" id="1"]
+[ext_resource type="Resource" path="res://data/armors/kuyak.tres" id="armor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fallen_kuyak_lit.tres" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(32, 20)
+
+[node name="FallenKuyak" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1")
+title = "DEMİR KUYAK"
+description = "Mağaraya inen savaşçı burada kaldı, zırhı kaldı.
+Ağırdır: takla kısalır. Heybe: I"
+armor = ExtResource("armor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("area")
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(0.6, 0.66, 0.85, 0.35)
+material = SubResource("add")
+position = Vector2(0, -6)
+scale = Vector2(0.8, 0.6)
+texture = ExtResource("light")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+centered = false
+offset = Vector2(-28, -28)

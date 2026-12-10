@@ -78,7 +78,8 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 ### Menüler ve Kayıt
 - **Ana menü:** Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Çıkış
 - **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır. Müzik ve ses gürlüğü buradan ayarlanır
-- **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler: Silahlar, Takılar, Eşyalar. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`). Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
+- **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler: Silahlar, Zırhlar, Takılar, Eşyalar. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`). Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
+- **Zırh** (`data/armors/`, `ArmorData`): Tek yuva, tam takım; `Player.armors` listesinin ilki (kürk yakalı kaftan, savunması 0) baştan giyilidir. `defense` gelen hasardan oran düşer. `weight` (hafif, orta, ağır) takla hızını ve stamina bedelini değiştirir; çarpanlar `PlayerStats` "Zırh" grubunda. Zırh alp'in çizimini de değiştirir: `ArmorData.frames` silah kimliğine göre sayfa verir (yoksa silahın kendi çizimi). Yeni zırh: `alp.gd` içindeki `armor` dalına çizim ekle, her silah için `alp_<silah>_<zırh>.gd` sayfası üret. Dünyaya `ArmorPickup` ile konur; bulunan ve giyilen zırh kayda geçer. Zırh yalnızca dururken değişir
 - **Efektler** (Düşük / Orta / Yüksek) duraklatma menüsünde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi yoktur; yeni efektler de buna uymalı
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
@@ -137,7 +138,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 ### Bölge 3 planı: Tepegöz'ün Mağarası
 `scenes/levels/magara/tepegoz_magarasi.tscn`. Dede Korkut'taki Tepegöz: çobanın ve perinin oğlu, yurdun koyununu ve insanını yiyen tek gözlü dev.
 1. **Dağ eteği (yüzey, soldan sağa):** Orman çıkışı → yağmalanmış çoban ağılı (kırık çit, koyun kemikleri) → ağıl ağacı → kayalık yamaç (okçular) → mağara ağzı
-2. **Mağara (yeraltı):** Üst mağara sağa ve aşağı iner (kemik odası, düşen sarkıtlar). Kuyudan inilen derin geçit sola döner: kemik köprü (dipsiz yarığın üstünde çürük tahtalar), okçu kayası, mağara ağacı, kazıklı çukur
+2. **Mağara (yeraltı):** Üst mağara sağa ve aşağı iner (kemik odası, düşen sarkıtlar; kemik odasında ölmüş savaşçının **demir kuyağı**). Kuyudan inilen derin geçit sola döner: kemik köprü (dipsiz yarığın üstünde çürük tahtalar), okçu kayası, mağara ağacı, kazıklı çukur
 3. **Kısayol:** Derin geçidin sol ucundaki kapı yalnızca içeriden açılır, ağıldan inen kuyuya bağlar
 4. **Dar yarık (isteğe bağlı, yalnızca ruhla):** Kapının solunda. Ruh, bedenin sığmadığı yarıktan geçip düğümü çözer; kaya tıkacı yuvarlanır, kısayol kuyusunun dibindeki alt yol açılır. Ardında üçüncü ata tılsımı
 5. **Tepegöz'ün yatağı:** Mağara ağacının odasındaki dar kuyudan inilir; ocak, pınar gölcüğü, kemik yığınları ve duvarda zincire asılı kınsız kılıç. Tepegöz'ün arenası (`TepegozArena`). Bölge 4'e açılan kapı henüz yok
@@ -215,7 +216,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa), `alp_kuyak.gd`, `alp_balta_kuyak.gd` (zırh başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178); Tepegöz 216×176, ayak (96, 170)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Karakter boyası:** Bütün karakterler `character.gdshader` kullanır: kenar ışığı, vuruş parlaması, durum rengi, tehlike çevresi, dağılma. Ölüm ve ışınlanma karelerine dağılma çizilmez, `visual.dissolve` yapar
@@ -370,7 +371,7 @@ res://
 ### Aşama 7 — Eşya ve dünya
 - [ ] Silah düşürme, Heybe ve zırh
   - [x] Heybe ve iki silah yuvası
-  - [ ] Zırh (tek yuva, görünür; savunma ve ağırlık)
+  - [x] Zırh (tek yuva, görünür; savunma ve ağırlık): kaftan ve demir kuyak
   - [ ] Düşmandan düşen eşyalar, mızrak
 - [ ] Takılar (Peri Yüzüğü)
 - [ ] At

@@ -63,18 +63,18 @@ func _test_open_close() -> void:
 
 func _test_tabs() -> void:
 	await _tap(KEY_I)
-	_heybe.show_tab(1)
+	_heybe.show_tab(2)
 	_check("yüzük bulunmadan takılar boş", _heybe.items.is_empty())
 	_game.set_flag("taki:peri_yuzugu")
-	_heybe.show_tab(1)
+	_heybe.show_tab(2)
 	_check("Peri Yüzüğü takılarda", _heybe.items.size() == 1 and _heybe.items[0].id == "peri_yuzugu"
 			and _heybe.description_label.text.length() > 20 and _heybe.icon_rect.texture != null)
-	_heybe.show_tab(2)
+	_heybe.show_tab(3)
 	var flask: Node = _player.flask
 	_check("kımız sayısıyla görünüyor", _heybe.items.size() == 1 and _heybe.items[0].id == "kimiz"
 			and _heybe._mark(_heybe.items[0]) == "%d/%d" % [flask.charges, flask.max_charges])
 	_game.set_flag("tin:deneme")
-	_heybe.show_tab(2)
+	_heybe.show_tab(3)
 	_check("ata tılsımı sayısıyla görünüyor", _heybe.items.size() == 2 and _heybe._mark(_heybe.items[1]) == "1")
 	await _tap(KEY_I)
 

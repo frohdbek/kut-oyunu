@@ -20,6 +20,9 @@ const HEAD := [
 ]
 const HEAD_ANCHOR := Vector2(5, 13)
 
+## Kaftanın üstündeki zırh: "" kürk yakalı kaftan, "kuyak" demir pullu zırh. Silah sayfaları zırh başına ayrı üretilir.
+var armor := ""
+
 var _head_colors := {
 	n = Palette.NAVY[0], N = Palette.NAVY[1], M = Palette.NAVY[2], L = Palette.NAVY[3],
 	G = Palette.GOLD[2], d = Palette.SKIN[0],
@@ -76,6 +79,8 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	canvas.line(Vector2(back + 0.5, hem), Vector2(front - 1.0, hem - 0.5), Palette.GOLD[1], true)
 	# Önde açılan yaka çizgisi
 	canvas.line(waist + Vector2(3, 0), Vector2(lerpf(hip.x + 3.0, front, 0.5), hem), Palette.CRIMSON[0], true)
+	if armor == "kuyak":
+		_kuyak_skirt(canvas, waist, front, back, hem)
 
 	var across := Vector2.RIGHT.rotated(deg_to_rad(p.lean))
 	var body := PackedVector2Array([
@@ -85,6 +90,8 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	])
 	canvas.cloth(body, Palette.CRIMSON)
 	canvas.line(top + across * 3.5 + Vector2(0, 3), waist + Vector2(3.5, 0), Palette.GOLD[1], true)
+	if armor == "kuyak":
+		_kuyak_body(canvas, top, across, waist)
 	# Kemer ve toka
 	for row in 3:
 		var left := waist + Vector2(-5.4, row - 1.0)
@@ -98,6 +105,42 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	for i in 6:
 		canvas.dot(top + across * (i * 2.2 - 6.5) + Vector2(0, 4.2 if i % 2 == 0 else 3.4), Palette.FUR[2], true)
 		canvas.dot(top + across * (i * 2.2 - 5.5) + Vector2(0, 1.0), Palette.FUR[1], true)
+
+
+## Göktürk tipi pullu zırh: sıra sıra demir pullar, kenarı deri bağlı.
+func _kuyak_body(canvas: Canvas, top: Vector2, across: Vector2, waist: Vector2) -> void:
+	var plates := PackedVector2Array([
+		top - across * 5.4 + Vector2(0, 2.5), top + across * 5.6 + Vector2(0, 2.5),
+		waist + Vector2(5.2, -0.5), waist + Vector2(-4.8, -0.5),
+	])
+	canvas.cloth(plates, Palette.IRON)
+	_plate_rows(canvas, top.y + 4.0, waist.y - 1.0, waist.x - 5.0, waist.x + 5.5)
+
+
+func _kuyak_skirt(canvas: Canvas, waist: Vector2, front: float, back: float, hem: float) -> void:
+	var low := lerpf(waist.y, hem, 0.62)
+	var near := lerpf(waist.x + 5.5, front, 0.8)
+	var far := lerpf(waist.x - 5.0, back, 0.8)
+	var skirt := PackedVector2Array([
+		waist + Vector2(-5.0, 0), waist + Vector2(5.5, 0), Vector2(near, low), Vector2(far, low + 0.5),
+	])
+	canvas.cloth(skirt, Palette.IRON)
+	_plate_rows(canvas, waist.y + 2.0, low, back, front)
+	canvas.line(Vector2(far, low + 0.5), Vector2(near, low), Palette.LEATHER[2], true)
+
+
+## Pulların alt kenarları: iki pikselde bir koyu çizgi, sıralar arasında kaydırılmış dikiş noktaları.
+func _plate_rows(canvas: Canvas, from_y: float, to_y: float, left: float, right: float) -> void:
+	var row := 0
+	var y := from_y
+	while y < to_y:
+		canvas.line(Vector2(left, y), Vector2(right, y), Palette.IRON[0], true)
+		var x := left + (1.0 if row % 2 == 0 else 2.5)
+		while x < right:
+			canvas.dot(Vector2(x, y - 1.0), Palette.IRON[3], true)
+			x += 3.0
+		y += 2.0
+		row += 1
 
 
 func _head(canvas: Canvas, p: Dictionary) -> void:
@@ -130,6 +173,10 @@ func _sleeve(canvas: Canvas, start: Vector2, elbow: Vector2, hand: Vector2) -> v
 	canvas.capsule(start, elbow, 3.0, 2.5, Palette.CRIMSON)
 	var wrist := elbow.lerp(hand, 0.72)
 	canvas.capsule(elbow, wrist, 2.5, 2.2, Palette.CRIMSON)
+	if armor == "kuyak":
+		# Omuzluk ve demir kolluk
+		canvas.capsule(start, start.lerp(elbow, 0.5), 3.4, 3.0, Palette.IRON)
+		canvas.capsule(elbow.lerp(wrist, 0.3), wrist, 2.7, 2.5, Palette.IRON)
 	canvas.capsule(wrist, wrist.move_toward(hand, 0.8), 2.1, 2.1, Palette.GOLD)
 	canvas.capsule(hand, hand, 1.9, 1.9, Palette.SKIN)
 

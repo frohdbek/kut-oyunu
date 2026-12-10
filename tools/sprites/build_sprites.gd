@@ -12,6 +12,8 @@ const LIT := "diffuse_texture = ExtResource(\"sheet\")\nnormal_texture = ExtReso
 var _characters := {
 	alp = "res://tools/sprites/alp.gd",
 	alp_balta = "res://tools/sprites/alp_balta.gd",
+	alp_kuyak = "res://tools/sprites/alp_kuyak.gd",
+	alp_balta_kuyak = "res://tools/sprites/alp_balta_kuyak.gd",
 	alp_ruh = "res://tools/sprites/alp_ruh.gd",
 	kara_golge = "res://tools/sprites/kara_golge.gd",
 	kalkanli_golge = "res://tools/sprites/kalkanli_golge.gd",
@@ -50,6 +52,7 @@ var _props := {
 	root_bridge = "res://tools/environment/root_bridge.gd",
 	tin_relic = "res://tools/environment/tin_relic.gd",
 	planted_axe = "res://tools/environment/planted_axe.gd",
+	fallen_kuyak = "res://tools/environment/fallen_kuyak.gd",
 	reeds = "res://tools/environment/reeds.gd",
 	boulder = "res://tools/environment/boulder.gd",
 	rock_crack = "res://tools/environment/rock_crack.gd",

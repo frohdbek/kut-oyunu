@@ -1,11 +1,11 @@
 class_name Heybe
 extends CanvasLayer
 ## Heybe: alp'in taşıdığı eşyalar. Oyun durmaz; açıkken oyuncu tuşlara tepki vermez.
-## Silahlar iki yuvaya kuşanılır (F aralarında geçer); silah ancak dururken değişir.
+## Silahlar iki yuvaya kuşanılır (F aralarında geçer), zırh tek yuvadır; ikisi de ancak dururken değişir.
 
-enum Tab { WEAPONS, TALISMANS, GOODS }
+enum Tab { WEAPONS, ARMORS, TALISMANS, GOODS }
 
-const TAB_NAMES: Array[String] = ["Silahlar", "Takılar", "Eşyalar"]
+const TAB_NAMES: Array[String] = ["Silahlar", "Zırhlar", "Takılar", "Eşyalar"]
 const SLOT_MARKS: Array[String] = ["I", "II"]
 const SELECTED := Color(0.9, 0.72, 0.32)
 const NORMAL := Color(0.79, 0.73, 0.62)
@@ -39,6 +39,7 @@ func bind(player: Player) -> void:
 	_player = player
 	player.died.connect(close)
 	player.weapon_changed.connect(_refresh.unbind(1))
+	player.armor_changed.connect(_refresh.unbind(1))
 
 
 func _process(delta: float) -> void:
@@ -117,15 +118,20 @@ func selected() -> ItemData:
 	return items[index] if index < items.size() else null
 
 
-## Seçili eşyayı kullanır: silahsa kuşanılan yuvaya koyar.
+## Seçili eşyayı kullanır: silahı kuşanılan yuvaya koyar, zırhı giyer.
 func use_selected() -> void:
 	var item := selected()
-	if item is not WeaponData or item == _player.weapon:
+	if item == null or item == _player.weapon or item == _player.armor:
+		return
+	if item is not WeaponData and item is not ArmorData:
 		return
 	if not _player.can_interact():
-		_show_hint("Silah ancak dururken değişir")
+		_show_hint("%s ancak dururken değişir" % ("Silah" if item is WeaponData else "Zırh"))
 		return
-	_player.equip(item)
+	if item is WeaponData:
+		_player.equip(item)
+	else:
+		_player.wear(item)
 	AudioManager.play(&"equip")
 
 
@@ -134,6 +140,8 @@ func _tab_items() -> Array[ItemData]:
 	match tab:
 		Tab.WEAPONS:
 			found.assign(_player.owned_weapons())
+		Tab.ARMORS:
+			found.assign(_player.owned_armors())
 		Tab.TALISMANS:
 			found.assign(talismans.filter(func(item: ItemData) -> bool: return item.is_owned()))
 		Tab.GOODS:
@@ -179,6 +187,8 @@ func _mark(item: ItemData) -> String:
 		if slot == -1:
 			return ""
 		return SLOT_MARKS[slot] + (" *" if item == _player.weapon else "")
+	if item is ArmorData:
+		return "*" if item == _player.armor else ""
 	return item.amount_text(_player)
 
 
@@ -191,6 +201,9 @@ func _show_details(item: ItemData) -> void:
 
 
 func _stats(item: ItemData) -> String:
+	if item is ArmorData:
+		var armor := item as ArmorData
+		return "Savunma %d%%   %s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
 	if item is not WeaponData:
 		return ""
 	var weapon := item as WeaponData
@@ -203,7 +216,7 @@ func _stats(item: ItemData) -> String:
 
 
 func _default_hint() -> String:
-	return "Enter: kuşan    A/D: sekme    Esc: kapat" if tab == Tab.WEAPONS else "A/D: sekme    Esc: kapat"
+	return "Enter: kuşan    A/D: sekme    Esc: kapat" if tab in [Tab.WEAPONS, Tab.ARMORS] else "A/D: sekme    Esc: kapat"
 
 
 func _show_hint(text: String) -> void:

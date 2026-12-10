@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 signal died
 signal weapon_changed(weapon: WeaponData)
+signal armor_changed(armor: ArmorData)
 
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
@@ -16,6 +17,9 @@ const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
 @export var stats: PlayerStats
 @export var weapon: WeaponData ## Kuşanılan; başta ilk silah
 @export var weapons: Array[WeaponData] = [] ## Oyundaki bütün silahlar. İlki baştan vardır, kalanlar bulunur
+@export var armors: Array[ArmorData] = [] ## Oyundaki bütün zırhlar. İlki baştan giyilidir, kalanlar bulunur
+
+var armor: ArmorData ## Giyilen zırh
 
 var facing := 1
 ## Takla i-frame'i sırasında true olur.
@@ -83,6 +87,10 @@ func _ready() -> void:
 	if weapon == null:
 		GameManager.active_slot = 0
 		weapon = slot_weapon(0)
+	armor = armors[0]
+	for owned in owned_armors():
+		if owned.id == GameManager.armor_id:
+			armor = owned
 	_show_weapon()
 	GameFeel.warm_up.call_deferred(get_parent(), weapon.light_combo[0])
 
@@ -167,7 +175,7 @@ func try_roll() -> bool:
 	if not _is_buffered(&"roll") or _roll_cooldown_left > 0.0 or not is_on_floor():
 		return false
 	_buffers.erase(&"roll")
-	return stamina.try_spend(stats.roll_stamina_cost)
+	return stamina.try_spend(stats.roll_stamina_cost * stats.weight_roll_cost[armor.weight])
 
 
 func try_attack(action: StringName, attack: AttackData) -> bool:
@@ -236,6 +244,22 @@ func set_ambient(color: Color, duration: float) -> void:
 func refresh_tin() -> void:
 	tin.max_tin = _base_tin + GameManager.count_flags(GameManager.TIN_RELIC) * stats.tin_per_relic
 	tin.reset()
+
+
+func owned_armors() -> Array[ArmorData]:
+	return armors.filter(func(item: ArmorData) -> bool: return item == armors[0] or item.is_owned())
+
+
+## Zırhı giyer; alp'in çizimi zırha ve silaha göre değişir.
+func wear(new_armor: ArmorData) -> void:
+	armor = new_armor
+	GameManager.armor_id = armor.id
+	_show_weapon()
+	armor_changed.emit(armor)
+
+
+func roll_speed() -> float:
+	return stats.roll_speed * stats.weight_roll_speed[armor.weight]
 
 
 func owned_weapons() -> Array[WeaponData]:
@@ -335,7 +359,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"
-	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0))
+	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * (1.0 - armor.defense))
 	if is_empty_body:
 		tin.drain(stats.body_hit_tin)
 	visual.take_hit(hit)
@@ -406,7 +430,7 @@ func _release_input() -> void:
 
 
 func _show_weapon() -> void:
-	visual.set_frames(weapon.frames)
+	visual.set_frames(armor.frames_for(weapon))
 	visual.slash_color = weapon.slash_color
 	visual.slash_thickness = weapon.slash_thickness
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kaftan.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+defense = 0.0
+weight = 0
+id = "kaftan"
+display_name = "Kürk yakalı kaftan"
+description = "Kızıl kaftan, kürk yaka, altın kemer. Obada dikilmiş, obayla yanmamış.\n\nHafiftir; takla atan bedeni tutmaz."
+icon = ExtResource("icon")

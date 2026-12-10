@@ -7,7 +7,7 @@ var _elapsed := 0.0
 func enter() -> void:
 	_elapsed = 0.0
 	player.face_input()
-	player.velocity.x = player.facing * player.stats.roll_speed
+	player.velocity.x = player.facing * player.roll_speed()
 
 
 func exit() -> void:
@@ -22,7 +22,7 @@ func physics_update(delta: float) -> void:
 		_elapsed >= stats.iframe_start
 		and _elapsed < stats.iframe_start + stats.iframe_duration
 	)
-	player.velocity.x = player.facing * stats.roll_speed
+	player.velocity.x = player.facing * player.roll_speed()
 	player.apply_gravity(delta)
 	if _elapsed < stats.roll_duration:
 		return

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kuyak.png" id="icon"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_kuyak_frames.tres" id="sword"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_kuyak_frames.tres" id="axe"]
+
+[resource]
+script = ExtResource("1")
+defense = 0.3
+weight = 2
+frames = Dictionary[String, SpriteFrames]({
+"balta": ExtResource("axe"),
+"kilic": ExtResource("sword")
+})
+id = "kuyak"
+display_name = "Demir kuyak"
+description = "Deri kayışla birbirine bağlanmış sıra sıra demir pullar. Bir savaşçı bunu giyip mağaraya inmiş, çıkamamış.\n\nAğırdır: takla kısalır, daha çok soluk ister."
+icon = ExtResource("icon")

@@ -24,6 +24,9 @@
 [ext_resource type="Resource" path="res://data/weapons/sword.tres" id="sword"]
 [ext_resource type="Resource" path="res://data/weapons/axe.tres" id="axe"]
 [ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon_data"]
+[ext_resource type="Resource" path="res://data/armors/kaftan.tres" id="kaftan"]
+[ext_resource type="Resource" path="res://data/armors/kuyak.tres" id="kuyak"]
+[ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="armor_data"]
 [ext_resource type="Script" path="res://scenes/player/states/player_block.gd" id="block"]
 [ext_resource type="Script" path="res://scenes/player/states/player_heal.gd" id="heal"]
 [ext_resource type="Script" path="res://scripts/components/flask_component.gd" id="flask"]
@@ -59,6 +62,7 @@ script = ExtResource("1")
 stats = ExtResource("2")
 weapon = ExtResource("sword")
 weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe")])
+armors = Array[ExtResource("armor_data")]([ExtResource("kaftan"), ExtResource("kuyak")])
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
