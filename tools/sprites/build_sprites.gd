@@ -72,6 +72,7 @@ var _props := {
 	bone_pile = "res://tools/environment/bone_pile.gd",
 	cut_birch = "res://tools/environment/cut_birch.gd",
 	stele = "res://tools/environment/stele.gd",
+	tas_yigini = "res://tools/environment/tas_yigini.gd",
 	keregu = "res://tools/environment/keregu.gd",
 	root_gate = "res://tools/environment/root_gate.gd",
 }

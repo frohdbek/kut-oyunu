@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/tin_relic.tscn" id="23_r7003"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/cut_birch.tscn" id="28_8cvb8"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="29_28sba"]
+[ext_resource type="PackedScene" path="res://scenes/objects/offering.tscn" id="30_rgu5g"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="axe"]
@@ -467,6 +468,12 @@ position = Vector2(824, 268)
 line = "Bu kayına bez bağlardık. Kim kesti, kime verdi?"
 
 [node name="Air" parent="." unique_id=392361580 instance=ExtResource("air")]
+
+[node name="TasYigini1" parent="." unique_id=794303175 instance=ExtResource("30_rgu5g")]
+position = Vector2(2864, 320)
+offering_id = "oba_tas_yigini"
+line = "Taş üstüne taş. Geçen her yolcu bir taş bırakmış; sonuncusu çok eski."
+tin = 40.0
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

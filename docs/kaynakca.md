@@ -428,6 +428,17 @@ Arayüz çizimleri `tools/ui/build_ui.gd` ile üretilir. Motifler süsleme için
 **Açılış sahnesi**
 - **Oyunda:** Beş kare: Bayterek'in dallarında doğan kutlar, çürüyen kök, yanan oba, kutu kopan alp, Asena'nın sözü. Kutların dallarda doğması §1'deki Bayterek maddesine dayanır. Sözlerin kendisi [UYDURMA]; hikâyenin hiçbir sırrını açmaz.
 
+## 5. Dünya tasarımı (Aralık 2026, /dunya-tasarimi)
+
+Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. Burada yalnızca oyuna giren unsurlar var.
+
+### Adak ve saçı (`Offering`)
+- **Taş yığını (oba):** Türk obası, taş yığılarak yapılan küçük bir tepedir; ibadet yeridir ve yanında kurban kesilir (Ögel M2, s. 463). Oyunda: yolcuların taş eklediği yığın; taş koyan Tin toplar [YORUM].
+- **Taş heykele ok bırakmak:** Kıpçak bozkırındaki taş heykellere yaklaşan okluğundan bir ok bırakırdı, çoban bir koyun keserdi (İnan, s. 179).
+- **Saçı:** Kımız, süt ve yağ saçmak kansız kurbandır (İnan, s. 98, 100). İlk lokma ve ilk yudum ocağın hakkıdır (Ögel M2, s. 514). Oyunda saçı bir yudum kımız harcar.
+- **Ağaca bez bağlamak:** Kutlu ağaca kurban kesilirken paçavra bağlanır; bez yoksa at yelesinden kıl bırakılır (Ögel M2, s. 472). Ağaca ve davula bağlanan paçavraya "yalama" denir (İnan, s. 98).
+- Adağın karşılığı (Tin, Kut, eşya, açılan yol): [UYDURMA].
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).

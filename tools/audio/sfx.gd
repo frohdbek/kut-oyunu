@@ -32,7 +32,7 @@ const PEAKS := {
 	tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
-	birds_flush = -14.0,
+	birds_flush = -14.0, offering = -12.0,
 }
 
 
@@ -1006,4 +1006,15 @@ func birds_flush() -> Synth:
 		s.noise(at, 0.035, 1600.0, 900.0, 1.2, 0.5 * (1.0 - i / 30.0), 0.001, 0.02)
 	for i in 3:
 		s.tone(0.05 + i * 0.12, 0.05, 4200.0, 3600.0, 0.05, 0.002, 0.03)
+	return s
+
+
+## Adak: taşın taşa değişi ya da saçının dökülüşü, ardından kopuzun tek, yumuşak teli.
+func offering() -> Synth:
+	var s := Synth.new(2.0)
+	s.noise(0.0, 0.12, 900.0, 400.0, 2.0, 0.6, 0.002, 0.08)
+	s.noise(0.05, 0.4, 3000.0, 1200.0, 1.5, 0.25, 0.05, 0.3)
+	s.pluck(0.18, 146.8, 0.6, 1.6, 0.5, 0.997)
+	s.pluck(0.3, 220.0, 0.5, 1.4, 0.45, 0.997)
+	s.reverb(0.5, 1.6)
 	return s
