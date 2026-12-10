@@ -2,14 +2,14 @@ class_name Heybe
 extends CanvasLayer
 ## Heybe: alp'in taşıdığı eşyalar. Oyun durmaz; açıkken oyuncu tuşlara tepki vermez.
 ## Silahlar iki yuvaya kuşanılır (F aralarında geçer), zırh tek yuvadır, takılar iki yuvaya takılır; hepsi ancak dururken değişir.
+## Solda sekmenin eşyaları (simge, ad, yuva işareti), sağda seçilenin büyük simgesi, durumu, sayıları ve hikâyesi.
 
 enum Tab { WEAPONS, ARMORS, TALISMANS, GOODS }
 
 const TAB_NAMES: Array[String] = ["Silahlar", "Zırhlar", "Takılar", "Eşyalar"]
 const SLOT_MARKS: Array[String] = ["I", "II"]
-const SELECTED := Color(0.9, 0.72, 0.32)
-const NORMAL := Color(0.79, 0.73, 0.62)
-const FADED := Color(0.42, 0.42, 0.5)
+const EQUIPPED := preload("res://assets/ui/frames/equipped.png")
+const ROW_HEIGHT := 26
 
 @export var goods: Array[ItemData] = [] ## Eşyalar sekmesi; bulunanlar görünür
 @export var hint_hold := 1.6 ## Uyarı yazısının kalma süresi, sn
@@ -21,10 +21,12 @@ var items: Array[ItemData] = [] ## Açık sekmede görünen eşyalar
 var _player: Player
 var _hint_left := 0.0
 
+@onready var panel: Control = $Center
 @onready var tab_row: HBoxContainer = %TabRow
 @onready var rows: VBoxContainer = %Rows
 @onready var icon_rect: TextureRect = %Icon
 @onready var name_label: Label = %Name
+@onready var status_label: Label = %Status
 @onready var stats_label: Label = %Stats
 @onready var description_label: Label = %Description
 @onready var hint_label: Label = %Hint
@@ -32,6 +34,9 @@ var _hint_left := 0.0
 
 func _ready() -> void:
 	hide()
+	for i in tab_row.get_child_count():
+		(tab_row.get_child(i) as Button).pressed.connect(show_tab.bind(i))
+	UI.device_changed.connect(func() -> void: hint_label.text = _default_hint())
 
 
 func bind(player: Player) -> void:
@@ -64,14 +69,15 @@ func _input(event: InputEvent) -> void:
 		return
 	var handled := true
 	if event.is_action_pressed(&"inventory") or event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause"):
+		AudioManager.play(&"ui_back")
 		close()
 	elif event.is_action_pressed(&"ui_up") or event.is_action_pressed(&"move_up"):
 		select(index - 1)
 	elif event.is_action_pressed(&"ui_down") or event.is_action_pressed(&"move_down"):
 		select(index + 1)
-	elif event.is_action_pressed(&"ui_left") or event.is_action_pressed(&"move_left"):
+	elif event.is_action_pressed(&"ui_tab_prev") or event.is_action_pressed(&"ui_left") or event.is_action_pressed(&"move_left"):
 		show_tab(posmod(tab - 1, TAB_NAMES.size()))
-	elif event.is_action_pressed(&"ui_right") or event.is_action_pressed(&"move_right"):
+	elif event.is_action_pressed(&"ui_tab_next") or event.is_action_pressed(&"ui_right") or event.is_action_pressed(&"move_right"):
 		show_tab(posmod(tab + 1, TAB_NAMES.size()))
 	elif event.is_action_pressed(&"ui_accept") or event.is_action_pressed(&"interact"):
 		use_selected()
@@ -85,7 +91,8 @@ func open() -> void:
 	_player.input_locked = true
 	show()
 	show_tab(tab)
-	AudioManager.play(&"ui_select")
+	UI.pop_in(panel)
+	AudioManager.play(&"ui_open")
 
 
 func close() -> void:
@@ -99,7 +106,7 @@ func close() -> void:
 func show_tab(new_tab: int) -> void:
 	if new_tab != tab:
 		index = 0
-		AudioManager.play(&"ui_move")
+		AudioManager.play(&"ui_tab")
 	tab = new_tab as Tab
 	_refresh()
 
@@ -168,28 +175,59 @@ func _refresh() -> void:
 	items = _tab_items()
 	index = clampi(index, 0, maxi(items.size() - 1, 0))
 	for i in tab_row.get_child_count():
-		var label := tab_row.get_child(i) as Label
-		label.add_theme_color_override(&"font_color", SELECTED if i == tab else FADED)
+		(tab_row.get_child(i) as Button).set_pressed_no_signal(i == tab)
 	for child in rows.get_children():
+		rows.remove_child(child)
 		child.queue_free()
 	if items.is_empty():
-		rows.add_child(_row("Boş", "", FADED))
+		var empty := Label.new()
+		empty.text = "Heybenin bu gözü boş."
+		empty.theme_type_variation = &"FadedLabel"
+		empty.add_theme_font_size_override(&"font_size", 8)
+		rows.add_child(empty)
 	for i in items.size():
-		rows.add_child(_row(items[i].display_name, _mark(items[i]), SELECTED if i == index else NORMAL))
+		rows.add_child(_row(items[i], i == index))
 	_show_details(selected())
 
 
-func _row(text: String, mark: String, color: Color) -> Control:
-	var row := HBoxContainer.new()
-	var name_part := Label.new()
-	name_part.text = text
-	name_part.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_part.add_theme_color_override(&"font_color", color)
-	var mark_part := Label.new()
-	mark_part.text = mark
-	mark_part.add_theme_color_override(&"font_color", color)
-	row.add_child(name_part)
-	row.add_child(mark_part)
+## Bir eşya satırı: seçiliyse altın toka çerçevesinde; kuşanılansa sağında toka rozeti ve yuvası.
+func _row(item: ItemData, is_selected: bool) -> Control:
+	var row := Button.new()
+	row.focus_mode = Control.FOCUS_NONE
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.toggle_mode = true
+	row.set_pressed_no_signal(is_selected)
+	row.icon = item.icon
+	row.text = item.display_name
+	row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	row.custom_minimum_size.y = ROW_HEIGHT
+	row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	for side: StringName in [&"normal", &"hover", &"disabled"]:
+		row.add_theme_stylebox_override(side, StyleBoxEmpty.new())
+	row.add_theme_constant_override(&"h_separation", 4)
+	var mark := _mark(item)
+	if not mark.is_empty() or _is_worn(item):
+		var tag := HBoxContainer.new()
+		tag.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+		tag.offset_left = -44.0
+		tag.offset_right = -5.0
+		tag.offset_top = -6.0
+		tag.offset_bottom = 6.0
+		tag.alignment = BoxContainer.ALIGNMENT_END
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.add_theme_constant_override(&"separation", 2)
+		if _is_worn(item):
+			var badge := TextureRect.new()
+			badge.texture = EQUIPPED
+			badge.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			tag.add_child(badge)
+		if not mark.is_empty():
+			var label := Label.new()
+			label.text = mark.trim_suffix(" *")
+			label.theme_type_variation = &"HeaderLabel" if _is_worn(item) else &"StatLabel"
+			label.add_theme_font_size_override(&"font_size", 8)
+			tag.add_child(label)
+		row.add_child(tag)
 	return row
 
 
@@ -208,12 +246,41 @@ func _mark(item: ItemData) -> String:
 	return item.amount_text(_player)
 
 
+## Kuşanılan: eldeki silah, giyilen zırh, takılı takı.
+func _is_worn(item: ItemData) -> bool:
+	if item is WeaponData:
+		return item == _player.weapon
+	if item is ArmorData:
+		return item == _player.armor
+	if item is TalismanData:
+		return GameManager.talisman_slots.has(item.id)
+	return false
+
+
 func _show_details(item: ItemData) -> void:
 	icon_rect.texture = item.icon if item != null else null
 	name_label.text = item.display_name if item != null else ""
 	description_label.text = item.description if item != null else ""
+	status_label.text = _status(item)
 	stats_label.text = _stats(item)
 	stats_label.visible = not stats_label.text.is_empty()
+
+
+func _status(item: ItemData) -> String:
+	if item == null:
+		return ""
+	if item is WeaponData:
+		var slot := GameManager.weapon_slots.find(item.id)
+		if item == _player.weapon:
+			return "Elde  ·  %s. yuva" % SLOT_MARKS[slot]
+		return "%s. yuvada" % SLOT_MARKS[slot] if slot != -1 else "Heybede"
+	if item is ArmorData:
+		return "Giyili" if item == _player.armor else "Heybede"
+	if item is TalismanData:
+		var worn := GameManager.talisman_slots.find(item.id)
+		return "Takılı  ·  %s. yuva" % SLOT_MARKS[worn] if worn != -1 else "Heybede"
+	var amount := item.amount_text(_player)
+	return "Sayı: %s" % amount if not amount.is_empty() else ""
 
 
 func _stats(item: ItemData) -> String:
@@ -221,7 +288,7 @@ func _stats(item: ItemData) -> String:
 		return _talisman_stats(item)
 	if item is ArmorData:
 		var armor := item as ArmorData
-		return "Savunma %d%%   %s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
+		return "Savunma %d%%\n%s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
 	if item is not WeaponData:
 		return ""
 	var weapon := item as WeaponData
@@ -229,7 +296,7 @@ func _stats(item: ItemData) -> String:
 	var lines := "Hafif %d   Ağır %d" % [
 		roundi(weapon.light_combo[0].damage * power), roundi(weapon.heavy_attack.damage * power)]
 	if weapon.all_attacks().any(func(attack: AttackData) -> bool: return attack != null and attack.breaks_guard):
-		lines += "   Kalkan yarar"
+		lines += "\nKalkan yarar"
 	return lines
 
 
@@ -245,16 +312,16 @@ func _talisman_stats(talisman: TalismanData) -> String:
 		parts.append("Öldürünce Tin +%d" % roundi(talisman.kill_tin))
 	if talisman.seals_spirit:
 		parts.append("Ruh çıkamaz")
-	return "   ".join(parts)
+	return "\n".join(parts)
 
 
 func _default_hint() -> String:
 	match tab:
 		Tab.WEAPONS, Tab.ARMORS:
-			return "Enter: kuşan    A/D: sekme    Esc: kapat"
+			return UI.hint([["accept", "kuşan"], ["tab", "sekme"], ["back", "kapat"]])
 		Tab.TALISMANS:
-			return "Enter: tak / çıkar    A/D: sekme    Esc: kapat"
-	return "A/D: sekme    Esc: kapat"
+			return UI.hint([["accept", "tak / çıkar"], ["tab", "sekme"], ["back", "kapat"]])
+	return UI.hint([["tab", "sekme"], ["back", "kapat"]])
 
 
 func _show_hint(text: String) -> void:

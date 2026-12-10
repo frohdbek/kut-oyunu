@@ -1,10 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/heybe.gd" id="1"]
-[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="2"]
 [ext_resource type="Resource" path="res://data/items/kimiz.tres" id="kimiz"]
 [ext_resource type="Resource" path="res://data/items/ata_tilsimi.tres" id="relic"]
 [ext_resource type="Resource" path="res://data/items/kirik_tamga.tres" id="tamga"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/tab_weapons.png" id="tw"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/tab_armors.png" id="ta"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/tab_talismans.png" id="tt"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/tab_goods.png" id="tg"]
 
 [node name="Heybe" type="CanvasLayer"]
 layer = 15
@@ -16,60 +20,77 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.02, 0.02, 0.05, 0.55)
+color = Color(0.02, 0.02, 0.05, 0.6)
 
 [node name="Center" type="CenterContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = ExtResource("2")
 
 [node name="Panel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(360, 196)
+custom_minimum_size = Vector2(430, 236)
 layout_mode = 2
 
 [node name="Body" type="VBoxContainer" parent="Center/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 6
-
-[node name="Title" type="Label" parent="Center/Panel/Body"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.72, 0.32, 1)
-theme_override_font_sizes/font_size = 14
-text = "Heybe"
-horizontal_alignment = 1
+theme_override_constants/separation = 3
 
 [node name="TabRow" type="HBoxContainer" parent="Center/Panel/Body"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 2
 alignment = 1
-theme_override_constants/separation = 18
 
-[node name="Weapons" type="Label" parent="Center/Panel/Body/TabRow"]
+[node name="Weapons" type="Button" parent="Center/Panel/Body/TabRow"]
 layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
 text = "Silahlar"
+icon = ExtResource("tw")
 
-[node name="Armors" type="Label" parent="Center/Panel/Body/TabRow"]
+[node name="Armors" type="Button" parent="Center/Panel/Body/TabRow"]
 layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
 text = "Zırhlar"
+icon = ExtResource("ta")
 
-[node name="Talismans" type="Label" parent="Center/Panel/Body/TabRow"]
+[node name="Talismans" type="Button" parent="Center/Panel/Body/TabRow"]
 layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
 text = "Takılar"
+icon = ExtResource("tt")
 
-[node name="Goods" type="Label" parent="Center/Panel/Body/TabRow"]
+[node name="Goods" type="Button" parent="Center/Panel/Body/TabRow"]
 layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"TabButton"
+toggle_mode = true
 text = "Eşyalar"
+icon = ExtResource("tg")
+
+[node name="Divider" type="TextureRect" parent="Center/Panel/Body"]
+layout_mode = 2
+texture = ExtResource("2")
+stretch_mode = 1
 
 [node name="Columns" type="HBoxContainer" parent="Center/Panel/Body"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 
-[node name="Rows" type="VBoxContainer" parent="Center/Panel/Body/Columns"]
+[node name="List" type="PanelContainer" parent="Center/Panel/Body/Columns"]
+custom_minimum_size = Vector2(146, 0)
+layout_mode = 2
+theme_type_variation = &"InsetPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel/Body/Columns/List"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_constants/separation = 2
 
@@ -84,29 +105,53 @@ theme_override_constants/separation = 6
 
 [node name="Icon" type="TextureRect" parent="Center/Panel/Body/Columns/Details/Header"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
-stretch_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Name" type="Label" parent="Center/Panel/Body/Columns/Details/Header"]
-unique_name_in_owner = true
+[node name="Titles" type="VBoxContainer" parent="Center/Panel/Body/Columns/Details/Header"]
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 4
-theme_override_colors/font_color = Color(0.9, 0.72, 0.32, 1)
+theme_override_constants/separation = 0
 
-[node name="Stats" type="Label" parent="Center/Panel/Body/Columns/Details"]
+[node name="Name" type="Label" parent="Center/Panel/Body/Columns/Details/Header/Titles"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.66, 0.7, 0.78, 1)
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 12
 
-[node name="Description" type="Label" parent="Center/Panel/Body/Columns/Details"]
+[node name="Status" type="Label" parent="Center/Panel/Body/Columns/Details/Header/Titles"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
+theme_type_variation = &"FadedLabel"
+theme_override_font_sizes/font_size = 8
+
+[node name="Stats" type="Label" parent="Center/Panel/Body/Columns/Details/Header/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatLabel"
+theme_override_font_sizes/font_size = 9
+theme_override_constants/line_spacing = 0
+
+[node name="Lore" type="PanelContainer" parent="Center/Panel/Body/Columns/Details"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"InsetPanel"
+
+[node name="Description" type="Label" parent="Center/Panel/Body/Columns/Details/Lore"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"LoreLabel"
+theme_override_font_sizes/font_size = 9
 autowrap_mode = 3
 
 [node name="Hint" type="Label" parent="Center/Panel/Body"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.42, 0.42, 0.5, 1)
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 8
 horizontal_alignment = 1
