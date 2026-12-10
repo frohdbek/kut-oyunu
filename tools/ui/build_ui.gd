@@ -21,7 +21,7 @@ const MARGINS := {
 	tab = [5, 5, 5, 4],
 	tab_focus = [5, 5, 5, 4],
 	bar = [2, 2, 2, 2],
-	bar_boss = [15, 5, 15, 5],
+	bar_boss = [13, 5, 13, 3],
 	strip = [14, 3, 14, 3],
 	slider = [2, 2, 2, 2],
 	slider_fill = [1, 2, 1, 2],
@@ -291,28 +291,33 @@ func _bar() -> Image:
 	return image
 
 
-## Boss barı: iki ucunda dışa kıvrılan koçboynuzu, ortası altın çerçeve.
+## Boss barı: iki ucunda içe kıvrılan koçboynuzu, ortası altın çerçeve. Boyu sabittir (14 px):
+## boynuzlar dikey dilime taşar, bar bu boydan başka boyda çizilmemeli.
 func _bar_boss() -> Image:
-	var image := _blank(48, 12)
+	var image := _blank(32, 14)
 	var horn := [
-		"..xxxxx.......",
-		".x23332x......",
-		"x2xxxx3x......",
-		"x3x.x23xxxxxxx",
-		"x3x.x2x1222222",
-		"x3xx22x1......",
-		"x23331x1......",
-		".x111xx1222222",
-		"..xxx..xxxxxxx",
-		"..............",
+		"...xxxxx.....",
+		"..x23332x....",
+		".x2xxxxx3x...",
+		"x2x.....x3xxx",
+		"x3x.xxx..x322",
+		"x3x.x23x.x3x.",
+		"x3x.x3rx.x3x.",
+		"x3x.x2xx.x2x.",
+		"x2x..x..x21x.",
+		".x21xxxx21xx.",
+		"..x11111xx2x.",
+		"...xxxxx.x111",
+		".........xxxx",
+		".............",
 	]
-	_stamp(image, horn, GOLD_KEYS, Vector2i(1, 1))
-	_stamp(image, horn, GOLD_KEYS, Vector2i(33, 1), true)
-	for x in range(15, 33):
-		_dot(image, x, 4, X)
-		_dot(image, x, 5, Palette.GOLD[2])
-		_dot(image, x, 8, Palette.GOLD[1])
-		_dot(image, x, 9, X)
+	_stamp(image, horn, GOLD_KEYS, Vector2i(0, 0))
+	_stamp(image, horn, GOLD_KEYS, Vector2i(19, 0), true)
+	for x in range(13, 19):
+		_dot(image, x, 3, X)
+		_dot(image, x, 4, Palette.GOLD[2])
+		_dot(image, x, 11, Palette.GOLD[1])
+		_dot(image, x, 12, X)
 	return image
 
 

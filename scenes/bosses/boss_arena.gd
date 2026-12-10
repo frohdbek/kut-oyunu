@@ -50,6 +50,7 @@ func set_darkness(active: bool) -> void:
 
 func set_rage(active: bool) -> void:
 	AudioManager.set_music_intensity(active)
+	_hud().set_boss_rage(active)
 
 
 ## Dünya koordinatındaki x değerini duvarlardan `margin` px içeride tutar.

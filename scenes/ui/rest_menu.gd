@@ -23,6 +23,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
+		AudioManager.play(&"ui_back")
 		close()
 
 
@@ -32,6 +33,8 @@ func open(player: Player) -> void:
 	_refresh()
 	show()
 	buttons[GameManager.VITALITY].grab_focus()
+	UI.pop_in($Center)
+	AudioManager.play(&"ui_open")
 
 
 func close() -> void:

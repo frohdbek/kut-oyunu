@@ -18,6 +18,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
+		AudioManager.play(&"ui_back")
 		close()
 
 
@@ -35,6 +36,8 @@ func open(post: HitchingPost) -> void:
 	get_tree().paused = true
 	show()
 	(_buttons[0] if not _buttons.is_empty() else stay_button).grab_focus()
+	UI.pop_in($Center)
+	AudioManager.play(&"ui_open")
 
 
 func close() -> void:

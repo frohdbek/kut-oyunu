@@ -58,6 +58,7 @@ func show_boss(display_name: String, health: HealthComponent) -> void:
 
 
 func hide_boss() -> void:
+	boss_bar.set_tint(Color.WHITE)
 	boss_panel.hide()
 
 
@@ -76,11 +77,11 @@ func _fade_text(label: Label, text: String, hold: float, running: Tween) -> Twee
 
 
 func _show_kut(amount: int) -> void:
-	kut_label.text = "Kut  %d" % amount
+	kut_label.text = str(amount)
 
 
 func _show_flask(charges: int) -> void:
-	flask_label.text = "Kımız  %d" % charges
+	flask_label.text = str(charges)
 
 
 ## Tek silah varken adını göstermeye gerek yok.
@@ -92,3 +93,8 @@ func _show_weapon(player: Player) -> void:
 func _show_bar(current: float, maximum: float, bar: StatBar) -> void:
 	bar.size.x = minf(roundf(maximum * pixels_per_point), max_bar_width)
 	bar.set_value(current, maximum)
+
+
+## Boss öfkelenince (faz 2) barın koçboynuzları kızıla döner.
+func set_boss_rage(active: bool) -> void:
+	boss_bar.set_tint(Color(1.0, 0.45, 0.4) if active else Color.WHITE)
