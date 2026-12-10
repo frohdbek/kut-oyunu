@@ -10,6 +10,7 @@ const SOUND := &"Sound" ## Efekt, ortam ve menü seslerinin ortak kanalı
 const AMBIENCE := &"Ambience"
 const WORLD := &"World"
 const SILENT_DB := -60.0
+const VOLUME_BUSES: Array[StringName] = [MUSIC, SOUND, AMBIENCE, WORLD] ## Ayarlardan gürlüğü değişen kanallar
 
 @export var world_voices := 20 ## Aynı anda duyulabilecek konumlu ses sayısı
 @export var flat_voices := 8
@@ -155,7 +156,7 @@ func set_volume(bus: StringName, volume: float) -> void:
 func save_settings() -> void:
 	var file := ConfigFile.new()
 	file.load(settings_path) # Aynı dosyadaki görüntü ayarları korunur.
-	for bus: StringName in [MUSIC, SOUND]:
+	for bus: StringName in VOLUME_BUSES:
 		file.set_value("audio", bus, get_volume(bus))
 	var error := file.save(settings_path)
 	if error != OK:
@@ -166,7 +167,7 @@ func load_settings() -> void:
 	var file := ConfigFile.new()
 	if file.load(settings_path) != OK:
 		return
-	for bus: StringName in [MUSIC, SOUND]:
+	for bus: StringName in VOLUME_BUSES:
 		set_volume(bus, float(file.get_value("audio", bus, get_volume(bus))))
 
 

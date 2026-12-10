@@ -125,14 +125,16 @@ func _test_menu_row() -> void:
 	_settings.effects = 2
 	var menu: CanvasLayer = _level.pause_menu
 	menu.open()
-	for i in 3:
-		await _tap(KEY_S)
-	_check("S ile efekt satırına iniliyor", menu.effects_button.has_focus() and menu.effects_button.text.ends_with("Yüksek"))
+	await _tap(KEY_S)
+	await _tap(KEY_ENTER)
+	await _tap(KEY_E)
+	var row: Button = menu.settings_menu.effects_button
+	_check("ayarların Görüntü sekmesi efekt satırıyla açılıyor", row.has_focus() and row.text.contains("Yüksek"))
 	await _tap(KEY_A)
-	_check("A düşürüyor", _settings.effects == 1 and menu.effects_button.text.ends_with("Orta") and menu.effects_button.has_focus())
+	_check("A düşürüyor", _settings.effects == 1 and row.text.contains("Orta") and row.has_focus())
 	await _pad(JOY_BUTTON_DPAD_LEFT)
 	await _pad(JOY_BUTTON_DPAD_LEFT)
-	_check("gamepad sol en aza indiriyor, orada duruyor", _settings.effects == 0 and menu.effects_button.text.ends_with("Düşük"))
+	_check("gamepad sol en aza indiriyor, orada duruyor", _settings.effects == 0 and row.text.contains("Düşük"))
 	await _pad(JOY_BUTTON_DPAD_RIGHT)
 	await _pad(JOY_BUTTON_A)
 	_check("gamepad sağ ve A yükseltiyor", _settings.effects == 2)

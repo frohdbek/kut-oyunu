@@ -211,6 +211,8 @@ func _test_volume() -> void:
 	await _tap(KEY_ESCAPE)
 	await _tap(KEY_S)
 	_check("menüde gezinme sesi", _heard.has(&"ui_move"))
+	await _tap(KEY_ENTER)
+	_check("ayarlar açılış sesiyle açılıyor", _heard.has(&"ui_open") and _level.pause_menu.settings_menu.visible)
 	await _tap(KEY_A)
 	await _tap(KEY_A)
 	await _tap(KEY_S)
@@ -221,6 +223,11 @@ func _test_volume() -> void:
 	_audio.set_volume(&"Music", 0.1)
 	_audio.load_settings()
 	_check("ayar dosyadan geri geliyor", absf(_audio.get_volume(&"Music") - 0.8) < 0.01)
+	await _tap(KEY_E)
+	_check("sekme sesi", _heard.has(&"ui_tab"))
+	await _tap(KEY_ESCAPE)
+	_check("Esc ayarlardan geri sesiyle çıkıyor", _heard.has(&"ui_back") and paused
+			and not _level.pause_menu.settings_menu.visible)
 	await _tap(KEY_ESCAPE)
 	_check("menü kapanıyor", not paused)
 

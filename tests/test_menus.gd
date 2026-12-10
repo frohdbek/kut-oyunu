@@ -4,6 +4,7 @@ extends SceneTree
 
 const MENU := "res://scenes/ui/main_menu.tscn"
 const OBA := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const INTRO := "res://scenes/ui/intro.tscn"
 
 var _failures := 0
 var _game: Node
@@ -22,6 +23,7 @@ func _run() -> void:
 	_save.save_path = "user://test_save.json"
 	_save.delete_save()
 	_save.load_game()
+	root.get_node("UI").intro_seen = false
 
 	_check("oyun ana menüyle açılıyor", ProjectSettings.get_setting("application/run/main_scene") == MENU)
 	_fade.change_scene(MENU)
@@ -44,11 +46,33 @@ func _test_first_launch() -> void:
 	_check("kayıt yokken Devam Et gizli, Yeni Oyun seçili", not current_scene.continue_button.visible
 			and current_scene.new_game_button.has_focus())
 	await _tap(KEY_S)
+	_check("S ile Ayarlar'a iniliyor", current_scene.settings_button.has_focus())
+	await _tap(KEY_S)
 	_check("S ile Çıkış'a iniliyor", current_scene.quit_button.has_focus())
 	await _tap(KEY_W)
 	await _tap(KEY_ENTER)
+	var settings: CanvasLayer = current_scene.settings_menu
+	_check("Ayarlar açılıyor, ilk ayar seçili", settings.visible and not current_scene.main_buttons.visible
+			and current_scene.get_viewport().gui_get_focus_owner() is HSlider)
+	await _pad(JOY_BUTTON_RIGHT_SHOULDER)
+	await _pad(JOY_BUTTON_RIGHT_SHOULDER)
+	_check("RB ile Kontroller sekmesine geçiliyor", settings.page == 2 and settings.pages[2].visible
+			and not settings.pages[0].visible)
+	await _tap(KEY_Q)
+	_check("Q ile geri, Görüntü sekmesi", settings.page == 1 and settings.effects_button.has_focus())
+	await _pad(JOY_BUTTON_B)
+	_check("B ayarları kapatıyor, Ayarlar seçili", not settings.visible and current_scene.main_buttons.visible
+			and current_scene.settings_button.has_focus())
+	await _tap(KEY_W)
+	await _tap(KEY_ENTER)
 	await _scene_ready()
-	_check("Yeni Oyun ilk bölgeyi açıyor", current_scene.scene_file_path == OBA and not paused)
+	_check("ilk Yeni Oyun açılış sahnesini oynatıyor", current_scene.scene_file_path == INTRO)
+	await _frames(400)
+	_check("açılış kareleri ilerliyor", current_scene.shot_index >= 1 and not current_scene.is_done)
+	await _tap(KEY_ESCAPE)
+	await _scene_ready()
+	_check("tek tuşla atlanıyor, ilk bölge açılıyor", current_scene.scene_file_path == OBA and not paused
+			and root.get_node("UI").intro_seen)
 
 
 func _test_pause() -> void:
@@ -125,7 +149,7 @@ func _test_return_to_menu() -> void:
 	_game.add_kut(75)
 	current_scene.player.respawn(Vector2(1500.0, 320.0))
 	await _tap(KEY_ESCAPE)
-	for i in 4: # Aradaki iki ses ayarı ve efekt düzeyi geçilir.
+	for i in 2: # Ayarlar geçilir.
 		await _tap(KEY_S)
 	await _tap(KEY_ENTER)
 	await _tap(KEY_ESCAPE)

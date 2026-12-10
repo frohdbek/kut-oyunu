@@ -1,9 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1"]
-[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="2"]
-[ext_resource type="Script" path="res://scenes/ui/volume_slider.gd" id="3"]
-[ext_resource type="Script" path="res://scenes/ui/effects_button.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="3"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -20,7 +19,6 @@ color = Color(0.02, 0.02, 0.05, 0.65)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme = ExtResource("2")
 
 [node name="Panel" type="PanelContainer" parent="Center"]
 custom_minimum_size = Vector2(210, 0)
@@ -32,54 +30,24 @@ theme_override_constants/separation = 4
 
 [node name="Title" type="Label" parent="Center/Panel/Rows"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.72, 0.32, 1)
-theme_override_font_sizes/font_size = 14
+theme_type_variation = &"TitleLabel"
 text = "Duraklatıldı"
 horizontal_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="Center/Panel/Rows"]
+layout_mode = 2
+texture = ExtResource("3")
+stretch_mode = 1
 
 [node name="ResumeButton" type="Button" parent="Center/Panel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Devam Et"
 
-[node name="MusicRow" type="HBoxContainer" parent="Center/Panel/Rows"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Center/Panel/Rows/MusicRow"]
-custom_minimum_size = Vector2(70, 0)
-layout_mode = 2
-text = "Müzik"
-
-[node name="MusicSlider" type="HSlider" parent="Center/Panel/Rows/MusicRow"]
+[node name="SettingsButton" type="Button" parent="Center/Panel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-max_value = 10.0
-script = ExtResource("3")
-bus = &"Music"
-
-[node name="SoundRow" type="HBoxContainer" parent="Center/Panel/Rows"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Center/Panel/Rows/SoundRow"]
-custom_minimum_size = Vector2(70, 0)
-layout_mode = 2
-text = "Sesler"
-
-[node name="SoundSlider" type="HSlider" parent="Center/Panel/Rows/SoundRow"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-max_value = 10.0
-script = ExtResource("3")
-bus = &"Sound"
-
-[node name="EffectsButton" type="Button" parent="Center/Panel/Rows"]
-unique_name_in_owner = true
-layout_mode = 2
-script = ExtResource("4")
+text = "Ayarlar"
 
 [node name="MainMenuButton" type="Button" parent="Center/Panel/Rows"]
 unique_name_in_owner = true
@@ -88,8 +56,10 @@ text = "Kaydet ve Ana Menüye Dön"
 
 [node name="Note" type="Label" parent="Center/Panel/Rows"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.58, 0.55, 1)
-theme_override_constants/line_spacing = 0
+theme_type_variation = &"FadedLabel"
+theme_override_font_sizes/font_size = 8
 text = "Dönünce son kutsal ağaçta
 uyanırsın, Kut'un sende kalır."
 horizontal_alignment = 1
+
+[node name="SettingsMenu" parent="." instance=ExtResource("2")]

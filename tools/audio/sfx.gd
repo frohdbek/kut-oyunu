@@ -31,7 +31,7 @@ const PEAKS := {
 	tepegoz_roar = -3.0, tepegoz_windup = -12.0, tepegoz_slam = -3.0, tepegoz_snatch = -8.0, tepegoz_scream = -4.0,
 	tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
-	ui_move = -21.0, ui_select = -15.0,
+	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	birds_flush = -14.0,
 }
 
@@ -909,6 +909,40 @@ func ui_select() -> Synth:
 	var s := Synth.new(0.4)
 	s.pluck(0.0, 146.8, 0.8, 0.4, 0.6, 0.985)
 	s.pluck(0.03, 220.0, 0.8, 0.36, 0.6, 0.985)
+	return s
+
+
+## Geri: inen iki tel, yumuşak.
+func ui_back() -> Synth:
+	var s := Synth.new(0.35)
+	s.pluck(0.0, 220.0, 0.7, 0.3, 0.4, 0.98)
+	s.pluck(0.05, 146.8, 0.8, 0.3, 0.35, 0.98)
+	return s
+
+
+## Sekme: davulun kenarına tokmak ve tek tel.
+func ui_tab() -> Synth:
+	var s := Synth.new(0.3)
+	s.drum(0.0, 0.5, 180.0, 0.05)
+	s.pluck(0.01, 392.0, 0.5, 0.2, 0.6, 0.97)
+	return s
+
+
+## Heybe ve menü açılışı: deri hışırtısı ve çıngırak.
+func ui_open() -> Synth:
+	var s := Synth.new(0.4)
+	s.noise(0.0, 0.14, 500.0, 1400.0, 0.9, 0.6, 0.02, 0.06)
+	s.rattle(0.04, 0.25, 0.12)
+	s.pluck(0.06, 293.7, 0.5, 0.3, 0.45, 0.985)
+	return s
+
+
+## Açılış sahnesinin her karesinde vuran uzak kam davulu.
+func intro_drum() -> Synth:
+	var s := Synth.new(2.2)
+	s.drum(0.0, 1.0, 48.0, 0.5)
+	s.rattle(0.02, 0.2, 0.3)
+	s.reverb(0.6, 1.8)
 	return s
 
 

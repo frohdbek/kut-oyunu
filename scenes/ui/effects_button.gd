@@ -29,4 +29,4 @@ func _choose(level: int) -> void:
 
 
 func _refresh() -> void:
-	text = "Efektler:  %s" % NAMES[GraphicsSettings.effects]
+	text = "Efektler:  ‹ %s ›" % NAMES[GraphicsSettings.effects]
