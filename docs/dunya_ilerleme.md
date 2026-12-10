@@ -43,13 +43,14 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
   - [x] DT-21b Kuzgun
   - [x] DT-21c Kara Kız
   - [x] DT-21d Hollotuk
-  - [ ] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
+  - [x] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
   - [ ] DT-21f Tuğrul (mini boss)
   - [ ] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma
 - [ ] DT-22 Yer Ucu ve Tamu
 
 ## Kararlar
 
+- **Bayterek çevresi (DT-21e):** Kendi karo teması (ak kayın kabuğu, öz odunu, solgun yosun) ve öğle havası (`bayterek.tres`: güçlü rüzgâr, açık pus) yapıldı. Arka plan Ak Yazı'nın sabah göğünden türedi, ufuktaki ağaç çıkarıldı. Bulut basamakları şimdilik tahta.
 - **Hollotuk (DT-21d):** Yalnızca ruhla yenilir (kılıç ve büyü işlemez); ilk karşılaşmada alp'i ruhu kullanmaya zorlar. Yel Soluğu'nun onu itmesi planlanmıştı, yapılmadı: büyüler ona hiç işlemiyor.
 - **Kara Kız (DT-21c):** Üzüt'ün ruha dönük biçimi; kendi çizimi yok, Ocak İyesi'nin kadın iskeleti koyu boyayla kullanılıyor (Ertelenenler). Ruhu "yanlış yöne" çekmesi, ruhu kendi yerine sürüklemek olarak yapıldı: alp ruhu kızın yerinden uzak tutarak geçmeli.
 - **Kuzgun (DT-21b):** Uçarken çarpışmasız gider (bacadaki tahtalara takılmasın diye); yalnızca düşerken yere çarpar. Gagalama alp'in savunmasını aşar (doğrudan can), takla silkeler. Bayterek'te dört tane: bacada, iki dalda, yuva basamaklarında. Kendi çığlık sesi yok, `birds_flush` kullanılıyor.
@@ -92,3 +93,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Ok sayacı ve ok türleri (DT-20):** HUD'da ok sayısı gösterilmiyor (Heybe'de var). Yanan ok, ıslık oku (Ögel ordu cildi) ileride sarf olarak eklenebilir.
 
 - **Kara Kız'ın kendi çizimi (DT-21c):** Ocak İyesi'nin çizimi koyu boyayla kullanılıyor; uzun kara saçlı, ip tutan bir kız çizimi yapılmalı.
+
+- **Bayterek'in kendi göğü ve bulut basamakları (DT-21e):** Gök katına özgü bulutlu arka plan (`build_backdrop.gd`) ve bulut biçimli basamak karosu yapılmadı; Ak Yazı'nın göğü ve tahta basamaklar kullanılıyor.

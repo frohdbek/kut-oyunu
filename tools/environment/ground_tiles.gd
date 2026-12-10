@@ -79,6 +79,16 @@ const THEMES := {
 		path = [Color("342c29"), Color("463b35"), Color("5c4d43"), Color("776557")],
 		bank = [Color("0e0c10"), Color("161318"), Color("1e1a20"), Color("352f33")],
 	},
+	bayterek = { ## Bölge 4: ak kayın kabuğu, kara kertikler, öz odunu, solgun yosun
+		soil = [Color("16110f"), Color("2a201b"), Color("43332a"), Color("5e4a3b"), Color("82684f")],
+		turf = [Color("1e2a22"), Color("3a5040"), Color("62806a"), Color("9cb79a")],
+		rock = [Color("1a1a1f"), Color("3a383c"), Color("6c6a6c"), Color("a29e9a"), Color("cfcac2"), Color("ece7dc")],
+		wall = [Color("120c0b"), Color("1d1412"), Color("2a1d19"), Color("3a2a22")],
+		timber = [Color("1d140f"), Color("3e2b1f"), Color("66492f"), Color("957046")],
+		moss = [Color("2a3a30"), Color("4a6450"), Color("7e9c7c")],
+		path = [Color("3a3230"), Color("524642"), Color("6e5f58"), Color("8e7c70")],
+		bank = [Color("14100e"), Color("1e1816"), Color("2a221e"), Color("4a3e36")],
+	},
 }
 const BONE: Array[Color] = [Color("3a3438"), Color("736a60"), Color("a89c84")]
 const CARVING: Array[Color] = [Color("8c6b34"), Color("b98f45")]
@@ -98,6 +108,7 @@ const WORDS := [["t", "u", "q"], ["p", "l", "a"], ["k", "o", "k"]] # kut, alp, k
 
 static var _masks: Array[int] = []
 static var _is_forest := false
+static var _is_tree := false ## Bayterek: taş kayın kabuğu, arka duvar öz odunu olur
 static var soil_ramp: Array[Color] = []
 static var turf_ramp: Array[Color] = []
 static var rock_ramp: Array[Color] = []
@@ -110,6 +121,7 @@ static var bank_ramp: Array[Color] = []
 
 static func use(theme: String) -> void:
 	_is_forest = theme == "orman"
+	_is_tree = theme == "bayterek"
 	soil_ramp.assign(THEMES[theme].soil)
 	turf_ramp.assign(THEMES[theme].turf)
 	rock_ramp.assign(THEMES[theme].rock)
@@ -246,6 +258,8 @@ static func _turf(tile: Image, mask: int, variant: int) -> void:
 
 
 static func _stone(mask: int, variant: int) -> Image:
+	if _is_tree:
+		return _bark(mask, variant)
 	var tile := _blank()
 	var has_floor := not mask & N
 	# Sıra başına derz yeri; taşlar karo sınırında kesilmeden sürer.
@@ -290,6 +304,50 @@ static func _stone(mask: int, variant: int) -> Image:
 	return tile
 
 
+## Ak kayın kabuğu: dikey lifler, yatay kara kertikler (kamın çıktığı kertikli kayın).
+static func _bark(mask: int, variant: int) -> Image:
+	var tile := _blank()
+	for y in TILE:
+		for x in TILE:
+			if _is_chipped(x, y, mask, 60 + variant):
+				continue
+			var fiber := _noise(x, 0, 80 + variant)
+			var tone := 4 if fiber > 0.35 else 3
+			if _noise(x, y, 83 + variant) > 0.94:
+				tone = 5
+			# Kara kertikler: kısa yatay çizgiler, karo sınırında kesilmez
+			var band := posmod(y + int(_noise(x / 5, 0, 85) * 6.0), 7)
+			if band == 0 and _noise(x / 4, y / 7, 87 + variant) > 0.45:
+				tone = 1 if _noise(x, y, 89) > 0.3 else 0
+			var distance := _edge_distance(x, y, mask)
+			if distance < 1.0:
+				tone = 1
+			elif distance < 2.0:
+				tone = mini(tone, 2)
+			tile.set_pixel(x, y, rock_ramp[tone])
+	return tile
+
+
+## Gövdenin içi: öz odununun dikey damarları, yer yer budak.
+static func _heartwood(index: int) -> Image:
+	var tile := _blank()
+	for y in TILE:
+		for x in TILE:
+			var grain := _noise(x + index * 16, 0, 111)
+			var tone := 2 if grain > 0.55 else 1
+			if posmod(x + int(sin((y + index * 5) * 0.4) * 1.5), 5) == 0:
+				tone = 0
+			if _noise(x, y, 113 + index) > 0.96:
+				tone = 3
+			tile.set_pixel(x, y, wall_ramp[tone])
+	if index == 6:
+		for y in 5:
+			for x in 5:
+				if Vector2(x - 2, y - 2).length() <= 2.2:
+					tile.set_pixel(6 + x, 5 + y, wall_ramp[0 if Vector2(x - 2, y - 2).length() > 1.2 else 3])
+	return tile
+
+
 ## Taş zeminin üstündeki aşınmış döşeme.
 static func _slab(tile: Image, _mask: int, variant: int) -> void:
 	var joint: int = [4, 11, 8][variant]
@@ -329,6 +387,8 @@ static func _crack(tile: Image, from: Vector2i, length: int, color: Color) -> vo
 
 ## Arka duvar: oyun alanının gerisinde, düşük karşıtlıkta büyük taşlar.
 static func _wall(index: int) -> Image:
+	if _is_tree:
+		return _heartwood(index)
 	var tile := _blank()
 	var joint: int = [3, 9, 13, 6, 11, 2, 8, 5][index]
 	for y in TILE:

@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/oba_front.png" id="front"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/kurgan_front.png" id="deep_front"]
 [ext_resource type="PackedScene" path="res://scenes/levels/atmosphere/atmosphere.tscn" id="atmosphere"]
-[ext_resource type="Resource" path="res://scenes/levels/atmosphere/yazi_sabah.tres" id="surface"]
+[ext_resource type="Resource" path="res://scenes/levels/atmosphere/bayterek.tres" id="surface"]
 [ext_resource type="Resource" path="res://scenes/levels/atmosphere/kurgan.tres" id="deep"]
 [ext_resource type="Script" path="res://scenes/objects/world/goose_flock.gd" id="geese"]
 
