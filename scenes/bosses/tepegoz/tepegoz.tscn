@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/tepegoz.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/tepegoz.tres" id="stats"]
+[ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/tepegoz_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/tepegoz_ring.gd" id="ring"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_idle.gd" id="Idle"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_rise.gd" id="Rise"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_stalk.gd" id="Chase"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="Attack"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_snatch.gd" id="Snatch"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_reel.gd" id="Reel"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_wash.gd" id="Wash"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_spent.gd" id="Spent"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_phase_shift.gd" id="PhaseShift"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="Hurt"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="Stunned"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="Dead"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(44, 98)
+
+[sub_resource type="RectangleShape2D" id="eye"]
+size = Vector2(24, 26)
+
+[node name="Tepegoz" type="CharacterBody2D" groups=["enemies", "tepegoz"]]
+collision_layer = 4
+collision_mask = 33
+floor_snap_length = 4.0
+script = ExtResource("1")
+stats = ExtResource("stats")
+
+[node name="Shadow" type="RayCast2D" parent="."]
+collision_mask = 1
+script = ExtResource("shadow_script")
+half_width = 30.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -49)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+dissolve_color = Color(1, 0.62, 0.25, 1)
+glint_scale = 1.7
+softness = 0.25
+telegraph_tint = Color(1.45, 1.05, 0.85, 1)
+stunned_tint = Color(1.35, 1.2, 0.85, 1)
+jolt_distances = Array[float]([1.0, 2.0, 2.0])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-96, -170)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -49)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(26, -4)
+target_position = Vector2(0, 12)
+enabled = false
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Ring" type="Node2D" parent="." groups=["spirit_seals", "spirit_sight"]]
+z_index = 9
+position = Vector2(24, -50)
+script = ExtResource("ring")
+
+[node name="Eye" type="Area2D" parent="."]
+position = Vector2(34, -109)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Eye"]
+position = Vector2(0, 4)
+shape = SubResource("eye")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("Idle")
+
+[node name="Rise" type="Node" parent="StateMachine"]
+script = ExtResource("Rise")
+duration = 1.8
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("Chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("Attack")
+
+[node name="Snatch" type="Node" parent="StateMachine"]
+script = ExtResource("Snatch")
+
+[node name="Reel" type="Node" parent="StateMachine"]
+script = ExtResource("Reel")
+
+[node name="Wash" type="Node" parent="StateMachine"]
+script = ExtResource("Wash")
+
+[node name="Spent" type="Node" parent="StateMachine"]
+script = ExtResource("Spent")
+
+[node name="PhaseShift" type="Node" parent="StateMachine"]
+script = ExtResource("PhaseShift")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("Hurt")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("Stunned")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("Dead")

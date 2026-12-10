@@ -2,7 +2,7 @@ extends RefCounted
 ## Müzikler: kopuz, kam davulu, hömey. Hepsi re üstüne beş sesli bozkır dizisi (re fa sol la do).
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0}
+const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0, tepegoz = -12.0, tepegoz_ofke = -15.0}
 
 const LOW_D := 73.42
 const BAR := 16 ## Bir ölçüdeki adım (on altılık) sayısı
@@ -19,6 +19,12 @@ const GIANT_STEP := 4410.0 / Synth.RATE ## Albastı'dan ağır: dev yürüyüş�
 const GIANT_A := ["d..d..f.d..d..c.", "d..d..g.f...d...", "d..d..f.d..d..c.", "a...g...f..g.d.."]
 const GIANT_B := ["D..D..c.a..a..g.", "a..a..g.f..f..g.", "D..F..D.c..D..a.", "g..a..g.f...d..."]
 const GIANT_C := ["d...............", "....f...g.......", "d...............", "....c...a...g..."]
+## Tepegöz: mağarada ağır adım, tek gözün ağır bakışı. Çobanın kavalı gibi yükselen tiz çizgi.
+const CAVE_BARS := 24
+const CAVE_STEP := 4800.0 / Synth.RATE
+const CAVE_A := ["d...d...f..d....", "d...d...g..f..d.", "d...d...f..d....", "c...a...g..f..d."]
+const CAVE_B := ["D...c...a..g....", "a...g...f..g..a.", "D...F...D..c....", "a...g...f..d...."]
+const CAVE_C := ["d...............", "........f.......", "d...............", "........c...d..."]
 const MENU := [
 	"d.....f...g.....", "a.....g...f.d...", "D.....c...a.....", "g...f.....d.....",
 	"d.....f...a.....", "c.....a...g.f...", "g.....f...d.....", "f.........d.....",
@@ -122,6 +128,45 @@ func yelbegen_ofke() -> Synth:
 		s.voice(phrase * length, length, [LOW_D], [[melody, 30.0, 2.0], [[420.0], 3.0, 0.6]], 0.45, 0.3, 0.4, 0.006, 0.05)
 	s.squash(1.3)
 	s.reverb(0.2, 1.4)
+	return s
+
+
+func tepegoz() -> Synth:
+	var s := Synth.new(CAVE_BARS * BAR * CAVE_STEP, true, 41)
+	for bar in CAVE_BARS:
+		var start := bar * BAR * CAVE_STEP
+		var section := bar / 8
+		var is_calm := section == 1 and bar % 8 < 4
+		var line: String = (CAVE_C if is_calm else CAVE_B if section == 2 else CAVE_A)[bar % 4]
+		_drums(s, start, "X.......X......." if is_calm else "X...X...X...x.x.", 1.0, 42.0, 0.3, CAVE_STEP)
+		_kopuz(s, start, line, 0.5, 2.2 if is_calm else 1.0, CAVE_STEP)
+		s.pluck(start, LOW_D * 0.5, 0.75, 2.8, 0.45, 0.998)
+	for phrase in CAVE_BARS / 2:
+		var length := 2 * BAR * CAVE_STEP
+		var root: float = LOW_D * [1.0, 0.891, 1.0, 0.749][phrase % 4]
+		s.voice(phrase * length, length, [root], [[[260.0, 380.0, 280.0], 3.5, 1.0], [[480.0, 640.0, 520.0], 12.0, 0.4]],
+				0.36, 0.3, 0.5, 0.012, 0.08)
+	s.squash(1.6)
+	s.reverb(0.35, 2.2)
+	return s
+
+
+## Faz 2: kör dev. Kalp atışı gibi davul, kemik çıngırak, dinleyen tiz ıslık.
+func tepegoz_ofke() -> Synth:
+	var s := Synth.new(CAVE_BARS * BAR * CAVE_STEP, true, 42)
+	for bar in CAVE_BARS:
+		var start := bar * BAR * CAVE_STEP
+		_drums(s, start, "X.x.....X.x.....", 0.7, 70.0, 0.14, CAVE_STEP)
+		for step: int in [6, 14]:
+			s.rattle(start + step * CAVE_STEP, 0.7)
+	for phrase in CAVE_BARS / 4:
+		var length := 4 * BAR * CAVE_STEP
+		var melody: Array[float] = []
+		for harmonic: int in [[12, 12, 10, 9, 8, 9], [8, 9, 10, 12, 14, 12]][phrase % 2]:
+			melody.append_array([harmonic * LOW_D, harmonic * LOW_D])
+		s.voice(phrase * length, length, [LOW_D], [[melody, 30.0, 2.0], [[400.0], 3.0, 0.5]], 0.4, 0.3, 0.4, 0.006, 0.05)
+	s.squash(1.3)
+	s.reverb(0.3, 1.8)
 	return s
 
 

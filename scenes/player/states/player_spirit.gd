@@ -53,3 +53,8 @@ func _grasp() -> void:
 	var direction := 1 if player.spirit.global_position.x > target.global_position.x else -1
 	GameFeel.spawn_particles(player.get_parent(), player.spirit.point_of(target), direction, player.spirit.target_color)
 	AudioManager.play_at(&"kut_rip", target.global_position)
+
+
+## Dışarıdan bir güç ruhu bedene geri savurur (Tepegöz'ün eli).
+func recall() -> void:
+	_is_returning = true

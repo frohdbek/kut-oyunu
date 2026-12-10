@@ -109,7 +109,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Bölge 1 (Albastı) ve Bölge 2 (Yelbegen) bitti. Bölge 3 kuruldu, boss Tepegöz sırada.**
+**Bölge 1 (Albastı), Bölge 2 (Yelbegen) ve Bölge 3 (Tepegöz) bitti. Sırada Bölge 4.**
 
 **Bölgeler arası geçiş:** Karşılıklı iki `LevelExit` (`scenes/objects/level_exit.tscn`) aynı `exit_id` değerini taşır. Can ve kımız geçişte olduğu gibi kalır. Yeni bölgede dinlenmeden ölen oyuncu son dinlendiği bölgede dirilir, Kut'u öldüğü bölgede kalır. Boss'un ardındaki yol `BossArena` içindeki isteğe bağlı `ExitDoor` ile kapalıdır, zaferle açılır
 
@@ -137,9 +137,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Mağara (yeraltı):** Üst mağara sağa ve aşağı iner (kemik odası, düşen sarkıtlar). Kuyudan inilen derin geçit sola döner: kemik köprü (dipsiz yarığın üstünde çürük tahtalar), okçu kayası, mağara ağacı, kazıklı çukur
 3. **Kısayol:** Derin geçidin sol ucundaki kapı yalnızca içeriden açılır, ağıldan inen kuyuya bağlar
 4. **Dar yarık (isteğe bağlı, yalnızca ruhla):** Kapının solunda. Ruh, bedenin sığmadığı yarıktan geçip düğümü çözer; kaya tıkacı yuvarlanır, kısayol kuyusunun dibindeki alt yol açılır. Ardında üçüncü ata tılsımı
-5. **Tepegöz'ün yatağı:** Mağara ağacının odasındaki dar kuyudan inilir; ocak ve kemik yığınları. Boss arenası buraya kurulacak
-
-**Tepegöz (boss, taslak):** Peri anasının yüzüğü derisini kılıca kapatır; yalnızca tek gözü yaralanır, göz eğildiğinde (yumruk, yakalama, sersemleme) erişilir. Göz ruhu da görür: yakına gelen ruhu yakalayıp Tin'ini emer; bakmıyorken ruh yüzüğü koparırsa deri bir süre kesilir. **Faz 2:** Kör olur, sese saldırır; koşmak, takla ve vuruş ses çıkarır, ruh sessizdir
+5. **Tepegöz'ün yatağı:** Mağara ağacının odasındaki dar kuyudan inilir; ocak, pınar gölcüğü, kemik yığınları ve duvarda zincire asılı kınsız kılıç. Tepegöz'ün arenası (`TepegozArena`). Bölge 4'e açılan kapı henüz yok
 
 ### Tuzaklar (`scenes/objects/traps/`)
 | Tuzak | Davranış |
@@ -187,6 +185,16 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Faz 2 (%50 can):** Üç başı düşer, ayı yutar (`Devour`): kesilmezse arena kararır ve vuruşları ağırlaşır. Yutarken soluğu koparılırsa ay kurtulur, dev daha uzun diz çöker
 - Ruhu çıkarmanın yeri uzun açıklıklardır: saplı kalan topuz, duvara çarpma ve ay yutma
 
+### Boss: Tepegöz
+- Çobanla perinin oğlu, tepesinde tek göz (Dede Korkut). Ocağın başında uyur, arenaya girilince doğrulur
+- **Yüzük ve göz:** Peri anasının yüzüğü derisini kılıca kapatır, bedene vuruş seker. Yalnızca tek gözü yaralanır. Ayaktayken göz zıplayarak bile erişilmez, dev eğilince iner: yumruk (`slam`, kalkanla durur), yakalama (`grab`, takla ile kaçılır, kalkan tutmaz), parry edilen savurma (`swipe`). Gözün her karedeki yeri `data/enemies/tepegoz_eye.tres` içindedir (`SpritePoints`); çizim değişince `tools/sprites/tepegoz_eye.gd` yeniden çalıştırılır
+- **Kaya:** Söktüğü kayayı oyuncunun durduğu yere atar (`ThrownRock`). Kaya yerde kalır, üstüne çıkılır; oradan zıplayınca ayaktaki göze erişilir. Arenada bir kaya olur
+- **Göz ruhu görür:** Gözün önüne gelen ruhu kapar (`Snatch`), Tin'ini emer, ruhu bedene savurur; hızla kaçan ruh kurtulur. Gözün gerisinden gelen ruh yüzüğü koparır (`TepegozRing`): deri birkaç saniye kılıca açılır
+- **Kör etme (%50 can):** Can tabanda durur, dev gözünü tutup gölcüğe gider ve yıkar (`Reel`, `Wash`). O sırada ocaktaki kızgın şiş kullanılır (E) ve dev kör olur. Kaçırılırsa savaşa döner; göze bir vuruş daha onu yine gölcüğe yollar
+- **Faz 2:** Kör, sese döner ve oraya koşup saldırır. Koşmak, takla, saldırı ve kımız içmek ses çıkarır (yerde halka görünür); yürümek ve ruh sessizdir. Kör dev ruhu görmez: yüzük her yönden koparılır, deri yalnızca yüzük kopukken kesilir
+- **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür. Ruh zincirin düğümünü çözer (`SwordKnot`), kılıç düşüp saplanır (`KinsizKilic`); E ile alınır, devin yanında hafif saldırı başını keser
+- **Ödül:** Peri Yüzüğü kayda geçer (`taki:peri_yuzugu`); takı sistemi gelince takılacak
+
 ## 7. Karakterler
 
 - **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk
@@ -204,8 +212,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2)
-- **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178)); sahnede `Sprite.offset = -foot`
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd` (silah başına ayrı sayfa); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
+- **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178); Tepegöz 216×176, ayak (96, 170)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Karakter boyası:** Bütün karakterler `character.gdshader` kullanır: kenar ışığı, vuruş parlaması, durum rengi, tehlike çevresi, dağılma. Ölüm ve ışınlanma karelerine dağılma çizilmez, `visual.dissolve` yapar
 - **Vuruş parçaları:** Kan, kıvılcım, toz, köz ve Kut taneleri tek düğümdedir (`HitDebris`), sayıları sınırlıdır; `GameFeel` üzerinden çağrılır
@@ -237,7 +245,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Saldırı sesleri** `AttackData` içinde (`windup_sound`, `swing_sound`, `hit_sound`), fark etme ve ölüm sesleri `EnemyStats` içinde. Blok ve parry sesini `GameFeel.play_hit` çalar
 - **Vuruş sesleri** katmanlıdır. Kritik, öldürme ve boss ölümü sesi `ImpactData.stinger_sound` ile üstüne biner; ağır darbede `AudioManager.duck()` müziği kısar, ayardaki gürlüğe dokunmaz
 - **Ortam:** Bölümün `ambience`, `deep_ambience`, `deep_y` değerleri; yeraltında dünya sesleri yankılanır ve adımlar taşa döner
-- **Boss müziği:** `BossArena.music` savaşla başlar, ölünce veya zaferde susar. `rage_music` aynı uzunlukta ikinci katmandır, boss `arena.set_rage(true)` ile açar (Albastı faz 2)
+- **Boss müziği:** `BossArena.music` savaşla başlar, ölünce veya zaferde susar. `rage_music` aynı uzunlukta ikinci katmandır, boss `arena.set_rage(true)` ile açar (Albastı, Yelbegen ve Tepegöz faz 2)
 - **Kanallar:** Music, Sound (altında Ambience ve World). Gürlük duraklatma menüsünden ayarlanır, `user://settings.cfg` içinde durur
 
 ## 10. Kontroller
@@ -339,7 +347,7 @@ res://
 - [ ] Bölge 3 ve sonrası
   - [x] Tepegöz'ün Mağarası: bölüm, bölge geçişi, sarkıt, dar yarık ve kaya tıkacı
   - [x] Yeni düşman: Kazancı
-  - [ ] Boss: Tepegöz ve arenası
+  - [x] Boss: Tepegöz ve arenası
 
 ### Aşama 6 — Başyapıta doğru
 - [x] Bedenden ayrılma: Oba'da deneme (ata odası)

@@ -1,0 +1,45 @@
+class_name TepegozStats
+extends EnemyStats
+## Tepegöz'ün tüm sayıları. data/enemies/tepegoz.tres üzerinden ayarlanır.
+
+@export_group("Yüzük ve göz")
+@export_range(0.0, 1.0) var skin_ratio := 0.0 ## Yüzük yerindeyken bedene vuran kılıcın geçen oranı
+@export var eye_ratio := 1.0 ## Göze vuruşun hasar çarpanı
+@export var eye_points: SpritePoints ## Gözün her karedeki yeri (tools/sprites/tepegoz_eye.gd üretir)
+@export var ring_cut_time := 6.0 ## Ruh yüzüğü koparınca derinin açık kaldığı süre, sn
+@export var ring_return_time := 5.0 ## Deri kapandıktan sonra yüzük yeniden koparılabilene kadar, sn
+@export var double_hit_guard := 0.12 ## Bir savuruş hem göze hem bedene değerse ikincisi sayılmaz, sn
+
+@export_group("Göz ruhu görür")
+@export var sight_range := 110.0 ## Önündeki ruhu bu uzaklıktan görür, px
+@export var snatch_reach := 135.0 ## Kaparken elinin gözden yetiştiği uzaklık; kaçan ruh kurtulur, px
+@export var snatch_tin := 45.0 ## Yakalanan ruhtan emilen Tin
+@export var snatch_cooldown := 4.0
+@export var snatch_windup := 0.5
+@export var snatch_time := 0.9 ## Kapmanın tamamı, sn
+
+@export_group("Kararlar")
+@export var think_time := Vector2(0.6, 1.2) ## Hamleler arası en az / en çok bekleme, sn
+@export var phase_two_think_time := Vector2(0.4, 0.8)
+## Saldırı adı → ağırlık. Ad, aşağıdaki saldırılardan biridir; "Chase" yürümeye devam demektir.
+@export var close_moves: Dictionary[StringName, float] = {&"swipe": 2.4, &"slam": 1.6, &"grab": 1.4}
+@export var far_moves: Dictionary[StringName, float] = {&"Chase": 1.2, &"throw": 1.0, &"grab": 0.6}
+@export var swipe_attack: AttackData
+@export var slam_attack: AttackData
+@export var grab_attack: AttackData
+@export var throw_attack: AttackData
+
+@export_group("Kör etme")
+@export_range(0.0, 1.0) var phase_two_ratio := 0.5 ## Göz bu kadar yaralanınca dev sendeler
+@export var reel_time := 1.6 ## Gözünü tutup gölcüğe yürümesi, sn
+@export var reel_speed := 70.0
+@export var wash_time := 5.0 ## Gölcükte gözünü yıkar; şiş bu sırada kullanılır, sn
+@export var phase_shift_time := 2.6
+@export var blind_frames: SpriteFrames ## Gözü dağlanmış çizim
+
+@export_group("Faz 2: ses")
+@export var hearing_memory := 3.2 ## Duyduğu yeri bu kadar aklında tutar, sn
+@export var noise_interval := 0.3 ## Aynı gürültünün yeniden duyulma aralığı, sn
+@export var blind_speed := 92.0 ## Sese koşar
+@export_range(0.0, 1.0) var spent_ratio := 0.18 ## Can buraya inince diz çöker, ancak kılıçla ölür
+@export var behead_damage := 9999.0

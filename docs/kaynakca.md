@@ -139,7 +139,14 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
     - Kovulunca peri anası parmağına bir yüzük takar: ona ok batmaz, kılıç kesmez (DK, s. 105).
     - Bir ağacı söküp atarak elli altmış kişiyi öldürür. Oğuz'dan günde iki adam ve beş yüz koyun ister; aşçıları vardır (DK, s. 105–106).
     - Basat'ın okları sırtında parçalanır; Tepegöz onları sinek sanır. Ölümünü getiren kınsız kılıç mağaradadır; Tepegöz "gözüm, yalnız gözüm" diye ağlar (DK, s. 108–110).
-- **Oyunda (taslak):** Peri anasının yüzüğü derisini korur, tek gözü yaralanabilir, göz ruhu görür, faz 2'de kör olur.
+- **Oyunda:**
+  - Yüzük derisini kılıca kapatır, yalnızca tepedeki göz yaralanır (DK, s. 104–105).
+  - Söktüğü ağacın yerine kaya fırlatır; kaya arenada kalır, üstüne çıkılır (DK, s. 105–106'dan [YORUM]).
+  - Göz ruhu görür, kapar ve Tin'ini emer (Er Töştük'teki ruh isteyen devden [YORUM], Ögel M2, s. 69). Ruh yüzüğü koparabilir [UYDURMA].
+  - Yarı yaralanınca gölcükte gözünü yıkar; ocaktaki kızgın şişle kör edilir (kızgın şiş: Ögel M2, s. 66; pınar: Ögel M2, s. 67, 69; gölcükte yıkanma [YORUM]).
+  - Kör dev sese saldırır [YORUM]: kaynakta kör Tepegöz kapıda elleriyle yoklar, kahraman koç postuyla geçer (Ögel M2, s. 66).
+  - Zincire asılı kınsız kılıç düşer, başı onunla kesilir (DK, s. 109–110). Zincirin düğümünü ruhun çözmesi [UYDURMA].
+  - Ödül: peri anasının yüzüğü (DK, s. 105); takı olarak kullanımı [UYDURMA].
 - **Uyum:** Güçlü uyum. Yüzük ve işlemeyen silahlar kaynakta aynen var.
 - **Not:** Göz-ruh ilişkisi [YORUM]. Er Töştük'teki ruh isteyen dev buna kaynak sağlıyor. Göz kör etme ve koç postu sahneleri bu DK baskısında eksik; Ögel M2, s. 66 kullanılır.
 - **Öneri:**

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="SpritePoints" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/sprite_points.gd" id="1_qv2pt"]
+
+[resource]
+script = ExtResource("1_qv2pt")
+frames = Dictionary[StringName, PackedVector2Array]({
+&"Chase": PackedVector2Array(36, -117, 38, -115, 36, -117, 35, -119),
+&"Chase_move": PackedVector2Array(36, -115, 36, -117, 36, -119, 36, -117, 36, -115, 36, -117, 36, -119, 36, -117),
+&"Dead": PackedVector2Array(-8, -126, 54, -85, 71, -53, 80, -26, 82, -14, 82, -14, 82, -14, 82, -14),
+&"Hurt": PackedVector2Array(-8, -126, -11, -125, 23, -122, 36, -117),
+&"Idle": PackedVector2Array(65, -54, 66, -51, 65, -54, 65, -56),
+&"PhaseShift": PackedVector2Array(-8, -126, 2, -125, 4, -125, 2, -125, 4, -125, -1, -126, -3, -127, -4, -127, -1, -127, -4, -127),
+&"Reel": PackedVector2Array(2, -125, 4, -125, 2, -125, 4, -125),
+&"Rise": PackedVector2Array(65, -54, 55, -88, 43, -109, 36, -117, 10, -126, -3, -127, -4, -127, -1, -127, -4, -127),
+&"Snatch": PackedVector2Array(22, -123, 12, -125, 7, -126, 5, -127, 5, -127, 5, -127, 21, -125, 32, -120, 36, -117),
+&"Spent": PackedVector2Array(74, -40, 74, -38, 74, -40, 74, -42),
+&"Stunned": PackedVector2Array(71, -53, 71, -51, 71, -53, 70, -55),
+&"Wash": PackedVector2Array(79, -32, 79, -30, 79, -32, 79, -34),
+&"grab_active": PackedVector2Array(77, -70, 91, -54),
+&"grab_recovery": PackedVector2Array(91, -54, 91, -52, 91, -54, 91, -55, 70, -89, 48, -110, 36, -117),
+&"grab_windup": PackedVector2Array(43, -108, 47, -100, 50, -94, 51, -91),
+&"slam_active": PackedVector2Array(85, -47),
+&"slam_recovery": PackedVector2Array(85, -47, 85, -46, 85, -46, 85, -47, 85, -49, 85, -49, 68, -86, 48, -109, 36, -117),
+&"slam_windup": PackedVector2Array(24, -123, 14, -126, 7, -127, 3, -128, 2, -129),
+&"swipe_active": PackedVector2Array(44, -112, 62, -101),
+&"swipe_recovery": PackedVector2Array(50, -110, 41, -115, 36, -117),
+&"swipe_windup": PackedVector2Array(28, -120, 20, -122, 15, -124, 13, -124),
+&"throw_active": PackedVector2Array(58, -108),
+&"throw_recovery": PackedVector2Array(47, -113, 40, -116, 36, -117),
+&"throw_windup": PackedVector2Array(60, -92, 72, -69, 76, -58, 76, -58, 44, -105, 11, -124, -6, -128)
+})

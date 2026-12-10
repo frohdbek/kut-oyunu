@@ -178,10 +178,10 @@ func is_facing_target() -> bool:
 func shoot(attack: AttackData) -> void:
 	var projectile: Projectile = attack.projectile.instantiate()
 	projectile.position = position + Vector2(attack.offset.x * facing, attack.offset.y)
-	var direction := target.hurtbox.global_position - projectile.position
+	get_parent().add_child(projectile)
+	var direction := target.hurtbox.global_position - projectile.global_position
 	if direction.x * facing <= 0.0:
 		direction = Vector2(facing, 0)
-	get_parent().add_child(projectile)
 	projectile.launch(attack, direction)
 
 

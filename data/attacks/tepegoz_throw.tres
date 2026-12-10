@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/thrown_rock.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+stamina_cost = 0.0
+windup = 1.1
+active = 0.05
+recovery = 0.6
+damage = 32.0
+knockback = 200.0
+force = 2
+block_stamina_cost = 55.0
+can_be_parried = false
+lunge_speed = 0.0
+hit_stop_frames = 5
+shake = 4.0
+size = Vector2(10, 10)
+offset = Vector2(36, -118)
+animation = "throw"
+slash_arc = false
+projectile = ExtResource("2")
+windup_sound = &"tepegoz_windup"
+swing_sound = &"swing_heavy"
+hit_sound = &"stone_shatter"
+glint_offset = Vector2(-6, -120)

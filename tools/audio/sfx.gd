@@ -27,6 +27,8 @@ const PEAKS := {
 	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
 	yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
 	yelbegen_devour = -6.0, yelbegen_gulp = -6.0, yelbegen_kneel = -5.0, yelbegen_death = -3.0,
+	tepegoz_roar = -3.0, tepegoz_windup = -12.0, tepegoz_slam = -3.0, tepegoz_snatch = -8.0, tepegoz_scream = -4.0,
+	tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0,
 }
@@ -671,6 +673,89 @@ func _throats(s: Synth, at: float, duration: float, pitch: Array, level: float) 
 		var bent := pitch.map(func(value: float) -> float: return value * (1.0 + (i - 1.5) * 0.07))
 		s.voice(at + i * 0.03, duration - i * 0.03, bent, [[[420.0 + i * 70.0, 640.0, 360.0], 3.0, 1.0], [[1250.0, 900.0], 5.0, 0.4]],
 				level * 0.5, duration * 0.15, duration * 0.35, 0.03, 0.12)
+
+
+# --- Tepegöz
+
+## Tek boğazlı dev: Yelbegen'den alçak ve dolu, mağarada yankılanır.
+func tepegoz_roar() -> Synth:
+	var s := Synth.new(2.4)
+	s.voice(0.0, 1.9, [62.0, 78.0, 70.0, 52.0], [[[360.0, 560.0, 420.0], 4.0, 1.0], [[900.0, 1200.0, 800.0], 6.0, 0.5]],
+			1.0, 0.08, 0.6, 0.22, 0.25)
+	s.noise(0.0, 1.8, 200.0, 120.0, 0.9, 0.4, 0.1, 0.9)
+	s.reverb(0.4, 1.8)
+	return s
+
+
+func tepegoz_windup() -> Synth:
+	var s := Synth.new(0.7)
+	s.voice(0.0, 0.65, [58.0, 74.0], [[[320.0, 520.0], 4.0, 1.0]], 1.0, 0.1, 0.2, 0.3, 0.4)
+	return s
+
+
+func tepegoz_slam() -> Synth:
+	var s := Synth.new(1.6, false, 51)
+	s.drum(0.0, 1.0, 34.0, 0.5)
+	s.noise(0.0, 1.0, 900.0, 120.0, 0.7, 0.8, 0.002, 0.35)
+	for i in 8:
+		s.noise(0.12 + i * 0.07 + s.rng.randf() * 0.05, 0.08, s.rng.randf_range(600.0, 1800.0), 400.0, 2.0, 0.4 - i * 0.04, 0.001, 0.03)
+	s.reverb(0.35, 1.4)
+	return s
+
+
+func tepegoz_snatch() -> Synth:
+	var s := Synth.new(0.9)
+	s.noise(0.0, 0.35, 400.0, 2200.0, 1.5, 0.7, 0.01, 0.15)
+	s.voice(0.1, 0.6, [90.0, 70.0], [[[400.0, 300.0], 4.0, 1.0]], 0.8, 0.02, 0.3, 0.3, 0.3)
+	return s
+
+
+## Göz yaralandı: tiz, kırılan çığlık.
+func tepegoz_scream() -> Synth:
+	var s := Synth.new(1.8)
+	s.voice(0.0, 1.4, [140.0, 220.0, 180.0, 110.0], [[[700.0, 1100.0, 900.0, 500.0], 4.0, 1.0], [[1600.0, 2200.0], 6.0, 0.5]],
+			1.0, 0.03, 0.5, 0.35, 0.3)
+	s.reverb(0.4, 1.6)
+	return s
+
+
+## Kızgın şiş gözde: cızırtı ve uzun çığlık.
+func tepegoz_blind() -> Synth:
+	var s := Synth.new(3.0, false, 52)
+	s.noise(0.0, 1.2, 4000.0, 3000.0, 1.4, 0.9, 0.005, 0.7)
+	s.voice(0.05, 2.4, [180.0, 260.0, 200.0, 90.0], [[[800.0, 1200.0, 900.0, 400.0], 4.0, 1.0], [[1800.0, 2400.0, 1200.0], 6.0, 0.5]],
+			1.0, 0.02, 0.9, 0.4, 0.35)
+	s.reverb(0.45, 2.0)
+	return s
+
+
+func tepegoz_wash() -> Synth:
+	var s := Synth.new(1.4, false, 53)
+	s.noise(0.0, 1.3, 900.0, 500.0, 1.0, 0.7, 0.1, 0.6)
+	for i in 6:
+		var pitch := s.rng.randf_range(260.0, 520.0)
+		s.tone(0.1 + i * 0.18, 0.08, pitch, pitch * 1.7, 0.3, 0.002, 0.04)
+	s.voice(0.2, 1.0, [70.0, 60.0], [[[340.0, 280.0], 4.0, 1.0]], 0.5, 0.2, 0.4, 0.3, 0.5)
+	return s
+
+
+func tepegoz_kneel() -> Synth:
+	var s := Synth.new(2.0)
+	s.drum(0.0, 0.9, 38.0, 0.4)
+	s.noise(0.0, 0.8, 700.0, 150.0, 0.8, 0.6, 0.003, 0.3)
+	# "Gözüm, yalnız gözüm": alçak, kırık inilti
+	s.voice(0.5, 1.4, [96.0, 110.0, 80.0, 72.0], [[[500.0, 700.0, 450.0], 4.0, 1.0]], 0.7, 0.1, 0.6, 0.3, 0.3)
+	s.reverb(0.4, 1.6)
+	return s
+
+
+func tepegoz_death() -> Synth:
+	var s := Synth.new(3.2, false, 54)
+	s.voice(0.0, 1.6, [120.0, 80.0, 50.0], [[[600.0, 320.0], 4.0, 1.0], [[1200.0, 700.0], 6.0, 0.4]], 1.0, 0.02, 0.8, 0.3, 0.3)
+	s.drum(1.3, 1.0, 30.0, 0.6)
+	s.noise(1.3, 1.6, 600.0, 100.0, 0.7, 0.7, 0.003, 0.6)
+	s.reverb(0.45, 2.0)
+	return s
 
 
 func kut() -> Synth:

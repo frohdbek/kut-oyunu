@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="25_l2kpe"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="26_ciyd1"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/kazanci.tscn" id="kazanci"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/tepegoz_arena.tscn" id="tepegoz_arena"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="27_y7ikn"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="29_aax0l"]
@@ -141,7 +142,7 @@ position = Vector2(432, 992)
 position = Vector2(1920, 1152)
 
 [node name="BonePile13" parent="." unique_id=1022330779 instance=ExtResource("8_6qvu3")]
-position = Vector2(2208, 1152)
+position = Vector2(2368, 1152)
 
 [node name="Balbal1" parent="." unique_id=1090431692 instance=ExtResource("9_dl5rd")]
 position = Vector2(1536, 480)
@@ -156,7 +157,7 @@ position = Vector2(2368, 624)
 position = Vector2(1504, 864)
 
 [node name="Brazier3" parent="." unique_id=373353287 instance=ExtResource("10_hp02a")]
-position = Vector2(2176, 1152)
+position = Vector2(1760, 1152)
 
 [node name="Brazier4" parent="." unique_id=545063252 instance=ExtResource("10_hp02a")]
 position = Vector2(2752, 864)
@@ -303,6 +304,15 @@ position = Vector2(2752, 672)
 size = Vector2(80, 12)
 is_puddle = true
 drip_interval = 2.8
+
+[node name="Puddle3" parent="." instance=ExtResource("27_y7ikn")]
+position = Vector2(2288, 1152)
+size = Vector2(60, 11)
+is_puddle = true
+drip_interval = 2.6
+
+[node name="TepegozArena" parent="." instance=ExtResource("tepegoz_arena")]
+position = Vector2(1616, 1152)
 
 [node name="Air" parent="." unique_id=917712218 instance=ExtResource("28_wwlm6")]
 
