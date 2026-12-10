@@ -302,6 +302,9 @@ func _test_story() -> void:
 	var ditch: Vector2i = _level.tiles.local_to_map(Vector2(1840, 336))
 	_check("sırtın önünde hendek var", _level.tiles.get_cell_source_id(ditch) == -1)
 	_check("hendekten yaya çıkılıyor (hiçbir yükselti 3 karoyu geçmiyor)", _max_rise(_level.tiles, 6, 375) <= 3)
+	_check("Ak Yazı inişli çıkışlı (düz y 20 payı %75'in altında)", _flat_share(_level.tiles, 20) < 0.75)
+	_check("sırtın altındaki kurgana basamaklarla inilip çıkılıyor", _level.tiles.get_cell_source_id(Vector2i(190, 21)) != -1
+			and _level.tiles.get_cell_source_id(Vector2i(190, 24)) != -1 and _level.has_node("KurganOdaLore"))
 	_check("kök kapısı Bayterek'in dibinde", _level.has_node("RootGate") and _level.has_node("RootGateLore"))
 	await _close()
 

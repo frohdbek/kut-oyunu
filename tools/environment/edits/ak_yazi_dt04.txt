@@ -1,0 +1,27 @@
+# DT-04: Ak Yazı'nın arazisi ve ilgi noktaları.
+# Yeraltı: sırtın altındaki küçük kurgan için
+set . deep_ambience=Resource("res://assets/audio/ambience/kurgan.wav") deep_y=384.0 deep_ambient=Color(0.84,0.82,0.94,1)
+# AY-02: kervan konağının sırtı, sönmeye yüz tutmuş ocak
+fill 62 19 74 19 #
+add KonakOcak res://scenes/objects/decor/campfire.tscn 1088 304
+add KonakSaci res://scenes/objects/offering.tscn 1088 304 offering_id="ak_konak_ocak" gift=2 kut=40 line="Kervan\sburada\skonmuş,\socağı\sküllemiş.\sSaçı\sköze\sdüşünce\salev\sbir\san\sdoğruldu."
+# AY-05: iki sırt, aralarında kurumuş dere yatağı; ikinci sırtın altında küçük kurgan
+fill 160 19 172 19 #
+fill 173 20 180 20 _
+fill 181 19 197 19 #
+# Kurganın odası ve inişi
+fill 182 24 198 26 _
+fill 182 24 198 26 w
+fill 190 19 191 23 _
+fill 190 19 191 23 w
+fill 190 21 191 21 =
+fill 190 24 191 24 =
+move SpiritEcho2 2992 284
+add KurganOda res://scenes/objects/decor/bone_pile.tscn 3104 432
+add KurganOdaLore res://scenes/objects/lore_spot.tscn 3104 432 flag="yazi:tamga_mezari" lines=PackedStringArray("Küçük\sbir\skurgan.\sÖlünün\syanına\sbakır\sbir\sayna\skoymuşlar.","Tamganın\ssahibi\sburada\syatıyor.\sObasını\sgöçürüp\sgeri\sdönmüş,\sölmüş.")
+add KurtTug res://scenes/objects/decor/tug.tscn 3328 320
+# Bayterek'e yaklaşırken toprak köklerle kabarır
+fill 284 19 296 19 #
+fill 297 18 305 18 #
+fill 297 19 305 19 #
+fill 306 19 312 19 #

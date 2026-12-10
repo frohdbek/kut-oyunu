@@ -21,7 +21,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-01 Ak Yazı: hendeğe yaya basamağı, yaya yolunu test et
 - [x] DT-02 Adak nesnesi (`Offering`): taş yığını, heykele ok, ocağa saçı, ağaca bez; kayıt bayrağı, ödül (Tin / bound.open); test
 - [x] DT-03 Kurgan Yazısı arazisi: sırtlar, hendekler, yükseltiler; ilgi noktaları ve adaklar; paint_level; testler
-- [ ] DT-04 Ak Yazı arazisi: sırtlar, dere yatağı, kök basamakları, ilgi noktaları; sapak kurganı
+- [x] DT-04 Ak Yazı arazisi: sırtlar, dere yatağı, kök basamakları, ilgi noktaları; sapak kurganı
 - [ ] DT-05 Sarf eşyaları: GoodsData kullanımı (Heybe Enter), etkiler (Kurut, Kak Et, Ardıç Tütsüsü, Dağ Çiçeği Merhemi, Keçe Külü), simgeler, ganimet, dünyaya yerleşim, test
 - [ ] DT-06 Yeni takılar: Bakır Ayna, Dokuz Düğümlü Börk, Kızıl Şerit; simgeler, yerleşim, test
 - [ ] DT-07 Kam yetenekleri sistemi: SpellData, iki yuva, C/RT ve V/sol ok, Heybe Kam sekmesi, Tin bedeli, Davul büyüsü, kayıt, test

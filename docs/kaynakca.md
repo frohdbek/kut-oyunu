@@ -442,6 +442,9 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 ### Bozkır geçitlerinin arazisi
 - **Ölü yeri (Kurgan Yazısı):** Yenisey Kırgızları ölülerini yakıyordu; bir Çin kaynağı Göktürklerin bu geleneği bıraktığını yazar (Ögel M2, s. 522–523). Oyunda kemik ve kül yığını, yanında kısa bir söz.
 - Sırtlar, hendekler ve yazıtın sırtın üstüne alınması: [UYDURMA] (at için ritim).
+- **Kurt başlı tuğ (Ak Yazı):** Göktürk bayrağının tepesinde altından kurt başı vardı, dişi kurttan türeyişi gösterir (Ögel TKTG6, s. 309; Esin, s. 89–91).
+- **Kervan konağı (Ak Yazı):** Kervana arkış denir, hem ticaret hem vergi taşır (Ögel TKTG1, s. 368); Kutadgu Bilig dünyayı bir konağa benzetir (TKTG1, s. 369). Konağın yeri ve ocağı [YORUM].
+- **Tamganın sahibinin kurganı (Ak Yazı):** Kıpçaklar mezar üstüne kurgan yapardı (İnan, s. 179). Ölünün yanındaki bakır ayna için bkz. Bakır Ayna takısı.
 
 ## Sonraki okumalar
 
