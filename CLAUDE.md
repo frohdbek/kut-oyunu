@@ -254,6 +254,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Azgın Ocak İyesi** (`scenes/enemies/ocak_iyesi/`, Oba'nın yanmış çadırları): Az beslenmiş ocağın ruhu; ak saçlı, alevden kaftanlı kadın (`tools/sprites/ocak_iyesi.gd`, Albastı iskeleti). Külde çömelir, yaklaşınca doğrulur (`Rise`). Yakındakine alev savurur, uzaktakinin önüne yanan kül döker (`ember_trail.tscn`); ikisi de parry edilmez. Kutu koparılınca söner. Ocağına saçı saçılırsa (`Offering`, `bound`) kalıcı yatışır ve yanında duranı ısıtır (yavaş can).
 
+**Bölge 4'te (Bayterek'in Dalları):** **Kuzgun** (`scenes/enemies/kuzgun/`, `tools/sprites/kuzgun.gd`): Alp'in tepesinde süzülür, dallara takılmaz. Kanatlarını kaldırıp uyarır, sonra dalar (parry edilir). Değerse başa konup gagalar ve gözü oyar: ekranın kenarı kararır (`Player.blind`, HUD). Takla silkeler. Kutu koparılınca yere düşüp çırpınır.
+
 **Mini boss: Balbal Beyi** (`scenes/enemies/balbal_beyi/`, Oba'nın gizli odası): Hanın ilk öldürdüğü bey, balbalların başı. Kara Gölge'nin iri, taş kabuklu biçimi; iki vuruşluk kombo. Canı %66 ve %33'e inince yere vurur (`call_attack`, parry edilmez) ve en yakın iki uyuyan balbalı (`SleepingBalbal`) Kara Gölge olarak kaldırır. Ruh, balbalın düğümünü çözerse o balbal yatışır, bir daha uyanmaz. Bir kez yenilir (`<bölüm>:balbal_beyi`); ödüller `Pickup.needs_flag` ile o an belirir.
 
 **Mini boss: Ulu Arçura** (`scenes/enemies/ulu_arcura/`, Kara Orman'da dikenli duvarın önü): Büyük Arçura; uzun kollarla vurur, uzaktakinin altından kök fırlatır (`RootSpike`: toprak önce çatlar, zıplanır). Kutu koparılınca kökleri kurur. Ödülü ardıç tütsüsü.

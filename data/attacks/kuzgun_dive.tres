@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.55
+active = 0.7
+recovery = 0.05
+damage = 10.0
+poise_damage = 10.0
+knockback = 60.0
+lunge_speed = 0.0
+size = Vector2(22, 20)
+offset = Vector2(6, -16)
+animation = "dive"
+slash_arc = false
+glint_offset = Vector2(12, -18)
+windup_sound = &"birds_flush"
+swing_sound = &"swing_claw"
+hit_stop_frames = 3
+shake = 1.0

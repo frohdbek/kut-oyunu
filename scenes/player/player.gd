@@ -10,6 +10,7 @@ signal spells_changed
 signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 signal spell_refused(spell: SpellData) ## Tin yetmiyor
 signal arrows_changed(count: int)
+signal blinded(duration: float) ## Kuzgun gözünü oydu: ekran kenarı kararır
 
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
@@ -204,6 +205,10 @@ func try_roll() -> bool:
 		return false
 	_buffers.erase(&"roll")
 	return stamina.try_spend(stats.roll_stamina_cost * stats.weight_roll_cost[armor.weight])
+
+
+func blind(duration: float) -> void:
+	blinded.emit(duration)
 
 
 ## Yayın oku: sayılıdır, ağaçta dolar. Ok kalmamışsa kiriş boş çınlar.

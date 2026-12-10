@@ -9,6 +9,8 @@ extends CanvasLayer
 
 var _title_tween: Tween
 var _subtitle_tween: Tween
+var _blind_tween: Tween
+var _blindfold: TextureRect
 
 @onready var health_bar: StatBar = $HealthBar
 @onready var stamina_bar: StatBar = $StaminaBar
@@ -35,11 +37,44 @@ func bind(player: Player) -> void:
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
 	_show_weapon(player)
 	player.spells_changed.connect(_show_spell.bind(player))
+	player.blinded.connect(_blind)
 	player.talismans_changed.connect(_show_spell.bind(player))
 	_show_spell(player)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
 	_show_bar(player.tin.current, player.tin.max_tin, tin_bar)
+
+
+## Kuzgun gözü oyunca ekranın kenarı kararır, sonra açılır.
+func _blind(duration: float) -> void:
+	if _blindfold == null:
+		var gradient := Gradient.new()
+		gradient.set_color(0, Color(0, 0, 0, 0))
+		gradient.set_color(1, Color(0.01, 0.0, 0.02, 0.97))
+		gradient.set_offset(0, 0.25)
+		var texture := GradientTexture2D.new()
+		texture.gradient = gradient
+		texture.fill = GradientTexture2D.FILL_RADIAL
+		texture.fill_from = Vector2(0.5, 0.5)
+		texture.fill_to = Vector2(0.5, 0.0)
+		_blindfold = TextureRect.new()
+		_blindfold.texture = texture
+		_blindfold.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_blindfold.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_blindfold.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_blindfold.modulate.a = 0.0
+		add_child(_blindfold)
+		move_child(_blindfold, 0)
+	if _blind_tween != null:
+		_blind_tween.kill()
+	_blind_tween = create_tween()
+	_blind_tween.tween_property(_blindfold, "modulate:a", 1.0, 0.15)
+	_blind_tween.tween_interval(duration)
+	_blind_tween.tween_property(_blindfold, "modulate:a", 0.0, 0.8)
+
+
+func is_blind() -> bool:
+	return _blindfold != null and _blindfold.modulate.a > 0.5
 
 
 ## Bölgeye girince ekran ortasında beliren bölge adı.

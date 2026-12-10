@@ -40,6 +40,7 @@ var _characters := {
 	golge_klon = "res://tools/sprites/golge_klon.gd",
 	ocak_iyesi = "res://tools/sprites/ocak_iyesi.gd",
 	tilki = "res://tools/sprites/tilki.gd",
+	kuzgun = "res://tools/sprites/kuzgun.gd",
 	yelbegen = "res://tools/sprites/yelbegen.gd",
 	yelbegen_yarali = "res://tools/sprites/yelbegen_yarali.gd",
 	asena = "res://tools/sprites/asena.gd",

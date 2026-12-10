@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Resource" path="res://data/items/kurut.tres" id="kurut"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kuzgun"
+max_health = 40.0
+kut_reward = 60
+poise = 12.0
+drops = Dictionary[Resource, float]({
+ExtResource("kurut"): 0.1
+})
+move_speed = 110.0
+detection_range = 200.0
+lose_range = 360.0
+vertical_range = 260.0
+attack_cooldown = 1.6
+death_duration = 0.8
+alert_sound = &"birds_flush"
+death_sound = &"kurt_death"
+blood_color = Color(0.3, 0.05, 0.08, 1)

@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scenes/levels/ground_shade.gd" id="5_qhs0p"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="8_n13we"]
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="9_p71k0"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kuzgun/kuzgun.tscn" id="10_p71k0"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
@@ -92,6 +93,18 @@ tree_id = "bayterek_kok"
 [node name="TreeFifth" parent="." unique_id=1893622572 instance=ExtResource("9_p71k0")]
 position = Vector2(704, 640)
 tree_id = "bayterek_besinci"
+
+[node name="Kuzgun1" parent="." unique_id=841703014 instance=ExtResource("10_p71k0")]
+position = Vector2(800, 1520)
+
+[node name="Kuzgun2" parent="." unique_id=309347456 instance=ExtResource("10_p71k0")]
+position = Vector2(320, 900)
+
+[node name="Kuzgun3" parent="." unique_id=560772420 instance=ExtResource("10_p71k0")]
+position = Vector2(1300, 860)
+
+[node name="Kuzgun4" parent="." unique_id=660641249 instance=ExtResource("10_p71k0")]
+position = Vector2(960, 520)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 1984)

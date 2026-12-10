@@ -475,6 +475,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Çomak:** "Vurmayı bilen yiğide çomak, ok ve kılıçtan iyidir" sözü ve Karacık Çoban'ın çomağı (Dede Korkut, Ergin, s. 9, 24–25). Çobanın mezarı ağılda [YORUM].
 - **Yay:** Teke boynuzundan yay (Dede Korkut, Ergin, s. 106); ak kirişli yay (s. 38). Yayın ölüyle gömülmesi [YORUM]; ok sayısı ve ağaçta dolması [UYDURMA].
 - **Bayterek'in Dalları:** Kam göğe ağacın kertiklerinden, katlar hâlinde çıkar; dokuz kertikli kayın (İnan, s. 103, 106). Beşinci katta Yayuçı ve Demir Kazık (İnan, s. 32, 106). Ağacın içinin bir baca gibi tırmanılması ve katların dizilişi [YORUM].
+- **Kuzgun:** Kuzgun gök tanrısının kuşu (Esin, *Türk Kozmolojisine Giriş*, s. 88). Başa konup göz oyması ve takla ile silkelenmesi [YORUM].
 - **Balbal Beyi:** Balbal ruhlarının öbür dünyada ölüye hizmet etmesi (Esin, s. 165–167; İnan, s. 178); balbalların başı olan bey ve yere vurunca balbalların kalkması [YORUM].
 - **Balbal taşı parçası:** Hanın zafer yazıtının gömülü satırı; Göktürk yazıtlarının sağdan sola okunuşu gerçek, satırın içeriği [UYDURMA] (hikâyenin omurgası).
 - Kırılan duvar: [UYDURMA] (souls geleneği).

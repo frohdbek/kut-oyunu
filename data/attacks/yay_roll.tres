@@ -21,4 +21,5 @@ animation = "roll_cut"
 slash_arc = false
 hit_stop_frames = 2
 shake = 0.8
-swing_sound = &"swing_light"
+swing_sound = &"bow"
+windup_sound = &"bow_draw"
