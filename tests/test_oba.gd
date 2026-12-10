@@ -50,8 +50,8 @@ func _test_placement() -> void:
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		if not enemy.is_on_floor() or enemy.state_machine.current.name != &"Idle":
 			misplaced.append(enemy.name)
-	_check("18 düşman ve boss yerinde bekliyor %s" % [misplaced],
-			get_node_count_in_group(&"enemies") == 19 and misplaced.is_empty())
+	_check("19 düşman ve boss yerinde bekliyor %s" % [misplaced],
+			get_node_count_in_group(&"enemies") == 20 and misplaced.is_empty())
 	_check("oyuncu yerde başlıyor", _player.is_on_floor()
 			and absf(_player.position.y - SURFACE) < 1.0)
 

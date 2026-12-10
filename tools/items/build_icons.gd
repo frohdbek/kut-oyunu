@@ -26,6 +26,7 @@ var _icons := {
 	muska = _muska,
 	yele_bagi = _yele_bagi,
 	kirik_tamga = _kirik_tamga,
+	balbal_tasi = _balbal_tasi,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -374,3 +375,13 @@ func _geyik_tokmak(canvas: Canvas) -> void:
 	canvas.capsule(Vector2(2, -2), Vector2(0, -9), 1.1, 0.8, Palette.BONE)
 	canvas.ellipse(Vector2(6, -6), Vector2(3, 2.6), Palette.LEATHER)
 	canvas.line(Vector2(-8, 9), Vector2(-5, 6), Palette.CRIMSON[2])
+
+
+## Balbal taşı parçası: kırık yazıt, üstünde Göktürk harfi çentikleri.
+func _balbal_tasi(canvas: Canvas) -> void:
+	canvas.ellipse(Vector2(0, 1), Vector2(7, 9), Palette.ASH)
+	canvas.line(Vector2(-7, -3), Vector2(7, 2), Palette.ASH[0])
+	for i in 4:
+		var y := -5.0 + i * 3.5
+		canvas.line(Vector2(-3, y), Vector2(-1, y + 2), Palette.ASH[0])
+		canvas.line(Vector2(2, y), Vector2(3, y - 1), Palette.ASH[0])

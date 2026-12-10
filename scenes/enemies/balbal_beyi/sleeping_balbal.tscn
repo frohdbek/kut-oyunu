@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/balbal_beyi/sleeping_balbal.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/balbal_lit.tres" id="image"]
+[ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_seal.tscn" id="seal"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="golge"]
+
+[node name="SleepingBalbal" type="Node2D" groups=["sleeping_balbals"]]
+script = ExtResource("1")
+risen_scene = ExtResource("golge")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("image")
+centered = false
+offset = Vector2(-14, -46)
+
+[node name="Seal" parent="." node_paths=PackedStringArray("bound") instance=ExtResource("seal")]
+position = Vector2(0, -30)
+bound = NodePath("..")

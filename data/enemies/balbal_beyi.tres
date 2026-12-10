@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/balbal_beyi_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/balbal_beyi_2.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Balbal Beyi"
+max_health = 420.0
+kut_reward = 600
+poise = 90.0
+blood_color = Color(0.42, 0.4, 0.38, 1)
+move_speed = 32.0
+detection_range = 150.0
+lose_range = 260.0
+attack_range = 46.0
+attack_cooldown = 0.9
+cooldown_variance = 0.4
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+alert_sound = &"golge_alert"
+death_sound = &"golge_death"
+heavy_stagger = 0.8

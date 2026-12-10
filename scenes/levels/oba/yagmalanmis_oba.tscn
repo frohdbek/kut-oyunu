@@ -33,6 +33,10 @@
 [ext_resource type="Resource" path="res://data/spells/alazlama.tres" id="34_esg4b"]
 [ext_resource type="PackedScene" path="res://scenes/objects/walls/breakable_wall.tscn" id="35_s7lmr"]
 [ext_resource type="Resource" path="res://data/talismans/kizil_serit.tres" id="37_nlgkv"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/balbal_beyi/sleeping_balbal.tscn" id="38_dd5lf"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/balbal_beyi/balbal_beyi.tscn" id="39_x2su1"]
+[ext_resource type="Resource" path="res://data/spells/kut_cekme.tres" id="40_bqfv7"]
+[ext_resource type="Resource" path="res://data/items/balbal_tasi.tres" id="41_7nn3s"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="axe"]
@@ -500,9 +504,9 @@ description = "Yanmış çadırın keçesi. Heybeye girdi.  I: Heybe"
 [node name="Alazlama" parent="." unique_id=1090032777 instance=ExtResource("33_28sba")]
 position = Vector2(448, 416)
 spell = ExtResource("34_esg4b")
-needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
 title = "ALAZLAMA"
 description = "Ateşle arıtma.  I: Heybe, Kam"
+needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
 
 [node name="GizliDuvar" parent="." unique_id=1752130452 instance=ExtResource("35_s7lmr")]
 position = Vector2(2104, 656)
@@ -510,12 +514,6 @@ wall_id = "oba18"
 
 [node name="@Node2D@2" parent="." unique_id=1661029456 instance=ExtResource("8_xoo4k")]
 position = Vector2(2320, 656)
-
-[node name="Balbal14" parent="." unique_id=362611731 instance=ExtResource("8_xoo4k")]
-position = Vector2(2400, 656)
-
-[node name="Balbal15" parent="." unique_id=1889566355 instance=ExtResource("8_xoo4k")]
-position = Vector2(2480, 656)
 
 [node name="KizilSerit" parent="." unique_id=1025955596 instance=ExtResource("talisman_pickup")]
 position = Vector2(2640, 656)
@@ -527,6 +525,36 @@ description = "Ruhani yaratıklar az yaralar.  I: Heybe"
 position = Vector2(2560, 656)
 lines = PackedStringArray("Balballar burada dizilmemiş, gömülmüş. Yüzleri duvara dönük.", "Hanın ilk öldürdüğü beyin taşı en başta. Boynunda kırık bir tamga.")
 flag = "oba:balbal_odasi"
+
+[node name="UyuyanBalbal1" parent="." unique_id=364819377 instance=ExtResource("38_dd5lf")]
+position = Vector2(2256, 656)
+
+[node name="UyuyanBalbal2" parent="." unique_id=1022507269 instance=ExtResource("38_dd5lf")]
+position = Vector2(2336, 656)
+
+[node name="UyuyanBalbal3" parent="." unique_id=1386479268 instance=ExtResource("38_dd5lf")]
+position = Vector2(2496, 656)
+
+[node name="UyuyanBalbal4" parent="." unique_id=1358174186 instance=ExtResource("38_dd5lf")]
+position = Vector2(2576, 656)
+
+[node name="BalbalBeyi" parent="." unique_id=451781026 instance=ExtResource("39_x2su1")]
+position = Vector2(2420, 656)
+call_at = PackedFloat32Array(0.66, 0.33)
+
+[node name="KutCekme" parent="." unique_id=513811322 instance=ExtResource("33_28sba")]
+position = Vector2(2660, 656)
+spell = ExtResource("40_bqfv7")
+title = "KUT ÇEKME"
+description = "Kopan kut boşa gitmez.  I: Heybe, Kam"
+needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
+
+[node name="BalbalTasi" parent="." unique_id=1099693660 instance=ExtResource("31_ey5vg")]
+position = Vector2(2700, 656)
+goods = ExtResource("41_7nn3s")
+title = "BALBAL TAŞI PARÇASI"
+description = "Hanın gömülen satırı.  I: Heybe"
+needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

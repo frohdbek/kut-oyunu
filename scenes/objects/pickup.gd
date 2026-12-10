@@ -4,6 +4,7 @@ extends Area2D
 
 @export var title := ""
 @export_multiline var description := ""
+@export var needs_flag := "" ## Boş değilse bu kayıt adı gelene kadar görünmez (yenilen boss)
 
 
 func _ready() -> void:
@@ -11,6 +12,16 @@ func _ready() -> void:
 		queue_free()
 		return
 	body_entered.connect(_on_body_entered)
+	if not needs_flag.is_empty() and not GameManager.has_flag(needs_flag):
+		visible = false
+		set_deferred(&"monitoring", false)
+		GameManager.flag_set.connect(_on_flag_set)
+
+
+func _on_flag_set(flag_name: String) -> void:
+	if flag_name == needs_flag:
+		visible = true
+		monitoring = true
 
 
 func flag() -> String:

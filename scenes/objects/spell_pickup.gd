@@ -4,7 +4,6 @@ extends Pickup
 
 @export var spell: SpellData
 @export var hover_height := 14.0
-@export var needs_flag := "" ## Boş değilse bu kayıt adı gelene kadar görünmez (yenilen boss)
 
 var _time := 0.0
 
@@ -13,10 +12,6 @@ var _time := 0.0
 
 func _ready() -> void:
 	super()
-	if not needs_flag.is_empty() and not GameManager.has_flag(needs_flag):
-		visible = false
-		set_deferred(&"monitoring", false)
-		GameManager.flag_set.connect(_on_flag_set)
 	if not is_queued_for_deletion():
 		$Visual/Icon.texture = spell.icon
 
@@ -33,8 +28,3 @@ func flag() -> String:
 func grant(player: Player) -> void:
 	player.put_spell(spell)
 
-
-func _on_flag_set(flag: String) -> void:
-	if flag == needs_flag:
-		visible = true
-		monitoring = true

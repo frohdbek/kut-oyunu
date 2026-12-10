@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/balbal_tasi.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "esya:balbal_tasi"
+id = "balbal_tasi"
+display_name = "Balbal taşı parçası"
+description = "Hanın zafer yazıtının kırık ikinci yarısı. Yazı sağdan sola okunur: öldürdüğü beylerin adları, sonra bir satır daha.\n\n\"Kökü verdim, kutu verdim. Karşılığında yer yüzünde düşmanım kalmadı.\"\n\nBu satır gömülmüştü. Yüzü duvara dönük."
+icon = ExtResource("icon")

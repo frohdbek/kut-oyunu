@@ -1,0 +1,10 @@
+# DT-11: Balbal Beyi ve uyuyan balballar; ödüller bey yenilince belirir
+remove Balbal14
+remove Balbal15
+add UyuyanBalbal1 res://scenes/enemies/balbal_beyi/sleeping_balbal.tscn 2256 656
+add UyuyanBalbal2 res://scenes/enemies/balbal_beyi/sleeping_balbal.tscn 2336 656
+add UyuyanBalbal3 res://scenes/enemies/balbal_beyi/sleeping_balbal.tscn 2496 656
+add UyuyanBalbal4 res://scenes/enemies/balbal_beyi/sleeping_balbal.tscn 2576 656
+add BalbalBeyi res://scenes/enemies/balbal_beyi/balbal_beyi.tscn 2420 656
+add KutCekme res://scenes/objects/spell_pickup.tscn 2660 656 spell=Resource("res://data/spells/kut_cekme.tres") needs_flag="res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi" title="KUT\sÇEKME" description="Kopan\skut\sboşa\sgitmez.\s\sI:\sHeybe,\sKam"
+add BalbalTasi res://scenes/objects/goods_pickup.tscn 2700 656 goods=Resource("res://data/items/balbal_tasi.tres") needs_flag="res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi" title="BALBAL\sTAŞI\sPARÇASI" description="Hanın\sgömülen\ssatırı.\s\sI:\sHeybe"

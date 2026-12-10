@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://data/items/kimiz.tres" id="kimiz"]
 [ext_resource type="Resource" path="res://data/items/ata_tilsimi.tres" id="relic"]
 [ext_resource type="Resource" path="res://data/items/kirik_tamga.tres" id="tamga"]
+[ext_resource type="Resource" path="res://data/items/balbal_tasi.tres" id="balbal_tasi"]
 [ext_resource type="Resource" path="res://data/items/kece_kulu.tres" id="kece_kulu"]
 [ext_resource type="Resource" path="res://data/items/merhem.tres" id="merhem"]
 [ext_resource type="Resource" path="res://data/items/kurut.tres" id="kurut"]
@@ -19,7 +20,7 @@
 [node name="Heybe" type="CanvasLayer"]
 layer = 15
 script = ExtResource("1")
-goods = Array[Resource]([ExtResource("kimiz"), ExtResource("kece_kulu"), ExtResource("merhem"), ExtResource("kurut"), ExtResource("kak_et"), ExtResource("ardic"), ExtResource("relic"), ExtResource("tamga")])
+goods = Array[Resource]([ExtResource("kimiz"), ExtResource("kece_kulu"), ExtResource("merhem"), ExtResource("kurut"), ExtResource("kak_et"), ExtResource("ardic"), ExtResource("relic"), ExtResource("tamga"), ExtResource("balbal_tasi")])
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15

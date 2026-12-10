@@ -95,7 +95,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Büyüler** (`data/spells/`, `SpellData`): Tin harcar; iki yuva (`GameManager.spell_slots`, `active_spell`). C (RT) seçili büyüyü yapar, V (sol ok) yuvalar arasında geçer; Heybe'nin **Kam** sekmesinden takılır, çıkarılır. Yalnızca bedendeyken, yerde başlar (`Cast` durumu, alp davul çalar); etki `cast_moment` anında çıkar, Tin o an ödenir; önce vurulursa boşa gider. Tin yetmezse başlamaz (`Player.spell_refused`)
 - İlke: büyü hasar değil açıklık yaratır. Yeni büyü: `SpellData.Effect` ekle, `cast` içinde işle, `Player.spells` listesine koy, simgesini çiz. Öğrenilen yerde `SpellPickup` (`kam:<id>`)
 - **Davul** (35 Tin): Çevredeki düşmanların duruşunu kırar, kalkanı düşürür, uyuyanı uyandırır (`data/attacks/kam_davul.tres`, bosslara işlemez). Kurgan Yazısı'nda balbal dizisinin dibindeki kam mezarında
-- **Alazlama** (30 Tin): Kısa ateş halkası; ruhani yaratıkları (`EnemyStats.is_spirit`, klonlar dahil) dört kat yakar. Ata odasında, Albastı yenilince belirir (`SpellPickup.needs_flag`)
+- **Alazlama** (30 Tin): Kısa ateş halkası; ruhani yaratıkları (`EnemyStats.is_spirit`, klonlar dahil) dört kat yakar. Ata odasında, Albastı yenilince belirir (`Pickup.needs_flag`)
 - **Aba Töz** (40 Tin): Beş saniye gelen hasar %40 az, alp sendelenmez (`Boons.guard`). Kara Orman'ın kök geçidinde
 - **Kut Çekme** (25 Tin): Kutu koparılmış her yakın düşmandan 40 can çeker, bitiriciyi harcar; hedef yoksa Tin gitmez. Balbal Beyi'nin ödülü
 - **Yel Soluğu** (30 Tin): Öndeki düşmanları ve okları (`projectiles` grubu) savurur. Yelbegen yenilince arenanın ardında
@@ -180,7 +180,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
-5. **Balbal Beyinin odası (gizli, OBA-18):** Tünelin ikinci ölümcül çukurunun içinde, doğu kenarda tek taşlık çıkıntı; çıkıntıya düşen alp kırılan duvarı (`BreakableWall`) ağır vuruşla yıkar. Alçak tavanlı mezar salonu, gömülü balballar, **Kızıl Şerit**
+5. **Balbal Beyinin odası (gizli, OBA-18):** Tünelin ikinci ölümcül çukurunun içinde, doğu kenarda tek taşlık çıkıntı; çıkıntıya düşen alp kırılan duvarı (`BreakableWall`) ağır vuruşla yıkar. Alçak tavanlı mezar salonu, **Balbal Beyi** (mini boss), uyuyan balballar, **Kızıl Şerit**; bey yenilince **Kut Çekme** ve **Balbal taşı parçası** belirir
 6. **Ata odası:** Sol kuyunun duvarında; ruh perdesi, mühür, Kalkanlı Gölge ve ata tılsımı. Bedenden ayrılmanın öğretildiği yer
 7. **Orman geçidi:** Arenanın sağında; Albastı yenilince açılır, Kara Orman'a çıkar
 
@@ -232,6 +232,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 | **Kalkanlı Gölge** (yüz maskeli miğfer, mızrak) | Önden saldırıya bağışık, arkadan vurulmalı veya parry |
 
 **Bölge 2'de ayrıca:** **Arçura** (orman ruhu): kütük kılığında bekler, yaklaşınca doğrulur (`Rise` durumu), yavaş ama uzun kollu ve ağır vurur. Gerçek kütüklerin arasına konur.
+
+**Mini boss: Balbal Beyi** (`scenes/enemies/balbal_beyi/`, Oba'nın gizli odası): Hanın ilk öldürdüğü bey, balbalların başı. Kara Gölge'nin iri, taş kabuklu biçimi; iki vuruşluk kombo. Canı %66 ve %33'e inince yere vurur (`call_attack`, parry edilmez) ve en yakın iki uyuyan balbalı (`SleepingBalbal`) Kara Gölge olarak kaldırır. Ruh, balbalın düğümünü çözerse o balbal yatışır, bir daha uyanmaz. Bir kez yenilir (`<bölüm>:balbal_beyi`); ödüller `Pickup.needs_flag` ile o an belirir.
 
 **Bölge 3'te ayrıca:** **Kazancı** (Tepegöz'ün aşçısı): sırtında kaynar kazan, elinde kepçe. Yakındakine iki vuruşluk kepçe kombosu (parry edilir), uzaktakinin önüne kaynar çorba döker (`BoilingSpill`): yere yayılır, birkaç saniye basanı haşlar, kalkan ve parry işlemez. Kutu koparılınca kazan devrilir, çorba kendi ayağına dökülür, bir daha dökemez.
 
