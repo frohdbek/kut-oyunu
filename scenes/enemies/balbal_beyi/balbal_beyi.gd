@@ -6,7 +6,6 @@ extends Enemy
 
 @export var call_attack: AttackData ## Yere vuruş; vurduğu an balballar uyanır
 @export var call_at: PackedFloat32Array = [0.66, 0.33] ## Can oranı bu eşiklere inince çağırır
-@export var defeat_id := "balbal_beyi"
 
 var _calls_done := 0
 var _called := false
@@ -23,15 +22,10 @@ func _physics_process(delta: float) -> void:
 		_called = false
 
 
-func defeat_flag() -> String:
-	return "%s:%s" % [owner.scene_file_path if owner != null else "", defeat_id]
-
-
 func reset() -> void:
-	if GameManager.has_flag(defeat_flag()):
-		_vanish()
-		return
 	super()
+	if not is_in_group(&"enemies"):
+		return # Yenilmiş
 	_calls_done = 0
 	_combo = []
 	for balbal: SleepingBalbal in _balbals():
@@ -40,7 +34,6 @@ func reset() -> void:
 
 func die() -> void:
 	super()
-	GameManager.set_flag(defeat_flag())
 	for balbal: SleepingBalbal in _balbals():
 		if balbal.risen != null and is_instance_valid(balbal.risen) and not balbal.risen.is_dead():
 			balbal.risen.die()
@@ -73,11 +66,3 @@ func _wake_balbals() -> void:
 	for balbal: SleepingBalbal in sleepers.slice(0, 2):
 		balbal.awaken()
 
-
-## Yenilmiş bey: görünmez, çarpışmaz, düşman sayılmaz.
-func _vanish() -> void:
-	remove_from_group(&"enemies")
-	hide()
-	set_physics_process(false)
-	process_mode = Node.PROCESS_MODE_DISABLED
-	$CollisionShape2D.set_deferred(&"disabled", true)

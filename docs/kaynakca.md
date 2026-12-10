@@ -467,6 +467,8 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Gömülü balballar:** Kök Türk mezarında öldürülen düşman sayısınca taş dikilir, balbal ruhları öbür dünyada ölüye hizmet eder (Esin, s. 165–167; İnan, s. 178). Balbalların gömülü ve yüzü duvara dönük olması, hanın ilk öldürdüğü beyin taşı [YORUM].
 - **Üzüt:** Altaylılarda ölünün serseri ruhu (İnan, s. 177); ölmüş kamların ruhları da ruhlar arasına karışır (İnan, s. 39). Tin emmesi, kılıcın geçmesi ve ruhla dağılması [YORUM].
 - **Azgın Ocak İyesi:** Az beslenen ocağın ruhu azgınlaşıp evi yakar; ocak ruhu ipek kaftanlı alev ya da ak saçlı kadın olarak görülür (Ögel, *Türk Kültür Tarihine Giriş* M2, s. 517–518); ilk lokma ocağın hakkıdır (s. 514). Saçıyla yatışması ve ısıtması [YORUM].
+- **Ulu Arçura:** Arçura oyunda var; Yakut avcılarının dokuz orman tanrısı, ormanda ölçülü olmak (Ögel, *Türk Mitolojisi* II, s. 486, 489). "Ulu" ve kök fırlatma [YORUM].
+- **Aşçıbaşı ve kazan kulpu:** Kurban etini "kazancı" denen uzmanlar pişirir, kazana başkası yaklaşamaz (İnan, s. 105); Yer Kara Alp'in aşçısı (Ögel, *Türk Mitolojisi* II, s. 264–265); kutlu kazanlar dokuz kulpludur, kulp tutmak toplulukta yer almaktır (Ögel, s. 585). İki kazan [YORUM].
 - **Balbal Beyi:** Balbal ruhlarının öbür dünyada ölüye hizmet etmesi (Esin, s. 165–167; İnan, s. 178); balbalların başı olan bey ve yere vurunca balbalların kalkması [YORUM].
 - **Balbal taşı parçası:** Hanın zafer yazıtının gömülü satırı; Göktürk yazıtlarının sağdan sola okunuşu gerçek, satırın içeriği [UYDURMA] (hikâyenin omurgası).
 - Kırılan duvar: [UYDURMA] (souls geleneği).

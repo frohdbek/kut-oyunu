@@ -37,6 +37,9 @@
 [ext_resource type="Resource" path="res://data/spells/aba_toz.tres" id="33_32p1l"]
 [ext_resource type="Resource" path="res://data/spells/yel_solugu.tres" id="34_ulkd3"]
 [ext_resource type="Resource" path="res://data/talismans/geyik_tokmak.tres" id="36_32p1l"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ulu_arcura/ulu_arcura.tscn" id="36_373fd"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="37_n0r52"]
+[ext_resource type="Resource" path="res://data/items/ardic.tres" id="38_cbo66"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/orman_air.tscn" id="air"]
 [ext_resource type="Resource" path="res://data/talismans/muska.tres" id="talisman_muska"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="talisman_pickup"]
@@ -382,9 +385,6 @@ position = Vector2(2252.8, 688)
 position = Vector2(1896, 688)
 start_facing = 1
 
-[node name="Arcura5" parent="." unique_id=2096799716 instance=ExtResource("20_ccq7l")]
-position = Vector2(2832, 384)
-
 [node name="AbasiOkcu1" parent="." unique_id=2100090082 instance=ExtResource("22_ig4el")]
 position = Vector2(1456, 256)
 
@@ -576,6 +576,18 @@ position = Vector2(1472, 320)
 
 [node name="Arcura7" parent="." unique_id=114820944 instance=ExtResource("20_ccq7l")]
 position = Vector2(2284.8, 688)
+
+[node name="UluArcura" parent="." unique_id=650076874 instance=ExtResource("36_373fd")]
+position = Vector2(2832, 384)
+
+[node name="UluArdic" parent="." unique_id=425035504 instance=ExtResource("37_n0r52")]
+position = Vector2(2864, 384)
+goods = ExtResource("38_cbo66")
+pickup_flag = "orman:ulu_ardic"
+amount = 3
+title = "ARDIÇ TÜTSÜSÜ"
+description = "Ulu kütüğün dibinde birikmiş ardıç.  I: Heybe"
+needs_flag = "res://scenes/levels/orman/kara_orman.tscn:ulu_arcura"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=379085059]
 position = Vector2(144, 384)

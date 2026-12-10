@@ -1,0 +1,4 @@
+# DT-15: dikenli duvarın önündeki tek Arçura yerine Ulu Arçura; yenilince ardıç tütsüsü
+remove Arcura5
+add UluArcura res://scenes/enemies/ulu_arcura/ulu_arcura.tscn 2832 384
+add UluArdic res://scenes/objects/goods_pickup.tscn 2864 384 goods=Resource("res://data/items/ardic.tres") amount=3 pickup_flag="orman:ulu_ardic" needs_flag="res://scenes/levels/orman/kara_orman.tscn:ulu_arcura" title="ARDIÇ\sTÜTSÜSÜ" description="Ulu\skütüğün\sdibinde\sbirikmiş\sardıç.\s\sI:\sHeybe"

@@ -241,7 +241,13 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Mini boss: Balbal Beyi** (`scenes/enemies/balbal_beyi/`, Oba'nın gizli odası): Hanın ilk öldürdüğü bey, balbalların başı. Kara Gölge'nin iri, taş kabuklu biçimi; iki vuruşluk kombo. Canı %66 ve %33'e inince yere vurur (`call_attack`, parry edilmez) ve en yakın iki uyuyan balbalı (`SleepingBalbal`) Kara Gölge olarak kaldırır. Ruh, balbalın düğümünü çözerse o balbal yatışır, bir daha uyanmaz. Bir kez yenilir (`<bölüm>:balbal_beyi`); ödüller `Pickup.needs_flag` ile o an belirir.
 
+**Mini boss: Ulu Arçura** (`scenes/enemies/ulu_arcura/`, Kara Orman'da dikenli duvarın önü): Büyük Arçura; uzun kollarla vurur, uzaktakinin altından kök fırlatır (`RootSpike`: toprak önce çatlar, zıplanır). Kutu koparılınca kökleri kurur. Ödülü ardıç tütsüsü.
+
 **Bölge 3'te ayrıca:** **Kazancı** (Tepegöz'ün aşçısı): sırtında kaynar kazan, elinde kepçe. Yakındakine iki vuruşluk kepçe kombosu (parry edilir), uzaktakinin önüne kaynar çorba döker (`BoilingSpill`): yere yayılır, birkaç saniye basanı haşlar, kalkan ve parry işlemez. Kutu koparılınca kazan devrilir, çorba kendi ayağına dökülür, bir daha dökemez.
+
+**Mini boss: Aşçıbaşı** (`scenes/enemies/asci_basi/`, derin geçidin doğusu): Kazancıların ulusu; iki kazan taşır, ikisini sırayla döker. Ruh her koparışta bir kazanı düşürür. Ödülü **kazan kulpu** (hikâye eşyası).
+
+**Mini bosslar** `Enemy.once_id` ile bir kez yenilir: kayda `<bölüm>:<once_id>` geçer, bir daha doğmaz; ödülleri `Pickup.needs_flag` ile o an belirir.
 
 Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegraph)** olmalı.
 

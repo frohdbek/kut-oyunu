@@ -27,6 +27,7 @@ var _icons := {
 	yele_bagi = _yele_bagi,
 	kirik_tamga = _kirik_tamga,
 	balbal_tasi = _balbal_tasi,
+	kazan_kulpu = _kazan_kulpu,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -385,3 +386,16 @@ func _balbal_tasi(canvas: Canvas) -> void:
 		var y := -5.0 + i * 3.5
 		canvas.line(Vector2(-3, y), Vector2(-1, y + 2), Palette.ASH[0])
 		canvas.line(Vector2(2, y), Vector2(3, y - 1), Palette.ASH[0])
+
+
+## Kazan kulpu: kopmuş demir halka, ucunda kazanın kırık dudağı.
+func _kazan_kulpu(canvas: Canvas) -> void:
+	var points: Array[Vector2] = []
+	for i in 11:
+		var angle := lerpf(PI * 1.05, PI * 1.95, i / 10.0)
+		points.append(Vector2(cos(angle) * 8.0, sin(angle) * 7.0 + 3.0))
+	for i in points.size() - 1:
+		canvas.capsule(points[i], points[i + 1], 1.4, 1.4, Palette.IRON)
+	canvas.capsule(Vector2(-9, 4), Vector2(-4, 8), 2.0, 1.6, Palette.BRASS)
+	canvas.capsule(Vector2(4, 8), Vector2(9, 4), 2.0, 1.6, Palette.BRASS)
+	canvas.dot(Vector2(0, -4), Palette.EMBER[2])

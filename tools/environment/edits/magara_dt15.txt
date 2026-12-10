@@ -1,0 +1,4 @@
+# DT-15: derin geçidin doğusundaki Kazancı yerine Aşçıbaşı; yenilince kazan kulpu
+remove Kazanci2
+add AsciBasi res://scenes/enemies/asci_basi/asci_basi.tscn 2848 864
+add KazanKulpu res://scenes/objects/goods_pickup.tscn 2880 864 goods=Resource("res://data/items/kazan_kulpu.tres") needs_flag="res://scenes/levels/magara/tepegoz_magarasi.tscn:asci_basi" title="KAZAN\sKULPU" description="Dokuz\skulptan\sbiri.\s\sI:\sHeybe"

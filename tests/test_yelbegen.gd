@@ -49,7 +49,7 @@ func _run() -> void:
 func _test_thorns() -> void:
 	var thorns: Node2D = _level.get_node("ThornWall")
 	var seal: Node2D = _level.get_node("SealThorns")
-	_level.get_node("Arcura5").die()
+	_level.get_node("UluArcura").die()
 	_player.respawn(thorns.position + Vector2(-60, 0))
 	await _frames(5)
 	_key(KEY_D, true)

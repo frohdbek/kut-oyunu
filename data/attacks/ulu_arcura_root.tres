@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ulu_arcura/root_spike.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.7
+active = 0.05
+recovery = 0.6
+damage = 26.0
+knockback = 160.0
+force = 2
+stamina_cost = 0.0
+can_be_parried = false
+lunge_speed = 0.0
+size = Vector2(10, 4)
+offset = Vector2(20, 0)
+animation = "pound"
+slash_arc = false
+hit_stop_frames = 3
+shake = 3.0
+projectile = ExtResource("2")
+windup_sound = &"arcura_windup"
+glint_offset = Vector2(-3, -60)

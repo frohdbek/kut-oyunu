@@ -6,6 +6,7 @@ signal died(enemy: Enemy)
 
 @export var stats: EnemyStats
 @export_enum("Sol:-1", "Sağ:1") var start_facing := -1
+@export var once_id := "" ## Boş değilse bir kez yenilir (mini boss): kayda geçer, bir daha doğmaz
 
 var facing := -1
 var target: Player
@@ -62,6 +63,9 @@ func _physics_process(delta: float) -> void:
 
 ## Başlangıç hâline döndürür (oyuncu ölünce, ileride ağaçta dinlenince).
 func reset() -> void:
+	if not once_id.is_empty() and GameManager.has_flag(defeat_flag()):
+		_vanish()
+		return
 	state_machine.transition_to(&"Idle")
 	global_position = _spawn_position
 	velocity = Vector2.ZERO
@@ -87,7 +91,23 @@ func die() -> void:
 	_show_health_bar(false)
 	state_machine.transition_to(&"Dead")
 	AudioManager.play_at(stats.death_sound, global_position)
+	if not once_id.is_empty():
+		GameManager.set_flag(defeat_flag())
 	died.emit(self)
+
+
+## Bir kez yenilen düşmanın kayıt adı: `<bölüm>:<once_id>`. Ödüller `Pickup.needs_flag` ile buna bağlanır.
+func defeat_flag() -> String:
+	return "%s:%s" % [owner.scene_file_path if owner != null else "", once_id]
+
+
+## Yenilmiş tek düşman: görünmez, çarpışmaz, düşman sayılmaz.
+func _vanish() -> void:
+	remove_from_group(&"enemies")
+	hide()
+	set_physics_process(false)
+	process_mode = Node.PROCESS_MODE_DISABLED
+	$CollisionShape2D.set_deferred(&"disabled", true)
 
 
 func can_be_ripped() -> bool:
