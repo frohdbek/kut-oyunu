@@ -226,6 +226,11 @@ func try_heal() -> bool:
 	return flask.charges > 0 and health.current < health.max_health
 
 
+## Büyünün Tin bedeli: takılar düşürür (Geyik Boynuzu Tokmak).
+func spell_cost(item: SpellData) -> float:
+	return item.tin_cost * (1.0 - minf(talisman_total(&"spell_cost_cut"), 0.9))
+
+
 ## Büyü yalnızca bedendeyken, yerde ve dururken; Tin yetmiyorsa başlamaz.
 func try_cast() -> bool:
 	if not is_on_floor() or not consume(&"spell"):
@@ -233,7 +238,7 @@ func try_cast() -> bool:
 	var chosen := spell
 	if chosen == null:
 		return false
-	if tin.current < chosen.tin_cost:
+	if tin.current < spell_cost(chosen):
 		spell_refused.emit(chosen)
 		return false
 	return true

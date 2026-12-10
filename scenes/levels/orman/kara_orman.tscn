@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/spell_pickup.tscn" id="32_5jajs"]
 [ext_resource type="Resource" path="res://data/spells/aba_toz.tres" id="33_32p1l"]
 [ext_resource type="Resource" path="res://data/spells/yel_solugu.tres" id="34_ulkd3"]
+[ext_resource type="Resource" path="res://data/talismans/geyik_tokmak.tres" id="36_32p1l"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/orman_air.tscn" id="air"]
 [ext_resource type="Resource" path="res://data/talismans/muska.tres" id="talisman_muska"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="talisman_pickup"]
@@ -570,6 +571,12 @@ spell = ExtResource("34_ulkd3")
 needs_flag = "res://scenes/levels/orman/kara_orman.tscn:yelbegen"
 title = "YEL SOLUĞU"
 description = "Devin son soluğu.  I: Heybe, Kam"
+
+[node name="GeyikTokmak" parent="." unique_id=777301401 instance=ExtResource("talisman_pickup")]
+position = Vector2(1040, 592)
+talisman = ExtResource("36_32p1l")
+title = "GEYİK BOYNUZU TOKMAK"
+description = "Büyüler ucuzlar.  I: Heybe"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=379085059]
 position = Vector2(144, 384)

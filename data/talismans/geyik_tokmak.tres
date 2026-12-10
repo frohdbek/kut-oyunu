@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/talisman_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/geyik_tokmak.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+spell_cost_cut = 0.25
+id = "geyik_tokmak"
+display_name = "Geyik Boynuzu Tokmak"
+description = "Davul tokmağı sığın boynuzundan yontulur. Davulun kasnağı ise baltanın hiç değmediği, kendi kendine kuruyan bir ağaçtan.\n\nBüyüler daha az Tin ister."
+icon = ExtResource("icon")

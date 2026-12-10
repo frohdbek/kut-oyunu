@@ -328,7 +328,7 @@ func _stats(item: ItemData) -> String:
 	if item is ConsumableData:
 		return _consumable_stats(item)
 	if item is SpellData:
-		return "Tin %d" % roundi((item as SpellData).tin_cost)
+		return "Tin %d" % roundi(_player.spell_cost(item))
 	if item is not WeaponData:
 		return ""
 	var weapon := item as WeaponData
@@ -373,6 +373,8 @@ func _talisman_stats(talisman: TalismanData) -> String:
 		parts.append("Ruh Tin'i %d%% yavaş harcar" % roundi(talisman.spirit_drain_cut * 100.0))
 	if talisman.spirit_foe_defense > 0.0:
 		parts.append("Ruhani yaratıklara %d%%" % roundi(talisman.spirit_foe_defense * 100.0))
+	if talisman.spell_cost_cut > 0.0:
+		parts.append("Büyü bedeli -%d%%" % roundi(talisman.spell_cost_cut * 100.0))
 	if talisman.seals_spirit:
 		parts.append("Ruh çıkamaz")
 	return "\n".join(parts)

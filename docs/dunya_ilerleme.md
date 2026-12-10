@@ -26,7 +26,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-06 Yeni takılar: Bakır Ayna, Dokuz Düğümlü Börk, Kızıl Şerit; simgeler, yerleşim, test
 - [x] DT-07 Kam yetenekleri sistemi: SpellData, iki yuva, C/RT ve V/sol ok, Heybe Kam sekmesi, Tin bedeli, Davul büyüsü, kayıt, test
 - [x] DT-08 Büyüler: Alazlama, Aba Töz, Kut Çekme, Yel Soluğu; yerleşim, test
-- [ ] DT-09 Geyik Boynuzu Tokmak takısı
+- [x] DT-09 Geyik Boynuzu Tokmak takısı
 - [ ] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (iskelet)
 - [ ] DT-11 Balbal Beyi mini boss ve OBA-18 ödülleri (Kızıl Şerit taşınırsa, Balbal Taşı Parçası)
 - [ ] DT-12 Üzüt düşmanı (sprite, ses, davranış, yerleşim, test)

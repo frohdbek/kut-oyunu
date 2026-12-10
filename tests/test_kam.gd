@@ -35,6 +35,7 @@ func _run() -> void:
 	await _test_interrupted()
 	await _test_heybe()
 	await _test_other_spells()
+	await _test_tokmak()
 	await _close()
 	await _test_gated()
 	await _test_pickup()
@@ -189,6 +190,16 @@ func _test_other_spells() -> void:
 	behind.queue_free()
 
 
+## Geyik Boynuzu Tokmak büyülerin bedelini %25 düşürür; HUD indirimli bedeli gösterir.
+func _test_tokmak() -> void:
+	var davul: Resource = load(DAVUL)
+	davul.grant(_player)
+	var full: float = _player.spell_cost(davul)
+	load("res://data/talismans/geyik_tokmak.tres").grant(_player)
+	_check("Tokmak büyü bedelini düşürüyor (%.0f → %.0f)" % [full, _player.spell_cost(davul)], is_equal_approx(_player.spell_cost(davul), full * 0.75))
+	_check("HUD indirimli bedeli gösteriyor (%s)" % _level.hud.spell_label.text, _level.hud.spell_label.text.ends_with(str(roundi(full * 0.75))))
+
+
 ## Boss yenilmeden Alazlama ata odasında görünmez, yenilince belirir.
 func _test_gated() -> void:
 	await _open(OBA)
@@ -200,6 +211,7 @@ func _test_gated() -> void:
 
 
 func _test_pickup() -> void:
+	_game.from_dict({})
 	await _open(KURGAN)
 	var pickup: Node2D = _level.get_node("Davul")
 	_check("Davul Kurgan Yazısı'ndaki kam mezarında", pickup != null and _level.has_node("KamMezariLore"))

@@ -450,6 +450,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 ### Yeni takılar
 - **Bakır Ayna:** Mezara konan ayna ruha aydınlık verir (Esin, *Türk Kozmolojisine Giriş*, s. 52–53). Ruh ipini uzatması [YORUM]. Ak Yazı'daki küçük kurganda.
 - **Dokuz Düğümlü Börk:** Kam külahı ve düğümleri (İnan, s. 93). Düğüm süresi ve Tin etkisi [YORUM]. Mağaranın dar yarığının ötesinde.
+- **Geyik Boynuzu Tokmak:** Davul tokmağı sığın boynuzundan (İnan, s. 95); davul kasnağı kendi kendine kuruyan, dokunulmamış ağaçtan (İnan, s. 94). Büyü bedelini düşürmesi [YORUM]. Kara Orman'ın kök geçidinde.
 - **Kızıl Şerit:** Albastı kırmızıdan korkar (İnan, s. 170–171); ıdığın yelesine kızıl şerit bağlanır (İnan, s. 98–99). Ruhani yaratıklara koruması [YORUM]. Oba'nın gizli odasında (DT-10).
 
 ### Kam yetenekleri (`SpellData`)

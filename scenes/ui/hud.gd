@@ -35,6 +35,7 @@ func bind(player: Player) -> void:
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
 	_show_weapon(player)
 	player.spells_changed.connect(_show_spell.bind(player))
+	player.talismans_changed.connect(_show_spell.bind(player))
 	_show_spell(player)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
@@ -98,7 +99,7 @@ func _show_spell(player: Player) -> void:
 	var chosen := player.spell
 	spell_label.visible = chosen != null
 	if chosen != null:
-		spell_label.text = "%s  %d" % [chosen.display_name, roundi(chosen.tin_cost)]
+		spell_label.text = "%s  %d" % [chosen.display_name, roundi(player.spell_cost(chosen))]
 
 
 func _show_bar(current: float, maximum: float, bar: StatBar) -> void:

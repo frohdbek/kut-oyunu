@@ -39,6 +39,7 @@ var _icons := {
 	aba_toz = _aba_toz,
 	kut_cekme = _kut_cekme,
 	yel_solugu = _yel_solugu,
+	geyik_tokmak = _geyik_tokmak,
 }
 
 
@@ -364,3 +365,12 @@ func _yel_solugu(canvas: Canvas) -> void:
 		for i in 14:
 			var t := i / 13.0
 			canvas.dot(Vector2(-9 + t * 18 - row * 1.5, y + sin(t * PI * 1.5 + row) * 1.8), Palette.PALE[1 + (i + row) % 3])
+
+
+## Geyik boynuzu tokmak: çatallı boynuz sap, ucu deri sarılı.
+func _geyik_tokmak(canvas: Canvas) -> void:
+	canvas.capsule(Vector2(-8, 9), Vector2(5, -5), 1.6, 1.3, Palette.BONE)
+	canvas.capsule(Vector2(-2, 2), Vector2(-6, -4), 1.1, 0.8, Palette.BONE)
+	canvas.capsule(Vector2(2, -2), Vector2(0, -9), 1.1, 0.8, Palette.BONE)
+	canvas.ellipse(Vector2(6, -6), Vector2(3, 2.6), Palette.LEATHER)
+	canvas.line(Vector2(-8, 9), Vector2(-5, 6), Palette.CRIMSON[2])
