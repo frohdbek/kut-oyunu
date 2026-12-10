@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/projectile.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arrow.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(10, 4)
+
+[node name="Feather" type="Area2D" groups=["projectiles"]]
+collision_layer = 0
+collision_mask = 9
+monitorable = false
+script = ExtResource("1")
+speed = 180.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+modulate = Color(0.55, 0.42, 0.3, 1)
+texture = ExtResource("2")

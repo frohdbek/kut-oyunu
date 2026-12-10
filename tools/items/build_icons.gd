@@ -33,6 +33,7 @@ var _icons := {
 	balbal_tasi = _balbal_tasi,
 	kazan_kulpu = _kazan_kulpu,
 	kara_polad = _kara_polad,
+	kartal_tuyu = _kartal_tuyu,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -420,3 +421,14 @@ func _kara_polad(canvas: Canvas) -> void:
 	canvas.line(Vector2(-6, -3), Vector2(8, -5), Palette.STEEL[3])
 	canvas.dot(Vector2(3, -4), Palette.EMBER[3])
 	canvas.dot(Vector2(-3, 1), Palette.STEEL[2])
+
+
+## Kartal tüyü: uzun, kahverengi, ucu ak; dibinde kara düğüm.
+func _kartal_tuyu(canvas: Canvas) -> void:
+	canvas.line(Vector2(-8, 9), Vector2(8, -9), Palette.BONE[2])
+	for i in 9:
+		var at := Vector2(-6, 7).lerp(Vector2(7, -8), i / 8.0)
+		canvas.line(at, at + Vector2(-3, -2), Palette.LEATHER[2 if i < 6 else 3])
+		canvas.line(at, at + Vector2(2, 3), Palette.LEATHER[1 if i < 6 else 3])
+	canvas.dot(Vector2(-7, 8), Palette.OUTLINE)
+	canvas.dot(Vector2(-6, 8), Palette.OUTLINE)

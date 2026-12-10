@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kartal_tuyu.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "esya:kartal_tuyu"
+id = "kartal_tuyu"
+display_name = "Kartal tüyü"
+description = "Tuğrul'un kanadından düşen uzun tüy. Eskiler kartal adına and içer, andı bozanı kartalın gözü bulur derdi.\n\nTüyün dibinde kara bir düğüm var. Kuş bekçiliği andla yapıyordu; andı kim bozdu?"
+icon = ExtResource("icon")

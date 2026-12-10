@@ -1,0 +1,3 @@
+# DT-21f: Tuğrul yuvaya çıkan basamakların başında; yenilince beşinci katta kartal tüyü
+add Tugrul res://scenes/enemies/tugrul/tugrul.tscn 820 400
+add KartalTuyu res://scenes/objects/goods_pickup.tscn 880 640 goods=Resource("res://data/items/kartal_tuyu.tres") title="KARTAL\sTÜYÜ" description="Dibinde\skara\sbir\sdüğüm.\s\sI:\sHeybe" needs_flag="res://scenes/levels/bayterek/bayterek_dallari.tscn:tugrul"

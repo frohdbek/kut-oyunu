@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Tuğrul"
+max_health = 420.0
+kut_reward = 900
+poise = 90.0
+move_speed = 120.0
+detection_range = 260.0
+lose_range = 480.0
+vertical_range = 320.0
+attack_cooldown = 1.2
+death_duration = 1.2
+alert_sound = &"birds_flush"
+death_sound = &"kurt_death"
+blood_color = Color(0.45, 0.12, 0.08, 1)

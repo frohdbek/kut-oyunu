@@ -478,6 +478,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Kuzgun:** Kuzgun gök tanrısının kuşu (Esin, *Türk Kozmolojisine Giriş*, s. 88). Başa konup göz oyması ve takla ile silkelenmesi [YORUM].
 - **Kara Kız:** Kam göğe çıkarken Erlik'in kızları onu yolundan şaşırtır (İnan, s. 40). Ruhun ipini dolayıp sürüklemesi ve yalnızca ruha görünmesi [YORUM].
 - **Hollotuk:** Hortumun içinde bir ruh bulunduğu inancı (Ögel, *Türk Mitolojisi* II, s. 307). Yalnızca ruhla dağıtılması [YORUM].
+- **Tuğrul ve kartal tüyü:** Anka gibi korkunç kuş tuğrul (Ögel, *Türk Mitolojisi* II, s. 131–132); kartal adına içilen and (İnan, s. 118). Kara Kuş'un bekçisi olması, tüy atışı [YORUM].
 - **Balbal Beyi:** Balbal ruhlarının öbür dünyada ölüye hizmet etmesi (Esin, s. 165–167; İnan, s. 178); balbalların başı olan bey ve yere vurunca balbalların kalkması [YORUM].
 - **Balbal taşı parçası:** Hanın zafer yazıtının gömülü satırı; Göktürk yazıtlarının sağdan sola okunuşu gerçek, satırın içeriği [UYDURMA] (hikâyenin omurgası).
 - Kırılan duvar: [UYDURMA] (souls geleneği).
