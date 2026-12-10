@@ -27,7 +27,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-07 Kam yetenekleri sistemi: SpellData, iki yuva, C/RT ve V/sol ok, Heybe Kam sekmesi, Tin bedeli, Davul büyüsü, kayıt, test
 - [x] DT-08 Büyüler: Alazlama, Aba Töz, Kut Çekme, Yel Soluğu; yerleşim, test
 - [x] DT-09 Geyik Boynuzu Tokmak takısı
-- [ ] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (iskelet)
+- [x] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (iskelet)
 - [ ] DT-11 Balbal Beyi mini boss ve OBA-18 ödülleri (Kızıl Şerit taşınırsa, Balbal Taşı Parçası)
 - [ ] DT-12 Üzüt düşmanı (sprite, ses, davranış, yerleşim, test)
 - [ ] DT-13 Azgın Ocak İyesi ve ocağa saçı
@@ -43,6 +43,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
+- **OBA-18'in girişi (DT-10):** Tırmanma olmadığından "duvara tutunup inmek" yerine çukurun doğu kenarına tek karoluk bir taş çıkıntı kondu. Çukura doğu kenarı izleyerek düşen alp çıkıntıya iner; ortadan düşen ölür. Oda kurgan tünelinin altında, x 131–168, y 37–40 (alçak tavan).
 - **Büyülerin öğrenildiği yerler (DT-08):** Boss sonrası büyüler `SpellPickup.needs_flag` ile boss bayrağına bağlandı (yeni `GameManager.flag_set` sinyali). Kut Çekme Balbal Beyi ile birlikte DT-11'de yerleşecek.
 - **Davul ve kalkan:** Davul vuruşu `can_be_blocked` açık bırakıldı; böylece kalkanlı düşman önden vurulunca `breaks_guard` ile sersemler.
 

@@ -1,0 +1,11 @@
+# DT-10: OBA-18 Balbal Beyinin Odası (iskelet). Kurgan tünelinin ikinci ölümcül çukurunun doğu duvarında,
+# çukurun içinde tek taşlık bir çıkıntı; çıkıntıya düşen alp kırılan duvarı ağır vuruşla yıkar.
+fill 132 37 168 40 .
+fill 132 37 168 40 w
+fill 131 41 131 41 S
+add GizliDuvar res://scenes/objects/walls/breakable_wall.tscn 2120 656 wall_id="oba18"
+add Balbal13 res://scenes/objects/decor/balbal.tscn 2320 656
+add Balbal14 res://scenes/objects/decor/balbal.tscn 2400 656
+add Balbal15 res://scenes/objects/decor/balbal.tscn 2480 656
+add KizilSerit res://scenes/objects/talisman_pickup.tscn 2640 656 talisman=Resource("res://data/talismans/kizil_serit.tres") title="KIZIL\sŞERİT" description="Ruhani\syaratıklar\saz\syaralar.\s\sI:\sHeybe"
+add GizliOdaLore res://scenes/objects/lore_spot.tscn 2560 656 flag="oba:balbal_odasi" lines=PackedStringArray("Balballar\sburada\sdizilmemiş,\sgömülmüş.\sYüzleri\sduvara\sdönük.","Hanın\silk\söldürdüğü\sbeyin\staşı\sen\sbaşta.\sBoynunda\skırık\sbir\stamga.")

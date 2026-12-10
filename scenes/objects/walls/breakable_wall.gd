@@ -1,0 +1,89 @@
+class_name BreakableWall
+extends StaticBody2D
+## Kırılan duvar: çatlak taş örgü. Yalnızca ağır vuruş, seren vuruş ya da kalkan yaran silah (balta) çatlatır;
+## hafif vuruş seker. `strength` kez çatlayınca yıkılır, ardındaki yol açılır ve kayda geçer.
+
+const FLAG := "duvar:"
+
+@export var wall_id := "" ## Bölüm içinde benzersiz olmalı; kayıtta kullanılır
+@export var size := Vector2(16, 64) ## Duvarın boyu; alt kenarın ortası düğümün yeridir
+@export var strength := 2 ## Kaç güçlü vuruşta yıkılır
+@export var stone := Color(0.36, 0.34, 0.38)
+@export var mortar := Color(0.16, 0.14, 0.18)
+
+var cracks := 0
+var is_broken := false
+
+@onready var hurtbox: Hurtbox = $Hurtbox
+@onready var shape: CollisionShape2D = $CollisionShape2D
+
+
+func _ready() -> void:
+	var rect := RectangleShape2D.new()
+	rect.size = size
+	shape.shape = rect
+	shape.position = Vector2(0, -size.y * 0.5)
+	var hurt_shape := hurtbox.get_child(0) as CollisionShape2D
+	hurt_shape.shape = rect
+	hurt_shape.position = shape.position
+	hurtbox.handler = _receive_hit
+	if GameManager.has_flag(_flag()):
+		_crumble(true)
+
+
+func _draw() -> void:
+	if is_broken:
+		return
+	var top := -size.y
+	var row := 0
+	var y := top
+	while y < 0.0:
+		var shift := 4.0 if row % 2 else 0.0
+		var x := -size.x * 0.5 - shift
+		while x < size.x * 0.5:
+			var left := maxf(x, -size.x * 0.5)
+			var right := minf(x + 8.0, size.x * 0.5)
+			var tone := stone.darkened(0.08 * ((row + int(x)) % 3))
+			draw_rect(Rect2(left, y, right - left - 1.0, 5.0), tone)
+			x += 8.0
+		y += 6.0
+		row += 1
+	draw_rect(Rect2(-size.x * 0.5, top, size.x, size.y), mortar, false, 1.0)
+	# Çatlaklar: her güçlü vuruşta biraz daha
+	for i in cracks + 1:
+		var from := Vector2(-3.0 + i * 3.0, top + 8.0 + i * 14.0)
+		draw_line(from, from + Vector2(5, 9), mortar, 1.0)
+		draw_line(from + Vector2(5, 9), from + Vector2(1, 17), mortar, 1.0)
+
+
+func _flag() -> String:
+	return "%s%s:%s" % [FLAG, owner.scene_file_path if owner != null else "", wall_id]
+
+
+func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
+	if is_broken:
+		return Hurtbox.Result.IGNORED
+	var strong := hit.attack.force != AttackData.Force.LIGHT or hit.attack.breaks_guard
+	if not strong:
+		AudioManager.play_at(&"block_1", global_position + Vector2(0, -size.y * 0.5))
+		return Hurtbox.Result.BLOCKED
+	cracks += 1
+	GameFeel.spawn_dust(get_parent(), global_position + Vector2(-hit.direction * size.x * 0.5, -size.y * 0.4), 0.8)
+	if cracks >= strength:
+		GameManager.set_flag(_flag())
+		_crumble(false)
+	else:
+		AudioManager.play_at(&"stone_crack", global_position)
+		queue_redraw()
+	return Hurtbox.Result.GUARD_BROKEN
+
+
+func _crumble(instant: bool) -> void:
+	is_broken = true
+	shape.set_deferred(&"disabled", true)
+	hurtbox.set_deferred(&"monitorable", false)
+	queue_redraw()
+	if not instant:
+		AudioManager.play_at(&"stone_shatter", global_position)
+		for i in 3:
+			GameFeel.spawn_dust(get_parent(), global_position + Vector2(0, -i * size.y / 3.0), 1.2)

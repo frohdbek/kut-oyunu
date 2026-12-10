@@ -463,6 +463,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Yel Soluğu:** Tın soluk ve rüzgâr demektir (İnan, s. 176); Yelbegen'in soluğu oyunda zaten var. Yelbegen yenilince arenanın ardında [YORUM].
 - İki büyü yuvası, C/V tuşları, büyünün vurulunca boşa gitmesi: [UYDURMA].
 
+### Oba'nın gizli odası
+- **Gömülü balballar:** Kök Türk mezarında öldürülen düşman sayısınca taş dikilir, balbal ruhları öbür dünyada ölüye hizmet eder (Esin, s. 165–167; İnan, s. 178). Balbalların gömülü ve yüzü duvara dönük olması, hanın ilk öldürdüğü beyin taşı [YORUM].
+- Kırılan duvar: [UYDURMA] (souls geleneği).
+
 ### Bozkır geçitlerinin arazisi
 - **Ölü yeri (Kurgan Yazısı):** Yenisey Kırgızları ölülerini yakıyordu; bir Çin kaynağı Göktürklerin bu geleneği bıraktığını yazar (Ögel M2, s. 522–523). Oyunda kemik ve kül yığını, yanında kısa bir söz.
 - Sırtlar, hendekler ve yazıtın sırtın üstüne alınması: [UYDURMA] (at için ritim).

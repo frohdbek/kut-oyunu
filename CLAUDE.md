@@ -180,8 +180,9 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
-5. **Ata odası:** Sol kuyunun duvarında; ruh perdesi, mühür, Kalkanlı Gölge ve ata tılsımı. Bedenden ayrılmanın öğretildiği yer
-6. **Orman geçidi:** Arenanın sağında; Albastı yenilince açılır, Kara Orman'a çıkar
+5. **Balbal Beyinin odası (gizli, OBA-18):** Tünelin ikinci ölümcül çukurunun içinde, doğu kenarda tek taşlık çıkıntı; çıkıntıya düşen alp kırılan duvarı (`BreakableWall`) ağır vuruşla yıkar. Alçak tavanlı mezar salonu, gömülü balballar, **Kızıl Şerit**
+6. **Ata odası:** Sol kuyunun duvarında; ruh perdesi, mühür, Kalkanlı Gölge ve ata tılsımı. Bedenden ayrılmanın öğretildiği yer
+7. **Orman geçidi:** Arenanın sağında; Albastı yenilince açılır, Kara Orman'a çıkar
 
 ### Bölge 2 planı: Kara Orman
 `scenes/levels/orman/kara_orman.tscn`:
@@ -205,6 +206,9 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 1. **Kurgan Yazısı** (`kurgan_yazisi.tscn`, yıldızlı gece, Kuş Yolu): Oba bozkırının doğusundan Kara Orman'ın batısına. Batı kazığı → eski kurgan tümsekleri → hanın zafer yazıtı ve balbal dizisi → kurgan ağacı ve kazığı → **gizli kurgan** → ıssız oba → Kara Orman kapısı (yalnızca ormandan açılır)
    - **Gizli kurgan:** Tümseğin tepesindeki kapak taşını (`RockPlug`) ruh düğümü tutar. Ruh çözünce kuyudan mezar odasına inilir: Kalkanlı Gölge, dördüncü ata tılsımı ve **Yele Bağı**. Odadan yüzeye çıkan dromosun kapısı yalnızca içeriden açılır
 2. **Ak Yazı** (`ak_yazi.tscn`, sabah sisi): Tepegöz'ün yatağının ardındaki mağara ağzından Bayterek'in dibine. Batı kazığı → hendek ve ardındaki sırt (yalnızca dörtnalda atlanır; ıssız oba ve **kırık tamga**) → balballar → kök ağacı ve kazığı → kökle sarılı **kök kapısı** (Bölge 4'e açılacak, şimdilik kapalı)
+
+### Kırılan duvar
+- `BreakableWall` (`scenes/objects/walls/`): Bedeni durdurur. Hafif vuruş seker; ağır, seren ya da kalkan yaran vuruş (balta) çatlatır, `strength` kez çatlayınca yıkılır, kayda geçer (`duvar:<bölüm>:<id>`)
 
 ### Tuzaklar (`scenes/objects/traps/`)
 | Tuzak | Davranış |
