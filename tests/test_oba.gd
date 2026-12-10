@@ -54,8 +54,8 @@ func _test_placement() -> void:
 			continue
 		if not enemy.is_on_floor() or enemy.state_machine.current.name != &"Idle":
 			misplaced.append(enemy.name)
-	_check("21 düşman ve boss yerinde bekliyor %s" % [misplaced],
-			get_node_count_in_group(&"enemies") == 22 and misplaced.is_empty())
+	_check("22 düşman ve boss yerinde bekliyor %s" % [misplaced],
+			get_node_count_in_group(&"enemies") == 23 and misplaced.is_empty())
 	_check("oyuncu yerde başlıyor", _player.is_on_floor()
 			and absf(_player.position.y - SURFACE) < 1.0)
 

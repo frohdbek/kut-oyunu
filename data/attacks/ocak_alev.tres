@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.6
+active = 0.12
+recovery = 0.55
+damage = 20.0
+poise_damage = 15.0
+knockback = 120.0
+stamina_cost = 0.0
+can_be_parried = false
+lunge_speed = 60.0
+size = Vector2(44, 30)
+offset = Vector2(26, -24)
+animation = "ocak_alev"
+hit_stop_frames = 3
+shake = 3.0
+is_spirit = true
+windup_sound = &"golge_windup"
+swing_sound = &"kam_alaz"
+glint_offset = Vector2(20, -40)
+slash_angles = Vector2(-60, 80)

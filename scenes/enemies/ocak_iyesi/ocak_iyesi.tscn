@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
+[ext_resource type="Script" path="res://scenes/enemies/ocak_iyesi/ocak_iyesi.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/ocak_kul.tres" id="ember"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_rise.gd" id="rise"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="Resource" path="res://data/enemies/ocak_iyesi.tres" id="stats"]
+[ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/ocak_iyesi_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="bar"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_idle.gd" id="idle"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(18, 44)
+
+[node name="OcakIyesi" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 33
+floor_snap_length = 4.0
+script = ExtResource("1")
+stats = ExtResource("stats")
+ember_attack = ExtResource("ember")
+
+[node name="Shadow" type="RayCast2D" parent="."]
+collision_mask = 1
+script = ExtResource("shadow_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+slash_color = Color(1, 0.55, 0.2, 0.85)
+dissolve_color = Color(1, 0.6, 0.25, 1)
+random_phase = true
+telegraph_tint = Color(1.7, 0.95, 0.95, 1)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-72, -108)
+
+[node name="Glow" type="Sprite2D" parent="Visual"]
+modulate = Color(1, 0.55, 0.25, 0.5)
+position = Vector2(0, -22)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -22)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(12, -4)
+target_position = Vector2(0, 12)
+enabled = false
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="HealthBar" type="Control" parent="."]
+visible = false
+offset_left = -16.0
+offset_top = -58.0
+offset_right = 16.0
+offset_bottom = -54.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("idle")
+
+[node name="Rise" type="Node" parent="StateMachine"]
+script = ExtResource("rise")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("attack")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("hurt")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("stunned")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("dead")

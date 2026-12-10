@@ -38,6 +38,7 @@
 [ext_resource type="Resource" path="res://data/spells/kut_cekme.tres" id="40_bqfv7"]
 [ext_resource type="Resource" path="res://data/items/balbal_tasi.tres" id="41_7nn3s"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="42_x2su1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ocak_iyesi/ocak_iyesi.tscn" id="43_bqfv7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="axe"]
@@ -562,6 +563,16 @@ position = Vector2(1600, 552)
 
 [node name="Uzut2" parent="." unique_id=738628195 instance=ExtResource("42_x2su1")]
 position = Vector2(1936, 552)
+
+[node name="OcakIyesi" parent="." unique_id=1449160025 instance=ExtResource("43_bqfv7")]
+position = Vector2(1200, 320)
+
+[node name="OcakSaci" parent="." unique_id=1911214459 node_paths=PackedStringArray("bound") instance=ExtResource("30_rgu5g")]
+position = Vector2(1168, 320)
+offering_id = "oba_ocak_iyesi"
+gift = 2
+line = "Ocağın hakkı verildi. Alev dindi, ısısı kaldı."
+bound = NodePath("../OcakIyesi")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

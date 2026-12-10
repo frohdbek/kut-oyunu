@@ -30,7 +30,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (iskelet)
 - [x] DT-11 Balbal Beyi mini boss ve OBA-18 ödülleri (Kızıl Şerit taşınırsa, Balbal Taşı Parçası)
 - [x] DT-12 Üzüt düşmanı (sprite, ses, davranış, yerleşim, test)
-- [ ] DT-13 Azgın Ocak İyesi ve ocağa saçı
+- [x] DT-13 Azgın Ocak İyesi ve ocağa saçı
 - [ ] DT-14 Düşman karışımının bölgeselleşmesi (Orman, Mağara)
 - [ ] DT-15 Ulu Arçura ve Aşçıbaşı mini bossları
 - [ ] DT-16 Bezirgan (tüccar NPC, alış menüsü)
@@ -43,6 +43,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
+- **Azgın Ocak İyesi (DT-13):** Yalnızca Oba'nın yanmış çadırlarında (OBA-03). Kurgan Yazısı savaşsız bir bozkır geçidi olarak kaldığı için oradaki ıssız oba ocağı yalnızca adak olarak duruyor. Saçı kalıcıdır (adak kaydı); yatışan ocak dinlenmeyle yeniden azmaz.
 - **Üzüt (DT-12):** Ayrı sprite çizilmedi; gölge klonunun sayfası küçültülüp soluk gök rengine boyandı (plan da klon çiziminden türetmeyi öneriyordu). Üzüt duvardan geçer, çarpışması yoktur. Kara Gölge'ye çarpmadığı için "yolu kapatan üzüt" bulmacası yerine Tin emen takipçi olarak yapıldı.
 - **Balbal Beyi (DT-11):** Yeni sprite çizilmedi; Kara Gölge sayfası 1.35 kat büyütülüp taş rengine boyandı. Mini boss HUD'daki boss barını değil düşman barını kullanır. Ruhla yatıştırılan balbal kalıcı yatışır (düğüm kaydı). Odanın sonundaki Tamu kısayol kapısı Bölge 5 ile gelecek.
 - **`needs_flag` bütün `Pickup` türlerine taşındı** (ilk olarak SpellPickup'taydı).

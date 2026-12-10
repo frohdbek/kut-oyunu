@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/boiling_spill.tscn" id="spill"]
+
+[node name="EmberTrail" instance=ExtResource("spill")]
+modulate = Color(1.7, 0.75, 0.45, 1)
+lifetime = 2.2
