@@ -61,6 +61,13 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - Sayılar `PlayerStats` "Ruh" grubunda, `Spirit` ve `TinComponent` içinde. Nesneler `scenes/objects/spirit/`
 - `spirit_sight` grubundakilere ruh çıkınca ve dönünce `show_spirit(active)` çağrılır. Bedenleri durdurup ruhu geçiren engeller (diken duvarı, dar yarık `rock_crack.tscn`) 6. fizik katmanındadır (`body_only`)
 
+### At
+- **Boz At** (`scenes/objects/horse/`): Oba bozkırında kutu koparılmış, başıboş otlar. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
+- Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at, inen ya da düşen alp'ten sonra kazığına döner. Dinlenince ve dirilince kazığındadır. Şimdilik yalnızca Oba bozkırı; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bölgeye kazık: `needs_seal` kapalı `Horse`, at bulunmuşsa görünür
+- **Atlı** (`Ride`): Dörtnal stamina harcamaz, at yavaş hızlanır ve dönerken önce yavaşlar, zıplanır. Hafif saldırı atlı vuruştur (`WeaponData.ride_attack`, `RideAttack`): hasar hızla artar (`ride_damage_min`–`max`), isabet yere serer. Takla, blok, kımız ve ruh yoktur. Sayılar `PlayerStats` "At" grubunda
+- **Bedeli:** Atlıyken vurulan alp attan düşer (`ride_fall_duration` sersem kalır), at kaçıp kazığına döner
+- Atın çizimi `at.gd`; binen alp her alp sayfasının `Ride`, `Ride_move`, `ride_*` satırlarıdır, at ayrı çizilir ve dörtnalda karesi binenin karesini izler
+
 ### Ölüm ve Kut
 - Düşman öldürünce **Kut** (ruh parası) kazanılır
 - Ölünce tüm Kut ölüm yerine düşer; oyuncu son dinlendiği ağaçta dirilir
@@ -123,7 +130,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 
 ### Bölge 1 planı: Yağmalanmış Oba
 Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
-1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kazıklı tepe (Kalkanlı Gölge, ardında toprağa saplı **balta**) → bozkır (kurt sürüsü) → bozkır ağacı
+1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kazıklı tepe (Kalkanlı Gölge, ardında toprağa saplı **balta**) → bozkır (kurt sürüsü, kutsuz **Boz At** ve kazığı) → bozkır ağacı
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
@@ -220,7 +227,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd`, `alp_mizrak.gd` (silah başına ayrı sayfa; silah çizimleri `axe.gd`, `spear.gd`), `alp_<silah>_<zırh>.gd` (zırh başına ayrı sayfa: `kuyak`, `abasi`, `golge`); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar), `alp.gd` → `alp_balta.gd`, `alp_mizrak.gd` (silah başına ayrı sayfa; silah çizimleri `axe.gd`, `spear.gd`), `alp_<silah>_<zırh>.gd` (zırh başına ayrı sayfa: `kuyak`, `abasi`, `golge`); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `at.gd` (Boz At, eyerli; binen alp ayrı çizilir); `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
 - **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178); Tepegöz 216×176, ayak (96, 170)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Karakter boyası:** Bütün karakterler `character.gdshader` kullanır: kenar ışığı, vuruş parlaması, durum rengi, tehlike çevresi, dağılma. Ölüm ve ışınlanma karelerine dağılma çizilmez, `visual.dissolve` yapar
@@ -272,7 +279,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Ruh: uç / kut kopar | W A S D / J | Sol çubuk / X |
 | Silah değiştir | F | Sağ ok |
 | Heybe (envanter) | I / Tab | Select |
-| Etkileşim | E | Yukarı ok |
+| Etkileşim / ata bin, in | E | Yukarı ok |
 | Duraklat | Esc | Start |
 | Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
 
@@ -378,6 +385,6 @@ res://
   - [x] Zırh (tek yuva, görünür; savunma ve ağırlık): kaftan ve demir kuyak
   - [x] Düşmandan düşen eşyalar: mızrak, keçe aba, gölge zırhı
 - [x] Takılar: Peri Yüzüğü, kutas, muska
-- [ ] At
+- [x] At: Boz At, ata binilen yer, atlı vuruş
 - [ ] Dünya genişlemesi (Bölge 4 ve 5)
 - [ ] NPC'ler

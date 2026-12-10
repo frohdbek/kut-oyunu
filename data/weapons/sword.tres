@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://data/attacks/sword_execute.tres" id="execute"]
 
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_frames.tres" id="frames"]
+[ext_resource type="Resource" path="res://data/attacks/sword_ride.tres" id="ride"]
 
 [resource]
 script = ExtResource("1")
@@ -26,4 +27,5 @@ heavy_attack = ExtResource("5")
 air_attack = ExtResource("air")
 sprint_attack = ExtResource("sprint")
 roll_attack = ExtResource("roll")
+ride_attack = ExtResource("ride")
 execute_attack = ExtResource("execute")

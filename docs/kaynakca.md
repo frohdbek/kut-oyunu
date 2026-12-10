@@ -296,6 +296,16 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 - **Uyum:** Uyumlu. Kaynak muskayı daha çok İslam sonrası kamlarla anlatıyor; Uygur bitigi İslam öncesine dayanıyor.
 - **Öneri:** "Imi" ileride Umay Ana'nın vereceği bir koruyucu takı olabilir.
 
+**At (Boz At)**
+- **Kaynak:**
+  - Bir alpte bulunması gerekenler arasında iyi at sayılır (Esin, s. 146).
+  - Kamın türkülerinde "tulpar" (uçan at) geçer (Şamanizm Materyaller, s. 144, 151).
+  - Türk sanatında göğe uçabilen kanatlı atlar görülür (Esin, s. 43).
+  - At kurbanı törenlerde geçer; kurbanın kafatası bir sırık üzerine konur (Şamanizm Materyaller, s. 107, 185).
+- **Oyunda:** Yağmalanmış obadan kalmış, kutu koparılmış eyerli boz at. Ruh düğümünü çözünce alp'i tanır [YORUM]. Ata yalnızca bozkırda binilir; atlı vuruş hızla güçlenir [UYDURMA]. Adı kaynakta bulunamadığı için yalnızca "Boz At".
+- **Uyum:** Güçlü uyum. At, alpin olmazsa olmazı; kutun koparılıp ruhla geri verilmesi oyunun ana mekaniğine bağlanıyor.
+- **Öneri:** Bayterek'in dallarında (Bölge 4) atın tulpar olup uçması düşünülebilir.
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).

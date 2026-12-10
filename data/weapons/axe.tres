@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://data/attacks/axe_sprint.tres" id="sprint"]
 [ext_resource type="Resource" path="res://data/attacks/axe_roll.tres" id="roll"]
 [ext_resource type="Resource" path="res://data/attacks/axe_execute.tres" id="execute"]
+[ext_resource type="Resource" path="res://data/attacks/axe_ride.tres" id="ride"]
 
 [resource]
 script = ExtResource("1")
@@ -24,6 +25,7 @@ heavy_attack = ExtResource("heavy")
 air_attack = ExtResource("air")
 sprint_attack = ExtResource("sprint")
 roll_attack = ExtResource("roll")
+ride_attack = ExtResource("ride")
 execute_attack = ExtResource("execute")
 charge_time = 0.9
 slash_color = Color(1, 0.63, 0.36, 0.7)

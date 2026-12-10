@@ -13,6 +13,7 @@ const PEAKS := {
 	critical = -6.0, kill = -8.0, boss_kill = -3.0, heartbeat = -19.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block_1 = -7.0, block_2 = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
 	step_stone_1 = -21.0, step_stone_2 = -21.0, step_stone_3 = -21.0,
+	hoof_1 = -17.0, hoof_2 = -17.0,
 	jump = -19.0, land = -14.0, roll = -15.0, drink = -13.0, hurt = -9.0, charge = -16.0, player_death = -5.0,
 	golge_alert = -12.0, golge_windup = -17.0, golge_death = -10.0,
 	okcu_alert = -13.0,
@@ -279,6 +280,8 @@ func step_earth_3() -> Synth: return _step(3, 1050.0, 0.045)
 func step_stone_1() -> Synth: return _step(4, 2100.0, 0.02)
 func step_stone_2() -> Synth: return _step(5, 1800.0, 0.024)
 func step_stone_3() -> Synth: return _step(6, 2400.0, 0.018)
+func hoof_1() -> Synth: return _hoof(7, 640.0)
+func hoof_2() -> Synth: return _hoof(8, 560.0)
 
 
 func _step(random_seed: int, frequency: float, decay: float) -> Synth:
@@ -946,4 +949,13 @@ func boulder_roll() -> Synth:
 		at += s.rng.randf_range(0.12, 0.22)
 	s.drum(1.5, 1.0, 52.0, 0.3)
 	s.reverb(0.4, 1.4)
+	return s
+
+
+## Toynak: dörtnalın iki vuruşu, kuru toprağa tok bir darbe ve hemen ardından ikincisi.
+func _hoof(random_seed: int, frequency: float) -> Synth:
+	var s := Synth.new(0.22, false, random_seed)
+	for at: float in [0.0, 0.07]:
+		s.noise(at, 0.1, frequency, frequency * 0.4, 0.8, 1.0, 0.002, 0.035)
+		s.tone(at, 0.08, 95.0, 55.0, 0.8, 0.002, 0.03)
 	return s

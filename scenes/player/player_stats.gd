@@ -38,6 +38,17 @@ extends Resource
 ## Hafif, orta, ağır zırhta takla stamina bedelinin çarpanı
 @export var weight_roll_cost: Array[float] = [1.0, 1.15, 1.4]
 
+@export_group("At")
+@export var ride_speed := 240.0 ## Dörtnal hızı; stamina harcamaz
+@export var ride_acceleration := 260.0 ## At yavaş hızlanır
+@export var ride_friction := 320.0 ## Tuş bırakılınca ya da dönerken yavaşlama
+@export var ride_jump_speed := 300.0
+@export var ride_damage_min := 0.7 ## Dururken atlı vuruşun hasar çarpanı
+@export var ride_damage_max := 1.6 ## Dörtnalda atlı vuruşun hasar çarpanı
+@export var ride_fall_duration := 0.9 ## Atlıyken vurulan alp bu kadar sersem kalır, sn
+@export var ride_fall_knockback := 190.0
+@export var dismount_delay := 0.3 ## Binince inmek için beklenen süre; binen tuş indirmesin, sn
+
 @export_group("Dövüş")
 @export var attack_buffer_time := 0.3 ## Erken basılan saldırı tuşunun geçerli kaldığı süre, sn
 @export var action_friction := 600.0 ## Saldırı ve yaralanma sırasındaki yavaşlama

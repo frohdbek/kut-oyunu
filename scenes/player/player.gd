@@ -14,7 +14,7 @@ const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Heal": &"drink",
 	&"Spirit": &"spirit_leave",
 }
-const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
+const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint", &"Ride_move"]
 
 @export var stats: PlayerStats
 @export var weapon: WeaponData ## Kuşanılan; başta ilk silah
@@ -23,6 +23,7 @@ const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
 @export var talismans: Array[TalismanData] = [] ## Oyundaki bütün takılar; bulunanlar iki yuvaya takılır
 
 var armor: ArmorData ## Giyilen zırh
+var horse: Horse ## Binilen at; yoksa yaya
 
 var facing := 1
 ## Takla i-frame'i sırasında true olur.
@@ -391,6 +392,40 @@ func start_roll_cooldown() -> void:
 	_roll_cooldown_left = stats.roll_cooldown
 
 
+## Ata biner: at alp'i izler, alp "Ride" durumunda eyerde oturur.
+func mount_horse(new_horse: Horse) -> void:
+	if not can_interact() or horse != null:
+		return
+	horse = new_horse
+	global_position.x = horse.global_position.x
+	velocity = Vector2.ZERO
+	_buffers.erase(&"interact")
+	horse.mount(self)
+	state_machine.transition_to(&"Ride")
+	AudioManager.play_at(&"equip", global_position)
+
+
+## Attan iner; at kazığına döner.
+func dismount() -> void:
+	var old := horse
+	horse = null
+	if old != null:
+		old.dismount()
+
+
+## Atlıyken vurulan alp yere düşer, uzun sendeler; at kaçıp kazığına döner.
+func _fall_from_horse(hit: HitInfo) -> Hurtbox.Result:
+	dismount()
+	health.take_damage(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
+	visual.take_hit(hit)
+	AudioManager.play_at(&"hurt", global_position)
+	velocity = Vector2(hit.direction * stats.ride_fall_knockback, -120.0)
+	_hurt_protection_left = stats.hurt_protection
+	stagger_duration = stats.ride_fall_duration
+	state_machine.transition_to(&"Dead" if is_dead() else &"Hurt")
+	return Hurtbox.Result.HIT
+
+
 func can_interact() -> bool:
 	return is_on_floor() and state_machine.current.name in [&"Idle", &"Run"]
 
@@ -398,6 +433,8 @@ func can_interact() -> bool:
 func die() -> void:
 	if is_dead():
 		return
+	if horse != null:
+		dismount()
 	health.take_damage(health.current)
 	state_machine.transition_to(&"Dead")
 
@@ -412,6 +449,8 @@ func restore() -> void:
 
 
 func respawn(at: Vector2) -> void:
+	if horse != null:
+		dismount()
 	global_position = at
 	last_ground_position = at
 	velocity = Vector2.ZERO
@@ -435,6 +474,8 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return Hurtbox.Result.IGNORED
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
+	if horse != null:
+		return _fall_from_horse(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"
 	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body))
 	if is_empty_body:
@@ -573,7 +614,7 @@ func _play_step() -> void:
 	if sprite.animation not in STEP_ANIMATIONS or not is_on_floor():
 		return
 	if sprite.frame % (sprite.sprite_frames.get_frame_count(sprite.animation) / 2) == 0:
-		AudioManager.play_at(step_sound, global_position)
+		AudioManager.play_at(&"hoof" if horse != null else step_sound, global_position)
 
 
 func _is_buffered(action: StringName) -> bool:
@@ -594,7 +635,7 @@ func _update_timers(delta: float) -> void:
 func _read_input(delta: float) -> void:
 	for action in _buffers:
 		_buffers[action] -= delta
-	for action: StringName in [&"jump", &"heal", &"spirit"]:
+	for action: StringName in [&"jump", &"heal", &"spirit", &"interact"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack", &"switch_weapon"]:

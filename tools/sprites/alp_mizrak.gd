@@ -16,6 +16,7 @@ func finish(canvas: Canvas, p: Dictionary) -> void:
 func animations() -> Dictionary:
 	var result := super()
 	result.merge(_attacks(), true)
+	result.merge(_ride_attacks(), true)
 	return result
 
 
@@ -98,6 +99,25 @@ func _attacks() -> Dictionary:
 			pose({hip = Vector2(3, -14.5), lean = 30.0, head = -8.0, far_foot = Vector2(18, 0), hand = Vector2(11, 6), blade = 110.0, sway = 2.0}, thrust),
 			pose({hip = Vector2(3, -17), lean = 14.0, far_foot = Vector2(12, 0), hand = Vector2(6, 5), blade = 100.0}, thrust),
 			pose({hand = Vector2(3, 6), blade = 92.0}, ready),
+		]),
+	}
+
+
+## Atlıyken mızrak kolun altına alınıp ileri saplanır.
+func _ride_attacks() -> Dictionary:
+	var seat := _seat()
+	return {
+		ride_windup = _clip([
+			pose({lean = 4.0, hand = Vector2(-2, 3), blade = 95.0, far_hand = Vector2(9, 5)}, seat),
+			pose({lean = -2.0, hand = Vector2(-5, 4), blade = 92.0, far_hand = Vector2(9, 4)}, seat),
+		]),
+		ride_active = _clip([
+			pose({lean = 18.0, hand = Vector2(10, 2), blade = 96.0, far_hand = Vector2(9, 5), sway = 3.0}, seat),
+			pose({lean = 22.0, head = -6.0, hand = Vector2(11, 3), blade = 100.0, far_hand = Vector2(9, 5), sway = 4.0}, seat),
+		]),
+		ride_recovery = _clip([
+			pose({lean = 14.0, hand = Vector2(6, 5), blade = 105.0, far_hand = Vector2(9, 5)}, seat),
+			seat,
 		]),
 	}
 

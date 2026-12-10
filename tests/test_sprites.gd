@@ -32,7 +32,7 @@ func _run() -> void:
 	for weapon in player.weapons:
 		player.get_node("Visual/Sprite").sprite_frames = weapon.frames
 		_check_coverage("alp, %s" % weapon.id, player, weapon.all_attacks(),
-				["LightAttack", "HeavyAttack", "SprintAttack", "RollAttack", "AirAttack", "Execute"])
+				["LightAttack", "HeavyAttack", "SprintAttack", "RollAttack", "AirAttack", "Execute", "RideAttack"])
 	player.free()
 	for id: String in ENEMIES:
 		var enemy: Node = load("res://scenes/enemies/%s/%s.tscn" % [id, id]).instantiate()

@@ -34,6 +34,9 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="brazier"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="talisman_pickup"]
 [ext_resource type="Resource" path="res://data/talismans/kutas.tres" id="talisman_kutas"]
+[ext_resource type="PackedScene" path="res://scenes/objects/horse/horse.tscn" id="horse"]
+[ext_resource type="PackedScene" path="res://scenes/objects/horse/hitching_post.tscn" id="hitching_post"]
+[ext_resource type="Script" path="res://scenes/objects/horse/horse_zone.gd" id="horse_zone"]
 
 [node name="YagmalanmisOba" type="Node2D" unique_id=487611634]
 script = ExtResource("1_nuy0i")
@@ -464,3 +467,20 @@ position = Vector2(1480, 224)
 talisman = ExtResource("talisman_kutas")
 title = "KUTAS"
 description = "Yiğitlerin işareti. I: Heybe"
+
+[node name="HorseZone" type="Node2D" parent="."]
+position = Vector2(1790, 256)
+script = ExtResource("horse_zone")
+size = Vector2(1640, 176)
+
+[node name="HitchingPost" parent="." instance=ExtResource("hitching_post")]
+position = Vector2(2448, 320)
+
+[node name="BozAt" parent="." node_paths=PackedStringArray("zone") instance=ExtResource("horse")]
+position = Vector2(2416, 320)
+zone = NodePath("../HorseZone")
+
+[node name="SpiritSealHorse" parent="." node_paths=PackedStringArray("bound") instance=ExtResource("21_l7wk4")]
+position = Vector2(2412, 282)
+seal_id = "boz_at"
+bound = NodePath("../BozAt")

@@ -352,7 +352,50 @@ func animations() -> Dictionary:
 			pose({hip = Vector2(-2, -17.0), lean = 10.0, head = 14.0, near_foot = Vector2(-9, 0), far_foot = Vector2(6, 0), hand = Vector2(3, 12), far_hand = Vector2(3, 11), blade = 135.0}),
 		]},
 		Dead = {fps = 9.0, loop = false, frames = _dead()},
+		Ride = {fps = 4.0, loop = true, frames = _ride_idle()},
+		Ride_move = {fps = 14.0, loop = true, frames = _ride_gallop()},
+		ride_windup = {fps = 10.0, loop = false, frames = [
+			pose({lean = 2.0, hand = Vector2(-1, -3), blade = -35.0, far_hand = Vector2(9, 5)}, _seat()),
+			pose({lean = -4.0, hand = Vector2(-6, -6), blade = -78.0, far_hand = Vector2(9, 4)}, _seat()),
+		]},
+		ride_active = {fps = 10.0, loop = false, frames = [
+			pose({lean = 18.0, hand = Vector2(13, 0), blade = 95.0, far_hand = Vector2(8, 6), sway = 3.0}, _seat()),
+			pose({lean = 24.0, head = -8.0, hand = Vector2(10, 11), blade = 150.0, far_hand = Vector2(8, 6), sway = 4.0}, _seat()),
+		]},
+		ride_recovery = {fps = 10.0, loop = false, frames = [
+			pose({lean = 16.0, hand = Vector2(7, 10), blade = 140.0, far_hand = Vector2(8, 6)}, _seat()),
+			_seat(),
+		]},
 	}
+
+
+## Eyerde oturuş: kalça atın sırtında (at.gd SADDLE), ayak üzengide, sol el dizginde.
+func _seat() -> Dictionary:
+	return pose({
+		hip = Vector2(-1, -34.0), lean = 8.0, head = 0.0, near_foot = Vector2(3, -19), far_foot = Vector2(4, -19),
+		near_toe = 10.0, far_toe = 10.0, hand = Vector2(7, 8), far_hand = Vector2(9, 6), blade = 120.0, airborne = true,
+	})
+
+
+func _ride_idle() -> Array:
+	var seat := _seat()
+	var frames := []
+	for breath: float in [0.0, 0.5, 1.0, 0.5]:
+		frames.append(pose({hip = seat.hip + Vector2(0, breath * 0.5), lean = seat.lean + breath}, seat))
+	return frames
+
+
+## Dörtnalda alp atın adımıyla iner kalkar; kare sayısı atın "Gallop" satırıyla aynıdır.
+func _ride_gallop() -> Array:
+	var seat := pose({lean = 16.0, head = -4.0, hand = Vector2(9, 6), far_hand = Vector2(10, 5)}, _seat())
+	var frames := []
+	for i in 8:
+		var phase := i / 8.0
+		frames.append(pose({
+			hip = seat.hip + Vector2(sin(phase * TAU) * 0.6, -absf(sin(phase * TAU)) * 1.5),
+			lean = seat.lean + cos(phase * TAU) * 3.0, sway = 2.0 + sin(phase * TAU) * 1.5,
+		}, seat))
+	return frames
 
 
 func _idle(stand: Dictionary) -> Array:

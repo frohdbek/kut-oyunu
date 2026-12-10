@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://scenes/player/states/player_light_attack.gd" id="light"]
 [ext_resource type="Script" path="res://scenes/player/states/player_heavy_attack.gd" id="heavy"]
 [ext_resource type="Script" path="res://scenes/player/states/player_hurt.gd" id="hurt"]
+[ext_resource type="Script" path="res://scenes/player/states/player_ride.gd" id="ride"]
+[ext_resource type="Script" path="res://scenes/player/states/player_ride_attack.gd" id="ride_attack"]
 [ext_resource type="Script" path="res://scenes/player/states/player_dead.gd" id="dead"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
@@ -174,6 +176,12 @@ script = ExtResource("hurt")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("dead")
+
+[node name="Ride" type="Node" parent="StateMachine"]
+script = ExtResource("ride")
+
+[node name="RideAttack" type="Node" parent="StateMachine"]
+script = ExtResource("ride_attack")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(0, -48)

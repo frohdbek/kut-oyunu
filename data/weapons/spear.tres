@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://data/attacks/spear_sprint.tres" id="sprint"]
 [ext_resource type="Resource" path="res://data/attacks/spear_roll.tres" id="roll"]
 [ext_resource type="Resource" path="res://data/attacks/spear_execute.tres" id="execute"]
+[ext_resource type="Resource" path="res://data/attacks/spear_ride.tres" id="ride"]
 
 [resource]
 script = ExtResource("1")
@@ -23,6 +24,7 @@ heavy_attack = ExtResource("heavy")
 air_attack = ExtResource("air")
 sprint_attack = ExtResource("sprint")
 roll_attack = ExtResource("roll")
+ride_attack = ExtResource("ride")
 execute_attack = ExtResource("execute")
 id = "mizrak"
 display_name = "Mızrak"
