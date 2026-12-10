@@ -146,7 +146,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Yarı yaralanınca gölcükte gözünü yıkar; ocaktaki kızgın şişle kör edilir (kızgın şiş: Ögel M2, s. 66; pınar: Ögel M2, s. 67, 69; gölcükte yıkanma [YORUM]).
   - Kör dev sese saldırır [YORUM]: kaynakta kör Tepegöz kapıda elleriyle yoklar, kahraman koç postuyla geçer (Ögel M2, s. 66).
   - Zincire asılı kınsız kılıç düşer, başı onunla kesilir (DK, s. 109–110). Zincirin düğümünü ruhun çözmesi [UYDURMA].
-  - Ödül: peri anasının yüzüğü (DK, s. 105); takı olarak kullanımı [UYDURMA].
+  - Ödül: peri anasının yüzüğü (DK, s. 105). Takılınca silah ve ok az yaralar: kaynaktaki "ok batmaz, kılıç kesmez"in yumuşatılmışı [YORUM]. Ruhu bedene kapatması [YORUM]: Tepegöz'de yüzüğü ruh koparır, takan alp de ruhunu salamaz.
 - **Uyum:** Güçlü uyum. Yüzük ve işlemeyen silahlar kaynakta aynen var.
 - **Not:** Göz-ruh ilişkisi [YORUM]. Er Töştük'teki ruh isteyen dev buna kaynak sağlıyor. Göz kör etme ve koç postu sahneleri bu DK baskısında eksik; Ögel M2, s. 66 kullanılır.
 - **Öneri:**
@@ -280,9 +280,25 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 - **Kaynak:** [UYDURMA] Kutu çalınmış kalkanlı savaşçının zırhı; kut koparmayı ucuzlatması oyunun kendi kuralıdır.
 - **Uyum:** Oyunun kut kavramına bağlı.
 
+**Kutas**
+- **Kaynak:**
+  - Yiğitlik eden alplere kutas işareti verilir (Esin, s. 146).
+  - Kutas, Türkçe "kotaz" (yak kuyruğu) kelimesinin Arapça yazılışıdır; Oğuz destanlarında at gerdanlığı olarak geçer (Esin, s. 285).
+- **Oyunda:** Gözcü kulesinin tepesinde bulunan takı. Kritik ve bitirici vuruşları güçlendirir, öldürmek Tin doldurur [UYDURMA].
+- **Uyum:** Güçlü uyum. Yiğitlik işareti, yiğitçe vuruşu ödüllendiren bir takıya oturuyor.
+
+**Muska (bitig)**
+- **Kaynak:**
+  - Afsuncu "muska kullanırsan cin şeytan uzaklaşır" der (Şamanizm Materyaller, s. 79).
+  - Dua yazılan muska (bitig) Budist Uygurlarda da kullanılmıştır; İslam sonrası kamlar da kullanmıştır (Şamanizm Materyaller, s. 79).
+  - Yakut dilinde "imi": korunma silahı, tılsım, muska; Umay'la bağlantılı (Şamanizm Materyaller, s. 41).
+- **Oyunda:** Kara Orman'ın kök geçidinde bulunan, keçeye sarılı bitig. Ruh dışarıdayken boş bedeni korur [YORUM]: kötü ruhu bedenden uzak tutma işinin oyundaki karşılığı. Keçeye sarılması [YORUM].
+- **Uyum:** Uyumlu. Kaynak muskayı daha çok İslam sonrası kamlarla anlatıyor; Uygur bitigi İslam öncesine dayanıyor.
+- **Öneri:** "Imi" ileride Umay Ana'nın vereceği bir koruyucu takı olabilir.
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).
 - **Arçura:** Bayat'ın *Türk Mitolojik Sistemi* ya da başka bir İdil-Ural kaynağı gerekiyor.
-- **Ögel TKTG5:** takı ve küpe, 4. iş için. Kemer ve kemer tokası da aynı ciltte.
+- **Ögel TKTG5:** takı ve küpe, kemer ve kemer tokası. PDF'in metin katmanı yok, OCR gerekiyor (kullanıcıya sorulacak).
 - **Ögel M1:** demircilik ve Ergenekon, 7. iş için. Demirci ile Albastı bağı s. 69'da.

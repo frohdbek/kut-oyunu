@@ -3,7 +3,7 @@ extends BossArena
 ## Tepegöz'ün yatağı: ocak ve kızgın şiş, pınar gölcüğü, duvarda zincire asılı kınsız kılıç.
 ## Dev gölcükte gözünü yıkarken ocaktaki şiş kapılır; diz çöktüğünde zincirin düğümü ruhla çözülür.
 
-@export var ring_flag := "taki:peri_yuzugu" ## Yenilince kayda geçen ödül; takı sistemi gelince takılır
+@export var ring_flag := "taki:peri_yuzugu" ## Yenilince kayda geçen ödül; Heybe'den takılır
 
 @onready var pond: Marker2D = $Pond
 @onready var spit: Interactable = $Hearth/Spit

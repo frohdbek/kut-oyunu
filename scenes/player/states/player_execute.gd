@@ -5,7 +5,7 @@ extends PlayerAttackState
 func enter() -> void:
 	player.is_invulnerable = true
 	player.hitbox.start(player.weapon.execute_attack, player.facing)
-	player.hitbox.critical_multiplier = player.weapon.critical_multiplier
+	player.hitbox.critical_multiplier = player.critical_multiplier()
 
 
 func exit() -> void:

@@ -2,14 +2,12 @@
 
 [ext_resource type="Script" path="res://scenes/ui/heybe.gd" id="1"]
 [ext_resource type="Theme" path="res://assets/ui_theme.tres" id="2"]
-[ext_resource type="Resource" path="res://data/items/peri_yuzugu.tres" id="ring"]
 [ext_resource type="Resource" path="res://data/items/kimiz.tres" id="kimiz"]
 [ext_resource type="Resource" path="res://data/items/ata_tilsimi.tres" id="relic"]
 
 [node name="Heybe" type="CanvasLayer"]
 layer = 15
 script = ExtResource("1")
-talismans = Array[Resource]([ExtResource("ring")])
 goods = Array[Resource]([ExtResource("kimiz"), ExtResource("relic")])
 
 [node name="Dim" type="ColorRect" parent="."]

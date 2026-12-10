@@ -78,10 +78,12 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 ### Menüler ve Kayıt
 - **Ana menü:** Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Çıkış
 - **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır. Müzik ve ses gürlüğü buradan ayarlanır
-- **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler: Silahlar, Zırhlar, Takılar, Eşyalar. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`). Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
+- **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler: Silahlar, Zırhlar, Takılar, Eşyalar. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`), takılar `TalismanData`. Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
 - **Zırh** (`data/armors/`, `ArmorData`): Tek yuva, tam takım; `Player.armors` listesinin ilki (kürk yakalı kaftan, savunması 0) baştan giyilidir. `defense` gelen hasardan oran düşer. `weight` (hafif, orta, ağır) takla hızını ve stamina bedelini değiştirir; çarpanlar `PlayerStats` "Zırh" grubunda. Zırh alp'in çizimini de değiştirir: `ArmorData.frames` silah kimliğine göre sayfa verir (yoksa silahın kendi çizimi). Yeni zırh: `alp.gd` içindeki `armor` dalına çizim ekle, her silah için `alp_<silah>_<zırh>.gd` sayfası üret. Dünyaya `ArmorPickup` ile konur; bulunan ve giyilen zırh kayda geçer. Zırh yalnızca dururken değişir
   - Zırhlar: kürk yakalı kaftan (hafif, başlangıç), keçe aba (hafif, `projectile_defense` ile oka karşı ayrıca korur; Abası Okçu'dan düşer), gölge zırhı (orta, `rip_cost_scale` ile kut koparma ucuzlar; Kalkanlı Gölge'den düşer), demir kuyak (ağır, mağaranın kemik odasında)
 - **Ganimet:** `EnemyStats.drops` eşya → düşme olasılığı. Ölen düşman sahip olunmayan eşyayı zar tutarsa düşürür (`ItemDrop`, `scenes/objects/item_drop.tscn`): yere düşüp parıldar, E ile alınır, heybeye girer (`ItemData.grant`). Silah boş yuva varsa oraya girer, eldeki değişmez. Düşen eşya dinlenince kaybolur; düşman yeniden doğduğu için yine avlanabilir. Olasılıklar düşük tutulur (yaklaşık 1/10)
+- **Takılar** (`data/talismans/`, `TalismanData`): İki takı yuvası (`GameManager.talisman_slots`). Heybe'nin Takılar sekmesinden Enter ile takılır ve çıkarılır, yalnızca dururken. Bulunan takı boş yuva varsa kendiliğinden takılır; yerdeki takı `TalismanPickup`. Etkiler sayıdır: `weapon_defense` (bloklanabilen ve fırlatılan vuruşa), `empty_body_defense`, `critical_bonus`, `kill_tin`, `seals_spirit`. Yeni takı: `Player.talismans` listesine ekle, simgesini çiz
+  - Takılar: **Peri Yüzüğü** (silah ve ok %25 az yaralar, ama ruh bedenden çıkamaz; Tepegöz'ün ödülü), **Kutas** (kritik ve bitirici güçlenir, öldürmek Tin doldurur; Oba'da gözcü kulesinin tepesinde), **Muska** (ruh dışarıdayken beden yarı yarıya az yaralanır; Kara Orman'ın kök geçidinde)
 - **Efektler** (Düşük / Orta / Yüksek) duraklatma menüsünde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi yoktur; yeni efektler de buna uymalı
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
@@ -121,7 +123,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
 
 ### Bölge 1 planı: Yağmalanmış Oba
 Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
-1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi → kazıklı tepe (Kalkanlı Gölge, ardında toprağa saplı **balta**) → bozkır (kurt sürüsü) → bozkır ağacı
+1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kazıklı tepe (Kalkanlı Gölge, ardında toprağa saplı **balta**) → bozkır (kurt sürüsü) → bozkır ağacı
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
@@ -133,7 +135,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 1. **Yüzey (soldan sağa):** Mağara ağzı → orman ağzı ağacı → kapan ve kurtlar → kazıklı çukur (çürük tahtalar) → sallanan kütükler ve okçu kulesi → ilk kuyu
 2. **Kök tüneli:** Kazık çukuru → kütük → dipsiz çukur (üç çürük tahta) → ikinci kuyudan yüzeye
 3. **Kısayol:** Orman içi ağacının solundaki kapı yalnızca sağdan açılır, ormanın başına bağlar
-4. **Kök geçidi (isteğe bağlı, yalnızca ruhla):** İlk kuyunun solunda; dipsiz çukur ve kök köprü → düğümlü kütük → süreli düğümle açılan perde → Kalkanlı Gölge, Abası Okçu ve ikinci ata tılsımı
+4. **Kök geçidi (isteğe bağlı, yalnızca ruhla):** İlk kuyunun solunda; dipsiz çukur ve kök köprü → düğümlü kütük → süreli düğümle açılan perde → Kalkanlı Gölge, Abası Okçu, ikinci ata tılsımı ve **muska**
 5. **Dikenli duvar** (`ThornWall`): Bedeni durdurur, ruhu geçirir. Ardındaki düğüm ruhla çözülünce dökülür
 6. **Yelbegen'in açıklığı:** Taş geçidin ardında, haritanın sağ ucu. Yelbegen yenilince arenanın sağ kapısı açılır, Tepegöz'ün Mağarası'na çıkar
 
@@ -199,7 +201,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Kör etme (%50 can):** Can tabanda durur, dev gözünü tutup gölcüğe gider ve yıkar (`Reel`, `Wash`). O sırada ocaktaki kızgın şiş kullanılır (E) ve dev kör olur. Kaçırılırsa savaşa döner; göze bir vuruş daha onu yine gölcüğe yollar
 - **Faz 2:** Kör, sese döner ve oraya koşup saldırır. Koşmak, takla, saldırı ve kımız içmek ses çıkarır (yerde halka görünür); yürümek ve ruh sessizdir. Kör dev ruhu görmez: yüzük her yönden koparılır, deri yalnızca yüzük kopukken kesilir
 - **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür. Ruh zincirin düğümünü çözer (`SwordKnot`), kılıç düşüp saplanır (`KinsizKilic`); E ile alınır, devin yanında hafif saldırı başını keser
-- **Ödül:** Peri Yüzüğü kayda geçer (`taki:peri_yuzugu`); takı sistemi gelince takılacak
+- **Ödül:** Peri Yüzüğü (`taki:peri_yuzugu`), Heybe'den takılır
 
 ## 7. Karakterler
 
@@ -375,7 +377,7 @@ res://
   - [x] Heybe ve iki silah yuvası
   - [x] Zırh (tek yuva, görünür; savunma ve ağırlık): kaftan ve demir kuyak
   - [x] Düşmandan düşen eşyalar: mızrak, keçe aba, gölge zırhı
-- [ ] Takılar (Peri Yüzüğü)
+- [x] Takılar: Peri Yüzüğü, kutas, muska
 - [ ] At
 - [ ] Dünya genişlemesi (Bölge 4 ve 5)
 - [ ] NPC'ler

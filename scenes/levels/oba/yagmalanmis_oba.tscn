@@ -32,6 +32,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="water"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="brazier"]
+[ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="talisman_pickup"]
+[ext_resource type="Resource" path="res://data/talismans/kutas.tres" id="talisman_kutas"]
 
 [node name="YagmalanmisOba" type="Node2D" unique_id=487611634]
 script = ExtResource("1_nuy0i")
@@ -456,3 +458,9 @@ position = Vector2(352, 320)
 [node name="DeathScreen" parent="." unique_id=1574014911 instance=ExtResource("death")]
 
 [node name="PauseMenu" parent="." unique_id=959113452 instance=ExtResource("pause")]
+
+[node name="Kutas" parent="." instance=ExtResource("talisman_pickup")]
+position = Vector2(1480, 224)
+talisman = ExtResource("talisman_kutas")
+title = "KUTAS"
+description = "Yiğitlerin işareti. I: Heybe"

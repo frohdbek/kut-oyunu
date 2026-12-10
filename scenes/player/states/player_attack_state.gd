@@ -6,7 +6,7 @@ extends PlayerState
 func begin(attack: AttackData) -> void:
 	player.face_input()
 	player.hitbox.start(attack, player.facing)
-	player.hitbox.critical_multiplier = player.weapon.critical_multiplier
+	player.hitbox.critical_multiplier = player.critical_multiplier()
 
 
 func exit() -> void:

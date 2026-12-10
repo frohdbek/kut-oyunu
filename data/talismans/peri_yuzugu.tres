@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/talisman_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/peri_yuzugu.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+weapon_defense = 0.25
+seals_spirit = true
+id = "peri_yuzugu"
+display_name = "Peri Yüzüğü"
+description = "Peri anasının, oğlu Tepegöz'ün parmağına taktığı yüzük. Ona ok batmasın, kılıç kesmesin diye.\n\nSilah ve ok daha az yaralar. Ama yüzük kutu bedene kapatır: takılıyken ruh bedenden çıkamaz."
+icon = ExtResource("icon")

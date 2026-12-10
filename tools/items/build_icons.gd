@@ -22,6 +22,8 @@ var _icons := {
 	mizrak = _mizrak,
 	abasi = _abasi,
 	golge_zirhi = _golge_zirhi,
+	kutas = _kutas,
+	muska = _muska,
 }
 
 
@@ -157,3 +159,30 @@ func _golge_zirhi(canvas: Canvas) -> void:
 	for side: float in [-1.0, 1.0]:
 		canvas.capsule(Vector2(side * 7.5, -6), Vector2(side * 8.5, -2), 2.6, 2.2, Palette.IRON)
 	_belt(canvas)
+
+
+## Kutas: altın düğümden sarkan yak kılı, belinde kızıl bağ.
+func _kutas(canvas: Canvas) -> void:
+	canvas.line(Vector2(0, -11), Vector2(0, -8), Palette.LEATHER[2])
+	for i in 9:
+		var x := -4.0 + i
+		var sway := (i - 4) * 0.35
+		canvas.capsule(Vector2(x * 0.6, -3), Vector2(x + sway, 10 - absf(i - 4) * 0.6), 0.9, 0.7, Palette.FUR)
+	for i in 4:
+		canvas.line(Vector2(-3 + i * 2, -2), Vector2(-3.5 + i * 2.4, 8), Palette.FUR[3], true)
+	canvas.capsule(Vector2(-2.5, -3), Vector2(2.5, -3), 1.6, 1.6, Palette.CRIMSON)
+	canvas.ellipse(Vector2(0, -7), Vector2(2.6, 2.4), Palette.GOLD)
+	canvas.dot(Vector2(-1, -8), Palette.GOLD[3], true)
+
+
+## Muska: keçeye sarılı bitig, boyna asılan ip; üstünde Göktürk harfleri gibi çentikler.
+func _muska(canvas: Canvas) -> void:
+	canvas.line(Vector2(-5, -3), Vector2(-2, -10), Palette.LEATHER[2])
+	canvas.line(Vector2(5, -3), Vector2(2, -10), Palette.LEATHER[2])
+	canvas.line(Vector2(-2, -10), Vector2(2, -10), Palette.LEATHER[2])
+	var bundle := PackedVector2Array([Vector2(-7, -3), Vector2(7, -3), Vector2(6, 9), Vector2(-6, 9)])
+	canvas.cloth(bundle, Palette.RAG, 1)
+	canvas.line(Vector2(-7, -1), Vector2(7, -1), Palette.CRIMSON[2], true)
+	for mark: Array in [[Vector2(-3, 2), Vector2(-3, 7)], [Vector2(-3, 4), Vector2(-1, 2)], [Vector2(1, 2), Vector2(1, 7)],
+			[Vector2(1, 4), Vector2(3, 6)], [Vector2(4, 2), Vector2(4, 5)]]:
+		canvas.line(mark[0], mark[1], Palette.BONE[2], true)

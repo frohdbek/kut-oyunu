@@ -62,6 +62,7 @@ func _ready() -> void:
 	add_child(heybe)
 	heybe.bind(player)
 	player.died.connect(_on_player_died)
+	player.spirit_refused.connect(_on_spirit_refused)
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.died.connect(_on_enemy_died)
 	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
@@ -197,6 +198,7 @@ func _place_kut_pile() -> void:
 func _on_enemy_died(enemy: Enemy) -> void:
 	GameManager.add_kut(enemy.stats.kut_reward)
 	_drop_items(enemy)
+	player.tin.gain(player.talisman_total(&"kill_tin"))
 	AudioManager.play(&"kut")
 
 
@@ -234,3 +236,8 @@ func _drop_items(enemy: Enemy) -> void:
 func _is_lying(item: ItemData) -> bool:
 	return get_tree().get_nodes_in_group(&"item_drops").any(
 			func(drop: ItemDrop) -> bool: return drop.item == item and not drop.is_queued_for_deletion())
+
+
+func _on_spirit_refused(talisman: TalismanData) -> void:
+	hud.show_subtitle("%s kutunu bedene kapatıyor." % talisman.display_name)
+	AudioManager.play(&"ui_move")

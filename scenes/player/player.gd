@@ -5,6 +5,8 @@ extends CharacterBody2D
 signal died
 signal weapon_changed(weapon: WeaponData)
 signal armor_changed(armor: ArmorData)
+signal talismans_changed
+signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
@@ -18,6 +20,7 @@ const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
 @export var weapon: WeaponData ## Kuşanılan; başta ilk silah
 @export var weapons: Array[WeaponData] = [] ## Oyundaki bütün silahlar. İlki baştan vardır, kalanlar bulunur
 @export var armors: Array[ArmorData] = [] ## Oyundaki bütün zırhlar. İlki baştan giyilidir, kalanlar bulunur
+@export var talismans: Array[TalismanData] = [] ## Oyundaki bütün takılar; bulunanlar iki yuvaya takılır
 
 var armor: ArmorData ## Giyilen zırh
 
@@ -215,7 +218,13 @@ func try_heal() -> bool:
 
 
 func try_spirit() -> bool:
-	return is_on_floor() and consume(&"spirit") and tin.can_leave()
+	if not is_on_floor() or not consume(&"spirit"):
+		return false
+	for talisman in worn_talismans():
+		if talisman.seals_spirit:
+			spirit_refused.emit(talisman)
+			return false
+	return tin.can_leave()
 
 
 ## Erken basılmış tuş varsa onu kullanır.
@@ -244,6 +253,54 @@ func set_ambient(color: Color, duration: float) -> void:
 func refresh_tin() -> void:
 	tin.max_tin = _base_tin + GameManager.count_flags(GameManager.TIN_RELIC) * stats.tin_per_relic
 	tin.reset()
+
+
+func owned_talismans() -> Array[TalismanData]:
+	return talismans.filter(func(item: TalismanData) -> bool: return item.is_owned())
+
+
+func worn_talismans() -> Array[TalismanData]:
+	return talismans.filter(func(item: TalismanData) -> bool: return item.id in GameManager.talisman_slots)
+
+
+## Takıyı boş yuvaya takar. Yuvalar doluysa ya da zaten takılıysa false döner.
+func put_on(talisman: TalismanData) -> bool:
+	var empty := GameManager.talisman_slots.find("")
+	if empty == -1 or talisman.id in GameManager.talisman_slots:
+		return false
+	GameManager.talisman_slots[empty] = talisman.id
+	talismans_changed.emit()
+	return true
+
+
+func take_off(talisman: TalismanData) -> void:
+	var slot := GameManager.talisman_slots.find(talisman.id)
+	if slot != -1:
+		GameManager.talisman_slots[slot] = ""
+		talismans_changed.emit()
+
+
+## Takılı takıların bir sayısının toplamı.
+func talisman_total(property: StringName) -> float:
+	var total := 0.0
+	for talisman in worn_talismans():
+		total += talisman.get(property)
+	return total
+
+
+## Takıların gelen vuruştan geçirdiği oran: silah ve ok vuruşuna, ruhsuz bedene ayrı korur.
+func talisman_ratio(hit: HitInfo, is_empty_body: bool) -> float:
+	var ratio := 1.0
+	if hit.attack != null and (hit.attack.can_be_blocked or hit.attack.projectile != null):
+		ratio *= 1.0 - minf(talisman_total(&"weapon_defense"), 0.9)
+	if is_empty_body:
+		ratio *= 1.0 - minf(talisman_total(&"empty_body_defense"), 0.9)
+	return ratio
+
+
+## Kritik ve bitirici vuruş çarpanı: silahınki ve takılarınki.
+func critical_multiplier() -> float:
+	return weapon.critical_multiplier + talisman_total(&"critical_bonus")
 
 
 func owned_armors() -> Array[ArmorData]:
@@ -379,7 +436,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"
-	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit))
+	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body))
 	if is_empty_body:
 		tin.drain(stats.body_hit_tin)
 	visual.take_hit(hit)
@@ -439,6 +496,12 @@ func _fill_slots() -> void:
 				if id not in slots:
 					slots[i] = id
 					break
+	# Sahip olunmayan ya da iki kez takılı takı yuvadan çıkar; takılar kendiliğinden takılmaz.
+	var worn := GameManager.talisman_slots
+	var owned_talismans := owned_talismans().map(func(item: TalismanData) -> String: return item.id)
+	for i in 2:
+		if worn[i] not in owned_talismans or (i == 1 and worn[1] == worn[0]):
+			worn[i] = ""
 
 
 ## Heybe açılınca basılı tuşlar bırakılmış sayılır, beklettiği basışlar da düşer.

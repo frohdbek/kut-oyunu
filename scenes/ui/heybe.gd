@@ -1,7 +1,7 @@
 class_name Heybe
 extends CanvasLayer
 ## Heybe: alp'in taşıdığı eşyalar. Oyun durmaz; açıkken oyuncu tuşlara tepki vermez.
-## Silahlar iki yuvaya kuşanılır (F aralarında geçer), zırh tek yuvadır; ikisi de ancak dururken değişir.
+## Silahlar iki yuvaya kuşanılır (F aralarında geçer), zırh tek yuvadır, takılar iki yuvaya takılır; hepsi ancak dururken değişir.
 
 enum Tab { WEAPONS, ARMORS, TALISMANS, GOODS }
 
@@ -11,7 +11,6 @@ const SELECTED := Color(0.9, 0.72, 0.32)
 const NORMAL := Color(0.79, 0.73, 0.62)
 const FADED := Color(0.42, 0.42, 0.5)
 
-@export var talismans: Array[ItemData] = [] ## Takılar sekmesi; bulunanlar görünür
 @export var goods: Array[ItemData] = [] ## Eşyalar sekmesi; bulunanlar görünür
 @export var hint_hold := 1.6 ## Uyarı yazısının kalma süresi, sn
 
@@ -40,6 +39,7 @@ func bind(player: Player) -> void:
 	player.died.connect(close)
 	player.weapon_changed.connect(_refresh.unbind(1))
 	player.armor_changed.connect(_refresh.unbind(1))
+	player.talismans_changed.connect(_refresh)
 
 
 func _process(delta: float) -> void:
@@ -118,20 +118,33 @@ func selected() -> ItemData:
 	return items[index] if index < items.size() else null
 
 
-## Seçili eşyayı kullanır: silahı kuşanılan yuvaya koyar, zırhı giyer.
+## Seçili eşyayı kullanır: silahı kuşanılan yuvaya koyar, zırhı giyer, takıyı takar ya da çıkarır.
 func use_selected() -> void:
 	var item := selected()
 	if item == null or item == _player.weapon or item == _player.armor:
 		return
-	if item is not WeaponData and item is not ArmorData:
+	if item is not WeaponData and item is not ArmorData and item is not TalismanData:
 		return
 	if not _player.can_interact():
-		_show_hint("%s ancak dururken değişir" % ("Silah" if item is WeaponData else "Zırh"))
+		var kind := "Silah" if item is WeaponData else "Zırh" if item is ArmorData else "Takı"
+		_show_hint("%s ancak dururken değişir" % kind)
+		return
+	if item is TalismanData:
+		_toggle_talisman(item)
 		return
 	if item is WeaponData:
 		_player.equip(item)
 	else:
 		_player.wear(item)
+	AudioManager.play(&"equip")
+
+
+func _toggle_talisman(talisman: TalismanData) -> void:
+	if talisman in _player.worn_talismans():
+		_player.take_off(talisman)
+	elif not _player.put_on(talisman):
+		_show_hint("İki takı yuvası dolu; önce birini çıkar")
+		return
 	AudioManager.play(&"equip")
 
 
@@ -143,7 +156,7 @@ func _tab_items() -> Array[ItemData]:
 		Tab.ARMORS:
 			found.assign(_player.owned_armors())
 		Tab.TALISMANS:
-			found.assign(talismans.filter(func(item: ItemData) -> bool: return item.is_owned()))
+			found.assign(_player.owned_talismans())
 		Tab.GOODS:
 			found.assign(goods.filter(func(item: ItemData) -> bool: return item.is_owned()))
 	return found
@@ -189,6 +202,9 @@ func _mark(item: ItemData) -> String:
 		return SLOT_MARKS[slot] + (" *" if item == _player.weapon else "")
 	if item is ArmorData:
 		return "*" if item == _player.armor else ""
+	if item is TalismanData:
+		var worn := GameManager.talisman_slots.find(item.id)
+		return SLOT_MARKS[worn] if worn != -1 else ""
 	return item.amount_text(_player)
 
 
@@ -201,6 +217,8 @@ func _show_details(item: ItemData) -> void:
 
 
 func _stats(item: ItemData) -> String:
+	if item is TalismanData:
+		return _talisman_stats(item)
 	if item is ArmorData:
 		var armor := item as ArmorData
 		return "Savunma %d%%   %s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
@@ -215,8 +233,28 @@ func _stats(item: ItemData) -> String:
 	return lines
 
 
+func _talisman_stats(talisman: TalismanData) -> String:
+	var parts: Array[String] = []
+	if talisman.weapon_defense > 0.0:
+		parts.append("Silaha ve oka %d%%" % roundi(talisman.weapon_defense * 100.0))
+	if talisman.empty_body_defense > 0.0:
+		parts.append("Ruhsuz beden %d%%" % roundi(talisman.empty_body_defense * 100.0))
+	if talisman.critical_bonus > 0.0:
+		parts.append("Kritik +%d%%" % roundi(talisman.critical_bonus / _player.weapon.critical_multiplier * 100.0))
+	if talisman.kill_tin > 0.0:
+		parts.append("Öldürünce Tin +%d" % roundi(talisman.kill_tin))
+	if talisman.seals_spirit:
+		parts.append("Ruh çıkamaz")
+	return "   ".join(parts)
+
+
 func _default_hint() -> String:
-	return "Enter: kuşan    A/D: sekme    Esc: kapat" if tab in [Tab.WEAPONS, Tab.ARMORS] else "A/D: sekme    Esc: kapat"
+	match tab:
+		Tab.WEAPONS, Tab.ARMORS:
+			return "Enter: kuşan    A/D: sekme    Esc: kapat"
+		Tab.TALISMANS:
+			return "Enter: tak / çıkar    A/D: sekme    Esc: kapat"
+	return "A/D: sekme    Esc: kapat"
 
 
 func _show_hint(text: String) -> void:

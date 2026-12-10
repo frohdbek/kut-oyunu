@@ -1,0 +1,19 @@
+class_name TalismanData
+extends ItemData
+## Takı: iki takı yuvasından birine takılır, birkaç sayıyı değiştirir. Ancak dururken takılır ve çıkarılır.
+
+@export_range(0.0, 1.0) var weapon_defense := 0.0 ## Silah ve ok vuruşlarından (bloklanabilen ya da fırlatılan) düşülen oran
+@export_range(0.0, 1.0) var empty_body_defense := 0.0 ## Ruh dışarıdayken bedenin aldığı hasardan düşülen oran
+@export var critical_bonus := 0.0 ## Kritik ve bitirici vuruş çarpanına eklenir
+@export var kill_tin := 0.0 ## Düşman öldürünce dolan Tin
+@export var seals_spirit := false ## Ruh bedenden çıkamaz
+
+
+func save_flag() -> String:
+	return GameManager.TALISMAN + id
+
+
+## Bulunan takı boş yuva varsa oraya takılır.
+func grant(player: Player) -> void:
+	super(player)
+	player.put_on(self)
