@@ -1,8 +1,6 @@
 class_name WeaponData
-extends Resource
+extends ItemData
 
-@export var id := "" ## Kayıtta kullanılır
-@export var display_name := ""
 @export var frames: SpriteFrames ## Bu silahı taşıyan alp
 @export var slash_color := Color(0.66, 0.78, 0.96, 0.7) ## Havadaki izin rengi
 @export_range(0.05, 0.9) var slash_thickness := 0.28
@@ -21,3 +19,7 @@ func all_attacks() -> Array[AttackData]:
 	var attacks := light_combo.duplicate()
 	attacks.append_array([heavy_attack, air_attack, sprint_attack, roll_attack, execute_attack])
 	return attacks
+
+
+func save_flag() -> String:
+	return GameManager.WEAPON + id

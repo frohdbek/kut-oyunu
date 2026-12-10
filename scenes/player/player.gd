@@ -15,11 +15,13 @@ const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint"]
 
 @export var stats: PlayerStats
 @export var weapon: WeaponData ## Kuşanılan; başta ilk silah
-@export var weapons: Array[WeaponData] = [] ## Değiştirme sırası. İlki baştan vardır, kalanlar bulunur
+@export var weapons: Array[WeaponData] = [] ## Oyundaki bütün silahlar. İlki baştan vardır, kalanlar bulunur
 
 var facing := 1
 ## Takla i-frame'i sırasında true olur.
 var is_invulnerable := false
+## Heybe açıkken oyuncu tuşlara tepki vermez; oyun ise durmaz.
+var input_locked := false
 ## Ağır saldırının şarj oranı, 0–1.
 var charge := 0.0
 ## Hurt durumunun süresi; normal vuruş ve blok kırılması farklıdır.
@@ -76,10 +78,12 @@ func _ready() -> void:
 	state_machine.state_changed.connect(_react_to_state)
 	visual.sprite.frame_changed.connect(_play_step)
 	state_machine.start()
+	_fill_slots()
+	weapon = slot_weapon(GameManager.active_slot)
+	if weapon == null:
+		GameManager.active_slot = 0
+		weapon = slot_weapon(0)
 	_show_weapon()
-	for owned in owned_weapons():
-		if owned.id == GameManager.weapon_id:
-			equip(owned)
 	GameFeel.warm_up.call_deferred(get_parent(), weapon.light_combo[0])
 
 
@@ -90,8 +94,10 @@ func _notification(what: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	# Menüyü kapatan basış (gamepad B) aynı karede oyuna da geçmesin.
-	if not _just_unpaused:
+	if not _just_unpaused and not input_locked:
 		_read_input(delta)
+	elif input_locked:
+		_release_input()
 	_just_unpaused = false
 	if GameFeel.is_frozen():
 		return
@@ -111,7 +117,7 @@ func is_dead() -> bool:
 
 
 func move_input() -> float:
-	return Input.get_axis(&"move_left", &"move_right")
+	return 0.0 if input_locked else Input.get_axis(&"move_left", &"move_right")
 
 
 func apply_gravity(delta: float) -> void:
@@ -237,11 +243,35 @@ func owned_weapons() -> Array[WeaponData]:
 		return item == weapons[0] or GameManager.has_flag(GameManager.WEAPON + item.id))
 
 
+## Yuvadaki silah; yuva boşsa null.
+func slot_weapon(slot: int) -> WeaponData:
+	for item in owned_weapons():
+		if item.id == GameManager.weapon_slots[slot]:
+			return item
+	return null
+
+
+## Silahı kuşanılan yuvaya koyar. Öbür yuvadaysa yerlerini değiştirir.
 func equip(new_weapon: WeaponData) -> void:
-	weapon = new_weapon
-	GameManager.weapon_id = weapon.id
-	_show_weapon()
-	weapon_changed.emit(weapon)
+	var slots := GameManager.weapon_slots
+	var other := 1 - GameManager.active_slot
+	if slots[other] == new_weapon.id:
+		slots[other] = slots[GameManager.active_slot]
+	slots[GameManager.active_slot] = new_weapon.id
+	_wield(new_weapon)
+
+
+## Yeni bulunan silah boş yuvaya girer, yoksa eldekinin yerini alır; her iki durumda kuşanılır.
+func take_weapon(new_weapon: WeaponData) -> void:
+	var empty := GameManager.weapon_slots.find("")
+	if empty != -1 and new_weapon.id not in GameManager.weapon_slots:
+		GameManager.active_slot = empty
+	equip(new_weapon)
+
+
+## Tuş basılı mı; heybe açıkken hiçbir tuş basılı sayılmaz.
+func is_held(action: StringName) -> bool:
+	return not input_locked and Input.is_action_pressed(action)
 
 
 func wants_sprint() -> bool:
@@ -253,7 +283,7 @@ func wants_sprint() -> bool:
 
 
 func wants_block() -> bool:
-	return Input.is_action_pressed(&"block") and not stamina.is_empty()
+	return is_held(&"block") and not stamina.is_empty()
 
 
 func start_roll_cooldown() -> void:
@@ -346,6 +376,35 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 				tin.gain(stats.tin_per_hit)
 
 
+func _wield(new_weapon: WeaponData) -> void:
+	weapon = new_weapon
+	_show_weapon()
+	weapon_changed.emit(weapon)
+
+
+## Yuvalarda olmayan ya da artık sahip olunmayan silahları düzeltir; boş yuvaya bulunan silah girer.
+func _fill_slots() -> void:
+	var slots := GameManager.weapon_slots
+	var owned := owned_weapons().map(func(item: WeaponData) -> String: return item.id)
+	for i in 2:
+		if slots[i] not in owned or (i == 1 and slots[1] == slots[0]):
+			slots[i] = ""
+	for i in 2:
+		if slots[i].is_empty():
+			for id: String in owned:
+				if id not in slots:
+					slots[i] = id
+					break
+
+
+## Heybe açılınca basılı tuşlar bırakılmış sayılır, beklettiği basışlar da düşer.
+func _release_input() -> void:
+	_buffers.clear()
+	_roll_held = 0.0
+	_roll_armed = false
+	_sprint_exhausted = false
+
+
 func _show_weapon() -> void:
 	visual.set_frames(weapon.frames)
 	visual.slash_color = weapon.slash_color
@@ -356,9 +415,10 @@ func _show_weapon() -> void:
 func _try_switch_weapon() -> void:
 	if not can_interact() or not consume(&"switch_weapon"):
 		return
-	var owned := owned_weapons()
-	if owned.size() > 1:
-		equip(owned[(owned.find(weapon) + 1) % owned.size()])
+	var other := slot_weapon(1 - GameManager.active_slot)
+	if other != null:
+		GameManager.active_slot = 1 - GameManager.active_slot
+		_wield(other)
 		AudioManager.play_at(&"equip", global_position)
 
 

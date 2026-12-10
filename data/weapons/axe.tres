@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/balta.png" id="icon"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_frames.tres" id="frames"]
 [ext_resource type="Resource" path="res://data/attacks/axe_light_1.tres" id="light_1"]
@@ -15,6 +16,8 @@
 script = ExtResource("1")
 id = "balta"
 display_name = "Balta"
+description = "Kazıklı tepede toprağa saplı kalmış savaş baltası. Ağırdır, yavaş iner; kalkanı yarar, vurduğunu sendeletir.\n\nSahibi tepede gömülü değildi. Baltayı biri saplamış, sonra gitmiş."
+icon = ExtResource("icon")
 frames = ExtResource("frames")
 light_combo = Array[ExtResource("2")]([ExtResource("light_1"), ExtResource("light_2")])
 heavy_attack = ExtResource("heavy")

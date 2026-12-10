@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ata_tilsimi.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "tin:"
+amount = 1
+id = "ata_tilsimi"
+display_name = "Ata tılsımı"
+description = "Altın halkada gök taşı. Ataların kutundan kalan bir parça.\n\nHer tılsım Tin'i kalıcı olarak artırır."
+icon = ExtResource("icon")

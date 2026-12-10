@@ -63,8 +63,8 @@ func fly(delta: float) -> void:
 	_rip_left -= delta
 	var wish := Vector2.ZERO
 	if _rip_left <= 0.0:
-		wish = Vector2(body.move_input(), Input.get_axis(&"move_up", &"move_down"))
-		if Input.is_action_pressed(&"jump"):
+		wish = Vector2(body.move_input(), 0.0 if body.input_locked else Input.get_axis(&"move_up", &"move_down"))
+		if body.is_held(&"jump"):
 			wish.y = -1.0
 	wish = wish.limit_length(1.0)
 	velocity = velocity.move_toward(wish * speed, acceleration * delta)

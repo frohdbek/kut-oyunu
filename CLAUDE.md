@@ -43,7 +43,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Dayanıklılık (stamina):** Saldırı, takla, koşma ve blok stamina harcar; kendiliğinden dolar
 - Saldırılar iptal edilemez, animasyona bağlıdır (souls hissi için önemli)
 - **Darbe gücü** (`AttackData.force`): `LIGHT` sarsar, `HEAVY` daha uzun sendeletir, `LAUNCH` savurup yere serer (`Fallen` durumu). Tepki için önce düşmanın duruşu (`poise`) kırılmalı. Yatan düşman yaralanır ama yeniden savrulmaz. Bosslarda `Fallen` yoktur, serilmezler
-- **Silahlar** `data/weapons/` içinde; her silahın kendi saldırıları ve kendi alp çizimi (`WeaponData.frames`) vardır. Oyuncu bulduğu silahları boştayken değiştirir; bulunan ve kuşanılan silah kayda geçer. Yeni silah: `Player.weapons` listesine ekle, `WeaponPickup` ile dünyaya koy
+- **Silahlar** `data/weapons/` içinde; her silahın kendi saldırıları ve kendi alp çizimi (`WeaponData.frames`) vardır. **İki silah yuvası** vardır (`GameManager.weapon_slots`): F ikisi arasında geçer, Heybe'den seçilen silah eldeki yuvaya girer. Bulunan silah boş yuvaya, yoksa eldekinin yerine girer; silah yalnızca dururken değişir. Bulunan silahlar ve yuvalar kayda geçer. Yeni silah: `Player.weapons` listesine ekle, `WeaponPickup` ile dünyaya koy
 - **Kalkan yarma** (`AttackData.breaks_guard`): Kalkanlı düşman hasar almaz ama sersemler, sıradaki vuruş kritiktir
 - **Vuruş hissi:** Her darbe türünün sayıları `data/impacts/` içinde (`ImpactData`): hafif < ağır < seren < kritik; parry en parlağı, boss'un ölümü hepsinin üstünde. `GameFeel.play_hit` seçer ve oynatır; saldırının kendi `hit_stop_frames` ve `shake` değerlerine eklenir
 - **Ağır çekim** kare atlayarak yapılır (`GameFeel.slow_motion`), `Engine.time_scale` kullanılmaz. Yeni karakter ve nesne `GameFeel.is_frozen()` iken ilerlememeli. Bitiriciye eklenen duruş oyuncuyu kilitler, uzatma
@@ -78,6 +78,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 ### Menüler ve Kayıt
 - **Ana menü:** Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Çıkış
 - **Duraklatma:** Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır. Müzik ve ses gürlüğü buradan ayarlanır
+- **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler: Silahlar, Takılar, Eşyalar. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`). Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
 - **Efektler** (Düşük / Orta / Yüksek) duraklatma menüsünde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi yoktur; yeni efektler de buna uymalı
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
@@ -265,6 +266,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Ruhunu ayır / bedene dön | Q | LT |
 | Ruh: uç / kut kopar | W A S D / J | Sol çubuk / X |
 | Silah değiştir | F | Sağ ok |
+| Heybe (envanter) | I / Tab | Select |
 | Etkileşim | E | Yukarı ok |
 | Duraklat | Esc | Start |
 | Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
@@ -364,3 +366,13 @@ res://
 - [x] Işık ve hava: ay huzmeleri, sis, ışıma, efekt ayarı
 - [x] Yaşayan dünya: rüzgâr, uçuşanlar, yansımalı su, ateş gölgesi
 - [x] Vuruş hissi 2: darbe türleri, ağır çekim, dağılarak ölüm, uyarı parıltısı, katmanlı sesler
+
+### Aşama 7 — Eşya ve dünya
+- [ ] Silah düşürme, Heybe ve zırh
+  - [x] Heybe ve iki silah yuvası
+  - [ ] Zırh (tek yuva, görünür; savunma ve ağırlık)
+  - [ ] Düşmandan düşen eşyalar, mızrak
+- [ ] Takılar (Peri Yüzüğü)
+- [ ] At
+- [ ] Dünya genişlemesi (Bölge 4 ve 5)
+- [ ] NPC'ler

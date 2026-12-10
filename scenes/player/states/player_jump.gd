@@ -10,7 +10,7 @@ func enter() -> void:
 
 func physics_update(delta: float) -> void:
 	# Tuş erken bırakılırsa daha alçak zıplanır.
-	if not _was_cut and not Input.is_action_pressed(&"jump"):
+	if not _was_cut and not player.is_held(&"jump"):
 		_was_cut = true
 		player.velocity.y *= player.stats.jump_cut_multiplier
 	player.apply_gravity(delta)

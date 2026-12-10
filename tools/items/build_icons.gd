@@ -1,0 +1,127 @@
+extends SceneTree
+## Heybedeki eşya simgelerini çizer: assets/ui/icons/<ad>.png, 24×24.
+## Çalıştırma: godot --headless --path . -s res://tools/items/build_icons.gd, ardından --import.
+## Yalnızca bazıları için sona adlarını ekle: ... -- kilic balta
+
+const Palette := preload("res://tools/sprites/palette.gd")
+const Canvas := preload("res://tools/sprites/pixel_canvas.gd")
+const Axe := preload("res://tools/sprites/axe.gd")
+const OUTPUT := "res://assets/ui/icons/"
+const SIZE := Vector2i(24, 24)
+const CENTER := Vector2(12, 12) ## Çizim koordinatlarının sıfırı simgenin ortasıdır
+
+var _icons := {
+	kilic = _kilic,
+	balta = _balta,
+	kimiz = _kimiz,
+	ata_tilsimi = _ata_tilsimi,
+	peri_yuzugu = _peri_yuzugu,
+	kaftan = _kaftan,
+	kuyak = _kuyak,
+}
+
+
+func _initialize() -> void:
+	quit.call_deferred()
+	var wanted := OS.get_cmdline_user_args()
+	for id: String in _icons:
+		if wanted.is_empty() or id in wanted:
+			var canvas := Canvas.new(SIZE, CENTER)
+			(_icons[id] as Callable).call(canvas)
+			canvas.outline()
+			canvas.image.save_png(OUTPUT + id + ".png")
+			print("%s: simge yazıldı" % id)
+
+
+## Alp'in kılıcı, çapraz: hafif geriye eğri ağız, altın balçak.
+func _kilic(canvas: Canvas) -> void:
+	var direction := Vector2(1, -1).normalized()
+	var side := direction.rotated(PI * 0.5)
+	var hand := Vector2(-6, 6)
+	for i in range(0, 61):
+		var t := i / 60.0
+		var at := hand + direction * lerpf(2.0, 21.0, t) - side * (t * t * 2.6)
+		canvas.dot(at, Palette.STEEL[1])
+		if t < 0.93:
+			canvas.dot(at + side * 0.9, Palette.STEEL[2 if t < 0.55 else 3])
+	canvas.line(hand - direction * 4.5, hand + direction * 1.0, Palette.LEATHER[2])
+	canvas.line(hand + direction * 2.0 - side * 3.0, hand + direction * 2.0 + side * 3.0, Palette.GOLD[2])
+	canvas.dot(hand - direction * 5.0, Palette.GOLD[3])
+
+
+func _balta(canvas: Canvas) -> void:
+	Axe.draw(canvas, Vector2(-5, 8), Vector2(0.55, -1).normalized())
+
+
+## Kımız tulumu: deri tulum, ağzı bağlı, kayışlı.
+func _kimiz(canvas: Canvas) -> void:
+	canvas.ellipse(Vector2(0, 3), Vector2(7, 7.5), Palette.LEATHER)
+	canvas.ellipse(Vector2(-1.5, 1), Vector2(3, 3.5), [Palette.LEATHER[2], Palette.LEATHER[2], Palette.LEATHER[3], Palette.LEATHER[3]])
+	canvas.capsule(Vector2(0, -4), Vector2(0, -8), 2.2, 1.8, Palette.LEATHER)
+	canvas.line(Vector2(-2.5, -5), Vector2(2.5, -5), Palette.GOLD[2])
+	canvas.line(Vector2(-6, -2), Vector2(-8, -9), Palette.LEATHER[3])
+	canvas.dot(Vector2(0, -10), Palette.BONE[3])
+
+
+## Ata tılsımı: altın halkada gök taşı, kızıl püskül.
+func _ata_tilsimi(canvas: Canvas) -> void:
+	for x: float in [-2.0, 0.0, 2.0]:
+		canvas.line(Vector2(x, 5), Vector2(x * 1.4, 10), Palette.CRIMSON[2 if x == 0.0 else 3])
+	canvas.ellipse(Vector2(0, -2), Vector2(6.5, 6.5), Palette.GOLD)
+	canvas.ellipse(Vector2(0, -2), Vector2(4, 4), Palette.SKY)
+	canvas.dot(Vector2(1, -4), Color("eefaff"))
+
+
+## Peri anasının yüzüğü: kalın altın halka, üstünde soluk gök taşı.
+func _peri_yuzugu(canvas: Canvas) -> void:
+	# Halka: iki elips arası, ışık sol üstten.
+	for y in range(-4, 11):
+		for x in range(-8, 9):
+			var outer := Vector2(x / 7.5, (y - 3) / 6.0).length()
+			var inner := Vector2(x / 4.2, (y - 3.5) / 3.2).length()
+			if outer <= 1.0 and inner > 1.0:
+				var tone := 3 if x + y < -2 else 2 if x + y < 4 else 1
+				canvas.dot(Vector2(x, y), Palette.GOLD[tone])
+	canvas.ellipse(Vector2(0, -4), Vector2(3.6, 3.2), Palette.PALE)
+	canvas.dot(Vector2(-1, -5), Color("ffffff"))
+
+
+## Önden kaftan: kızıl gövde, iki yana açılan etek, altın kemer, kürk yaka.
+func _kaftan(canvas: Canvas) -> void:
+	_coat(canvas, Palette.CRIMSON)
+	canvas.line(Vector2(0, -6), Vector2(0, 10), Palette.CRIMSON[0], true)
+	_belt(canvas)
+	canvas.capsule(Vector2(-5, -8), Vector2(5, -8), 2.6, 2.6, Palette.FUR)
+	canvas.line(Vector2(-6, 10), Vector2(6, 10), Palette.GOLD[1], true)
+
+
+## Demir kuyak: kaftanın üstünde sıra sıra pullar, omuzluklar.
+func _kuyak(canvas: Canvas) -> void:
+	_coat(canvas, Palette.CRIMSON)
+	var plates := PackedVector2Array([Vector2(-6, -7), Vector2(6, -7), Vector2(7, 6), Vector2(-7, 6)])
+	canvas.cloth(plates, Palette.IRON)
+	for row in 7:
+		var y := -5.0 + row * 2.0
+		canvas.line(Vector2(-7, y), Vector2(7, y), Palette.IRON[0], true)
+		var x := -6.0 + (0.0 if row % 2 == 0 else 1.5)
+		while x < 7.0:
+			canvas.dot(Vector2(x, y - 1.0), Palette.IRON[3], true)
+			x += 3.0
+	for side: float in [-1.0, 1.0]:
+		canvas.capsule(Vector2(side * 7.5, -6), Vector2(side * 8.5, -2), 2.6, 2.2, Palette.IRON)
+	_belt(canvas)
+
+
+func _coat(canvas: Canvas, ramp: Array[Color]) -> void:
+	var coat := PackedVector2Array([
+		Vector2(-6, -9), Vector2(6, -9), Vector2(8, -2), Vector2(7, 2),
+		Vector2(9, 10), Vector2(-9, 10), Vector2(-7, 2), Vector2(-8, -2),
+	])
+	canvas.cloth(coat, ramp, 2)
+
+
+func _belt(canvas: Canvas) -> void:
+	canvas.line(Vector2(-7, 2), Vector2(7, 2), Palette.LEATHER[2], true)
+	canvas.line(Vector2(-7, 3), Vector2(7, 3), Palette.LEATHER[1], true)
+	canvas.dot(Vector2(1, 2), Palette.GOLD[3], true)
+	canvas.dot(Vector2(1, 3), Palette.GOLD[2], true)

@@ -10,4 +10,4 @@ func flag() -> String:
 
 
 func grant(player: Player) -> void:
-	player.equip(weapon)
+	player.take_weapon(weapon)

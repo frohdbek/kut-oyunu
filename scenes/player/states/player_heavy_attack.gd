@@ -17,7 +17,7 @@ func exit() -> void:
 func holds_windup(delta: float) -> bool:
 	var hitbox := player.hitbox
 	var weapon := player.weapon
-	if hitbox.phase != Hitbox.Phase.WINDUP or not Input.is_action_pressed(&"heavy_attack"):
+	if hitbox.phase != Hitbox.Phase.WINDUP or not player.is_held(&"heavy_attack"):
 		return false
 	if hitbox.is_windup_done():
 		if is_zero_approx(_charge_elapsed):

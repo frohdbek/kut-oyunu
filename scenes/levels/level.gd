@@ -4,6 +4,7 @@ extends Node2D
 
 const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 const ATMOSPHERE := preload("res://scenes/levels/atmosphere/atmosphere.tscn")
+const HEYBE := preload("res://scenes/ui/heybe.tscn")
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
@@ -37,6 +38,7 @@ var _kut_pile: KutPile
 @onready var death_screen: DeathScreen = $DeathScreen
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var spawn_point: Marker2D = $SpawnPoint
+var heybe: Heybe
 
 
 func _ready() -> void:
@@ -54,6 +56,9 @@ func _ready() -> void:
 	atmosphere.set_ground(tiles)
 	atmosphere.set_moon(moon_color)
 	hud.bind(player)
+	heybe = HEYBE.instantiate()
+	add_child(heybe)
+	heybe.bind(player)
 	player.died.connect(_on_player_died)
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.died.connect(_on_enemy_died)

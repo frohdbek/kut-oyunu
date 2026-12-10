@@ -15,7 +15,8 @@ const ATTRIBUTES: Array[StringName] = [VITALITY, STRENGTH, ENDURANCE]
 var kut := 0
 ## Özellik adı → satın alınan seviye sayısı.
 var levels: Dictionary[StringName, int] = {}
-var weapon_id := "" ## Kuşanılan silah; boşsa ilk silah
+var weapon_slots: Array[String] = ["", ""] ## İki eldeki silahlar; F aralarında geçer
+var active_slot := 0 ## Kuşanılan yuva
 ## Son dinlenilen ağaç. Boşsa oyuncu bölümün başlangıç noktasında doğar.
 var checkpoint_level := ""
 var checkpoint_tree := ""
@@ -101,7 +102,8 @@ func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
 		"levels": levels.duplicate(),
-		"weapon": weapon_id,
+		"weapon_slots": weapon_slots.duplicate(),
+		"active_slot": active_slot,
 		"checkpoint_level": checkpoint_level,
 		"checkpoint_tree": checkpoint_tree,
 		"dropped_amount": dropped_amount,
@@ -118,7 +120,11 @@ func from_dict(data: Dictionary) -> void:
 	var saved_levels: Dictionary = data.get("levels", {})
 	for attribute in ATTRIBUTES:
 		levels[attribute] = int(saved_levels.get(String(attribute), 0))
-	weapon_id = str(data.get("weapon", ""))
+	weapon_slots = ["", ""]
+	var saved_slots: Array = data.get("weapon_slots", [data.get("weapon", ""), ""])
+	for i in mini(saved_slots.size(), 2):
+		weapon_slots[i] = str(saved_slots[i])
+	active_slot = clampi(int(data.get("active_slot", 0)), 0, 1)
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
 	dropped_amount = int(data.get("dropped_amount", 0))

@@ -34,7 +34,7 @@ func _run() -> void:
 
 	_save.delete_save()
 	_save.load_game()
-	_check("yeni oyunda balta yok", _game.weapon_id == "" and not _game.has_flag("weapon:balta"))
+	_check("yeni oyunda balta yok", _game.weapon_slots == ["", ""] and not _game.has_flag("weapon:balta"))
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
@@ -75,6 +75,7 @@ func _test_saved() -> void:
 	_game.new_game()
 	_save.load_game()
 	await _open_level()
+	_check("balta boş ikinci yuvaya girdi", _game.weapon_slots == ["kilic", "balta"] and _game.active_slot == 1)
 	_check("balta ve kuşanılan silah kayıttan geliyor", _player.weapon.id == "balta"
 			and _player.owned_weapons().size() == 2 and not _level.has_node("PlantedAxe")
 			and _player.visual.sprite.sprite_frames == _player.weapon.frames)

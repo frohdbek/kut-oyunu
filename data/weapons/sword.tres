@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kilic.png" id="icon"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
 [ext_resource type="Resource" path="res://data/attacks/sword_light_1.tres" id="3"]
 [ext_resource type="Resource" path="res://data/attacks/sword_light_2.tres" id="4"]
@@ -18,6 +19,8 @@ script = ExtResource("1")
 id = "kilic"
 frames = ExtResource("frames")
 display_name = "Kılıç"
+description = "Alp'in eğri kılıcı. Ne hafif ne ağır, ne uzun ne kısa.\n\nKutu bedeninden kopan alp onu bırakmadı; el, ruhtan önce kabzayı tanır."
+icon = ExtResource("icon")
 light_combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("light_3")])
 heavy_attack = ExtResource("5")
 air_attack = ExtResource("air")
