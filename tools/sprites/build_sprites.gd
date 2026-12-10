@@ -66,6 +66,7 @@ var _props := {
 	planted_axe = "res://tools/environment/planted_axe.gd",
 	fallen_kuyak = "res://tools/environment/fallen_kuyak.gd",
 	hitching_post = "res://tools/environment/hitching_post.gd",
+	bezirgan = "res://tools/environment/bezirgan.gd",
 	reeds = "res://tools/environment/reeds.gd",
 	boulder = "res://tools/environment/boulder.gd",
 	rock_crack = "res://tools/environment/rock_crack.gd",

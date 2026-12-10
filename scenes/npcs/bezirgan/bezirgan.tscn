@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/npcs/bezirgan/bezirgan.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="interact"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bezirgan_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_menu.tscn" id="menu"]
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="consumable"]
+[ext_resource type="Resource" path="res://data/items/kece_kulu.tres" id="kece_kulu"]
+[ext_resource type="Resource" path="res://data/items/kurut.tres" id="kurut"]
+[ext_resource type="Resource" path="res://data/items/merhem.tres" id="merhem"]
+[ext_resource type="Resource" path="res://data/items/kak_et.tres" id="kak_et"]
+[ext_resource type="Resource" path="res://data/items/ardic.tres" id="ardic"]
+
+[sub_resource type="RectangleShape2D" id="near"]
+size = Vector2(56, 40)
+
+[node name="Bezirgan" type="Node2D"]
+z_index = -1
+script = ExtResource("1")
+stock = Array[ExtResource("consumable")]([ExtResource("kece_kulu"), ExtResource("kurut"), ExtResource("merhem"), ExtResource("kak_et"), ExtResource("ardic")])
+prices = PackedInt32Array(50, 60, 80, 90, 120)
+lines = PackedStringArray("Kervan dağıldı, ben kaldım. Kut neyse mal da odur.", "Han kervandan vergi alırdı. Şimdi alan yok, veren de yok.", "Bezirgana güvenme derler. Doğrudur. Ben de sana güvenmiyorum.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+autoplay = "Idle"
+centered = false
+offset = Vector2(-36, -52)
+
+[node name="Look" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Look"]
+position = Vector2(0, -20)
+shape = SubResource("near")
+
+[node name="Prompt" type="Label" parent="Look"]
+visible = false
+z_index = 10
+offset_left = -60.0
+offset_top = -64.0
+offset_right = 60.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "E: Alışveriş"
+horizontal_alignment = 1
+
+[node name="ShopMenu" parent="." instance=ExtResource("menu")]

@@ -33,7 +33,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-13 Azgın Ocak İyesi ve ocağa saçı
 - [x] DT-14 Düşman karışımının bölgeselleşmesi (Orman, Mağara)
 - [x] DT-15 Ulu Arçura ve Aşçıbaşı mini bossları
-- [ ] DT-16 Bezirgan (tüccar NPC, alış menüsü)
+- [x] DT-16 Bezirgan (tüccar NPC, alış menüsü)
 - [ ] DT-17 Kol nesnesi ve ruh + kol bulmacası
 - [ ] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası)
 - [ ] DT-19 Demirci Tarkan Usta ve silah geliştirme
@@ -43,6 +43,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
+- **Bezirgan (DT-16):** İki yerde aynı tüccar duruyor (Kurgan Yazısı ıssız oba, Ak Yazı kervan konağı). Planda ok, kapama ve yay da vardı; ok ve yay henüz yok (DT-20), kapama atılabilir eşyası yok: şimdilik yalnızca beş sarf satıyor. Fiyatlar 50–120 Kut.
 - **Mini bosslar (DT-15):** Ulu Arçura ve Aşçıbaşı yeni çizim almadı; Arçura ve Kazancı sayfaları büyütülüp boyandı. "Bir kez yenilme" `Enemy.once_id` ile ortaklaştı. Ulu Arçura'nın ödülü planda yoktu: üç ardıç tütsüsü verildi.
 - **Azgın Ocak İyesi (DT-13):** Yalnızca Oba'nın yanmış çadırlarında (OBA-03). Kurgan Yazısı savaşsız bir bozkır geçidi olarak kaldığı için oradaki ıssız oba ocağı yalnızca adak olarak duruyor. Saçı kalıcıdır (adak kaydı); yatışan ocak dinlenmeyle yeniden azmaz.
 - **Üzüt (DT-12):** Ayrı sprite çizilmedi; gölge klonunun sayfası küçültülüp soluk gök rengine boyandı (plan da klon çiziminden türetmeyi öneriyordu). Üzüt duvardan geçer, çarpışması yoktur. Kara Gölge'ye çarpmadığı için "yolu kapatan üzüt" bulmacası yerine Tin emen takipçi olarak yapıldı.
