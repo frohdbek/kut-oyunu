@@ -215,7 +215,7 @@ position = Vector2(2360, 560)
 [node name="TreeEntrance" parent="." unique_id=735463679 instance=ExtResource("9_cm6wm")]
 position = Vector2(544, 320)
 tree_id = "giris"
-guide_lines = PackedStringArray("Kutun bedeninden koptu alp, ama hâlâ yürüyorsun.", "Baştaki kuyunun duvarında bir perde var. Bedenin geçemez, kutun geçer.", "Bez bağlanan ağaç unutmaz. Dinlen; düşersen seni geri çağırır.", "Obanın kutunu çalan, eski mezarın dibinde uyuyor.")
+guide_lines = PackedStringArray("Kutun bedeninden koptu alp, ama hâlâ yürüyorsun.", "Seni çağıran düşman değil. Ataların.", "Baştaki kuyunun duvarında bir perde var. Bedenin geçemez, kutun geçer.", "Bez bağlanan ağaç unutmaz. Dinlen; düşersen seni geri çağırır.", "Obanın kutunu çalan, eski mezarın dibinde uyuyor.")
 
 [node name="TreeSteppe" parent="." unique_id=1005590328 instance=ExtResource("9_cm6wm")]
 position = Vector2(2544, 320)
@@ -484,3 +484,7 @@ zone = NodePath("../HorseZone")
 position = Vector2(2412, 282)
 seal_id = "boz_at"
 bound = NodePath("../BozAt")
+
+[node name="SpiritEcho3" parent="." unique_id=1693027418 instance=ExtResource("22_gbiqn")]
+position = Vector2(2360, 320)
+line = "Ata basınca kaçılmaz. Kaçan delirir, dönen kam olur."

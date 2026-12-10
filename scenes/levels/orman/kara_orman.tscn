@@ -331,12 +331,12 @@ offset = 0.6
 [node name="TreeEdge" parent="." unique_id=142613483 instance=ExtResource("15_32p1l")]
 position = Vector2(352, 384)
 tree_id = "orman_agzi"
-guide_lines = PackedStringArray("Orman da pusu kurar alp. Yere bak, dişi olan toprak vardır.", "İlk kuyunun solunda kökler uyur. Elin uyandıramaz, kutun uyandırır.", "Her kütük ölü değildir. Kovuğunda göz arama, bulursan geç kalmışsındır.", "Sallanan kütüğü kalkan durdurmaz. Nefesini say, sonra geç.")
+guide_lines = PackedStringArray("Orman da pusu kurar alp. Yere bak, dişi olan toprak vardır.", "İlk kuyunun solunda kökler uyur. Elin uyandıramaz, kutun uyandırır.", "Her kütük ölü değildir. Kovuğunda göz arama, bulursan geç kalmışsındır.", "Sallanan kütüğü kalkan durdurmaz. Nefesini say, sonra geç.", "Umay bu topraktan elini çekti. Al karısı o boşlukta doğdu.")
 
 [node name="TreeDeep" parent="." unique_id=784207840 instance=ExtResource("15_32p1l")]
 position = Vector2(2400, 384)
 tree_id = "orman_ici"
-guide_lines = PackedStringArray("Köklerin altından geçen, kapıyı içeriden açar.", "İp bağlayan düğümü de bırakır. Kütüğü kılıçla değil, kutunla çöz.", "Dikenlerin ardında yedi baş uyuyor. Dikeni kesemezsin, çözebilirsin.", "Yelbegen\'in derisi kılıcı yer. Soluğu ağızdan ağza gezer; onu kutunla kopar.", "Başlarını göğe kaldırınca ayı yutar. Bırakma, soluğu o an açıktadır.", "Yedi baş düşerse yol dağa açılır. Orada çoban yurdu vardı, şimdi kemik var.")
+guide_lines = PackedStringArray("Köklerin altından geçen, kapıyı içeriden açar.", "İp bağlayan düğümü de bırakır. Kütüğü kılıçla değil, kutunla çöz.", "Dikenlerin ardında yedi baş uyuyor. Dikeni kesemezsin, çözebilirsin.", "Ülgen ayın yarasını sarardı. Artık saramıyor; yedi baş bunu biliyor.", "Yelbegen\'in derisi kılıcı yer. Soluğu ağızdan ağza gezer; onu kutunla kopar.", "Başlarını göğe kaldırınca ayı yutar. Bırakma, soluğu o an açıktadır.", "Yedi baş düşerse yol dağa açılır. Orada çoban yurdu vardı, şimdi kemik var.")
 
 [node name="ShortcutGate" parent="." unique_id=923400564 instance=ExtResource("16_ulkd3")]
 position = Vector2(2256, 384)

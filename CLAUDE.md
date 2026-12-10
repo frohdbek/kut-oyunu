@@ -14,12 +14,41 @@
 
 ## 2. Hikâye
 
-Evren üç katmandan oluşur: **Gök** (Ülgen'in katı), **Yer** (insanların dünyası) ve **Yeraltı** (Erlik Han'ın ülkesi).
-Erlik Han, evreni birbirine bağlayan **Bayterek** (Hayat Ağacı)'nın köklerini zehirlemiştir. Katmanlar arasındaki sınır çözülmüş, ruhlar (kut) yerlerinden kopmuş, yeryüzü kara yaratıklarla dolmuştur.
+Evren üç katmandan oluşur: **Gök** (Ülgen'in katı), **Yer** (insanların dünyası) ve **Yeraltı** (Erlik Han'ın ülkesi). Katmanları evrenin ortasındaki **Bayterek** (Hayat Ağacı) bağlar. Kutlar dallarında doğar, boylar kökünden türemiştir.
 
-Oyuncu, kutu bedeninden ayrılmış ama ölmeyen genç bir **alp**tir. Bozkurt **Asena**'nın rehberliğinde Bayterek'in dallarından köklerine inerek Erlik Han'la yüzleşir.
+Bayterek'in kökü çürüyor. Katmanlar arasındaki sınır çözülmüş, kutlar yerlerinden kopmuş, yeryüzü kara yaratıklarla dolmuştur. Herkes bunu Erlik'in işi sanır.
 
-**Anlatım tarzı:** Az konuşma, çevreden ve eşya açıklamalarından anlaşılan hikâye (souls tarzı). Diyaloglar kısa ve gizemli.
+Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Asena**'nın rehberliğinde bozkırdan Bayterek'in dallarına çıkar, sonra köküne iner ve Erlik Han'la yüzleşir.
+
+### Hikâyenin omurgası (oyuncu parça parça öğrenir)
+- **Kam sınavı:** Alp'in kutu bir lanetle kopmadı. Kam soyundan gelir, ata kamların ruhu ona "bastı" (İnan). Kamlık öğrenilmez, seçer; kaçan delirir, dönen kam olur. Bedenden ayrılmak, alp'in farkında olmadan geçtiği kam sınavıdır. Ata yankıları onu seçen ruhlardır. Sınavın sonu kesik başla dünyayı seyretmektir: bedenini bırakıp katmanlar arasında yol bulmak
+- **Asıl sır:** Kökü Erlik bozmadı. Alp'in kendi boyunun **hanı** (adı anılmaz, "boyun hanı"), savaşları kazanmak için Erlik'e kurban adadı. Kurban olarak obanın kutlu kayınını kestirdi ve boyunun kutunu, yani türedikleri kökü, Erlik'e verdi. Suçunu Tanrıdan gizledi. Erlik yalnızca kendisine verileni alıyor. Alp ile han yalnızca aynı boydandır
+- **Bosslar bozulmanın sonuçlarıdır:**
+  - **Albastı:** Kutu taşıyan ve çocuğu koruyan Umay, kurbanla kesilen ağaçtan elini çekti. Al karısı o boşlukta serbest kaldı
+  - **Yelbegen:** Gök düzeni çözüldü. Ülgen ayın yaralarını artık saramıyor, yedi baş ayı yiyor
+  - **Tepegöz:** Ondan eskidir. Bir çobanın suçu Oğuz'a dev doğurdu (Dede Korkut). Han'ın suçuna tutulan aynadır; bozulma onu yeniden uyandırdı
+  - **Kara Kuş:** Ağacın tepesindeki gök kuşu. Kökü satan boyu suçlu görür, alp'i de boyuyla yargılar. Yavrularındaki kara düğümü ruh çözünce suçun alp'te olmadığını anlar (Bölge 4)
+  - **Erlik Han:** Saf kötü değil, **alacaklıdır**. Kötü ruhların başıdır ama Tanrının sözüyle "günahını gizleyen onun halkıdır". Han'ın kendisine verdiğini alıyor. Ülgen'le eski dostluğu, eski düzenin bir parçası olduğunu gösterir
+- **Asena'nın sırrı:** Boyun ata kurdudur ve alp'in kam olarak ana-hayvanıdır. Ataları bir zaman ilk çıkılan yerden, kökün dibindeki ata mağarasından çıkarmıştı (Ergenekon motifi). Alp'i şimdi oraya geri götürüyor
+- **Öğrenme sırası:** Oba'da oyuncu bunu bir lanet sanır. Kara Orman'da ataların onu çağırdığını, Tepegöz'ün Mağarası'nda bir suçun dev doğurduğunu öğrenir. Bayterek'in Dalları'nda suçun boyda olduğu, Tamu'da hanın ne verdiği ortaya çıkar
+
+**Anlatım tarzı:** Az konuşma, çevreden ve eşya açıklamalarından anlaşılan hikâye (souls tarzı). Diyaloglar kısa ve gizemli. Hikâye hiçbir yerde doğrudan anlatılmaz.
+
+| Parça | Nerede | Durum |
+|---|---|---|
+| "Seni çağıran düşman değil, ataların" | Oba giriş ağacı, Asena | Var |
+| Kaçan delirir, dönen kam olur | Oba bozkırı, Boz At'ın düğümünün yanında yankı | Var |
+| Ata tılsımı: kam soyunun kutu | Eşya açıklaması | Var |
+| Kara Gölgeler: hanın zaferlerinin balbal ruhları | Gölge zırhı, mızrak açıklamaları | Var |
+| Umay'ın eli çekildi | Orman ağzı ağacı, Asena | Var |
+| Ülgen ayın yarasını saramıyor | Orman içi ağacı, Asena | Var |
+| Bir çobanın suçu dev doğurdu, bir hanın suçu ne doğurur? | Mağara ağacı, Asena | Var |
+| Kesik kutlu kayın kütüğü | Oba yüzeyi | Aşama 2 (bozkır) |
+| Balbal dizileri ve hanın zafer yazıtı | Bozkır geçitleri | Aşama 2 |
+| Kara düğümlü yavrular, suç kimde | Bölge 4 | Aşama 5 |
+| Hanın ruhu, Erlik'in "bana verileni aldım" sözü | Tamu | Aşama 6 |
+| "Ata" kam ve kam bakşı toy ayini | Yaşlı Kam | Aşama 7 |
+| Asena: "Seni buraya ilk ben getirmedim" | Bayterek'in kökü | Aşama 6, 8 |
 
 **Kaynaklar:** Mitolojik unsurların kaynakları ve denetimi `docs/kaynakca.md` içindedir. Yeni bir unsur eklenince oraya kaynağı (yazar, kitap, sayfa) ya da `[YORUM]` / `[UYDURMA]` etiketiyle yazılır. Odak İslam öncesi Orta Asya, Göktürk, Uygur, Oğuz ve Altay-Sibirya inançlarıdır
 
@@ -212,11 +241,12 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 
 ## 7. Karakterler
 
-- **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk
-- **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir. Oyuncu yaklaşınca belirir, uzaklaşınca kaybolur; her belirişinde ağacın `guide_lines` listesindeki sıradaki sözü söyler (ekranın altında)
-- **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar
-- **Umay Ana:** Gizli NPC, oyuncuya kutsama verir (ileride)
-- **Erlik Han:** Ana kötü, oyun boyunca sadece sesi ve gölgesi görülür
+- **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk. Kam soyundandır, ata ruhları onu seçmiştir
+- **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir. Oyuncu yaklaşınca belirir, uzaklaşınca kaybolur; her belirişinde ağacın `guide_lines` listesindeki sıradaki sözü söyler (ekranın altında). Boyun ata kurdu, alp'in ana-hayvanı; sırrı sonda açılır
+- **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar. Alp'in "ata" kamı olur: ruhların adlarını öğretir, sınavı tanır
+- **Umay Ana:** Gizli NPC, oyuncuya kutsama verir (ileride). Kesilen kayından elini çekmiştir
+- **Boyun hanı:** Adı anılmaz. Zafer için boyunun kutunu Erlik'e adadı. Yalnızca izleri, yazıtları ve Tamu'daki ruhu görülür
+- **Erlik Han:** Ana kötü ama alacaklı; oyun boyunca sadece sesi ve gölgesi görülür
 
 ## 8. Görsel Stil ve Teknik Kurallar
 
@@ -388,3 +418,13 @@ res://
 - [x] At: Boz At, ata binilen yer, atlı vuruş
 - [ ] Dünya genişlemesi (Bölge 4 ve 5)
 - [ ] NPC'ler
+
+### Aşama 8 — İhtişam (`.claude/commands/ihtisam.md`)
+- [x] Hikâyenin omurgası: kam sınavı, hanın suçu, alacaklı Erlik, Asena'nın sırrı; ilk parçalar Bölge 1–3'te
+- [ ] Atla gezilen bozkır geçitleri
+- [ ] Binişi derinleştirme
+- [ ] Büyük anlar: boss girişleri, ölçek, dinamik müzik
+- [ ] Bölge 4: Bayterek'in Dalları (Kara Kuş)
+- [ ] Bölge 5: Tamu (Erlik Han)
+- [ ] Yaşayan NPC'ler
+- [ ] Üç son

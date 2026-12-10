@@ -43,7 +43,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Hayat ağacı inançları Orta Asya'da çok eskidir (Ögel M1, s. 96, 101).
 - **Oyunda:** Evreni birbirine bağlayan ağaç. Erlik köklerini zehirlemiş.
 - **Uyum:** Güçlü uyum. Kutun ağaçtan gelmesi, oyunun kutun bedenden kopması fikrine kaynak sağlıyor.
-- **Not:** Köklerin zehirlenmesi [UYDURMA].
+- **Not:** Kökün boyun hanı yüzünden çürümesi [UYDURMA]; bkz. "2. Hikâye omurgası".
 - **Öneri:** Bölge 4'te kutların dallarda kuş biçiminde gösterilmesi [YORUM].
 
 **Tamu**
@@ -71,7 +71,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Başlangıçta Ülgen'in yanındadır ve ondan güçsüzdür (Ögel M1, s. 425).
   - Ögel, Erlik'in Maniheizm yoluyla gelen İran Ehrimen'iyle bağlantılı olabileceğini söyler (Ögel M1, s. 429).
   - Kitaplarda "Erlik" geçiyor, "Erlik Han" kalıbı bulunamadı.
-- **Oyunda:** Yeraltının efendisi, ana kötü.
+- **Oyunda:** Yeraltının efendisi, ana kötü. Aralık 2026'dan beri alacaklıdır: kendisine adananı alır (bkz. "2. Hikâye omurgası").
 - **Uyum:** Uyumlu.
 - **Not:** "Han" unvanı [YORUM]. Ögel'in İran etkisi notu kaynakçada kalsın, oyunda değişiklik gerekmiyor.
 
@@ -305,6 +305,59 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 - **Oyunda:** Yağmalanmış obadan kalmış, kutu koparılmış eyerli boz at. Ruh düğümünü çözünce alp'i tanır [YORUM]. Ata yalnızca bozkırda binilir; atlı vuruş hızla güçlenir [UYDURMA]. Adı kaynakta bulunamadığı için yalnızca "Boz At".
 - **Uyum:** Güçlü uyum. At, alpin olmazsa olmazı; kutun koparılıp ruhla geri verilmesi oyunun ana mekaniğine bağlanıyor.
 - **Öneri:** Bayterek'in dallarında (Bölge 4) atın tulpar olup uçması düşünülebilir.
+
+## 2. Hikâye omurgası (Aralık 2026, ihtişam aşama 1)
+
+Tasarım `CLAUDE.md` §2'de. Burada yalnızca dayanaklar var.
+
+**Kam sınavı**
+- **Kaynak:**
+  - Kamlık öğrenilmez, kam soyundan gelmek gerekir. Ata kamın ruhu kam olacak torununa musallat olur; Altaylılar buna "töz basıp yat" der. Kaçmaya çalışan deli olur. Yaşlı bir kam adaya ruhların adlarını ve atalarının şeceresini öğretir, sonra "kam bakşı toy" ayini yapılır (İnan, s. 76).
+  - Yakutlarda aday dağda kamlık andı içer. Sonra başının kesildiği, demir asaya konup bütün dünyayı seyrettiği canlandırılır (İnan, s. 77–78).
+  - Buryatlarda yaşlı bir kam adaya "ata" seçilir; ruhları aynı soydan olmalıdır (İnan, s. 78).
+  - Kırgızlarda kam olacak kişi çalgı başlayınca bayılıp düşer (Gardizi'den, İnan, s. 8).
+- **Oyunda:** Alp'in kutunun kopması, ata ruhlarının onu seçmesidir; bedenden ayrılmak sınavın kendisidir. Ata yankıları alp'i seçen ruhlardır. Yaşlı Kam "ata" kamdır.
+- **Uyum:** Güçlü uyum. Kesik başla dünyayı seyretmek, bedeni bırakıp ruhla gezmenin doğrudan karşılığı.
+- **Not:** Alp'in kam soyundan gelmesi kaynağa uygun. Kopmanın Albastı'nın baskını gecesine denk gelmesi [YORUM].
+
+**Boyun hanının suçu**
+- **Kaynak:**
+  - Tanrı Erlik'e "günahlarını benden gizleyenler senin halkın olsun" der. Aynı anlatıda dokuz dallı ağacın kökünden dokuz kişi, onlardan da dokuz ulus türer (İnan, s. 15).
+  - Erlik hastalık gönderip kurban ister (İnan, s. 39). Ona kesilen kurbanın başı batıya çevrilir (İnan, s. 105).
+  - Kam ayininde kayın ağaçlarına şerit bağlanır (İnan, s. 54).
+- **Oyunda:** Han zafer için boyunun kutunu Erlik'e adar, kurban olarak obanın kutlu kayınını kestirir ve bunu Tanrıdan gizler.
+- **Uyum:** Pazarlık ve gizlenen günah kaynağa dayanıyor. Boyların kökten türemesi, kökün satılmasına anlam veriyor.
+- **Not:** Kutlu ağacın kesilmesi ve hanın kendisi [UYDURMA]; kutlu ağaç kesme yasağı eldeki kitaplarda bulunamadı. "Kara Han" adı kullanılmamalı: Ögel'de yeraltı hükümdarının adıdır (Ögel M2, s. 435).
+
+**Erlik: alacaklı**
+- **Kaynak:**
+  - Başlangıçta Ülgen'le dosttur. Tanrının yarattıklarından ister; verip vermemek Tanrıya kalır (Ögel M1, s. 425).
+  - Tanrı ona "sen de bir hakansın, ben de bir hakanım" der; Erlik Tanrının ulusunu ister (İnan, s. 15).
+  - Ad, Uygur metinlerinde yeraltının hakimi Yama'nın sıfatı olan "erklig"den (kudretli) gelir. Kötü ruhların başıdır, ama bazı dualarda övülür (İnan, s. 39–40).
+- **Oyunda:** Kökü kendisi bozmaz, kendisine adananı alır.
+- **Uyum:** Uyumlu. "Saf kötü değil" fikri, kaynaktaki Ülgen'le eski dostluktan ve hakkını isteyen hakan çizgisinden gelir [YORUM].
+
+**Bosslar bozulmanın sonucu olarak**
+- **Albastı:** Umay çocuğu korur. Ayısıtlar kut yapıp ana karnındaki çocuğa üfler (İnan, s. 36–37). Albastı loğusanın ciğerini çalar (İnan, s. 169–171). Umay'ın eli çekilince Albastı'nın serbest kalması [YORUM].
+- **Yelbegen:** Ayı yer, Ülgen ayın yaralarını sarar (Ögel M2, s. 199). Ülgen'in artık saramaması [YORUM].
+- **Tepegöz:** Peri kızı çobana "Oğuz'un başına felaket getirdin" der (DK, s. 105). Suçtan doğan dev kaynakta var. Hanın suçuna ayna olması [YORUM].
+- **Kara Kuş:** Ağacın tepesindeki kuştur (Ögel M2, s. 176). Boyu suçlu gören gök bekçisi olması [YORUM].
+
+**Asena ve Ergenekon**
+- **Kaynak:**
+  - Ergenekon kutsal bir dağdır (Ögel M1, s. 18). Oradan demir eritilerek çıkılır (Ögel M1, s. 64).
+  - Oğuz Kağan'a gök tüylü, gök yeleli bir kurt yol gösterir. Sürüye yaşlı kurtlar yol gösterir (Ögel M1, s. 42).
+  - Göktürk soyu bir mağarada türer (Ögel M1, s. 20–21). Her kamın bir ana-hayvanı vardır (Ögel M1, s. 36).
+  - Hayat ağacı ilk insana yol gösterip onu yeryüzüne gönderir (Ögel M1, s. 101).
+- **Oyunda:** Asena boyun ata kurdu ve alp'in ana-hayvanıdır. Onu kökün dibindeki ata mağarasına götürür.
+- **Not:** Kurdun Ergenekon'dan çıkarken yol göstermesi Ögel'in metninde bulunamadı. Ata mağarasının Bayterek'in kökünde olması [YORUM].
+
+**Kara Gölgeler: hanın balbalları**
+- **Kaynak:** Mezara, ölenin öldürdüğü kişi sayısınca taş dikilir. Bu ruhlar öbür dünyada ölüye hizmet eder (Esin, s. 167).
+- **Oyunda:** Kutu çalınmış gölgeler, hanın zaferlerinde öldürülenlerin ruhlarıdır [YORUM].
+
+**Kazancı (ek not)**
+- Altay kurbanında eti pişiren iki uzmana "kazancı" denir. Kazana onlardan başkası yaklaşamaz (İnan, s. 105). Tepegöz'ün aşçısının adına ikinci bir dayanak.
 
 ## Sonraki okumalar
 
