@@ -3,11 +3,12 @@ extends StaticBody2D
 ## Yalnızca bir taraftan açılan kısayol kapısı. Açılınca kayıtta açık kalır.
 
 @export var gate_id := "" ## Bölüm içinde benzersiz olmalı; kayıtta kullanılır
-@export_enum("Sol:-1", "Sağ:1") var opens_from := 1 ## Oyuncu hangi taraftaysa açabilir
+@export_enum("Sol:-1", "Kolla:0", "Sağ:1") var opens_from := 1 ## Oyuncu hangi taraftaysa açabilir; 0 ise yalnızca kol (open) açar
 @export var open_height := 60.0 ## Kapının yukarı kalkma mesafesi, px
 @export var open_time := 0.9
 @export var open_text := "E: Kapıyı aç"
 @export var locked_text := "Bu taraftan açılmıyor"
+@export var lever_text := "Bir kolla kalkıyor olmalı"
 
 var is_open := false
 
@@ -25,13 +26,24 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if interactable.player != null:
-		interactable.prompt.text = open_text if _is_on_opening_side() else locked_text
+		interactable.prompt.text = lever_text if opens_from == 0 else (open_text if _is_on_opening_side() else locked_text)
 
 
 func _on_interacted() -> void:
 	if is_open or not _is_on_opening_side():
 		return
+	open()
+
+
+## Kapıyı kaldırır ve kayda geçirir; kol da bunu çağırır (Lever.bound).
+func open(instant := false) -> void:
+	if is_open:
+		return
 	interactable.enabled = false
+	if instant:
+		visual.position.y = -open_height
+		_set_open()
+		return
 	GameManager.set_flag(_flag())
 	SaveManager.save_game()
 	GameFeel.shake(2.0)
@@ -48,7 +60,7 @@ func _set_open() -> void:
 
 
 func _is_on_opening_side() -> bool:
-	return (interactable.player.global_position.x - global_position.x) * opens_from > 0.0
+	return opens_from != 0 and (interactable.player.global_position.x - global_position.x) * opens_from > 0.0
 
 
 func _flag() -> String:

@@ -1,0 +1,5 @@
+# DT-17 düzeltme: odayı önce boşalt, sonra arka duvar; kol odanın batı ucunda, düğüm daha uzun tutar
+fill 199 24 208 26 .
+fill 199 24 208 26 w
+move KurganKolu 2944 432
+set KurganDugumu hold_time=5.0

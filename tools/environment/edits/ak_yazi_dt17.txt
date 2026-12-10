@@ -1,0 +1,7 @@
+# DT-17: sırt altı kurganın doğusunda kolla açılan oda. Ruh kapının aralığından süzülüp öbür yandaki süreli düğümü çözer,
+# beden o arada kolu çeker. Bakır Ayna odanın içine taşınır.
+fill 199 24 208 26 w
+add KurganKapisi res://scenes/objects/shortcut_gate.tscn 3192 432 gate_id="ak_kurgan_kol" opens_from=0 collision_layer=32
+add KurganKolu res://scenes/objects/lever.tscn 3152 432 lever_id="ak_kurgan"
+add KurganDugumu res://scenes/objects/spirit/spirit_seal.tscn 3264 408 seal_id="ak_kurgan_kol" hold_time=4.0
+move BakirAyna 3296 432

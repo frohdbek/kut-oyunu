@@ -473,6 +473,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Balbal Beyi:** Balbal ruhlarının öbür dünyada ölüye hizmet etmesi (Esin, s. 165–167; İnan, s. 178); balbalların başı olan bey ve yere vurunca balbalların kalkması [YORUM].
 - **Balbal taşı parçası:** Hanın zafer yazıtının gömülü satırı; Göktürk yazıtlarının sağdan sola okunuşu gerçek, satırın içeriği [UYDURMA] (hikâyenin omurgası).
 - Kırılan duvar: [UYDURMA] (souls geleneği).
+- Kol ve ruhla birlikte açılan kapı: [UYDURMA]; süreli düğümün tersi [YORUM].
 
 ### Bozkır geçitlerinin arazisi
 - **Ölü yeri (Kurgan Yazısı):** Yenisey Kırgızları ölülerini yakıyordu; bir Çin kaynağı Göktürklerin bu geleneği bıraktığını yazar (Ögel M2, s. 522–523). Oyunda kemik ve kül yığını, yanında kısa bir söz.
