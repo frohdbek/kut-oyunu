@@ -41,7 +41,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [ ] DT-21 Bayterek'in Dalları
   - [x] DT-21a Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
   - [x] DT-21b Kuzgun
-  - [ ] DT-21c Kara Kız
+  - [x] DT-21c Kara Kız
   - [ ] DT-21d Hollotuk
   - [ ] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
   - [ ] DT-21f Tuğrul (mini boss)
@@ -50,6 +50,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
+- **Kara Kız (DT-21c):** Üzüt'ün ruha dönük biçimi; kendi çizimi yok, Ocak İyesi'nin kadın iskeleti koyu boyayla kullanılıyor (Ertelenenler). Ruhu "yanlış yöne" çekmesi, ruhu kendi yerine sürüklemek olarak yapıldı: alp ruhu kızın yerinden uzak tutarak geçmeli.
 - **Kuzgun (DT-21b):** Uçarken çarpışmasız gider (bacadaki tahtalara takılmasın diye); yalnızca düşerken yere çarpar. Gagalama alp'in savunmasını aşar (doğrudan can), takla silkeler. Bayterek'te dört tane: bacada, iki dalda, yuva basamaklarında. Kendi çığlık sesi yok, `birds_flush` kullanılıyor.
 - **Bayterek iskeleti (DT-21a):** Harita 100 × 130 karo (planda 110 × 170); önce tırmanış yolu kuruldu, katlar düşmanlarla birlikte genişleyecek. Şimdilik Oba'nın karo takımı ve Ak Yazı'nın sabah göğü kullanılıyor (DT-21e'de kendi teması). Gövdenin içi tahta basamaklı bir baca, dalların altındaki basamaklar aralığın altına dizili; tırmanılabilirlik `test_bayterek` içinde karo haritasında aranarak denetleniyor. Bölümde at yok: atlı gelen alp yaya varır.
 - **Çomak ve Yay (DT-20):** Çomak kılıcın pozlarını kullanır (yeni çizim yalnızca silah). Yay nişan pozlarını kendisi çizer, bitirici mızrağın dürtüşüdür. Ok sayısı kayda geçmez: yükleyince ve dinlenince sadak doludur. Yay Bezirgan'da satılmıyor, kurganda bulunuyor; HUD'da ok sayacı yok, sayı Heybe'de görünür.
@@ -88,3 +89,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Zırh geliştirme (DT-19):** Planda demirci zırhı da güçlendiriyordu; şimdilik yalnızca silah. Zırhın savunma oranı kademeyle artırılabilir.
 
 - **Ok sayacı ve ok türleri (DT-20):** HUD'da ok sayısı gösterilmiyor (Heybe'de var). Yanan ok, ıslık oku (Ögel ordu cildi) ileride sarf olarak eklenebilir.
+
+- **Kara Kız'ın kendi çizimi (DT-21c):** Ocak İyesi'nin çizimi koyu boyayla kullanılıyor; uzun kara saçlı, ip tutan bir kız çizimi yapılmalı.

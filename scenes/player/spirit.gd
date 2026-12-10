@@ -20,6 +20,7 @@ var target: Node2D
 
 var _time := 0.0
 var _rip_left := 0.0
+var _drag := Vector2.ZERO ## Bu karede ruhu çeken kuvvet (Kara Kız)
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var body: Player = owner
@@ -68,13 +69,22 @@ func fly(delta: float) -> void:
 			wish.y = -1.0
 	wish = wish.limit_length(1.0)
 	velocity = velocity.move_toward(wish * speed, acceleration * delta)
+	var own := velocity
+	velocity += _drag # Sürüklenme ruhun kendi hızına karışmaz, yalnızca bu karede taşır
+	_drag = Vector2.ZERO
 	_hold_tether()
 	move_and_slide()
+	velocity = own if not is_on_wall() else velocity
 	if not is_zero_approx(wish.x):
 		sprite.flip_h = wish.x < 0.0
 	if _rip_left <= 0.0:
 		sprite.play(&"Fly" if wish.length() > 0.2 else &"Idle")
 	target = _find_target()
+
+
+## Ruhu bir yana sürükler (px/sn); her karede yeniden verilmeli (Kara Kız ipi dolarken).
+func pull(force: Vector2) -> void:
+	_drag += force
 
 
 ## Bedene doğru uçar; ulaşınca true döner. Duvarlara takılmaz.

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Resource" path="res://data/items/ardic.tres" id="ardic"]
+
+[resource]
+script = ExtResource("1")
+is_spirit = true
+display_name = "Kara Kız"
+max_health = 1.0
+kut_reward = 70
+poise = 1.0
+drops = Dictionary[Resource, float]({
+ExtResource("ardic"): 0.1
+})
+move_speed = 95.0
+detection_range = 220.0
+lose_range = 260.0
+vertical_range = 200.0
+death_duration = 0.6
+alert_sound = &"klon_vanish"
+death_sound = &"klon_vanish"
+blood_color = Color(0.6, 0.15, 0.3, 1)

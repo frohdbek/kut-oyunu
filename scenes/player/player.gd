@@ -207,6 +207,10 @@ func try_roll() -> bool:
 	return stamina.try_spend(stats.roll_stamina_cost * stats.weight_roll_cost[armor.weight])
 
 
+func is_spirit_out() -> bool:
+	return state_machine.current != null and state_machine.current.name == &"Spirit"
+
+
 func blind(duration: float) -> void:
 	blinded.emit(duration)
 

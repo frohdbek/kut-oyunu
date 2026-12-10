@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="8_n13we"]
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="9_p71k0"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kuzgun/kuzgun.tscn" id="10_p71k0"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kara_kiz/kara_kiz.tscn" id="11_hvntg"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
@@ -105,6 +106,12 @@ position = Vector2(1300, 860)
 
 [node name="Kuzgun4" parent="." unique_id=660641249 instance=ExtResource("10_p71k0")]
 position = Vector2(960, 520)
+
+[node name="KaraKiz1" parent="." unique_id=256049086 instance=ExtResource("11_hvntg")]
+position = Vector2(600, 780)
+
+[node name="KaraKiz2" parent="." unique_id=1069813090 instance=ExtResource("11_hvntg")]
+position = Vector2(1000, 600)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 1984)
