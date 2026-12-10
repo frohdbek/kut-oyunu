@@ -1,23 +1,39 @@
 ---
-description: KUT'un dünyasını, düşmanlarını, eşyalarını, büyülerini ve çevre etkileşimini kaynaklara dayanarak yeniden planla (kod yazmadan)
-argument-hint: [aşama: "arastirma", "doküm", "tasarim" ya da boş = sıradaki]
+description: KUT'un dünyasını, düşmanlarını, eşyalarını, büyülerini ve çevre etkileşimini kaynaklara dayanarak planla ve UYGULA; onay beklemeden, bitene kadar kendi başına ilerle
+argument-hint: [boş = kaldığın yerden devam; ya da aşama adı: "arastirma", "dokum", "tasarim", "uygula"]
 ---
 
 # Görev
 
-KUT'un dünyasını souls-like hissini güçlendirecek şekilde yeniden planla. Dünya yapısı, bölgeye özgü düşmanlar, eşya çeşitliliği, çevre etkileşimi, şamanizme dayalı büyüler ve gelecek içerik bu planın parçası.
+KUT'un dünyasını souls-like hissini güçlendirecek şekilde yeniden planla ve **uygula**: dünya yapısı, bölgeye özgü düşmanlar, eşya çeşitliliği, çevre etkileşimi, şamanizme dayalı büyüler ve gelecek içerik.
 
-**Bu görevde KOD YAZMA.** Yalnızca araştır, planla ve belgele. Haritaları değiştirmeye, plan onaylandıktan sonra ayrı bir görevde geçilecek.
+Önce `CLAUDE.md`'yi ve `docs/kaynakca.md`'yi oku. Oradaki bütün kod, test, commit ve üretim kurallarına uy.
 
-`$ARGUMENTS` doluysa yalnızca o aşamayı yap. Boşsa bitmemiş ilk aşamadan devam et. **Her aşamanın sonunda dur, özet ver ve onayımı bekle.** Bir aşama bitince bana "`/clear` ile yeni oturuma geçebilirsin" de.
+---
 
-Önce `CLAUDE.md`'yi ve `docs/kaynakca.md`'yi oku.
+## Çalışma biçimi: otonom
+
+Kullanıcı bu işi **onay beklemeden, bitene kadar** yapmanı istiyor.
+
+1. **Onay bekleme, soru sorma.** Bir karar gerektiğinde en makul seçeneği seç, gerekçesini `docs/dunya_ilerleme.md` içindeki **Kararlar** bölümüne yaz ve devam et. Kullanıcının sonradan bakması gereken konuları **Kullanıcıya sorular** bölümüne ekle; bunlar işi durdurmaz.
+2. **İlerleme dosyası tek doğru kaynaktır:** `docs/dunya_ilerleme.md`. Yoksa oluştur. İçinde aşamaların ve uygulama maddelerinin onay kutulu listesi, Kararlar, Kullanıcıya sorular ve Ertelenenler bölümleri olsun. Her madde bitince hemen işaretle.
+3. **Kaldığın yerden devam:** `$ARGUMENTS` boşsa ilerleme dosyasındaki ilk bitmemiş maddeden başla. Bağlam özetlendiğinde (auto-compact) ya da yeni oturumda yine önce bu dosyayı oku.
+4. **Sıra:** arastirma → dokum → tasarim → uygula. Bir aşama bitince durmadan sıradakine geç.
+5. **Bağlamı koru:** Kitap taramalarını ve web araştırmalarını alt ajanlara (Task) böl; her ajan kendi kitap grubunu ya da konusunu okuyup not dosyası yazsın, sen notları birleştir. PDF'leri baştan sona okuma; içindekiler ve dizinden ilgili sayfaları bul.
+6. **Güvenlik ağı:**
+   - Her uygulama maddesinden sonra ilgili testleri ve etkilediğin bölgelerin testlerini çalıştır, sonra commit at. Commit mesajı maddenin kimliğiyle başlasın (ör. `[DT-07] Kurgan Yazısı arazisi`).
+   - Bir madde testleri geçemiyorsa en fazla üç düzeltme denemesi yap. Olmazsa o maddenin değişikliklerini geri al (`git restore` / `git revert`), **Ertelenenler**'e nedeniyle yaz ve sıradaki maddeye geç.
+   - Mevcut bir bölgeyi, boss'u ya da sistemi silmeden önce yerine geleni çalışır hale getir. Eski kayıt dosyaları bozulmamalı.
+   - Her aşamanın sonunda ve uygulamada her 3-4 maddede bir `git push` yap.
+   - Release çıkarma, GitHub ayarlarına dokunma, dosya silme izni gerektiren toplu işler yapma.
+7. **Limit dolarsa:** Elindeki maddeyi tamamlanmış ya da geri alınmış bir noktada bırak, ilerleme dosyasını güncelle, commit at. Kullanıcı yeniden `/dunya-tasarimi` yazınca kaldığın yerden sürersin.
+8. **Bitince:** `CLAUDE.md`'yi (ilgili bölümler, kontroller, yol haritası) güncelle, son push'u yap ve kullanıcıya kısa bir özet ver: ne eklendi, neler ertelendi, hangi kararlara bakması gerekiyor.
 
 ---
 
 ## Çerçeve
 
-- **Mevcut dünya yalnızca bir başlangıç noktası:** Oba ↔ Kurgan Yazısı ↔ Kara Orman ↔ Oba halkası, ardından Kara Orman → Tepegöz'ün Mağarası → Ak Yazı → (Bayterek'in Dalları) → (Tamu) zinciri. Bölge sayısını, sırasını, bağlantılarını ve haritaların biçimini değiştirebilirsin; yeni bölgeler ve bozkır geçitleri ekleyebilirsin. Her değişikliği gerekçesiyle öner.
+- **Mevcut dünya yalnızca bir başlangıç noktası:** Oba ↔ Kurgan Yazısı ↔ Kara Orman ↔ Oba halkası, ardından Kara Orman → Tepegöz'ün Mağarası → Ak Yazı → (Bayterek'in Dalları) → (Tamu) zinciri. Bölge sayısını, sırasını, bağlantılarını ve haritaların biçimini değiştirebilirsin; yeni bölgeler ve bozkır geçitleri ekleyebilirsin. Her değişikliği gerekçesiyle `docs/dunya_plani.md`'ye yaz.
 - **Korunacak ilkeler:**
   - Haritalar büyük, birbirine bağlı ve zincir hissi veriyor.
   - Savaş bölgeleri ile atla gezilen bozkırlar dönüşümlü ilerliyor. Bozkırlar at deneyimi için optimize edilmiş mekânlar.
@@ -52,7 +68,7 @@ Web'de araştır. Bulguları kaynak bağlantılarıyla `docs/arastirma_dunya.md`
 - **2D örnekler:** Hollow Knight, Blasphemous, Salt and Sanctuary, Ender Lilies gibi oyunlar dünyalarını, düşmanlarını, eşyalarını ve yeteneklerini nasıl kurmuş?
 - **At ve geniş alan:** Elden Ring (Torrent), Shadow of the Colossus ve 2D'de binek kullanan oyunlar. Hız, ritim, görüş mesafesi ve boşluk hissi nasıl kurulmuş?
 
-## Aşama 2 — döküm
+## Aşama 2 — dokum
 
 `docs/dunya_plani.md`'yi oluştur, `CLAUDE.md`'den bu dosyaya bağlantı ver.
 
@@ -69,7 +85,7 @@ Web'de araştır. Bulguları kaynak bağlantılarıyla `docs/arastirma_dunya.md`
 
 ## Aşama 3 — tasarim
 
-Araştırma ve dökümü birleştirip öner. **Her öneri için:** hangi haritaya ve hangi oda yuvasına gireceği, mevcut sistemlerden hangisini kullandığı ya da hangi yeni sistemi gerektirdiği, ve kaynağı. Sonuçları `docs/dunya_plani.md`'ye işle.
+Araştırma ve dökümü birleştirip tasarla. **Her öneri için:** hangi haritaya ve hangi oda yuvasına gireceği, mevcut sistemlerden hangisini kullandığı ya da hangi yeni sistemi gerektirdiği, ve kaynağı. Sonuçları `docs/dunya_plani.md`'ye işle.
 
 ### 0) Dünya yapısı
 - KUT için en iyi dünya yapısını tasarla: bölgeler, bozkır geçitleri, sıraları, bağlantıları, kısayollar ve geri dönüş yolları.
@@ -122,8 +138,15 @@ Bütün önerileri uygulanma sırasına koy: önce oyuna en çok değer katan ve
 
 ---
 
-## Her aşamanın sonunda
+## Aşama 4 — uygula
 
-- Kısa bir özet
-- "Karar vermem gerekenler" listesi
-- Kaynakçaya eklenen yeni girdilerin sayısı ve kaç tanesinin `[YORUM]` / `[UYDURMA]` olduğu
+`docs/dunya_plani.md` içindeki öncelik sırasını uygulama maddelerine çevir ve ilerleme dosyasına `DT-01`, `DT-02`... kimlikleriyle yaz. Sonra sırayla uygula.
+
+- Her madde küçük ve tek başına test edilebilir olsun. Büyük işleri (yeni bölge, yeni boss) alt maddelere böl: harita iskeleti → düşmanlar → çevre ve etkileşim → sprite ve ses → test.
+- Yeni sprite, karo, arka plan, simge ve sesleri `tools/` altındaki mevcut üretim araçlarıyla üret; CLAUDE.md'deki iskelet ve palet kurallarına uy.
+- Haritayı değiştirdikten sonra `paint_level.gd`'yi çalıştır.
+- Haritaları sonradan kolay değiştirmek için gerekirse bölgeleri oda sahnelerine böl; bunu yapacaksan önce tek bir bölgede dene, testler geçerse diğerlerine yay.
+- Yeni her sistem için `tests/` altına test ekle.
+- Her mitolojik unsur kaynakçaya girsin (kaynak kuralı).
+- Bölge 4 ve 5, plan bunları içeriyorsa bu aşamanın parçasıdır.
+

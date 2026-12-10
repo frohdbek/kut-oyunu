@@ -146,7 +146,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 
 ## 5. Dünya ve Bölgeler
 
-Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar).
+Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dünyanın dökümü, oda kimlikleri (`OBA-03` gibi), bağlantı diyagramı ve tasarım planı `docs/dunya_plani.md` içindedir; uygulama ilerlemesi `docs/dunya_ilerleme.md`. Harita ASCII olarak dökülür ve düzenlenir: `tools/environment/level_map.gd`.
 
 | # | Bölge | Atmosfer | Boss |
 |---|---|---|---|
