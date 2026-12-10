@@ -18,6 +18,7 @@ const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığ
 @export var deep_ambience: AudioStream ## Yeraltındaki ortam sesi; boşsa bölümde yeraltı yoktur
 @export var deep_y := 0.0 ## Oyuncu bundan aşağıdaysa yeraltındadır, px
 @export var deep_margin := 24.0 ## Sınırda zıplarken ses gidip gelmesin diye pay, px
+@export var sky_top := -1 ## Kameranın çıkabileceği en üst karo satırı; -1 ise haritanın en üst karosu. Kenar duvarı olmayan açık bozkır için
 
 @export_group("Işık")
 @export var ambient := Color.WHITE ## Işık almayan yerlerin rengi
@@ -50,6 +51,8 @@ var drop_rng := RandomNumberGenerator.new() ## Düşmanların eşya düşürmesi
 func _ready() -> void:
 	var used := tiles.get_used_rect()
 	var tile_size := tiles.tile_set.tile_size
+	if sky_top >= 0 and sky_top < used.position.y:
+		used = Rect2i(used.position.x, sky_top, used.size.x, used.end.y - sky_top)
 	_bounds = Rect2i(used.position * tile_size, used.size * tile_size)
 	player.camera.limit_left = _bounds.position.x
 	player.camera.limit_top = _bounds.position.y

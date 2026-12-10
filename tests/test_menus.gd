@@ -23,11 +23,11 @@ func _run() -> void:
 	_save.save_path = "user://test_save.json"
 	_save.delete_save()
 	_save.load_game()
-	root.get_node("UI").intro_seen = false
 
 	_check("oyun ana menüyle açılıyor", ProjectSettings.get_setting("application/run/main_scene") == MENU)
 	_fade.change_scene(MENU)
 	await _scene_ready()
+	root.get_node("UI").intro_seen = false # Autoload kendi ayar dosyasını ilk karede okur; ondan sonra sıfırlanır
 	await _test_first_launch()
 	await _test_pause()
 	await _test_rest_menu()
