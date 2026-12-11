@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kordoy/stink_cloud.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.0
+active = 0.05
+recovery = 0.0
+damage = 8.0
+poise_damage = 0.0
+knockback = 10.0
+stamina_cost = 0.0
+can_be_parried = false
+can_be_blocked = false
+lunge_speed = 0.0
+size = Vector2(10, 4)
+animation = "dive"
+slash_arc = false
+hit_stop_frames = 0
+shake = 0.0
+projectile = ExtResource("2")
+hit_sound = &"broth_sizzle"

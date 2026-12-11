@@ -38,10 +38,12 @@ func _run() -> void:
 	var kinds := {}
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		kinds[enemy.stats.display_name] = true
-		if not enemy.is_on_floor() and not enemy.is_in_group(&"bosses") or enemy.state_machine.current.name not in [&"Idle", &"Asleep", &"Landed"]:
+		# Uçanlar (Kuzgun ailesi) yere basmaz
+		var grounded: bool = enemy.is_on_floor() or "dive_attack" in enemy or enemy.is_in_group(&"bosses")
+		if not grounded or enemy.state_machine.current.name not in [&"Idle", &"Asleep", &"Landed"]:
 			misplaced.append(enemy.name)
 	_check("düşmanlar yerinde %s" % [misplaced], misplaced.is_empty())
-	_check("Örs Kurbağası Tamu'da", kinds.has("Örs Kurbağası"))
+	_check("Örs Kurbağası ve Kordoy Tamu'da", kinds.has("Örs Kurbağası") and kinds.has("Kordoy"))
 	_tiles = level.get_node("Tiles")
 	var start := _tiles.local_to_map(player.global_position + Vector2(0, -4))
 	var otag := Vector2i(140, 47)

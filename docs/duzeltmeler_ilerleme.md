@@ -17,7 +17,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-10 Mağaraya özgü düşmanlar
 - [ ] OD-11 Tamu'ya özgü düşmanlar ve mini bosslar
   - [x] OD-11a Örs Kurbağası (yeni çizim; ölünce kızgın demir)
-  - [ ] OD-11b Kordoy (körükten doğan kuş, zehirli bulut)
+  - [x] OD-11b Kordoy (körükten doğan kuş, zehirli bulut)
   - [ ] OD-11c Aldaçı (Erlik'in elçisi, yanında büyü susar)
   - [ ] OD-11d Yek'in kendi çizimi
   - [ ] OD-11e Mini boss Yutpa

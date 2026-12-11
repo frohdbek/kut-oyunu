@@ -500,6 +500,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Balta Kara Orman'da (OD-09):** Yeri [UYDURMA]; açıklamadaki "biri saplamış, sonra gitmiş" sırrı değişmedi.
 - **Kulaklı (OD-10):** Er-Töştük'te yerin dibinde oturan kulaklı devler (Ay-Kulak, Kan-Kulak, Çoin-Kulak): bir kulağı yerde, bir kulağı gökte, üst dudağı buzlu (Ögel M1 s. 540, 544–545). Dağ Toyonu yankıdan ve yüksek sesten hoşlanmaz (Ögel M2 s. 301). Sesle uyanması, kör Tepegöz'ün sese dönüşüyle aynı mantıkta [YORUM]; kemik tokmak ve Tepegöz'ün mağarasında bekçilik [UYDURMA].
 - **Örs Kurbağası (OD-11a):** Erlik örse vurdukça kurbağa, yılan, ayı, domuz çıkar (İnan s. 17–18; Ögel M1 s. 462). Kızgın demirden olması ve ölünce yerde yanması [YORUM].
+- **Kordoy (OD-11b):** Tanrı Erlik'in körüğünü ateşe atınca körükten Kordoy kuşu olur, bataklığı kokutan dişi kuş (Ögel M1 s. 462). Körük gibi şişkin gövde ve dalıştan sonra kalan kokuşmuş bulut [YORUM].
 - **Yüzükten seken kılıç (OD-04):** Kaynaktaki "ok batmaz, kılıç kesmez" (DK, s. 105); sekince yüzüğün parlaması [UYDURMA].
 
 ## Sonraki okumalar

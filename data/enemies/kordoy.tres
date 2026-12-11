@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kordoy"
+max_health = 55.0
+kut_reward = 80
+poise = 14.0
+move_speed = 100.0
+detection_range = 200.0
+lose_range = 360.0
+vertical_range = 260.0
+attack_cooldown = 2.2
+death_duration = 0.8
+alert_sound = &"birds_flush"
+death_sound = &"kurt_death"
+blood_color = Color(0.35, 0.45, 0.12, 1)

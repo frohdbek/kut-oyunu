@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/boiling_spill.tscn" id="spill"]
+
+[node name="StinkCloud" instance=ExtResource("spill")]
+modulate = Color(0.75, 1.25, 0.45, 0.85)
+width = 44.0
+lifetime = 4.0
+repeat_delay = 0.9

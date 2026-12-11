@@ -50,6 +50,7 @@ var _characters := {
 	kazanci = "res://tools/sprites/kazanci.gd",
 	kulakli = "res://tools/sprites/kulakli.gd",
 	ors_kurbagasi = "res://tools/sprites/ors_kurbagasi.gd",
+	kordoy = "res://tools/sprites/kordoy.gd",
 	tepegoz = "res://tools/sprites/tepegoz.gd",
 	tepegoz_kor = "res://tools/sprites/tepegoz_kor.gd",
 	yilki = "res://tools/sprites/yilki.gd",
