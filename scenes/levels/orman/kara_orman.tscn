@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="37_n0r52"]
 [ext_resource type="Resource" path="res://data/items/ardic.tres" id="38_cbo66"]
 [ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="39_n0r52"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="40_cbo66"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/orman_air.tscn" id="air"]
 [ext_resource type="Resource" path="res://data/talismans/muska.tres" id="talisman_muska"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="talisman_pickup"]
@@ -587,6 +588,9 @@ pickup_flag = "polad:ulu"
 title = "KARA POLAD"
 description = "Demirci ister.  I: Heybe"
 needs_flag = "res://scenes/levels/orman/kara_orman.tscn:ulu_arcura"
+
+[node name="PlantedAxe" parent="." unique_id=669708637 instance=ExtResource("40_cbo66")]
+position = Vector2(2208, 384)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=379085059]
 position = Vector2(144, 384)

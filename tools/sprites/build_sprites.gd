@@ -76,6 +76,7 @@ var _props := {
 	root_bridge = "res://tools/environment/root_bridge.gd",
 	tin_relic = "res://tools/environment/tin_relic.gd",
 	planted_axe = "res://tools/environment/planted_axe.gd",
+	planted_spear = "res://tools/environment/planted_spear.gd",
 	planted_comak = "res://tools/environment/planted_comak.gd",
 	fallen_yay = "res://tools/environment/fallen_yay.gd",
 	fallen_kuyak = "res://tools/environment/fallen_kuyak.gd",

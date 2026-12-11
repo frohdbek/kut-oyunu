@@ -42,9 +42,26 @@ func _test_tables() -> void:
 	var shield: Node = _level.get_node("KalkanliGolge1")
 	var archer: Node = _level.get_node("AbasiOkcu1")
 	var shield_drops: Dictionary = shield.stats.drops
-	_check("Kalkanlı Gölge mızrak ve gölge zırhı taşıyor", shield_drops.size() == 2
-			and shield_drops.get(load(SPEAR), 0.0) > 0.0 and shield_drops.get(load(GOLGE), 0.0) > 0.0)
-	_check("düşme olasılığı düşük", shield_drops.values().all(func(chance: float) -> bool: return chance <= 0.2))
+	_check("Kalkanlı Gölge gölge zırhı taşıyor, mızrak taşımıyor (OD-09)", shield_drops.size() == 1
+			and not shield_drops.has(load(SPEAR)) and shield_drops.get(load(GOLGE), 0.0) > 0.0)
+	# OD-08: silah, zırh ve takı yaklaşık %2; sarf eşyası daha sık düşebilir
+	var rare: Array[String] = []
+	for path in DirAccess.get_files_at("res://data/enemies"):
+		if not path.ends_with(".tres"):
+			continue
+		var stats: Resource = load("res://data/enemies/" + path)
+		if not "drops" in stats:
+			continue
+		for item: Resource in stats.drops:
+			var is_gear: bool = ["/weapons/", "/armors/", "/talismans/"].any(func(folder: String) -> bool: return folder in item.resource_path)
+			if is_gear and stats.drops[item] > 0.025:
+				rare.append(path)
+	_check("silah, zırh ve takı düşme olasılığı en çok %%2,5 %s" % [rare], rare.is_empty())
+	var spear_from: Array[String] = []
+	for path in DirAccess.get_files_at("res://data/enemies"):
+		if path.ends_with(".tres") and "drops" in load("res://data/enemies/" + path) and load("res://data/enemies/" + path).drops.has(load(SPEAR)):
+			spear_from.append(path)
+	_check("mızrak hiçbir düşmandan düşmüyor (OD-09) %s" % [spear_from], spear_from.is_empty())
 	_check("Abası Okçu keçe aba taşıyor", archer.stats.drops.get(load(ABASI), 0.0) > 0.0)
 
 

@@ -3,6 +3,7 @@ extends SceneTree
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_balta.gd
 
 const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const ORMAN := "res://scenes/levels/orman/kara_orman.tscn"
 const HILL := Vector2(1950.0, 288.0)
 
 var _failures := 0
@@ -43,14 +44,24 @@ func _run() -> void:
 func _test_pickup() -> void:
 	await _tap(KEY_F)
 	_check("balta bulunmadan silah değişmiyor", _player.weapon.id == "kilic" and not _level.hud.weapon_label.visible)
-	_enemy.set_physics_process(false)
-	_enemy.position.x = 2300.0
-	_player.respawn(HILL)
+	_check("Oba'da balta yok (OD-09)", not _level.has_node("PlantedAxe"))
+	# OD-09: balta Kara Orman'da, kurtların yatağının ötesinde
+	_level.free()
+	_level = load(ORMAN).instantiate()
+	root.add_child(_level)
+	await _frames(10)
+	_player = _level.player
+	call_group(&"enemies", &"set_physics_process", false)
+	var axe: Node2D = _level.get_node("PlantedAxe")
+	_player.respawn(axe.position + Vector2(-60.0, 0.0))
 	_key(KEY_D, true)
 	await _until(func() -> bool: return _player.weapon.id == "balta", 120)
 	_key(KEY_D, false)
 	await _frames(20)
-	_check("toprağa saplı balta alınıp kuşanılıyor", _player.weapon.id == "balta" and not _level.has_node("PlantedAxe"))
+	_check("Kara Orman'daki balta alınıp kuşanılıyor", _player.weapon.id == "balta" and not _level.has_node("PlantedAxe"))
+	_level.free()
+	await _open_level()
+	await _frames(20)
 	_check("çizim ve yazı baltaya dönüyor", _player.visual.sprite.sprite_frames == _player.weapon.frames
 			and _player.visual.sprite.animation == &"Idle" and _player.visual.sprite.is_playing()
 			and _level.hud.weapon_label.visible and _level.hud.weapon_label.text == "Balta")
@@ -77,7 +88,7 @@ func _test_saved() -> void:
 	await _open_level()
 	_check("balta boş ikinci yuvaya girdi", _game.weapon_slots == ["kilic", "balta"] and _game.active_slot == 1)
 	_check("balta ve kuşanılan silah kayıttan geliyor", _player.weapon.id == "balta"
-			and _player.owned_weapons().size() == 2 and not _level.has_node("PlantedAxe")
+			and _player.owned_weapons().size() == 2 and _game.has_flag("weapon:balta")
 			and _player.visual.sprite.sprite_frames == _player.weapon.frames)
 
 

@@ -95,6 +95,9 @@ func _test_death_before_rest() -> void:
 
 func _test_placement() -> void:
 	await _frames(30)
+	# OD-09: mızrak ancak mağarada bulunur
+	var spear: Node = _level.get_node_or_null("PlantedSpear")
+	_check("mızrak derin geçitte saplı", spear != null and spear.weapon.id == "mizrak")
 	var misplaced: Array[String] = []
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		if not enemy.is_on_floor() or enemy.state_machine.current.name != &"Idle":

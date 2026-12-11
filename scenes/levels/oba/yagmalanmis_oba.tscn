@@ -42,7 +42,6 @@
 [ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="44_7nn3s"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
-[ext_resource type="PackedScene" path="res://scenes/objects/planted_axe.tscn" id="axe"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="brazier"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="death"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="deep"]
@@ -384,9 +383,6 @@ position = Vector2(512, 416)
 relic_id = "ata_odasi"
 title = "ATA TILSIMI"
 description = "Atalarının nefesi. Kutun bedeninden daha uzun ayrı kalır."
-
-[node name="PlantedAxe" parent="." unique_id=366998019 instance=ExtResource("axe")]
-position = Vector2(2016, 288)
 
 [node name="Balbal13" parent="." unique_id=247095228 instance=ExtResource("8_xoo4k")]
 position = Vector2(288, 416)

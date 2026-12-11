@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" path="res://scenes/npcs/tarkan/tarkan.tscn" id="38_ntyd0"]
 [ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="39_77g02"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_comak.tscn" id="40_77g02"]
+[ext_resource type="PackedScene" path="res://scenes/objects/planted_spear.tscn" id="41_yrnyl"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fallen_kuyak.tscn" id="fallen_kuyak"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/kazanci.tscn" id="kazanci"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/tepegoz_arena.tscn" id="tepegoz_arena"]
@@ -376,6 +377,9 @@ description = "Demirci ister.  I: Heybe"
 
 [node name="PlantedComak" parent="." unique_id=927106771 instance=ExtResource("40_77g02")]
 position = Vector2(500, 384)
+
+[node name="PlantedSpear" parent="." unique_id=185691293 instance=ExtResource("41_yrnyl")]
+position = Vector2(1440, 864)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(144, 384)

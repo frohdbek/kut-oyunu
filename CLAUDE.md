@@ -39,7 +39,7 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | "Seni çağıran düşman değil, ataların" | Oba giriş ağacı, Asena | Var |
 | Kaçan delirir, dönen kam olur | Oba bozkırı, Boz At'ın düğümünün yanında yankı | Var |
 | Ata tılsımı: kam soyunun kutu | Eşya açıklaması | Var |
-| Kara Gölgeler: hanın zaferlerinin balbal ruhları | Gölge zırhı, mızrak açıklamaları | Var |
+| Kara Gölgeler: hanın zaferlerinin balbal ruhları | Gölge zırhı açıklaması | Var |
 | Umay'ın eli çekildi | Orman ağzı ağacı, Asena | Var |
 | Ülgen ayın yarasını saramıyor | Orman içi ağacı, Asena | Var |
 | Bir çobanın suçu dev doğurdu, bir hanın suçu ne doğurur? | Mağara ağacı, Asena | Var |
@@ -132,7 +132,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler simgelidir: Silahlar, Zırhlar, Takılar, Eşyalar; Q / E, LB / RB ya da A / D ile geçilir. Solda eşya satırları (simge, ad, yuva ya da sayı), kuşanılanın yanında altın toka rozeti; sağda büyük simge, durum (Elde, Giyili, Takılı), satır satır sayılar ve keçe kutuda açıklama. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`), takılar `TalismanData`. Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
 - **Zırh** (`data/armors/`, `ArmorData`): Tek yuva, tam takım; `Player.armors` listesinin ilki (kürk yakalı kaftan, savunması 0) baştan giyilidir. `defense` gelen hasardan oran düşer. `weight` (hafif, orta, ağır) takla hızını ve stamina bedelini değiştirir; çarpanlar `PlayerStats` "Zırh" grubunda. Zırh alp'in çizimini de değiştirir: `ArmorData.frames` silah kimliğine göre sayfa verir (yoksa silahın kendi çizimi). Yeni zırh: `alp.gd` içindeki `armor` dalına çizim ekle, her silah için `alp_<silah>_<zırh>.gd` sayfası üret. Dünyaya `ArmorPickup` ile konur; bulunan ve giyilen zırh kayda geçer. Zırh yalnızca dururken değişir
   - Zırhlar: kürk yakalı kaftan (hafif, başlangıç), keçe aba (hafif, `projectile_defense` ile oka karşı ayrıca korur; Abası Okçu'dan düşer), gölge zırhı (orta, `rip_cost_scale` ile kut koparma ucuzlar; Kalkanlı Gölge'den düşer), demir kuyak (ağır, mağaranın kemik odasında)
-- **Ganimet:** `EnemyStats.drops` eşya → düşme olasılığı. Ölen düşman sahip olunmayan eşyayı zar tutarsa düşürür (`ItemDrop`, `scenes/objects/item_drop.tscn`): yere düşüp parıldar, E ile alınır, heybeye girer (`ItemData.grant`). Silah boş yuva varsa oraya girer, eldeki değişmez. Düşen eşya dinlenince kaybolur; düşman yeniden doğduğu için yine avlanabilir. Olasılıklar düşük tutulur (yaklaşık 1/10)
+- **Ganimet:** `EnemyStats.drops` eşya → düşme olasılığı. Ölen düşman sahip olunmayan eşyayı zar tutarsa düşürür (`ItemDrop`, `scenes/objects/item_drop.tscn`): yere düşüp parıldar, E ile alınır, heybeye girer (`ItemData.grant`). Silah boş yuva varsa oraya girer, eldeki değişmez. Düşen eşya dinlenince kaybolur; düşman yeniden doğduğu için yine avlanabilir. Silah, zırh ve takı yaklaşık %2, sarf eşyası yaklaşık 1/10 düşer (`test_ganimet` silah, zırh ve takının %2,5'i aşmadığını denetler)
 - **Sarf eşyaları** (`ConsumableData`, `data/items/`): Heybe'nin Eşyalar sekmesinde sayısıyla durur, Enter ile ve yalnızca dururken kullanılır; dinlenince dolmaz. Sayılar `GameManager.goods` ile kayda geçer, `max_carry` dolunca düşman düşürmez (`ItemData.can_drop`). Etkiler sayıdır: `heal`, `heal_over`/`heal_time`, `tin`, `stamina_boost`, `power_boost`/`boost_time`; süreliler `Boons` (oyuncunun çocuğu) ile yürür, dinlenince biter. Yerdeki tane `GoodsPickup` (`pickup_flag`, `amount`). Keçe külü (Oba çadırları), dağ çiçeği merhemi (dağ eteği), kurut (Abası Okçu), kak et (Kara Kurt), ardıç tütsüsü (Arçura)
 - **Adak** (`Offering`, `scenes/objects/offering.tscn`): E ile taş koy, ok bırak, saçı saç (bir yudum kımız) ya da bez bağla; bir kez yapılır (`adak:<id>`), karşılığı Kut, Tin, eşya ya da `bound.open()`
 - **Takılar** (`data/talismans/`, `TalismanData`): İki takı yuvası (`GameManager.talisman_slots`). Heybe'nin Takılar sekmesinden Enter ile takılır ve çıkarılır, yalnızca dururken. Bulunan takı boş yuva varsa kendiliğinden takılır; yerdeki takı `TalismanPickup`. Etkiler sayıdır: `weapon_defense` (bloklanabilen ve fırlatılan vuruşa), `empty_body_defense`, `critical_bonus`, `kill_tin`, `seals_spirit`, `tether_bonus`, `knot_hold_bonus`, `spirit_drain_cut`, `spirit_foe_defense` (`AttackData.is_spirit` vuruşlara). Yeni takı: `Player.talismans` listesine ekle, simgesini çiz
@@ -152,8 +152,8 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 | Silah | Özellik |
 |---|---|
 | Kılıç | Dengeli hız ve hasar |
-| Balta | Yavaş, yüksek hasar, düşmanı sersemletir; ilk hafif ve takla vuruşu dışında kalkanı yarar, havadan dalarak iner. Bölge 1'de kazıklı tepede bulunur |
-| Mızrak | Uzun menzil, hızlı dürtme, kılıçtan az hasar; üçüncü dürtüş yere serer. Kalkanlı Gölge'den düşer |
+| Balta | Kılıçtan yavaş ve az hasarlı, ama düşmanı sersemletir; ilk hafif ve takla vuruşu dışında kalkanı yarar, havadan dalarak iner. Kara Orman'da, kurtların yatağının ötesinde bir kütüğe saplı |
+| Mızrak | Uzun menzil, hızlı dürtme, kılıçtan az hasar; üçüncü dürtüş yere serer. Tepegöz'ün Mağarası'nın derin geçidinde, bir alpın kemiklerine saplı; hiçbir düşmandan düşmez |
 | Çomak | Kısa, hızlı, kesmez ezer: her vuruş duruşu çok kırar, ağır vuruş kalkanı yarar. Mağara ağılında çobanın mezarına saplı |
 | Yay | Uzaktan ok (`AttackData.projectile` → `Player.release_arrow`, `player_arrow.tscn`); sadakta `PlayerStats.arrow_capacity` ok, ağaçta dolar, bitince atış boşa gider. Attan da atılır, şarjlı ağır atış güçlüdür; bitirici yayın ucuyla dürtüş. Ak Yazı'nın sırt altı kurganında |
 
@@ -177,7 +177,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 
 ### Bölge 1 planı: Yağmalanmış Oba
 Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
-1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kesik kutlu kayın → kazıklı tepe (Kalkanlı Gölge, ardında toprağa saplı **balta**) → bozkır (kurt sürüsü, kutsuz **Boz At** ve kazığı) → bozkır ağacı → sağ kuyunun üstünden (ortasında tahta basamak) Kurgan Yazısı'na
+1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kesik kutlu kayın → kazıklı tepe (Kalkanlı Gölge) → bozkır (kurt sürüsü, kutsuz **Boz At** ve kazığı) → bozkır ağacı → sağ kuyunun üstünden (ortasında tahta basamak) Kurgan Yazısı'na
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
@@ -510,7 +510,7 @@ res://
 - [x] Silah düşürme, Heybe ve zırh
   - [x] Heybe ve iki silah yuvası
   - [x] Zırh (tek yuva, görünür; savunma ve ağırlık): kaftan ve demir kuyak
-  - [x] Düşmandan düşen eşyalar: mızrak, keçe aba, gölge zırhı
+  - [x] Düşmandan düşen eşyalar: keçe aba, gölge zırhı
 - [x] Takılar: Peri Yüzüğü, kutas, muska
 - [x] At: Boz At, ata binilen yer, atlı vuruş
 - [ ] Dünya genişlemesi (Bölge 4 ve 5)
