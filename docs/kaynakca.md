@@ -509,8 +509,6 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Devrik kayın (OD-21):** Ormanın yolu kesmesi, orman iyesinin geçidi kapaması [YORUM]; kayın Türk-Altay inancında kutlu ağaçtır (bkz. kesik kutlu kayın).
 - **Atı ıslıkla çağırma (OD-17):** Eldeki kitaplarda bir çağırma biçimi bulunamadı [YORUM].
 - **Yüzükten seken kılıç (OD-04):** Kaynaktaki "ok batmaz, kılıç kesmez" (DK, s. 105); sekince yüzüğün parlaması [UYDURMA].
-- **Atı ıslıkla çağırma (OD-17):** Eldeki kitaplarda atı çağırma biçimi bulunamadı; ıslık [YORUM].
-- **Devrik kayın (OD-21):** Ormanın Yazı'ya giden yolu kesmesi, orman iyesinin geçidi kapaması [YORUM]; kayın kutlu ağaçtır (bkz. kesik kutlu kayın).
 
 ## Sonraki okumalar
 
