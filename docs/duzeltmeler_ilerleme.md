@@ -25,7 +25,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
   - [x] OD-11g Erlik Han'ın kendi çizimi
 
 ## C. Bosslar
-- [ ] OD-12 Albastı'nın gölge klonları yalnızca ruhla yok edilir
+- [x] OD-12 Albastı'nın gölge klonları yalnızca ruhla yok edilir
 - [ ] OD-13 Boss giriş sahneleri
 - [ ] OD-14 Yelbegen faz 2
 - [ ] OD-15 Aşçıbaşı'na yeni saldırılar
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-12 Albastı'nın hayaletleri:** "Hayalet" Albastı'nın faz 2'de çağırdığı gölge klonları olarak yorumlandı (Oba'daki Üzüt zaten yalnızca ruhla ve büyüyle dağılıyordu; klonlar kılıçla tek vuruşta ölüyordu, istenen fark buydu). Klonlar artık Üzüt kuralını izliyor: kılıç ve ok içinden geçer (klon saydamlaşıp dalgalanır, ruh sesi çıkar), yalnızca ruh kutunu koparınca ya da büyü değince dağılır. Bedendeyken yarı saydam, ruh çıkınca tam görünür. Klonlar ruhun bulabilmesi için `enemies` grubuna girdi; bölüm sıfırlanınca yeniden doğmaz, söner.
 - **OD-11g Erlik'in çizimi:** Kara Gölge'nin iskeleti ve hamleleri korundu (saldırı verisi değişmesin), çizim iki kat yerel boyda yapıldı: demir taç, boynuz, kara bıyık ve sakal, kızıl astarlı kara kaftan. Eski sahnede `Visual.scale = 2` yön değişince `scale.x` ±1'e döndüğü için Erlik yarı eninde görünüyordu; bu da düzeldi. Kara Kız hâlâ Ocak İyesi'nin çizimini koyu boyayla kullanıyor (Bayterek düşmanı, OD-11'in kapsamı Tamu): Ertelenenler'de.
 - **OD-11f Temir Kan:** Erlik'in borcuna benzemesin diye kalıcı bir zırh kuralı seçildi: üç demir pul kılıcın yalnızca %35'ini geçirir, ruh her koparışta bir pul düşürür (geri gelmez). Üç saldırıda bir örs çekicini yere indirir, iki yanına Örs Kurbağası'nın kızgın demirini saçar. Orta katın doğu ucuna, kıl köprünün ötesindeki demirhaneye kondu; Yek2 alt salona taşındı.
 - **OD-11e Yutpa:** Yutulan beden kıpırdayamaz; yalnızca ruh çıkabilir (`Player.swallowed_by`, girişleri keser). Ruh içeriden kutunu koparınca canavar bedeni tükürür ve uzun sersemler. Peri Yüzüğü takılıysa ya da Tin yoksa beş saniye sonra kendiliğinden tükürür, beden bu arada erir: yüzüğü takan oyuncu için de kaçış var ama pahalı. Ödülü yalnızca Kut (900); kara polad sayısı CLAUDE.md'de beş yerde sabit olduğu için eklenmedi.

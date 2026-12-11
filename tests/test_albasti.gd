@@ -190,9 +190,15 @@ func _test_clone() -> void:
 	_player.facing = 1
 	await _frames(5)
 	clones[1].set_physics_process(true)
+	clones[1].set_physics_process(false)
 	await _tap(KEY_J)
 	await _frames(15)
-	_check("klon tek vuruşta ölüyor", not is_instance_valid(clones[1]) or clones[1].is_dead())
+	_check("kılıç klonun içinden geçiyor (OD-12)", is_instance_valid(clones[1]) and not clones[1].is_dead())
+	_check("klon bedendeyken yarı saydam", is_instance_valid(clones[1]) and clones[1].visual.modulate.a < 0.9)
+	if is_instance_valid(clones[1]):
+		clones[1].rip_kut(1.0)
+		await _frames(2)
+	_check("ruh kutunu koparınca klon dağılıyor", not is_instance_valid(clones[1]) or clones[1].is_dead())
 
 
 func _test_player_death() -> void:

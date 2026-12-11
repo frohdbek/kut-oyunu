@@ -295,7 +295,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Faz 2 (%50 can):** Arenayı karanlığa gömer, sadece ışık alanlarında görünür; gölge klonları çağırır
 - Karanlıkta gizliyken bile saldırı hazırlığında gözleri parlar; yere çakılacağı nokta kırmızı işaretlenir
 - Pençeler parry edilebilir, yere çakılma edilemez (takla veya blok)
-- Klonlar tek vuruşta ölür, bir kez saldırıp dağılır
+- Klonlar (`golge_klon.gd`) hayalettir: kılıç ve ok içinden geçer (klon dalgalanır), yalnızca ruh kutunu koparınca ya da büyüyle dağılır; bedendeyken yarı saydamdır. Bir kez saldırıp dağılırlar
 - Boss can barı ekranın altında, adıyla birlikte
 - Savaş başlayınca arena kapısı kapanır; yenilen boss kayda geçer ve geri gelmez
 

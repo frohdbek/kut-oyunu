@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
-[ext_resource type="Script" path="res://scenes/enemies/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/bosses/albasti/golge_klon.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/golge_klon.tres" id="stats"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/golge_klon_frames.tres" id="frames"]
