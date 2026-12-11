@@ -255,7 +255,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 | **Abası Okçu** (boynuzlu kukuleta, tek göz) | Uzaktan ok atar, yaklaşınca geri kaçar |
 | **Kalkanlı Gölge** (yüz maskeli miğfer, mızrak) | Önden saldırıya bağışık, arkadan vurulmalı veya parry |
 
-**Bölgelere dağılım:** Kara Gölgeler hanın zaferlerinin balbal ruhlarıdır, kurgan ve oba çevresinde kalır; ormanda yerlerini Arçura alır. Mağaranın içinde gölgeler azalır, yerlerine Kazancı gelir.
+**Bölgelere dağılım:** Kara Gölgeler hanın zaferlerinin balbal ruhlarıdır, kurgan ve oba çevresinde kalır; ormanda yerlerini Arçura alır. Mağaranın içinde Kara Gölge kalmadı, yalnızca iki Kalkanlı Gölge var; yerlerini Kazancı ve Kulaklı aldı.
 
 **Bölge 2'de ayrıca:** **Arçura** (orman ruhu): kütük kılığında bekler, yaklaşınca doğrulur (`Rise` durumu), yavaş ama uzun kollu ve ağır vurur. Gerçek kütüklerin arasına konur.
 
