@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_gd1ii"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/yazi_gece.wav" id="2_jghn2"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_stwyq"]
 [ext_resource type="PackedScene" path="res://scenes/levels/yazi/yazi_gece_background.tscn" id="4_s2hbc"]
@@ -49,6 +50,7 @@
 script = ExtResource("1_gd1ii")
 display_name = "KURGAN YAZISI"
 ambience = ExtResource("2_jghn2")
+music = ExtResource("steppe_music")
 deep_ambience = ExtResource("3_stwyq")
 deep_y = 400.0
 sky_top = 0

@@ -392,6 +392,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Saldırı sesleri** `AttackData` içinde (`windup_sound`, `swing_sound`, `hit_sound`), fark etme ve ölüm sesleri `EnemyStats` içinde. Blok ve parry sesini `GameFeel.play_hit` çalar
 - **Vuruş sesleri** katmanlıdır. Kritik, öldürme ve boss ölümü sesi `ImpactData.stinger_sound` ile üstüne biner; ağır darbede `AudioManager.duck()` müziği kısar, ayardaki gürlüğe dokunmaz
 - **Ortam:** Bölümün `ambience`, `deep_ambience`, `deep_y` değerleri; yeraltında dünya sesleri yankılanır ve adımlar taşa döner
+- **Bozkır müziği:** `Level.music` bölgede yüzeyde çalan sakin müziktir (`bozkir`, kopuz ve dem); bozkır geçitlerinde var, savaş bölgelerinde yok
 - **Boss müziği:** `BossArena.music` savaşla başlar, ölünce veya zaferde susar. `rage_music` aynı uzunlukta ikinci katmandır, boss `arena.set_rage(true)` ile açar (Albastı, Yelbegen ve Tepegöz faz 2)
 - **Kanallar:** Music, Sound (altında Ambience ve World). Dördünün gürlüğü de Ayarlar'ın Ses sekmesinden ayarlanır, `user://settings.cfg` içinde durur
 - **Menü sesleri:** `ui_move` (gezinme), `ui_select` (onay, her düğmede kendiliğinden), `ui_back` (geri, kapatma), `ui_tab` (sekme), `ui_open` (panel açılışı), `intro_drum` (açılışın her karesi)

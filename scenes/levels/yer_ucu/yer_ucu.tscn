@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_874ew"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/yazi_sabah.wav" id="2_nhvc8"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_c73ae"]
 [ext_resource type="PackedScene" path="res://scenes/levels/yer_ucu/yer_ucu_background.tscn" id="3_y7tcp"]
@@ -28,6 +29,7 @@
 script = ExtResource("1_874ew")
 display_name = "YER UCU"
 ambience = ExtResource("2_nhvc8")
+music = ExtResource("steppe_music")
 deep_ambience = ExtResource("3_c73ae")
 deep_y = 384.0
 ambient = Color(0.62, 0.52, 0.52, 1)

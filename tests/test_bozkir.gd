@@ -40,6 +40,7 @@ func _run() -> void:
 	_save.load_game()
 	_test_exits()
 	await _test_orman_gate()
+	await _test_music()
 	await _test_mounted_arrival()
 	await _test_posts()
 	await _test_awake_enemy()
@@ -321,6 +322,21 @@ func _test_tepegoz_exit() -> void:
 	var tiles: TileMapLayer = cave.get_node("Tiles")
 	_check("yatağın doğusunda tünel açık", tiles.get_cell_source_id(Vector2i(153, 70)) == -1)
 	cave.free()
+
+
+## OD-19: bozkır geçitlerinde sakin kopuz müziği çalar, savaş bölgeleri sessizdir.
+func _test_music() -> void:
+	var audio: Node = root.get_node("AudioManager")
+	for path: String in [KURGAN, AK]:
+		await _open(path)
+		_check("%s: bozkır müziği çalıyor" % path.get_file(), audio.music != null
+				and audio.music.resource_path.ends_with("music/bozkir.wav"))
+		_close()
+		await _frames(2)
+	await _open("res://scenes/levels/oba/yagmalanmis_oba.tscn")
+	_check("Oba'da müzik yok", audio.music == null)
+	_close()
+	await _frames(2)
 
 
 func _open(path: String) -> void:

@@ -15,6 +15,7 @@ const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığ
 
 @export_group("Ses")
 @export var ambience: AudioStream
+@export var music: AudioStream ## Bölgede yüzeyde çalan sakin müzik (bozkır geçitleri); boşsa bölge sessizdir
 @export var deep_ambience: AudioStream ## Yeraltındaki ortam sesi; boşsa bölümde yeraltı yoktur
 @export var deep_y := 0.0 ## Oyuncu bundan aşağıdaysa yeraltındadır, px
 @export var deep_margin := 24.0 ## Sınırda zıplarken ses gidip gelmesin diye pay, px
@@ -85,7 +86,7 @@ func _ready() -> void:
 		tree.asena.spoke.connect(hud.show_subtitle)
 	restart()
 	_arrive()
-	AudioManager.stop_music()
+	AudioManager.play_music(music)
 	_set_deep(_is_below(0.0))
 	if not display_name.is_empty():
 		hud.show_title(display_name)
@@ -221,6 +222,8 @@ func _set_deep(deep: bool) -> void:
 	get_tree().call_group(&"foregrounds", &"show_depth", deep)
 	get_tree().call_group(&"landmarks", &"show_depth", deep)
 	AudioManager.play_ambience(deep_ambience if deep else ambience)
+	if music != null:
+		AudioManager.play_music(null if deep else music)
 	AudioManager.set_echo(deep)
 	player.step_sound = &"step_stone" if deep else &"step_earth"
 
@@ -301,6 +304,7 @@ func _on_player_died() -> void:
 		ScreenFade.change_scene(GameManager.current_level())
 		return
 	restart()
+	AudioManager.play_music(music)
 	death_screen.finish()
 
 

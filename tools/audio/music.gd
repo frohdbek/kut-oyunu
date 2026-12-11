@@ -2,7 +2,7 @@ extends RefCounted
 ## Müzikler: kopuz, kam davulu, hömey. Hepsi re üstüne beş sesli bozkır dizisi (re fa sol la do).
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0, tepegoz = -12.0, tepegoz_ofke = -15.0}
+const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0, tepegoz = -12.0, tepegoz_ofke = -15.0, bozkir = -16.0}
 
 const LOW_D := 73.42
 const BAR := 16 ## Bir ölçüdeki adım (on altılık) sayısı
@@ -28,6 +28,13 @@ const CAVE_C := ["d...............", "........f.......", "d...............", "..
 const MENU := [
 	"d.....f...g.....", "a.....g...f.d...", "D.....c...a.....", "g...f.....d.....",
 	"d.....f...a.....", "c.....a...g.f...", "g.....f...d.....", "f.........d.....",
+]
+
+## Bozkır: ağır, açık kopuz ezgisi; iki telli kopuzun alt teli hep ses verir (dem).
+const STEPPE := [
+	"d...f...g...a...", "a.......g.f.d...", "d...f...a...c...", "a...g.......d...",
+	"D.......c...a...", "g...a...g.f.....", "f...g...a.g.f...", "d...............",
+	"a...c...D...c...", "a...g...f...g...", "a.......g.f.d...", "f...d...........",
 ]
 
 
@@ -193,6 +200,38 @@ func ana_menu() -> Synth:
 		s.voice(phrase * length, length, [LOW_D], [[[300.0, 360.0, 300.0], 4.0, 0.7], [melody, 22.0, 0.9]],
 				0.22, 2.0, 2.0, 0.004, 0.04)
 	s.reverb(0.5, 2.4)
+	return s
+
+
+
+## Bozkır geçitleri: sakin kopuz, dem teli, uzak ve seyrek hömey; davul yok denecek kadar az.
+func bozkir() -> Synth:
+	var step := 0.34
+	var s := Synth.new(STEPPE.size() * BAR * step, true, 31)
+	for bar in STEPPE.size():
+		var start := bar * BAR * step
+		for i in BAR:
+			var letter: String = STEPPE[bar][i]
+			if letter != ".":
+				var at := start + i * step + s.rng.randf() * 0.025
+				var pitch := LOW_D * 2.0 * pow(2.0, SCALE[letter] / 12.0)
+				s.pluck(at, pitch, 0.55, 2.6, 0.38, 0.997)
+				# Kopuzcunun tırnağı: notadan hemen önce hafif bir süsleme
+				if i % 8 == 0 and s.rng.randf() < 0.4:
+					s.pluck(at - 0.07, pitch * pow(2.0, 2.0 / 12.0), 0.22, 0.4, 0.3, 0.99)
+		# Dem: alt tel ve beşlisi ölçünün başında ve ortasında
+		s.pluck(start, LOW_D, 0.42, 4.0, 0.3, 0.998)
+		s.pluck(start + 8 * step, LOW_D * 1.5, 0.26, 3.0, 0.3, 0.998)
+		if bar % 4 == 0:
+			s.drum(start, 0.12, 46.0, 0.6)
+	# Uzaktan gelen hömey, yalnızca ikinci yarıda
+	var half := STEPPE.size() / 2 * BAR * step
+	var melody: Array[float] = []
+	for harmonic: int in [8, 9, 10, 9, 8, 6, 8]:
+		melody.append(harmonic * LOW_D)
+	s.voice(half, half, [LOW_D], [[[300.0, 340.0, 300.0], 4.0, 0.6], [melody, 24.0, 0.7]],
+			0.12, 3.0, 3.0, 0.004, 0.04)
+	s.reverb(0.55, 2.8)
 	return s
 
 
