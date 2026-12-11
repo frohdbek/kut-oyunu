@@ -11,6 +11,9 @@ extends StaticBody2D
 @export var lever_text := "Bir kolla kalkıyor olmalı"
 @export var topple := 0.0 ## Derece; 0 değilse kapı kalkmaz, bu yöne devrilip kenardan düşer (devrik ağaç gibi engeller)
 @export var open_sound := &"gate"
+@export_multiline var locked_lines: PackedStringArray ## Kapalı yandan E ile bakınca sırayla altyazıda beliren sözler
+
+var _next_line := 0
 
 var is_open := false
 
@@ -32,7 +35,13 @@ func _process(_delta: float) -> void:
 
 
 func _on_interacted() -> void:
-	if is_open or not _is_on_opening_side():
+	if is_open:
+		return
+	if not _is_on_opening_side():
+		if not locked_lines.is_empty() and owner is Level:
+			owner.hud.show_subtitle(locked_lines[_next_line])
+			_next_line = (_next_line + 1) % locked_lines.size()
+			AudioManager.play(&"ui_move")
 		return
 	open()
 

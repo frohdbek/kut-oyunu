@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/shortcut_gate.tscn" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kurgan_kapi_lit.tres" id="image"]
+
+[node name="KurganKapi" instance=ExtResource("gate")]
+open_text = "E: Kapı taşını sür"
+locked_text = "E: Kapı taşına bak"
+locked_lines = PackedStringArray("Kurganın kapı taşı. İçeriden sürgülenmiş: ölü dışarı çıkmasın diye.", "Taşa bir kurt tamgası kazınmış; yarısını biri kazıyıp silmiş.", "Taşın ardından toprak kokusu ve ince bir soğuk sızıyor.")
+
+[node name="Sprite" parent="Visual" index="0"]
+texture = ExtResource("image")
+offset = Vector2(-16, -71)
+
+[node name="Prompt" parent="Interactable" index="1"]
+offset_left = -100.0
+offset_right = 100.0

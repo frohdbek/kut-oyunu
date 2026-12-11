@@ -37,7 +37,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-19 Bozkır müziği
 - [x] OD-20 Kurgan Yazısı: yılkı azalsın, arka planda koşan sürü
 - [x] OD-21 Kurgan Yazısı'nın doğu kapısı anlamlı engel olsun
-- [ ] OD-22 Kurgan Yazısı'nın ortasındaki aşağı kapı
+- [x] OD-22 Kurgan Yazısı'nın ortasındaki aşağı kapı
 - [ ] OD-23 Kurgan Yazısı'nın ortasındaki kaya
 
 ## E. Bölgeler ve çevre
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-22 Ortadaki alt kapı:** Gizli kurganın mezar odasından yüzeye çıkan dromosun kapısı; içeriden açılan kısayol olarak kaldı. Tahta kapı yerine **kurgan kapı taşı** (taş söve, kurt tamgası yarısı kazınmış) kondu. Dışarıdan E ile üç kısa söz okunur (`ShortcutGate.locked_lines`). Kayıt bayrağı aynı. Kapı taşının ölüyü içeride tutması [YORUM].
 - **OD-21 Kurgan Yazısı'nın doğu kapısı:** Kapı aslında Kara Orman'ın batı kayasında (`YaziGate`), Yazı'dan gelince ilk görülen yer. Düz tahta kapı yerine **devrik kayın** kondu: kökünden sökülmüş ak kabuklu bir ağaç, kök tabağı Yazı'ya dönük bir duvar gibi dikili, kırık gövdesi ormana yatar. Yazı tarafından "Kökü dikili; ormandan itilir" der; ormandan E ile itilince kayın devrilip kayanın kenarından düşer. Kayıt bayrağı aynı (`yazi_kapisi`): eski kayıtta açılmış kapı açık kalır. `ShortcutGate` genelleşti: `topple` açısı verilirse kalkmak yerine devrilir, `open_sound` ile kendi sesi. Ormanın Yazı'ya kapanışı, orman iyesinin yol kesmesi [YORUM].
 - **OD-20 Kurgan Yazısı'nın atları:** Çevredeki yılkı 13'ten 7'ye indi (Herd1 3, Herd2 4). Arka plana `DistantHerd` kondu: yakın paralaks katmanının çocuğu, sırtın çizgisini katmanın resminden okur, dokuz yılkı 22 sn dörtnala geçer, 33 sn görünmez; oynanışa dokunmaz, Düşük efektte çizilmez. Yakın tepeler oyun zemininin arkasında kalıyordu, sürü görünsün diye katman 50 px yukarı alındı; böylece sırttaki balbal ve ağaç silüetleri de göründü.
 - **OD-19 Bozkır müziği:** `bozkir` (65 sn, döngü): iki telli kopuzun ağır ezgisi, alt tel ve beşlisiyle dem, ikinci yarıda uzaktan hömey, dört ölçüde bir çok hafif davul. `Level.music` yeni alan; Kurgan Yazısı, Ak Yazı ve Yer Ucu'nda çalar, savaş bölgeleri sessiz kalır. Ortam sesi müziğin altında sürer. Yeraltına inilen yerde müzik susar.

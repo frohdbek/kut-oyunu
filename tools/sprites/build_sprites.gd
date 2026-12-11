@@ -103,6 +103,7 @@ var _props := {
 	keregu = "res://tools/environment/keregu.gd",
 	root_gate = "res://tools/environment/root_gate.gd",
 	devrik_kayin = "res://tools/environment/devrik_kayin.gd",
+	kurgan_kapi = "res://tools/environment/kurgan_kapi.gd",
 }
 
 
