@@ -43,7 +43,7 @@ func _run() -> void:
 		if not grounded or enemy.state_machine.current.name not in [&"Idle", &"Asleep", &"Landed"]:
 			misplaced.append(enemy.name)
 	_check("düşmanlar yerinde %s" % [misplaced], misplaced.is_empty())
-	_check("Örs Kurbağası ve Kordoy Tamu'da", kinds.has("Örs Kurbağası") and kinds.has("Kordoy"))
+	_check("Örs Kurbağası, Kordoy ve Aldaçı Tamu'da", kinds.has("Örs Kurbağası") and kinds.has("Kordoy") and kinds.has("Aldaçı"))
 	_tiles = level.get_node("Tiles")
 	var start := _tiles.local_to_map(player.global_position + Vector2(0, -4))
 	var otag := Vector2i(140, 47)

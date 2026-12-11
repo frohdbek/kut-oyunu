@@ -9,6 +9,7 @@ signal talismans_changed
 signal spells_changed
 signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 signal spell_refused(spell: SpellData) ## Tin yetmiyor
+signal spell_silenced(by: Node) ## Yakındaki biri (Aldaçı) büyüyü susturuyor
 signal arrows_changed(count: int)
 signal blinded(duration: float) ## Kuzgun gözünü oydu: ekran kenarı kararır
 
@@ -280,6 +281,10 @@ func try_cast() -> bool:
 	if tin.current < spell_cost(chosen):
 		spell_refused.emit(chosen)
 		return false
+	for silencer: Node in get_tree().get_nodes_in_group(&"spell_silencers"):
+		if silencer.silences(global_position):
+			spell_silenced.emit(silencer)
+			return false
 	return true
 
 

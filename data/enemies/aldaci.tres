@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/aldaci_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/aldaci_2.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Aldaçı"
+max_health = 110.0
+kut_reward = 120
+poise = 35.0
+blood_color = Color(0.3, 0.1, 0.25, 1)
+move_speed = 40.0
+turn_delay = 0.4
+detection_range = 170.0
+lose_range = 280.0
+attack_range = 46.0
+attack_cooldown = 1.2
+cooldown_variance = 0.5
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+alert_sound = &"golge_alert"
+death_sound = &"golge_death"
+hurt_duration = 0.3

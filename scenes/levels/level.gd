@@ -76,6 +76,7 @@ func _ready() -> void:
 	player.died.connect(_on_player_died)
 	player.spirit_refused.connect(_on_spirit_refused)
 	player.spell_refused.connect(_on_spell_refused)
+	player.spell_silenced.connect(_on_spell_silenced)
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.died.connect(_on_enemy_died)
 	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):
@@ -320,6 +321,11 @@ func _is_lying(item: ItemData) -> bool:
 
 func _on_spell_refused(spell: SpellData) -> void:
 	hud.show_subtitle("%s için Tin yetmiyor." % spell.display_name)
+	AudioManager.play(&"ui_move")
+
+
+func _on_spell_silenced(by: Node) -> void:
+	hud.show_subtitle("%s yakında: davul kirlendi, büyü susuyor." % by.stats.display_name)
 	AudioManager.play(&"ui_move")
 
 
