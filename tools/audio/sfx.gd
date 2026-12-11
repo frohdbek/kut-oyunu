@@ -13,7 +13,9 @@ const PEAKS := {
 	critical = -6.0, kill = -8.0, boss_kill = -3.0, heartbeat = -19.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block_1 = -7.0, block_2 = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
 	step_stone_1 = -21.0, step_stone_2 = -21.0, step_stone_3 = -21.0,
-	hoof_1 = -17.0, hoof_2 = -17.0,
+	hoof_1 = -17.0, hoof_2 = -17.0, hoof_stone_1 = -18.0, hoof_stone_2 = -18.0,
+	hoof_walk_1 = -21.0, hoof_walk_2 = -21.0, hoof_walk_stone_1 = -21.0, hoof_walk_stone_2 = -21.0,
+	horse_whistle = -10.0, horse_neigh = -9.0, horse_snort = -14.0, horse_breath = -20.0,
 	jump = -19.0, land = -14.0, roll = -15.0, drink = -13.0, hurt = -9.0, charge = -16.0, player_death = -5.0,
 	golge_alert = -12.0, golge_windup = -17.0, golge_death = -10.0,
 	okcu_alert = -13.0,
@@ -311,6 +313,46 @@ func step_stone_2() -> Synth: return _step(5, 1800.0, 0.024)
 func step_stone_3() -> Synth: return _step(6, 2400.0, 0.018)
 func hoof_1() -> Synth: return _hoof(7, 640.0)
 func hoof_2() -> Synth: return _hoof(8, 560.0)
+func hoof_stone_1() -> Synth: return _hoof_stone(9, 1700.0)
+func hoof_stone_2() -> Synth: return _hoof_stone(10, 1500.0)
+func hoof_walk_1() -> Synth: return _hoof_walk(11, 600.0, false)
+func hoof_walk_2() -> Synth: return _hoof_walk(12, 520.0, false)
+func hoof_walk_stone_1() -> Synth: return _hoof_walk(13, 1600.0, true)
+func hoof_walk_stone_2() -> Synth: return _hoof_walk(14, 1400.0, true)
+
+
+## Atı çağıran ıslık: iki parmakla, yükselip inen iki uzun nota [YORUM].
+func horse_whistle() -> Synth:
+	var s := Synth.new(0.9, false, 91)
+	s.tone(0.0, 0.3, 1750.0, 2350.0, 0.7, 0.02, 0.25)
+	s.tone(0.34, 0.5, 2350.0, 1550.0, 0.8, 0.015, 0.35)
+	s.noise(0.0, 0.84, 2400.0, 1800.0, 6.0, 0.12, 0.02, 0.4)
+	return s
+
+
+## Kişneme: tiz başlayıp titreyerek inen, burnu sert bir ses.
+func horse_neigh() -> Synth:
+	var s := Synth.new(1.4, false, 92)
+	s.voice(0.0, 1.25, [520.0, 760.0, 820.0, 700.0, 760.0, 600.0, 640.0, 420.0, 300.0],
+			[[[900.0, 1300.0, 1000.0, 700.0], 4.0, 1.0], [[2600.0, 2200.0], 6.0, 0.4]], 0.9, 0.05, 0.4, 0.22, 0.3)
+	s.noise(1.05, 0.3, 900.0, 300.0, 0.9, 0.5, 0.01, 0.12)
+	return s
+
+
+## Burun solutması: kısa, titrek hava.
+func horse_snort() -> Synth:
+	var s := Synth.new(0.5, false, 93)
+	for i in 4:
+		s.noise(i * 0.06, 0.12, 700.0, 300.0, 0.7, 0.9 - i * 0.15, 0.005, 0.05)
+	return s
+
+
+## Dörtnaldaki soluk: derin bir nefes alıp verme.
+func horse_breath() -> Synth:
+	var s := Synth.new(0.7, false, 94)
+	s.noise(0.0, 0.3, 350.0, 550.0, 0.8, 0.7, 0.05, 0.12)
+	s.noise(0.3, 0.35, 500.0, 280.0, 0.8, 0.9, 0.02, 0.15)
+	return s
 
 
 func _step(random_seed: int, frequency: float, decay: float) -> Synth:
@@ -1021,6 +1063,24 @@ func _hoof(random_seed: int, frequency: float) -> Synth:
 	for at: float in [0.0, 0.07]:
 		s.noise(at, 0.1, frequency, frequency * 0.4, 0.8, 1.0, 0.002, 0.035)
 		s.tone(at, 0.08, 95.0, 55.0, 0.8, 0.002, 0.03)
+	return s
+
+
+## Taşta toynak: kuru, çınlayan iki tıkırtı.
+func _hoof_stone(random_seed: int, frequency: float) -> Synth:
+	var s := Synth.new(0.24, false, random_seed)
+	for at: float in [0.0, 0.07]:
+		s.noise(at, 0.06, frequency * 2.0, frequency, 1.6, 1.0, 0.001, 0.02)
+		s.tone(at, 0.05, frequency * 0.6, frequency * 0.5, 0.4, 0.001, 0.02)
+		s.tone(at, 0.06, 130.0, 80.0, 0.4, 0.002, 0.02)
+	return s
+
+
+## Adımda toynak: tek, yumuşak vuruş.
+func _hoof_walk(random_seed: int, frequency: float, stone: bool) -> Synth:
+	var s := Synth.new(0.14, false, random_seed)
+	s.noise(0.0, 0.08, frequency, frequency * 0.5, 1.2 if stone else 0.8, 1.0, 0.002, 0.025)
+	s.tone(0.0, 0.06, 110.0, 70.0, 0.4 if stone else 0.7, 0.002, 0.025)
 	return s
 
 

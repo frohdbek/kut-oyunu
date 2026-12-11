@@ -2,23 +2,31 @@ class_name Horse
 extends Node2D
 ## Boz At. Kutu koparılmış, bozkırda başıboş otlar; ruh düğümünü çözünce (SpiritSeal → open) alp'i tanır.
 ## Kazığının yanında bekler, E ile binilir. Alp inince ya da düşünce kazığına döner.
+## Bulunduktan sonra alp ıslık çalınca (call_horse) bozkırda (HorseZone) koşup yanına gelir, orada bekler;
+## alp uzaklaşırsa kazığına döner.
 ## needs_seal kapalı atlar (öteki bölgelerdeki kazıklar) yalnızca at bulunmuşsa görünür.
 
 signal freed
 
-enum Mode { WILD, WAITING, RIDDEN, RETURNING, ABSENT }
+enum Mode { WILD, WAITING, RIDDEN, RETURNING, ABSENT, CALLED }
 
 const FLAG := "at:boz_at" ## Atın bulunduğu; bütün bölgelerdeki kazıklar bunu okur
 
 @export var zone: HorseZone
 @export var needs_seal := true ## Açıksa bulunmadan önce ruh düğümüyle bağlı otlar
 @export var return_speed := 150.0
+@export var call_speed := 230.0 ## Çağrılınca koşusu, px/sn
+@export var call_side := 30.0 ## Alp'in ne kadar yanında durur, px
+@export var stray_distance := 640.0 ## Çağrıldığı yerde beklerken alp bu kadar uzaklaşırsa kazığına döner
 @export var wild_tint := Color(0.62, 0.66, 0.82, 0.8) ## Kutsuz atın soluk rengi
 @export var start_facing := -1
 
 var mode := Mode.ABSENT
 var home := Vector2.ZERO
 var rider: Player
+var _caller: Player
+var _hoof_left := 0.0
+var _breath_left := 2.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var take: Interactable = $Take
@@ -52,6 +60,10 @@ func _physics_process(delta: float) -> void:
 			_follow_rider()
 		Mode.RETURNING:
 			_return_home(delta)
+		Mode.CALLED:
+			_answer(delta)
+		Mode.WAITING:
+			_watch_caller()
 
 
 ## Düğüm çözülünce: at kutuna kavuşur, şahlanır ve kazığında beklemeye başlar.
@@ -67,12 +79,28 @@ func open(instant := false) -> void:
 		freed.emit()
 
 
+## Islığa gelebilir mi: bulunmuş, boşta ve alp kendi bölgesinin içinde.
+func can_answer(player: Player) -> bool:
+	return is_free() and visible and mode in [Mode.WAITING, Mode.RETURNING, Mode.CALLED] \
+			and zone != null and zone.contains(player.global_position) and zone.contains(global_position)
+
+
+func summon(player: Player) -> void:
+	_caller = player
+	mode = Mode.CALLED
+	take.enabled = false
+	AudioManager.play_at(&"horse_neigh", global_position)
+
+
 func is_free() -> bool:
 	return GameManager.has_flag(FLAG)
 
 
 func mount(player: Player) -> void:
 	rider = player
+	_caller = null
+	if randf() < 0.35:
+		AudioManager.play_at(&"horse_snort", global_position)
 	mode = Mode.RIDDEN
 	take.enabled = false
 	z_index = player.z_index - 1
@@ -88,6 +116,7 @@ func dismount() -> void:
 ## Dinlenince ve dirilince at kazığına döner.
 func reset() -> void:
 	rider = null
+	_caller = null
 	global_position = home
 	z_index = 0
 	if is_free():
@@ -114,6 +143,39 @@ func _wait() -> void:
 	_face(start_facing)
 
 
+func _answer(delta: float) -> void:
+	if not is_instance_valid(_caller) or _caller.is_dead() or not zone.contains(_caller.global_position):
+		mode = Mode.RETURNING
+		return
+	var goal := _caller.global_position.x - _caller.facing * call_side
+	var gap := goal - global_position.x
+	if absf(gap) < 3.0:
+		_wait()
+		_face(1 if _caller.global_position.x > global_position.x else -1)
+		AudioManager.play_at(&"horse_snort", global_position)
+		return
+	var step := signf(gap) * minf(call_speed * delta, absf(gap))
+	var next := global_position + Vector2(step, 0.0)
+	next.y = _ground_at(next)
+	global_position = next
+	_face(-1 if gap < 0.0 else 1)
+	if sprite.animation != &"Gallop":
+		sprite.play(&"Gallop")
+	_gallop_sound(delta)
+
+
+# Çağrıldığı yerde bekleyen at, alp uzaklaşınca kazığına döner.
+func _watch_caller() -> void:
+	if not is_instance_valid(_caller) or global_position.distance_to(home) < 2.0:
+		return
+	if _caller.horse == self:
+		return
+	if _caller.global_position.distance_to(global_position) > stray_distance or not zone.contains(_caller.global_position):
+		_caller = null
+		take.enabled = false
+		mode = Mode.RETURNING
+
+
 func _follow_rider() -> void:
 	global_position = rider.global_position
 	_face(rider.facing)
@@ -124,6 +186,12 @@ func _follow_rider() -> void:
 		animation = &"Gallop"
 	if sprite.animation != animation:
 		sprite.play(animation)
+	# Dörtnalda arada bir soluk
+	if animation == &"Gallop":
+		_breath_left -= get_physics_process_delta_time()
+		if _breath_left <= 0.0:
+			_breath_left = randf_range(2.0, 3.5)
+			AudioManager.play_at(&"horse_breath", global_position)
 
 
 func _return_home(delta: float) -> void:
@@ -139,6 +207,14 @@ func _return_home(delta: float) -> void:
 	_face(-1 if gap < 0.0 else 1)
 	if sprite.animation != &"Gallop":
 		sprite.play(&"Gallop")
+	_gallop_sound(delta)
+
+
+func _gallop_sound(delta: float) -> void:
+	_hoof_left -= delta
+	if _hoof_left <= 0.0:
+		_hoof_left = 0.32
+		AudioManager.play_at(&"hoof", global_position)
 
 
 func _ground_at(point: Vector2) -> float:

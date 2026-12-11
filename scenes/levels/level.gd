@@ -77,6 +77,7 @@ func _ready() -> void:
 	player.spirit_refused.connect(_on_spirit_refused)
 	player.spell_refused.connect(_on_spell_refused)
 	player.spell_silenced.connect(_on_spell_silenced)
+	player.horse_call_refused.connect(func(reason: String) -> void: hud.show_subtitle(reason))
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.died.connect(_on_enemy_died)
 	for tree: SacredTree in get_tree().get_nodes_in_group(&"sacred_trees"):

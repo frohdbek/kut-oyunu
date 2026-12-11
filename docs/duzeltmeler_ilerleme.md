@@ -32,8 +32,8 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-16 Erlik Han arenası alevlerle aydınlanır
 
 ## D. At ve bozkır
-- [ ] OD-17 Atı çağırma
-- [ ] OD-18 At sesleri
+- [x] OD-17 Atı çağırma
+- [x] OD-18 At sesleri
 - [ ] OD-19 Bozkır müziği
 - [ ] OD-20 Kurgan Yazısı: yılkı azalsın, arka planda koşan sürü
 - [ ] OD-21 Kurgan Yazısı'nın doğu kapısı anlamlı engel olsun
@@ -50,6 +50,8 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-17 Atı çağırma:** H / gamepad aşağı ok (`call_horse`). Alp ıslık çalar; at bulunmuşsa, alp yayaysa ve hem alp hem at aynı `HorseZone` içindeyse at dörtnala kalkıp alp'in arkasına gelir ve orada bekler. Alp 640 px uzaklaşır ya da bölgeden çıkarsa at kazığına döner. Bölgenin dışında ıslık boşa gider, altyazı "At bu yola giremez." der. Çağırma biçimi kaynakta bulunamadı: ıslık [YORUM]. Kontroller tablosuna eksik büyü tuşları da eklendi.
+- **OD-18 At sesleri:** Toynak adımda tek ve yumuşak, dörtnalda çift vuruş; zemin taşsa (yeraltı, `step_sound`) kuru tıkırtı: `hoof`, `hoof_walk`, `hoof_stone`, `hoof_walk_stone`. Kişneme çağrıya cevapta ve attan düşünce, burun solutması binişte ve çağrılan at varınca, soluk dörtnalda 2–3,5 sn'de bir; ıslık çağırma sesi. Binicisiz koşan at da toynak sesi çıkarır. Zemin türü ayrımı yalnızca yüzey/yeraltı düzeyinde (karo türüne bakılmadı).
 - **OD-16 Erlik'in otağı:** Otağa beş sönük mangal kondu (`arena_brazier.tscn`, `Kindling`). Savaş başlayınca kapıdan tahta doğru 0,18 sn arayla tutuşurlar: hale, gerçek ışık (`FlickerLight.lit`), gölge ve kıvılcım birlikte. Alp ölünce söner, zaferden sonra yanık kalır. Genel çözüm: herhangi bir arenaya `arena_fires` grubunda `Kindling` konunca aynısını yapar. Düşük efektte hepsi birden yanar.
 - **OD-15 Aşçıbaşı:** Hamleleri kazan sayısına bağlandı, ruhla kazan düşürmek savaşı değiştirsin diye. İki kazanla uzaktakine ikisini birden boşaltır: önüne 40, 80 ve 120 px'e üç gölcüklük kaynar sel (daha uzun hazırlık). Tek kazanla eskisi gibi tek gölcük. Kazansız kalınca öfkelenir: kepçe kombosu üç vuruşa çıkar, üçüncüsü atılarak vurur ve yere serer.
 - **OD-14 Yelbegen faz 2:** Yarı canda canı tam dolar ve en büyük canı iki katına çıkar (420 → 840 değil, `stats.max_health × health_scale`); ölünce ya da yeniden başlayınca eski cana döner. Ay yutma kaldı ama arena artık kararmaz: ay karnındayken derisi soluk ışır, vuruşu ağırlaşır. Dev %20 büyür (`CharacterVisual.size_scale`, ayak noktasından), derisi yanık kızıla döner, gövdesinde beş açık yara (`yelbegen_yarali.gd`). Yeni hamleler: topuzu söküp bir kez daha indirir (dört dalga), koşup duvara çarpınca da dalga yürür.

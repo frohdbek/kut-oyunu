@@ -11,6 +11,7 @@ signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 signal spell_refused(spell: SpellData) ## Tin yetmiyor
 signal spell_silenced(by: Node) ## Yakındaki biri (Aldaçı) büyüyü susturuyor
 signal arrows_changed(count: int)
+signal horse_call_refused(reason: String) ## At çağrılamadı: neden altyazıda
 signal blinded(duration: float) ## Kuzgun gözünü oydu: ekran kenarı kararır
 
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
@@ -136,6 +137,7 @@ func _physics_process(delta: float) -> void:
 		global_position.x = swallowed_by.global_position.x
 	_try_switch_weapon()
 	_try_switch_spell()
+	_try_call_horse()
 	move_and_slide()
 	visual.set_facing(facing)
 	visual.set_motion(velocity.x * facing)
@@ -528,6 +530,7 @@ func dismount() -> void:
 
 ## Atlıyken vurulan alp yere düşer, uzun sendeler; at kaçıp kazığına döner.
 func _fall_from_horse(hit: HitInfo) -> Hurtbox.Result:
+	AudioManager.play_at(&"horse_neigh", global_position) # Ürken at kişneyip kaçar
 	dismount()
 	health.take_damage(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
 	visual.take_hit(hit)
@@ -729,6 +732,22 @@ func _try_switch_weapon() -> void:
 		AudioManager.play_at(&"equip", global_position)
 
 
+## Islıkla atı çağırır: yalnızca at bulunmuşsa, yayayken ve atın girebildiği yerde (HorseZone).
+func _try_call_horse() -> void:
+	if not consume(&"call_horse"):
+		return
+	if horse != null or not is_on_floor() or is_dead():
+		return
+	if not GameManager.has_flag(Horse.FLAG):
+		return
+	AudioManager.play_at(&"horse_whistle", global_position)
+	for candidate: Horse in get_tree().get_nodes_in_group(&"horses"):
+		if candidate.can_answer(self):
+			candidate.summon(self)
+			return
+	horse_call_refused.emit("At bu yola giremez.")
+
+
 ## İki büyü yuvası arasında geçer; öbür yuva boşsa geçmez.
 func _try_switch_spell() -> void:
 	if not consume(&"switch_spell"):
@@ -783,7 +802,17 @@ func _play_step() -> void:
 	if sprite.animation not in STEP_ANIMATIONS or not is_on_floor():
 		return
 	if sprite.frame % (sprite.sprite_frames.get_frame_count(sprite.animation) / 2) == 0:
-		AudioManager.play_at(&"hoof" if horse != null else step_sound, global_position)
+		AudioManager.play_at(_hoof_sound() if horse != null else step_sound, global_position)
+
+
+## Toynak sesi: hıza (adım ya da dörtnal) ve zemine (toprak ya da taş) göre.
+func _hoof_sound() -> StringName:
+	var walking := absf(velocity.x) < stats.ride_speed * 0.5
+	var stone := step_sound == &"step_stone"
+	var sound := &"hoof_walk" if walking else &"hoof"
+	if stone:
+		sound = &"hoof_walk_stone" if walking else &"hoof_stone"
+	return sound
 
 
 func _is_buffered(action: StringName) -> bool:
@@ -807,7 +836,7 @@ func _update_timers(delta: float) -> void:
 func _read_input(delta: float) -> void:
 	for action in _buffers:
 		_buffers[action] -= delta
-	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"switch_spell"]:
+	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"switch_spell", &"call_horse"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack", &"switch_weapon"]:

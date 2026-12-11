@@ -105,6 +105,8 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Boz At** (`scenes/objects/horse/`): Oba bozkırında kutu koparılmış, başıboş otlar. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
 - Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at, inen ya da düşen alp'ten sonra kazığına döner. Dinlenince ve dirilince kazığındadır. Binilen yerler: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bölgeye kazık: `needs_seal` kapalı `Horse`, at bulunmuşsa görünür
 - **Atlı bölge geçişi:** Bozkır çıkışına atlı giren alp öbür bölgede de atlı başlar (`GameManager.travel_mounted`); varış yeri o bölgenin `HorseZone` alanında olmalı. At o bölgenin kazığından gelir, en yakın kazığa bağlanır
+- **Atı çağırma** (H / aşağı ok, `call_horse`): At bulunmuşsa ve alp ile at aynı `HorseZone` içindeyse ıslığa koşup gelir (`Horse.summon`, `Mode.CALLED`), yanında bekler; alp uzaklaşınca kazığına döner. Bölge dışında gelmez (`Player.horse_call_refused`)
+- **At sesleri:** Toynak hıza ve zemine göre (`hoof`, `hoof_walk`, `_stone` çeşitleri; `Player._hoof_sound`), kişneme (`horse_neigh`), burun (`horse_snort`), soluk (`horse_breath`), ıslık (`horse_whistle`)
 - **Kazık Yolu** (`HitchingPost`, `TravelMenu`): Dokunulan kazık bağlanır (`kazik:<id>`). At bulunmuşsa ve başka bağlı kazık varsa E ile yol menüsü açılır; alp seçilen kazığa atlı varır. Can ve kımız dolmaz, düşmanlar doğmaz ama bölüm yeniden yüklenir; yolculuk kaydeder. 480 px içinde uyanık düşman varsa yola çıkılmaz. Kutsal ağaçlar dinlenme ve diriliş yeri olarak kalır, her geçidin ağacının yanında bir kazık durur. Kazıklar `HitchingPost.POSTS` listesindedir: `oba_bozkir`, `kurgan_bati`, `kurgan_agac`, `ak_bati`, `ak_dogu`, `yer_ucu`
 - **Atlı** (`Ride`): Dörtnal stamina harcamaz, at yavaş hızlanır ve dönerken önce yavaşlar, zıplanır. Hafif saldırı atlı vuruştur (`WeaponData.ride_attack`, `RideAttack`): hasar hızla artar (`ride_damage_min`–`max`), isabet yere serer. Takla, blok, kımız ve ruh yoktur. Sayılar `PlayerStats` "At" grubunda
 - **Bedeli:** Atlıyken vurulan alp attan düşer (`ride_fall_duration` sersem kalır), at kaçıp kazığına döner. Yele Bağı takılıysa ilk vuruş yalnızca yaralar (`TalismanData.ride_guard`), dinlenince yeniden tutar
@@ -413,6 +415,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Büyü değiştir | V | Sol ok |
 | Heybe (envanter) | I / Tab | Select |
 | Etkileşim / ata bin, in | E | Yukarı ok |
+| Atı çağır (bozkırda) | H | Aşağı ok |
 | Duraklat | Esc | Start |
 | Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
 | Menü sekmesi (Ayarlar, Heybe) | Q / E | LB / RB |

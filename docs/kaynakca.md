@@ -506,6 +506,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Temir Kan (OD-11f):** Erlik'in oğullarından biri (İnan s. 40). Demirhanenin bekçisi olması, demir pulları ve örs çekici [YORUM].
 - **Erlik'in görünüşü (OD-11g):** Hakan olması (İnan s. 15, 39–40); taç, boynuz, kara bıyık ve sakal [YORUM], eldeki kitaplarda sayfası doğrulanmadı.
 - **Boss adlarının Göktürk yazısı (OD-13):** Harfler Unicode Old Turkic çizelgesinden; adların bu yazıyla yazılışı [YORUM] (yazıtlarda geçmezler).
+- **Atı ıslıkla çağırma (OD-17):** Eldeki kitaplarda bir çağırma biçimi bulunamadı [YORUM].
 - **Yüzükten seken kılıç (OD-04):** Kaynaktaki "ok batmaz, kılıç kesmez" (DK, s. 105); sekince yüzüğün parlaması [UYDURMA].
 
 ## Sonraki okumalar

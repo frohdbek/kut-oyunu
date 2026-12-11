@@ -36,6 +36,7 @@ func _run() -> void:
 	await _test_ride_attack()
 	await _test_dismount()
 	await _test_zone()
+	await _test_call()
 	await _test_fall()
 	await _test_save()
 	_save.delete_save()
@@ -179,6 +180,36 @@ func _test_fall() -> void:
 	_level.restart()
 	await _frames(5)
 	_check("dirilince at kazığında", _horse.mode == _horse.Mode.WAITING and _horse.global_position == _horse.home)
+
+
+## OD-17: bozkırda ıslıkla çağrılan at koşup gelir; bölgenin dışında gelmez.
+func _test_call() -> void:
+	var zone: Node2D = _horse.zone
+	var far: Vector2 = _horse.home + Vector2(-360.0, 0.0)
+	_check("çağrılacak yer bozkırda", zone.contains(far))
+	_player.respawn(far)
+	await _frames(10)
+	await _tap(KEY_H)
+	await _frames(3)
+	_check("H ile ıslık: at çağrılıyor", _horse.mode == _horse.Mode.CALLED)
+	await _until(func() -> bool: return _horse.mode == _horse.Mode.WAITING, 300)
+	_check("at koşup alp'in yanına geliyor (%.0f px)" % absf(_horse.global_position.x - _player.global_position.x),
+			absf(_horse.global_position.x - _player.global_position.x) < 40.0)
+	await _tap(KEY_E)
+	await _frames(5)
+	_check("gelen ata biniliyor", _player.horse == _horse)
+	await _frames(int(_player.stats.dismount_delay * 60.0) + 2)
+	await _tap(KEY_E)
+	await _frames(5)
+	_check("inince at kazığına dönüyor", _horse.mode == _horse.Mode.RETURNING)
+	await _until(func() -> bool: return _horse.mode == _horse.Mode.WAITING, 600)
+	var outside := Vector2(zone.global_position.x - zone.size.x * 0.5 - 60.0, 320.0)
+	_player.respawn(outside)
+	await _frames(10)
+	await _tap(KEY_H)
+	await _frames(3)
+	_check("bozkırın dışında at gelmiyor, nedeni yazıyor", _horse.mode == _horse.Mode.WAITING
+			and _level.hud.subtitle_label.text.contains("At"))
 
 
 func _test_save() -> void:

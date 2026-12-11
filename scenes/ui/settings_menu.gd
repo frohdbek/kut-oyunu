@@ -18,8 +18,10 @@ const CONTROLS := [
 	["Kımız", "R", "RB"],
 	["Ruhunu ayır", "Q", "LT"],
 	["Silah değiştir", "F", "Sağ ok"],
+	["Büyü / büyü değiştir", "C / V", "RT / Sol ok"],
 	["Heybe", "I / Tab", "Select"],
 	["Etkileşim, ata bin", "E", "Yukarı ok"],
+	["Atı çağır (bozkırda)", "H", "Aşağı ok"],
 	["Duraklat", "Esc", "Start"],
 	["Menü sekmesi", "Q / E", "LB / RB"],
 ]
