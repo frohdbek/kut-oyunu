@@ -48,6 +48,7 @@ var _characters := {
 	asena = "res://tools/sprites/asena.gd",
 	at = "res://tools/sprites/at.gd",
 	kazanci = "res://tools/sprites/kazanci.gd",
+	kulakli = "res://tools/sprites/kulakli.gd",
 	tepegoz = "res://tools/sprites/tepegoz.gd",
 	tepegoz_kor = "res://tools/sprites/tepegoz_kor.gd",
 	yilki = "res://tools/sprites/yilki.gd",

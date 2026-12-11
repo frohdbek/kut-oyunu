@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/kulakli_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/kulakli_2.tres" id="4"]
+[ext_resource type="Resource" path="res://data/items/merhem.tres" id="merhem"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kulaklı"
+max_health = 160.0
+kut_reward = 110
+poise = 70.0
+blood_color = Color(0.35, 0.33, 0.42, 1)
+move_speed = 34.0
+turn_delay = 0.5
+detection_range = 130.0
+lose_range = 240.0
+attack_range = 46.0
+attack_cooldown = 1.1
+cooldown_variance = 0.4
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+alert_sound = &"tepegoz_windup"
+death_sound = &"golge_death"
+hurt_duration = 0.3
+drops = Dictionary[Resource, float]({
+ExtResource("merhem"): 0.1
+})

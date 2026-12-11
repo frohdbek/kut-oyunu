@@ -24,7 +24,6 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_6ywsp"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_kurt/kara_kurt.tscn" id="23_8lfek"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/abasi_okcu/abasi_okcu.tscn" id="24_p80yb"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="25_l2kpe"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="26_ciyd1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="27_y7ikn"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
@@ -43,6 +42,7 @@
 [ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="39_77g02"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_comak.tscn" id="40_77g02"]
 [ext_resource type="PackedScene" path="res://scenes/objects/planted_spear.tscn" id="41_yrnyl"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kulakli/kulakli.tscn" id="42_5t006"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fallen_kuyak.tscn" id="fallen_kuyak"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/kazanci.tscn" id="kazanci"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/tepegoz_arena.tscn" id="tepegoz_arena"]
@@ -276,27 +276,14 @@ position = Vector2(1048, 400)
 [node name="AbasiOkcu2" parent="." unique_id=1959816967 instance=ExtResource("24_p80yb")]
 position = Vector2(2112, 816)
 
-[node name="KaraGolge1" parent="." unique_id=225217345 instance=ExtResource("25_l2kpe")]
-position = Vector2(1376, 480)
-
 [node name="Kazanci1" parent="." unique_id=292883904 instance=ExtResource("kazanci")]
 position = Vector2(1920, 528)
-
-[node name="KaraGolge3" parent="." unique_id=1717346408 instance=ExtResource("25_l2kpe")]
-position = Vector2(1280, 864)
-
-[node name="KaraGolge4" parent="." unique_id=579199521 instance=ExtResource("25_l2kpe")]
-position = Vector2(384, 992)
-start_facing = 1
 
 [node name="KalkanliGolge1" parent="." unique_id=1916550721 instance=ExtResource("26_ciyd1")]
 position = Vector2(1488, 480)
 
 [node name="KalkanliGolge3" parent="." unique_id=169270138 instance=ExtResource("26_ciyd1")]
 position = Vector2(1952, 864)
-
-[node name="KalkanliGolge4" parent="." unique_id=261683221 instance=ExtResource("26_ciyd1")]
-position = Vector2(800, 864)
 
 [node name="Puddle1" parent="." unique_id=164525665 instance=ExtResource("27_y7ikn")]
 position = Vector2(1712, 864)
@@ -380,6 +367,18 @@ position = Vector2(500, 384)
 
 [node name="PlantedSpear" parent="." unique_id=185691293 instance=ExtResource("41_yrnyl")]
 position = Vector2(1440, 864)
+
+[node name="Kulakli1" parent="." unique_id=1926417244 instance=ExtResource("42_5t006")]
+position = Vector2(1376, 480)
+
+[node name="Kulakli2" parent="." unique_id=109093736 instance=ExtResource("42_5t006")]
+position = Vector2(1280, 864)
+
+[node name="Kulakli3" parent="." unique_id=30719762 instance=ExtResource("42_5t006")]
+position = Vector2(800, 864)
+
+[node name="Kulakli4" parent="." unique_id=295007702 instance=ExtResource("42_5t006")]
+position = Vector2(384, 992)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(144, 384)

@@ -1,0 +1,10 @@
+# OD-10: mağaranın içindeki gölgelerin yerine Kulaklı (yerin dibinin kulaklı devi)
+remove KaraGolge1
+remove KaraGolge3
+remove KalkanliGolge4
+add Kulakli1 res://scenes/enemies/kulakli/kulakli.tscn 1376 480
+add Kulakli2 res://scenes/enemies/kulakli/kulakli.tscn 1280 864
+add Kulakli3 res://scenes/enemies/kulakli/kulakli.tscn 800 864
+# OD-10: kaya tıkacının ardındaki gölge de Kulaklı olur
+remove KaraGolge4
+add Kulakli4 res://scenes/enemies/kulakli/kulakli.tscn 384 992

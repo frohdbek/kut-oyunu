@@ -275,6 +275,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Bölge 3'te ayrıca:** **Kazancı** (Tepegöz'ün aşçısı): sırtında kaynar kazan, elinde kepçe. Yakındakine iki vuruşluk kepçe kombosu (parry edilir), uzaktakinin önüne kaynar çorba döker (`BoilingSpill`): yere yayılır, birkaç saniye basanı haşlar, kalkan ve parry işlemez. Kutu koparılınca kazan devrilir, çorba kendi ayağına dökülür, bir daha dökemez.
 
+**Kulaklı** (`scenes/enemies/kulakli/`, `tools/sprites/kulakli.gd`, Tepegöz'ün Mağarası): Yerin dibinin kulaklı devi; kemik tokmaklı, kül tenli. Dinlerken yürüyeni duymaz; koşan, takla atan, vuran, kımız içen ya da büyü yapan alp'i 300 px'ten duyar, sesin geldiği yerde halka belirir. Dibine gelen sessizi de sezer, ruh sessizdir. İki vuruşluk ağır tokmak kombosu, ikincisi yere serer.
+
 **Mini boss: Aşçıbaşı** (`scenes/enemies/asci_basi/`, derin geçidin doğusu): Kazancıların ulusu; iki kazan taşır, ikisini sırayla döker. Ruh her koparışta bir kazanı düşürür. Ödülü **kazan kulpu** (hikâye eşyası).
 
 **Mini bosslar** `Enemy.once_id` ile bir kez yenilir: kayda `<bölüm>:<once_id>` geçer, bir daha doğmaz; ödülleri `Pickup.needs_flag` ile o an belirir.
