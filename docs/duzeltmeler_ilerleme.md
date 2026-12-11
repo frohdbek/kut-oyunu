@@ -11,7 +11,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-06 Kara Orman girişi: üstteki duvar açık, kütükler ayrık
 
 ## B. Denge
-- [ ] OD-07 Balta zayıflasın
+- [x] OD-07 Balta zayıflasın
 - [ ] OD-08 Silah, zırh, takı düşme olasılığı %2
 - [ ] OD-09 Balta Kara Orman'da, mızrak 3. ya da 4. haritada
 - [ ] OD-10 Mağaraya özgü düşmanlar
@@ -52,6 +52,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - **OD-05:** Kurgan tarafındaki üç kurdun (KaraKurt3–5) arasındaki iki kapan (JawTrap5, JawTrap6) kaldırıldı. Testler artık kurtların 80 px yakınında kapan olmadığını denetliyor.
 - **OD-06 (duvar):** "Girişin üstündeki duvar" olarak, giriş kayasının üstünden göğe kadar yükselen sol kenar sütunu yorumlandı. Kurgan Yazısı'na giden geçit (`ExitToYazi`) bu sütuna açılıyormuş gibi görünüyordu. Sütun kalktı; öbür bozkır uçları gibi bu uç da açık.
 - **OD-06 (kütükler):** İlk iki kütük 7 karo arayla asılıydı; salınımları (yaklaşık 4,5 karo) üst üste biniyordu. Yüzeyde ikinci kütüğe yetecek uzunlukta yer olmadığı için (bir yanda kazıklı çukur, öbür yanda okçu kulesi, ilk kuyu ve kurtlar) ikinci kütük ve çerçevesi kaldırıldı. Yüzeyde iki kütük kaldı, aralarında okçu kulesi duruyor. Test, aynı kattaki iki kütüğün 12 karodan yakın olmadığını denetliyor.
+- **OD-07 (balta):** Önce: kılıcın üç vuruşluk dizisi 1,58 sn'de 78 hasar (saniyede ~49, staminanın her birimine 1,44); baltanın iki vuruşluk dizisi 1,57 sn'de 76 hasar (saniyede ~48). Balta aynı hasar hızına üstüne her dizide yere serme, kalkan yarma ve ilk vuruşta uzun sendeletme ekliyordu, bu yüzden açıkça üstündü. Sonra: ilk vuruş 28 hasar, kısa sendeleme (`force` LIGHT, duruş hasarı 38 kaldı ki Kara Gölge yine sendelesin), toparlanma 0,36 sn; ikinci vuruş 38 hasar, 32 stamina, toparlanma 0,5 sn; ağır vuruş 58 (42 stamina), koşu vuruşu 40 ve yalnızca sendeletir, hava 34, takla 24. Yeni dizi 1,67 sn'de 66 hasar (saniyede ~40, staminanın her birimine 1,2). Balta artık kılıçtan yavaş ve az hasarlı; karşılığında kalkan yarma ve yere serme gücü duruyor.
 
 ## Kullanıcıya sorular
 
