@@ -29,11 +29,15 @@ func _run() -> void:
 	var erlik: Node = arena.get_node("Boss")
 	var chain: Node = arena.get_node("HanChain")
 	_check("savaştan önce zincir çözülmez", not chain.can_be_untied())
+	var fires: Array = arena.get_node("Fires").get_children()
+	_check("savaştan önce otağın mangalları sönük (OD-16)", fires.size() >= 4 and fires.all(func(fire: Node) -> bool: return not fire.is_lit and fire.glow.lit < 0.01))
 	player.health.max_health = 99999.0
 	player.health.reset()
 	player.respawn(arena.global_position + Vector2(110, 0))
 	await _frames(20)
 	_check("savaş başlıyor", arena.is_fighting)
+	await _frames(90)
+	_check("savaşla mangallar sırayla tutuşuyor", fires.all(func(fire: Node) -> bool: return fire.is_lit and fire.glow.lit > 0.9))
 	_check("Erlik ayakta, yerde", erlik.is_on_floor() and not erlik.is_collecting())
 	_check("Erlik kendi çiziminde (OD-11g)", erlik.visual.sprite.sprite_frames.resource_path.ends_with("erlik_frames.tres") and erlik.visual.scale.y == 1.0)
 	var before: float = erlik.health.current

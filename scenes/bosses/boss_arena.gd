@@ -10,6 +10,7 @@ extends Node2D
 @export_range(0.0, 1.0) var darkness_strength := 1.0 ## set_darkness() en çok bu kadar karartır
 @export var music: AudioStream
 @export var rage_music: AudioStream ## Müziğe eşlik eden katman; boss set_rage() ile açar
+@export var kindle_every := 0.18 ## Savaş başlayınca arenadaki ateşler (`arena_fires`) kapıdan öteye sırayla tutuşur, sn
 @export_group("Giriş")
 @export var intro_runes: Texture2D ## Boss'un adı Göktürk harfleriyle (tools/ui/build_runes.gd)
 @export var intro_epithet := "" ## Adın altındaki kısa söz
@@ -38,6 +39,7 @@ func _ready() -> void:
 	if is_defeated():
 		_open_exit()
 		boss.queue_free()
+		_kindle.call_deferred(true, true)
 
 
 func is_defeated() -> bool:
@@ -79,6 +81,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 		return
 	is_fighting = true
 	_set_door_closed(true)
+	_kindle(true)
 	AudioManager.play_at(&"arena_door", $Door.global_position)
 	AudioManager.play_music(music, rage_music)
 	if not GameManager.skip_boss_intros:
@@ -111,9 +114,30 @@ func _on_boss_died(_enemy: Enemy) -> void:
 
 func _end_fight() -> void:
 	is_fighting = false
+	if not is_defeated():
+		_kindle(false)
 	AudioManager.stop_music()
 	_set_door_closed(false)
 	_hud().hide_boss()
+
+
+## Arenanın ateşleri: kapıya yakın olandan başlayarak sırayla tutuşur ya da hepsi birden söner.
+func _kindle(lit: bool, instant := false) -> void:
+	var fires: Array[Node2D] = []
+	for fire: Node2D in get_tree().get_nodes_in_group(&"arena_fires"):
+		if is_ancestor_of(fire):
+			fires.append(fire)
+	var door: Vector2 = $Door.global_position
+	fires.sort_custom(func(a: Node2D, b: Node2D) -> bool:
+		return absf(a.global_position.x - door.x) < absf(b.global_position.x - door.x))
+	for i in fires.size():
+		var fire := fires[i]
+		if not lit or instant or UI.is_calm() or kindle_every <= 0.0:
+			fire.set_lit(lit, instant or not lit)
+			continue
+		get_tree().create_timer(kindle_every * i).timeout.connect(func() -> void:
+			if is_instance_valid(fire) and is_fighting:
+				fire.set_lit(true))
 
 
 func _open_exit() -> void:

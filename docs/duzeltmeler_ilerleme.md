@@ -29,7 +29,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-13 Boss giriş sahneleri
 - [x] OD-14 Yelbegen faz 2
 - [x] OD-15 Aşçıbaşı'na yeni saldırılar
-- [ ] OD-16 Erlik Han arenası alevlerle aydınlanır
+- [x] OD-16 Erlik Han arenası alevlerle aydınlanır
 
 ## D. At ve bozkır
 - [ ] OD-17 Atı çağırma
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-16 Erlik'in otağı:** Otağa beş sönük mangal kondu (`arena_brazier.tscn`, `Kindling`). Savaş başlayınca kapıdan tahta doğru 0,18 sn arayla tutuşurlar: hale, gerçek ışık (`FlickerLight.lit`), gölge ve kıvılcım birlikte. Alp ölünce söner, zaferden sonra yanık kalır. Genel çözüm: herhangi bir arenaya `arena_fires` grubunda `Kindling` konunca aynısını yapar. Düşük efektte hepsi birden yanar.
 - **OD-15 Aşçıbaşı:** Hamleleri kazan sayısına bağlandı, ruhla kazan düşürmek savaşı değiştirsin diye. İki kazanla uzaktakine ikisini birden boşaltır: önüne 40, 80 ve 120 px'e üç gölcüklük kaynar sel (daha uzun hazırlık). Tek kazanla eskisi gibi tek gölcük. Kazansız kalınca öfkelenir: kepçe kombosu üç vuruşa çıkar, üçüncüsü atılarak vurur ve yere serer.
 - **OD-14 Yelbegen faz 2:** Yarı canda canı tam dolar ve en büyük canı iki katına çıkar (420 → 840 değil, `stats.max_health × health_scale`); ölünce ya da yeniden başlayınca eski cana döner. Ay yutma kaldı ama arena artık kararmaz: ay karnındayken derisi soluk ışır, vuruşu ağırlaşır. Dev %20 büyür (`CharacterVisual.size_scale`, ayak noktasından), derisi yanık kızıla döner, gövdesinde beş açık yara (`yelbegen_yarali.gd`). Yeni hamleler: topuzu söküp bir kez daha indirir (dört dalga), koşup duvara çarpınca da dalga yürür.
 - **OD-13 Boss girişleri:** Göktürk harfleri elle çizilmedi: `tools/ui/build_runes.gd` gerçek Old Turkic harflerini (Unicode) geliştirme makinesindeki yazı tipinden (Windows: Segoe UI Historic) piksel piksel basıp `assets/ui/runes/` içine PNG yazar; oyun yazı tipine bağlı değildir. Yazımlar sesçil aktarım, ünlüler kısmen yazıldı. İlk girişte kamera boss'a kayar, kara şeritler iner, alp kilitlenir, boss bekler (3,2 sn); onay, saldırı, zıplama ya da duraklat tuşu geçer. Görülünce kayda geçer (`giris:<arena>`), sonraki denemelerde yalnızca 1,4 sn'lik ad bandı çıkar, oyunu durdurmaz. Mini bosslarda giriş yok.

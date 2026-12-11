@@ -13,6 +13,7 @@ const LIT_TO := 6
 @export var casts_shadow := false ## Karakterler bu ışığı keser, gölgeleri ondan öteye uzar (ateşler)
 @export var back_energy := 2.6 ## Gölge düşüren ateşin arkadaki yüzeylere gücü, energy çarpanı; arka duvar çok koyudur
 @export_range(0.0, 1.0) var shadow_darkness := 0.75
+@export_range(0.0, 1.0) var lit := 1.0 ## 0 sönük: hale ve ışık yok (Kindling yakar)
 
 var _time := randf() * 10.0
 var _lights: Dictionary[PointLight2D, float] = {} ## Işık → gücü
@@ -45,7 +46,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta * speed
-	var strength := 1.0 - flicker * (0.5 + 0.25 * sin(_time) + 0.25 * sin(_time * 2.3))
+	var strength := (1.0 - flicker * (0.5 + 0.25 * sin(_time) + 0.25 * sin(_time * 2.3))) * lit
 	modulate.a = _brightness * strength
 	for light in _lights:
 		light.energy = _lights[light] * strength

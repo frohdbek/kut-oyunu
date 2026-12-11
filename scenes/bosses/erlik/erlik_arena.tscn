@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/albasti_ofke.wav" id="rage"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/erlik.png" id="intro_runes"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decor/arena_brazier.tscn" id="brazier"]
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -29,6 +30,23 @@ intro_epithet = "Alacaklı"
 bounds = Rect2(0, -256, 600, 256)
 music = ExtResource("music")
 rage_music = ExtResource("rage")
+
+[node name="Fires" type="Node2D" parent="."]
+
+[node name="Brazier1" parent="Fires" instance=ExtResource("brazier")]
+position = Vector2(60, 0)
+
+[node name="Brazier2" parent="Fires" instance=ExtResource("brazier")]
+position = Vector2(170, 0)
+
+[node name="Brazier3" parent="Fires" instance=ExtResource("brazier")]
+position = Vector2(300, 0)
+
+[node name="Brazier4" parent="Fires" instance=ExtResource("brazier")]
+position = Vector2(430, 0)
+
+[node name="Brazier5" parent="Fires" instance=ExtResource("brazier")]
+position = Vector2(570, 0)
 
 [node name="HanChain" type="Node2D" parent="." groups=["spirit_seals", "spirit_sight"]]
 position = Vector2(520, 0)

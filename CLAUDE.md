@@ -328,6 +328,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Yeraltının hanı, alacaklı (`scenes/bosses/erlik/`). Tamu'nun alt katının doğusundaki otağında (`ErlikArena`). Çizimi `tools/sprites/erlik.gd` (Kara Gölge iskeleti, iki kat boy; demir taç, boynuz, kara sakal, kızıl astarlı kaftan); iki vuruşluk kombo, ikincisi yere serer
 - **Borç:** Hanın ruhu otağda zincirlidir (`HanChain`). Borç ödenmeden Erlik'e kılıç az işler (`debt_ratio`, %25). Ruh zinciri çözünce Erlik verileni almaya döner, diz çöker (`collect`, `collect_time`): tam yaralanır, ilk vuruş kritiktir. Zincir bir süre sonra yeniden bağlanır
 - **Faz 2 (%50 can):** Öfke müziği, iki Yek çağırır
+- **Otağın ateşleri:** Savaş başlayınca beş mangal kapıdan tahta doğru sırayla tutuşur (`Kindling`, `arena_brazier.tscn`, `arena_fires` grubu; `BossArena.kindle_every`); ölünce söner, zaferde yanık kalır
 - Yenilince kayda geçer (`erlik_han`), zafer yazısı "ERLİK HAN ALACAĞINI ALDI". Üç son henüz yok
 
 ## 7. Karakterler
