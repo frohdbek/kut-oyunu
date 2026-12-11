@@ -21,7 +21,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
   - [x] OD-11c Aldaçı (Erlik'in elçisi, yanında büyü susar)
   - [x] OD-11d Yek'in kendi çizimi
   - [x] OD-11e Mini boss Yutpa
-  - [ ] OD-11f Mini boss Temir Kan
+  - [x] OD-11f Mini boss Temir Kan
   - [ ] OD-11g Erlik Han'ın kendi çizimi
 
 ## C. Bosslar
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-11f Temir Kan:** Erlik'in borcuna benzemesin diye kalıcı bir zırh kuralı seçildi: üç demir pul kılıcın yalnızca %35'ini geçirir, ruh her koparışta bir pul düşürür (geri gelmez). Üç saldırıda bir örs çekicini yere indirir, iki yanına Örs Kurbağası'nın kızgın demirini saçar. Orta katın doğu ucuna, kıl köprünün ötesindeki demirhaneye kondu; Yek2 alt salona taşındı.
 - **OD-11e Yutpa:** Yutulan beden kıpırdayamaz; yalnızca ruh çıkabilir (`Player.swallowed_by`, girişleri keser). Ruh içeriden kutunu koparınca canavar bedeni tükürür ve uzun sersemler. Peri Yüzüğü takılıysa ya da Tin yoksa beş saniye sonra kendiliğinden tükürür, beden bu arada erir: yüzüğü takan oyuncu için de kaçış var ama pahalı. Ödülü yalnızca Kut (900); kara polad sayısı CLAUDE.md'de beş yerde sabit olduğu için eklenmedi.
 
 - **OD-01:** Arenanın sağ ucuna beş tahta basamaklı kuyu açıldı; tepesinde doğuya giden üç karo yüksekliğinde geçit, Kara Orman çıkışı geçidin ucunda. Geçit kurgan tünelinden iki sıra kayayla ayrık (çıkış alanı tünele taşmasın diye). Sihirli kapı olarak arenanın mevcut çıkış kapısı (sis) kuyunun ağzına taşındı ve gök rengine boyandı: savaştan önce ve savaş boyunca kapalı, zaferle açılır.

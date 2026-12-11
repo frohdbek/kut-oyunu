@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/aldaci/aldaci.tscn" id="16_t8s1f"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/yutpa/yutpa.tscn" id="17_3yd7e"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="17_rfi5i"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/temir_kan/temir_kan.tscn" id="18_5dj1k"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_6ywsp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="29_aax0l"]
@@ -112,7 +113,7 @@ line = "Kurbanı ben getirmedim. Ben yalnızca kayını kestim. Han baktı, sust
 position = Vector2(800, 480)
 
 [node name="Yek2" parent="." unique_id=1662946036 instance=ExtResource("12_xa3dk")]
-position = Vector2(1760, 480)
+position = Vector2(1250, 768)
 
 [node name="Yek3" parent="." unique_id=616577581 instance=ExtResource("12_xa3dk")]
 position = Vector2(600, 768)
@@ -150,6 +151,9 @@ position = Vector2(1700, 768)
 
 [node name="Yutpa" parent="." unique_id=480855437 instance=ExtResource("17_3yd7e")]
 position = Vector2(260, 768)
+
+[node name="TemirKan" parent="." unique_id=2086367501 instance=ExtResource("18_5dj1k")]
+position = Vector2(1960, 480)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(120, 192)
