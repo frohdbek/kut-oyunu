@@ -7,8 +7,8 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-02 Ak Yazı → Bayterek: görünür geçit
 - [x] OD-03 Yelbegen'in ortasında vuruş işlemiyor
 - [x] OD-04 Tepegöz'ün ortasında vuruş işlemiyor
-- [ ] OD-05 Kara Orman: kurtların yanındaki kapanlar
-- [ ] OD-06 Kara Orman girişi: üstteki duvar açık, kütükler ayrık
+- [x] OD-05 Kara Orman: kurtların yanındaki kapanlar
+- [x] OD-06 Kara Orman girişi: üstteki duvar açık, kütükler ayrık
 
 ## B. Denge
 - [ ] OD-07 Balta zayıflasın
@@ -49,6 +49,9 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - **OD-02:** Kök kapısı ovanın ortasından doğu kayasının dibine taşındı; kayaya beş karo yüksekliğinde bir ağız açıldı, çıkış ağzın içinde. Kapıdan kayanın içine yürünür. Bayterek tarafında sol kenar zaten açıktı, dokunulmadı.
 - **OD-03:** Yelbegen'in vuruş alanı yalnızca 46 px genişliğindeydi (çarpışma kutusuyla aynı); alp devin içine girince kılıç alanın dışında kalıyordu. Vuruş alanı gövdenin çizimine göre 92 × 120 px yapıldı, çarpışma kutusu değişmedi.
 - **OD-04:** Tepegöz'de göz kuralı korundu; ortadaki vuruşun işlememesinin nedeni oyuncuya gösteriliyor. Gövdeye vuran her kılıç yüzükten seker: yüzük bedendeyken de parlar, genişleyen bir halka çizer ve çınlar (`ring_glance`). Böylece oyuncu "yüzük koruyor, ruhla koparmalı" ipucunu alır. Gövde vuruş alanı da 84 × 110 px'e genişletildi ki seken vuruş her yerde fark edilsin.
+- **OD-05:** Kurgan tarafındaki üç kurdun (KaraKurt3–5) arasındaki iki kapan (JawTrap5, JawTrap6) kaldırıldı. Testler artık kurtların 80 px yakınında kapan olmadığını denetliyor.
+- **OD-06 (duvar):** "Girişin üstündeki duvar" olarak, giriş kayasının üstünden göğe kadar yükselen sol kenar sütunu yorumlandı. Kurgan Yazısı'na giden geçit (`ExitToYazi`) bu sütuna açılıyormuş gibi görünüyordu. Sütun kalktı; öbür bozkır uçları gibi bu uç da açık.
+- **OD-06 (kütükler):** İlk iki kütük 7 karo arayla asılıydı; salınımları (yaklaşık 4,5 karo) üst üste biniyordu. Yüzeyde ikinci kütüğe yetecek uzunlukta yer olmadığı için (bir yanda kazıklı çukur, öbür yanda okçu kulesi, ilk kuyu ve kurtlar) ikinci kütük ve çerçevesi kaldırıldı. Yüzeyde iki kütük kaldı, aralarında okçu kulesi duruyor. Test, aynı kattaki iki kütüğün 12 karodan yakın olmadığını denetliyor.
 
 ## Kullanıcıya sorular
 

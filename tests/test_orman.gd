@@ -121,14 +121,33 @@ func _test_placement() -> void:
 				unsafe.append(trap.name)
 	_check("ağaçların dibinde tuzak yok %s" % [unsafe], unsafe.is_empty())
 	var in_reach: Array[String] = []
-	for i in 5:
-		var log_trap: Node2D = _level.get_node("SwingingLog%d" % (i + 1))
+	var logs: Array[Node2D] = []
+	for trap: Node in _level.get_children():
+		if trap.name.begins_with("SwingingLog"):
+			logs.append(trap)
+	for log_trap: Node2D in logs:
 		for enemy: Node2D in get_nodes_in_group(&"enemies"):
 			# Kütük yalnızca asıldığı yerin altına erişir.
 			var away: Vector2 = enemy.position - log_trap.position
 			if absf(away.x) < 100.0 and away.y > 0.0 and away.y < 160.0:
 				in_reach.append(enemy.name)
 	_check("bekleyen düşmanlar kütüklerin erişiminde değil %s" % [in_reach], in_reach.is_empty())
+	# OD-06: aynı kattaki iki kütüğün salınımları çakışmaz
+	var crowded: Array[String] = []
+	for a: Node2D in logs:
+		for b: Node2D in logs:
+			if a != b and absf(a.position.y - b.position.y) < 80.0 and absf(a.position.x - b.position.x) < 12.0 * TILE:
+				crowded.append(a.name)
+	_check("kütükler yan yana değil %s" % [crowded], crowded.is_empty())
+	# OD-05: kapanlar kurtların ayağının dibinde değil (kendiliğinden kurt yakalamasın)
+	var snared: Array[String] = []
+	for trap: Node in _level.get_children():
+		if not trap.name.begins_with("JawTrap"):
+			continue
+		for enemy: Node2D in get_nodes_in_group(&"enemies"):
+			if enemy.name.begins_with("KaraKurt") and enemy.position.distance_to(trap.position) < 80.0:
+				snared.append(trap.name)
+	_check("kurtların yanında kapan yok %s" % [snared], snared.is_empty())
 
 
 func _test_ambush() -> void:
@@ -211,15 +230,13 @@ func _test_locked_gate() -> void:
 ## Geçit → orman → kuyu → kök tüneli → yüzey → kapı → geri. Kapan ve kütükler ayrı denendi;
 ## burada yalnızca yolun geçilebildiğine bakılır. Çürük tahtalar ve kazıklar yerinde.
 func _test_full_loop() -> void:
-	for trap: Node in get_nodes_in_group(&"traps"):
-		if trap.name.begins_with("JawTrap"):
+	for trap: Node in _level.get_children():
+		if trap.name.begins_with("JawTrap") or (trap.name.begins_with("SwingingLog") and trap.name != "SwingingLog5"):
 			trap.queue_free()
-	for i in 4:
-		_level.get_node("SwingingLog%d" % (i + 1)).queue_free()
 	_player.respawn(_level.get_node("SpawnPoint").position)
 	await _frames(10)
 	await _travel(KEY_D, func() -> bool: return _player.position.x > 110.5 * TILE)
-	_check("yüzey geçiliyor", _player.position.x > 110.0 * TILE and not _player.is_dead())
+	_check("yüzey geçiliyor (%s)" % (_player.position / TILE), _player.position.x > 110.0 * TILE and not _player.is_dead())
 	await _descend(TUNNEL)
 	_check("kuyudan köklere iniliyor (%s)" % (_player.position / TILE), absf(_player.position.y - TUNNEL) < 1.0)
 	await _travel(KEY_D, func() -> bool: return _player.position.x > 160.5 * TILE)

@@ -1,0 +1,8 @@
+# OD-05: üç kurdun yanındaki kapanlar kalkar
+remove JawTrap5
+remove JawTrap6
+# OD-06: girişin üstündeki sütun kalkar, bozkıra açılan uç açık kalır
+fill 0 0 1 14 .
+# OD-06: ilk kütüğün hemen yanındaki ikinci kütük ve çerçevesi kalkar (salınımları çakışıyordu)
+fill 78 12 83 19 .
+remove SwingingLog2
