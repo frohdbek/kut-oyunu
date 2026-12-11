@@ -4,6 +4,7 @@ extends SceneTree
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_gecitler.gd
 
 const OBA := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const AK := "res://scenes/levels/yazi/ak_yazi.tscn"
 const SOLID: Array[StringName] = [&"earth", &"stone"]
 const JUMP_ROWS := 3 ## Zıplamanın eriştiği karo (56 px)
 const JUMP_COLS := 5
@@ -33,6 +34,15 @@ func _run() -> void:
 	_check("mühürlü kapı kuyunun ağzında", door.global_position.x < 75.0 * 16.0 and door.global_position.x > 72.0 * 16.0)
 	_check("geçit tünelden ayrı (üstünde iki sıra kaya)", _solid(gateway + Vector2i(0, -3)) and _solid(gateway + Vector2i(0, -4)))
 	oba.free()
+	# OD-02: Ak Yazı'nın kök kapısı doğu kayasındaki ağza dayanır; çıkış kayanın içindeki geçitte
+	var ak: Node = load(AK).instantiate()
+	_tiles = ak.get_node("Tiles")
+	var root_exit: Node2D = ak.get_node("ExitToBayterek")
+	var gate: Node2D = ak.get_node("RootGate")
+	var cell := _tiles.local_to_map(root_exit.position + Vector2(0, -8))
+	_check("çıkış kayanın ağzında, açıkta", not _solid(cell) and not _solid(cell + Vector2i(0, -2)) and _solid(cell + Vector2i(0, -6)))
+	_check("kök kapısı ağzın önünde", absf(gate.position.x - root_exit.position.x) < 100.0)
+	ak.free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
