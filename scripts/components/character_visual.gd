@@ -29,6 +29,7 @@ extends Node2D
 @export var glint_lead := 0.22 ## Parıltı vuruştan bu kadar önce çakar, sn
 @export var danger_lead := 0.36 ## Parry edilemeyende
 @export var glint_scale := 1.0
+@export var size_scale := 1.0 ## Çizimin boyu; ayak noktasından büyür (Yelbegen faz 2)
 
 var tint := Color.WHITE
 var visibility := 1.0 ## Karanlık arenada ışık dışında kalan karakter görünmez olur
@@ -72,7 +73,7 @@ func play(animation: StringName) -> void:
 
 
 func set_facing(direction: int) -> void:
-	scale.x = direction
+	scale = Vector2(direction * size_scale, size_scale)
 
 
 ## forward_speed: baktığı yöndeki hız, px/sn. Geri geri yürürken eksidir.

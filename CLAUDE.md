@@ -304,7 +304,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Yedi yılan boyunlu dev; sökülmüş ağaç gövdesini topuz gibi taşır. Savaş başlayana kadar uyur
 - **Deri ve soluk:** Derisi kılıcın yalnızca üçte birini geçirir. Tek soluğu (`YelbegenBreath`) başların arasında gezer, bedendeyken belli belirsiz görünür. Ruh onu koparınca dev diz çöker (`Breathless`): deri yumuşar, ilk vuruş kritiktir, vuruşlar açıklığı kısaltmaz. Doğrulunca soluk bir süre koparılamaz
 - **Faz 1:** Başların ısırık kombosu (parry edilir), yere inen topuz ve iki yana yürüyen toprak dalgası (zıplanır), arenayı boydan boya koşu (takla ile içinden geçilir, duvarda sersemler)
-- **Faz 2 (%50 can):** Üç başı düşer, ayı yutar (`Devour`): kesilmezse arena kararır ve vuruşları ağırlaşır. Yutarken soluğu koparılırsa ay kurtulur, dev daha uzun diz çöker
+- **Faz 2 (%50 can):** Üç başı düşer, canı tam dolar ve iki katına çıkar (`health_scale`); dev büyür (`size_scale`, `CharacterVisual.size_scale`), derisi kızıla döner, yaraları açılır. Topuzu iki kez indirir (`pound_repeat`), duvara çarpınca dalga yürür. Ayı yutar (`Devour`): arena kararmaz, kesilmezse ay karnındayken vuruşları ağırlaşır. Yutarken soluğu koparılırsa ay kurtulur, dev daha uzun diz çöker
 - Ruhu çıkarmanın yeri uzun açıklıklardır: saplı kalan topuz, duvara çarpma ve ay yutma
 
 ### Boss: Tepegöz

@@ -32,7 +32,11 @@ extends EnemyStats
 @export_range(0.0, 1.0) var phase_two_ratio := 0.5
 @export var phase_shift_time := 2.2
 @export var wounded_frames: SpriteFrames ## Üç başı sarkan çizim
-@export var devour_time := 3.4 ## Ayı yutması; kesilmezse arena kararır, sn
+@export var health_scale := 2.0 ## Faz 2'de en büyük can bu kadar katlanır, can tam dolar
+@export var size_scale := 1.2 ## Faz 2'de dev bu kadar büyür
+@export var pound_repeat := 1 ## Faz 2'de topuz bu kadar kez daha iner
+@export var wall_waves := true ## Faz 2'de duvara çarpınca toprak dalgası yürür
+@export var devour_time := 3.4 ## Ayı yutması; kesilmezse ay karnında kalır, vuruşu ağırlaşır, sn
 @export var devour_cooldown := 22.0
-@export var dark_time := 13.0 ## Ay bu kadar karnında kalır, sn
+@export var dark_time := 13.0 ## Ay bu kadar karnında kalır, sn (arena kararmaz)
 @export var dark_power := 1.25 ## Ay karnındayken vuruş çarpanı

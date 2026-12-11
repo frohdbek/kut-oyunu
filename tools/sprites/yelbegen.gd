@@ -43,6 +43,9 @@ const ORDER: Array[int] = [0, 6, 2, 4, 1, 5, 3]
 const LENGTHS: Array[float] = [34.0, 44.0, 38.0, 50.0, 40.0, 46.0, 33.0]
 
 var dead_heads: Array[int] = []
+var hide: Array[Color] = Palette.HIDE ## Deri; faz 2'de başka renk
+var hide_far: Array[Color] = Palette.HIDE_FAR
+var scars := 0 ## Gövdedeki kızıl yara çizgileri (faz 2)
 
 
 func _init() -> void:
@@ -78,7 +81,7 @@ func _top(p: Dictionary) -> Vector2:
 
 func _leg(canvas: Canvas, p: Dictionary, side: String) -> void:
 	var near := side == "near"
-	var skin := Palette.HIDE if near else Palette.HIDE_FAR
+	var skin := hide if near else hide_far
 	var start: Vector2 = p.hip + (Vector2(-7, 2) if near else Vector2(8, 2))
 	var lift := maxf(sin(deg_to_rad(p[side + "_toe"])), 0.0) * 9.0
 	var end := reach(start, p[side + "_foot"] - Vector2(0, 6.0 + lift), THIGH_LENGTH + SHIN_LENGTH)
@@ -104,7 +107,7 @@ func _torso(canvas: Canvas, p: Dictionary) -> void:
 	canvas.merged([
 		[p.hip + Vector2(-1, 0), at.call(2, 22), 16.0, 18.5], [at.call(2, 22), at.call(0, 6), 18.5, 19.0],
 		[at.call(-11, 3), at.call(12, 4), 11.0, 11.0],
-	], Palette.HIDE, Palette.HIDE[0])
+	], hide, hide[0])
 	# Göbek plakaları
 	for i in 5:
 		var y := 8.0 + i * 6.0
@@ -114,10 +117,17 @@ func _torso(canvas: Canvas, p: Dictionary) -> void:
 	for i in 16:
 		var x := -15.0 + fposmod(i * 7.3, 20.0)
 		var y := 2.0 + fposmod(i * 11.7, 34.0)
-		canvas.dot(at.call(x, y), Palette.HIDE[1 if i % 3 else 0], true)
-		canvas.dot(at.call(x + 1.0, y), Palette.HIDE[1], true)
+		canvas.dot(at.call(x, y), hide[1 if i % 3 else 0], true)
+		canvas.dot(at.call(x + 1.0, y), hide[1], true)
 	for i in 3:
-		canvas.line(at.call(-10 + i * 4, 14 + i), at.call(-4 + i * 4, 23 + i), Palette.HIDE[3], true)
+		canvas.line(at.call(-10 + i * 4, 14 + i), at.call(-4 + i * 4, 23 + i), hide[3], true)
+	# Faz 2: açık, kızıl yaralar
+	for i in scars:
+		var y := 4.0 + i * 7.0
+		var from: Vector2 = at.call(-14.0 + (i % 2) * 3.0, y)
+		var to: Vector2 = at.call(4.0 + (i % 2) * 2.0, y + 6.0)
+		canvas.line(from, to, Palette.CRIMSON[1], true)
+		canvas.line(from + Vector2(0, -1), to + Vector2(0, -1), Palette.CRIMSON[2], true)
 
 
 func _loincloth(canvas: Canvas, p: Dictionary) -> void:
@@ -173,7 +183,7 @@ func _neck(canvas: Canvas, p: Dictionary, i: int) -> void:
 		if next.y > -7.0:
 			next.y = -7.0
 		points.append(next)
-	var skin := Palette.HIDE if i in [1, 3, 5] else Palette.HIDE_FAR
+	var skin := hide if i in [1, 3, 5] else hide_far
 	if is_dead:
 		skin = Palette.HIDE_DEAD
 	canvas.merged(chain_capsules(points, 6.4, 4.2), skin, skin[0])
@@ -186,7 +196,7 @@ func _neck(canvas: Canvas, p: Dictionary, i: int) -> void:
 
 
 func _head(canvas: Canvas, p: Dictionary, at: Vector2, i: int, is_dead: bool) -> void:
-	var skin := Palette.HIDE if i in [1, 3, 5] else Palette.HIDE_FAR
+	var skin := hide if i in [1, 3, 5] else hide_far
 	var tilt: float = (p.necks - 22.0) * 0.45 + (i - 3) * 5.0 + sin((p.wave * 2.0 + i * 0.3) * TAU) * 3.0
 	if is_dead:
 		skin = Palette.HIDE_DEAD
@@ -206,7 +216,7 @@ func _head(canvas: Canvas, p: Dictionary, at: Vector2, i: int, is_dead: bool) ->
 
 func _arm(canvas: Canvas, p: Dictionary, side: String) -> void:
 	var near := side == "near"
-	var skin := Palette.HIDE if near else Palette.HIDE_FAR
+	var skin := hide if near else hide_far
 	var start := _top(p) + (Vector2(-17, 7) if near else Vector2(17, 6)).rotated(deg_to_rad(p.lean))
 	var hand := reach(start, start + (p.hand if near else p.far_hand), ARM_UPPER + ARM_LOWER)
 	var elbow := joint(start, hand, ARM_UPPER, ARM_LOWER, -1.0)

@@ -38,6 +38,7 @@ func _run() -> void:
 	await _test_hide()
 	await _test_breath()
 	await _test_phase_two()
+	await _test_phase_two_moves()
 	await _test_devour_interrupted()
 	await _test_player_death()
 	await _test_long_fight()
@@ -195,15 +196,36 @@ func _test_phase_two() -> void:
 	await _frames(20)
 	_check("yarı canda üç başı düşüyor", _boss.phase == 2 and _state() == "PhaseShift" and _boss.is_intangible
 			and _boss.visual.sprite.sprite_frames == _boss.stats.wounded_frames)
+	_check("faz 2'de can tam doluyor, iki katına çıkıyor (OD-14)", _boss.health.max_health == _boss.stats.max_health * 2.0
+			and _boss.health.current == _boss.health.max_health)
+	await _frames(80)
+	_check("faz 2'de dev büyüyor", _boss.visual.size_scale > 1.1)
 	_boss.set_physics_process(true)
 	await _until(func() -> bool: return _state() == "Devour", 200)
 	_player.global_position.x = _arena.global_position.x + 60.0
 	await _until(func() -> bool: return _boss.is_dark, 300)
 	await _frames(80)
-	_check("kesilmezse ayı yutuyor, arena kararıyor", _boss.is_dark and _arena.darkness.strength > 0.8 and _boss.hitbox.power > 1.0)
+	_check("kesilmezse ayı yutuyor, vuruşu ağırlaşıyor, arena kararmıyor", _boss.is_dark and _arena.darkness.strength <= 0.01 and _boss.hitbox.power > 1.0)
 	_boss._dark_left = 0.1
 	await _frames(100)
 	_check("ay bir süre sonra geri dönüyor", not _boss.is_dark and _arena.darkness.strength <= 0.01 and _boss.hitbox.power == 1.0)
+
+
+func _test_phase_two_moves() -> void:
+	_boss.phase = 2
+	await _setup(130.0, "Pound")
+	var waves := 0
+	var counted := {}
+	for i in 60 * 5:
+		await physics_frame
+		for wave: Node in _arena.get_children():
+			if wave.get_script() != null and wave.get_script().resource_path.ends_with("ground_wave.gd") and not counted.has(wave):
+				counted[wave] = true
+				waves += 1
+		if _state() != "Pound":
+			break
+	_check("faz 2'de topuz iki kez iniyor (%d dalga)" % waves, waves >= 4)
+	_boss.phase = 1
 
 
 func _test_devour_interrupted() -> void:
@@ -224,7 +246,8 @@ func _test_player_death() -> void:
 	_player.die()
 	await _frames(230)
 	_check("ölünce savaş sıfırlanıyor", not _arena.is_fighting and _state() == "Idle" and _boss.phase == 1
-			and _boss.health.current == _boss.health.max_health and not _level.hud.boss_panel.visible)
+			and _boss.health.current == _boss.health.max_health and _boss.health.max_health == _boss.stats.max_health
+			and _boss.visual.size_scale == 1.0 and not _level.hud.boss_panel.visible)
 	_check("başları ve ay geri geliyor", _arena.darkness.strength <= 0.01 and not _boss.is_dark
 			and _boss.visual.sprite.sprite_frames != _boss.stats.wounded_frames)
 

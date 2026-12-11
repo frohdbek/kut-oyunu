@@ -1,7 +1,14 @@
 extends "res://tools/sprites/yelbegen.gd"
-## Yelbegen'in ikinci fazı: üç baş cansız sarkar.
+## Yelbegen'in ikinci fazı: üç baş cansız sarkar; derisi yanık kızıla döner, gövdesi açık yaralarla dolu.
+
+## Yanık, kızıla dönmüş deri
+const HIDE_RAGE: Array[Color] = [Color("1f0a0e"), Color("5e1b22"), Color("9a3428"), Color("d0613a")]
+const HIDE_RAGE_FAR: Array[Color] = [Color("170910"), Color("43151d"), Color("702a26"), Color("a14c36")]
 
 
 func _init() -> void:
 	super()
 	dead_heads = [1, 4, 6]
+	hide = HIDE_RAGE
+	hide_far = HIDE_RAGE_FAR
+	scars = 5

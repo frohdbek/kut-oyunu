@@ -37,3 +37,5 @@ func physics_update(delta: float) -> void:
 		GameFeel.shake(hitbox.attack.impact_shake)
 		GameFeel.spawn_dust(boss.arena, boss.global_position + Vector2(boss.facing * 40.0, 0))
 		AudioManager.play_at(&"yelbegen_pound", boss.global_position)
+		if boss.phase == 2 and stats.wall_waves:
+			boss.spawn_waves()

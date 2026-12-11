@@ -1,5 +1,5 @@
 extends YelbegenState
-## Üç başı düşer, kalanlar öfkeyle kükrer.
+## Üç başı düşer, kalanlar öfkeyle kükrer; dev büyür, canı tam dolar.
 
 var _elapsed := 0.0
 var _has_roared := false
@@ -11,6 +11,7 @@ func enter() -> void:
 	boss.is_intangible = true
 	boss.is_ripped = false
 	boss.shed_heads()
+	boss.swell()
 	boss.release_moon()
 	GameFeel.moment(6.0)
 	GameFeel.spawn_dust(boss.arena, boss.global_position, 2.0)

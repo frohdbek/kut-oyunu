@@ -1,7 +1,9 @@
 class_name Yelbegen
 extends Boss
 ## Derisi kılıcı zor geçirir. Soluğu (YelbegenBreath) başlar arasında gezer; ruh onu koparınca diz çöker.
-## Faz 2: üç başı düşer, ayı yutup arenayı karartır. Yutarken soluğu koparılırsa ay kurtulur.
+## Faz 2: üç başı düşer, canı tam dolar ve iki katına çıkar; büyür, derisi kızıla döner, yaralar açılır.
+## Topuzu iki kez indirir, duvara çarpınca dalga yürür. Ayı yutar (arena kararmaz, vuruşu ağırlaşır);
+## yutarken soluğu koparılırsa ay kurtulur.
 
 var phase := 1
 var is_dark := false
@@ -59,13 +61,14 @@ func swallow_moon() -> void:
 	is_dark = true
 	_dark_left = boss_stats().dark_time
 	hitbox.power = boss_stats().dark_power
+	visual.modulate = Color(1.15, 1.1, 1.35) # Ay karnında: deri soluk ışır
 	AudioManager.play_at(&"yelbegen_gulp", global_position)
 
 
 func release_moon() -> void:
 	is_dark = false
 	hitbox.power = 1.0
-	arena.set_darkness(false)
+	visual.modulate = Color.WHITE
 
 
 func can_lose_breath() -> bool:
@@ -88,6 +91,15 @@ func shed_heads() -> void:
 	visual.set_frames(boss_stats().wounded_frames)
 
 
+## Faz 2'nin gücü: can tam dolar ve katlanır, dev büyür.
+func swell() -> void:
+	health.max_health = stats.max_health * boss_stats().health_scale
+	health.reset()
+	var tween := create_tween()
+	tween.tween_property(visual, "size_scale", boss_stats().size_scale, 0.0 if UI.is_calm() else 1.2) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
 func spawn_waves() -> void:
 	var at := arena.clamp_x(global_position.x + facing * boss_stats().wave_offset, 4.0)
 	for side: int in [-1, 1]:
@@ -104,6 +116,9 @@ func reset() -> void:
 		return
 	phase = 1
 	is_ripped = false
+	health.max_health = stats.max_health
+	health.reset()
+	visual.size_scale = 1.0
 	_devour_cooldown_left = 0.0
 	visual.set_frames(_whole_frames)
 	breath.restore()
