@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/traps/swinging_log.tscn" id="14_5jajs"]
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="15_32p1l"]
 [ext_resource type="PackedScene" path="res://scenes/objects/shortcut_gate.tscn" id="16_ulkd3"]
+[ext_resource type="PackedScene" path="res://scenes/objects/devrik_kayin_gate.tscn" id="devrik_kayin"]
 [ext_resource type="PackedScene" path="res://scenes/objects/thorn_wall.tscn" id="17_373fd"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="18_n0r52"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_kurt/kara_kurt.tscn" id="19_cbo66"]
@@ -532,7 +533,7 @@ target_level = "res://scenes/levels/yazi/kurgan_yazisi.tscn"
 exit_id = "yazi_orman"
 arrival_offset = Vector2(48, 0)
 
-[node name="YaziGate" parent="." unique_id=69522269 instance=ExtResource("16_ulkd3")]
+[node name="YaziGate" parent="." unique_id=69522269 instance=ExtResource("devrik_kayin")]
 position = Vector2(152, 240)
 gate_id = "yazi_kapisi"
 

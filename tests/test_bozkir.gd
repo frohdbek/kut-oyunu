@@ -91,9 +91,11 @@ func _test_orman_gate() -> void:
 	_player.respawn(gate.position + Vector2(30, 0))
 	await _frames(10)
 	_check("ormandan açılıyor", gate._is_on_opening_side())
+	_check("Yazı yanında kapı yerine devrik kayın (OD-21)", gate.scene_file_path.ends_with("devrik_kayin_gate.tscn") and gate.topple != 0.0)
 	gate._on_interacted()
-	await _frames(70)
+	await _frames(120)
 	_check("açılan kapı kayda geçiyor", _game.has_flag(gate._flag()))
+	_check("ormandan itilen kayın devrilip yolu açıyor", gate.is_open and gate.visual.modulate.a < 0.05)
 	var steps: Array = [_level.tiles.local_to_map(Vector2(240, 336)), _level.tiles.local_to_map(Vector2(224, 288))]
 	_check("kayanın üstüne tahta basamaklarla çıkılıyor", steps.all(func(c: Vector2i) -> bool: return _level.tiles.get_cell_source_id(c) != -1))
 	await _close()

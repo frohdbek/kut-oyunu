@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/shortcut_gate.tscn" id="gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/devrik_kayin_lit.tres" id="image"]
+
+[node name="DevrikKayin" instance=ExtResource("gate")]
+open_text = "E: Devrik kayını it"
+locked_text = "Kökü dikili; ormandan itilir"
+topple = -88.0
+open_sound = &"log_fall"
+open_time = 1.1
+
+[node name="Sprite" parent="Visual" index="0"]
+texture = ExtResource("image")
+offset = Vector2(-36, -80)
+
+[node name="Prompt" parent="Interactable" index="1"]
+offset_left = -100.0
+offset_right = 100.0

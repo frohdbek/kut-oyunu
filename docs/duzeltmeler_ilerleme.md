@@ -36,7 +36,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-18 At sesleri
 - [x] OD-19 Bozkır müziği
 - [x] OD-20 Kurgan Yazısı: yılkı azalsın, arka planda koşan sürü
-- [ ] OD-21 Kurgan Yazısı'nın doğu kapısı anlamlı engel olsun
+- [x] OD-21 Kurgan Yazısı'nın doğu kapısı anlamlı engel olsun
 - [ ] OD-22 Kurgan Yazısı'nın ortasındaki aşağı kapı
 - [ ] OD-23 Kurgan Yazısı'nın ortasındaki kaya
 
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-21 Kurgan Yazısı'nın doğu kapısı:** Kapı aslında Kara Orman'ın batı kayasında (`YaziGate`), Yazı'dan gelince ilk görülen yer. Düz tahta kapı yerine **devrik kayın** kondu: kökünden sökülmüş ak kabuklu bir ağaç, kök tabağı Yazı'ya dönük bir duvar gibi dikili, kırık gövdesi ormana yatar. Yazı tarafından "Kökü dikili; ormandan itilir" der; ormandan E ile itilince kayın devrilip kayanın kenarından düşer. Kayıt bayrağı aynı (`yazi_kapisi`): eski kayıtta açılmış kapı açık kalır. `ShortcutGate` genelleşti: `topple` açısı verilirse kalkmak yerine devrilir, `open_sound` ile kendi sesi. Ormanın Yazı'ya kapanışı, orman iyesinin yol kesmesi [YORUM].
 - **OD-20 Kurgan Yazısı'nın atları:** Çevredeki yılkı 13'ten 7'ye indi (Herd1 3, Herd2 4). Arka plana `DistantHerd` kondu: yakın paralaks katmanının çocuğu, sırtın çizgisini katmanın resminden okur, dokuz yılkı 22 sn dörtnala geçer, 33 sn görünmez; oynanışa dokunmaz, Düşük efektte çizilmez. Yakın tepeler oyun zemininin arkasında kalıyordu, sürü görünsün diye katman 50 px yukarı alındı; böylece sırttaki balbal ve ağaç silüetleri de göründü.
 - **OD-19 Bozkır müziği:** `bozkir` (65 sn, döngü): iki telli kopuzun ağır ezgisi, alt tel ve beşlisiyle dem, ikinci yarıda uzaktan hömey, dört ölçüde bir çok hafif davul. `Level.music` yeni alan; Kurgan Yazısı, Ak Yazı ve Yer Ucu'nda çalar, savaş bölgeleri sessiz kalır. Ortam sesi müziğin altında sürer. Yeraltına inilen yerde müzik susar.
 - **OD-17 Atı çağırma:** H / gamepad aşağı ok (`call_horse`). Alp ıslık çalar; at bulunmuşsa, alp yayaysa ve hem alp hem at aynı `HorseZone` içindeyse at dörtnala kalkıp alp'in arkasına gelir ve orada bekler. Alp 640 px uzaklaşır ya da bölgeden çıkarsa at kazığına döner. Bölgenin dışında ıslık boşa gider, altyazı "At bu yola giremez." der. Çağırma biçimi kaynakta bulunamadı: ıslık [YORUM]. Kontroller tablosuna eksik büyü tuşları da eklendi.

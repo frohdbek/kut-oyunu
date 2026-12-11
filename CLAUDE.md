@@ -189,7 +189,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 
 ### Bölge 2 planı: Kara Orman
 `scenes/levels/orman/kara_orman.tscn`:
-1. **Yüzey (soldan sağa):** Mağara ağzı (üstündeki kayaya tahta basamaklarla çıkılır; kayanın üstündeki kapı yalnızca ormandan açılır, ardı Kurgan Yazısı) → orman ağzı ağacı → kapan ve kurtlar → kazıklı çukur (çürük tahtalar) → sallanan kütük, okçu kulesi, ikinci kütük → ilk kuyu
+1. **Yüzey (soldan sağa):** Mağara ağzı (üstündeki kayaya tahta basamaklarla çıkılır; kayanın üstünde yolu **devrik kayın** tıkar, yalnızca ormandan itilip devrilir, ardı Kurgan Yazısı; `ShortcutGate.topple`) → orman ağzı ağacı → kapan ve kurtlar → kazıklı çukur (çürük tahtalar) → sallanan kütük, okçu kulesi, ikinci kütük → ilk kuyu
 2. **Kök tüneli:** Kazık çukuru → kütük → dipsiz çukur (üç çürük tahta) → ikinci kuyudan yüzeye
 3. **Kısayol:** Orman içi ağacının solundaki kapı yalnızca sağdan açılır, ormanın başına bağlar
 4. **Kök geçidi (isteğe bağlı, yalnızca ruhla):** İlk kuyunun solunda; dipsiz çukur ve kök köprü → düğümlü kütük → süreli düğümle açılan perde → Kalkanlı Gölge, Abası Okçu, ikinci ata tılsımı ve **muska**

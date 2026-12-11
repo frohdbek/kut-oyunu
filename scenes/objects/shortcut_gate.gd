@@ -9,6 +9,8 @@ extends StaticBody2D
 @export var open_text := "E: Kapıyı aç"
 @export var locked_text := "Bu taraftan açılmıyor"
 @export var lever_text := "Bir kolla kalkıyor olmalı"
+@export var topple := 0.0 ## Derece; 0 değilse kapı kalkmaz, bu yöne devrilip kenardan düşer (devrik ağaç gibi engeller)
+@export var open_sound := &"gate"
 
 var is_open := false
 
@@ -20,7 +22,7 @@ var is_open := false
 func _ready() -> void:
 	interactable.interacted.connect(_on_interacted)
 	if GameManager.has_flag(_flag()):
-		visual.position.y = -open_height
+		_show_open()
 		_set_open()
 
 
@@ -41,16 +43,31 @@ func open(instant := false) -> void:
 		return
 	interactable.enabled = false
 	if instant:
-		visual.position.y = -open_height
+		_show_open()
 		_set_open()
 		return
 	GameManager.set_flag(_flag())
 	SaveManager.save_game()
 	GameFeel.shake(2.0)
-	AudioManager.play_at(&"gate", global_position)
+	AudioManager.play_at(open_sound, global_position)
 	var tween := create_tween()
+	if topple != 0.0:
+		# Devrilir: önce ağır ağır yatar, sonra kenardan düşüp kaybolur
+		tween.tween_property(visual, "rotation_degrees", topple, open_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tween.tween_callback(_set_open)
+		tween.tween_callback(func() -> void: GameFeel.shake(3.0); AudioManager.play_at(&"body_fall", global_position))
+		tween.tween_property(visual, "position:y", open_height, 0.5).set_ease(Tween.EASE_IN)
+		tween.parallel().tween_property(visual, "modulate:a", 0.0, 0.5)
+		return
 	tween.tween_property(visual, "position:y", -open_height, open_time)
 	tween.tween_callback(_set_open)
+
+
+func _show_open() -> void:
+	if topple != 0.0:
+		visual.hide()
+	else:
+		visual.position.y = -open_height
 
 
 func _set_open() -> void:
