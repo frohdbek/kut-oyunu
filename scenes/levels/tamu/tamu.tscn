@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="10_hp02a"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/yek/yek.tscn" id="12_xa3dk"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/erlik/erlik_arena.tscn" id="13_3sih0"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ors_kurbagasi/ors_kurbagasi.tscn" id="14_yg64v"]
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="15_5t006"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="17_rfi5i"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_6ywsp"]
@@ -122,6 +123,15 @@ position = Vector2(1936, 768)
 [node name="OtagYanki" parent="." unique_id=1327073425 instance=ExtResource("22_6ywsp")]
 position = Vector2(1880, 740)
 line = "Bana verileni aldım. Veren senin hanındı, alan ben."
+
+[node name="OrsKurbagasi1" parent="." unique_id=1789603289 instance=ExtResource("14_yg64v")]
+position = Vector2(820, 192)
+
+[node name="OrsKurbagasi2" parent="." unique_id=2028204260 instance=ExtResource("14_yg64v")]
+position = Vector2(1100, 480)
+
+[node name="OrsKurbagasi3" parent="." unique_id=924488635 instance=ExtResource("14_yg64v")]
+position = Vector2(1000, 768)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(120, 192)

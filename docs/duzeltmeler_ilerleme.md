@@ -15,7 +15,14 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-08 Silah, zırh, takı düşme olasılığı %2
 - [x] OD-09 Balta Kara Orman'da, mızrak 3. ya da 4. haritada
 - [x] OD-10 Mağaraya özgü düşmanlar
-- [ ] OD-11 Tamu'ya özgü düşmanlar ve mini bosslar (Örs Kurbağası, Kordoy, Aldaçı, Yutpa, Temir Kan)
+- [ ] OD-11 Tamu'ya özgü düşmanlar ve mini bosslar
+  - [x] OD-11a Örs Kurbağası (yeni çizim; ölünce kızgın demir)
+  - [ ] OD-11b Kordoy (körükten doğan kuş, zehirli bulut)
+  - [ ] OD-11c Aldaçı (Erlik'in elçisi, yanında büyü susar)
+  - [ ] OD-11d Yek'in kendi çizimi
+  - [ ] OD-11e Mini boss Yutpa
+  - [ ] OD-11f Mini boss Temir Kan
+  - [ ] OD-11g Erlik Han'ın kendi çizimi
 
 ## C. Bosslar
 - [ ] OD-12 Albastı'nın gölge klonları yalnızca ruhla yok edilir

@@ -33,6 +33,15 @@ func _run() -> void:
 	_check("dinlenme yeri Erlik'in ocağı", level.get_node("Ocak").tree_id == "tamu_ocak")
 	var yek: Node = level.get_node("Yek1")
 	_check("Yek düşman ve kendi sayıları", yek.is_in_group(&"enemies") and yek.stats.display_name == "Yek")
+	# OD-11: Tamu'ya özgü düşmanlar yerde ve uyanık değil
+	var misplaced: Array[String] = []
+	var kinds := {}
+	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
+		kinds[enemy.stats.display_name] = true
+		if not enemy.is_on_floor() and not enemy.is_in_group(&"bosses") or enemy.state_machine.current.name not in [&"Idle", &"Asleep", &"Landed"]:
+			misplaced.append(enemy.name)
+	_check("düşmanlar yerinde %s" % [misplaced], misplaced.is_empty())
+	_check("Örs Kurbağası Tamu'da", kinds.has("Örs Kurbağası"))
 	_tiles = level.get_node("Tiles")
 	var start := _tiles.local_to_map(player.global_position + Vector2(0, -4))
 	var otag := Vector2i(140, 47)

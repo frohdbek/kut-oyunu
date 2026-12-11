@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/boiling_spill.tscn" id="spill"]
+
+[node name="HotIron" instance=ExtResource("spill")]
+modulate = Color(1.9, 0.6, 0.35, 1)
+width = 34.0
+lifetime = 3.0

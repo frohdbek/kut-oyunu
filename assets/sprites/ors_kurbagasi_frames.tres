@@ -1,0 +1,259 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/ors_kurbagasi.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ors_kurbagasi_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = SubResource("lit")
+region = Rect2(128, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = SubResource("lit")
+region = Rect2(192, 0, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 56, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 56, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_2"]
+atlas = SubResource("lit")
+region = Rect2(128, 56, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_3"]
+atlas = SubResource("lit")
+region = Rect2(192, 56, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_move_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 112, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_move_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 112, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_move_2"]
+atlas = SubResource("lit")
+region = Rect2(128, 112, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_move_3"]
+atlas = SubResource("lit")
+region = Rect2(192, 112, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Chase_move_4"]
+atlas = SubResource("lit")
+region = Rect2(256, 112, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 168, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 168, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_windup_2"]
+atlas = SubResource("lit")
+region = Rect2(128, 168, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 224, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_active_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 224, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_active_2"]
+atlas = SubResource("lit")
+region = Rect2(128, 224, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 280, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 280, 64, 56)
+
+[sub_resource type="AtlasTexture" id="leap_recovery_2"]
+atlas = SubResource("lit")
+region = Rect2(128, 280, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Hurt_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 336, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Hurt_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 336, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Stunned_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 392, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Stunned_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 392, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Dead_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 448, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Dead_1"]
+atlas = SubResource("lit")
+region = Rect2(64, 448, 64, 56)
+
+[sub_resource type="AtlasTexture" id="Dead_2"]
+atlas = SubResource("lit")
+region = Rect2(128, 448, 64, 56)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Chase_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_3")
+}],
+"loop": true,
+"name": &"Chase",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Chase_move_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_4")
+}],
+"loop": true,
+"name": &"Chase_move",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("leap_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("leap_windup_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("leap_windup_2")
+}],
+"loop": false,
+"name": &"leap_windup",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("leap_active_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("leap_active_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("leap_active_2")
+}],
+"loop": false,
+"name": &"leap_active",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("leap_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("leap_recovery_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("leap_recovery_2")
+}],
+"loop": false,
+"name": &"leap_recovery",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Hurt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hurt_1")
+}],
+"loop": false,
+"name": &"Hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Stunned_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Stunned_1")
+}],
+"loop": true,
+"name": &"Stunned",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Dead_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Dead_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Dead_2")
+}],
+"loop": false,
+"name": &"Dead",
+"speed": 8.0
+}]

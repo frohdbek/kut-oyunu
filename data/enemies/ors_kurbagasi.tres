@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/ors_leap.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Örs Kurbağası"
+max_health = 70.0
+kut_reward = 70
+poise = 25.0
+blood_color = Color(0.9, 0.35, 0.15, 1)
+move_speed = 70.0
+detection_range = 160.0
+lose_range = 260.0
+vertical_range = 50.0
+attack_range = 80.0
+attack_cooldown = 1.0
+cooldown_variance = 0.6
+retreat_after_attack = true
+retreat_speed = 70.0
+retreat_time = 0.5
+combo = Array[ExtResource("2")]([ExtResource("3")])
+alert_sound = &"broth_sizzle"
+death_sound = &"broth_pour"
