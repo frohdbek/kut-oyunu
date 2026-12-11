@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen.wav" id="music"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen_ofke.wav" id="rage"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/runes/kara_kus.png" id="intro_runes"]
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -23,6 +24,8 @@ size = Vector2(240, 120)
 script = ExtResource("1")
 boss_id = "kara_kus"
 victory_text = "KARA KUŞ YATIŞTI"
+intro_runes = ExtResource("intro_runes")
+intro_epithet = "Ağacın tepesindeki göz"
 bounds = Rect2(0, -256, 960, 256)
 music = ExtResource("music")
 rage_music = ExtResource("rage")

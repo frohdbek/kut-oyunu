@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/albasti.wav" id="music"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/albasti_ofke.wav" id="rage"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/runes/albasti.png" id="intro_runes"]
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -27,6 +28,8 @@ shader = ExtResource("3")
 script = ExtResource("1")
 boss_id = "albasti"
 victory_text = "ALBASTI YENİLDİ"
+intro_runes = ExtResource("intro_runes")
+intro_epithet = "Umay'ın bıraktığı boşlukta"
 music = ExtResource("music")
 rage_music = ExtResource("rage")
 

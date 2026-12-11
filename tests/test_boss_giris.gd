@@ -1,0 +1,91 @@
+extends SceneTree
+## Boss girişi testi (OD-13): ilk girişte kara şeritler, Göktürk ve Türkçe ad; alp kilitli, boss bekler.
+## Tek tuş geçer. Görülen giriş kayda geçer; ikinci denemede yalnızca kısa ad bandı çıkar, savaş hemen başlar.
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_boss_giris.gd
+
+const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+
+var _failures := 0
+var _level: Node2D
+var _player: CharacterBody2D
+var _arena: Node2D
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var save: Node = root.get_node("SaveManager")
+	var game: Node = root.get_node("GameManager")
+	save.save_path = "user://test_save.json"
+	save.delete_save()
+	save.load_game()
+	_level = load(LEVEL).instantiate()
+	root.add_child(_level)
+	await _frames(5)
+	_player = _level.get_node("Player")
+	_arena = _level.get_node("AlbastiArena")
+	var boss: Node = _arena.get_node("Boss")
+	_player.respawn(_arena.global_position + Vector2(90.0, 0.0))
+	await _until(func() -> bool: return _arena.is_fighting, 120)
+	await _frames(10)
+	var intro: Node = _arena.intro
+	_check("ilk girişte giriş sahnesi", is_instance_valid(intro) and intro.is_blocking())
+	if is_instance_valid(intro):
+		_check("Göktürk harfli ad ve Türkçe ad", intro.runes.texture != null and intro.title.text == "ALBASTI")
+	_check("giriş sürerken alp kilitli, boss bekliyor", _player.input_locked and boss.state_machine.current.name == &"Idle")
+	_check("giriş görüldü diye kayda geçiyor", game.has_flag(_arena.intro_flag()))
+	await _tap(KEY_ENTER)
+	await _frames(5)
+	_check("tek tuşla geçiliyor", not _player.input_locked and boss.state_machine.current.name != &"Idle"
+			and _level.hud.boss_panel.visible)
+	# Ölüp yeniden girince kısa bant
+	_player.die()
+	await _frames(30)
+	_level.restart()
+	await _frames(30)
+	_player.respawn(_arena.global_position + Vector2(90.0, 0.0))
+	await _until(func() -> bool: return _arena.is_fighting, 120)
+	await _frames(3)
+	intro = _arena.intro
+	_check("ikinci girişte kısa bant, kilit yok", is_instance_valid(intro) and not intro.is_blocking() and not _player.input_locked)
+	_check("ikinci girişte savaş hemen başlıyor", boss.state_machine.current.name != &"Idle")
+	await _frames(120)
+	_check("kısa bant kendiliğinden gidiyor", not is_instance_valid(_arena.intro))
+	save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _until(condition: Callable, limit := 400) -> void:
+	for i in limit:
+		if condition.call():
+			return
+		await physics_frame
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _tap(code: Key) -> void:
+	_key(code, true)
+	await process_frame
+	await process_frame
+	_key(code, false)
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _check(label: String, passed: bool) -> void:
+	if not passed:
+		_failures += 1
+	print("%s  %s" % ["OK  " if passed else "HATA", label])

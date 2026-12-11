@@ -26,7 +26,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 
 ## C. Bosslar
 - [x] OD-12 Albastı'nın gölge klonları yalnızca ruhla yok edilir
-- [ ] OD-13 Boss giriş sahneleri
+- [x] OD-13 Boss giriş sahneleri
 - [ ] OD-14 Yelbegen faz 2
 - [ ] OD-15 Aşçıbaşı'na yeni saldırılar
 - [ ] OD-16 Erlik Han arenası alevlerle aydınlanır
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-13 Boss girişleri:** Göktürk harfleri elle çizilmedi: `tools/ui/build_runes.gd` gerçek Old Turkic harflerini (Unicode) geliştirme makinesindeki yazı tipinden (Windows: Segoe UI Historic) piksel piksel basıp `assets/ui/runes/` içine PNG yazar; oyun yazı tipine bağlı değildir. Yazımlar sesçil aktarım, ünlüler kısmen yazıldı. İlk girişte kamera boss'a kayar, kara şeritler iner, alp kilitlenir, boss bekler (3,2 sn); onay, saldırı, zıplama ya da duraklat tuşu geçer. Görülünce kayda geçer (`giris:<arena>`), sonraki denemelerde yalnızca 1,4 sn'lik ad bandı çıkar, oyunu durdurmaz. Mini bosslarda giriş yok.
 - **OD-12 Albastı'nın hayaletleri:** "Hayalet" Albastı'nın faz 2'de çağırdığı gölge klonları olarak yorumlandı (Oba'daki Üzüt zaten yalnızca ruhla ve büyüyle dağılıyordu; klonlar kılıçla tek vuruşta ölüyordu, istenen fark buydu). Klonlar artık Üzüt kuralını izliyor: kılıç ve ok içinden geçer (klon saydamlaşıp dalgalanır, ruh sesi çıkar), yalnızca ruh kutunu koparınca ya da büyü değince dağılır. Bedendeyken yarı saydam, ruh çıkınca tam görünür. Klonlar ruhun bulabilmesi için `enemies` grubuna girdi; bölüm sıfırlanınca yeniden doğmaz, söner.
 - **OD-11g Erlik'in çizimi:** Kara Gölge'nin iskeleti ve hamleleri korundu (saldırı verisi değişmesin), çizim iki kat yerel boyda yapıldı: demir taç, boynuz, kara bıyık ve sakal, kızıl astarlı kara kaftan. Eski sahnede `Visual.scale = 2` yön değişince `scale.x` ±1'e döndüğü için Erlik yarı eninde görünüyordu; bu da düzeldi. Kara Kız hâlâ Ocak İyesi'nin çizimini koyu boyayla kullanıyor (Bayterek düşmanı, OD-11'in kapsamı Tamu): Ertelenenler'de.
 - **OD-11f Temir Kan:** Erlik'in borcuna benzemesin diye kalıcı bir zırh kuralı seçildi: üç demir pul kılıcın yalnızca %35'ini geçirir, ruh her koparışta bir pul düşürür (geri gelmez). Üç saldırıda bir örs çekicini yere indirir, iki yanına Örs Kurbağası'nın kızgın demirini saçar. Orta katın doğu ucuna, kıl köprünün ötesindeki demirhaneye kondu; Yek2 alt salona taşındı.
@@ -69,6 +70,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - **OD-10:** Mağaranın içindeki Oba düşmanlarının yerine yeni bir tür geldi: **Kulaklı**, Er-Töştük'teki yerin dibinin kulaklı devlerinden (Ögel M1 s. 540, 544–545). Yeni çizimi var. Kör Tepegöz'ün ses kuralını bölgeye yayıyor: sessiz yürüyen alp yanından geçebilir, koşan ya da vuran duyulur. Mağara bu sayede gizlenerek geçilen bir yere dönüşüyor ve Tepegöz'ün ikinci fazına hazırlık oluyor. Üç Kara Gölge ve bir Kalkanlı Gölge kalktı, yerlerine dört Kulaklı kondu. Kalkanlı Gölge'lerden ikisi kaldı (plan B.1: "azalır"); yamaçtaki kurtlar ve okçular dağ eteğinde, açıkta oldukları için kaldı. Mağaranın düşman ailesi artık Kazancı, Kulaklı ve Aşçıbaşı.
 
 ## Kullanıcıya sorular
+- **Boss adlarının Göktürk yazımı** (`tools/ui/build_runes.gd`, `WORDS`): Albastı, Yelbegen, Tepegöz, Kara Kuş, Erlik için harf seçimleri ses aktarımıdır; bir Göktürk yazısı bilenin bakması iyi olur.
 
 ## Ertelenenler
 - **Kara Kız'ın kendi çizimi:** Bayterek'te; Tamu işleri önce geldi. Ocak İyesi'nin koyu boyalı çizimi iş görüyor.

@@ -297,6 +297,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Pençeler parry edilebilir, yere çakılma edilemez (takla veya blok)
 - Klonlar (`golge_klon.gd`) hayalettir: kılıç ve ok içinden geçer (klon dalgalanır), yalnızca ruh kutunu koparınca ya da büyüyle dağılır; bedendeyken yarı saydamdır. Bir kez saldırıp dağılırlar
 - Boss can barı ekranın altında, adıyla birlikte
+- **Giriş sahnesi** (her boss, `BossIntro`, `scenes/ui/boss_intro.tscn`): Arenaya ilk girişte kara şeritler, kamera boss'a kayar, adı Göktürk harfleriyle (`BossArena.intro_runes`, `assets/ui/runes/`, üretim `tools/ui/build_runes.gd`) ve Türkçe, altında kısa söz (`intro_epithet`). Onay, saldırı, zıplama ya da duraklat geçer. Görülen giriş kayda geçer (`giris:<arena>`); sonra yalnızca kısa ad bandı. Testler `GameManager.skip_boss_intros` ile atlar
 - Savaş başlayınca arena kapısı kapanır; yenilen boss kayda geçer ve geri gelmez
 
 ### Boss: Yelbegen

@@ -18,6 +18,7 @@ func _run() -> void:
 	save.save_path = "user://test_save.json"
 	save.delete_save()
 	save.load_game()
+	root.get_node("GameManager").skip_boss_intros = true # Giriş ayrı sınanıyor (test_boss_giris)
 	var level: Node = load(TAMU).instantiate()
 	root.add_child(level)
 	await _frames(10)

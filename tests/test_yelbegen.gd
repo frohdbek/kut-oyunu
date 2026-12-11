@@ -26,6 +26,7 @@ func _run() -> void:
 	_save.save_path = "user://test_save.json"
 	_save.delete_save()
 	_save.load_game()
+	root.get_node("GameManager").skip_boss_intros = true # Giriş ayrı sınanıyor (test_boss_giris)
 	await _open_level()
 
 	await _test_thorns()

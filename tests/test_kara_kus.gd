@@ -19,6 +19,7 @@ func _run() -> void:
 	save.save_path = "user://test_save.json"
 	save.delete_save()
 	save.load_game()
+	root.get_node("GameManager").skip_boss_intros = true # Giriş ayrı sınanıyor (test_boss_giris)
 	_level = load(BAYTEREK).instantiate()
 	root.add_child(_level)
 	await _frames(10)

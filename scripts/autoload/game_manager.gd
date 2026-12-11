@@ -39,6 +39,8 @@ var goods: Dictionary[String, int] = {} ## Sarf eşyalarının sayısı
 var weapon_levels: Dictionary[String, int] = {} ## Demircinin güçlendirdiği silahlar: kimlik → kademe
 signal weapon_upgraded(id: String)
 ## Bölge geçişinde taşınanlar. Yeni bölüm okuyunca boşalır, kayda yazılmaz.
+var skip_boss_intros := false ## Testler için: boss girişleri hiç oynatılmaz (kayda geçmez)
+
 var travel_exit := ""
 var travel_health := 0.0
 var travel_flasks := 0

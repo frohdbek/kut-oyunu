@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/tepegoz.wav" id="music"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/tepegoz_ofke.wav" id="rage"]
 
+[ext_resource type="Texture2D" path="res://assets/ui/runes/tepegoz.png" id="intro_runes"]
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -24,6 +25,8 @@ size = Vector2(56, 40)
 script = ExtResource("1")
 boss_id = "tepegoz"
 victory_text = "TEPEGÖZ YENİLDİ"
+intro_runes = ExtResource("intro_runes")
+intro_epithet = "Çobanın suçu, perinin oğlu"
 bounds = Rect2(0, -256, 800, 256)
 music = ExtResource("music")
 rage_music = ExtResource("rage")

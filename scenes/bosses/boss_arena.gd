@@ -10,8 +10,15 @@ extends Node2D
 @export_range(0.0, 1.0) var darkness_strength := 1.0 ## set_darkness() en çok bu kadar karartır
 @export var music: AudioStream
 @export var rage_music: AudioStream ## Müziğe eşlik eden katman; boss set_rage() ile açar
+@export_group("Giriş")
+@export var intro_runes: Texture2D ## Boss'un adı Göktürk harfleriyle (tools/ui/build_runes.gd)
+@export var intro_epithet := "" ## Adın altındaki kısa söz
+@export var intro_time := 3.2 ## İlk görüşte süre, sn; sonra kısa ad bandı
+
+const INTRO_SCENE := preload("res://scenes/ui/boss_intro.tscn")
 
 var is_fighting := false
+var intro: BossIntro
 
 @onready var boss: Boss = $Boss
 @onready var trigger: Area2D = $Trigger
@@ -39,6 +46,8 @@ func is_defeated() -> bool:
 
 ## Bölüm, oyuncu dirilince veya dinlenince çağırır. Boss kendini Enemy.reset() ile toparlar.
 func reset() -> void:
+	if is_instance_valid(intro):
+		intro.skip()
 	if is_fighting:
 		_end_fight()
 
@@ -72,6 +81,20 @@ func _on_trigger_entered(body: Node2D) -> void:
 	_set_door_closed(true)
 	AudioManager.play_at(&"arena_door", $Door.global_position)
 	AudioManager.play_music(music, rage_music)
+	if not GameManager.skip_boss_intros:
+		var seen := GameManager.has_flag(intro_flag())
+		GameManager.set_flag(intro_flag())
+		intro = INTRO_SCENE.instantiate()
+		add_child(intro)
+		intro.play(boss, body, intro_runes, boss.stats.display_name, intro_epithet, not seen, intro_time)
+		if not seen:
+			boss.set_physics_process(false)
+			await intro.finished
+			if not is_instance_valid(boss):
+				return
+			boss.set_physics_process(true)
+			if not is_fighting:
+				return
 	_hud().show_boss(boss.stats.display_name, boss.health)
 	boss.wake()
 
@@ -107,6 +130,11 @@ func _set_door_closed(closed: bool) -> void:
 
 func _hud() -> HUD:
 	return (owner as Level).hud
+
+
+## Girişin görüldüğü kayıt adı; bir kez görülünce kısa banda döner.
+func intro_flag() -> String:
+	return "giris:%s" % _flag()
 
 
 func _flag() -> String:
