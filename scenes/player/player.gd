@@ -36,6 +36,7 @@ var facing := 1
 var is_invulnerable := false
 ## Heybe açıkken oyuncu tuşlara tepki vermez; oyun ise durmaz.
 var input_locked := false
+var swallowed_by: Node2D = null ## Yutpa'nın karnındaysa: beden yalnızca ruhunu çıkarabilir
 ## Ağır saldırının şarj oranı, 0–1.
 var charge := 0.0
 ## Hurt durumunun süresi; normal vuruş ve blok kırılması farklıdır.
@@ -130,6 +131,9 @@ func _physics_process(delta: float) -> void:
 	_update_timers(delta)
 	_fall_speed = maxf(velocity.y, 0.0) if not is_on_floor() else _fall_speed
 	state_machine.physics_update(delta)
+	if swallowed_by != null:
+		velocity.x = 0.0
+		global_position.x = swallowed_by.global_position.x
 	_try_switch_weapon()
 	_try_switch_spell()
 	move_and_slide()
@@ -144,7 +148,7 @@ func is_dead() -> bool:
 
 
 func move_input() -> float:
-	return 0.0 if input_locked else Input.get_axis(&"move_left", &"move_right")
+	return 0.0 if input_locked or (swallowed_by != null and state_machine.current.name != &"Spirit") else Input.get_axis(&"move_left", &"move_right")
 
 
 func apply_gravity(delta: float) -> void:
@@ -480,7 +484,7 @@ func take_weapon(new_weapon: WeaponData) -> void:
 
 ## Tuş basılı mı; heybe açıkken hiçbir tuş basılı sayılmaz.
 func is_held(action: StringName) -> bool:
-	return not input_locked and Input.is_action_pressed(action)
+	return not input_locked and swallowed_by == null and Input.is_action_pressed(action)
 
 
 func wants_sprint() -> bool:
@@ -557,7 +561,18 @@ func can_interact() -> bool:
 	return is_on_floor() and state_machine.current.name in [&"Idle", &"Run"]
 
 
+## Yutpa yutar: beden görünmez, karnın içinde kalır. null verilince dışarı tükürülür.
+func swallow(by: Node2D) -> void:
+	swallowed_by = by
+	visual.visible = by == null
+	velocity = Vector2.ZERO
+	if by == null:
+		is_invulnerable = false
+
+
 func die() -> void:
+	if swallowed_by != null:
+		swallow(null)
 	if is_dead():
 		return
 	if horse != null:
@@ -772,6 +787,9 @@ func _play_step() -> void:
 
 
 func _is_buffered(action: StringName) -> bool:
+	# Yutulan beden kıpırdayamaz; ruh dışarı çıkabilir, ruhken tuşlar ruhundur
+	if swallowed_by != null and action != &"spirit" and state_machine.current.name != &"Spirit":
+		return false
 	return _buffers.get(action, 0.0) > 0.0
 
 

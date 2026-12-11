@@ -29,7 +29,7 @@ const PEAKS := {
 	yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
 	yelbegen_devour = -6.0, yelbegen_gulp = -6.0, yelbegen_kneel = -5.0, yelbegen_death = -3.0,
 	tepegoz_roar = -3.0, tepegoz_windup = -12.0, tepegoz_slam = -3.0, tepegoz_snatch = -8.0, tepegoz_scream = -4.0,
-	ring_glance = -9.0, tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
+	ring_glance = -9.0, yutpa_gulp = -4.0, yutpa_spit = -6.0, tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0, kam_alaz = -8.0, kam_yel = -8.0,
@@ -257,6 +257,24 @@ func ring_glance() -> Synth:
 	s.tone(0.0, 0.8, 1520.0, 1490.0, 0.45, 0.0008, 0.22, METAL)
 	s.tone(0.03, 0.7, 2280.0, 2300.0, 0.25, 0.002, 0.2)
 	s.tone(0.0, 0.12, 140.0, 80.0, 0.7, 0.002, 0.03)
+	return s
+
+
+## Yutpa yutar: ıslak, derin bir yudum, ardından boğuk gurultu.
+func yutpa_gulp() -> Synth:
+	var s := Synth.new(1.0, false, 81)
+	s.tone(0.0, 0.25, 180.0, 60.0, 0.9, 0.01, 0.1)
+	s.noise(0.0, 0.2, 900.0, 300.0, 1.5, 0.7, 0.01, 0.08)
+	s.tone(0.3, 0.6, 70.0, 50.0, 0.6, 0.05, 0.25)
+	s.noise(0.3, 0.6, 400.0, 200.0, 2.0, 0.4, 0.05, 0.2)
+	return s
+
+
+## Yutpa tükürür: ıslak patlama.
+func yutpa_spit() -> Synth:
+	var s := Synth.new(0.6, false, 82)
+	s.noise(0.0, 0.25, 2400.0, 600.0, 0.8, 1.0, 0.003, 0.08)
+	s.tone(0.0, 0.2, 120.0, 220.0, 0.6, 0.005, 0.08)
 	return s
 
 

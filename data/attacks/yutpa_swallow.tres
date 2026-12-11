@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.9
+active = 0.25
+recovery = 1.0
+damage = 10.0
+poise_damage = 0.0
+knockback = 0.0
+stamina_cost = 0.0
+can_be_parried = false
+can_be_blocked = false
+lunge_speed = 200.0
+size = Vector2(50, 40)
+offset = Vector2(52, -22)
+animation = "yutpa_swallow"
+slash_arc = false
+hit_stop_frames = 6
+shake = 5.0
+windup_sound = &"golge_windup"
+swing_sound = &"swing_heavy"
+hit_sound = &"yutpa_gulp"
+glint_offset = Vector2(60, -34)

@@ -269,6 +269,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Mini boss: Balbal Beyi** (`scenes/enemies/balbal_beyi/`, Oba'nın gizli odası): Hanın ilk öldürdüğü bey, balbalların başı. Kara Gölge'nin iri, taş kabuklu biçimi; iki vuruşluk kombo. Canı %66 ve %33'e inince yere vurur (`call_attack`, parry edilmez) ve en yakın iki uyuyan balbalı (`SleepingBalbal`) Kara Gölge olarak kaldırır. Ruh, balbalın düğümünü çözerse o balbal yatışır, bir daha uyanmaz. Bir kez yenilir (`<bölüm>:balbal_beyi`); ödüller `Pickup.needs_flag` ile o an belirir.
 
+**Mini boss: Yutpa** (`scenes/enemies/yutpa/`, `tools/sprites/yutpa.gd`, Tamu'nun alt salonunun batı ucu): Diri diri yutan yeraltı canavarı. Isırır, sonra ağzını açıp atılır (bloklanmaz, takla ile kaçılır): değerse alp'i yutar. Yutulan beden görünmez, kıpırdayamaz ve erir (`Player.swallowed_by`, `swallow()`); yalnızca ruh çıkar. Ruh içeriden kutunu koparınca beden tükürülür, Yutpa uzun sersemler; ruh çıkamazsa beş saniyede kendiliğinden tükürür.
+
 **Mini boss: Tuğrul** (`scenes/enemies/tugrul/`, Bayterek'te yuvaya çıkan basamakların başı): Kara Kuş'un kanat bekçisi, `Kuzgun`'dan türeyen iri kuş. Süzülüp dalar ama başa konmaz; her üç dalışın birinde yelpaze gibi üç tüy atar (`feather.tscn`, parry edilmez). Ödülü **kartal tüyü** (hikâye eşyası).
 
 **Mini boss: Ulu Arçura** (`scenes/enemies/ulu_arcura/`, Kara Orman'da dikenli duvarın önü): Büyük Arçura; uzun kollarla vurur, uzaktakinin altından kök fırlatır (`RootSpike`: toprak önce çatlar, zıplanır). Kutu koparılınca kökleri kurur. Ödülü ardıç tütsüsü.

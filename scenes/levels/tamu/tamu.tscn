@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/kordoy/kordoy.tscn" id="15_0l2ix"]
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="15_5t006"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/aldaci/aldaci.tscn" id="16_t8s1f"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/yutpa/yutpa.tscn" id="17_3yd7e"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="17_rfi5i"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_6ywsp"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
@@ -146,6 +147,9 @@ position = Vector2(1620, 480)
 
 [node name="Aldaci2" parent="." unique_id=453589497 instance=ExtResource("16_t8s1f")]
 position = Vector2(1700, 768)
+
+[node name="Yutpa" parent="." unique_id=480855437 instance=ExtResource("17_3yd7e")]
+position = Vector2(260, 768)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(120, 192)

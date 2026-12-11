@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/yutpa_bite.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/yutpa_swallow.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Yutpa"
+max_health = 480.0
+kut_reward = 900
+poise = 120.0
+blood_color = Color(0.35, 0.06, 0.1, 1)
+move_speed = 36.0
+turn_delay = 0.5
+detection_range = 200.0
+lose_range = 320.0
+attack_range = 70.0
+attack_cooldown = 1.0
+cooldown_variance = 0.5
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+alert_sound = &"yutpa_gulp"
+death_sound = &"golge_death"
+heavy_stagger = 0.6

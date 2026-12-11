@@ -502,6 +502,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Örs Kurbağası (OD-11a):** Erlik örse vurdukça kurbağa, yılan, ayı, domuz çıkar (İnan s. 17–18; Ögel M1 s. 462). Kızgın demirden olması ve ölünce yerde yanması [YORUM].
 - **Kordoy (OD-11b):** Tanrı Erlik'in körüğünü ateşe atınca körükten Kordoy kuşu olur, bataklığı kokutan dişi kuş (Ögel M1 s. 462). Körük gibi şişkin gövde ve dalıştan sonra kalan kokuşmuş bulut [YORUM].
 - **Aldaçı (OD-11c):** Erlik'in elçisi; yaklaştığı yerde kamın davulu kirlenir (İnan s. 94–95). Çevresinde büyünün susması, maske ve davullu asa [YORUM].
+- **Yutpa (OD-11e):** Canlıyı diri diri yutan yeraltı canavarı (Ögel M1 s. 441); Er Yutpa'nın üst dudağı göğü, alt dudağı yeri kaplar (Ögel M2 s. 565–566). Ruhun içeriden kutunu koparması [YORUM].
 - **Yüzükten seken kılıç (OD-04):** Kaynaktaki "ok batmaz, kılıç kesmez" (DK, s. 105); sekince yüzüğün parlaması [UYDURMA].
 
 ## Sonraki okumalar

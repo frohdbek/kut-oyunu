@@ -53,6 +53,7 @@ var _characters := {
 	kordoy = "res://tools/sprites/kordoy.gd",
 	aldaci = "res://tools/sprites/aldaci.gd",
 	yek = "res://tools/sprites/yek.gd",
+	yutpa = "res://tools/sprites/yutpa.gd",
 	tepegoz = "res://tools/sprites/tepegoz.gd",
 	tepegoz_kor = "res://tools/sprites/tepegoz_kor.gd",
 	yilki = "res://tools/sprites/yilki.gd",
