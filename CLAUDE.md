@@ -281,7 +281,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Kulaklı** (`scenes/enemies/kulakli/`, `tools/sprites/kulakli.gd`, Tepegöz'ün Mağarası): Yerin dibinin kulaklı devi; kemik tokmaklı, kül tenli. Dinlerken yürüyeni duymaz; koşan, takla atan, vuran, kımız içen ya da büyü yapan alp'i 300 px'ten duyar, sesin geldiği yerde halka belirir. Dibine gelen sessizi de sezer, ruh sessizdir. İki vuruşluk ağır tokmak kombosu, ikincisi yere serer.
 
-**Mini boss: Aşçıbaşı** (`scenes/enemies/asci_basi/`, derin geçidin doğusu): Kazancıların ulusu; iki kazan taşır, ikisini sırayla döker. Ruh her koparışta bir kazanı düşürür. Ödülü **kazan kulpu** (hikâye eşyası).
+**Mini boss: Aşçıbaşı** (`scenes/enemies/asci_basi/`, derin geçidin doğusu): Kazancıların ulusu; iki kazan taşır. İki kazanla uzaktakinin önüne üç gölcüklük kaynar sel yayar (`flood_attack`), tek kazanla Kazancı gibi döker. Ruh her koparışta bir kazanı düşürür; kazansız kalınca kepçe kombosu üç vuruşa çıkar, sonuncusu yere serer (`rage_attack`). Ödülü **kazan kulpu** (hikâye eşyası).
 
 **Mini bosslar** `Enemy.once_id` ile bir kez yenilir: kayda `<bölüm>:<once_id>` geçer, bir daha doğmaz; ödülleri `Pickup.needs_flag` ile o an belirir.
 

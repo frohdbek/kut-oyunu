@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scenes/enemies/asci_basi/asci_basi.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/asci_basi.tres" id="stats"]
 [ext_resource type="Resource" path="res://data/attacks/kazanci_pour.tres" id="pour"]
+[ext_resource type="Resource" path="res://data/attacks/asci_basi_flood.tres" id="flood"]
+[ext_resource type="Resource" path="res://data/attacks/asci_basi_ladle_3.tres" id="rage"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kazanci_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
@@ -29,6 +31,8 @@ floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")
 pour_attack = ExtResource("pour")
+flood_attack = ExtResource("flood")
+rage_attack = ExtResource("rage")
 once_id = "asci_basi"
 pour_cooldown = 2.6
 

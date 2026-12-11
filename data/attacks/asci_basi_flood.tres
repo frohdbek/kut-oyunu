@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kazanci/boiling_spill.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+windup = 1.15
+active = 0.05
+recovery = 0.75
+damage = 18.0
+poise_damage = 0.0
+knockback = 50.0
+stamina_cost = 0.0
+can_be_parried = false
+can_be_blocked = false
+lunge_speed = 0.0
+size = Vector2(10, 4)
+offset = Vector2(44, 0)
+animation = "pour"
+slash_arc = false
+hit_stop_frames = 1
+shake = 1.0
+projectile = ExtResource("2")
+windup_sound = &"kazanci_windup"
+hit_sound = &"broth_sizzle"
+glint_offset = Vector2(4, -50)

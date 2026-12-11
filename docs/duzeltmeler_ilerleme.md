@@ -28,7 +28,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-12 Albastı'nın gölge klonları yalnızca ruhla yok edilir
 - [x] OD-13 Boss giriş sahneleri
 - [x] OD-14 Yelbegen faz 2
-- [ ] OD-15 Aşçıbaşı'na yeni saldırılar
+- [x] OD-15 Aşçıbaşı'na yeni saldırılar
 - [ ] OD-16 Erlik Han arenası alevlerle aydınlanır
 
 ## D. At ve bozkır
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-15 Aşçıbaşı:** Hamleleri kazan sayısına bağlandı, ruhla kazan düşürmek savaşı değiştirsin diye. İki kazanla uzaktakine ikisini birden boşaltır: önüne 40, 80 ve 120 px'e üç gölcüklük kaynar sel (daha uzun hazırlık). Tek kazanla eskisi gibi tek gölcük. Kazansız kalınca öfkelenir: kepçe kombosu üç vuruşa çıkar, üçüncüsü atılarak vurur ve yere serer.
 - **OD-14 Yelbegen faz 2:** Yarı canda canı tam dolar ve en büyük canı iki katına çıkar (420 → 840 değil, `stats.max_health × health_scale`); ölünce ya da yeniden başlayınca eski cana döner. Ay yutma kaldı ama arena artık kararmaz: ay karnındayken derisi soluk ışır, vuruşu ağırlaşır. Dev %20 büyür (`CharacterVisual.size_scale`, ayak noktasından), derisi yanık kızıla döner, gövdesinde beş açık yara (`yelbegen_yarali.gd`). Yeni hamleler: topuzu söküp bir kez daha indirir (dört dalga), koşup duvara çarpınca da dalga yürür.
 - **OD-13 Boss girişleri:** Göktürk harfleri elle çizilmedi: `tools/ui/build_runes.gd` gerçek Old Turkic harflerini (Unicode) geliştirme makinesindeki yazı tipinden (Windows: Segoe UI Historic) piksel piksel basıp `assets/ui/runes/` içine PNG yazar; oyun yazı tipine bağlı değildir. Yazımlar sesçil aktarım, ünlüler kısmen yazıldı. İlk girişte kamera boss'a kayar, kara şeritler iner, alp kilitlenir, boss bekler (3,2 sn); onay, saldırı, zıplama ya da duraklat tuşu geçer. Görülünce kayda geçer (`giris:<arena>`), sonraki denemelerde yalnızca 1,4 sn'lik ad bandı çıkar, oyunu durdurmaz. Mini bosslarda giriş yok.
 - **OD-12 Albastı'nın hayaletleri:** "Hayalet" Albastı'nın faz 2'de çağırdığı gölge klonları olarak yorumlandı (Oba'daki Üzüt zaten yalnızca ruhla ve büyüyle dağılıyordu; klonlar kılıçla tek vuruşta ölüyordu, istenen fark buydu). Klonlar artık Üzüt kuralını izliyor: kılıç ve ok içinden geçer (klon saydamlaşıp dalgalanır, ruh sesi çıkar), yalnızca ruh kutunu koparınca ya da büyü değince dağılır. Bedendeyken yarı saydam, ruh çıkınca tam görünür. Klonlar ruhun bulabilmesi için `enemies` grubuna girdi; bölüm sıfırlanınca yeniden doğmaz, söner.
