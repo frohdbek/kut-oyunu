@@ -19,7 +19,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
   - [x] OD-11a Örs Kurbağası (yeni çizim; ölünce kızgın demir)
   - [x] OD-11b Kordoy (körükten doğan kuş, zehirli bulut)
   - [x] OD-11c Aldaçı (Erlik'in elçisi, yanında büyü susar)
-  - [ ] OD-11d Yek'in kendi çizimi
+  - [x] OD-11d Yek'in kendi çizimi
   - [ ] OD-11e Mini boss Yutpa
   - [ ] OD-11f Mini boss Temir Kan
   - [ ] OD-11g Erlik Han'ın kendi çizimi

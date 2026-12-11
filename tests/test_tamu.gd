@@ -33,6 +33,7 @@ func _run() -> void:
 	_check("dinlenme yeri Erlik'in ocağı", level.get_node("Ocak").tree_id == "tamu_ocak")
 	var yek: Node = level.get_node("Yek1")
 	_check("Yek düşman ve kendi sayıları", yek.is_in_group(&"enemies") and yek.stats.display_name == "Yek")
+	_check("Yek kendi çiziminde (OD-11d)", yek.visual.sprite.sprite_frames.resource_path.ends_with("yek_frames.tres"))
 	# OD-11: Tamu'ya özgü düşmanlar yerde ve uyanık değil
 	var misplaced: Array[String] = []
 	var kinds := {}
