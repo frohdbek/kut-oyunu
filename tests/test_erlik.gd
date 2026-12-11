@@ -34,6 +34,7 @@ func _run() -> void:
 	await _frames(20)
 	_check("savaş başlıyor", arena.is_fighting)
 	_check("Erlik ayakta, yerde", erlik.is_on_floor() and not erlik.is_collecting())
+	_check("Erlik kendi çiziminde (OD-11g)", erlik.visual.sprite.sprite_frames.resource_path.ends_with("erlik_frames.tres") and erlik.visual.scale.y == 1.0)
 	var before: float = erlik.health.current
 	_hit(erlik, 100.0)
 	var loss: float = before - erlik.health.current

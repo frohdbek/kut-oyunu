@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_han.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/erlik.tres" id="stats"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/kara_golge_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/erlik_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
@@ -37,8 +37,6 @@ position = Vector2(0, -44)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
-modulate = Color(1.1, 0.5, 0.42, 1)
-scale = Vector2(2, 2)
 script = ExtResource("visual")
 slash_color = Color(0.75, 0.16, 0.18, 0.8)
 random_phase = true
@@ -48,7 +46,7 @@ telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-48, -76)
+offset = Vector2(-96, -152)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(0, -44)

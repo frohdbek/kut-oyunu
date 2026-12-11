@@ -15,14 +15,14 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-08 Silah, zırh, takı düşme olasılığı %2
 - [x] OD-09 Balta Kara Orman'da, mızrak 3. ya da 4. haritada
 - [x] OD-10 Mağaraya özgü düşmanlar
-- [ ] OD-11 Tamu'ya özgü düşmanlar ve mini bosslar
+- [x] OD-11 Tamu'ya özgü düşmanlar ve mini bosslar
   - [x] OD-11a Örs Kurbağası (yeni çizim; ölünce kızgın demir)
   - [x] OD-11b Kordoy (körükten doğan kuş, zehirli bulut)
   - [x] OD-11c Aldaçı (Erlik'in elçisi, yanında büyü susar)
   - [x] OD-11d Yek'in kendi çizimi
   - [x] OD-11e Mini boss Yutpa
   - [x] OD-11f Mini boss Temir Kan
-  - [ ] OD-11g Erlik Han'ın kendi çizimi
+  - [x] OD-11g Erlik Han'ın kendi çizimi
 
 ## C. Bosslar
 - [ ] OD-12 Albastı'nın gölge klonları yalnızca ruhla yok edilir
@@ -50,6 +50,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-11g Erlik'in çizimi:** Kara Gölge'nin iskeleti ve hamleleri korundu (saldırı verisi değişmesin), çizim iki kat yerel boyda yapıldı: demir taç, boynuz, kara bıyık ve sakal, kızıl astarlı kara kaftan. Eski sahnede `Visual.scale = 2` yön değişince `scale.x` ±1'e döndüğü için Erlik yarı eninde görünüyordu; bu da düzeldi. Kara Kız hâlâ Ocak İyesi'nin çizimini koyu boyayla kullanıyor (Bayterek düşmanı, OD-11'in kapsamı Tamu): Ertelenenler'de.
 - **OD-11f Temir Kan:** Erlik'in borcuna benzemesin diye kalıcı bir zırh kuralı seçildi: üç demir pul kılıcın yalnızca %35'ini geçirir, ruh her koparışta bir pul düşürür (geri gelmez). Üç saldırıda bir örs çekicini yere indirir, iki yanına Örs Kurbağası'nın kızgın demirini saçar. Orta katın doğu ucuna, kıl köprünün ötesindeki demirhaneye kondu; Yek2 alt salona taşındı.
 - **OD-11e Yutpa:** Yutulan beden kıpırdayamaz; yalnızca ruh çıkabilir (`Player.swallowed_by`, girişleri keser). Ruh içeriden kutunu koparınca canavar bedeni tükürür ve uzun sersemler. Peri Yüzüğü takılıysa ya da Tin yoksa beş saniye sonra kendiliğinden tükürür, beden bu arada erir: yüzüğü takan oyuncu için de kaçış var ama pahalı. Ödülü yalnızca Kut (900); kara polad sayısı CLAUDE.md'de beş yerde sabit olduğu için eklenmedi.
 
@@ -69,3 +70,4 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 ## Kullanıcıya sorular
 
 ## Ertelenenler
+- **Kara Kız'ın kendi çizimi:** Bayterek'te; Tamu işleri önce geldi. Ocak İyesi'nin koyu boyalı çizimi iş görüyor.

@@ -504,6 +504,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Aldaçı (OD-11c):** Erlik'in elçisi; yaklaştığı yerde kamın davulu kirlenir (İnan s. 94–95). Çevresinde büyünün susması, maske ve davullu asa [YORUM].
 - **Yutpa (OD-11e):** Canlıyı diri diri yutan yeraltı canavarı (Ögel M1 s. 441); Er Yutpa'nın üst dudağı göğü, alt dudağı yeri kaplar (Ögel M2 s. 565–566). Ruhun içeriden kutunu koparması [YORUM].
 - **Temir Kan (OD-11f):** Erlik'in oğullarından biri (İnan s. 40). Demirhanenin bekçisi olması, demir pulları ve örs çekici [YORUM].
+- **Erlik'in görünüşü (OD-11g):** Hakan olması (İnan s. 15, 39–40); taç, boynuz, kara bıyık ve sakal [YORUM], eldeki kitaplarda sayfası doğrulanmadı.
 - **Yüzükten seken kılıç (OD-04):** Kaynaktaki "ok batmaz, kılıç kesmez" (DK, s. 105); sekince yüzüğün parlaması [UYDURMA].
 
 ## Sonraki okumalar
