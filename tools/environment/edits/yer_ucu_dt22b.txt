@@ -1,0 +1,3 @@
+# DT-22b: uçurumun dibindeki ata mağarası Tamu'ya iner
+fill 259 16 259 19 _
+add ExitToTamu res://scenes/objects/level_exit.tscn 4136 320 target_level="res://scenes/levels/tamu/tamu.tscn" exit_id="yer_tamu" arrival_offset=Vector2(-56,0)

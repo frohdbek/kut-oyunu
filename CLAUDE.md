@@ -210,6 +210,13 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 4. **Beşinci kat:** Büyük dal ve ağacı (`bayterek_besinci`)
 5. **Yuva:** Tepedeki geniş dal; Kara Kuş'un arenası olacak
 
+### Bölge 5 planı: Tamu
+`scenes/levels/tamu/tamu.tscn` (160 × 60 karo, bütünü yeraltı; `magara` karoları, `tamu` havası; yapım sürüyor). Yer Ucu'nun doğusundaki ata mağarasından (`yer_tamu`) inilir.
+1. **Üst kat:** Ata mağarasının dibi ve Erlik'in ocağı (`Ocak`, kutsal ağaç yerine; `tamu_ocak`)
+2. **Kuyu:** İki yanlı tahta basamaklar
+3. **Kıl köprüler katı:** Yekler; dipsiz çukurun üstünde ortası açık tahta köprü, çukur alt kata düşer
+4. **Alt kat:** Uzun salon, sol uçta orta kata dönüş kuyusu; doğuda yüksek tavanlı **Erlik'in otağı** (arena DT-22c)
+
 ### Bozkır geçitleri
 Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata binilir, ortalarında bir kutsal ağaç ve Asena, ağaçların yanında kazık durur. Yılkı otlar, toygarlar otların arasından havalanır, yaban kazları Kuş Yolu boyunca Bayterek'e uçar. Arka planları `steppe_backdrop.gd`, havaları `yazi_gece` ve `yazi_sabah`. Bozkıra açılan uçlarda (Oba'nın doğusu, Kurgan Yazısı'nın iki ucu) kenar duvarı yoktur, düzlük geçide kadar açık sürer; haritanın en üst karosu duvar olmayınca kameranın üst sınırı bölümün `sky_top` değeridir
 1. **Kurgan Yazısı** (`kurgan_yazisi.tscn`, yıldızlı gece, Kuş Yolu): Oba bozkırının doğusundan Kara Orman'ın batısına. Batı kazığı → eski kurgan tümsekleri → hanın zafer yazıtı ve balbal dizisi → kurgan ağacı ve kazığı → **gizli kurgan** → ıssız oba → Kara Orman kapısı (yalnızca ormandan açılır)
@@ -255,6 +262,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 **Üzüt** (`scenes/enemies/uzut/`, ölünün serseri ruhu): Oba'nın kurgan tünelinde ve Kurgan Yazısı'nın gizli kurganında. Yere basmaz, duvardan geçer; bedene süzülür, değince Tin emer ve alp'i ağırlaştırır (`Player.slow`, `PlayerStats.slow_scale`). Kılıç içinden geçer: ruh kutunu koparınca dağılır ve Tin verir, ya da büyü (`AttackData.is_spell`) dağıtır. Bedendeyken belli belirsiz, ruh çıkınca açık görünür. Şimdilik gölge klonunun çizimini soluk boyayla kullanır.
 
 **Azgın Ocak İyesi** (`scenes/enemies/ocak_iyesi/`, Oba'nın yanmış çadırları): Az beslenmiş ocağın ruhu; ak saçlı, alevden kaftanlı kadın (`tools/sprites/ocak_iyesi.gd`, Albastı iskeleti). Külde çömelir, yaklaşınca doğrulur (`Rise`). Yakındakine alev savurur, uzaktakinin önüne yanan kül döker (`ember_trail.tscn`); ikisi de parry edilmez. Kutu koparılınca söner. Ocağına saçı saçılırsa (`Offering`, `bound`) kalıcı yatışır ve yanında duranı ısıtır (yavaş can).
+
+**Bölge 5'te (Tamu):** **Yek** (`scenes/enemies/yek/`): Erlik'e bağlı kötü ruh; şimdilik Kara Gölge'nin kızıl boyalı, daha hızlı ve dayanıklı biçimi.
 
 **Bölge 4'te (Bayterek'in Dalları):** **Kuzgun** (`scenes/enemies/kuzgun/`, `tools/sprites/kuzgun.gd`): Alp'in tepesinde süzülür, dallara takılmaz. Kanatlarını kaldırıp uyarır, sonra dalar (parry edilir). Değerse başa konup gagalar ve gözü oyar: ekranın kenarı kararır (`Player.blind`, HUD). Takla silkeler. Kutu koparılınca yere düşüp çırpınır. **Kara Kız** (`scenes/enemies/kara_kiz/`, `Uzut`'tan türer): Erlik'in kızlarından. Yalnızca ruh dışarıdayken görünür ve ruha süzülür; değince Tin emer, ruhu yolundan kendi yerine sürükler (`Spirit.pull`). Bedene dokunmaz, kılıç işlemez; ruh kutunu koparınca dağılır. Şimdilik Ocak İyesi'nin çizimini koyu boyayla kullanır. **Hollotuk** (`scenes/enemies/hollotuk/`, `tools/sprites/hollotuk.gd`): Hortumun içindeki ruh. Dalın üstünde gidip gelir, alp'i görünce ona yürür; değdiğini savurur (bloklanmaz, parry edilmez, yere serer). Kılıç ve büyü işlemez; ruh ortadaki iyenin kutunu koparınca dağılır.
 

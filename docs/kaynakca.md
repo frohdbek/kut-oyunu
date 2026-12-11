@@ -478,6 +478,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Kuzgun:** Kuzgun gök tanrısının kuşu (Esin, *Türk Kozmolojisine Giriş*, s. 88). Başa konup göz oyması ve takla ile silkelenmesi [YORUM].
 - **Kara Kız:** Kam göğe çıkarken Erlik'in kızları onu yolundan şaşırtır (İnan, s. 40). Ruhun ipini dolayıp sürüklemesi ve yalnızca ruha görünmesi [YORUM].
 - **Hollotuk:** Hortumun içinde bir ruh bulunduğu inancı (Ögel, *Türk Mitolojisi* II, s. 307). Yalnızca ruhla dağıtılması [YORUM].
+- **Tamu ve Yek:** Yeraltının katları ve Erlik'in sönmez ocağı (İnan, *Tarihte ve Bugün Şamanizm*, s. 16–17); Erlik'e bağlı kötü ruhların genel adı yek / kara neme (İnan, s. 41); kıl köprü (İnan, s. 107, 125). Ocağın dinlenme yeri olması, Yek'in görünüşü ve kayını kesenin yankısı [YORUM].
 - **Yer Ucu:** "Yerin bittiği yer" ve orada oturan Yer Kara Alp (Ögel, *Türk Mitolojisi* II, s. 265); dağı eritip ata mağarasından çıkış (Ergenekon; Ögel, *Türk Mitolojisi* I, s. 61–63; Esin, *Türk Kozmolojisine Giriş*, s. 169). Kara Kuş'un alp'i oraya bırakması [YORUM].
 - **Kara Kuş ve yada taşı:** Ağacın tepesindeki kuş ve yavrularını koruma motifi; Kara Kuş'un yeneni yutup yeryüzüne taşıması (Ögel, *Türk Mitolojisi* I, s. 546–547). Yada (yağmur) taşı ile hava açtırma (İnan, s. 160–164). Yavrulardaki kara düğüm ve ruhla çözülmesi [YORUM].
 - **Tuğrul ve kartal tüyü:** Anka gibi korkunç kuş tuğrul (Ögel, *Türk Mitolojisi* II, s. 131–132); kartal adına içilen and (İnan, s. 118). Kara Kuş'un bekçisi olması, tüy atışı [YORUM].

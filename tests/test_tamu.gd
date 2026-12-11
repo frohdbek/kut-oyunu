@@ -1,0 +1,114 @@
+extends SceneTree
+## Tamu testi: bölüm açılır, alp ocağın yanında yerde durur; Yer Ucu ile karşılıklı geçit; ocak dinlenme yeri;
+## Yek; üst kattan otağa inilir ve geri çıkılır (karo haritasında arama).
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_tamu.gd
+
+const TAMU := "res://scenes/levels/tamu/tamu.tscn"
+const YER_UCU := "res://scenes/levels/yer_ucu/yer_ucu.tscn"
+const SOLID: Array[StringName] = [&"earth", &"stone"]
+const JUMP_ROWS := 3 ## Zıplamanın eriştiği karo (56 px)
+const JUMP_COLS := 5
+
+var _failures := 0
+var _tiles: TileMapLayer
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var save: Node = root.get_node("SaveManager")
+	save.save_path = "user://test_save.json"
+	save.delete_save()
+	save.load_game()
+	var level: Node = load(TAMU).instantiate()
+	root.add_child(level)
+	await _frames(30)
+	var player: CharacterBody2D = level.player
+	_check("alp ocağın yanında yerde", player.is_on_floor())
+	_check("bölümün tamamı yeraltı", level.deep_y < 0.0)
+	var exit: Node = level.get_node("ExitToYerUcu")
+	_check("geçit Yer Ucu'na", exit.target_level == YER_UCU and exit.exit_id == "yer_tamu")
+	_check("dinlenme yeri Erlik'in ocağı", level.get_node("Ocak").tree_id == "tamu_ocak")
+	var yek: Node = level.get_node("Yek1")
+	_check("Yek düşman ve kendi sayıları", yek.is_in_group(&"enemies") and yek.stats.display_name == "Yek")
+	_tiles = level.get_node("Tiles")
+	var start := _tiles.local_to_map(player.global_position + Vector2(0, -4))
+	var otag := Vector2i(140, 47)
+	var down := _reachable(start)
+	_check("ocaktan otağa iniliyor", down.has(otag))
+	var up := _reachable(otag)
+	var top := 99
+	for c: Vector2i in up:
+		top = mini(top, c.y)
+	_check("otağdan ocağa geri çıkılıyor (%d)" % top, up.has(start))
+	level.queue_free()
+	save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _kind(cell: Vector2i) -> StringName:
+	var data := _tiles.get_cell_tile_data(cell)
+	return &"" if data == null else data.get_custom_data("kind")
+
+
+func _solid(cell: Vector2i) -> bool:
+	return _kind(cell) in SOLID
+
+
+## Alp'in durabileceği yer: kendisi ve üstündeki iki karo dolu değil, altı dolu ya da tahta.
+func _stands(cell: Vector2i) -> bool:
+	for up in 3:
+		if _solid(cell + Vector2i(0, -up)):
+			return false
+	var below := _kind(cell + Vector2i.DOWN)
+	return below in SOLID or below == &"wood"
+
+
+## Yürüme, düşme ve zıplamayla erişilen duruş yerleri.
+func _reachable(start: Vector2i) -> Dictionary:
+	var seen := {start: true}
+	var queue: Array[Vector2i] = [start]
+	var rect := _tiles.get_used_rect()
+	while not queue.is_empty():
+		var at: Vector2i = queue.pop_front()
+		for dx in range(-JUMP_COLS, JUMP_COLS + 1):
+			for dy in range(-JUMP_ROWS, 40):
+				var to := at + Vector2i(dx, dy)
+				if seen.has(to) or not rect.has_point(to) or not _stands(to):
+					continue
+				if dy < 0 and not _clear_column(at, dy):
+					continue
+				if absi(dx) > 1 and dy >= 0 and dy < 1 and not _clear_row(at, dx):
+					continue
+				seen[to] = true
+				queue.append(to)
+	return seen
+
+
+## Zıplarken başın üstü kaya olmamalı (tahtanın içinden geçilir).
+func _clear_column(at: Vector2i, dy: int) -> bool:
+	for up in range(1, -dy + 3):
+		if _solid(at + Vector2i(0, -up)):
+			return false
+	return true
+
+
+func _clear_row(at: Vector2i, dx: int) -> bool:
+	var step := signi(dx)
+	for i in range(1, absi(dx) + 1):
+		if _solid(at + Vector2i(i * step, 0)) or _solid(at + Vector2i(i * step, -1)):
+			return false
+	return true
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(label: String, passed: bool) -> void:
+	print("%s  %s" % ["OK  " if passed else "HATA", label])
+	_failures += int(not passed)

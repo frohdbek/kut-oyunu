@@ -48,11 +48,12 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
   - [x] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
 - [ ] DT-22 Yer Ucu ve Tamu
   - [x] DT-22a Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
-  - [ ] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
+  - [x] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
   - [ ] DT-22c Erlik Han
 
 ## Kararlar
 
+- **Tamu iskeleti (DT-22b):** Mağaranın altyapısı ve karo takımıyla kuruldu, bütünü yeraltı. Dinlenme yeri kutsal ağaç sahnesi "Ocak" adıyla ve iki mangalla; ayrı bir ocak nesnesi yapılmadı. Yek, Kara Gölge'nin kızıl boyalı biçimi. Kıl köprü şimdilik ortası açık tahta; zırh ağırlığıyla kopan köprü, Örs Kurbağası, Kordoy, Aldaçı, Yutpa ve Temir Kan yapılmadı. Tamu ↔ Oba kısayolu yok.
 - **Yer Ucu (DT-22a):** Ak Yazı'nın altyapısından kuruldu (260 × 41 karo): kökün yanında ağaç, kazık ve Boz At'ın yeri, iki tümsek, dörtnalda atlanan hendek, doğuda uçurum. Kara Kuş'un "taşıması" yuvanın doğu kapısının ardındaki iniş çıkışıyla yapıldı (ayrı uçuş sahnesi yok). Ak Yazı ile kök yolu yapılmadı; dönüş Kazık Yolu ile. Yer Kara Alp NPC'si yok.
 - **Kara Kuş (DT-21g):** Savaşın anahtarı ruh: havadayken kılıç %20 işler, yavrunun kara düğümünü ruh çözünce ana iner ve beş saniye yerde kalır. Düğümler yeniden bağlanır, böylece savaş birkaç döngü sürer. Hikâyedeki "suçun alp'te olmadığını anlar" sonu zafer yazısıyla ("KARA KUŞ YATIŞTI") ve yada taşının açıklamasıyla verildi. Müzik Yelbegen'inki. Alp'i Yer Ucu'na taşıması, Yer Ucu yapılınca (DT-22) arenanın çıkış kapısına bağlanacak.
 - **Tuğrul (DT-21f):** Kendi çizimi yok: Kuzgun'un çizimi 2,2 kat büyük ve kızıl kahve boyayla. Kara polad sayısı beşte kaldı; ödül yalnızca kartal tüyü ve 900 Kut.
@@ -105,3 +106,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Tuğrul'un kendi çizimi (DT-21f):** Kuzgun çizimi büyütülüp boyanıyor; anka gibi, uzun kuyruklu, alacalı kanatlı bir kuş çizilmeli.
 
 - **Kara Kuş'un kendi müziği, yavru çizimi ve fırtınası (DT-21g):** Yelbegen'in müziği kullanılıyor; yavrular kodla çizilen yuvarlaklar. Planlanan fırtına (rüzgârın alp'i itmesi) yapılmadı, faz 2 yalnızca tüy atışı.
+
+- **Tamu'nun kalanı (DT-22b):** Ocak dinlenme nesnesi, kıl köprü (zırh ağırlığıyla kopan), Yek'in kendi çizimi, Örs Kurbağası, Kordoy, Aldaçı, mini bosslar Yutpa ve Temir Kan, Pay-Tengis kıyısı, Tamu → Oba (OBA-18) tek yönlü kısayolu.

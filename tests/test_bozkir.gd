@@ -11,12 +11,14 @@ const KURGAN := "res://scenes/levels/yazi/kurgan_yazisi.tscn"
 const AK := "res://scenes/levels/yazi/ak_yazi.tscn"
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
 const YER_UCU := "res://scenes/levels/yer_ucu/yer_ucu.tscn"
+const TAMU := "res://scenes/levels/tamu/tamu.tscn"
 const BLADE := "res://data/attacks/kara_golge_1.tres"
 const PAIRS := [
 	[OBA, "ExitToYazi", KURGAN, "ExitToOba"],
 	[KURGAN, "ExitToForest", ORMAN, "ExitToYazi"],
 	[MAGARA, "ExitToYazi", AK, "ExitToCave"],
 	[BAYTEREK, "ExitToYerUcu", YER_UCU, "ExitToBayterek"],
+	[YER_UCU, "ExitToTamu", TAMU, "ExitToYerUcu"],
 ]
 
 var _failures := 0

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AtmosphereData" format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/atmosphere/atmosphere_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wind_strength = 0.08
+rim_strength = 0.18
+haze = 0.0
+moon_glow = Color(0, 0, 0, 1)
+shaft_behind = 0.0
+shaft_front = 0.0
+moon_at = Vector2(0.2, 0.18)
+shaft_reach = 1.2
+mist_color = Color(0.45, 0.12, 0.1, 1)
+mist_behind = 0.24
+mist_front = 0.03
+mist_drift = 2.0
+mote_color = Color(1, 0.45, 0.2, 1)
+mote_amount = 0.3
+mote_rise = 1.0
+bloom = 0.85
+bloom_threshold = 0.42
+exposure = 1.12
+contrast = 1.04
+saturation = 1.08
+shadow_tint = Color(0.35, 0.12, 0.14, 1)
+light_tint = Color(0.8, 0.4, 0.28, 1)
+vignette = 0.92
+back_shade = 0.5

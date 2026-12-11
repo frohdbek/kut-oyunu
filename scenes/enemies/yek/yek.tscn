@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="golge"]
+[ext_resource type="Resource" path="res://data/enemies/yek.tres" id="stats"]
+
+[node name="Yek" instance=ExtResource("golge")]
+stats = ExtResource("stats")
+
+[node name="Visual" parent="."]
+modulate = Color(1.25, 0.55, 0.45, 1)

@@ -1,0 +1,37 @@
+# DT-22b: Tamu iskeleti. Üst kat (ocak) → kuyu → kıl köprüler katı → çukur → alt kat ve Erlik'in otağı
+fill 0 0 159 59 #
+# Üst kat: ata mağarasının dibi ve Erlik'in ocağı
+fill 1 5 69 11 _
+fill 1 5 69 11 w
+# Kuyu: iki yanlı basamaklar
+fill 62 12 69 29 _
+fill 62 12 69 29 w
+fill 62 15 64 15 =
+fill 67 18 69 18 =
+fill 62 21 64 21 =
+fill 67 24 69 24 =
+fill 62 27 64 27 =
+# Kıl köprüler katı
+fill 30 22 130 29 _
+fill 30 22 130 29 w
+# Kıl köprü: dipsiz çukurun üstünde tahta, ortada boşluk
+fill 80 30 95 47 _
+fill 80 30 95 47 w
+fill 80 30 85 30 =
+fill 90 30 95 30 =
+# Alt kata dönüş kuyusu
+fill 30 30 35 39 _
+fill 30 30 35 39 w
+fill 33 33 35 33 =
+fill 30 36 32 36 =
+fill 33 39 35 39 =
+# Alt kat
+fill 1 40 158 47 _
+fill 1 40 158 47 w
+# Erlik'in otağı: yüksek tavanlı salon
+fill 120 32 158 39 _
+fill 120 32 158 39 w
+add Yek1 res://scenes/enemies/yek/yek.tscn 800 480
+add Yek2 res://scenes/enemies/yek/yek.tscn 1760 480
+add Yek3 res://scenes/enemies/yek/yek.tscn 600 768
+add Yek4 res://scenes/enemies/yek/yek.tscn 1500 768
