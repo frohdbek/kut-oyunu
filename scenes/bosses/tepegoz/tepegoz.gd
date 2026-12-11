@@ -229,6 +229,9 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if not is_skin_open() or state() == &"Spent":
 		hit.damage *= boss_stats().skin_ratio
 		hit.is_glancing = true
+		# Yüzük kılıcı sektirir; oyuncu nedenini görsün diye yüzük parlar ve çınlar.
+		if not is_skin_open():
+			ring.flash()
 	return _resolve(hit)
 
 

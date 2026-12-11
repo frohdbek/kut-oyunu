@@ -30,6 +30,7 @@ func _run() -> void:
 
 	await _test_start()
 	await _test_ring_and_eye()
+	await _test_middle()
 	await _test_slam_opens_eye()
 	await _test_parry()
 	await _test_grab()
@@ -428,6 +429,23 @@ func _setup(gap: float, move: String) -> void:
 		_boss.choose_attack(move)
 		_boss.state_machine.transition_to(&"Attack")
 		_boss.set_physics_process(true)
+
+
+## Ortadaki vuruş yüzükten seker; oyuncu nedenini görsün diye yüzük parlar.
+func _test_middle() -> void:
+	var lost: Array = await _middle_hit()
+	_check("ortadaki vuruş yüzükten sekiyor, yüzük parlıyor", lost[0] == 0.0 and _boss.ring.flash_left > 0.0)
+
+## OD-03/04: alp boss'un tam ortasındayken hafif vuruş gövdeye ulaşır.
+func _middle_hit() -> Array:
+	await _setup(0.0, "")
+	_boss.health.reset()
+	if "_guard_left" in _boss:
+		_boss._guard_left = 0.0
+	var before: float = _boss.health.current
+	await _tap(KEY_J)
+	await _frames(14)
+	return [before - _boss.health.current]
 
 
 func _freeze_boss() -> void:

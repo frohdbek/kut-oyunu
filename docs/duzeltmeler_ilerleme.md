@@ -5,8 +5,8 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 ## A. Hatalar
 - [x] OD-01 Albastı → Kara Orman: merdiven, tepede geçit, savaşta mühürlü giriş
 - [x] OD-02 Ak Yazı → Bayterek: görünür geçit
-- [ ] OD-03 Yelbegen'in ortasında vuruş işlemiyor
-- [ ] OD-04 Tepegöz'ün ortasında vuruş işlemiyor
+- [x] OD-03 Yelbegen'in ortasında vuruş işlemiyor
+- [x] OD-04 Tepegöz'ün ortasında vuruş işlemiyor
 - [ ] OD-05 Kara Orman: kurtların yanındaki kapanlar
 - [ ] OD-06 Kara Orman girişi: üstteki duvar açık, kütükler ayrık
 
@@ -47,6 +47,8 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - **OD-01:** Arenanın sağ ucuna beş tahta basamaklı kuyu açıldı; tepesinde doğuya giden üç karo yüksekliğinde geçit, Kara Orman çıkışı geçidin ucunda. Geçit kurgan tünelinden iki sıra kayayla ayrık (çıkış alanı tünele taşmasın diye). Sihirli kapı olarak arenanın mevcut çıkış kapısı (sis) kuyunun ağzına taşındı ve gök rengine boyandı: savaştan önce ve savaş boyunca kapalı, zaferle açılır.
 
 - **OD-02:** Kök kapısı ovanın ortasından doğu kayasının dibine taşındı; kayaya beş karo yüksekliğinde bir ağız açıldı, çıkış ağzın içinde. Kapıdan kayanın içine yürünür. Bayterek tarafında sol kenar zaten açıktı, dokunulmadı.
+- **OD-03:** Yelbegen'in vuruş alanı yalnızca 46 px genişliğindeydi (çarpışma kutusuyla aynı); alp devin içine girince kılıç alanın dışında kalıyordu. Vuruş alanı gövdenin çizimine göre 92 × 120 px yapıldı, çarpışma kutusu değişmedi.
+- **OD-04:** Tepegöz'de göz kuralı korundu; ortadaki vuruşun işlememesinin nedeni oyuncuya gösteriliyor. Gövdeye vuran her kılıç yüzükten seker: yüzük bedendeyken de parlar, genişleyen bir halka çizer ve çınlar (`ring_glance`). Böylece oyuncu "yüzük koruyor, ruhla koparmalı" ipucunu alır. Gövde vuruş alanı da 84 × 110 px'e genişletildi ki seken vuruş her yerde fark edilsin.
 
 ## Kullanıcıya sorular
 

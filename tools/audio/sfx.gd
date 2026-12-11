@@ -29,7 +29,7 @@ const PEAKS := {
 	yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
 	yelbegen_devour = -6.0, yelbegen_gulp = -6.0, yelbegen_kneel = -5.0, yelbegen_death = -3.0,
 	tepegoz_roar = -3.0, tepegoz_windup = -12.0, tepegoz_slam = -3.0, tepegoz_snatch = -8.0, tepegoz_scream = -4.0,
-	tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
+	ring_glance = -9.0, tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0, kam_alaz = -8.0, kam_yel = -8.0,
@@ -247,6 +247,16 @@ func _clank(random_seed: int, pitch: float) -> Synth:
 	s.tone(0.0, 0.22, 210.0 * pitch, 120.0, 0.9, 0.001, 0.045)
 	s.tone(0.004, 0.28, 98.0, 58.0, 0.8, 0.002, 0.07)
 	s.noise(0.01, 0.1, 900.0, 500.0, 2.0, 0.4, 0.002, 0.025)
+	return s
+
+
+## Peri yüzüğü kılıcı sektirir: ince, büyülü bir çınlama, altında boğuk deri.
+func ring_glance() -> Synth:
+	var s := Synth.new(0.9, false, 77)
+	s.noise(0.0, 0.03, 6000.0, 3000.0, 0.6, 1.0, 0.0005, 0.006)
+	s.tone(0.0, 0.8, 1520.0, 1490.0, 0.45, 0.0008, 0.22, METAL)
+	s.tone(0.03, 0.7, 2280.0, 2300.0, 0.25, 0.002, 0.2)
+	s.tone(0.0, 0.12, 140.0, 80.0, 0.7, 0.002, 0.03)
 	return s
 
 

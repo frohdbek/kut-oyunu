@@ -302,7 +302,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 
 ### Boss: Tepegöz
 - Çobanla perinin oğlu, tepesinde tek göz (Dede Korkut). Ocağın başında uyur, arenaya girilince doğrulur
-- **Yüzük ve göz:** Peri anasının yüzüğü derisini kılıca kapatır, bedene vuruş seker. Yalnızca tek gözü yaralanır. Ayaktayken göz zıplayarak bile erişilmez, dev eğilince iner: yumruk (`slam`, kalkanla durur), yakalama (`grab`, takla ile kaçılır, kalkan tutmaz), parry edilen savurma (`swipe`). Gözün her karedeki yeri `data/enemies/tepegoz_eye.tres` içindedir (`SpritePoints`); çizim değişince `tools/sprites/tepegoz_eye.gd` yeniden çalıştırılır
+- **Yüzük ve göz:** Peri anasının yüzüğü derisini kılıca kapatır, bedene vuruş seker; seken vuruşta yüzük parlar ve çınlar (`TepegozRing.flash`). Yalnızca tek gözü yaralanır. Ayaktayken göz zıplayarak bile erişilmez, dev eğilince iner: yumruk (`slam`, kalkanla durur), yakalama (`grab`, takla ile kaçılır, kalkan tutmaz), parry edilen savurma (`swipe`). Gözün her karedeki yeri `data/enemies/tepegoz_eye.tres` içindedir (`SpritePoints`); çizim değişince `tools/sprites/tepegoz_eye.gd` yeniden çalıştırılır
 - **Kaya:** Söktüğü kayayı oyuncunun durduğu yere atar (`ThrownRock`). Kaya yerde kalır, üstüne çıkılır; oradan zıplayınca ayaktaki göze erişilir. Arenada bir kaya olur
 - **Göz ruhu görür:** Gözün önüne gelen ruhu kapar (`Snatch`), Tin'ini emer, ruhu bedene savurur; hızla kaçan ruh kurtulur. Gözün gerisinden gelen ruh yüzüğü koparır (`TepegozRing`): deri birkaç saniye kılıca açılır
 - **Kör etme (%50 can):** Can tabanda durur, dev gözünü tutup gölcüğe gider ve yıkar (`Reel`, `Wash`). O sırada ocaktaki kızgın şiş kullanılır (E) ve dev kör olur. Kaçırılırsa savaşa döner; göze bir vuruş daha onu yine gölcüğe yollar

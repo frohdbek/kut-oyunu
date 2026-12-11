@@ -26,6 +26,9 @@
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(46, 92)
 
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(92, 120)
+
 [node name="Yelbegen" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
 collision_mask = 33
@@ -58,14 +61,14 @@ centered = false
 offset = Vector2(-104, -178)
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -46)
+position = Vector2(0, -60)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("hurtbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-shape = SubResource("body")
+shape = SubResource("hurt")
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 0
