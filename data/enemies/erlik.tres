@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_1.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_2.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Erlik Han"
+max_health = 1300.0
+kut_reward = 3000
+poise = 220.0
+move_speed = 48.0
+attack_cooldown = 0.9
+detection_range = 520.0
+can_be_ripped = false
+death_duration = 2.4
+combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
+alert_sound = &"golge_alert"
+death_sound = &"golge_death"
+blood_color = Color(0.6, 0.1, 0.06, 1)

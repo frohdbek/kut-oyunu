@@ -46,8 +46,8 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | Kesik kutlu kayın kütüğü, "kim kesti, kime verdi?" | Oba yüzeyi, yankı | Var |
 | Balbal dizisi ve hanın zafer yazıtı: kurbanın başı batıya | Kurgan Yazısı | Var |
 | Göçen obanın ocakta bıraktığı kırık tamga | Ak Yazı, eşya açıklaması | Var |
-| Kara düğümlü yavrular, suç kimde | Bölge 4 | Aşama 5 |
-| Hanın ruhu, Erlik'in "bana verileni aldım" sözü | Tamu | Aşama 6 |
+| Kara düğümlü yavrular, suç kimde | Kara Kuş'un yuvası, yada taşı açıklaması | Var |
+| Hanın ruhu, Erlik'in "bana verileni aldım" sözü | Tamu otağı: zincirli han ruhu, yankı | Var |
 | "Ata" kam ve kam bakşı toy ayini | Yaşlı Kam | Aşama 7 |
 | Asena: "Seni buraya ilk ben getirmedim" | Bayterek'in kökü | Aşama 6, 8 |
 
@@ -169,7 +169,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Bölge 1 (Albastı), Bölge 2 (Yelbegen) ve Bölge 3 (Tepegöz) bitti. Sırada Bölge 4.**
+**Bölge 1 (Albastı), Bölge 2 (Yelbegen), Bölge 3 (Tepegöz) ve Bölge 4 (Kara Kuş) bitti. Bölge 5 (Tamu) iskeleti ve Erlik Han var; düşmanları, kısayolu ve sonları sürüyor (`docs/dunya_ilerleme.md`).**
 
 **Gün ve gece:** Gerçek zamanlı döngü yoktur; ışık elle ayarlanır ve saldırı hazırlıkları her zaman okunmalıdır. Her bölgenin kendi saati vardır, yolculuk geceden güne, sonra yeraltının karanlığına gider: Oba gece, Kara Orman alacakaranlık ve pus, dağ eteği şafak, Bayterek'in dalları öğle, Tamu günsüz. Saati hikâye değiştirir: boss yenilince bölgenin ışığı kalıcı olarak döner (örneğin Albastı ölünce Oba'ya şafak söker). Bu, bölgenin `AtmosphereData` değerlerinin ikinci bir takımıyla yapılır (ileride)
 
@@ -215,7 +215,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 1. **Üst kat:** Ata mağarasının dibi ve Erlik'in ocağı (`Ocak`, kutsal ağaç yerine; `tamu_ocak`)
 2. **Kuyu:** İki yanlı tahta basamaklar
 3. **Kıl köprüler katı:** Yekler; dipsiz çukurun üstünde ortası açık tahta köprü, çukur alt kata düşer
-4. **Alt kat:** Uzun salon, sol uçta orta kata dönüş kuyusu; doğuda yüksek tavanlı **Erlik'in otağı** (arena DT-22c)
+4. **Alt kat:** Uzun salon, sol uçta orta kata dönüş kuyusu; doğuda yüksek tavanlı **Erlik'in otağı** ve Erlik Han'ın arenası; girişte yankı: "Bana verileni aldım"
 
 ### Bozkır geçitleri
 Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata binilir, ortalarında bir kutsal ağaç ve Asena, ağaçların yanında kazık durur. Yılkı otlar, toygarlar otların arasından havalanır, yaban kazları Kuş Yolu boyunca Bayterek'e uçar. Arka planları `steppe_backdrop.gd`, havaları `yazi_gece` ve `yazi_sabah`. Bozkıra açılan uçlarda (Oba'nın doğusu, Kurgan Yazısı'nın iki ucu) kenar duvarı yoktur, düzlük geçide kadar açık sürer; haritanın en üst karosu duvar olmayınca kameranın üst sınırı bölümün `sky_top` değeridir
@@ -316,6 +316,12 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Alp'in tepesinde süzülür, dalar (parry edilir); dibe inince yakındakini kanatla savurur (`kara_kus_wing`, bloklanmaz, parry edilmez, yere serer)
 - **Faz 2 (%50 can):** Öfke müziği; dalışların arasında yelpaze gibi beş tüy atar
 - **Ödül:** Yada taşı (hikâye eşyası, yuvada belirir). Zaferle yuvanın doğu kapısı açılır, ardındaki çıkış Yer Ucu'na iner
+
+### Boss: Erlik Han
+- Yeraltının hanı, alacaklı (`scenes/bosses/erlik/`). Tamu'nun alt katının doğusundaki otağında (`ErlikArena`). Şimdilik Kara Gölge'nin çizimi iki kat büyük ve kızıl boyalı; iki vuruşluk kombo, ikincisi yere serer
+- **Borç:** Hanın ruhu otağda zincirlidir (`HanChain`). Borç ödenmeden Erlik'e kılıç az işler (`debt_ratio`, %25). Ruh zinciri çözünce Erlik verileni almaya döner, diz çöker (`collect`, `collect_time`): tam yaralanır, ilk vuruş kritiktir. Zincir bir süre sonra yeniden bağlanır
+- **Faz 2 (%50 can):** Öfke müziği, iki Yek çağırır
+- Yenilince kayda geçer (`erlik_han`), zafer yazısı "ERLİK HAN ALACAĞINI ALDI". Üç son henüz yok
 
 ## 7. Karakterler
 
@@ -516,7 +522,7 @@ res://
 - [x] Arayüz: keçe ve koçboynuzu teması, başlangıç ekranı ve açılış sahnesi, sekmeli ayarlar, HUD ve boss barı, Heybe
 - [ ] Binişi derinleştirme
 - [ ] Büyük anlar: boss girişleri, ölçek, dinamik müzik
-- [ ] Bölge 4: Bayterek'in Dalları (Kara Kuş)
-- [ ] Bölge 5: Tamu (Erlik Han)
+- [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)
+- [ ] Bölge 5: Tamu (Erlik Han): iskelet, Yek ve Erlik Han var; kalan işler `docs/dunya_ilerleme.md` Ertelenenler
 - [ ] Yaşayan NPC'ler
 - [ ] Üç son

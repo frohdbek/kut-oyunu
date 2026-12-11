@@ -46,13 +46,14 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
   - [x] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
   - [x] DT-21f Tuğrul (mini boss)
   - [x] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
-- [ ] DT-22 Yer Ucu ve Tamu
+- [x] DT-22 Yer Ucu ve Tamu (kalanı Ertelenenler'de)
   - [x] DT-22a Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
   - [x] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
-  - [ ] DT-22c Erlik Han
+  - [x] DT-22c Erlik Han
 
 ## Kararlar
 
+- **Erlik Han (DT-22c):** Kendi çizimi yok: Kara Gölge'nin çizimi iki kat büyük, kızıl boyalı (Erlik'in yalnızca gölgesinin görülmesi ilkesine de uyar). Savaşın anahtarı "alacak": hanın ruhu zincirli; ruh zinciri çözünce Erlik alacağını almaya diz çöker. Müzik Albastı'nınki. Zafer bir son değil; üç son ve Asena'nın sırrı ayrı iş.
 - **Tamu iskeleti (DT-22b):** Mağaranın altyapısı ve karo takımıyla kuruldu, bütünü yeraltı. Dinlenme yeri kutsal ağaç sahnesi "Ocak" adıyla ve iki mangalla; ayrı bir ocak nesnesi yapılmadı. Yek, Kara Gölge'nin kızıl boyalı biçimi. Kıl köprü şimdilik ortası açık tahta; zırh ağırlığıyla kopan köprü, Örs Kurbağası, Kordoy, Aldaçı, Yutpa ve Temir Kan yapılmadı. Tamu ↔ Oba kısayolu yok.
 - **Yer Ucu (DT-22a):** Ak Yazı'nın altyapısından kuruldu (260 × 41 karo): kökün yanında ağaç, kazık ve Boz At'ın yeri, iki tümsek, dörtnalda atlanan hendek, doğuda uçurum. Kara Kuş'un "taşıması" yuvanın doğu kapısının ardındaki iniş çıkışıyla yapıldı (ayrı uçuş sahnesi yok). Ak Yazı ile kök yolu yapılmadı; dönüş Kazık Yolu ile. Yer Kara Alp NPC'si yok.
 - **Kara Kuş (DT-21g):** Savaşın anahtarı ruh: havadayken kılıç %20 işler, yavrunun kara düğümünü ruh çözünce ana iner ve beş saniye yerde kalır. Düğümler yeniden bağlanır, böylece savaş birkaç döngü sürer. Hikâyedeki "suçun alp'te olmadığını anlar" sonu zafer yazısıyla ("KARA KUŞ YATIŞTI") ve yada taşının açıklamasıyla verildi. Müzik Yelbegen'inki. Alp'i Yer Ucu'na taşıması, Yer Ucu yapılınca (DT-22) arenanın çıkış kapısına bağlanacak.
@@ -89,6 +90,10 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kullanıcıya sorular
 
+- Kara Kuş ve Erlik Han savaşlarının anahtarı ruh (yavrunun düğümü, hanın zinciri); ruh olmadan bu bosslara kılıç %20–25 işliyor. Peri Yüzüğü takılıyken ruh çıkamadığı için bu iki savaş çok uzar. Yüzük bu iki arenada işlemesin mi?
+- Erlik Han'ın zaferi şimdilik bir son değil. Üç sonun ne olacağına (hanın ruhunu Erlik'e bırakmak, kurtarmak, kendini vermek gibi) sen mi karar vermek istersin?
+- Bayterek'e giden kök yolu (Ak Yazı ↔ Yer Ucu) yapılmadı; dönüş Kazık Yolu ile. Yürüyerek dönülebilen bir yol ister misin?
+
 ## Ertelenenler
 
 - **Ocak yakma (Alazlama):** Planda Alazlama sönmüş ocak ve mangalları yakıp karanlık geçidi aydınlatıyordu. Sönük ocak nesnesi henüz yok; Tamu ile (DT-22) ya da Oba gizli odasıyla (DT-10) birlikte yapılacak.
@@ -108,3 +113,5 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Kara Kuş'un kendi müziği, yavru çizimi ve fırtınası (DT-21g):** Yelbegen'in müziği kullanılıyor; yavrular kodla çizilen yuvarlaklar. Planlanan fırtına (rüzgârın alp'i itmesi) yapılmadı, faz 2 yalnızca tüy atışı.
 
 - **Tamu'nun kalanı (DT-22b):** Ocak dinlenme nesnesi, kıl köprü (zırh ağırlığıyla kopan), Yek'in kendi çizimi, Örs Kurbağası, Kordoy, Aldaçı, mini bosslar Yutpa ve Temir Kan, Pay-Tengis kıyısı, Tamu → Oba (OBA-18) tek yönlü kısayolu.
+
+- **Erlik Han'ın kendi çizimi, müziği ve üç son (DT-22c):** Erlik Han için büyük boss çizimi ve müzik; savaştan sonra hanın ruhunun yazgısına göre üç son, Asena'nın "Seni buraya ilk ben getirmedim" sahnesi.

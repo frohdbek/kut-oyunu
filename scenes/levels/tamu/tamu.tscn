@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scenes/levels/ground_shade.gd" id="6_kls46"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="10_hp02a"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/yek/yek.tscn" id="12_xa3dk"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/erlik/erlik_arena.tscn" id="13_3sih0"]
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="15_5t006"]
 [ext_resource type="PackedScene" path="res://scenes/objects/level_exit.tscn" id="17_rfi5i"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_6ywsp"]
@@ -114,6 +115,13 @@ position = Vector2(600, 768)
 
 [node name="Yek4" parent="." unique_id=2133436004 instance=ExtResource("12_xa3dk")]
 position = Vector2(1500, 768)
+
+[node name="ErlikArena" parent="." unique_id=823420925 instance=ExtResource("13_3sih0")]
+position = Vector2(1936, 768)
+
+[node name="OtagYanki" parent="." unique_id=1327073425 instance=ExtResource("22_6ywsp")]
+position = Vector2(1880, 740)
+line = "Bana verileni aldım. Veren senin hanındı, alan ben."
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(120, 192)
