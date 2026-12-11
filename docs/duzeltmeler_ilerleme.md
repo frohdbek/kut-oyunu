@@ -3,7 +3,7 @@
 Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands/duzeltmeler.md`). Her madde bitince işaretlenir; commit `[OD-xx]` ile başlar.
 
 ## A. Hatalar
-- [ ] OD-01 Albastı → Kara Orman: merdiven, tepede geçit, savaşta mühürlü giriş
+- [x] OD-01 Albastı → Kara Orman: merdiven, tepede geçit, savaşta mühürlü giriş
 - [ ] OD-02 Ak Yazı → Bayterek: görünür geçit
 - [ ] OD-03 Yelbegen'in ortasında vuruş işlemiyor
 - [ ] OD-04 Tepegöz'ün ortasında vuruş işlemiyor
@@ -43,6 +43,8 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+
+- **OD-01:** Arenanın sağ ucuna beş tahta basamaklı kuyu açıldı; tepesinde doğuya giden üç karo yüksekliğinde geçit, Kara Orman çıkışı geçidin ucunda. Geçit kurgan tünelinden iki sıra kayayla ayrık (çıkış alanı tünele taşmasın diye). Sihirli kapı olarak arenanın mevcut çıkış kapısı (sis) kuyunun ağzına taşındı ve gök rengine boyandı: savaştan önce ve savaş boyunca kapalı, zaferle açılır.
 
 ## Kullanıcıya sorular
 

@@ -9,6 +9,7 @@ const SURFACE := 24.0 * TILE
 const HILL := 20.0 * TILE
 const TUNNEL := 43.0 * TILE
 const ARENA := 55.0 * TILE
+const GATEWAY := 41.0 * TILE ## Arenanın ardındaki kuyunun tepesindeki geçit
 
 var _failures := 0
 var _game: Node
@@ -62,6 +63,9 @@ func _test_exit_door() -> void:
 
 
 func _test_travel() -> void:
+	# Arenanın ardındaki kuyudan tepedeki geçide çıkılır; geçidin başından yürünür
+	_player.respawn(Vector2(77.0 * TILE, GATEWAY))
+	await _frames(5)
 	_player.health.take_damage(40.0)
 	_player.flask.set_charges(1)
 	var health: float = _player.health.current
@@ -255,7 +259,10 @@ func _test_return() -> void:
 	_key(KEY_A, false)
 	await _scene_ready()
 	_check("ormandan Oba'ya dönülüyor", _level.scene_file_path == OBA
-			and absf(_player.position.y - ARENA) < 8.0 and _player.position.x > 70.0 * TILE)
+			and absf(_player.position.y - GATEWAY) < 8.0 and _player.position.x > 70.0 * TILE)
+	# Geçitten kuyuya, kuyudan arenaya inilir
+	_player.respawn(Vector2(74.0 * TILE, ARENA))
+	await _frames(5)
 	_key(KEY_A, true)
 	await _until(func() -> bool: return _player.position.x < 65.0 * TILE, 400)
 	_key(KEY_A, false)

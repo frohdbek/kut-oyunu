@@ -60,7 +60,8 @@ offset = Vector2(-16, -84)
 script = ExtResource("prop")
 
 [node name="ExitDoor" type="StaticBody2D" parent="."]
-position = Vector2(568, 0)
+modulate = Color(0.7, 1.1, 1.6, 1)
+position = Vector2(616, 0)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]

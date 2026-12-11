@@ -183,7 +183,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
 5. **Balbal Beyinin odası (gizli, OBA-18):** Tünelin ikinci ölümcül çukurunun içinde, doğu kenarda tek taşlık çıkıntı; çıkıntıya düşen alp kırılan duvarı (`BreakableWall`) ağır vuruşla yıkar. Alçak tavanlı mezar salonu, **Balbal Beyi** (mini boss), uyuyan balballar, **Kızıl Şerit**; bey yenilince **Kut Çekme** ve **Balbal taşı parçası** belirir
 6. **Ata odası:** Sol kuyunun duvarında; ruh perdesi, mühür, Kalkanlı Gölge ve ata tılsımı. Bedenden ayrılmanın öğretildiği yer
-7. **Orman geçidi:** Arenanın sağında; Albastı yenilince açılır, Kara Orman'a çıkar
+7. **Orman geçidi:** Arenanın sağ ucunda tahta basamaklı bir kuyu, tepesinde Kara Orman'a giden geçit. Kuyunun ağzını arenanın mühürlü kapısı (`ExitDoor`, gök renkli sis) tutar; Albastı yenilince açılır
 
 ### Bölge 2 planı: Kara Orman
 `scenes/levels/orman/kara_orman.tscn`:
