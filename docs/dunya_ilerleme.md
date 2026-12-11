@@ -53,6 +53,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
+- **Kullanıcının yanıtı (DT-22 sonrası):** Peri Yüzüğü Kara Kuş ve Erlik arenalarında da işler; Erlik'in zaferi şimdilik son değil; Ak Yazı ↔ Yer Ucu kök yolu yapılmaz, dönüş Kazık Yolu ile. Hepsi olduğu gibi kalır.
 - **Erlik Han (DT-22c):** Kendi çizimi yok: Kara Gölge'nin çizimi iki kat büyük, kızıl boyalı (Erlik'in yalnızca gölgesinin görülmesi ilkesine de uyar). Savaşın anahtarı "alacak": hanın ruhu zincirli; ruh zinciri çözünce Erlik alacağını almaya diz çöker. Müzik Albastı'nınki. Zafer bir son değil; üç son ve Asena'nın sırrı ayrı iş.
 - **Tamu iskeleti (DT-22b):** Mağaranın altyapısı ve karo takımıyla kuruldu, bütünü yeraltı. Dinlenme yeri kutsal ağaç sahnesi "Ocak" adıyla ve iki mangalla; ayrı bir ocak nesnesi yapılmadı. Yek, Kara Gölge'nin kızıl boyalı biçimi. Kıl köprü şimdilik ortası açık tahta; zırh ağırlığıyla kopan köprü, Örs Kurbağası, Kordoy, Aldaçı, Yutpa ve Temir Kan yapılmadı. Tamu ↔ Oba kısayolu yok.
 - **Yer Ucu (DT-22a):** Ak Yazı'nın altyapısından kuruldu (260 × 41 karo): kökün yanında ağaç, kazık ve Boz At'ın yeri, iki tümsek, dörtnalda atlanan hendek, doğuda uçurum. Kara Kuş'un "taşıması" yuvanın doğu kapısının ardındaki iniş çıkışıyla yapıldı (ayrı uçuş sahnesi yok). Ak Yazı ile kök yolu yapılmadı; dönüş Kazık Yolu ile. Yer Kara Alp NPC'si yok.
@@ -89,10 +90,6 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Kitap notları depoda:** Ara notlar `docs/kaynak_notlari/` altında durur; kaynakçaya yalnızca oyuna giren unsurlar taşınır.
 
 ## Kullanıcıya sorular
-
-- Kara Kuş ve Erlik Han savaşlarının anahtarı ruh (yavrunun düğümü, hanın zinciri); ruh olmadan bu bosslara kılıç %20–25 işliyor. Peri Yüzüğü takılıyken ruh çıkamadığı için bu iki savaş çok uzar. Yüzük bu iki arenada işlemesin mi?
-- Erlik Han'ın zaferi şimdilik bir son değil. Üç sonun ne olacağına (hanın ruhunu Erlik'e bırakmak, kurtarmak, kendini vermek gibi) sen mi karar vermek istersin?
-- Bayterek'e giden kök yolu (Ak Yazı ↔ Yer Ucu) yapılmadı; dönüş Kazık Yolu ile. Yürüyerek dönülebilen bir yol ister misin?
 
 ## Ertelenenler
 
