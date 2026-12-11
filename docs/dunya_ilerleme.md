@@ -53,7 +53,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 ## Kararlar
 
-- **Kullanıcının yanıtı (DT-22 sonrası):** Peri Yüzüğü Kara Kuş ve Erlik arenalarında da işler; Erlik'in zaferi şimdilik son değil; Ak Yazı ↔ Yer Ucu kök yolu yapılmaz, dönüş Kazık Yolu ile. Hepsi olduğu gibi kalır.
+- **Kullanıcının yanıtı (DT-22 sonrası):** Peri Yüzüğü Kara Kuş ve Erlik arenalarında da işler; takıp takmamak oyuncuya kalmış. Kök yolu yapılmayacak, dönüş Kazık Yolu ile. Erlik ölünce şimdilik hiçbir şey olmuyor, sonlar sonraya kaldı.
 - **Erlik Han (DT-22c):** Kendi çizimi yok: Kara Gölge'nin çizimi iki kat büyük, kızıl boyalı (Erlik'in yalnızca gölgesinin görülmesi ilkesine de uyar). Savaşın anahtarı "alacak": hanın ruhu zincirli; ruh zinciri çözünce Erlik alacağını almaya diz çöker. Müzik Albastı'nınki. Zafer bir son değil; üç son ve Asena'nın sırrı ayrı iş.
 - **Tamu iskeleti (DT-22b):** Mağaranın altyapısı ve karo takımıyla kuruldu, bütünü yeraltı. Dinlenme yeri kutsal ağaç sahnesi "Ocak" adıyla ve iki mangalla; ayrı bir ocak nesnesi yapılmadı. Yek, Kara Gölge'nin kızıl boyalı biçimi. Kıl köprü şimdilik ortası açık tahta; zırh ağırlığıyla kopan köprü, Örs Kurbağası, Kordoy, Aldaçı, Yutpa ve Temir Kan yapılmadı. Tamu ↔ Oba kısayolu yok.
 - **Yer Ucu (DT-22a):** Ak Yazı'nın altyapısından kuruldu (260 × 41 karo): kökün yanında ağaç, kazık ve Boz At'ın yeri, iki tümsek, dörtnalda atlanan hendek, doğuda uçurum. Kara Kuş'un "taşıması" yuvanın doğu kapısının ardındaki iniş çıkışıyla yapıldı (ayrı uçuş sahnesi yok). Ak Yazı ile kök yolu yapılmadı; dönüş Kazık Yolu ile. Yer Kara Alp NPC'si yok.
