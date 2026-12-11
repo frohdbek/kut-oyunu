@@ -27,6 +27,8 @@ func _run() -> void:
 	await _open_level()
 	for name in ["KaraKurt1", "KaraKurt2", "KaraKurt3"]:
 		_level.get_node(name).queue_free()
+	# Dörtnal obanın içine dek uzanır; oradaki gölgeler sınanan inişi bölmesin
+	call_group(&"enemies", &"set_physics_process", false)
 	_test_drawings()
 	await _test_wild()
 	await _test_mount()
@@ -130,6 +132,7 @@ func _test_ride_attack() -> void:
 
 
 func _test_dismount() -> void:
+	await _frames(int(_player.stats.dismount_delay * 60.0) + 2) # Eyere yeni dönen alp hemen inmez
 	await _tap(KEY_E)
 	await _frames(5)
 	_check("E ile iniliyor", _state() == &"Idle" and _player.horse == null)
