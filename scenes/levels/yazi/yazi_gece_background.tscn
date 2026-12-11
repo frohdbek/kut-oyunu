@@ -12,6 +12,9 @@
 [ext_resource type="Resource" path="res://scenes/levels/atmosphere/kurgan.tres" id="deep"]
 [ext_resource type="PackedScene" path="res://scenes/levels/landmark.tscn" id="landmark"]
 [ext_resource type="Script" path="res://scenes/objects/world/goose_flock.gd" id="geese"]
+[ext_resource type="Script" path="res://scenes/objects/world/distant_herd.gd" id="distant_herd"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yilki_frames.tres" id="yilki"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yilki_kara_frames.tres" id="yilki_kara"]
 
 [node name="YaziGeceBackground" type="Node2D"]
 
@@ -61,6 +64,7 @@ centered = false
 [node name="Near" type="Parallax2D" parent="."]
 z_index = -20
 scroll_scale = Vector2(0.3, 0)
+scroll_offset = Vector2(0, -50)
 repeat_size = Vector2(640, 0)
 repeat_times = 3
 
@@ -68,6 +72,11 @@ repeat_times = 3
 texture_filter = 2
 texture = ExtResource("near")
 centered = false
+
+[node name="DistantHerd" type="Node2D" parent="Near"]
+script = ExtResource("distant_herd")
+sheets = Array[SpriteFrames]([ExtResource("yilki"), ExtResource("yilki_kara")])
+hills = ExtResource("near")
 
 [node name="Front" type="Parallax2D" parent="." groups=["foregrounds"]]
 z_index = 7

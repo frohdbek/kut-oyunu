@@ -140,12 +140,13 @@ needs_seal = false
 position = Vector2(640, 320)
 script = ExtResource("15_r6s2h")
 sheets = Array[SpriteFrames]([ExtResource("16_120yd"), ExtResource("17_qtm3o")])
+count = 3
 
 [node name="Herd2" type="Node2D" parent="." unique_id=1915824444]
 position = Vector2(5300, 320)
 script = ExtResource("15_r6s2h")
 sheets = Array[SpriteFrames]([ExtResource("16_120yd"), ExtResource("17_qtm3o")])
-count = 7
+count = 4
 
 [node name="Birds1" type="Node2D" parent="." unique_id=626632988]
 position = Vector2(1300, 320)

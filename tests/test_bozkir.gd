@@ -216,6 +216,21 @@ func _test_herd() -> void:
 	Input.action_release(&"move_right")
 	_check("dörtnalda geçenle yılkı yanında koşuyor", herd.animals.any(func(a: Dictionary) -> bool: return a.mode == herd.Mode.RUN_WITH and a.speed > 60.0))
 	await _close()
+	# OD-20: çevrede az yılkı, uzakta sırtın üstünden dörtnala geçen sürü
+	await _open(KURGAN)
+	var near_herd: int = _level.get_node("Herd1").count + _level.get_node("Herd2").count
+	_check("Kurgan Yazısı'nda yılkı azaldı (%d)" % near_herd, near_herd <= 8)
+	var distant: Node2D = _level.get_node("Background/Near/DistantHerd")
+	_check("uzak sürü paralaks katmanında", distant.get_parent().get_class() == "Parallax2D" and distant.get_child_count() >= 6)
+	distant._time = 5.0
+	await _frames(2)
+	var runner: Node2D = distant.get_child(0)
+	_check("uzak sürü sırtın üstünde dörtnalda", runner.visible and runner.animation == &"Gallop"
+			and absf(runner.position.y - distant.ridge_at(runner.position.x)) < 4.0 and distant.ridge_at(100.0) > 150.0)
+	distant._time = 40.0
+	await _frames(2)
+	_check("geçtikten sonra bir süre görünmüyor", not runner.visible)
+	await _close()
 
 
 ## Gizli kurganın kapağını ruh çözer; mezar odasının dromos kapısı yalnızca içeriden açılır.
