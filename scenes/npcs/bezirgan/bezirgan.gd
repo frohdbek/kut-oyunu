@@ -18,17 +18,22 @@ func _ready() -> void:
 	look.interacted.connect(_on_look)
 
 
+## Malın bedeli; fiyatı verilmemişse -1 (satılmaz).
 func price_of(item: ConsumableData) -> int:
 	var index := stock.find(item)
-	return prices[index] if index >= 0 and index < prices.size() else 0
+	return prices[index] if index >= 0 and index < prices.size() else -1
+
+
+func can_afford(item: ConsumableData) -> bool:
+	var price := price_of(item)
+	return price > 0 and GameManager.kut >= price
 
 
 ## Satın alma: Kut yeterse ve heybede yer varsa. Başarırsa true.
 func buy(item: ConsumableData) -> bool:
-	var price := price_of(item)
-	if GameManager.kut < price or not item.can_drop():
+	if not can_afford(item) or not item.can_drop():
 		return false
-	GameManager.add_kut(-price)
+	GameManager.add_kut(-price_of(item))
 	item.grant(null)
 	SaveManager.save_game()
 	return true

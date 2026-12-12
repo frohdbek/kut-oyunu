@@ -2,6 +2,8 @@ class_name ShopMenu
 extends CanvasLayer
 ## Bezirgan'ın alışveriş menüsü: her satır bir sarf eşyası, bedeli ve heybedeki sayısı. Açıkken oyun durur.
 
+const UNAFFORDABLE := Color(1, 1, 1, 0.45) ## Kut yetmeyen ya da heybeye sığmayan mal
+
 @onready var rows: VBoxContainer = %Rows
 @onready var leave_button: Button = %LeaveButton
 @onready var kut_label: Label = %KutLabel
@@ -55,13 +57,14 @@ func buttons() -> Array[Button]:
 
 
 func _buy(item: ConsumableData, button: Button) -> void:
+	button.grab_focus()
 	if _merchant.buy(item):
 		AudioManager.play(&"kut_recover")
+		info_label.text = "%s alındı, %d Kut verdin." % [item.display_name, _merchant.price_of(item)]
 	else:
 		AudioManager.play(&"ui_back")
-		info_label.text = "Heyben dolu." if not item.can_drop() else "Kut'un yetmiyor."
+		info_label.text = "Heyben dolu." if not item.can_drop() else "Kut'un yetmiyor: %d Kut ister." % _merchant.price_of(item)
 	_refresh()
-	button.grab_focus()
 
 
 func _describe(item: ConsumableData) -> void:
@@ -73,3 +76,4 @@ func _refresh() -> void:
 	for i in _buttons.size():
 		var item: ConsumableData = _merchant.stock[i]
 		_buttons[i].text = "%s   %d Kut   (%d/%d)" % [item.display_name, _merchant.price_of(item), item.count(), item.max_carry]
+		_buttons[i].self_modulate = Color.WHITE if _merchant.can_afford(item) and item.can_drop() else UNAFFORDABLE

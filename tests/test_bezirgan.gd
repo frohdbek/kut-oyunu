@@ -35,7 +35,14 @@ func _run() -> void:
 	var row: Button = merchant.menu.buttons()[merchant.stock.find(kurut)]
 	_game.kut = price - 1
 	row.pressed.emit()
-	_check("Kut yetmezse alınmıyor", kurut.count() == 0 and _game.kut == price - 1)
+	_check("Kut yetmezse alınmıyor, menü söylüyor", kurut.count() == 0 and _game.kut == price - 1 and merchant.menu.info_label.text.contains("yetmiyor"))
+	_check("her malın bedeli var", merchant.stock.all(func(item: Resource) -> bool: return merchant.price_of(item) > 0))
+	_check("paket sahneleri ikiliye çevirmiyor (fiyatlar siliniyordu)", not ProjectSettings.get_setting("editor/export/convert_text_resources_to_binary", true))
+	_game.kut = 99999
+	_check("fiyatı olmayan mal satılmıyor", not merchant.buy(load("res://data/items/kara_polad.tres")) and _game.kut == 99999)
+	_game.kut = price - 1
+	merchant.menu._refresh()
+	_check("yetmeyen satır soluk", row.self_modulate.a < 1.0)
 	_game.kut = price * 10
 	row.pressed.emit()
 	_check("Kut yetince alınıyor, Kut düşüyor", kurut.count() == 1 and _game.kut == price * 9)
