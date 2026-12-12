@@ -35,6 +35,7 @@ const PEAKS := {
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
+	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0, kam_alaz = -8.0, kam_yel = -8.0,
 }
 
@@ -1137,6 +1138,36 @@ func birds_flush() -> Synth:
 		s.noise(at, 0.035, 1600.0, 900.0, 1.2, 0.5 * (1.0 - i / 30.0), 0.001, 0.02)
 	for i in 3:
 		s.tone(0.05 + i * 0.12, 0.05, 4200.0, 3600.0, 0.05, 0.002, 0.03)
+	return s
+
+
+## Uçan tüyün ıslığı: tizden pese kayan ince ses.
+func feather_whistle() -> Synth:
+	var s := Synth.new(0.45, false, 7)
+	s.tone(0.0, 0.34, 3100.0, 1500.0, 0.7, 0.012, 0.12, [[1.0, 1.0], [1.52, 0.35]])
+	s.noise(0.0, 0.4, 5200.0, 1800.0, 6.0, 0.6, 0.01, 0.12)
+	return s
+
+
+## Kara Kuş'un çığlığı: yırtılan iki ses, ardında kanadın yeli.
+func kara_kus_cry() -> Synth:
+	var s := Synth.new(2.2, false, 23)
+	for i in 2:
+		var at := i * 0.42
+		s.tone(at, 0.75, 1750.0 - i * 260.0, 820.0, 0.8, 0.02, 0.35, [[1.0, 1.0], [1.49, 0.7], [2.03, 0.45], [3.1, 0.25]])
+		s.noise(at, 0.8, 3000.0, 1100.0, 4.0, 0.7, 0.02, 0.3)
+	s.noise(0.2, 1.4, 260.0, 120.0, 1.0, 0.8, 0.3, 0.5)
+	s.reverb(0.4, 1.6)
+	return s
+
+
+## Gök gürültüsü: yakın bir çatlama ve uzayan gürleme.
+func thunder() -> Synth:
+	var s := Synth.new(3.0, false, 31)
+	s.noise(0.0, 0.3, 2600.0, 300.0, 0.8, 0.8, 0.002, 0.07)
+	for i in 7:
+		s.noise(0.06 + i * 0.22 + s.rng.randf() * 0.1, 0.7, 170.0 - i * 10.0, 60.0, 0.8, 1.0 - i * 0.12, 0.03, 0.3)
+	s.reverb(0.35, 1.8)
 	return s
 
 

@@ -60,24 +60,77 @@ func _run() -> void:
 	bird.health.take_damage(bird.health.current - bird.health.max_health * 0.4)
 	await _frames(400)
 	_check("faz 2", bird.phase == 2)
+	var storm: Node = arena.get_node("Storm")
+	_check("fırtına koptu, gök karardı, kuş büyüdü", storm.is_raging and storm.sky.visible and bird.visual.size_scale > 1.1 and _level.atmosphere.depth > 0.9)
 	var feathers := 0
-	for i in 900:
+	var seen := {}
+	var pushed := 0.0
+	for i in 2400:
+		var x := player.global_position.x
 		await physics_frame
+		seen[int(bird.mode)] = true
+		player.health.reset()
+		if bird.mode == 3 and player.state_machine.current.name == &"Idle":
+			pushed = maxf(pushed, absf(player.global_position.x - x))
 		var count := 0
 		for node in _level.get_tree().get_nodes_in_group(&"projectiles"):
 			if node.scene_file_path.ends_with("feather.tscn"):
 				count += 1
 		feathers = maxi(feathers, count)
 	_check("fırtınada tüy atıyor (%d)" % feathers, feathers >= 5)
+	_check("dalış, kasırga, yükseliş ve tüy yağmuru görülüyor %s" % [seen.keys()], seen.has(1) and seen.has(3) and seen.has(4) and seen.has(5))
+	_check("kasırga alp'i sürüklüyor (%.2f px/kare)" % pushed, pushed > 1.0)
+	await _test_feather(player, bird)
 	bird.die()
 	await _frames(150)
 	_check("yenilince kayda geçiyor", game.has_flag(BAYTEREK + ":kara_kus"))
 	_check("savaş bitiyor", not arena.is_fighting)
+	_check("fırtına diniyor", not storm.is_raging and _level.atmosphere.depth < 0.1)
 	_check("yada taşı beliriyor", game.has_flag("esya:yada_tasi") or (is_instance_valid(reward) and reward.visible))
 	_level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## Tüyü kalkan durdurur; taklanın yalnızca ilk anı kurtarır, sonu kurtarmaz.
+func _test_feather(player: CharacterBody2D, bird: Node) -> void:
+	bird.set_physics_process(false)
+	for node in get_nodes_in_group(&"projectiles"):
+		node.queue_free()
+	_check("tüy oktan çok hızlı", (load("res://scenes/objects/feather.tscn").instantiate() as Node2D).speed > 400.0)
+	var results := {}
+	for action: String in ["none", "block", "early", "late"]:
+		player.respawn(Vector2(player.global_position.x, player.global_position.y - 1.0))
+		player.facing = 1
+		await _frames(50)
+		player.facing = 1
+		var full: float = player.health.current
+		if action == "block":
+			_key(KEY_L, true)
+			await _frames(30)
+		elif action != "none":
+			player.state_machine.transition_to(&"Roll")
+			await _frames(4 if action == "early" else 14)
+		var hit := HitInfo.new()
+		hit.attack = load("res://data/attacks/kara_kus_feather.tres")
+		hit.damage = hit.attack.damage
+		hit.direction = -1
+		player._receive_hit(hit)
+		results[action] = full - player.health.current
+		_key(KEY_L, false)
+		await _frames(40)
+	_check("tüy: kalkan tutuyor, erken takla sıyrılıyor, geç takla yetmiyor %s" % results,
+			results.none > 0.0 and results.block == 0.0 and results.early == 0.0 and results.late > 0.0)
+	bird.set_physics_process(true)
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
 
 
 func _frames(count: int) -> void:

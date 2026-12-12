@@ -67,49 +67,69 @@ region = Rect2(72, 224, 72, 56)
 atlas = SubResource("lit")
 region = Rect2(144, 224, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Perch_0"]
+[sub_resource type="AtlasTexture" id="feather_windup_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 280, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Perch_1"]
+[sub_resource type="AtlasTexture" id="feather_windup_1"]
 atlas = SubResource("lit")
 region = Rect2(72, 280, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Perch_2"]
-atlas = SubResource("lit")
-region = Rect2(144, 280, 72, 56)
-
-[sub_resource type="AtlasTexture" id="Perch_3"]
-atlas = SubResource("lit")
-region = Rect2(216, 280, 72, 56)
-
-[sub_resource type="AtlasTexture" id="Hurt_0"]
+[sub_resource type="AtlasTexture" id="feather_active_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 336, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Hurt_1"]
-atlas = SubResource("lit")
-region = Rect2(72, 336, 72, 56)
-
-[sub_resource type="AtlasTexture" id="Stunned_0"]
+[sub_resource type="AtlasTexture" id="feather_recovery_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 392, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Stunned_1"]
+[sub_resource type="AtlasTexture" id="feather_recovery_1"]
 atlas = SubResource("lit")
 region = Rect2(72, 392, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Dead_0"]
+[sub_resource type="AtlasTexture" id="Perch_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 448, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Dead_1"]
+[sub_resource type="AtlasTexture" id="Perch_1"]
 atlas = SubResource("lit")
 region = Rect2(72, 448, 72, 56)
 
-[sub_resource type="AtlasTexture" id="Dead_2"]
+[sub_resource type="AtlasTexture" id="Perch_2"]
 atlas = SubResource("lit")
 region = Rect2(144, 448, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Perch_3"]
+atlas = SubResource("lit")
+region = Rect2(216, 448, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Hurt_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 504, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Hurt_1"]
+atlas = SubResource("lit")
+region = Rect2(72, 504, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Stunned_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 560, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Stunned_1"]
+atlas = SubResource("lit")
+region = Rect2(72, 560, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Dead_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 616, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Dead_1"]
+atlas = SubResource("lit")
+region = Rect2(72, 616, 72, 56)
+
+[sub_resource type="AtlasTexture" id="Dead_2"]
+atlas = SubResource("lit")
+region = Rect2(144, 616, 72, 56)
 
 [resource]
 animations = [{
@@ -181,6 +201,36 @@ animations = [{
 }],
 "loop": false,
 "name": &"dive_recovery",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("feather_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("feather_windup_1")
+}],
+"loop": false,
+"name": &"feather_windup",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("feather_active_0")
+}],
+"loop": false,
+"name": &"feather_active",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("feather_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("feather_recovery_1")
+}],
+"loop": false,
+"name": &"feather_recovery",
 "speed": 8.0
 }, {
 "frames": [{

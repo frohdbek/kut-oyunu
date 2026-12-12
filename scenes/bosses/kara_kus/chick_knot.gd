@@ -41,7 +41,7 @@ func show_spirit(active: bool) -> void:
 
 func can_be_untied() -> bool:
 	var boss: KaraKus = arena.get_node_or_null(^"Boss")
-	return _retie_left <= 0.0 and arena.is_fighting and boss != null and not boss.is_grounded()
+	return _retie_left <= 0.0 and arena.is_fighting and boss != null and boss.can_descend()
 
 
 func untie() -> void:

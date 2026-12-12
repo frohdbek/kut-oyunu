@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://data/attacks/kara_kus_dive.tres" id="dive"]
 [ext_resource type="Resource" path="res://data/attacks/kara_kus_wing.tres" id="wing"]
 [ext_resource type="Resource" path="res://data/attacks/kara_kus_feather.tres" id="feather"]
+[ext_resource type="Resource" path="res://data/attacks/kara_kus_gust.tres" id="gust"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kus_firtina_frames.tres" id="storm_frames"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
 
 [sub_resource type="RectangleShape2D" id="body"]
@@ -28,6 +30,8 @@ stats = ExtResource("stats")
 dive_attack = ExtResource("dive")
 wing_attack = ExtResource("wing")
 feather_attack = ExtResource("feather")
+gust_attack = ExtResource("gust")
+storm_frames = ExtResource("storm_frames")
 start_facing = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -43,7 +47,7 @@ random_phase = true
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-104, -150)
+offset = Vector2(-144, -196)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(0, -30)

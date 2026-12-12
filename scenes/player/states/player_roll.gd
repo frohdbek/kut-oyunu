@@ -17,6 +17,7 @@ func exit() -> void:
 
 func physics_update(delta: float) -> void:
 	_elapsed += delta
+	player.roll_age = _elapsed
 	var stats := player.stats
 	player.is_invulnerable = (
 		_elapsed >= stats.iframe_start

@@ -38,6 +38,8 @@ var facing := 1
 var is_invulnerable := false
 ## Heybe açıkken oyuncu tuşlara tepki vermez; oyun ise durmaz.
 var input_locked := false
+var roll_age := 0.0 ## Taklanın başından beri geçen süre
+var wind := 0.0 ## Bu karede esen yelin sürüklediği hız (Kara Kuş'un kasırgası); her karede yeniden verilir
 var swallowed_by: Node2D = null ## Yutpa'nın karnındaysa: beden yalnızca ruhunu çıkarabilir
 ## Ağır saldırının şarj oranı, 0–1.
 var charge := 0.0
@@ -142,12 +144,26 @@ func _physics_process(delta: float) -> void:
 	_try_switch_weapon()
 	_try_switch_spell()
 	_try_call_horse()
-	move_and_slide()
+	_move()
 	_track_fall()
 	visual.set_facing(facing)
 	visual.set_motion(velocity.x * facing)
 	visual.set_status(is_invulnerable, charge)
 	visual.show_attack(hitbox)
+
+
+## Yel, alp'in kendi hızına eklenir; kalkanın ardına çömelen az sürüklenir, ruhsuz beden ve atlı sürüklenmez.
+func _move() -> void:
+	var push := wind
+	wind = 0.0
+	if push == 0.0 or horse != null or swallowed_by != null or is_spirit_out() or is_dead():
+		move_and_slide()
+		return
+	if state_machine.current.name == &"Block":
+		push *= stats.wind_block_ratio
+	velocity.x += push
+	move_and_slide()
+	velocity.x = 0.0 if is_on_wall() else velocity.x - push
 
 
 ## Yüksekten inişi ölçer. Işınlanma (diriliş, geçit) düşüş sayılmaz.
@@ -659,7 +675,7 @@ func weapon_power() -> float:
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
-	if is_dead() or is_invulnerable or _hurt_protection_left > 0.0:
+	if is_dead() or _hurt_protection_left > 0.0 or (is_invulnerable and not _outrun(hit)):
 		return Hurtbox.Result.IGNORED
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
@@ -683,6 +699,12 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	stagger_duration = stats.hurt_duration
 	state_machine.transition_to(&"Dead" if is_dead() else &"Hurt")
 	return Hurtbox.Result.HIT
+
+
+## Taklanın dokunulmazlığı çok hızlı vuruşa geç mi kaldı?
+func _outrun(hit: HitInfo) -> bool:
+	return (hit.attack != null and hit.attack.outruns_roll and state_machine.current.name == &"Roll"
+			and roll_age > stats.iframe_start + stats.tight_iframe)
 
 
 ## Yaralamadan savurur (kalkanla itilme): takla dâhil ne yapıyorsa kesilir.

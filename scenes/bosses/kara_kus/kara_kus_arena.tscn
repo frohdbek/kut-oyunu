@@ -13,6 +13,9 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen_ofke.wav" id="rage"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/kara_kus.png" id="intro_runes"]
+[ext_resource type="Script" path="res://scenes/bosses/kara_kus/storm.gd" id="storm"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kus_firtina_frames.tres" id="shadow"]
+
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -78,6 +81,25 @@ monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
 shape = SubResource("trigger")
+
+[node name="Storm" type="Node2D" parent="."]
+script = ExtResource("storm")
+frames = ExtResource("shadow")
+
+[node name="Sky" type="CanvasLayer" parent="Storm"]
+layer = -9
+
+[node name="Tint" type="ColorRect" parent="Storm/Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Lightning" type="Node2D" parent="Storm/Sky"]
+
+[node name="Shadow" type="AnimatedSprite2D" parent="Storm/Sky"]
+texture_filter = 2
 
 [node name="Boss" parent="." instance=ExtResource("4")]
 position = Vector2(200, 0)

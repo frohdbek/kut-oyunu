@@ -73,7 +73,7 @@ func _test_files() -> void:
 ## Verideki ve koddaki her ses adı bir dosyaya çıkmalı; kullanılmayan dosya da kalmamalı.
 func _test_names() -> void:
 	var used: Dictionary[String, bool] = {}
-	for folder: String in ["res://data/attacks/", "res://data/enemies/", "res://data/impacts/", "res://data/spells/", "res://data/items/"]:
+	for folder: String in ["res://data/attacks/", "res://data/enemies/", "res://data/impacts/", "res://data/spells/", "res://data/items/", "res://data/breakables/"]:
 		for file in DirAccess.get_files_at(folder):
 			var data := load(folder + file)
 			for property: Dictionary in data.get_property_list():

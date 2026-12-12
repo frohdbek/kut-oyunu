@@ -517,6 +517,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 ### İkinci düzeltmeler (OD2)
 - **Demir Asa (OD2-15):** Yakut kamlığa giriş töreninde ilk şaman An Argıl'ın oğlu Kün Kegis adayın başını "keser", uzun demir asasına takıp bütün dünyayı seyrettirir; Buryatlarda adayın yanındakinin elinde demir parçaları bağlı bir asa olur, kam asaları kayın ağacından yapılır (İnan, s. 78). Asanın Yer Ucu'nda bulunması ve ruhun onunla kurganın kaya kapağını kaldırması [YORUM].
 - **Kırılabilir nesneler (OD2-16):** Eski Türklerde toprak kap ve çömlek kullanımı (Ögel TKTG4, s. 267; toprak kaplar TKTG3); Başkurtların kuş yuvasına benzeyen sık dal yığını "yel uyası" (İnan, s. 64); Tepegöz'ün artığı kemikler ve aşçısının kazanı (DK, s. 105–106; Ögel M2, s. 585). Çadır sandığı, çürük kütük, mantar, Tamu'nun kara küpleri ve içlerinden kımız ya da Kut çıkması [UYDURMA].
+- **Tüy atışı ve Kara Kuş'un fırtınası (OD2-17, OD2-18):** Yakutlarda en sayılan kuş kartaldır, ilkbahar ve güz onun ruhuna bağlıdır; bir kez kanat sallayınca buzlar erir, ikinci kez sallayınca ilkbahar gelir. Güneşin ve Gök Tanrının simgesi sayılmıştır (İnan, s. 46). Kanat çırpışının fırtına koparması bundan esinlenmiştir [YORUM]. Demir gibi tüy fırlatması [UYDURMA].
 
 ## Sonraki okumalar
 

@@ -35,11 +35,15 @@ func _physics_process(delta: float) -> void:
 	position += _velocity * delta
 
 
+func _hit_direction(_hurtbox: Hurtbox) -> int:
+	return 1 if _velocity.x > 0.0 else -1
+
+
 func _try_hit(hurtbox: Hurtbox) -> bool:
 	var hit := HitInfo.new()
 	hit.attack = attack
 	hit.damage = attack.damage * power
-	hit.direction = 1 if _velocity.x > 0.0 else -1
+	hit.direction = _hit_direction(hurtbox)
 	var result := hurtbox.receive(hit)
 	if result == Hurtbox.Result.IGNORED:
 		return false

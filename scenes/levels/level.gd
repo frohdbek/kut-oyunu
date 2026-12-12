@@ -26,6 +26,7 @@ const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığ
 @export_group("Işık")
 @export var ambient := Color.WHITE ## Işık almayan yerlerin rengi
 @export var deep_ambient := Color.WHITE
+@export var storm_ambient := Color(0.5, 0.56, 0.74) ## Boss fırtınası koparken
 @export var moon_energy := 0.0 ## Ay ışığı; yeraltında söner
 @export var moon_color := Color(0.62, 0.72, 1.0)
 @export var moon_angle := 35.0 ## Düşeyden sağa, derece
@@ -265,6 +266,14 @@ func _set_deep(deep: bool) -> void:
 		AudioManager.play_music(null if deep else music)
 	AudioManager.set_echo(deep)
 	player.step_sound = &"step_stone" if deep else &"step_earth"
+
+
+## Boss'un kopardığı fırtına: ışık ve hava bölümün derin takımına döner (Bayterek'te `bayterek_firtina`).
+func set_storm(stormy: bool, duration: float) -> void:
+	_light_tween = _restart_tween(_light_tween)
+	_light_tween.tween_property(_moon, "energy", moon_energy * 0.35 if stormy else moon_energy, duration)
+	player.set_ambient(storm_ambient if stormy else ambient, duration)
+	atmosphere.set_deep(stormy, duration)
 
 
 func _make_moon() -> void:

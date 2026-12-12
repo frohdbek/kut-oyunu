@@ -31,6 +31,7 @@ extends Resource
 @export var roll_cooldown := 0.15
 @export var iframe_start := 0.04 ## Takla başladıktan kaç sn sonra dokunulmazlık başlar
 @export var iframe_duration := 0.25
+@export var tight_iframe := 0.09 ## Çok hızlı vuruşlara (kuşların tüyü) karşı dokunulmazlığın süresi
 
 @export_group("Yay")
 @export var arrow_capacity := 16 ## Sadaktaki ok; ağaçta dolar
@@ -63,6 +64,7 @@ extends Resource
 @export var dismount_delay := 0.3 ## Binince inmek için beklenen süre; binen tuş indirmesin, sn
 
 @export_group("Dövüş")
+@export_range(0.0, 1.0) var wind_block_ratio := 0.25 ## Kalkanın ardındaki alp yelin bu kadarıyla sürüklenir
 @export var attack_buffer_time := 0.3 ## Erken basılan saldırı tuşunun geçerli kaldığı süre, sn
 @export var action_friction := 600.0 ## Saldırı ve yaralanma sırasındaki yavaşlama
 @export var block_move_speed := 45.0

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="AttackData" format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/tugrul/feather.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/objects/feather.tscn" id="2"]
 
 [resource]
 script = ExtResource("1")
@@ -12,14 +12,15 @@ damage = 14.0
 poise_damage = 10.0
 knockback = 60.0
 can_be_parried = false
+outruns_roll = true
 lunge_speed = 0.0
 projectile = ExtResource("2")
 size = Vector2(10, 10)
 offset = Vector2(0, -30)
-animation = "dive"
+animation = "feather"
 slash_arc = false
 glint_offset = Vector2(0, -60)
-windup_sound = &"bow_draw"
-swing_sound = &"bow"
+windup_sound = &"birds_flush"
+swing_sound = &"swing_claw"
 hit_stop_frames = 2
 shake = 0.8

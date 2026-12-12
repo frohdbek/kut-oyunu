@@ -5,6 +5,10 @@ extends Enemy
 ## Kutu koparılınca yere düşüp çırpınır. Ölünce, sersemleyince ve sendelerken yerçekimine teslim olur.
 
 @export var dive_attack: AttackData
+@export var feather_attack: AttackData ## Boşsa tüy atmaz
+@export var feather_count := 1
+@export var feather_spread := 14.0 ## Tüylerin arasındaki açı, derece
+@export var volley_every := 2 ## Kaç dalışta bir tüy atar
 @export var hover_height := 64.0 ## Alp'in ne kadar üstünde süzülür
 @export var hover_offset := 36.0 ## Alp'in ne kadar gerisinde süzülür
 @export var dive_speed := 260.0
@@ -22,6 +26,7 @@ var _dive_floor := 0.0
 var _perch_left := 0.0
 var _peck_left := 0.0
 var _noticed := false
+var _attacks := 0
 
 
 func _ready() -> void:
@@ -74,6 +79,13 @@ func _watch() -> void:
 	if target == null or target.is_dead():
 		_noticed = false
 		return
+	# Boss savaşına karışmaz, yuvasına döner
+	for other: BossArena in get_tree().get_nodes_in_group(&"boss_arenas"):
+		if other.is_fighting:
+			if _noticed:
+				_noticed = false
+				state_machine.transition_to(&"Idle")
+			return
 	var distance := target.global_position.distance_to(global_position)
 	if not _noticed and distance <= stats.detection_range:
 		_noticed = true
@@ -90,6 +102,9 @@ func _hover(delta: float) -> void:
 		var side := -1.0 if target.global_position.x < global_position.x else 1.0
 		goal = target.global_position + Vector2(-side * hover_offset, -hover_height)
 		facing = 1 if side > 0.0 else -1
+	if hitbox.phase != Hitbox.Phase.IDLE and hitbox.attack == feather_attack:
+		_loose(delta)
+		return
 	if hitbox.phase == Hitbox.Phase.WINDUP:
 		velocity = velocity.move_toward(Vector2(0, -12), 400.0 * delta)
 		global_position += velocity * delta
@@ -104,8 +119,22 @@ func _hover(delta: float) -> void:
 	velocity = away.limit_length(stats.move_speed) if away.length() > 3.0 else Vector2.ZERO
 	global_position += velocity * delta # Uçan kuş dallara takılmaz
 	if _noticed and away.length() < 20.0 and _cooldown_left <= 0.0 and dive_attack != null:
-		hitbox.start(dive_attack, facing)
-		AudioManager.play_at(dive_attack.windup_sound, global_position)
+		_attacks += 1
+		var throws := feather_attack != null and _attacks % (volley_every + 1) == 0
+		hitbox.start(feather_attack if throws else dive_attack, facing)
+
+
+## Olduğu yerde kanat kaldırır, tüylerini yelpaze gibi savurur.
+func _loose(delta: float) -> void:
+	velocity = velocity.move_toward(Vector2.ZERO, 400.0 * delta)
+	global_position += velocity * delta
+	var was_windup := hitbox.phase == Hitbox.Phase.WINDUP
+	hitbox.advance(delta)
+	if was_windup and hitbox.phase == Hitbox.Phase.ACTIVE:
+		var from := global_position + Vector2(0, -16)
+		Feather.volley(self, from, feather_attack, (target.hurtbox.global_position - from).normalized(), feather_count, feather_spread)
+	if hitbox.phase == Hitbox.Phase.IDLE:
+		start_attack_cooldown()
 
 
 func _dive(delta: float) -> void:

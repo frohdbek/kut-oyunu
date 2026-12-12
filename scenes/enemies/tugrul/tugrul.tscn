@@ -27,6 +27,7 @@ script = ExtResource("1")
 stats = ExtResource("stats")
 dive_attack = ExtResource("dive")
 feather_attack = ExtResource("feather")
+feather_count = 3
 once_id = "tugrul"
 hover_height = 96.0
 hover_offset = 64.0
