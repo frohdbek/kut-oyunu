@@ -35,6 +35,8 @@ var _icons := {
 	kara_polad = _kara_polad,
 	kartal_tuyu = _kartal_tuyu,
 	yada_tasi = _yada_tasi,
+	demir_asa = _demir_asa,
+	arbag = _arbag,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -433,6 +435,41 @@ func _kartal_tuyu(canvas: Canvas) -> void:
 		canvas.line(at, at + Vector2(2, 3), Palette.LEATHER[1 if i < 6 else 3])
 	canvas.dot(Vector2(-7, 8), Palette.OUTLINE)
 	canvas.dot(Vector2(-6, 8), Palette.OUTLINE)
+
+
+## Demir Asa: ucu çatallı, halkalı uzun demir.
+func _demir_asa(canvas: Canvas) -> void:
+	var from := Vector2(-8, 10)
+	var to := Vector2(6, -7)
+	canvas.capsule(from, to, 1.5, 1.3, Palette.IRON)
+	canvas.line(from + Vector2(0, -1), to + Vector2(-1, 0), Palette.STEEL[2])
+	canvas.line(to, to + Vector2(0, -4), Palette.STEEL[1])
+	canvas.line(to, to + Vector2(4, -1), Palette.STEEL[1])
+	canvas.dot(to + Vector2(0, -4), Palette.STEEL[3])
+	canvas.dot(to + Vector2(4, -1), Palette.STEEL[3])
+	for t: float in [0.45, 0.62, 0.78]:
+		var at := from.lerp(to, t)
+		canvas.ellipse(at + Vector2(2, 2), Vector2(1.8, 1.8), Palette.GOLD)
+		canvas.dot(at + Vector2(2, 2), Palette.OUTLINE)
+	canvas.line(from + Vector2(2, -4), from + Vector2(5, 0), Palette.CRIMSON[2])
+	canvas.line(from + Vector2(2, -4), from + Vector2(3, 1), Palette.SKY[2])
+
+
+## Arbağ: deri kesede sedef otu, ağzında yılan gibi dolanan ip.
+func _arbag(canvas: Canvas) -> void:
+	canvas.ellipse(Vector2(0, 4), Vector2(6.5, 6), Palette.LEATHER)
+	canvas.capsule(Vector2(-3, -2), Vector2(3, -2), 2.2, 2.2, Palette.LEATHER)
+	for i in 4:
+		var root := Vector2(-3 + i * 2, -4)
+		var tip := root + Vector2(-2 + i * 1.4, -5 + (i % 2))
+		canvas.line(root, tip, Palette.FOREST[3])
+		canvas.dot(tip, Palette.GOLD[3])
+		canvas.dot(tip + Vector2(1, 1), Palette.FOREST[2])
+	for i in 16:
+		var t := i / 15.0
+		canvas.dot(Vector2(lerpf(-6.0, 6.0, t), 3.0 + sin(t * TAU) * 2.4), Palette.CRIMSON[3 if i % 3 else 2])
+		canvas.dot(Vector2(lerpf(-6.0, 6.0, t), 4.0 + sin(t * TAU) * 2.4), Palette.CRIMSON[1])
+	canvas.dot(Vector2(6, 2), Palette.GOLD[3])
 
 
 ## Yada taşı: yumurta biçimli boz taş, içinde mavi damar.

@@ -111,6 +111,21 @@ var _props := {
 }
 
 
+## Aynı betiğin türleri: ad → [betik, `kind`].
+var _variants := {
+	kir_sandik = ["res://tools/environment/breakables.gd", "sandik"],
+	kir_comlek = ["res://tools/environment/breakables.gd", "comlek"],
+	kir_kutuk = ["res://tools/environment/breakables.gd", "kutuk"],
+	kir_mantar = ["res://tools/environment/breakables.gd", "mantar"],
+	kir_kemik = ["res://tools/environment/breakables.gd", "kemik"],
+	kir_kazan = ["res://tools/environment/breakables.gd", "kazan"],
+	kir_dal = ["res://tools/environment/breakables.gd", "dal"],
+	kir_yuva = ["res://tools/environment/breakables.gd", "yuva"],
+	kir_kara_comlek = ["res://tools/environment/breakables.gd", "kara_comlek"],
+	kir_kara_kup = ["res://tools/environment/breakables.gd", "kara_kup"],
+}
+
+
 func _initialize() -> void:
 	quit.call_deferred() # Bir betik hata verse de araç askıda kalmasın.
 	var wanted := OS.get_cmdline_user_args()
@@ -120,6 +135,11 @@ func _initialize() -> void:
 	for id: String in _props:
 		if wanted.is_empty() or id in wanted:
 			_build(id, load(_props[id]).new())
+	for id: String in _variants:
+		if wanted.is_empty() or id in wanted:
+			var rig: RefCounted = load(_variants[id][0]).new()
+			rig.kind = _variants[id][1]
+			_build(id, rig)
 	var objects := Objects.images()
 	for id in objects:
 		objects[id].save_png(OUTPUT + id + ".png")

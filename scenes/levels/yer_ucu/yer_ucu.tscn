@@ -25,6 +25,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="56_c0alx"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
+[ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="ek1"]
+[ext_resource type="Resource" path="res://data/items/demir_asa.tres" id="ek2"]
 
 [node name="YerUcu" type="Node2D" unique_id=514473676]
 script = ExtResource("1_874ew")
@@ -145,6 +147,10 @@ mouth_color = Color(0.16, 0.02, 0.02, 1)
 
 [node name="KokEsigi" parent="." unique_id=154533077 instance=ExtResource("20_gapo0")]
 position = Vector2(112, 320)
+
+[node name="DemirAsa" parent="." instance=ExtResource("ek1")]
+position = Vector2(3568, 288)
+goods = ExtResource("ek2")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

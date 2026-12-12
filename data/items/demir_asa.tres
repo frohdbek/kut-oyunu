@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/demir_asa.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "esya:demir_asa"
+id = "demir_asa"
+display_name = "Demir Asa"
+description = "İlk kamın uzun demiri. Kesik baş onun ucunda bütün dünyayı seyretmişti. Beden kaldıramaz, ruha ağır gelmez.\n\nUcu ezik: eskiden bir kurganın ağzındaki kayaya dayanmış. Kara gecenin yazısında, düğümlü taş hâlâ kaldıranını bekler."
+icon = ExtResource("icon")

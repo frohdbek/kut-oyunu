@@ -46,6 +46,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="66_0om0g"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="68_d4eba"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
+[ext_resource type="Resource" path="res://data/items/demir_asa.tres" id="demir_asa"]
 
 [node name="KurganYazisi" type="Node2D" unique_id=924401234]
 script = ExtResource("1_gd1ii")
@@ -218,12 +219,15 @@ guide_lines = PackedStringArray("Gökteki ak yol kazların yoludur. Onlar da Bay
 position = Vector2(2496, 320)
 post_id = "kurgan_agac"
 
-[node name="Capstone" parent="." unique_id=1841778021 instance=ExtResource("27_i1itk")]
+[node name="Capstone" parent="." unique_id=1841778021 node_paths=PackedStringArray("note") instance=ExtResource("27_i1itk")]
 position = Vector2(3016, 272)
+note = NodePath("../CapstoneNote")
 
 [node name="SealCapstone" parent="." unique_id=459358127 node_paths=PackedStringArray("bound") instance=ExtResource("29_b6xhs")]
 position = Vector2(2960, 236)
 seal_id = "kurgan_kapagi"
+needs_item = ExtResource("demir_asa")
+refusal = "Düğüm gevşedi, kaya oynamadı. Ruhun eline uzun bir demir gerek."
 bound = NodePath("../Capstone")
 
 [node name="SpiritEcho2" parent="." unique_id=1441104133 instance=ExtResource("23_hgsx4")]
@@ -344,6 +348,10 @@ description = "Demirci ister.  I: Heybe"
 
 [node name="DromosAgzi" parent="." unique_id=1221604482 instance=ExtResource("41_vxyg1")]
 position = Vector2(3616, 320)
+
+[node name="CapstoneNote" parent="." instance=ExtResource("20_d3t4f")]
+position = Vector2(3016, 272)
+lines = PackedStringArray("Kaya kuyunun ağzına düğümle oturtulmuş. Kenarında uzun bir demirin dayandığı ezik var.", "Düğümü ruh çözer, ama kayayı bir demir kaldırır. O demir burada değil; yerin bittiği yere götürülmüş.")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1607534123]
 position = Vector2(144, 320)

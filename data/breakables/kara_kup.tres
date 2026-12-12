@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BreakableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/breakable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kir_kara_kup_lit.tres" id="image"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("image")
+size = Vector2(18, 28)
+shards = Array[Color]([Color(0.114, 0.086, 0.114, 1), Color(0.200, 0.153, 0.192, 1), Color(0.333, 0.263, 0.298, 1), Color(0.788, 0.733, 0.616, 1)])
+shard_count = 18
+dust = 1.2
+sound = &"pot_break"

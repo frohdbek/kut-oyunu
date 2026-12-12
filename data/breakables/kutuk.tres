@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BreakableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/breakable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kir_kutuk_lit.tres" id="image"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("image")
+size = Vector2(38, 14)
+shards = Array[Color]([Color(0.169, 0.133, 0.125, 1), Color(0.294, 0.235, 0.192, 1), Color(0.459, 0.376, 0.290, 1), Color(0.235, 0.325, 0.275, 1)])
+shard_count = 18
+dust = 1.2
+sound = &"wood_break"

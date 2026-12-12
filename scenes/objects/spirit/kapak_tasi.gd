@@ -16,6 +16,7 @@ const PHASES := 8
 @export var impact_shake := 9.0
 @export_range(0.0, 45.0) var landed_tilt := 9.0 ## Dipte yan yatışı, derece
 @export var columns := 3 ## Ağzın genişliği, karo
+@export var note: LoreSpot ## Kapalıyken taşın başında okunan ipucu; kaya düşünce kalkar
 
 var has_landed := false
 var _loosen_left := 0.0
@@ -34,6 +35,9 @@ func _ready() -> void:
 
 func open(instant := false) -> void:
 	is_open = true
+	if note != null:
+		note.queue_free()
+		note = null
 	if instant:
 		_settle()
 		return

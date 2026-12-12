@@ -255,8 +255,20 @@ func _test_hidden_kurgan() -> void:
 	await _frames(2)
 	_check("dışarıdan E: kapı taşı söz söylüyor (OD-22)", not _game.has_flag(gate._flag()) and _level.hud.subtitle_label.text.contains("kapı taşı"))
 	_check("kırık zemin kaya düşmeden görünmüyor", not plug.cracks.visible)
+	# Demir Asa'sı olmayana taş yol vermez (OD2-15).
+	_level.hud.subtitle_label.text = ""
+	seal.untie()
+	await _frames(30)
+	_check("Demir Asa yokken düğüm çözülmüyor, ipucu beliriyor", not seal.is_untied and not plug.is_open
+			and _level.hud.subtitle_label.text.contains("demir"))
+	var note: Node2D = _level.get_node("CapstoneNote")
+	_level.hud.subtitle_label.text = ""
+	note._on_look()
+	_check("taşa bakınca ipucu sözü", _level.hud.subtitle_label.text.length() > 10)
+	_game.set_flag("esya:demir_asa")
 	seal.untie()
 	await _frames(100)
+	_check("taşın ipucu kalkıyor", not _level.has_node("CapstoneNote"))
 	_check("ruh düğümü çözülünce kaya kuyudan düşüp zemini kırıyor", plug.has_landed and plug.cracks.visible
 			and plug.pivot.position.y > 150.0 and absf(plug.global_position.y + plug.depth - 480.0) < 1.0)
 	await _ride_over(plug)

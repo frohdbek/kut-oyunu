@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BreakableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/breakable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kir_kemik_lit.tres" id="image"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("image")
+size = Vector2(32, 16)
+shards = Array[Color]([Color(0.549, 0.498, 0.431, 1), Color(0.788, 0.733, 0.616, 1), Color(0.945, 0.902, 0.792, 1)])
+shard_count = 16
+dust = 0.9
+sound = &"bone_break"

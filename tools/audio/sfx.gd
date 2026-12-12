@@ -34,6 +34,7 @@ const PEAKS := {
 	ring_glance = -9.0, yutpa_gulp = -4.0, yutpa_spit = -6.0, tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
+	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0, kam_alaz = -8.0, kam_yel = -8.0,
 }
 
@@ -42,6 +43,48 @@ func build(id: String) -> Synth:
 	var synth: Synth = call(id)
 	synth.finish(PEAKS[id])
 	return synth
+
+
+# --- Kırılan nesneler
+
+## Çömlek: kuru bir çatlama, ardından dökülen kırıklar.
+func pot_break() -> Synth:
+	var s := Synth.new(0.55)
+	s.noise(0.0, 0.07, 1800.0, 700.0, 1.2, 1.0, 0.001, 0.02)
+	for i in 9:
+		var at := 0.02 + i * 0.035 + fposmod(i * 0.37, 1.0) * 0.03
+		var pitch := 900.0 + fposmod(i * 0.61, 1.0) * 1700.0
+		s.tone(at, 0.09, pitch, pitch * 0.94, 0.34 - i * 0.03, 0.001, 0.02)
+		s.noise(at, 0.05, 3200.0, 2000.0, 1.6, 0.3 - i * 0.025, 0.001, 0.012)
+	return s
+
+
+## Kemik yığını: içi boş, tok tıkırtılar.
+func bone_break() -> Synth:
+	var s := Synth.new(0.5)
+	for i in 8:
+		var at := i * 0.04 + fposmod(i * 0.53, 1.0) * 0.03
+		var pitch := 420.0 + fposmod(i * 0.71, 1.0) * 520.0
+		s.tone(at, 0.07, pitch, pitch * 0.8, 0.5 - i * 0.05, 0.001, 0.016)
+		s.noise(at, 0.03, 1500.0, 900.0, 1.5, 0.45 - i * 0.04, 0.001, 0.01)
+	return s
+
+
+## Çürük odun ve kuru dal: kısa çatırtılar.
+func wood_break() -> Synth:
+	var s := Synth.new(0.45)
+	s.noise(0.0, 0.12, 900.0, 260.0, 1.2, 1.0, 0.001, 0.035)
+	for i in 6:
+		s.noise(0.02 + i * 0.045, 0.04, 2300.0 - i * 220.0, 900.0, 1.4, 0.7 - i * 0.09, 0.001, 0.011)
+	return s
+
+
+## Mantar: yumuşak bir patlama ve savrulan spor.
+func mushroom_pop() -> Synth:
+	var s := Synth.new(0.4)
+	s.tone(0.0, 0.1, 260.0, 90.0, 0.9, 0.002, 0.035)
+	s.noise(0.02, 0.36, 2600.0, 900.0, 0.9, 0.35, 0.02, 0.12)
+	return s
 
 
 # --- Silahlar

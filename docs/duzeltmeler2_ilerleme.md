@@ -26,10 +26,10 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [x] OD2-14 Kalkanlı Gölge takla atanı geri savursun
 
 ## D. Kapak taşı
-- [ ] OD2-15 Taşı açan eşya
+- [x] OD2-15 Taşı açan eşya
 
 ## E. Çevre
-- [ ] OD2-16 Kırılabilir nesneler
+- [x] OD2-16 Kırılabilir nesneler
 
 ## F. Bayterek'in Dalları
 - [ ] OD2-17 Tüy atışı
@@ -42,6 +42,8 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-16:** Beş bölgede 86 nesne, on tür: Oba çadır sandığı ve çömlek; Orman çürük kütük ve mantar; Mağara kemik yığını, kazan, çömlek; Bayterek kuru dal ve yel uyası; Tamu kara çömlek ve küp. Her vuruş, takla ve atla geçiş kırar, yolu kesmez. Kırılınca %2 bir yudum kımız, %10 5-15 Kut. Vuruş Tin kazandırmaz (yoksa çömlekten Tin toplanırdı). Dinlenince döner.
+- **OD2-15:** Taşı açan eşya Demir Asa: ilk kamın, ucunda kesik başın dünyayı seyrettiği uzun demiri (İnan s. 78). Yer Ucu'nda, ata mağarasından önceki tümseğin üstünde. Asa yokken ruh düğümü çözemez ve söz belirir; taşın başında E ile okunan iki ipucu var. Taşı eski kayıtta açmış olan için açık kalır. Yele Bağı ve ata tılsımı böylece geri dönüş ödülü oldu.
 - **OD2-13:** Yelbegen'in faz 2 geçişi 4.2 saniyelik ara sahne (tek tuşla geçilir): diz çöker, büyüyerek kükrer, ekran sarsılır, arenadaki çamlar devden dışa devrilip yerde kalır. Çizimde gövde, kol, bacak ve boyunlarda kanayan açık yaralar; oynanışta kan damlar. Faz 2'de hazırlıklar 1.3 kat hızlı, hasar 1.2 kat; yeni alçak topuz savurması (zıplanır), ısırıkla birleşen üç kombo ve duvardan dönüp ikinci koşu. Canın iki katına çıkması korundu.
 - **OD2-14:** Kalkanlı Gölge önünden ona doğru takla atanı kalkanıyla geri savurur: hasar yok, 0.45 sn sendeler, ekran sarsılır. Sersemken, yerdeyken ve arkası dönükken savurmaz; üstünden zıplanır.
 - **OD2-12:** Ulu Arçura'nın sahnede yazan 1.4 ölçeği oyunda hiç işlemiyordu (çizim her karede kendi ölçeğini yazıyor). Kendi çizimini aldı (Arçura'nın 1.8 katı), gövdesi, vurulma alanı ve vuruşları aynı oranda büyüdü; önündeki kapan kalktı. Aynı kusur Aşçıbaşı, Balbal Beyi, Tuğrul, Kara Kız ve Üzüt'te de vardı, onlar da tasarlandıkları boya döndü.

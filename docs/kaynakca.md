@@ -514,6 +514,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Atı ıslıkla çağırma (OD-17):** Eldeki kitaplarda bir çağırma biçimi bulunamadı [YORUM].
 - **Yüzükten seken kılıç (OD-04):** Kaynaktaki "ok batmaz, kılıç kesmez" (DK, s. 105); sekince yüzüğün parlaması [UYDURMA].
 
+### İkinci düzeltmeler (OD2)
+- **Demir Asa (OD2-15):** Yakut kamlığa giriş töreninde ilk şaman An Argıl'ın oğlu Kün Kegis adayın başını "keser", uzun demir asasına takıp bütün dünyayı seyrettirir; Buryatlarda adayın yanındakinin elinde demir parçaları bağlı bir asa olur, kam asaları kayın ağacından yapılır (İnan, s. 78). Asanın Yer Ucu'nda bulunması ve ruhun onunla kurganın kaya kapağını kaldırması [YORUM].
+- **Kırılabilir nesneler (OD2-16):** Eski Türklerde toprak kap ve çömlek kullanımı (Ögel TKTG4, s. 267; toprak kaplar TKTG3); Başkurtların kuş yuvasına benzeyen sık dal yığını "yel uyası" (İnan, s. 64); Tepegöz'ün artığı kemikler ve aşçısının kazanı (DK, s. 105–106; Ögel M2, s. 585). Çadır sandığı, çürük kütük, mantar, Tamu'nun kara küpleri ve içlerinden kımız ya da Kut çıkması [UYDURMA].
+
 ## Sonraki okumalar
 
 - **İnan, *Şamanizm*:** Kut ve ruh anlayışı; Kam'ın ayinleri (Yaşlı Kam için).

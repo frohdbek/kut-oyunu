@@ -3,7 +3,7 @@ extends Node2D
 ## Bölümdeki bütün uçuşanlar tek yerde: kan damlası, kıvılcım, toz, kül ve oyuncuya akan Kut.
 ## Damlalar yere değince iz bırakır. Sayıları sınırlıdır; düğüm açıp kapatmaz. GameFeel oluşturur.
 
-enum Kind { DROP, SPARK, DUST, ASH, KUT }
+enum Kind { DROP, SPARK, DUST, ASH, KUT, SHARD }
 
 const PUFF_SIZES := 6 ## Tozun piksel piksel büyüdüğü boylar
 const HALO := preload("res://assets/sprites/light.png")
@@ -94,6 +94,17 @@ func spray(at: Vector2, direction: int, color: Color, amount: int, power: float)
 		bit.life = 1.6
 
 
+## Kırılan nesnenin parçaları: savrulur, yerde seker, bir süre kalıp söner.
+func shards(at: Vector2, direction: int, colors: Array[Color], amount: int) -> void:
+	for i in amount:
+		var bit := _add(Kind.SHARD, at + Vector2(randf_range(-8, 8), randf_range(-6, 4)), colors.pick_random())
+		if bit == null:
+			return
+		bit.speed = Vector2(direction * randf_range(-20.0, 120.0), randf_range(-170.0, -30.0))
+		bit.size = [2.0, 3.0, 3.0, 4.0].pick_random()
+		bit.life = randf_range(2.0, 3.5)
+
+
 func sparks(at: Vector2, direction: int, color: Color, amount: int) -> void:
 	for i in amount:
 		var bit := _add(Kind.SPARK, at, color)
@@ -163,6 +174,21 @@ func _move(bit: Bit, delta: float, may_land: bool) -> bool:
 			if may_land and _land(bit, next):
 				return false
 			bit.at = next
+		Kind.SHARD:
+			if bit.speed == Vector2.ZERO:
+				return true
+			bit.speed.y += gravity * 1.3 * delta
+			var next := bit.at + bit.speed * delta
+			_query.from = bit.at
+			_query.to = next
+			var hit := get_world_2d().direct_space_state.intersect_ray(_query)
+			if hit.is_empty():
+				bit.at = next
+			elif (hit.normal as Vector2).y < -0.5 and absf(bit.speed.y) < 70.0:
+				bit.at = (hit.position as Vector2) + Vector2(0, -1)
+				bit.speed = Vector2.ZERO
+			else:
+				bit.speed = bit.speed.bounce(hit.normal) * Vector2(0.55, 0.35)
 		Kind.SPARK:
 			bit.speed.y += gravity * 0.6 * delta
 			bit.speed *= 1.0 - 2.2 * delta
@@ -242,6 +268,11 @@ func _draw() -> void:
 				if bit.speed.length_squared() > 8000.0:
 					draw_line(tail, bit.at.floor(), bit.color.darkened(0.2), bit.size)
 				draw_rect(Rect2(bit.at.floor(), Vector2.ONE * bit.size), bit.color)
+			Kind.SHARD:
+				var tone := Color(bit.color, minf(left * 4.0, 1.0))
+				var at := (bit.at - Vector2(bit.size * 0.5, bit.size - 1.0)).floor()
+				draw_rect(Rect2(at, Vector2(bit.size, maxf(bit.size - 1.0, 1.0))), tone)
+				draw_rect(Rect2(at + Vector2(0, bit.size - 2.0), Vector2(bit.size, 1)), tone.darkened(0.45))
 			Kind.DUST:
 				var size := clampi(int(bit.size * (0.6 + 1.2 * (1.0 - left))), 0, PUFF_SIZES - 1)
 				var puff := _puffs[size]

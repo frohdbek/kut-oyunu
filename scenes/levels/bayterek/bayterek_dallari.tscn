@@ -23,6 +23,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="56_c0alx"]
+[ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="ek1"]
+[ext_resource type="Resource" path="res://data/breakables/yuva.tres" id="ek2"]
+[ext_resource type="Resource" path="res://data/breakables/dal.tres" id="ek3"]
 
 [node name="BayterekDallari" type="Node2D" unique_id=514473676]
 script = ExtResource("1_874ew")
@@ -152,6 +155,54 @@ arrival_offset = Vector2(-72, 0)
 
 [node name="KokEsigi" parent="." unique_id=564189879 instance=ExtResource("18_27oab")]
 position = Vector2(1536, 304)
+
+[node name="Kirik1" parent="." instance=ExtResource("ek1")]
+position = Vector2(136, 960)
+data = ExtResource("ek2")
+
+[node name="Kirik2" parent="." instance=ExtResource("ek1")]
+position = Vector2(184, 1984)
+data = ExtResource("ek3")
+
+[node name="Kirik3" parent="." instance=ExtResource("ek1")]
+position = Vector2(248, 960)
+data = ExtResource("ek2")
+
+[node name="Kirik4" parent="." instance=ExtResource("ek1")]
+position = Vector2(360, 960)
+data = ExtResource("ek3")
+
+[node name="Kirik5" parent="." instance=ExtResource("ek1")]
+position = Vector2(504, 640)
+data = ExtResource("ek2")
+
+[node name="Kirik6" parent="." instance=ExtResource("ek1")]
+position = Vector2(520, 960)
+data = ExtResource("ek3")
+
+[node name="Kirik7" parent="." instance=ExtResource("ek1")]
+position = Vector2(600, 640)
+data = ExtResource("ek2")
+
+[node name="Kirik8" parent="." instance=ExtResource("ek1")]
+position = Vector2(1080, 912)
+data = ExtResource("ek3")
+
+[node name="Kirik9" parent="." instance=ExtResource("ek1")]
+position = Vector2(1096, 640)
+data = ExtResource("ek2")
+
+[node name="Kirik10" parent="." instance=ExtResource("ek1")]
+position = Vector2(1240, 912)
+data = ExtResource("ek3")
+
+[node name="Kirik11" parent="." instance=ExtResource("ek1")]
+position = Vector2(1384, 912)
+data = ExtResource("ek2")
+
+[node name="Kirik12" parent="." instance=ExtResource("ek1")]
+position = Vector2(1480, 912)
+data = ExtResource("ek3")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 1984)

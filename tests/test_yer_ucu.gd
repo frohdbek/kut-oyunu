@@ -31,6 +31,13 @@ func _run() -> void:
 	_check("düzlüğün boyunca ata binilir", zone.contains(Vector2(200, 310)) and zone.contains(Vector2(3800, 310)))
 	var tiles: TileMapLayer = level.get_node("Tiles")
 	_check("hendek dörtnalda atlanır (5 karo)", tiles.get_cell_source_id(Vector2i(180, 20)) == -1 and tiles.get_cell_source_id(Vector2i(177, 20)) != -1)
+	var staff: Node2D = level.get_node("DemirAsa")
+	var at: Vector2 = staff.position
+	var id: String = staff.goods.id
+	level.player.respawn(at)
+	await _frames(5)
+	_check("Demir Asa doğu tümseğinin üstünde, alana geçiyor (OD2-15)", id == "demir_asa"
+			and game.has_flag("esya:demir_asa") and level.player.is_on_floor() and absf(level.player.position.y - at.y) < 3.0)
 	_check("doğuda uçurum duvarı", tiles.get_cell_source_id(Vector2i(252, 4)) != -1)
 	level.queue_free()
 	await _frames(2)

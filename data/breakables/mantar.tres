@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BreakableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/breakable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kir_mantar_lit.tres" id="image"]
+
+[resource]
+script = ExtResource("1")
+texture = ExtResource("image")
+size = Vector2(36, 16)
+shards = Array[Color]([Color(0.580, 0.251, 0.180, 1), Color(0.788, 0.478, 0.298, 1), Color(0.788, 0.733, 0.616, 1)])
+shard_count = 14
+dust = 1.6
+sound = &"mushroom_pop"

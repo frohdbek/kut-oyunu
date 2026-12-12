@@ -10,6 +10,8 @@ const CLEAR_MARGIN := 16.0 ## Beden bu kadar yakınken perde üstüne kapanmaz, 
 @export var bound: Node2D ## open(instant) bilen nesne: perde, sallanan kütük, kök köprü
 @export var hold_time := 0.0 ## 0 ise kalıcı. Değilse bağlı nesne close() da bilmeli
 @export var dormant_alpha := 0.3 ## Bedendeyken belli belirsiz görünür
+@export var needs_item: GoodsData ## Doluysa ruh düğümü ancak bu eşya heybedeyken çözer
+@export_multiline var refusal := "" ## Eşya yokken altyazıda beliren söz
 @export var untie_time := 0.5
 @export var timer_color := Color(1.0, 0.68, 0.2)
 @export var timed_tint := Color(2.6, 1.0, 0.3) ## Süreli düğüm altın rengi görünür
@@ -67,6 +69,11 @@ func can_be_untied() -> bool:
 
 
 func untie() -> void:
+	if needs_item != null and not needs_item.is_owned():
+		AudioManager.play_at(&"ring_glance", global_position)
+		if owner is Level:
+			(owner as Level).hud.show_subtitle(refusal)
+		return
 	is_untied = true
 	AudioManager.play_at(&"seal_untie", global_position)
 	bound.open()

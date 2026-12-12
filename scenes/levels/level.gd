@@ -289,6 +289,7 @@ func _reset_enemies() -> void:
 	get_tree().call_group(&"projectiles", &"queue_free")
 	get_tree().call_group(&"boss_arenas", &"reset")
 	get_tree().call_group(&"traps", &"reset")
+	get_tree().call_group(&"breakables", &"reset")
 	get_tree().call_group(&"horses", &"reset")
 
 
