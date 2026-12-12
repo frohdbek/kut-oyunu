@@ -685,6 +685,20 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	return Hurtbox.Result.HIT
 
 
+## Yaralamadan savurur (kalkanla itilme): takla dâhil ne yapıyorsa kesilir.
+func shove(direction: int, speed: float, duration: float) -> void:
+	if is_dead() or horse != null:
+		return
+	stagger_duration = duration
+	state_machine.transition_to(&"Hurt")
+	velocity = Vector2(direction * speed, -speed * 0.35)
+
+
+## Ara sahne sürerken ve hemen ardından yaralanmaz.
+func shelter(duration: float) -> void:
+	_hurt_protection_left = maxf(_hurt_protection_left, duration)
+
+
 func _block_hit(hit: HitInfo) -> Hurtbox.Result:
 	if _parry_left > 0.0 and hit.attack.can_be_parried:
 		_parry_cooldown_left = 0.0

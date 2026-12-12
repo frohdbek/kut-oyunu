@@ -32,6 +32,7 @@ intro_runes = ExtResource("intro_runes")
 intro_epithet = "Ayı yiyen yedi baş"
 bounds = Rect2(0, -384, 640, 384)
 darkness_strength = 0.86
+shift_focus = Vector2(0, -105)
 music = ExtResource("music")
 rage_music = ExtResource("rage")
 

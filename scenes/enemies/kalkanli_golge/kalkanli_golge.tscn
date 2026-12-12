@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
-[ext_resource type="Script" path="res://scenes/enemies/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge_shove.gd" id="shove"]
 [ext_resource type="Resource" path="res://data/enemies/kalkanli_golge.tres" id="stats"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kalkanli_golge_frames.tres" id="frames"]
@@ -95,6 +96,9 @@ script = ExtResource("chase")
 
 [node name="Attack" type="Node" parent="StateMachine"]
 script = ExtResource("attack")
+
+[node name="Shove" type="Node" parent="StateMachine"]
+script = ExtResource("shove")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("hurt")

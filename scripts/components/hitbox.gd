@@ -13,6 +13,7 @@ var power := 1.0 ## Sahibinin kalıcı hasar çarpanı (Güç özelliği)
 var boost := 1.0 ## Süreli hasar çarpanı (sarf eşyaları)
 var damage_multiplier := 1.0 ## Tek saldırıya özel çarpan (şarj)
 var critical_multiplier := 1.0
+var tempo := 1.0 ## Hazırlık ve toparlanma bu kadar hızlı geçer (öfkelenen boss)
 
 var _facing := 1
 var _elapsed := 0.0
@@ -50,7 +51,7 @@ func interrupt() -> void:
 func advance(delta: float, hold_windup := false) -> void:
 	if phase == Phase.IDLE:
 		return
-	_elapsed += delta
+	_elapsed += delta * (1.0 if phase == Phase.ACTIVE else tempo)
 	match phase:
 		Phase.WINDUP:
 			if is_windup_done() and not hold_windup:
@@ -71,7 +72,7 @@ func is_windup_done() -> bool:
 
 
 func windup_left() -> float:
-	return attack.windup - _elapsed
+	return (attack.windup - _elapsed) / tempo
 
 
 ## Bu saldırı birine değdi mi?

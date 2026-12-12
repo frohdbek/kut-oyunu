@@ -9,6 +9,8 @@ signal finished
 const BAR_HEIGHT := 34.0
 const SKIP_ACTIONS: Array[StringName] = [&"ui_accept", &"light_attack", &"jump", &"pause"]
 
+var focus := Vector2(0, -40) ## Kameranın baktığı yer, boss'un ayağına göre
+
 var _left := 0.0
 var _full := false
 var _done := false
@@ -42,13 +44,14 @@ func play(boss: Node2D, player: Player, rune_texture: Texture2D, display_name: S
 	tween.tween_property(card, "modulate:a", 1.0, 0.0 if calm else 0.35)
 	if full:
 		player.input_locked = true
-		_camera_target = boss.global_position + Vector2(0, -40) - player.global_position
+		_camera_target = boss.global_position + focus - player.global_position
 		for bar: ColorRect in [top_bar, bottom_bar]:
 			bar.scale.y = 1.0 if calm else 0.0
 			tween.tween_property(bar, "scale:y", 1.0, 0.0 if calm else 0.3)
 		tween.tween_property(player.camera, "position", _camera_target, 0.0 if calm else 0.8) \
 				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	AudioManager.play(&"intro_drum")
+	if not display_name.is_empty():
+		AudioManager.play(&"intro_drum")
 
 
 func is_blocking() -> bool:

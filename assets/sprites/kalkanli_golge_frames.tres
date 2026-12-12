@@ -115,85 +115,101 @@ region = Rect2(288, 400, 96, 80)
 atlas = SubResource("lit")
 region = Rect2(384, 400, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_0"]
+[sub_resource type="AtlasTexture" id="Shove_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 480, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_1"]
+[sub_resource type="AtlasTexture" id="Shove_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 480, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Hurt_2"]
+[sub_resource type="AtlasTexture" id="Shove_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 480, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Stunned_0"]
+[sub_resource type="AtlasTexture" id="Shove_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 480, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Hurt_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 560, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Stunned_1"]
+[sub_resource type="AtlasTexture" id="Hurt_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 560, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Stunned_2"]
+[sub_resource type="AtlasTexture" id="Hurt_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 560, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Stunned_3"]
-atlas = SubResource("lit")
-region = Rect2(288, 560, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Dead_0"]
+[sub_resource type="AtlasTexture" id="Stunned_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 640, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_1"]
+[sub_resource type="AtlasTexture" id="Stunned_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 640, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_2"]
+[sub_resource type="AtlasTexture" id="Stunned_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 640, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_3"]
+[sub_resource type="AtlasTexture" id="Stunned_3"]
 atlas = SubResource("lit")
 region = Rect2(288, 640, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Dead_4"]
-atlas = SubResource("lit")
-region = Rect2(384, 640, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Dead_5"]
-atlas = SubResource("lit")
-region = Rect2(480, 640, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Dead_6"]
-atlas = SubResource("lit")
-region = Rect2(576, 640, 96, 80)
-
-[sub_resource type="AtlasTexture" id="Fallen_0"]
+[sub_resource type="AtlasTexture" id="Dead_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 720, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Fallen_1"]
+[sub_resource type="AtlasTexture" id="Dead_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 720, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Fallen_2"]
+[sub_resource type="AtlasTexture" id="Dead_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 720, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Fallen_up_0"]
+[sub_resource type="AtlasTexture" id="Dead_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 720, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Dead_4"]
+atlas = SubResource("lit")
+region = Rect2(384, 720, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Dead_5"]
+atlas = SubResource("lit")
+region = Rect2(480, 720, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Dead_6"]
+atlas = SubResource("lit")
+region = Rect2(576, 720, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 800, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Fallen_up_1"]
+[sub_resource type="AtlasTexture" id="Fallen_1"]
 atlas = SubResource("lit")
 region = Rect2(96, 800, 96, 80)
 
-[sub_resource type="AtlasTexture" id="Fallen_up_2"]
+[sub_resource type="AtlasTexture" id="Fallen_2"]
 atlas = SubResource("lit")
 region = Rect2(192, 800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_up_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 880, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_up_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 880, 96, 80)
+
+[sub_resource type="AtlasTexture" id="Fallen_up_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 880, 96, 80)
 
 [resource]
 animations = [{
@@ -307,6 +323,23 @@ animations = [{
 "loop": false,
 "name": &"thrust_recovery",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Shove_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Shove_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Shove_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Shove_3")
+}],
+"loop": false,
+"name": &"Shove",
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,

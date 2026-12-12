@@ -45,7 +45,9 @@ const LENGTHS: Array[float] = [34.0, 44.0, 38.0, 50.0, 40.0, 46.0, 33.0]
 var dead_heads: Array[int] = []
 var hide: Array[Color] = Palette.HIDE ## Deri; faz 2'de başka renk
 var hide_far: Array[Color] = Palette.HIDE_FAR
-var scars := 0 ## Gövdedeki kızıl yara çizgileri (faz 2)
+var scars := 0 ## Gövdedeki açık, kanayan yaralar (faz 2)
+
+const BLOOD: Array[Color] = [Color("2a0408"), Color("7a0a12"), Color("c4141c"), Color("ff4a3c")]
 
 
 func _init() -> void:
@@ -88,6 +90,8 @@ func _leg(canvas: Canvas, p: Dictionary, side: String) -> void:
 	var bend := joint(start, end, THIGH_LENGTH, SHIN_LENGTH, 1.0)
 	canvas.merged([[start, bend, 12.0, 8.0], [bend, end, 8.2, 6.2]], skin, skin[0])
 	canvas.ellipse(bend + Vector2(2, 0), Vector2(5, 5), skin)
+	if scars > 0 and near:
+		_gash(canvas, start + (bend - start) * 0.35 + Vector2(-6, 0), start + (bend - start) * 0.7 + Vector2(6, 0), 2.2, 7, p.wave)
 	# Bilekte deri sargı
 	var up := (bend - end).normalized()
 	for i in 4:
@@ -121,13 +125,26 @@ func _torso(canvas: Canvas, p: Dictionary) -> void:
 		canvas.dot(at.call(x + 1.0, y), hide[1], true)
 	for i in 3:
 		canvas.line(at.call(-10 + i * 4, 14 + i), at.call(-4 + i * 4, 23 + i), hide[3], true)
-	# Faz 2: açık, kızıl yaralar
+	# Faz 2: gövdeyi boydan boya yaran açık yaralar, altlarından akan kan
 	for i in scars:
-		var y := 4.0 + i * 7.0
-		var from: Vector2 = at.call(-14.0 + (i % 2) * 3.0, y)
-		var to: Vector2 = at.call(4.0 + (i % 2) * 2.0, y + 6.0)
-		canvas.line(from, to, Palette.CRIMSON[1], true)
-		canvas.line(from + Vector2(0, -1), to + Vector2(0, -1), Palette.CRIMSON[2], true)
+		var y := 1.0 + i * 8.0
+		var slant := -5.0 if i % 2 else 6.0
+		_gash(canvas, at.call(-15.0 + (i % 3) * 3.0, y), at.call(3.0 + (i % 2) * 5.0, y + slant), 2.6, i, p.wave)
+
+
+## Açık yara: kararmış kenar, kızıl et, içinde parlayan kan; alt kenarından damlayan ince yollar.
+func _gash(canvas: Canvas, from: Vector2, to: Vector2, width: float, key: int, wave := 0.0) -> void:
+	var middle := from.lerp(to, 0.5)
+	canvas.merged([[from, middle, 0.6, width], [middle, to, width, 0.6]], BLOOD, BLOOD[0])
+	canvas.line(from.lerp(to, 0.15), from.lerp(to, 0.85), BLOOD[2])
+	canvas.line(from.lerp(to, 0.35) + Vector2(0, -0.6), from.lerp(to, 0.65) + Vector2(0, -0.6), BLOOD[3])
+	for i in 4:
+		var root := from.lerp(to, 0.2 + i * 0.2) + Vector2(0, width * 0.6)
+		var length := 4.0 + fposmod(key * 5.3 + i * 3.9, 9.0)
+		canvas.line(root, root + Vector2(0, length), BLOOD[1], true)
+		var drop := fposmod(wave + i * 0.27 + key * 0.13, 1.0) * length
+		canvas.dot(root + Vector2(0, drop), BLOOD[3], true)
+		canvas.dot(root + Vector2(0, drop + 1.0), BLOOD[2], true)
 
 
 func _loincloth(canvas: Canvas, p: Dictionary) -> void:
@@ -187,6 +204,13 @@ func _neck(canvas: Canvas, p: Dictionary, i: int) -> void:
 	if is_dead:
 		skin = Palette.HIDE_DEAD
 	canvas.merged(chain_capsules(points, 6.4, 4.2), skin, skin[0])
+	if scars > 0:
+		if is_dead:
+			# Cansız boynun kökü kesik; kan boyun boyunca süzülür.
+			_gash(canvas, points[1] + Vector2(-5, -1), points[1] + Vector2(5, 1), 2.4, i, p.wave)
+			canvas.line(points[2], points[5], BLOOD[2], true)
+		elif i % 2 == 1:
+			_gash(canvas, points[3] + Vector2(-4, -2), points[3] + Vector2(4, 2), 1.6, i, p.wave)
 	for j in range(1, points.size() - 1):
 		var side := (points[j + 1] - points[j]).normalized().orthogonal()
 		var back := points[j] - side * -5.0
@@ -223,6 +247,8 @@ func _arm(canvas: Canvas, p: Dictionary, side: String) -> void:
 	if near:
 		_club(canvas, hand, p.club)
 	canvas.merged([[start, elbow, 10.0, 7.0], [elbow, hand, 7.6, 5.2]], skin, skin[0])
+	if scars > 0 and near:
+		_gash(canvas, start.lerp(elbow, 0.45) + Vector2(-6, -2), start.lerp(elbow, 0.75) + Vector2(5, 2), 2.0, 11, p.wave)
 	var down := (hand - elbow).normalized()
 	for i in 3:
 		var at := hand - down * (5.0 + i * 3.0)
@@ -276,6 +302,11 @@ func animations() -> Dictionary:
 	var smash := pose({roar = true, hip = Vector2(9, -35), lean = 44.0, far_foot = Vector2(26, 0), near_foot = Vector2(-18, 0), hand = Vector2(40, 34), club = 118.0,
 			far_hand = Vector2(20, 34), necks = 40.0, fan = 120.0, stretch = 0.9})
 	var stuck := pose({roar = false, necks = 70.0, fan = 90.0, stretch = 0.85, hip = Vector2(9, -34)}, smash)
+	# Savurma: topuz geride alçalır, yere yakın bir yay çizer (üstünden zıplanır).
+	var cocked := pose({hip = Vector2(-8, -40), lean = 6.0, near_foot = Vector2(-20, 0), far_foot = Vector2(16, 0), hand = Vector2(-26, 22), club = 228.0,
+			far_hand = Vector2(22, 22), necks = 40.0, fan = 84.0, stretch = 0.85, curl = 1.5})
+	var swung := pose({roar = true, hip = Vector2(9, -33), lean = 42.0, near_foot = Vector2(-18, 0), far_foot = Vector2(26, 0), hand = Vector2(34, 36), club = 104.0,
+			far_hand = Vector2(-10, 34), necks = 44.0, fan = 100.0, stretch = 0.95})
 	# Koşu
 	var lowered := pose({hip = Vector2(-4, -38), lean = 40.0, hand = Vector2(-26, 28), club = 235.0, far_hand = Vector2(20, 26), necks = 64.0, fan = 66.0, stretch = 0.8, curl = 1.4})
 	var running := pose({roar = true, hip = Vector2(4, -41), lean = 42.0, hand = Vector2(-28, 22), club = 245.0, far_hand = Vector2(26, 20), necks = 78.0, fan = 60.0, stretch = 1.0})
@@ -300,11 +331,14 @@ func animations() -> Dictionary:
 		pound_windup = _once(_tween(ready, lifted, 4) + [pose({hip = lifted.hip + Vector2(-1, -1), club = -48.0}, lifted)]),
 		pound_active = _once([pose({shock = 1.0}, smash)]),
 		pound_recovery = _once([pose({shock = 1.5}, smash), pose({shock = 1.8}, stuck)] + _breathe(stuck, 2, 1.0) + _tween(stuck, ready, 2)),
+		sweep_windup = _once(_tween(ready, cocked, 4) + [pose({hip = cocked.hip + Vector2(-1, 1)}, cocked)]),
+		sweep_active = _once([pose({hand = Vector2(6, 42), club = 120.0, lean = 20.0}, swung), swung]),
+		sweep_recovery = _once([pose({roar = false, hand = Vector2(30, 26), club = 96.0}, swung)] + _tween(swung, ready, 4)),
 		charge_windup = _once(_tween(ready, lowered, 3) + [pose({near_foot = Vector2(-20, -5), near_toe = 30.0}, lowered), lowered]),
 		charge_active = {fps = 11.0, loop = true, frames = _walk(running, 6, 25.0, 13.0)},
 		charge_recovery = _once(_tween(running, crashed, 1) + _waved(crashed, 3) + _tween(crashed, ready, 2)),
 		Devour = {fps = 7.0, loop = true, frames = _breathe(gulping, 6, 2.0)},
-		PhaseShift = _once([struck] + _tween(struck, kneeling, 2) + _tween(kneeling, roaring, 2) + _waved(roaring, 3), 3.6),
+		PhaseShift = _once([struck] + _tween(struck, kneeling, 3) + _waved(kneeling, 2) + _tween(kneeling, roaring, 2) + _waved(roaring, 14), 5.2),
 		Breathless = {fps = 5.0, loop = true, frames = _breathe(kneeling, 6, 1.0)},
 		Hurt = _once([struck, pose({hip = struck.hip + Vector2(-2, 1)}, struck)] + _tween(struck, ready, 3), 7.0),
 		Stunned = {fps = 5.0, loop = true, frames = _breathe(kneeling, 6, 1.0)},

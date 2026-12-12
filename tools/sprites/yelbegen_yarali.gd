@@ -1,5 +1,6 @@
 extends "res://tools/sprites/yelbegen.gd"
-## Yelbegen'in ikinci fazı: üç baş cansız sarkar; derisi yanık kızıla döner, gövdesi açık yaralarla dolu.
+## Yelbegen'in ikinci fazı: üç baş kesik boyunlarından cansız sarkar; derisi yanık kızıla döner, gövdesi,
+## kolu, bacağı ve boyunları kanayan açık yaralarla dolu.
 
 ## Yanık, kızıla dönmüş deri
 const HIDE_RAGE: Array[Color] = [Color("1f0a0e"), Color("5e1b22"), Color("9a3428"), Color("d0613a")]

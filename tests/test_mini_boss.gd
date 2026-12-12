@@ -34,7 +34,9 @@ func _test_ulu_arcura() -> void:
 	await _open(ORMAN)
 	var ulu: Node = _level.get_node("UluArcura")
 	_check("Ulu Arçura dikenli duvarın önünde", ulu.is_in_group(&"enemies") and not _level.get_node("UluArdic").visible)
-	_player.respawn(ulu.global_position + Vector2(-60, -2))
+	var height: float = ulu.visual.sprite.sprite_frames.get_frame_texture("Chase", 0).get_height()
+	_check("Ulu Arçura iri çizimiyle, önünde kapan yok (OD2-12)", height > 150.0 and not _level.has_node("JawTrap8"))
+	_player.respawn(ulu.global_position + Vector2(-76, -2))
 	var rooted := false
 	var hurt := false
 	for i in 600:

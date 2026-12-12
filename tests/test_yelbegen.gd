@@ -198,17 +198,20 @@ func _test_phase_two() -> void:
 			and _boss.visual.sprite.sprite_frames == _boss.stats.wounded_frames)
 	_check("faz 2'de can tam doluyor, iki katına çıkıyor (OD-14)", _boss.health.max_health == _boss.stats.max_health * 2.0
 			and _boss.health.current == _boss.health.max_health)
-	await _frames(80)
-	_check("faz 2'de dev büyüyor", _boss.visual.size_scale > 1.1)
 	_boss.set_physics_process(true)
-	await _until(func() -> bool: return _state() == "Devour", 200)
+	await _until(func() -> bool: return _state() == "Devour", 330)
+	_check("faz 2'de dev büyüyor", _boss.visual.size_scale > 1.1)
+	var fallen := get_nodes_in_group(&"falling_trees").filter(func(tree: Node) -> bool: return tree.is_fallen)
+	_check("kükreyince çevredeki ağaçlar devriliyor (OD2-13, %d)" % fallen.size(), fallen.size() >= 5
+			and fallen.all(func(tree: Node2D) -> bool: return absf(tree.rotation_degrees) > 60.0))
+	_check("faz 2'de daha hızlı ve sert", _boss.hitbox.tempo > 1.2 and _boss.hitbox.power > 1.1 and _boss.current_combo().size() >= 2)
 	_player.global_position.x = _arena.global_position.x + 60.0
 	await _until(func() -> bool: return _boss.is_dark, 300)
 	await _frames(80)
-	_check("kesilmezse ayı yutuyor, vuruşu ağırlaşıyor, arena kararmıyor", _boss.is_dark and _arena.darkness.strength <= 0.01 and _boss.hitbox.power > 1.0)
+	_check("kesilmezse ayı yutuyor, vuruşu ağırlaşıyor, arena kararmıyor", _boss.is_dark and _arena.darkness.strength <= 0.01 and _boss.hitbox.power > 1.3)
 	_boss._dark_left = 0.1
 	await _frames(100)
-	_check("ay bir süre sonra geri dönüyor", not _boss.is_dark and _arena.darkness.strength <= 0.01 and _boss.hitbox.power == 1.0)
+	_check("ay bir süre sonra geri dönüyor", not _boss.is_dark and _arena.darkness.strength <= 0.01 and is_equal_approx(_boss.hitbox.power, _boss.stats.phase_two_power))
 
 
 func _test_phase_two_moves() -> void:
@@ -225,7 +228,35 @@ func _test_phase_two_moves() -> void:
 		if _state() != "Pound":
 			break
 	_check("faz 2'de topuz iki kez iniyor (%d dalga)" % waves, waves >= 4)
+	await _setup(130.0, "Charge")
+	var sides := {}
+	for i in 60 * 8:
+		await physics_frame
+		if _boss.hitbox.phase == ACTIVE:
+			sides[_boss.facing] = true
+		if _state() != "Charge":
+			break
+	_check("faz 2'de duvardan dönüp yeniden koşuyor", sides.size() == 2)
+	await _sweep()
 	_boss.phase = 1
+
+
+## Alçak savurma ayakta duranı vurur, zıplayanın altından geçer.
+func _sweep() -> void:
+	for jumps: bool in [false, true]:
+		await _setup(90.0, "")
+		_boss.set_physics_process(true)
+		_boss.state_machine.transition_to(&"Attack")
+		_boss.hitbox.start(_boss.stats.phase_two_combos[1][0], _boss.facing)
+		await _until(func() -> bool: return _boss.hitbox.windup_left() < 0.2, 120)
+		if jumps:
+			_key(KEY_SPACE, true)
+		await _until(func() -> bool: return _boss.hitbox.phase == RECOVERY, 60)
+		_key(KEY_SPACE, false)
+		var is_hurt: bool = _player.health.current < _player.health.max_health
+		_check("topuz savurması %s" % ("zıplayanın altından geçiyor" if jumps else "ayakta duranı vuruyor"), is_hurt != jumps)
+		_freeze_boss()
+		await _frames(30)
 
 
 func _test_devour_interrupted() -> void:
@@ -248,6 +279,7 @@ func _test_player_death() -> void:
 	_check("ölünce savaş sıfırlanıyor", not _arena.is_fighting and _state() == "Idle" and _boss.phase == 1
 			and _boss.health.current == _boss.health.max_health and _boss.health.max_health == _boss.stats.max_health
 			and _boss.visual.size_scale == 1.0 and not _level.hud.boss_panel.visible)
+	_check("ağaçlar yine ayakta", get_nodes_in_group(&"falling_trees").all(func(tree: Node2D) -> bool: return tree.rotation == 0.0))
 	_check("başları ve ay geri geliyor", _arena.darkness.strength <= 0.01 and not _boss.is_dark
 			and _boss.visual.sprite.sprite_frames != _boss.stats.wounded_frames)
 

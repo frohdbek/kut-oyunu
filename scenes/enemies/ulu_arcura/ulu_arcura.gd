@@ -5,7 +5,7 @@ extends Enemy
 
 @export var root_attack: AttackData
 @export var root_cooldown := 3.5
-@export var melee_range := 52.0
+@export var melee_range := 84.0
 
 var has_roots := true
 

@@ -128,6 +128,13 @@ func animations() -> Dictionary:
 			pose({hip = Vector2(-1, -16.5), lean = 20.0, far_foot = Vector2(10, 0), hand = Vector2(3, 7), far_hand = Vector2(7, 8), blade = 90.0}, ready),
 			pose({hip = Vector2(-1, -17.5), lean = 15.0, hand = Vector2(-2, 5), blade = 82.0}, ready),
 		]},
+		# Kalkanla savurma: takla atıp geçmeye çalışana
+		Shove = {fps = 12.0, loop = false, frames = [
+			pose({hip = Vector2(2, -16.0), lean = 24.0, far_foot = Vector2(12, 0), hand = Vector2(-8, 4), far_hand = Vector2(15, 4), blade = 84.0, sway = 4.0, glow = 1.0}, ready),
+			pose({hip = Vector2(3, -15.5), lean = 28.0, far_foot = Vector2(13, 0), hand = Vector2(-9, 4), far_hand = Vector2(16, 3), blade = 86.0, sway = 5.0, glow = 1.0}, ready),
+			pose({hip = Vector2(2, -16.0), lean = 22.0, far_foot = Vector2(12, 0), hand = Vector2(-7, 5), far_hand = Vector2(13, 5), blade = 82.0, sway = 2.0}, ready),
+			pose({hip = Vector2(0, -17.0), lean = 17.0, far_foot = Vector2(9, 0), hand = Vector2(-4, 5)}, ready),
+		]},
 		Hurt = {fps = 9.0, loop = false, frames = [
 			pose({hip = Vector2(-3, -18), lean = -14.0, head = -16.0, hand = Vector2(4, 8), far_hand = Vector2(-6, 9), blade = 60.0, sway = -4.0, glow = 1.0}, open),
 			pose({hip = Vector2(-4, -17), lean = -6.0, head = -6.0, hand = Vector2(2, 9), far_hand = Vector2(-5, 10), blade = 70.0, sway = -3.0}, open),

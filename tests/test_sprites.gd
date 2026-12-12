@@ -4,7 +4,7 @@ extends SceneTree
 
 const PLAYER := "res://scenes/player/player.tscn"
 const KARA_GOLGE := "res://scenes/enemies/kara_golge/kara_golge.tscn"
-const ENEMIES := ["kara_golge", "kalkanli_golge", "abasi_okcu", "kara_kurt", "arcura"]
+const ENEMIES := ["kara_golge", "kalkanli_golge", "abasi_okcu", "kara_kurt", "arcura", "ulu_arcura"]
 const BOSS_SCENES := "res://scenes/bosses/albasti/"
 ## Havada oynayanlar; saç ve etek ayak noktasının altına sarkabilir.
 const AIRBORNE: Array[StringName] = [&"Slam_rise", &"Slam_hover", &"Slam_drop"]
@@ -49,6 +49,10 @@ func _run() -> void:
 	var giant: Node = load("res://scenes/bosses/yelbegen/yelbegen.tscn").instantiate()
 	var giant_attacks: Array[AttackData] = giant.stats.combo.duplicate()
 	giant_attacks.append_array([giant.stats.pound_attack, giant.stats.charge_attack])
+	for combo: Array in giant.stats.phase_two_combos:
+		for attack: AttackData in combo:
+			if attack not in giant_attacks:
+				giant_attacks.append(attack)
 	for frames: SpriteFrames in [giant.get_node("Visual/Sprite").sprite_frames, giant.stats.wounded_frames]:
 		giant.get_node("Visual/Sprite").sprite_frames = frames
 		_check_coverage("yelbegen", giant, giant_attacks, ["Attack", "Pound", "Charge"])

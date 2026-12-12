@@ -129,6 +129,33 @@ func _test_shield() -> void:
 	await _frames(20)
 	_check("parry kalkanı açıyor", enemy.health.current < hp)
 
+	# Takla ile geçmeye çalışan geri savrulur, üstünden atlayan geçer (OD2-14).
+	enemy = await _setup("KalkanliGolge1", 60.0)
+	await _until(func() -> bool: return _state(enemy) == "Chase" or _state(enemy) == "Attack")
+	_key(KEY_D, true)
+	await _tap(KEY_SHIFT)
+	var shoved := false
+	for i in 50:
+		await physics_frame
+		shoved = shoved or _state(enemy) == "Shove"
+		if shoved:
+			break
+	_key(KEY_D, false)
+	var at: float = _player.position.x
+	await _frames(25)
+	_check("takla atanı kalkanıyla geri savuruyor (%.0f px)" % (at - _player.position.x), shoved
+			and _player.position.x < at - 15.0 and _player.position.x < enemy.position.x)
+	enemy = await _setup("KalkanliGolge1", 45.0)
+	enemy.set_physics_process(false)
+	_key(KEY_D, true)
+	await _frames(4)
+	_key(KEY_SPACE, true)
+	await _frames(55)
+	_key(KEY_SPACE, false)
+	_key(KEY_D, false)
+	_check("üstünden zıplayınca arkasına geçiliyor", _player.position.x > enemy.position.x + 10.0)
+	enemy.set_physics_process(true)
+
 
 ## Oyuncuyu arenaya, adı verilen düşmanı `gap` px sağına koyar; diğer düşmanlar durur.
 func _setup(enemy_name: String, gap: float, active := true) -> Node2D:

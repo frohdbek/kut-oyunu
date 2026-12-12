@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/dark_pine_lit.tres" id="image"]
 [ext_resource type="Shader" path="res://scenes/objects/world/wind_prop.gdshader" id="wind"]
+[ext_resource type="Script" path="res://scenes/objects/decor/falling_tree.gd" id="fall"]
 
 [sub_resource type="ShaderMaterial" id="wind"]
 shader = ExtResource("wind")
@@ -14,8 +15,9 @@ shader_parameter/high = 125.0
 shader_parameter/bend = Vector2(1.2, 2.6)
 shader_parameter/ripple = 0.07
 
-[node name="DarkPine" type="Node2D"]
+[node name="DarkPine" type="Node2D" groups=["falling_trees"]]
 z_index = -3
+script = ExtResource("fall")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 material = SubResource("wind")

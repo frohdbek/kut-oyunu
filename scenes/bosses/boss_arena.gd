@@ -16,6 +16,8 @@ extends Node2D
 @export var intro_epithet := "" ## Adın altındaki kısa söz
 @export var intro_time := 3.2 ## İlk görüşte süre, sn; sonra kısa ad bandı
 
+@export var shift_focus := Vector2(0, -60) ## Form değişiminde kameranın baktığı yer, boss'un ayağına göre
+
 const INTRO_SCENE := preload("res://scenes/ui/boss_intro.tscn")
 
 var is_fighting := false
@@ -62,6 +64,25 @@ func set_darkness(active: bool) -> void:
 func set_rage(active: bool) -> void:
 	AudioManager.set_music_intensity(active)
 	_hud().set_boss_rage(active)
+
+
+## Savaşın ortasındaki ara sahne (form değişimi): şeritler iner, kamera boss'a kayar, alp kilitlenir ve
+## yaralanmaz. Havadaki mermiler söner. Bosslar kendi hareketini sürdürür; oyuncu tek tuşla geçebilir.
+func play_shift(duration: float) -> void:
+	for flying: Node in get_tree().get_nodes_in_group(&"projectiles"):
+		flying.queue_free()
+	var player: Player = boss.target
+	if player == null or player.is_dead():
+		return
+	player.shelter(duration + 0.4)
+	if GameManager.skip_boss_intros:
+		return
+	if is_instance_valid(intro):
+		intro.skip()
+	intro = INTRO_SCENE.instantiate()
+	add_child(intro)
+	intro.focus = shift_focus
+	intro.play(boss, player, null, "", "", true, duration)
 
 
 ## Dünya koordinatındaki x değerini duvarlardan `margin` px içeride tutar.

@@ -28,8 +28,8 @@ disabled = true
 
 [node name="Visual" type="Node2D" parent="."]
 modulate = Color(0.7, 0.85, 1, 0.25)
-scale = Vector2(0.8, 0.8)
 script = ExtResource("visual")
+size_scale = 0.8
 dissolve_color = Color(0.55, 0.75, 1, 1)
 random_phase = true
 

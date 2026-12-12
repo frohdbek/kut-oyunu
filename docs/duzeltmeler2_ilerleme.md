@@ -21,9 +21,9 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [x] OD2-11 Çıkışta basamak merdiveni
 
 ## C. Kara Orman
-- [ ] OD2-12 Ulu Arçura: kapan kalksın, boyu büyüsün
-- [ ] OD2-13 Yelbegen'in ikinci forma geçişi
-- [ ] OD2-14 Kalkanlı Gölge takla atanı geri savursun
+- [x] OD2-12 Ulu Arçura: kapan kalksın, boyu büyüsün
+- [x] OD2-13 Yelbegen'in ikinci forma geçişi
+- [x] OD2-14 Kalkanlı Gölge takla atanı geri savursun
 
 ## D. Kapak taşı
 - [ ] OD2-15 Taşı açan eşya
@@ -42,6 +42,9 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-13:** Yelbegen'in faz 2 geçişi 4.2 saniyelik ara sahne (tek tuşla geçilir): diz çöker, büyüyerek kükrer, ekran sarsılır, arenadaki çamlar devden dışa devrilip yerde kalır. Çizimde gövde, kol, bacak ve boyunlarda kanayan açık yaralar; oynanışta kan damlar. Faz 2'de hazırlıklar 1.3 kat hızlı, hasar 1.2 kat; yeni alçak topuz savurması (zıplanır), ısırıkla birleşen üç kombo ve duvardan dönüp ikinci koşu. Canın iki katına çıkması korundu.
+- **OD2-14:** Kalkanlı Gölge önünden ona doğru takla atanı kalkanıyla geri savurur: hasar yok, 0.45 sn sendeler, ekran sarsılır. Sersemken, yerdeyken ve arkası dönükken savurmaz; üstünden zıplanır.
+- **OD2-12:** Ulu Arçura'nın sahnede yazan 1.4 ölçeği oyunda hiç işlemiyordu (çizim her karede kendi ölçeğini yazıyor). Kendi çizimini aldı (Arçura'nın 1.8 katı), gövdesi, vurulma alanı ve vuruşları aynı oranda büyüdü; önündeki kapan kalktı. Aynı kusur Aşçıbaşı, Balbal Beyi, Tuğrul, Kara Kız ve Üzüt'te de vardı, onlar da tasarlandıkları boya döndü.
 - **OD2-11:** Yeni nesne: `StoneStair` (taş merdiven). Basamak basamak çizilir, çarpışması rampadır; alp zıplamadan yürüyerek çıkar. Kuyu kalktı, Kara Orman geçidi merdivenin tepesinde.
 - **OD2-10:** Formlar canın %66 ve %33’ünde değişiyor, toplam can 560 → 660. **Form 2:** üst üste iki çakılma (iki yanından saç kazığı), yeni **saç kamçısı** (yerden hedefe yürüyen kazıklar), üçlü pençe, klonlar. **Form 3:** hayalet; kılıç içinden geçer, ilk vuruşta nedeni yazar. Yeni **hayalet atılışı**. Ruh kutunu koparınca 3,2 sn diz çöker, 9 sn ete kemiğe bürünür, sonra yine hayalet olur. Büyü hayalete de işler (klon ve üzütle aynı kural). Sayılar `data/enemies/albasti.tres`.
 - **OD2-09:** "Haritadaki hayaletler" = **Üzüt** (klonların çizimini kullanıyor, kurgan tünelinde). Yalnızca değince Tin emiyordu; şimdi klonunki gibi bir pençesi var (12 hasar, parry edilir). Kara Kız bedene dokunmamayı sürdürüyor, o Bayterek’te ruha saldırır.

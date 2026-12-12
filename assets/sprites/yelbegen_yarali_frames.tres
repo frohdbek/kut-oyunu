@@ -235,229 +235,333 @@ region = Rect2(928, 2208, 232, 184)
 atlas = SubResource("lit")
 region = Rect2(1160, 2208, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_windup_0"]
+[sub_resource type="AtlasTexture" id="sweep_windup_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2392, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_windup_1"]
+[sub_resource type="AtlasTexture" id="sweep_windup_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 2392, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_windup_2"]
+[sub_resource type="AtlasTexture" id="sweep_windup_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 2392, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_windup_3"]
+[sub_resource type="AtlasTexture" id="sweep_windup_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 2392, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_windup_4"]
+[sub_resource type="AtlasTexture" id="sweep_windup_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 2392, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_active_0"]
+[sub_resource type="AtlasTexture" id="sweep_active_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2576, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_active_1"]
+[sub_resource type="AtlasTexture" id="sweep_active_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 2576, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_active_2"]
-atlas = SubResource("lit")
-region = Rect2(464, 2576, 232, 184)
-
-[sub_resource type="AtlasTexture" id="charge_active_3"]
-atlas = SubResource("lit")
-region = Rect2(696, 2576, 232, 184)
-
-[sub_resource type="AtlasTexture" id="charge_active_4"]
-atlas = SubResource("lit")
-region = Rect2(928, 2576, 232, 184)
-
-[sub_resource type="AtlasTexture" id="charge_active_5"]
-atlas = SubResource("lit")
-region = Rect2(1160, 2576, 232, 184)
-
-[sub_resource type="AtlasTexture" id="charge_recovery_0"]
+[sub_resource type="AtlasTexture" id="sweep_recovery_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2760, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_recovery_1"]
+[sub_resource type="AtlasTexture" id="sweep_recovery_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 2760, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_recovery_2"]
+[sub_resource type="AtlasTexture" id="sweep_recovery_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 2760, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_recovery_3"]
+[sub_resource type="AtlasTexture" id="sweep_recovery_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 2760, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_recovery_4"]
+[sub_resource type="AtlasTexture" id="sweep_recovery_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 2760, 232, 184)
 
-[sub_resource type="AtlasTexture" id="charge_recovery_5"]
-atlas = SubResource("lit")
-region = Rect2(1160, 2760, 232, 184)
-
-[sub_resource type="AtlasTexture" id="Devour_0"]
+[sub_resource type="AtlasTexture" id="charge_windup_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 2944, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Devour_1"]
+[sub_resource type="AtlasTexture" id="charge_windup_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 2944, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Devour_2"]
+[sub_resource type="AtlasTexture" id="charge_windup_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 2944, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Devour_3"]
+[sub_resource type="AtlasTexture" id="charge_windup_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 2944, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Devour_4"]
+[sub_resource type="AtlasTexture" id="charge_windup_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 2944, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Devour_5"]
-atlas = SubResource("lit")
-region = Rect2(1160, 2944, 232, 184)
-
-[sub_resource type="AtlasTexture" id="PhaseShift_0"]
+[sub_resource type="AtlasTexture" id="charge_active_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3128, 232, 184)
 
-[sub_resource type="AtlasTexture" id="PhaseShift_1"]
+[sub_resource type="AtlasTexture" id="charge_active_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 3128, 232, 184)
 
-[sub_resource type="AtlasTexture" id="PhaseShift_2"]
+[sub_resource type="AtlasTexture" id="charge_active_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 3128, 232, 184)
 
-[sub_resource type="AtlasTexture" id="PhaseShift_3"]
+[sub_resource type="AtlasTexture" id="charge_active_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 3128, 232, 184)
 
-[sub_resource type="AtlasTexture" id="PhaseShift_4"]
+[sub_resource type="AtlasTexture" id="charge_active_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 3128, 232, 184)
 
-[sub_resource type="AtlasTexture" id="PhaseShift_5"]
+[sub_resource type="AtlasTexture" id="charge_active_5"]
 atlas = SubResource("lit")
 region = Rect2(1160, 3128, 232, 184)
 
-[sub_resource type="AtlasTexture" id="PhaseShift_6"]
-atlas = SubResource("lit")
-region = Rect2(1392, 3128, 232, 184)
-
-[sub_resource type="AtlasTexture" id="PhaseShift_7"]
-atlas = SubResource("lit")
-region = Rect2(1624, 3128, 232, 184)
-
-[sub_resource type="AtlasTexture" id="Breathless_0"]
+[sub_resource type="AtlasTexture" id="charge_recovery_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3312, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Breathless_1"]
+[sub_resource type="AtlasTexture" id="charge_recovery_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 3312, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Breathless_2"]
+[sub_resource type="AtlasTexture" id="charge_recovery_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 3312, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Breathless_3"]
+[sub_resource type="AtlasTexture" id="charge_recovery_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 3312, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Breathless_4"]
+[sub_resource type="AtlasTexture" id="charge_recovery_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 3312, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Breathless_5"]
+[sub_resource type="AtlasTexture" id="charge_recovery_5"]
 atlas = SubResource("lit")
 region = Rect2(1160, 3312, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Hurt_0"]
+[sub_resource type="AtlasTexture" id="Devour_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3496, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Hurt_1"]
+[sub_resource type="AtlasTexture" id="Devour_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 3496, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Hurt_2"]
+[sub_resource type="AtlasTexture" id="Devour_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 3496, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Hurt_3"]
+[sub_resource type="AtlasTexture" id="Devour_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 3496, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Hurt_4"]
+[sub_resource type="AtlasTexture" id="Devour_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 3496, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Stunned_0"]
+[sub_resource type="AtlasTexture" id="Devour_5"]
+atlas = SubResource("lit")
+region = Rect2(1160, 3496, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3680, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Stunned_1"]
+[sub_resource type="AtlasTexture" id="PhaseShift_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 3680, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Stunned_2"]
+[sub_resource type="AtlasTexture" id="PhaseShift_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 3680, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Stunned_3"]
+[sub_resource type="AtlasTexture" id="PhaseShift_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 3680, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Stunned_4"]
+[sub_resource type="AtlasTexture" id="PhaseShift_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 3680, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Stunned_5"]
+[sub_resource type="AtlasTexture" id="PhaseShift_5"]
 atlas = SubResource("lit")
 region = Rect2(1160, 3680, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Dead_0"]
+[sub_resource type="AtlasTexture" id="PhaseShift_6"]
+atlas = SubResource("lit")
+region = Rect2(1392, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_7"]
+atlas = SubResource("lit")
+region = Rect2(1624, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_8"]
+atlas = SubResource("lit")
+region = Rect2(1856, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_9"]
+atlas = SubResource("lit")
+region = Rect2(2088, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_10"]
+atlas = SubResource("lit")
+region = Rect2(2320, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_11"]
+atlas = SubResource("lit")
+region = Rect2(2552, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_12"]
+atlas = SubResource("lit")
+region = Rect2(2784, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_13"]
+atlas = SubResource("lit")
+region = Rect2(3016, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_14"]
+atlas = SubResource("lit")
+region = Rect2(3248, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_15"]
+atlas = SubResource("lit")
+region = Rect2(3480, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_16"]
+atlas = SubResource("lit")
+region = Rect2(3712, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_17"]
+atlas = SubResource("lit")
+region = Rect2(3944, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_18"]
+atlas = SubResource("lit")
+region = Rect2(4176, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_19"]
+atlas = SubResource("lit")
+region = Rect2(4408, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_20"]
+atlas = SubResource("lit")
+region = Rect2(4640, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="PhaseShift_21"]
+atlas = SubResource("lit")
+region = Rect2(4872, 3680, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Breathless_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 3864, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Dead_1"]
+[sub_resource type="AtlasTexture" id="Breathless_1"]
 atlas = SubResource("lit")
 region = Rect2(232, 3864, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Dead_2"]
+[sub_resource type="AtlasTexture" id="Breathless_2"]
 atlas = SubResource("lit")
 region = Rect2(464, 3864, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Dead_3"]
+[sub_resource type="AtlasTexture" id="Breathless_3"]
 atlas = SubResource("lit")
 region = Rect2(696, 3864, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Dead_4"]
+[sub_resource type="AtlasTexture" id="Breathless_4"]
 atlas = SubResource("lit")
 region = Rect2(928, 3864, 232, 184)
 
-[sub_resource type="AtlasTexture" id="Dead_5"]
+[sub_resource type="AtlasTexture" id="Breathless_5"]
 atlas = SubResource("lit")
 region = Rect2(1160, 3864, 232, 184)
 
+[sub_resource type="AtlasTexture" id="Hurt_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4048, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Hurt_1"]
+atlas = SubResource("lit")
+region = Rect2(232, 4048, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Hurt_2"]
+atlas = SubResource("lit")
+region = Rect2(464, 4048, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Hurt_3"]
+atlas = SubResource("lit")
+region = Rect2(696, 4048, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Hurt_4"]
+atlas = SubResource("lit")
+region = Rect2(928, 4048, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Stunned_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4232, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Stunned_1"]
+atlas = SubResource("lit")
+region = Rect2(232, 4232, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Stunned_2"]
+atlas = SubResource("lit")
+region = Rect2(464, 4232, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Stunned_3"]
+atlas = SubResource("lit")
+region = Rect2(696, 4232, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Stunned_4"]
+atlas = SubResource("lit")
+region = Rect2(928, 4232, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Stunned_5"]
+atlas = SubResource("lit")
+region = Rect2(1160, 4232, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Dead_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4416, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Dead_1"]
+atlas = SubResource("lit")
+region = Rect2(232, 4416, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Dead_2"]
+atlas = SubResource("lit")
+region = Rect2(464, 4416, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Dead_3"]
+atlas = SubResource("lit")
+region = Rect2(696, 4416, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Dead_4"]
+atlas = SubResource("lit")
+region = Rect2(928, 4416, 232, 184)
+
+[sub_resource type="AtlasTexture" id="Dead_5"]
+atlas = SubResource("lit")
+region = Rect2(1160, 4416, 232, 184)
+
 [sub_resource type="AtlasTexture" id="Dead_6"]
 atlas = SubResource("lit")
-region = Rect2(1392, 3864, 232, 184)
+region = Rect2(1392, 4416, 232, 184)
 
 [sub_resource type="AtlasTexture" id="Dead_7"]
 atlas = SubResource("lit")
-region = Rect2(1624, 3864, 232, 184)
+region = Rect2(1624, 4416, 232, 184)
 
 [resource]
 animations = [{
@@ -699,6 +803,57 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("sweep_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_windup_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_windup_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_windup_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_windup_4")
+}],
+"loop": false,
+"name": &"sweep_windup",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("sweep_active_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_active_1")
+}],
+"loop": false,
+"name": &"sweep_active",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("sweep_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_recovery_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_recovery_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_recovery_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("sweep_recovery_4")
+}],
+"loop": false,
+"name": &"sweep_recovery",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("charge_windup_0")
 }, {
 "duration": 1.0,
@@ -810,10 +965,52 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("PhaseShift_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("PhaseShift_21")
 }],
 "loop": false,
 "name": &"PhaseShift",
-"speed": 3.6
+"speed": 5.2
 }, {
 "frames": [{
 "duration": 1.0,

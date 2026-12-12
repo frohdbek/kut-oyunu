@@ -8,6 +8,8 @@ extends Boss
 var phase := 1
 var is_dark := false
 
+var _combo := 0
+var _bleed_left := 0.0
 var _devour_cooldown_left := 0.0
 var _dark_left := 0.0
 var _whole_frames: SpriteFrames
@@ -25,6 +27,7 @@ func _physics_process(delta: float) -> void:
 	if GameFeel.is_frozen():
 		return
 	_devour_cooldown_left -= delta
+	_bleed(delta)
 	if is_dark:
 		_dark_left -= delta
 		if _dark_left <= 0.0:
@@ -60,14 +63,15 @@ func start_devour_cooldown() -> void:
 func swallow_moon() -> void:
 	is_dark = true
 	_dark_left = boss_stats().dark_time
-	hitbox.power = boss_stats().dark_power
+	hitbox.power = boss_stats().phase_two_power * boss_stats().dark_power
 	visual.modulate = Color(1.15, 1.1, 1.35) # Ay karnında: deri soluk ışır
 	AudioManager.play_at(&"yelbegen_gulp", global_position)
 
 
 func release_moon() -> void:
 	is_dark = false
-	hitbox.power = 1.0
+	hitbox.power = 1.0 if phase == 1 else boss_stats().phase_two_power
+	hitbox.tempo = 1.0 if phase == 1 else boss_stats().phase_two_tempo
 	visual.modulate = Color.WHITE
 
 
@@ -87,14 +91,52 @@ func lose_breath() -> void:
 	visual.flash()
 
 
+## Faz 2'de ısırık hep aynı bitmez: birleşik vuruşlar sırayla değişir.
+func current_combo() -> Array[AttackData]:
+	var combos := boss_stats().phase_two_combos
+	if phase == 1 or combos.is_empty():
+		return super()
+	var picked: Array[AttackData] = []
+	picked.assign(combos[_combo % combos.size()])
+	return picked
+
+
+func start_attack_cooldown() -> void:
+	super()
+	_combo += 1
+
+
+## Kükreyince arenanın ağaçları devden dışa doğru devrilir.
+func fell_trees() -> void:
+	var left := arena.clamp_x(-INF, -boss_stats().tree_reach)
+	var right := arena.clamp_x(INF, -boss_stats().tree_reach)
+	for tree: FallingTree in get_tree().get_nodes_in_group(&"falling_trees"):
+		var x := tree.global_position.x
+		if x >= left and x <= right:
+			tree.fall(1 if x >= global_position.x else -1, absf(x - global_position.x) / 500.0)
+
+
+func _raise_trees() -> void:
+	for tree: FallingTree in get_tree().get_nodes_in_group(&"falling_trees"):
+		tree.stand()
+
+
+func _bleed(delta: float) -> void:
+	_bleed_left -= delta
+	if phase == 1 or is_dead() or _bleed_left > 0.0 or UI.is_calm():
+		return
+	_bleed_left = boss_stats().bleed_every
+	var field := GameFeel.debris(get_parent())
+	if field != null:
+		field.spray(global_position + Vector2(randf_range(-26.0, 18.0), randf_range(-100.0, -55.0)), -facing, stats.blood_color, 3, 0.25)
+
+
 func shed_heads() -> void:
 	visual.set_frames(boss_stats().wounded_frames)
 
 
-## Faz 2'nin gücü: can tam dolar ve katlanır, dev büyür.
+## Faz 2: dev büyür.
 func swell() -> void:
-	health.max_health = stats.max_health * boss_stats().health_scale
-	health.reset()
 	var tween := create_tween()
 	tween.tween_property(visual, "size_scale", boss_stats().size_scale, 0.0 if UI.is_calm() else 1.2) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -120,6 +162,7 @@ func reset() -> void:
 	health.reset()
 	visual.size_scale = 1.0
 	_devour_cooldown_left = 0.0
+	_raise_trees()
 	visual.set_frames(_whole_frames)
 	breath.restore()
 	release_moon()

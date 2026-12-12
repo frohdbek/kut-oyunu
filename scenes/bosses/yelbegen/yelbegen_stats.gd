@@ -30,7 +30,13 @@ extends EnemyStats
 
 @export_group("Faz 2")
 @export_range(0.0, 1.0) var phase_two_ratio := 0.5
-@export var phase_shift_time := 2.2
+@export var phase_shift_time := 4.2 ## Ara sahne: diz çöker, büyür, kükrer, ağaçlar devrilir
+@export var tree_reach := 60.0 ## Arenanın bu kadar dışına dek ağaçlar devrilir, px
+@export var phase_two_tempo := 1.3 ## Faz 2'de hazırlık ve toparlanma bu kadar hızlıdır
+@export var phase_two_power := 1.2 ## Faz 2'de bütün vuruşların hasar çarpanı
+@export var phase_two_combos: Array[Array] = [] ## Isırığın yerine sırayla seçilen birleşik vuruşlar (AttackData dizileri)
+@export var charge_repeat := 1 ## Faz 2'de duvara çarpınca dönüp bu kadar kez daha koşar
+@export var bleed_every := 0.35 ## Açık yaralardan kan damlar, sn
 @export var wounded_frames: SpriteFrames ## Üç başı sarkan çizim
 @export var health_scale := 2.0 ## Faz 2'de en büyük can bu kadar katlanır, can tam dolar
 @export var size_scale := 1.2 ## Faz 2'de dev bu kadar büyür

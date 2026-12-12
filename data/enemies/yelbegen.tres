@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/yelbegen/ground_wave.tscn" id="wave"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/yelbegen_yarali_frames.tres" id="wounded"]
 
+[ext_resource type="Resource" path="res://data/attacks/yelbegen_sweep.tres" id="sweep"]
+
 [resource]
 script = ExtResource("1")
 display_name = "Yelbegen"
@@ -33,3 +35,4 @@ wounded_frames = ExtResource("wounded")
 alert_sound = &"yelbegen_roar"
 death_sound = &"yelbegen_death"
 blood_color = Color(0.66, 0.08, 0.07, 1)
+phase_two_combos = [[ExtResource("b1"), ExtResource("b2"), ExtResource("sweep")], [ExtResource("sweep"), ExtResource("b1")], [ExtResource("b1"), ExtResource("sweep"), ExtResource("b2")]]

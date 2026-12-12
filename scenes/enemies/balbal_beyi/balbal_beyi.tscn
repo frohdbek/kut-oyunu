@@ -41,8 +41,8 @@ shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 modulate = Color(0.82, 0.8, 0.78, 1)
-scale = Vector2(1.35, 1.35)
 script = ExtResource("visual")
+size_scale = 1.35
 slash_color = Color(0.75, 0.16, 0.18, 0.8)
 random_phase = true
 telegraph_tint = Color(1.7, 0.95, 0.95, 1)
