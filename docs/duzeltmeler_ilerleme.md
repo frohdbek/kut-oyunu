@@ -47,9 +47,14 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 
 ## F. Yeni sistemler
 - [x] OD-27 Düşme hasarı
-- [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
+- [x] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-28 Harita:** `MapScreen` (M, sağ çubuğa basış ya da duraklatma menüsündeki Harita). Açıkken oyun durur.
+  - **Görünüş:** Bölgeler batıdan doğuya, yürünen sırayla dizilir; çizimleri bölümlerin kendi karolarından üretilir (`tools/ui/build_map.gd`, piksel başına 2×2 karo). Bölüm değişince yeniden üretilmezse `test_harita` hata verir.
+  - **Açılma:** Gezilen yerler 8 karoluk parçalarla açılır, kayda geçer (`seen`). Eski kayıtta bu iz yoktur; bağlı kazıkların ve son ağacın çevresi açık başlar, gerisi gezdikçe açılır. Gidilmemiş komşu bölge, yolun ağzında "?" ile belli olur.
+  - **İşaretler:** Alp, kutsal ağaçlar, bağlı kazıklar, karşılaşılan bosslar ve düşen Kut (son ikisi istenmemişti, yararlı diye eklendi).
+  - **Kazık Yolu:** Kazıkta E aynı haritayı açar; yalnızca gidilebilecek kazıklar seçilir, Enter (A) yola çıkarır. Eski liste menüsü (`TravelMenu`) kaldırıldı. Haritaya M ile bakarken yolculuk yoktur: kazığın anlamı kalsın.
 - **OD-27 Düşme hasarı:** Havadaki en yüksek noktadan inişe ölçülür: 224 px'e (14 karo) kadar yaralamaz, sonra %12'den başlayıp artar, 480 px'te (30 karo) öldürür. Zırh, takla ve dokunulmazlık korumaz. Sayılar `PlayerStats` "Düşme".
   - **At:** Düşüşün %60'ı sayılır; yaralayan iniş alp'i attan da düşürür. Yele Bağı buna karışmaz, o yalnızca vuruşu tutar. Vurulup attan düşmek eskisi gibi, ayrıca düşme hasarı yok.
   - **Denetim:** `tools/environment/fall_audit.gd` bütün haritaların yüksek kenarlarını listeler, `test_dusme` yeni bir tanesi çıkınca hata verir. Oba, Kara Orman ve bozkırlarda yol üstünde yaralayan iniş yok. Tamu'da kıl köprünün altındaki 18 karoluk düşüşe ortadan bir tahta kondu. Mağarada ve Tamu'da basamaklı kuyulardan basamak atlayıp düşmek yaralar.

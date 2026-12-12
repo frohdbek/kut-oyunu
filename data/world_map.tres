@@ -1,0 +1,192 @@
+[gd_resource type="Resource" script_class="WorldMap" format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/world_map.gd" id="1_3lc5h"]
+
+[resource]
+script = ExtResource("1_3lc5h")
+regions = Array[Dictionary]([{
+&"boss": {
+&"at": Vector2(36, 55),
+&"id": "albasti"
+},
+&"color": Color(0.34117648, 0.40784314, 0.627451, 1),
+&"exits": {
+"oba_orman": Vector2(98.5, 41),
+"oba_yazi": Vector2(186, 20)
+},
+&"id": "yagmalanmis_oba",
+&"level": "res://scenes/levels/oba/yagmalanmis_oba.tscn",
+&"name": "Yağmalanmış Oba",
+&"offset": Vector2(0, 56),
+&"posts": {
+"oba_bozkir": Vector2(153, 20)
+},
+&"rect": Rect2i(0, 0, 194, 66),
+&"tree_names": {
+"bozkir": "Bozkırın başı",
+"giris": "Oba'nın girişi"
+},
+&"trees": {
+"bozkir": Vector2(159, 20),
+"giris": Vector2(34, 20)
+}
+}, {
+&"boss": {},
+&"color": Color(0.42745098, 0.3764706, 0.5882353, 1),
+&"exits": {
+"oba_yazi": Vector2(5, 20),
+"yazi_orman": Vector2(374.5, 20)
+},
+&"id": "kurgan_yazisi",
+&"level": "res://scenes/levels/yazi/kurgan_yazisi.tscn",
+&"name": "Kurgan Yazısı",
+&"offset": Vector2(106, 56),
+&"posts": {
+"kurgan_agac": Vector2(156, 20),
+"kurgan_bati": Vector2(16, 20)
+},
+&"rect": Rect2i(0, 17, 380, 29),
+&"tree_names": {
+"kurgan_yazisi": "Balbal dizisi"
+},
+&"trees": {
+"kurgan_yazisi": Vector2(150, 20)
+}
+}, {
+&"boss": {
+&"at": Vector2(194, 24),
+&"id": "yelbegen"
+},
+&"color": Color(0.4117647, 0.5137255, 0.2901961, 1),
+&"exits": {
+"oba_orman": Vector2(4.5, 24),
+"orman_magara": Vector2(237.5, 24),
+"yazi_orman": Vector2(3, 15)
+},
+&"id": "kara_orman",
+&"level": "res://scenes/levels/orman/kara_orman.tscn",
+&"name": "Kara Orman",
+&"offset": Vector2(305, 54),
+&"posts": {},
+&"rect": Rect2i(0, 0, 240, 58),
+&"tree_names": {
+"orman_agzi": "Orman ağzı",
+"orman_ici": "Orman içi"
+},
+&"trees": {
+"orman_agzi": Vector2(22, 24),
+"orman_ici": Vector2(150, 24)
+}
+}, {
+&"boss": {
+&"at": Vector2(101, 72),
+&"id": "tepegoz"
+},
+&"color": Color(0.5411765, 0.3764706, 0.25882354, 1),
+&"exits": {
+"magara_yazi": Vector2(155.5, 72),
+"orman_magara": Vector2(4.5, 24)
+},
+&"id": "tepegoz_magarasi",
+&"level": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
+&"name": "Tepegöz'ün Mağarası",
+&"offset": Vector2(434, 54),
+&"posts": {},
+&"rect": Rect2i(0, 0, 196, 78),
+&"tree_names": {
+"agil": "Çobanın ağılı",
+"magara_ici": "Mağaranın derini"
+},
+&"trees": {
+"agil": Vector2(16, 24),
+"magara_ici": Vector2(110, 54)
+}
+}, {
+&"boss": {},
+&"color": Color(0.3882353, 0.5176471, 0.4509804, 1),
+&"exits": {
+"magara_yazi": Vector2(7, 20),
+"yazi_bayterek": Vector2(379, 20)
+},
+&"id": "ak_yazi",
+&"level": "res://scenes/levels/yazi/ak_yazi.tscn",
+&"name": "Ak Yazı",
+&"offset": Vector2(541, 56),
+&"posts": {
+"ak_bati": Vector2(18, 20),
+"ak_dogu": Vector2(331.5, 20)
+},
+&"rect": Rect2i(0, 0, 380, 41),
+&"tree_names": {
+"ak_yazi": "Bayterek'in dibi"
+},
+&"trees": {
+"ak_yazi": Vector2(325, 20)
+}
+}, {
+&"boss": {
+&"at": Vector2(20, 16),
+&"id": "kara_kus"
+},
+&"color": Color(0.94509804, 0.9019608, 0.7921569, 1),
+&"exits": {
+"kus_yerucu": Vector2(98.5, 19),
+"yazi_bayterek": Vector2(1.5, 124)
+},
+&"id": "bayterek_dallari",
+&"level": "res://scenes/levels/bayterek/bayterek_dallari.tscn",
+&"name": "Bayterek'in Dalları",
+&"offset": Vector2(740, 4),
+&"posts": {},
+&"rect": Rect2i(0, 0, 100, 130),
+&"tree_names": {
+"bayterek_besinci": "Göğün beşinci katı",
+"bayterek_kok": "Bayterek'in kökü"
+},
+&"trees": {
+"bayterek_besinci": Vector2(44, 40),
+"bayterek_kok": Vector2(18, 124)
+}
+}, {
+&"boss": {},
+&"color": Color(0.654902, 0.63529414, 0.69803923, 1),
+&"exits": {
+"kus_yerucu": Vector2(7, 20),
+"yer_tamu": Vector2(258.5, 20)
+},
+&"id": "yer_ucu",
+&"level": "res://scenes/levels/yer_ucu/yer_ucu.tscn",
+&"name": "Yer Ucu",
+&"offset": Vector2(799, 56),
+&"posts": {
+"yer_ucu": Vector2(31, 20)
+},
+&"rect": Rect2i(0, 0, 260, 41),
+&"tree_names": {
+"yer_ucu": "Kökün yanı"
+},
+&"trees": {
+"yer_ucu": Vector2(25, 20)
+}
+}, {
+&"boss": {
+&"at": Vector2(121, 48),
+&"id": "erlik_han"
+},
+&"color": Color(0.7529412, 0.2509804, 0.21176471, 1),
+&"exits": {
+"yer_tamu": Vector2(1.5, 12)
+},
+&"id": "tamu",
+&"level": "res://scenes/levels/tamu/tamu.tscn",
+&"name": "Tamu",
+&"offset": Vector2(938, 72),
+&"posts": {},
+&"rect": Rect2i(0, 0, 160, 60),
+&"tree_names": {
+"tamu_ocak": "Erlik'in ocağı"
+},
+&"trees": {
+"tamu_ocak": Vector2(25, 12)
+}
+}])

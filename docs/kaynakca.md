@@ -507,6 +507,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Erlik'in görünüşü (OD-11g):** Hakan olması (İnan s. 15, 39–40); taç, boynuz, kara bıyık ve sakal [YORUM], eldeki kitaplarda sayfası doğrulanmadı.
 - **Boss adlarının Göktürk yazısı (OD-13):** Harfler Unicode Old Turkic çizelgesinden; adların bu yazıyla yazılışı [YORUM] (yazıtlarda geçmezler).
 - **Yuvadan inen dal ve kök eşiği (OD-24), ak kayın karolar (OD-25):** Ağacın kayın olması ve kertikli çıkış kaynaklıdır (bkz. Bölge 4); eşiğin biçimi [UYDURMA].
+- **Harita ekranı (OD-28):** Oyun aracı, keçe üstünde çizim ve işaretleri [UYDURMA]; boy haritası geleneği iddia edilmez.
 - **Kutun ışığı (OD-26):** Kutun gökten ışıkla inmesi kaynaklıdır (bkz. Kut); günsüz yeraltında alp'in kutunun ışıması ve yüzüğün onu örtmesi [YORUM].
 - **Devrik kayın (OD-21):** Ormanın yolu kesmesi, orman iyesinin geçidi kapaması [YORUM]; kayın Türk-Altay inancında kutlu ağaçtır (bkz. kesik kutlu kayın).
 - **Atı ıslıkla çağırma (OD-17):** Eldeki kitaplarda bir çağırma biçimi bulunamadı [YORUM].

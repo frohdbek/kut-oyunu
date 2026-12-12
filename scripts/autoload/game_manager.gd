@@ -38,6 +38,8 @@ var flags: Dictionary[String, bool] = {}
 var goods: Dictionary[String, int] = {} ## Sarf eşyalarının sayısı
 var weapon_levels: Dictionary[String, int] = {} ## Demircinin güçlendirdiği silahlar: kimlik → kademe
 signal weapon_upgraded(id: String)
+## Haritada açılan yerler: bölge kimliği → {parça numarası: true} (WorldMap).
+var seen: Dictionary[String, Dictionary] = {}
 ## Bölge geçişinde taşınanlar. Yeni bölüm okuyunca boşalır, kayda yazılmaz.
 var skip_boss_intros := false ## Testler için: boss girişleri hiç oynatılmaz (kayda geçmez)
 
@@ -152,6 +154,21 @@ func count_flags(prefix: String) -> int:
 	return flags.keys().filter(func(flag: String) -> bool: return flag.begins_with(prefix)).size()
 
 
+## Haritada parçaları açar.
+func mark_seen(region_id: String, chunks: Array[int]) -> void:
+	if not seen.has(region_id):
+		seen[region_id] = {}
+	for chunk in chunks:
+		seen[region_id][chunk] = true
+
+
+func _saved_seen() -> Dictionary:
+	var saved := {}
+	for id in seen:
+		saved[id] = seen[id].keys()
+	return saved
+
+
 func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
@@ -171,6 +188,7 @@ func to_dict() -> Dictionary:
 		"flags": flags.keys(),
 		"goods": goods.duplicate(),
 		"weapon_levels": weapon_levels.duplicate(),
+		"seen": _saved_seen(),
 	}
 
 
@@ -206,6 +224,13 @@ func from_dict(data: Dictionary) -> void:
 	var saved_levels_w: Dictionary = data.get("weapon_levels", {})
 	for id in saved_levels_w:
 		weapon_levels[str(id)] = int(saved_levels_w[id])
+	seen.clear()
+	var saved_seen: Dictionary = data.get("seen", {})
+	for id in saved_seen:
+		var chunks: Array[int] = []
+		for chunk in saved_seen[id]:
+			chunks.append(int(chunk)) # JSON sayıları ondalık okur
+		mark_seen(str(id), chunks)
 	goods.clear()
 	var saved_goods: Dictionary = data.get("goods", {})
 	for id in saved_goods:

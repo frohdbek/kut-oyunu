@@ -20,6 +20,7 @@ const CONTROLS := [
 	["Silah değiştir", "F", "Sağ ok"],
 	["Büyü / büyü değiştir", "C / V", "RT / Sol ok"],
 	["Heybe", "I / Tab", "Select"],
+	["Harita", "M", "Sağ çubuğa bas"],
 	["Etkileşim, ata bin", "E", "Yukarı ok"],
 	["Atı çağır (bozkırda)", "H", "Aşağı ok"],
 	["Duraklat", "Esc", "Start"],

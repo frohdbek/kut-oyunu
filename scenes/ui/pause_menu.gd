@@ -2,10 +2,13 @@ class_name PauseMenu
 extends CanvasLayer
 ## Duraklatma menüsü. Başka bir menü oyunu zaten durdurmuşsa açılmaz. Ayarlar buradan da açılır.
 
+signal map_requested
+
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 
 @onready var panel: Control = $Center
 @onready var resume_button: Button = %ResumeButton
+@onready var map_button: Button = %MapButton
 @onready var settings_button: Button = %SettingsButton
 @onready var main_menu_button: Button = %MainMenuButton
 @onready var settings_menu: SettingsMenu = $SettingsMenu
@@ -14,6 +17,7 @@ const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 func _ready() -> void:
 	hide()
 	resume_button.pressed.connect(close)
+	map_button.pressed.connect(_open_map)
 	settings_button.pressed.connect(_open_settings)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	settings_menu.closed.connect(_on_settings_closed)
@@ -47,6 +51,11 @@ func close() -> void:
 	settings_menu.hide()
 	hide()
 	get_tree().paused = false
+
+
+func _open_map() -> void:
+	close()
+	map_requested.emit()
 
 
 func _open_settings() -> void:

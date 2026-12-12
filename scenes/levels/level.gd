@@ -7,7 +7,7 @@ const ATMOSPHERE := preload("res://scenes/levels/atmosphere/atmosphere.tscn")
 const HEYBE := preload("res://scenes/ui/heybe.tscn")
 const KUT_LIGHT := preload("res://scenes/player/kut_light.tscn")
 const ITEM_DROP := preload("res://scenes/objects/item_drop.tscn")
-const TRAVEL_MENU := preload("res://scenes/ui/travel_menu.tscn")
+const MAP_SCREEN := preload("res://scenes/ui/map_screen.tscn")
 const AWAKE_REACH := 480.0 ## Bu kadar yakında uyanık düşman varsa kazıktan yola çıkılmaz, px
 const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığa bağlanır
 
@@ -48,8 +48,10 @@ var _kut_pile: KutPile
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var spawn_point: Marker2D = $SpawnPoint
 var heybe: Heybe
-var travel_menu: TravelMenu
+var map_screen: MapScreen
 var drop_rng := RandomNumberGenerator.new() ## Düşmanların eşya düşürmesi
+var _region: Dictionary = {} ## Haritadaki bölge; haritada olmayan bölümde boş
+var _chunk := -1 ## Alp'in bulunduğu harita parçası
 
 
 func _ready() -> void:
@@ -75,9 +77,12 @@ func _ready() -> void:
 	heybe = HEYBE.instantiate()
 	add_child(heybe)
 	heybe.bind(player)
-	travel_menu = TRAVEL_MENU.instantiate()
-	add_child(travel_menu)
-	travel_menu.chosen.connect(travel_to)
+	_region = MapScreen.WORLD.region_of(scene_file_path)
+	map_screen = MAP_SCREEN.instantiate()
+	add_child(map_screen)
+	map_screen.bind(player, scene_file_path)
+	map_screen.chosen.connect(travel_to)
+	pause_menu.map_requested.connect(map_screen.open)
 	for post: HitchingPost in get_tree().get_nodes_in_group(&"hitching_posts"):
 		post.travel_requested.connect(_on_travel_requested)
 	player.died.connect(_on_player_died)
@@ -100,6 +105,7 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	_mark_seen()
 	var fall_limit := _bounds.end.y + fall_margin
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		if enemy.global_position.y > fall_limit:
@@ -108,6 +114,17 @@ func _physics_process(_delta: float) -> void:
 		player.die()
 	if _is_deep != _is_below(-deep_margin if _is_deep else deep_margin):
 		_set_deep(not _is_deep)
+
+
+## Alp'in geçtiği yer haritada açılır.
+func _mark_seen() -> void:
+	if _region.is_empty():
+		return
+	var tile := player.global_position / Vector2(tiles.tile_set.tile_size)
+	var chunk := WorldMap.chunk_of(tile)
+	if chunk != _chunk:
+		_chunk = chunk
+		GameManager.mark_seen(_region.id, WorldMap.chunks_around(tile))
 
 
 # Pencereyi kapatmak, ana menüye dönmek gibi davranır: kazanılan Kut kaybolmaz.
@@ -180,7 +197,7 @@ func _on_travel_requested(post: HitchingPost) -> void:
 		hud.show_subtitle("Peşinde düşman varken yola çıkılmaz.")
 		AudioManager.play(&"ui_move")
 		return
-	travel_menu.open(post)
+	map_screen.open_road(post)
 
 
 func _enemy_awake_near(at: Vector2) -> bool:

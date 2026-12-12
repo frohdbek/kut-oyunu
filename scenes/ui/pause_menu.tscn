@@ -44,6 +44,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Devam Et"
 
+[node name="MapButton" type="Button" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Harita"
+
 [node name="SettingsButton" type="Button" parent="Center/Panel/Rows"]
 unique_name_in_owner = true
 layout_mode = 2

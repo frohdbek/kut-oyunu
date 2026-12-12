@@ -140,9 +140,9 @@ func _test_posts() -> void:
 	_check("ikinci kazık da bağlanıyor, yol açılıyor", _game.has_flag("kazik:kurgan_agac") and tree.road.enabled)
 	_level._on_travel_requested(tree)
 	await process_frame
-	var menu: Node = _level.travel_menu
-	_check("yol menüsü bağlı kazıkları gösteriyor", menu.visible and menu.buttons().size() == 1
-			and menu.buttons()[0].text == "Kurgan Yazısı: Oba yolu")
+	var menu: Node = _level.map_screen
+	_check("yol menüsü bağlı kazıkları gösteriyor", menu.visible and menu.stops().size() == 1
+			and menu.title_label.text == "Kurgan Yazısı: Oba yolu")
 	menu.close()
 	_check("menü kapanınca oyun sürüyor", not paused and not menu.visible)
 	await _close()
@@ -170,7 +170,7 @@ func _test_awake_enemy() -> void:
 	await _until(func() -> bool: return enemy.state_machine.current.name != &"Idle", 180)
 	_level._on_travel_requested(tree)
 	await process_frame
-	_check("peşinde düşman varken menü açılmıyor", not _level.travel_menu.visible and not paused)
+	_check("peşinde düşman varken menü açılmıyor", not _level.map_screen.visible and not paused)
 	await _close()
 
 

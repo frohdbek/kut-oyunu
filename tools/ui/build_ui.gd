@@ -58,6 +58,11 @@ var _art := {
 	tab_goods = _tab_icon.bind(TAB_GOODS),
 	tab_kam = _tab_icon.bind(TAB_KAM),
 	logo = _logo,
+	map_alp = _map_mark.bind(MAP_ALP),
+	map_tree = _map_mark.bind(MAP_TREE),
+	map_post = _map_mark.bind(MAP_POST),
+	map_boss = _map_mark.bind(MAP_BOSS),
+	map_kut = _map_mark.bind(MAP_KUT),
 }
 
 
@@ -524,6 +529,75 @@ func _tab_icon(rows: Array) -> Image:
 	var h := rows.size()
 	var w := (rows[0] as String).length()
 	_stamp(image, rows, GOLD_KEYS, Vector2i((10 - w) / 2, (10 - h) / 2))
+	return image
+
+
+# --- Harita işaretleri
+
+const MAP_ALP := [ # Sivri börk ve yüz
+	"....x....",
+	"...xrx...",
+	"..xrrrx..",
+	".xrrrrrx.",
+	".x44444x.",
+	".xsssssx.",
+	".xsxsxsx.",
+	"..xsssx..",
+	"...xxx...",
+]
+const MAP_TREE := [ # Bez bağlı dilek ağacı
+	"..xxxxx..",
+	".xgggggx.",
+	"xgghggggx",
+	"xggggrhgx",
+	"xgrgggggx",
+	".xxgbgxx.",
+	"...xbx...",
+	"...xbx...",
+	"..xbbbx..",
+]
+const MAP_POST := [ # Yuları bağlı at kazığı
+	"...xxx...",
+	"..x343x..",
+	"...x3x...",
+	"..x444x..",
+	"...xbx4x.",
+	"...xbxx4x",
+	"...xbx.x.",
+	"...xbx...",
+	"...xbx...",
+]
+const MAP_BOSS := [ # Boynuzlu baş
+	"x.......x",
+	"4x.....x4",
+	"44xxxxx44",
+	"x4rrrrr4x",
+	".xrrrrrx.",
+	".x3xrx3x.",
+	".xrrrrrx.",
+	"..xrxrx..",
+	"...xxx...",
+]
+const MAP_KUT := [ # Düşen Kut
+	"....x....",
+	"...xkx...",
+	"..xkwkx..",
+	".xkwwwkx.",
+	"xkwwwwwkx",
+	".xkwwwkx.",
+	"..xkwkx..",
+	"...xkx...",
+	"....x....",
+]
+const MAP_KEYS := {
+	"x": X, "r": Palette.CRIMSON[3], "s": Palette.SKIN[3], "g": Palette.FOREST[3], "h": Palette.BONE[3],
+	"b": Palette.LEATHER[3], "3": Palette.GOLD[2], "4": Palette.BONE[3], "k": Palette.SKY[2], "w": Palette.SKY[3],
+}
+
+
+func _map_mark(rows: Array) -> Image:
+	var image := _blank(9, 9)
+	_stamp(image, rows, MAP_KEYS, Vector2i.ZERO)
 	return image
 
 
