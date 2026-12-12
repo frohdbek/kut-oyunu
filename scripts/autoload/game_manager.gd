@@ -17,6 +17,11 @@ const STRENGTH := &"strength" ## Güç
 const ENDURANCE := &"endurance" ## Dayanıklılık
 const ATTRIBUTES: Array[StringName] = [VITALITY, STRENGTH, ENDURANCE]
 
+## Kaldırılan kutsal ağaçlar: kimlik → onun yerine uyanılacak [bölüm, ağaç]. Eski kayıtlar için.
+const REMOVED_TREES := {
+	"bayterek_kok": ["res://scenes/levels/yazi/ak_yazi.tscn", "ak_yazi"],
+}
+
 var kut := 0
 ## Özellik adı → satın alınan seviye sayısı.
 var levels: Dictionary[StringName, int] = {}
@@ -217,6 +222,9 @@ func from_dict(data: Dictionary) -> void:
 	active_spell = clampi(int(data.get("active_spell", 0)), 0, 1)
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
+	if REMOVED_TREES.has(checkpoint_tree):
+		checkpoint_level = REMOVED_TREES[checkpoint_tree][0]
+		checkpoint_tree = REMOVED_TREES[checkpoint_tree][1]
 	dropped_amount = int(data.get("dropped_amount", 0))
 	dropped_level = str(data.get("dropped_level", ""))
 	flags.clear()

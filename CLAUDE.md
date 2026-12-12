@@ -208,7 +208,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 
 ### Bölge 4 planı: Bayterek'in Dalları
 `scenes/levels/bayterek/bayterek_dallari.tscn` (dikey, 100 × 130 karo; yapım sürüyor). Ak Yazı'nın kök kapısından (`yazi_bayterek`) girilir.
-1. **Kök dibi:** Giriş ve kök ağacı (`bayterek_kok`)
+1. **Kök dibi:** Giriş; kutsal ağaç yoktur, en yakını Ak Yazı'nın kök ağacı
 2. **Gövdenin içi:** Kabuk duvarlarının arasında tahta basamaklı baca, iki kertik (dinlenme çıkıntısı); kamın göğe çıktığı kertikli ağaç
 3. **Bulut katı:** Gövdenin tepesinden iki yana dallar, bulut basamakları
 4. **Beşinci kat:** Büyük dal ve ağacı (`bayterek_besinci`)

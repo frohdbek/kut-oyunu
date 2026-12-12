@@ -1,6 +1,6 @@
 extends SceneTree
 ## Bayterek'in Dalları testi: bölüm açılır, alp kök dibinde yerde durur; Ak Yazı'nın kök kapısıyla karşılıklı
-## geçit; iki kutsal ağaç; kök dibinden yuvaya kadar zıplanarak çıkılabilir (karo haritasında arama).
+## geçit; beşinci katta kutsal ağaç; kök dibinden yuvaya kadar zıplanarak çıkılabilir (karo haritasında arama).
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_bayterek.gd
 
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
@@ -31,7 +31,11 @@ func _run() -> void:
 	var exit: Node = level.get_node("ExitToYazi")
 	_check("geçit Ak Yazı'ya", exit.target_level == AK and exit.exit_id == "yazi_bayterek")
 	var trees := level.get_tree().get_nodes_in_group(&"sacred_trees").size()
-	_check("iki kutsal ağaç (%d)" % trees, level.has_node("TreeKok") and level.has_node("TreeFifth"))
+	_check("tek kutsal ağaç beşinci katta (%d)" % trees, trees == 1 and level.has_node("TreeFifth"))
+	var game: Node = root.get_node("GameManager")
+	game.from_dict({"checkpoint_level": BAYTEREK, "checkpoint_tree": "bayterek_kok"})
+	_check("kaldırılan ağaçta uyuyan Ak Yazı ağacında uyanıyor (OD2-05)", game.checkpoint_level == AK and game.checkpoint_tree == "ak_yazi")
+	game.from_dict({})
 	_tiles = level.get_node("Tiles")
 	var start := _tiles.local_to_map(player.global_position + Vector2(0, -4))
 	var reached := _reachable(start)
