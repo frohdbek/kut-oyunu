@@ -210,6 +210,7 @@ func _test_boss_music() -> void:
 func _test_volume() -> void:
 	_heard.clear()
 	await _tap(KEY_ESCAPE)
+	await _tap(KEY_S) # Harita geçilir
 	await _tap(KEY_S)
 	_check("menüde gezinme sesi", _heard.has(&"ui_move"))
 	await _tap(KEY_ENTER)

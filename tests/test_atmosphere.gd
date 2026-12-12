@@ -125,6 +125,7 @@ func _test_menu_row() -> void:
 	_settings.effects = 2
 	var menu: CanvasLayer = _level.pause_menu
 	menu.open()
+	await _tap(KEY_S) # Harita geçilir
 	await _tap(KEY_S)
 	await _tap(KEY_ENTER)
 	await _tap(KEY_E)

@@ -173,7 +173,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Bölge 1 (Albastı), Bölge 2 (Yelbegen), Bölge 3 (Tepegöz) ve Bölge 4 (Kara Kuş) bitti. Bölge 5 (Tamu) iskeleti ve Erlik Han var; düşmanları, kısayolu ve sonları sürüyor (`docs/dunya_ilerleme.md`).**
+**Bölge 1 (Albastı), Bölge 2 (Yelbegen), Bölge 3 (Tepegöz) ve Bölge 4 (Kara Kuş) bitti. Bölge 5 (Tamu) düşmanları, mini bossları ve Erlik Han'ı ile oynanır; kısayolu ve üç son sürüyor (`docs/dunya_ilerleme.md`).**
 
 **Gün ve gece:** Gerçek zamanlı döngü yoktur; ışık elle ayarlanır ve saldırı hazırlıkları her zaman okunmalıdır. Her bölgenin kendi saati vardır, yolculuk geceden güne, sonra yeraltının karanlığına gider: Oba gece, Kara Orman alacakaranlık ve pus, dağ eteği şafak, Bayterek'in dalları öğle, Tamu günsüz. Saati hikâye değiştirir: boss yenilince bölgenin ışığı kalıcı olarak döner (örneğin Albastı ölünce Oba'ya şafak söker). Bu, bölgenin `AtmosphereData` değerlerinin ikinci bir takımıyla yapılır (ileride)
 
@@ -537,8 +537,9 @@ res://
 - [x] Atla gezilen bozkır geçitleri: Kurgan Yazısı, Ak Yazı, Kazık Yolu, ufuktaki Bayterek
 - [x] Arayüz: keçe ve koçboynuzu teması, başlangıç ekranı ve açılış sahnesi, sekmeli ayarlar, HUD ve boss barı, Heybe
 - [ ] Binişi derinleştirme
-- [ ] Büyük anlar: boss girişleri, ölçek, dinamik müzik
+- [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
+- [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)
-- [ ] Bölge 5: Tamu (Erlik Han): iskelet, Yek ve Erlik Han var; kalan işler `docs/dunya_ilerleme.md` Ertelenenler
+- [ ] Bölge 5: Tamu (Erlik Han): bölüm, düşmanlar, mini bosslar ve Erlik Han var; kısayol ve sonlar kaldı, `docs/dunya_ilerleme.md` Ertelenenler
 - [ ] Yaşayan NPC'ler
 - [ ] Üç son
