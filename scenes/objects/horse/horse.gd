@@ -10,6 +10,9 @@ signal freed
 
 enum Mode { WILD, WAITING, RIDDEN, RETURNING, ABSENT, CALLED }
 
+const STEP := 20.0 ## At ile alp arasında binmeye engel olmayan yükselti, px
+const GROUND_UP := 112.0
+const GROUND_DOWN := 160.0
 const FLAG := "at:boz_at" ## Atın bulunduğu; bütün bölgelerdeki kazıklar bunu okur
 
 @export var zone: HorseZone
@@ -17,6 +20,7 @@ const FLAG := "at:boz_at" ## Atın bulunduğu; bütün bölgelerdeki kazıklar b
 @export var return_speed := 150.0
 @export var call_speed := 230.0 ## Çağrılınca koşusu, px/sn
 @export var call_side := 30.0 ## Alp'in ne kadar yanında durur, px
+@export var call_reach := 320.0 ## Daha uzaktaysa at ekranın hemen dışından koşarak gelir, px
 @export var stray_distance := 640.0 ## Çağrıldığı yerde beklerken alp bu kadar uzaklaşırsa kazığına döner
 @export var wild_tint := Color(0.62, 0.66, 0.82, 0.8) ## Kutsuz atın soluk rengi
 @export var start_facing := -1
@@ -89,7 +93,20 @@ func summon(player: Player) -> void:
 	_caller = player
 	mode = Mode.CALLED
 	take.enabled = false
+	_come_closer()
 	AudioManager.play_at(&"horse_neigh", global_position)
+
+
+
+# Bozkırın öbür ucundaki at beklenmesin: kendi yönünden, ekranın hemen dışından girer.
+func _come_closer() -> void:
+	var gap := global_position.x - _caller.global_position.x
+	if absf(gap) <= call_reach:
+		return
+	var left := zone.global_position.x - zone.size.x * 0.5
+	var near := Vector2(clampf(_caller.global_position.x + signf(gap) * call_reach, left, left + zone.size.x), _caller.global_position.y)
+	near.y = _ground_at(near)
+	global_position = near
 
 
 func is_free() -> bool:
@@ -147,7 +164,7 @@ func _answer(delta: float) -> void:
 	if not is_instance_valid(_caller) or _caller.is_dead() or not zone.contains(_caller.global_position):
 		mode = Mode.RETURNING
 		return
-	var goal := _caller.global_position.x - _caller.facing * call_side
+	var goal := _stand_x()
 	var gap := goal - global_position.x
 	if absf(gap) < 3.0:
 		_wait()
@@ -162,6 +179,15 @@ func _answer(delta: float) -> void:
 	if sprite.animation != &"Gallop":
 		sprite.play(&"Gallop")
 	_gallop_sound(delta)
+
+
+## Alp'in ardı; orası yüksekte ya da çukurdaysa önü, o da olmazsa tam yanı. Binmek için aynı düzeyde durmalı.
+func _stand_x() -> float:
+	var at := _caller.global_position
+	for side: int in [-_caller.facing, _caller.facing]:
+		if absf(_ground_at(at + Vector2(side * call_side, 0.0)) - at.y) < STEP:
+			return at.x + side * call_side
+	return at.x
 
 
 # Çağrıldığı yerde bekleyen at, alp uzaklaşınca kazığına döner.
@@ -217,8 +243,9 @@ func _gallop_sound(delta: float) -> void:
 		AudioManager.play_at(&"hoof", global_position)
 
 
+# Hendeğin duvarında toprağın içine girmesin diye zemin yukarıdan aranır.
 func _ground_at(point: Vector2) -> float:
-	var query := PhysicsRayQueryParameters2D.create(point + Vector2(0, -32), point + Vector2(0, 64), 1)
+	var query := PhysicsRayQueryParameters2D.create(point + Vector2(0, -GROUND_UP), point + Vector2(0, GROUND_DOWN), 1)
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	return hit.position.y if not hit.is_empty() else point.y
 

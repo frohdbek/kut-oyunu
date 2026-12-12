@@ -40,6 +40,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="42_x2su1"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/ocak_iyesi/ocak_iyesi.tscn" id="43_bqfv7"]
 [ext_resource type="Resource" path="res://data/items/kara_polad.tres" id="44_7nn3s"]
+[ext_resource type="PackedScene" path="res://scenes/objects/horse/rider_bridge.tscn" id="44_acpo0"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="air"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/brazier.tscn" id="brazier"]
@@ -580,6 +581,12 @@ pickup_flag = "polad:balbal"
 title = "KARA POLAD"
 description = "Demirci ister.  I: Heybe"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
+
+[node name="KuyuGecit1" parent="." unique_id=1534832581 instance=ExtResource("44_acpo0")]
+position = Vector2(2624, 320)
+
+[node name="KuyuGecit2" parent="." unique_id=1344241552 instance=ExtResource("44_acpo0")]
+position = Vector2(2720, 320)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)

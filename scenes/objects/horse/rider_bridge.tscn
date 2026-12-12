@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/horse/rider_bridge.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(64, 8)
+
+[node name="RiderBridge" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("body")
+one_way_collision = true

@@ -5,12 +5,12 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 ## A. Hatalar
 - [x] OD2-01 Bezirgan bedava satıyor; demirciyi de denetle
 - [x] OD2-02 Kurgan Yazısı'nın mezar odasından yüzeye dönüş
-- [ ] OD2-03 Duvardan geçme: bütün geçitlerin denetimi, kalıcı test
-  - [ ] OD2-03a Tepegöz'ün Mağarası çıkışı: gök renkli sis kapı
-  - [ ] OD2-03b Bayterek'in Dalları girişinin üstündeki duvar
-  - [ ] OD2-03c Tamu girişinin karoları ve arka planı
-- [ ] OD2-04 Ak Yazı'da at: çağırma, yolda düşme
-- [ ] OD2-05 Bayterek'in ilk dinlenme ağacı kalksın
+- [x] OD2-03 Duvardan geçme: bütün geçitlerin denetimi, kalıcı test
+  - [x] OD2-03a Tepegöz'ün Mağarası çıkışı: gök renkli sis kapı
+  - [x] OD2-03b Bayterek'in Dalları girişinin üstündeki duvar
+  - [x] OD2-03c Tamu girişinin karoları ve arka planı
+- [x] OD2-04 Ak Yazı'da at: çağırma, yolda düşme
+- [x] OD2-05 Bayterek'in ilk dinlenme ağacı kalksın
 - [ ] OD2-06 Kara Orman'ın ilk okçusunun basamağı
 - [ ] OD2-07 Eşya düşme oranı
 
@@ -42,6 +42,9 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-05:** Ağaç kaldırıldı, yerine bir şey konmadı: Ak Yazı’nın kök ağacı geçidin 50 karo ötesinde. Kazık zaten yoktu. Kayıtta son ağacı bu olan oyuncu Ak Yazı’nın kök ağacında uyanır (`GameManager.REMOVED_TREES`).
+- **OD2-04:** İki ayrı hata vardı. **Düşme:** binilen alan (`HorseZone`) hendeklerin dibini kapsamıyordu ve Ak Yazı’nın tam ortasındaki kurgan kuyusunun ağzı atlıya da açıktı; alandan çıkan alp attan iniyordu. Alanlar hendek dibine uzatıldı, kuyu ağızlarına yalnızca atlıyı taşıyan görünmez geçit kondu (`RiderBridge`; Oba’nın sağ kuyusuna ve Kurgan Yazısı’nın dromosuna da). Yer Ucu’nun hendeğine atlının çıkabileceği basamak eklendi. **Çağırma:** kazığına dönen at hendeğin duvarında toprağın içine gömülüyor, sonra ıslığa gelemiyordu; zemin artık yukarıdan aranıyor. Uzaktaki at ekranın hemen dışından koşarak gelir (beklenmesin). `test_binis` üç bozkırı iki yönde atla geçer, her 13 karoda atı çağırır.
+- **OD2-03:** Sorun çıkış alanlarının yerinde değil, **tünellerin ucundaydı**: geçitlerin çoğu çıkıştan 1–3 karo sonra düz duvarla bitiyor, alp duvarın içinde kayboluyordu. Şimdi tüneller haritanın kenarına kadar açık; haritanın içinde bitenler boyalı bir ağza karışıyor (`LevelExit.mouth_*`: karanlık, Tepegöz’ün yatağında sabah ışığı, Yer Ucu’nda Tamu kızılı) ve alp ağzın içinde siliniyor. Tepegöz’ün çıkışını Albastı’nınki gibi gök renkli sis tutuyor, zaferle açılıyor. Bayterek’te iki kenar sütunu kalktı; haritanın kenarını artık bölüm görünmez duvarla tutuyor (`Level._make_edges`). Yer Ucu ve Ak Yazı’nın mağara ağızlarında kayanın altından gök görünüyordu, arkalarına kaya duvarı kondu. `test_dunya` bütün geçit ve kapıları denetliyor.
 - **OD2-02:** Dromosun basamakları 2 karoydu ama tavan 4 karo yükseklikteydi: zıplayan alp'in başı tavana çarpıyor, basamağa yetişemiyordu. Tavan her basamağın önünde yükseltildi (en az 5 karo açıklık). Kapı zaten çalışıyordu. Önceki test alp'i kapının yanına ışınladığı için bunu görmemişti; yeni `tests/pilot.gd` alp'i tuşlarla yürütür, mezar odasından yüzeye çıkışı böyle denetler.
 - **OD2-01:** Kod doğruydu, hata yalnızca **paketlenmiş oyundaydı**: Godot dışa aktarırken metin sahneleri ikiliye çeviriyor, alt sahnede verilen `Packed…Array` değerleri (Bezirgan'ın fiyatları ve sözleri, Tarkan'ın sözleri, Siyah Tilki'nin durakları) bölümdeki kopyada boşalıyordu; fiyat 0 sayılıyordu. Çevirme kapatıldı (`editor/export/convert_text_resources_to_binary = false`). `tools/export_check.gd` paketi projeyle karşılaştırır; paketleme adımına girdi. Ayrıca fiyatı olmayan mal artık satılmaz, Kut yetmeyen satır soluktur, alışverişin bedeli yazılır. Demirci denetlendi: Kut ve polad alıyor, testi var; yalnızca sözleri pakette boştu.
 

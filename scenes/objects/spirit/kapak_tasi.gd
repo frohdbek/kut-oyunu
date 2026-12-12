@@ -4,8 +4,6 @@ extends RockPlug
 ## Düğümü çözülünce oynar, kuyudan aşağı düşer, yeri sarsar ve dipteki zemini kırıp içine gömülür.
 ## Açıkken kuyuya yalnızca yaya düşer; atlı alp ve başıboş at ağzın üstünden atlayıp geçer.
 
-const FOOT_REACH := 220.0 ## Yaya alp bu kadar yakınken ağız açıktır, px
-
 ## Ağzın ardında süren zemin katmanları: [bölümdeki katman, karo satırı (ground_tiles.gd STRIPS), tepeye göre satır]
 const BEHIND := [["Bank", 19, -2], ["Bank", 20, -1], ["Tops", 14, -1]]
 const PHASES := 8
@@ -54,7 +52,7 @@ func _physics_process(delta: float) -> void:
 		if _loosen_left <= 0.0:
 			AudioManager.play_at(&"boulder_roll", global_position)
 		return
-	_update_mouth()
+	RiderBridge.apply(shape, (owner as Level).player)
 	if not has_landed:
 		_fall(delta)
 
@@ -87,12 +85,6 @@ func _settle() -> void:
 func _rest_y() -> float:
 	return depth + sink - rock_height
 
-
-func _update_mouth() -> void:
-	var player := (owner as Level).player
-	var on_foot := player.horse == null and player.global_position.distance_to(global_position) < FOOT_REACH
-	if shape.disabled != on_foot:
-		shape.set_deferred("disabled", on_foot)
 
 
 ## Çevredeki sırtı ve yolu ağzın ardında sürdürür; iki yanda birer karo taşar ki dikiş görünmesin.
