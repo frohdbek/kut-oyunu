@@ -14,6 +14,7 @@ const SOLID: Array[StringName] = [&"earth", &"stone"]
 
 var _ground: TileMapLayer
 var _back: TileMapLayer
+var _sky_top := -1
 var _random := RandomNumberGenerator.new()
 
 
@@ -27,6 +28,7 @@ func _initialize() -> void:
 			continue
 		_ground = level.get_node("Tiles")
 		_back = level.get_node("BackTiles")
+		_sky_top = level.sky_top
 		_random.seed = 12
 		_paint_ground()
 		_paint_back()
@@ -44,7 +46,10 @@ func _kind(layer: TileMapLayer, cell: Vector2i) -> StringName:
 
 
 func _is_solid(cell: Vector2i) -> bool:
-	# Haritanın dışı dolu sayılır ki kenarda çizgi oluşmasın.
+	# Haritanın dışı dolu sayılır ki kenarda çizgi oluşmasın; göğü haritanın üstüne taşan bölümde (sky_top) üstü açıktır.
+	var top := _ground.get_used_rect().position.y
+	if cell.y < top and _sky_top >= 0 and _sky_top < top:
+		return false
 	return not _ground.get_used_rect().has_point(cell) or _kind(_ground, cell) in SOLID
 
 

@@ -243,6 +243,9 @@ func _test_hidden_kurgan() -> void:
 	var gate: Node2D = _level.get_node("KurganGate")
 	var shaft: Vector2i = _level.tiles.local_to_map(plug.position + Vector2(0, 8))
 	_check("kapak taşı kuyunun ağzında", _level.tiles.get_cell_source_id(shaft) == -1)
+	await _ride_over(plug)
+	_check("atlı kapak taşının üstünden takılmadan geçiyor", _player.horse != null and _player.global_position.x > plug.position.x + 40.0 and _player.global_position.y < 280.0)
+	_player.dismount()
 	_player.respawn(gate.position + Vector2(26, 0))
 	await _frames(20)
 	_check("dromos dışarıdan açılmıyor", not gate._is_on_opening_side())
@@ -251,7 +254,10 @@ func _test_hidden_kurgan() -> void:
 	_check("dışarıdan E: kapı taşı söz söylüyor (OD-22)", not _game.has_flag(gate._flag()) and _level.hud.subtitle_label.text.contains("kapı taşı"))
 	seal.untie()
 	await _frames(100)
-	_check("ruh düğümü çözülünce kapak yuvarlanıyor", plug.is_open and plug.pivot.position.x > 40.0)
+	_check("ruh düğümü çözülünce kapak toprağa kayıyor", plug.is_open and plug.pivot.position.x > 40.0)
+	await _ride_over(plug)
+	_check("açık kuyunun üstünden atla geçiliyor", _player.horse != null and _player.global_position.x > plug.position.x + 40.0 and _player.global_position.y < 280.0)
+	_player.dismount()
 	_player.respawn(plug.position + Vector2(-60, -60))
 	_player.global_position.x = 3024.0
 	await _until(func() -> bool: return _player.global_position.y > 470.0 and _player.is_on_floor(), 240)
@@ -264,6 +270,17 @@ func _test_hidden_kurgan() -> void:
 		var thing: Node2D = _level.get_node(name)
 		_check("%s mezar odasında" % name, absf(thing.position.y - 480.0) < 4.0 and thing.position.x > 2800.0 and thing.position.x < 3320.0)
 	await _close()
+
+
+func _ride_over(plug: Node2D) -> void:
+	_game.set_flag("at:boz_at")
+	_player.respawn(plug.position + Vector2(-60, 0))
+	await _frames(5)
+	_player.mount_horse(_level.get_node("BozAt"), true)
+	await _frames(10)
+	Input.action_press("move_right")
+	await _until(func() -> bool: return _player.global_position.x > plug.position.x + 42.0, 120)
+	Input.action_release("move_right")
 
 
 ## Yele Bağı atlıyken ilk vuruşu tutar, ikinci vuruşta alp düşer; dinlenince yeniden tutar.
