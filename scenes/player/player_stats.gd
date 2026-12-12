@@ -94,6 +94,11 @@ extends Resource
 @export var sight_color := Color(0.42, 0.56, 0.82) ## Ruh gözüyle dünyanın rengi
 @export var sight_fade := 0.25
 
+@export_group("Birlik")
+@export var unity_drain := 13.0 ## Kut bedenle birken saniyede giden Tin
+@export var unity_minimum := 20.0 ## Bundan az Tin varken birlik kurulmaz
+@export var unity_tin_per_hit := 0.0 ## Birlikteyken vuruşun doldurduğu Tin; Tin birlik dışında toplanır
+
 @export_group("Kımız")
 @export var heal_duration := 1.1 ## İçme animasyonunun tamamı, sn
 @export var heal_moment := 0.7 ## Şifanın geldiği an, sn

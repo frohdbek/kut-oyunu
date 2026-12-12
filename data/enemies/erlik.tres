@@ -1,22 +1,151 @@
-[gd_resource type="Resource" script_class="EnemyStats" format=3]
+[gd_resource type="Resource" script_class="ErlikStats" format=3]
 
-[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
-[ext_resource type="Resource" path="res://data/attacks/erlik_1.tres" id="3"]
-[ext_resource type="Resource" path="res://data/attacks/erlik_2.tres" id="4"]
+[ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_stats.gd" id="stats"]
+[ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_move.gd" id="move"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_1.tres" id="a_1"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_2.tres" id="a_2"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_slam.tres" id="a_slam"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_lash.tres" id="a_lash"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_rush.tres" id="a_rush"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_call.tres" id="a_call"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_flame.tres" id="flame"]
+[ext_resource type="Resource" path="res://data/attacks/erlik_hand.tres" id="hand"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/erlik/erlik_flame.tscn" id="flame_scene"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/erlik/dead_hand.tscn" id="hand_scene"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/yek/yek.tscn" id="yek"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/erlik_kor_frames.tres" id="kor"]
+
+[sub_resource type="Resource" id="one_0"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_1"), ExtResource("a_2")])
+weight = 3.0
+reach = Vector2(0, 105)
+effect = 0
+
+[sub_resource type="Resource" id="one_1"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_slam")])
+weight = 1.3
+reach = Vector2(0, 170)
+effect = 0
+
+[sub_resource type="Resource" id="one_2"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_lash")])
+weight = 1.6
+reach = Vector2(70, 190)
+effect = 0
+
+[sub_resource type="Resource" id="one_3"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_call")])
+weight = 1.0
+reach = Vector2(110, 560)
+effect = 1
+
+[sub_resource type="Resource" id="two_0"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_1"), ExtResource("a_2")])
+weight = 1.6
+reach = Vector2(0, 105)
+effect = 0
+
+[sub_resource type="Resource" id="two_1"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_1"), ExtResource("a_2"), ExtResource("a_slam")])
+weight = 1.8
+reach = Vector2(0, 105)
+effect = 0
+
+[sub_resource type="Resource" id="two_2"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_lash"), ExtResource("a_lash")])
+weight = 1.5
+reach = Vector2(60, 190)
+effect = 0
+
+[sub_resource type="Resource" id="two_3"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_rush")])
+weight = 1.5
+reach = Vector2(120, 420)
+effect = 0
+
+[sub_resource type="Resource" id="two_4"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_call")])
+weight = 1.0
+reach = Vector2(130, 560)
+effect = 1
+
+[sub_resource type="Resource" id="three_0"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_1"), ExtResource("a_2"), ExtResource("a_1")])
+weight = 1.6
+reach = Vector2(0, 105)
+effect = 0
+
+[sub_resource type="Resource" id="three_1"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_2"), ExtResource("a_slam")])
+weight = 1.6
+reach = Vector2(0, 120)
+effect = 0
+
+[sub_resource type="Resource" id="three_2"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_lash"), ExtResource("a_rush")])
+weight = 1.5
+reach = Vector2(70, 240)
+effect = 0
+
+[sub_resource type="Resource" id="three_3"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_rush"), ExtResource("a_1")])
+weight = 1.3
+reach = Vector2(120, 420)
+effect = 0
+
+[sub_resource type="Resource" id="three_4"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_call")])
+weight = 1.2
+reach = Vector2(0, 560)
+effect = 2
+
+[sub_resource type="Resource" id="three_5"]
+script = ExtResource("move")
+combo = Array[ExtResource("attack")]([ExtResource("a_call"), ExtResource("a_slam")])
+weight = 0.8
+reach = Vector2(110, 560)
+effect = 1
 
 [resource]
-script = ExtResource("1")
+script = ExtResource("stats")
+moves_one = Array[ExtResource("move")]([SubResource("one_0"), SubResource("one_1"), SubResource("one_2"), SubResource("one_3")])
+moves_two = Array[ExtResource("move")]([SubResource("two_0"), SubResource("two_1"), SubResource("two_2"), SubResource("two_3"), SubResource("two_4")])
+moves_three = Array[ExtResource("move")]([SubResource("three_0"), SubResource("three_1"), SubResource("three_2"), SubResource("three_3"), SubResource("three_4"), SubResource("three_5")])
+servant = ExtResource("yek")
+form_three_frames = ExtResource("kor")
+flame_scene = ExtResource("flame_scene")
+flame_attack = ExtResource("flame")
+hand_scene = ExtResource("hand_scene")
+hand_attack = ExtResource("hand")
 display_name = "Erlik Han"
-max_health = 1300.0
-kut_reward = 3000
-poise = 220.0
-move_speed = 48.0
+max_health = 2700.0
+kut_reward = 4000
+poise = 260.0
+move_speed = 56.0
+attack_range = 100.0
 attack_cooldown = 0.9
-detection_range = 520.0
-can_be_ripped = false
-death_duration = 2.4
-combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
-alert_sound = &"golge_alert"
-death_sound = &"golge_death"
+cooldown_variance = 0.4
+detection_range = 620.0
+lose_range = 900.0
+vertical_range = 300.0
+can_be_ripped = true
+death_duration = 2.6
+combo = Array[ExtResource("attack")]([ExtResource("a_1"), ExtResource("a_2")])
+alert_sound = &"erlik_roar"
+death_sound = &"erlik_roar"
 blood_color = Color(0.6, 0.1, 0.06, 1)

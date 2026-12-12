@@ -4,21 +4,22 @@
 
 [resource]
 script = ExtResource("1")
-windup = 0.75
+windup = 0.62
 active = 0.12
-recovery = 0.35
-damage = 42.0
-poise_damage = 60.0
-knockback = 160.0
+recovery = 0.32
+damage = 34.0
+poise_damage = 60
+knockback = 160
 force = 1
-stamina_cost = 0.0
-lunge_speed = 90.0
-size = Vector2(80, 70)
-offset = Vector2(50, -48)
+stamina_cost = 0
+block_stamina_cost = 34
+lunge_speed = 90
+size = Vector2(104, 92)
+offset = Vector2(60, -60)
 animation = "slash_1"
 hit_stop_frames = 5
-shake = 4.0
+shake = 4
 windup_sound = &"golge_windup"
 swing_sound = &"swing_heavy"
-glint_offset = Vector2(-76, -90)
+glint_offset = Vector2(-92, -118)
 slash_angles = Vector2(-150, 45)

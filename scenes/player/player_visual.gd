@@ -3,6 +3,27 @@ extends SpriteVisual
 
 @export var invulnerable_tint := Color(1.25, 1.1, 0.75)
 @export var charged_tint := Color(1.7, 1.45, 0.9)
+@export var unity_color := Color(0.3, 0.72, 1.0) ## Kut bedenle birken alp'in ışıltısı
+@export_range(0.0, 1.0) var unity_gain := 0.3 ## Karanlık yerde ışıltının açılma payı; çoğu çizimi örter
+@export var unity_time := 0.35 ## Rengin oturma süresi, sn
+
+var unity := 0.0 ## 0 beden, 1 kut haline gelmiş
+var _unity_tween: Tween
+
+
+func set_unity(active: bool) -> void:
+	if _unity_tween != null:
+		_unity_tween.kill()
+	_unity_tween = create_tween()
+	_unity_tween.tween_property(self, "unity", 1.0 if active else 0.0, unity_time)
+
+
+func _update_paint() -> void:
+	super()
+	_paint.set_shader_parameter(&"kut", unity)
+	if unity > 0.0:
+		_paint.set_shader_parameter(&"kut_color", unity_color)
+		_paint.set_shader_parameter(&"gain", Vector3.ONE.lerp(GameFeel.ambient_gain(), unity_gain))
 
 
 func set_status(invulnerable: bool, charge: float) -> void:

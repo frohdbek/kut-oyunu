@@ -12,6 +12,8 @@ uniform float dissolve = 0.0;
 uniform vec3 dissolve_color = vec3(1.0, 0.45, 0.2);
 uniform vec3 gain = vec3(1.0); // Karanlık bölümde parlayanlar sönmesin diye ortam ışığının tersi
 uniform vec2 rim_side = vec2(0.55, 1.0); // Işığın yandan ve üstten payı; sağdan gelir
+uniform float kut = 0.0; // Kutuyla birleşen alp: gök rengi, ışıltılı (PlayerVisual.unity)
+uniform vec3 kut_color = vec3(0.55, 0.85, 1.0);
 uniform float foot_shade = 0.22; // Ayağa inen koyuluk: karakter yere otursun
 
 varying flat float mirror;
@@ -51,6 +53,21 @@ void fragment() {
 	rim += (1.0 - SOLID(vec2(0.0, -2.0))) * up * rim_side.y * 0.45;
 	c.rgb += rim_color.rgb * rim * rim_strength * mix(1.0, 0.35, smoothstep(0.5, 1.0, cell.y));
 
+	if (kut > 0.0) {
+		float light = dot(c.rgb, vec3(0.35, 0.45, 0.2));
+		float row = floor(cell.y * REGION_RECT.w / TEXTURE_PIXEL_SIZE.y);
+		float wave = 0.5 + 0.5 * sin(row * 0.42 + TIME * 6.0);
+		vec3 spirit = mix(kut_color * vec3(0.06, 0.12, 0.34), mix(kut_color, vec3(1.0), 0.3), smoothstep(0.03, 0.75, light));
+		spirit += kut_color * 0.16 * wave;
+		float rimmed = up * ahead * SOLID(vec2(0.0, 1.0)) * SOLID(vec2(-mirror, 0.0));
+		spirit = mix(kut_color * 1.15, spirit, rimmed);
+		c.rgb = mix(c.rgb, spirit * gain, kut * 0.92);
+		// Çizginin dışında soluk hale
+		float near = max(max(up, ahead), max(SOLID(vec2(0.0, 1.0)), SOLID(vec2(-mirror, 0.0))));
+		if (c.a < 0.1 && near > 0.5) {
+			c = vec4(kut_color * gain, kut * (0.35 + 0.3 * wave));
+		}
+	}
 	if (edge.a > 0.0) {
 		float around = up * ahead * SOLID(vec2(0.0, 1.0)) * SOLID(vec2(-mirror, 0.0));
 		c.rgb = mix(c.rgb, edge.rgb * gain, (1.0 - around) * edge.a);

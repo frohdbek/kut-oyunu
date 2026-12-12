@@ -5,6 +5,7 @@ extends FlickerLight
 ## Düşük efektte hale ve titreme yoktur, gerçek ışık kalır: yolu görmek ayara bağlı olmamalı.
 
 @export var fade_time := 0.7 ## Yanma ve sönme süresi, sn
+@export var unity_glow := 1.25 ## Kut bedenle birken ışığın çarpanı
 @export var follow := 9.0 ## Ruhun ya da bedenin ardından gelme hızı, 1/sn
 
 var _flicker := flicker
@@ -24,7 +25,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	lit = move_toward(lit, 1.0 if shines() else 0.0, delta / fade_time)
+	lit = move_toward(lit, (unity_glow if player.is_united else 1.0) if shines() else 0.0, delta / fade_time)
 	var home := _home()
 	# Diriliş ve yolculuk gibi sıçramalarda ardında sürüklenmez
 	var far := global_position.distance_to(home) > 260.0
@@ -33,8 +34,8 @@ func _process(delta: float) -> void:
 
 
 func shines() -> bool:
-	return not player.is_dead() and not player.worn_talismans().any(
-			func(talisman: TalismanData) -> bool: return talisman.seals_spirit)
+	return not player.is_dead() and (player.is_united or not player.worn_talismans().any(
+			func(talisman: TalismanData) -> bool: return talisman.seals_spirit))
 
 
 func _home() -> Vector2:

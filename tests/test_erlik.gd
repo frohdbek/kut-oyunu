@@ -1,6 +1,6 @@
 extends SceneTree
-## Erlik Han testi: otağa girilince savaş başlar; borç ödenmeden kılıç az işler; ruh hanın zincirini çözünce
-## Erlik diz çöker ve tam yaralanır; can yarıya inince iki Yek çağırır; yenilince kayda geçer.
+## Erlik Han testi: üç formun kuralları (kılıç, ruhun söktüğü kut, kutun bedenle birliği), geçişler, bütün
+## hamleler ve yeni yeteneğin kaydı. Savaşın kazanılabilirliğini test_erlik_savas denetler.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_erlik.gd
 
 const TAMU := "res://scenes/levels/tamu/tamu.tscn"
@@ -34,46 +34,145 @@ func _run() -> void:
 	player.health.max_health = 99999.0
 	player.health.reset()
 	player.respawn(arena.global_position + Vector2(110, 0))
+	player.health.max_health = 99999.0
+	player.health.reset()
 	await _frames(20)
 	_check("savaş başlıyor", arena.is_fighting)
 	await _frames(90)
 	_check("savaşla mangallar sırayla tutuşuyor", fires.all(func(fire: Node) -> bool: return fire.is_lit and fire.glow.lit > 0.9))
 	_check("Erlik ayakta, yerde", erlik.is_on_floor() and not erlik.is_collecting())
 	_check("Erlik kendi çiziminde (OD-11g)", erlik.visual.sprite.sprite_frames.resource_path.ends_with("erlik_frames.tres") and erlik.visual.scale.y == 1.0)
-	var before: float = erlik.health.current
-	_hit(erlik, 100.0)
-	var loss: float = before - erlik.health.current
-	_check("borç ödenmeden kılıç az işliyor (%.0f)" % loss, loss > 0.0 and loss <= 30.0)
 	await _frames(60)
+	# Form 1: kılıç işler, hanın zinciri açıklık verir
+	var before: float = erlik.health.current
+	_hit(erlik, 50.0)
+	_check("form 1: kılıç işliyor", is_equal_approx(before - erlik.health.current, 50.0))
+	_check("form 1: ruh Erlik'in kutunu koparamaz", not erlik.can_be_ripped())
 	_check("hanın zinciri çözülebilir", chain.can_be_untied())
 	chain.untie()
 	await _frames(5)
 	_check("Erlik borcunu almaya diz çöküyor", erlik.is_collecting())
 	_check("zincir yeniden bağlanana dek çözülmez", not chain.can_be_untied())
 	before = erlik.health.current
-	_hit(erlik, 100.0)
-	_check("diz çökmüşken tam yaralanıyor (%.0f)" % (before - erlik.health.current), before - erlik.health.current >= 100.0)
-	erlik.health.take_damage(erlik.health.current - erlik.health.max_health * 0.45)
+	_hit(erlik, 40.0, 2.0)
+	var first: float = before - erlik.health.current
+	before = erlik.health.current
+	_hit(erlik, 40.0, 2.0)
+	_check("diz çökünce yalnızca ilk vuruş kritik (%.0f, %.0f)" % [first, before - erlik.health.current], is_equal_approx(first, 80.0) and is_equal_approx(before - erlik.health.current, 40.0))
+	_check("vuruş diz çökmeyi kısaltmıyor", erlik.state_machine.current.name == &"Stunned")
+	_hit(erlik, 9999.0)
+	_check("vuruş bir formdan öbürüne taşmıyor", not erlik.is_dead() and is_equal_approx(erlik.health.current, erlik.health.max_health * erlik.stats.form_two_ratio))
+
+	# Form 2: hanın kutunu üstüne giyer
 	await _frames(5)
-	_check("faz 2", erlik.phase == 2)
-	var yeks := level.get_tree().get_nodes_in_group(&"enemies").filter(func(n: Node) -> bool: return String(n.name).begins_with("ErlikYek"))
+	_check("form 2'ye geçiş sahnesi", erlik.phase == 2 and erlik.is_shifting() and erlik.is_intangible)
+	await _until(func() -> bool: return not erlik.is_shifting(), 400)
+	var yeks := get_nodes_in_group(&"enemies").filter(func(n: Node) -> bool: return String(n.name).begins_with("ErlikYek"))
 	_check("iki Yek çağırıyor (%d)" % yeks.size(), yeks.size() == 2)
+	yeks.map(func(yek: Node) -> void: yek.queue_free())
+	_check("zincir boş kaldı: han kutu Erlik'te", not chain.can_be_untied())
+	for cycle in 3:
+		before = erlik.health.current
+		_hit(erlik, 100.0)
+		_check("form 2: kılıç işlemiyor (%d)" % (cycle + 1), is_equal_approx(before, erlik.health.current))
+		_check("ruh kutunu sökebilir (%d)" % (cycle + 1), erlik.can_be_ripped())
+		erlik.rip_kut(1.0)
+		await _frames(3)
+		_hit(erlik, 100.0)
+		_check("sersemleyince yaralanıyor (%d)" % (cycle + 1), before - erlik.health.current >= 100.0)
+		player.health.reset()
+		await _until(func() -> bool: return erlik.open_left <= 0.0, 600)
+
+	# Form 3: kut gerilir, geri fırlar; birlik açılır
+	erlik.rip_kut(1.0)
+	_check("yetenek henüz yok", not player.knows_unity())
+	_hit(erlik, 9999.0)
+	await _frames(5)
+	_check("form 3'e geçiş sahnesi", erlik.phase == 3 and erlik.is_shifting())
+	await _until(func() -> bool: return not erlik.is_shifting(), 600)
+	_check("kut bedenle bir oldu, yetenek kayda geçti", player.knows_unity() and player.is_united and game.has_flag(game.UNITY))
+	_check("Erlik'in üçüncü çizimi", erlik.visual.sprite.sprite_frames.resource_path.ends_with("erlik_kor_frames.tres"))
+	_check("Tin dolu başlıyor", player.tin.current > player.tin.max_tin * 0.9)
+	before = erlik.health.current
+	_hit(erlik, 50.0)
+	_check("birlikteyken vuruş işliyor", before - erlik.health.current >= 50.0)
+	var tin: float = player.tin.current
+	await _frames(60)
+	_check("birlikte Tin azalıyor (%.0f)" % (tin - player.tin.current), tin - player.tin.current > 8.0)
+	await _press(KEY_Q)
+	_check("birlikteyken ruh ayrılmıyor", not player.is_spirit_out())
+	await _press(KEY_O)
+	_check("O birliği kapatıyor", not player.is_united)
+	before = erlik.health.current
+	_hit(erlik, 100.0)
+	_check("birlik dışında vuruş işlemiyor", is_equal_approx(before, erlik.health.current))
+	tin = player.tin.current
+	await _frames(60)
+	_check("birlik dışında Tin doluyor", player.tin.current > tin or is_equal_approx(player.tin.current, player.tin.max_tin))
+	player.tin.drain(999.0)
+	player.tin.gain(player.stats.unity_minimum + 4.0)
+	await _press(KEY_O)
+	_check("O birliği kuruyor", player.is_united)
+	await _until(func() -> bool: return not player.is_united, 400)
+	_check("Tin bitince birlik kendiliğinden kapanıyor", not player.is_united and player.tin.current < 5.0)
+	await _press(KEY_O)
+	_check("Tin yetmezken kurulmuyor", not player.is_united)
+
+	# Bütün hamleler
+	var effects := {}
+	for i in 5400:
+		await physics_frame
+		player.health.reset()
+		if i % 400 == 0:
+			player.respawn(arena.global_position + Vector2(90 + 420 * (i / 400 % 2), 0))
+			player.health.max_health = 99999.0
+		if erlik.hitbox.attack != null:
+			effects[erlik.hitbox.attack.resource_path.get_file()] = true
+		for node in get_nodes_in_group(&"projectiles"):
+			effects[node.scene_file_path.get_file()] = true
+	var wanted := ["erlik_1.tres", "erlik_2.tres", "erlik_slam.tres", "erlik_lash.tres", "erlik_rush.tres", "erlik_call.tres", "erlik_flame.tscn", "dead_hand.tscn"]
+	_check("üçüncü formda bütün hamleler (%s)" % ", ".join(wanted.filter(func(n: String) -> bool: return not effects.has(n))), wanted.all(func(n: String) -> bool: return effects.has(n)))
 	erlik.die()
 	await _frames(200)
 	_check("yenilince kayda geçiyor", game.has_flag(TAMU + ":erlik_han"))
 	_check("savaş bitiyor", not arena.is_fighting)
+	save.save_game()
+	game.new_game()
+	_check("yeni oyunda yetenek yok", not player.knows_unity())
+	save.load_game()
+	_check("yetenek kayıttan geliyor", player.knows_unity())
+	await _press(KEY_O)
+	_check("Erlik'ten sonra da kullanılıyor", player.is_united)
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
 
 
-func _hit(target: Node, damage: float) -> void:
+func _hit(target: Node, damage: float, critical := 1.0) -> void:
 	var hit := HitInfo.new()
 	hit.attack = load("res://data/attacks/sword_heavy.tres")
 	hit.damage = damage
+	hit.critical_multiplier = critical
 	hit.direction = 1
 	target.hurtbox.receive(hit)
+
+
+func _until(condition: Callable, limit: int) -> void:
+	for i in limit:
+		if condition.call():
+			return
+		await physics_frame
+
+
+func _press(code: Key) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = code
+		event.keycode = code
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await _frames(4)
 
 
 func _frames(count: int) -> void:

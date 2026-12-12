@@ -27,6 +27,7 @@ const PEAKS := {
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
+	unity_on = -8.0, unity_off = -13.0, kut_stretch = -8.0, kut_snap = -4.0, erlik_roar = -7.0, erlik_whip = -8.0,
 	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
 	yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
 	yelbegen_devour = -6.0, yelbegen_gulp = -6.0, yelbegen_kneel = -5.0, yelbegen_death = -3.0,
@@ -935,6 +936,66 @@ func spirit_return() -> Synth:
 	s.noise(0.0, 0.35, 2600.0, 320.0, 2.0, 0.8, 0.04, 0.12)
 	s.drum(0.12, 0.7, 64.0, 0.16)
 	s.reverb(0.3, 0.6)
+	return s
+
+
+## Erlik'in boğazdan gelen derin sesi.
+func erlik_roar() -> Synth:
+	var s := Synth.new(1.9)
+	s.voice(0.0, 1.5, [61.7, 73.4, 55.0], [[[260.0, 420.0, 200.0], 5.0, 1.0], [[900.0, 1300.0, 700.0], 9.0, 0.7]], 0.9, 0.12, 0.6, 0.02, 0.2)
+	s.voice(0.05, 1.3, [41.2, 36.7], [[[180.0], 4.0, 1.0]], 0.7, 0.1, 0.5, 0.01, 0.15)
+	s.drum(0.0, 0.8, 44.0, 0.35)
+	s.reverb(0.5, 1.5)
+	return s
+
+
+## Kara yılan kamçı: tıslama ve şaklama.
+func erlik_whip() -> Synth:
+	var s := Synth.new(0.8)
+	s.noise(0.0, 0.14, 800.0, 5200.0, 3.0, 0.6, 0.08, 0.03)
+	s.noise(0.12, 0.1, 6000.0, 1400.0, 1.2, 1.0, 0.001, 0.03)
+	s.noise(0.16, 0.5, 7000.0, 5000.0, 4.0, 0.25, 0.03, 0.2)
+	s.reverb(0.3, 0.6)
+	return s
+
+
+## Kut bedenle birleşir: yükselen hömey ve çan gibi tel.
+func unity_on() -> Synth:
+	var s := Synth.new(1.4)
+	s.drum(0.0, 0.7, 62.0, 0.18)
+	s.voice(0.0, 1.1, [146.8, 220.0], [[[500.0], 4.0, 0.6], [[1100.0, 1760.0], 20.0, 1.1]], 0.6, 0.08, 0.6, 0.004, 0.03)
+	s.pluck(0.04, 293.7, 0.5, 0.5, 0.8, 0.994)
+	s.pluck(0.12, 440.0, 0.4, 0.4, 0.8, 0.994)
+	s.reverb(0.5, 1.3)
+	return s
+
+
+func unity_off() -> Synth:
+	var s := Synth.new(0.8)
+	s.noise(0.0, 0.4, 2000.0, 260.0, 2.0, 0.5, 0.02, 0.2)
+	s.pluck(0.0, 220.0, 0.5, 0.5, 0.6, 0.99)
+	s.reverb(0.3, 0.7)
+	return s
+
+
+## Erlik kutu çeker: gittikçe gerilen kiriş.
+func kut_stretch() -> Synth:
+	var s := Synth.new(2.6)
+	s.voice(0.0, 2.5, [73.4, 98.0, 164.8, 233.1], [[[300.0, 900.0], 5.0, 1.0], [[900.0, 2400.0], 16.0, 0.8]], 0.7, 0.4, 0.2, 0.006, 0.12)
+	s.noise(0.0, 2.5, 200.0, 2800.0, 4.0, 0.35, 1.8, 0.3)
+	s.reverb(0.4, 1.0)
+	return s
+
+
+## Bırakılan lastik: kut bedene çarpar.
+func kut_snap() -> Synth:
+	var s := Synth.new(1.8)
+	s.pluck(0.0, 73.4, 1.0, 0.9, 0.95, 0.98)
+	s.noise(0.0, 0.16, 5200.0, 500.0, 1.4, 0.9, 0.004, 0.06)
+	s.drum(0.1, 1.2, 48.0, 0.4)
+	s.drum(0.1, 0.7, 92.0, 0.2)
+	s.voice(0.12, 1.3, [146.8, 293.7], [[[1100.0, 1900.0], 20.0, 1.0]], 0.5, 0.02, 0.9, 0.004, 0.02)
+	s.reverb(0.6, 1.6)
 	return s
 
 

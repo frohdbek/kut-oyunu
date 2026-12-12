@@ -4,6 +4,7 @@ extends CanvasLayer
 @export var pixels_per_point := 1.2 ## Barlar özellik arttıkça uzar
 @export var max_bar_width := 300.0
 @export var poison_color := Color(0.36, 0.6, 0.2) ## Zehirliyken can barının rengi
+@export var unity_color := Color(0.72, 0.94, 1.0)
 @export var title_fade := 0.8
 @export var title_hold := 1.8
 @export var subtitle_hold := 4.0
@@ -18,6 +19,7 @@ var _blindfold: TextureRect
 @onready var tin_bar: StatBar = $TinBar
 @onready var flask_label: Label = $FlaskLabel
 @onready var poison_label: Label = $PoisonLabel
+@onready var _tin_color := tin_bar.fill_color
 @onready var _health_color := health_bar.fill_color
 @onready var weapon_label: Label = $WeaponLabel
 @onready var spell_label: Label = $SpellLabel
@@ -38,6 +40,7 @@ func bind(player: Player) -> void:
 	player.flask.changed.connect(_show_flask)
 	_show_flask(player.flask.charges)
 	player.poison.changed.connect(_show_poison)
+	player.unity_changed.connect(_show_unity)
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
 	_show_weapon(player)
 	player.spells_changed.connect(_show_spell.bind(player))
@@ -134,6 +137,12 @@ func _show_poison(seconds: float) -> void:
 	poison_label.text = "Zehir  %d" % ceili(seconds)
 	health_bar.fill_color = poison_color if active else _health_color
 	health_bar.queue_redraw()
+
+
+## Kut bedenle birken Tin barı parlar: azaldıkça birlik biter.
+func _show_unity(active: bool) -> void:
+	tin_bar.fill_color = unity_color if active else _tin_color
+	tin_bar.set_tint(Color(1.5, 1.9, 2.4) if active else Color.WHITE)
 
 
 ## Tek silah varken adını göstermeye gerek yok.

@@ -89,6 +89,7 @@ func _ready() -> void:
 		post.travel_requested.connect(_on_travel_requested)
 	player.died.connect(_on_player_died)
 	player.spirit_refused.connect(_on_spirit_refused)
+	player.unity_refused.connect(_on_unity_refused)
 	player.spell_refused.connect(_on_spell_refused)
 	player.spell_silenced.connect(_on_spell_silenced)
 	player.horse_call_refused.connect(func(reason: String) -> void: hud.show_subtitle(reason))
@@ -371,6 +372,11 @@ func _drop_items(enemy: Enemy) -> void:
 func _is_lying(item: ItemData) -> bool:
 	return get_tree().get_nodes_in_group(&"item_drops").any(
 			func(drop: ItemDrop) -> bool: return drop.item == item and not drop.is_queued_for_deletion())
+
+
+func _on_unity_refused(reason: String) -> void:
+	hud.show_subtitle(reason)
+	AudioManager.play(&"ui_move")
 
 
 func _on_spell_refused(spell: SpellData) -> void:

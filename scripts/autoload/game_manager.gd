@@ -12,6 +12,7 @@ const ARMOR := "armor:" ## Bulunan zırhların kayıt öneki
 const TALISMAN := "taki:" ## Bulunan takıların kayıt öneki
 const SPELL := "kam:" ## Öğrenilen kam yeteneklerinin kayıt öneki
 const POST := "kazik:" ## Bağlanan at kazıklarının kayıt öneki
+const UNITY := "kut_birligi" ## Kut ile bedenin birliği açıldı (Erlik'in üçüncü formu)
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
 const ENDURANCE := &"endurance" ## Dayanıklılık

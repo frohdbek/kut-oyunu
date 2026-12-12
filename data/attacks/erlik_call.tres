@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.8
+active = 0.1
+recovery = 0.9
+damage = 0
+poise_damage = 0
+knockback = 0
+stamina_cost = 0
+can_be_parried = false
+can_be_blocked = false
+lunge_speed = 0
+size = Vector2(2, 2)
+offset = Vector2(0, -400)
+animation = "call"
+slash_arc = false
+windup_sound = &"erlik_roar"
+swing_sound = &"kut_rip"
+glint_offset = Vector2(34, -140)

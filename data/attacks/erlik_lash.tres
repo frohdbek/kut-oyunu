@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.7
+active = 0.16
+recovery = 0.7
+damage = 20.0
+poise_damage = 30
+knockback = 130
+force = 1
+poison = 16
+poison_time = 5
+stamina_cost = 0
+block_stamina_cost = 26
+lunge_speed = 30
+size = Vector2(150, 30)
+offset = Vector2(100, -20)
+animation = "lash"
+slash_arc = false
+hit_stop_frames = 4
+shake = 3
+windup_sound = &"golge_windup"
+swing_sound = &"erlik_whip"
+glint_offset = Vector2(-52, -140)

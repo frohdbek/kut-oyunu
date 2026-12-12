@@ -519,6 +519,11 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Kırılabilir nesneler (OD2-16):** Eski Türklerde toprak kap ve çömlek kullanımı (Ögel TKTG4, s. 267; toprak kaplar TKTG3); Başkurtların kuş yuvasına benzeyen sık dal yığını "yel uyası" (İnan, s. 64); Tepegöz'ün artığı kemikler ve aşçısının kazanı (DK, s. 105–106; Ögel M2, s. 585). Çadır sandığı, çürük kütük, mantar, Tamu'nun kara küpleri ve içlerinden kımız ya da Kut çıkması [UYDURMA].
 - **Tüy atışı ve Kara Kuş'un fırtınası (OD2-17, OD2-18):** Yakutlarda en sayılan kuş kartaldır, ilkbahar ve güz onun ruhuna bağlıdır; bir kez kanat sallayınca buzlar erir, ikinci kez sallayınca ilkbahar gelir. Güneşin ve Gök Tanrının simgesi sayılmıştır (İnan, s. 46). Kanat çırpışının fırtına koparması bundan esinlenmiştir [YORUM]. Demir gibi tüy fırlatması [UYDURMA].
 - **Örs Kurbağası'nın zehri ve Arbağ (OD2-19):** Yılan, akrep, karakurt ve böy ısırınca "arbavcı" denen afsuncu çağrılır; okuduğu "arbağ"da yılanı ve böceği adlarıyla sayar, zehre "çık" der (İnan, s. 145–148). Uygurcada zehir "ağu"dur (Ögel, *Türk Kültür Tarihine Giriş* IV, s. 89). Afsunun sedef otlu bir kese olarak takılması, kımızın zehri silmesi ve kurbağanın vuruşunun zehirlemesi [YORUM].
+- **Erlik Han'ın görünüşü:** İnan, *Tarihte ve Bugün Şamanizm*, s. 40: Kam dualarında yaşlı ama güçlü; gözü ve kaşı kömür karası, çatal sakalı dizlerine iner, bıyığı azı dişi gibi kulağına dolanır, boynuzları ağaç kökü gibidir; kılıcı yeşil demirden, kamçısı kara yılandandır. Çizim (`tools/sprites/erlik.gd`) bu tasvire uyar. Demir taç `[YORUM]`
+- **Ölülerin elleri (Erlik'in çağrısı):** İnan s. 39: Erlik öldürdüklerinin canını yeraltında uşak olarak kullanır. Yerden uzanan eller `[YORUM]`
+- **Ocağın taşması, yürüyen alevler, kılıcı geçirmeyen han kutu:** `[UYDURMA]`, oyun için
+- **Erlik'in kutu çekmesi:** İnan s. 18: Altay yaratılış anlatısında Ülgen, Erlik'in ölmüşlerin canını almak isteyebileceğini söyler ve onlara bekçi koyar. Diri alp'in kutuna uzanması `[YORUM]`, bağın gerilip geri fırlaması `[UYDURMA]`
+- **Kut birliği (O):** `[YORUM]` Kam sınavının sonu (bkz. Kam sınavı): bedeninden kopan kut, kimsenin elinde kalmaz, bedenle yeniden bir olur. Kaynaklarda böyle bir dövüş hâli yoktur
 
 ## Sonraki okumalar
 

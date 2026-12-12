@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+windup = 0
+active = 0.1
+recovery = 0
+damage = 18.0
+poise_damage = 0
+knockback = 60
+force = 1
+stamina_cost = 0
+can_be_parried = false
+is_spirit = true
+lunge_speed = 0
+animation = "call"
+slash_arc = false
+hit_stop_frames = 2
+shake = 2.5
+hit_sound = &"hit_heavy"

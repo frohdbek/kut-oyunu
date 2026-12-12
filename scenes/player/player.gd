@@ -12,6 +12,8 @@ signal spell_refused(spell: SpellData) ## Tin yetmiyor
 signal spell_silenced(by: Node) ## Yakındaki biri (Aldaçı) büyüyü susturuyor
 signal arrows_changed(count: int)
 signal horse_call_refused(reason: String) ## At çağrılamadı: neden altyazıda
+signal unity_changed(active: bool) ## Kut bedenle birleşti ya da ayrıldı
+signal unity_refused(reason: String)
 signal blinded(duration: float) ## Kuzgun gözünü oydu: ekran kenarı kararır
 
 const TELEPORT_STEP := 48.0 ## Bir karede bundan uzağa giden alp ışınlanmıştır, px
@@ -38,6 +40,8 @@ var facing := 1
 var is_invulnerable := false
 ## Heybe açıkken oyuncu tuşlara tepki vermez; oyun ise durmaz.
 var input_locked := false
+## Kut bedenle bir: alp gök rengi yanar, ruhu ayrılmaz, Tin sürekli azalır (`unite`).
+var is_united := false
 var roll_age := 0.0 ## Taklanın başından beri geçen süre
 var wind := 0.0 ## Bu karede esen yelin sürüklediği hız (Kara Kuş'un kasırgası); her karede yeniden verilir
 var swallowed_by: Node2D = null ## Yutpa'nın karnındaysa: beden yalnızca ruhunu çıkarabilir
@@ -147,6 +151,7 @@ func _physics_process(delta: float) -> void:
 	_try_switch_weapon()
 	_try_switch_spell()
 	_try_call_horse()
+	_keep_unity(delta)
 	_move()
 	_track_fall()
 	visual.set_facing(facing)
@@ -351,11 +356,47 @@ func try_cast() -> bool:
 func try_spirit() -> bool:
 	if not is_on_floor() or not consume(&"spirit"):
 		return false
+	if is_united:
+		unity_refused.emit("Kutun bedeninle bir: ruh ayrılmaz.")
+		return false
 	for talisman in worn_talismans():
 		if talisman.seals_spirit:
 			spirit_refused.emit(talisman)
 			return false
 	return tin.can_leave()
+
+
+func knows_unity() -> bool:
+	return GameManager.has_flag(GameManager.UNITY)
+
+
+## Kut ile bedeni birleştirir ya da ayırır. Yalnızca görünüşü değişir; Tin azalır, ruh çıkamaz.
+func unite(active: bool) -> void:
+	if active == is_united:
+		return
+	is_united = active
+	tin.is_draining = active
+	visual.set_unity(active)
+	AudioManager.play_at(&"unity_on" if active else &"unity_off", global_position)
+	if active:
+		visual.flash()
+		GameFeel.burst(get_parent(), spirit.home(), visual.unity_color)
+	unity_changed.emit(active)
+
+
+func _keep_unity(delta: float) -> void:
+	if consume(&"unity") and knows_unity() and not is_dead() and swallowed_by == null and not is_spirit_out():
+		if is_united:
+			unite(false)
+		elif tin.current < stats.unity_minimum:
+			unity_refused.emit("Birlik için Tin yetmiyor.")
+		else:
+			unite(true)
+	if not is_united:
+		return
+	tin.drain(stats.unity_drain * delta)
+	if tin.is_empty() or is_dead():
+		unite(false)
 
 
 ## Erken basılmış tuş varsa onu kullanır.
@@ -620,6 +661,7 @@ func can_interact() -> bool:
 
 ## Yutpa yutar: beden görünmez, karnın içinde kalır. null verilince dışarı tükürülür.
 func swallow(by: Node2D) -> void:
+	unite(false)
 	swallowed_by = by
 	visual.visible = by == null
 	velocity = Vector2.ZERO
@@ -648,6 +690,7 @@ func restore() -> void:
 	arrows_changed.emit(arrows)
 	boons.clear()
 	poison.cure()
+	unite(false)
 	refresh_tin()
 	_ride_guard_used = 0
 
@@ -761,6 +804,11 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 		hitbox.interrupt()
 		velocity.x = -facing * stats.recoil_speed
 	elif result == Hurtbox.Result.HIT:
+		if is_united:
+			tin.gain(stats.unity_tin_per_hit)
+			if state_machine.current.name == &"AirAttack" and is_zero_approx(hitbox.attack.plunge_speed):
+				velocity.y = minf(velocity.y, -stats.air_hit_lift)
+			return
 		match state_machine.current.name:
 			&"Execute":
 				tin.gain(stats.execute_tin)
@@ -929,7 +977,7 @@ func _update_timers(delta: float) -> void:
 func _read_input(delta: float) -> void:
 	for action in _buffers:
 		_buffers[action] -= delta
-	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"switch_spell", &"call_horse"]:
+	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"switch_spell", &"call_horse", &"unity"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack", &"switch_weapon"]:

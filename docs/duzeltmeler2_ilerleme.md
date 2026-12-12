@@ -37,11 +37,14 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 
 ## G. Tamu ve Erlik Han
 - [x] OD2-19 Örs Kurbağası'nın zehri ve karşı eşya
-- [ ] OD2-20 Erlik Han'ın üç formu
-- [ ] OD2-21 Kut ile bedenin birliği
-- [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
+- [x] OD2-20 Erlik Han'ın üç formu
+- [x] OD2-21 Kut ile bedenin birliği
+- [x] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-22:** Erlik'in canı 2700 (Yelbegen'in iki formunun toplamı 1950). Sayılar `data/enemies/erlik.tres` (`ErlikStats`) ve `PlayerStats` 'Birlik' grubunda. `test_erlik_savas` savaşı tuşlarla oynar: hatasız takla atan sürücü on denemenin dördünü, taklada onda bir geciken sürücü on sekizin üçünü kazandı; saldırgan oyunda 100-140 sn sürüyor.
+- **OD2-21:** Gamepad tuşu sol çubuğa basış (L3): boş kalan son tuş. Birlik saniyede 13 Tin harcar, kurmak için en az 20 Tin ister; birlikteyken vuruş Tin doldurmaz, dışarıda her vuruş (seken dahil) 7 Tin verir. Yutulunca ve dinlenince kapanır. Peri Yüzüğü engellemez: ruh çıkmıyor.
+- **OD2-20:** Erlik üç formlu, yeni çizimli (İnan s. 40: yeşil demir kılıç, kara yılan kamçı, çatal sakal). Form 1 kılıçla, hanın zinciri açıklık verir. Form 2'de hanın kutunu giyer; ruh sökünce 7 sn kılıca açılır. Form 3'te yalnızca birlikteyken yaralanır. Vuruş bir formdan öbürüne taşmaz. Kut geri dönünce can ve Tin dolar ki form 3 adil başlasın.
 - **OD2-19:** Vuruş 6 saniyede 26 can götüren zehir verir (üst üste binmez, süre yenilenir). HUD: can barı yeşile döner, yanında kalan saniye. Karşı eşya Arbağ takısı (afsun kesesi; İnan s. 145–148): zehir %75 az işler, yarıdan kısa sürer. Yeri Tamu'nun üst katı, ilk kurbağanın hemen önü. Kımız ve dinlenmek zehri siler. Kızgın demir kalktı (Temir Kan'ınki duruyor).
 - **OD2-18:** Kara Kuş baştan çizildi (tek tek tüylü kartal). Canı yarıya inince 3.6 saniyelik ara sahne: kanatlarını açar, tüylerine gök rengi ve şimşek yürür, büyür, fırtına kopar (gök kararır, gökte dev gölge, yağmur, şimşek; Düşük efektte şimşek ve yağmur yok). Yeni saldırılar: çift dalış, beşli tüy yelpazesi, alp'i sürükleyen kasırga (kalkan ardında dörtte biri), göğe çıkıp tüy yağmuru (yerde işaretlenir, aralar güvenli). Zaferle hava açılır.
 - **OD2-17:** Tüy oktan iki kat hızlı (430 px/sn), ıslıkla gelir, zemine saplanır. Kalkan tutar, parry edilmez. Takla yalnızca ilk 0.09 saniyesinde kurtarır (PlayerStats.tight_iframe). Kara Kuş (ilk formda iki, ikincide beş), Tuğrul (üç) ve Kuzgun (tek) atar. Kordoy atmaz: kendi saldırısı kokuşmuş bulut. Kuşlar boss savaşı sürerken arenaya karışmaz.

@@ -15,10 +15,11 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/yek/yek.tscn" id="yek"]
+[ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_shift.gd" id="shift"]
+[ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_shroud.gd" id="shroud"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(36, 88)
+size = Vector2(40, 106)
 
 [node name="ErlikHan" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -26,14 +27,13 @@ collision_mask = 33
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")
-servant = ExtResource("yek")
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
 script = ExtResource("shadow_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -44)
+position = Vector2(0, -53)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -46,10 +46,14 @@ telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-96, -152)
+offset = Vector2(-150, -200)
+
+[node name="Shroud" type="Node2D" parent="." groups=["spirit_sight"]]
+z_index = 2
+script = ExtResource("shroud")
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -44)
+position = Vector2(0, -53)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
@@ -94,6 +98,9 @@ script = ExtResource("hurt")
 [node name="Stunned" type="Node" parent="StateMachine"]
 script = ExtResource("stunned")
 
+
+[node name="PhaseShift" type="Node" parent="StateMachine"]
+script = ExtResource("shift")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("dead")
