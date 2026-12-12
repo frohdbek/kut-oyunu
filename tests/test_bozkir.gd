@@ -252,14 +252,16 @@ func _test_hidden_kurgan() -> void:
 	gate._on_interacted()
 	await _frames(2)
 	_check("dışarıdan E: kapı taşı söz söylüyor (OD-22)", not _game.has_flag(gate._flag()) and _level.hud.subtitle_label.text.contains("kapı taşı"))
+	_check("kırık zemin kaya düşmeden görünmüyor", not plug.cracks.visible)
 	seal.untie()
 	await _frames(100)
-	_check("ruh düğümü çözülünce kapak toprağa kayıyor", plug.is_open and plug.pivot.position.x > 40.0)
+	_check("ruh düğümü çözülünce kaya kuyudan düşüp zemini kırıyor", plug.has_landed and plug.cracks.visible
+			and plug.pivot.position.y > 150.0 and absf(plug.global_position.y + plug.depth - 480.0) < 1.0)
 	await _ride_over(plug)
 	_check("açık kuyunun üstünden atla geçiliyor", _player.horse != null and _player.global_position.x > plug.position.x + 40.0 and _player.global_position.y < 280.0)
 	_player.dismount()
 	_player.respawn(plug.position + Vector2(-60, -60))
-	_player.global_position.x = 3024.0
+	_player.global_position.x = plug.position.x
 	await _until(func() -> bool: return _player.global_position.y > 470.0 and _player.is_on_floor(), 240)
 	_check("kuyudan mezar odasına iniliyor", _player.global_position.y > 470.0)
 	_check("mezar odası yeraltı sayılıyor", _level._is_deep)
@@ -269,6 +271,9 @@ func _test_hidden_kurgan() -> void:
 	for name in ["TinRelic1", "YeleBagi", "KalkanliGolge1"]:
 		var thing: Node2D = _level.get_node(name)
 		_check("%s mezar odasında" % name, absf(thing.position.y - 480.0) < 4.0 and thing.position.x > 2800.0 and thing.position.x < 3320.0)
+	await _open(KURGAN)
+	plug = _level.get_node("Capstone")
+	_check("kayıttan açılınca kaya dipte, zemin kırık", plug.has_landed and plug.cracks.visible and plug.pivot.position.y > 150.0)
 	await _close()
 
 

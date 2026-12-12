@@ -2,15 +2,15 @@
 
 [ext_resource type="Script" path="res://scenes/objects/spirit/kapak_tasi.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/kapak_tasi_lit.tres" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kirik_zemin_lit.tres" id="cracks"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(32, 12)
+size = Vector2(48, 12)
 
 [node name="KapakTasi" type="StaticBody2D"]
 z_index = -1
 collision_mask = 0
 script = ExtResource("1")
-roll_distance = 42.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 6)
@@ -21,4 +21,11 @@ shape = SubResource("body")
 [node name="Sprite" type="Sprite2D" parent="Pivot"]
 texture = ExtResource("image")
 centered = false
-offset = Vector2(-22, -4)
+offset = Vector2(-32, -19)
+
+[node name="Cracks" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(0, 208)
+texture = ExtResource("cracks")
+centered = false
+offset = Vector2(-64, -18)

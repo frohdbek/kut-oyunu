@@ -105,6 +105,7 @@ var _props := {
 	devrik_kayin = "res://tools/environment/devrik_kayin.gd",
 	kurgan_kapi = "res://tools/environment/kurgan_kapi.gd",
 	kapak_tasi = "res://tools/environment/kapak_tasi.gd",
+	kirik_zemin = "res://tools/environment/kirik_zemin.gd",
 }
 
 

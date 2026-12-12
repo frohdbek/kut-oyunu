@@ -73,7 +73,7 @@ Yüzey düz zemini **y 20**. İki tepe: x 46–60 (tepe y 18, kesik kayın) ve x
 | KY-02 | Eski Tümsekler | x 41–99, y 20 | Tümsek x 60–68 (tepe y 18) + Balbal10 (65, 19), toygarlar (81) | 59 karoda tek tümsek |
 | KY-03 | Zafer Yazıtı ve Balbal Dizisi | x 100–125, y 20 | Yazıt (`Stele` + `LoreSpot` `yazi:han_yazit`, 100), Balbal1–9 (103–122), yankı (114) | |
 | KY-04 | Kurgan Ağacı | x 126–175, y 20 | **TreeKurgan** (150), kazık `kurgan_agac` (156) | x 126–149 ve x 157–175 boş |
-| KY-05 | Gizli Kurgan Tümseği | x 176–202, tepe y 17 | Tümsek x 178–200; yankı (181), mühür `kurgan_kapagi` (186, 14), kapak taşı `RockPlug` (189, 17); kuyu x 188–189 (y 17–25) | |
+| KY-05 | Gizli Kurgan Tümseği | x 176–202, tepe y 17 | Tümsek x 178–200; yankı (181), mühür `kurgan_kapagi` (185, 14), kapak taşı `KapakTasi` (188, 17); kuyu x 187–189 (y 17–25) | |
 | KY-06 | Mezar Odası | x 176–214, y 26–29 (zemin 30) | **ata tılsımı** `kurgan_yazisi` (178), kemik yığını ×2, yankı (190), **Kalkanlı Gölge ×1** (196), **Yele Bağı** (205) | |
 | KY-07 | Dromos | x 211–226, y 20–25, basamaklı (x 219–222 y 24, x 223–226 y 22) | `KurganGate` "kurgan_yazisi_kapi" (216, 26), **yalnızca soldan (içeriden)** açılır (`opens_from = -1`) | Yüzeye çıkış |
 | KY-08 | Issız Oba | x 227–260, y 20 | Kerege (232), yankı (236), yanmış çadır (241) | |
