@@ -94,6 +94,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 - **Oyunda:** Uzun saçlı, gölgeden dişi ruh. Mezar odasında, ışınlanır, karanlıkta gizlenir.
 - **Uyum:** Ana çizgide uyumlu: dişi, karanlık, insanı yıkan bir ruh.
 - **Not:** Saç kaynakta var ("dağınık saçlı"); gençlik ve gölge biçimi [YORUM]. "Kara Albastı" adı kaynakta var.
+- **Üç form (OD2-10):** Son formda hayalete dönmesi, kılıcın işlememesi ve kutu koparılınca ete kemiğe bürünmesi [YORUM]: al karısı ruhani bir varlıktır, göze görünmez olabilir. Saçını yere vurup saç kazığı çıkarması [UYDURMA]; "dağınık saçlı" tasvirinden.
 - **Öneri:**
   - Albastı'nın eşya açıklamasına ya da ağaç sözlerine "ciğer çalan", "Kara Albastı" ve "demirden korkar" ayrıntıları eklenebilir.
   - İleride demirci NPC'si Albastı'ya karşı bir şey verebilir [YORUM].

@@ -28,7 +28,6 @@ func _start_move(is_close: bool) -> void:
 	var move := &"Summon"
 	if not boss.can_summon():
 		# Pençe dışındaki hamleler üst üste gelmez.
-		move = boss.pick_move(boss.boss_stats().close_moves if is_close else boss.boss_stats().far_moves,
-				&"" if _last_move == &"Attack" else _last_move)
+		move = boss.pick_move(boss.moves(is_close), &"" if _last_move == &"Attack" else _last_move)
 	_last_move = move
 	machine.transition_to(move)

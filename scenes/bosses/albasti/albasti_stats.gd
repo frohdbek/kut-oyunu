@@ -23,8 +23,11 @@ extends EnemyStats
 @export var teleport_distance := 54.0 ## Hedefin arkasında belirme mesafesi
 @export var wall_margin := 24.0
 
-@export_group("Faz 2")
-@export_range(0.0, 1.0) var phase_two_ratio := 0.5
+@export_group("Form 2")
+@export_range(0.0, 1.0) var phase_two_ratio := 0.66
+@export var phase_two_close_moves: Dictionary[StringName, float] = {&"Attack": 2.5, &"Slam": 1.2, &"Teleport": 0.6, &"Lash": 1.2}
+@export var phase_two_far_moves: Dictionary[StringName, float] = {&"Chase": 0.4, &"Slam": 1.4, &"Teleport": 1.2, &"Lash": 1.8}
+@export var phase_two_slams := 2 ## Yere çakılma üst üste bu kadar yapılır
 @export var phase_two_combo: Array[AttackData] = []
 @export var phase_shift_time := 2.2
 @export var clone_scene: PackedScene
@@ -32,3 +35,26 @@ extends EnemyStats
 @export var clone_distance := 130.0
 @export var clone_cooldown := 14.0
 @export var summon_time := 0.8
+
+@export_group("Saç kamçısı")
+@export var lash_attack: AttackData ## Saçını yere vurur; `hair_scene` kazıkları hedefe doğru sırayla çıkar
+@export var hair_attack: AttackData
+@export var hair_scene: PackedScene
+@export var hair_count := 8
+@export var hair_spacing := 30.0
+@export var hair_delay := 0.07 ## Ardışık kazıkların arası, sn
+@export var slam_hair := 2 ## Form 2 ve 3'te çakılmanın iki yanından çıkan kazık
+
+@export_group("Form 3: hayalet")
+@export_range(0.0, 1.0) var phase_three_ratio := 0.33
+@export var phase_three_think_time := Vector2(0.5, 0.9)
+@export var phase_three_close_moves: Dictionary[StringName, float] = {&"Attack": 1.5, &"Dash": 2.0, &"Slam": 1.0, &"Lash": 0.8}
+@export var phase_three_far_moves: Dictionary[StringName, float] = {&"Chase": 0.5, &"Dash": 2.2, &"Slam": 0.8, &"Lash": 1.0, &"Teleport": 0.6}
+@export_range(0.0, 1.0) var phase_three_darkness := 0.45
+@export var dash_attack: AttackData ## Hayalet atılışı: arenayı boydan boya süzülür
+@export var dash_count := 2
+@export var solid_stun := 3.2 ## Kutu koparılınca diz çöktüğü süre, sn
+@export var solid_time := 9.0 ## Kutu koparılınca ete kemiğe büründüğü süre; bitince yine hayalet olur, sn
+@export var fade_time := 0.9 ## Yeniden hayalete dönüşü, sn
+@export var ghost_color := Color(0.62, 0.86, 1.25, 0.5) ## Hayaletin boyası; ruh çıkınca saydamlığı gider
+@export_multiline var ghost_hint := "Kılıç içinden geçiyor. Kutunu ruh koparırsa ete kemiğe bürünür."

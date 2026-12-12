@@ -1,5 +1,5 @@
 extends AlbastiState
-## Faz 2'ye geçiş: kaybolur, arenanın ortasında belirip ışıkları boğar.
+## Form geçişi: kaybolur, arenanın ortasında yeni formuyla belirir (Albasti.enter_form).
 
 var _elapsed := 0.0
 var _moved := false
@@ -27,8 +27,7 @@ func physics_update(delta: float) -> void:
 	if not _moved and _elapsed >= half:
 		_moved = true
 		boss.global_position = Vector2(boss.arena.center_x(), boss.floor_y())
-		boss.arena.set_darkness(true)
-		boss.arena.set_rage(true)
+		boss.enter_form()
 		AudioManager.play_at(&"albasti_scream", boss.global_position)
 		GameFeel.moment(5.0)
 	if _elapsed >= half * 2.0:

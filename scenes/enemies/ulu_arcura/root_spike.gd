@@ -6,6 +6,7 @@ extends Projectile
 @export var up_time := 0.45
 @export var height := 22.0
 @export var root_color := Color(0.33, 0.24, 0.15)
+@export var seeks_target := true ## Hedefin altından çıkar; kapalıysa konduğu yerden (Albastı'nın saçı)
 
 var _age := 0.0
 var _has_hit := false
@@ -14,7 +15,7 @@ var _has_hit := false
 func launch(new_attack: AttackData, _direction: Vector2) -> void:
 	attack = new_attack
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
-	if player != null:
+	if player != null and seeks_target:
 		global_position.x = player.global_position.x
 	var query := PhysicsRayQueryParameters2D.create(global_position + Vector2(0, -30), global_position + Vector2(0, 80), 1)
 	var found := get_world_2d().direct_space_state.intersect_ray(query)

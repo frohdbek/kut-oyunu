@@ -15,10 +15,10 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [x] OD2-07 Eşya düşme oranı
 
 ## B. Albastı
-- [ ] OD2-08 Büyük arena
-- [ ] OD2-09 Oba'nın hayaletleri vurabilsin
-- [ ] OD2-10 Üç form
-- [ ] OD2-11 Çıkışta basamak merdiveni
+- [x] OD2-08 Büyük arena
+- [x] OD2-09 Oba'nın hayaletleri vurabilsin
+- [x] OD2-10 Üç form
+- [x] OD2-11 Çıkışta basamak merdiveni
 
 ## C. Kara Orman
 - [ ] OD2-12 Ulu Arçura: kapan kalksın, boyu büyüsün
@@ -42,6 +42,10 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-11:** Yeni nesne: `StoneStair` (taş merdiven). Basamak basamak çizilir, çarpışması rampadır; alp zıplamadan yürüyerek çıkar. Kuyu kalktı, Kara Orman geçidi merdivenin tepesinde.
+- **OD2-10:** Formlar canın %66 ve %33’ünde değişiyor, toplam can 560 → 660. **Form 2:** üst üste iki çakılma (iki yanından saç kazığı), yeni **saç kamçısı** (yerden hedefe yürüyen kazıklar), üçlü pençe, klonlar. **Form 3:** hayalet; kılıç içinden geçer, ilk vuruşta nedeni yazar. Yeni **hayalet atılışı**. Ruh kutunu koparınca 3,2 sn diz çöker, 9 sn ete kemiğe bürünür, sonra yine hayalet olur. Büyü hayalete de işler (klon ve üzütle aynı kural). Sayılar `data/enemies/albasti.tres`.
+- **OD2-09:** "Haritadaki hayaletler" = **Üzüt** (klonların çizimini kullanıyor, kurgan tünelinde). Yalnızca değince Tin emiyordu; şimdi klonunki gibi bir pençesi var (12 hasar, parry edilir). Kara Kız bedene dokunmamayı sürdürüyor, o Bayterek’te ruha saldırır.
+- **OD2-08:** Arena 35 karodan 52 karoya, tavanı iki karo yukarı; beş mangal. Düz bırakıldı: basamak olsaydı çakılma ve saç kazıkları okunmazdı.
 - **OD2-07:** Zar ve kod doğruydu; oran yüksek kalmıştı çünkü OD-08 yalnızca silah ve zırhı indirmişti, sarf eşyaları sekiz düşman türünde hâlâ %10–12 idi. Şimdi sarf %2, zırh %1. Mini boss ödülleri olasılık değil, yere konmuş tek seferlik eşyadır; onlara dokunulmadı. Ölen düşmandan akan ışık tanesi eşya değil Kut’tur. Test her türü 50 kez öldürüp ortalamayı ölçer.
 - **OD2-06:** Kule bir karo alçaldı (yerden 48 px, zıplama 56 px). Okçu hâlâ yukarıda ama kılıçla yanına çıkılıyor.
 - **OD2-05:** Ağaç kaldırıldı, yerine bir şey konmadı: Ak Yazı’nın kök ağacı geçidin 50 karo ötesinde. Kazık zaten yoktu. Kayıtta son ağacı bu olan oyuncu Ak Yazı’nın kök ağacında uyanır (`GameManager.REMOVED_TREES`).

@@ -36,6 +36,7 @@ func _run() -> void:
 	await _test_teleport()
 	await _test_phase_two()
 	await _test_clone()
+	await _test_form_three()
 	await _test_player_death()
 	await _test_long_fight()
 	await _test_victory()
@@ -153,10 +154,10 @@ func _test_teleport() -> void:
 
 func _test_phase_two() -> void:
 	await _setup(30.0, "")
-	_boss.health.take_damage(_boss.health.max_health * 0.5 - 5.0)
+	_boss.health.take_damage(_boss.health.max_health * 0.34 - 5.0)
 	await _tap(KEY_J)
 	await _frames(20)
-	_check("yarı canda faz 2", _boss.phase == 2 and _state() == "PhaseShift")
+	_check("üçte bir can gidince form 2", _boss.phase == 2 and _state() == "PhaseShift")
 	_boss.set_physics_process(true)
 	await _until(func() -> bool: return get_node_count_in_group(&"boss_minions") > 0)
 	_check("klonlar çağrılıyor", get_node_count_in_group(&"boss_minions") == 2)
@@ -166,10 +167,10 @@ func _test_phase_two() -> void:
 	_freeze_boss()
 	_player.global_position.x = _arena.global_position.x + 190.0
 	_boss.visual.tint = Color.WHITE
-	_boss.global_position = _arena.global_position + Vector2(380.0, 0.0)
+	_boss.global_position = _arena.global_position + Vector2(335.0, 0.0)
 	await _frames(3)
 	var dark: float = _boss.visual.visibility
-	_boss.global_position = _arena.global_position + Vector2(470.0, 0.0)
+	_boss.global_position = _arena.global_position + Vector2(416.0, 0.0)
 	await _frames(3)
 	_check("karanlıkta görünmüyor, ateş başında görünüyor (%.2f / %.2f)" % [dark, _boss.visual.visibility],
 			dark < 0.1 and _boss.visual.visibility > 0.8)
@@ -202,6 +203,41 @@ func _test_clone() -> void:
 	_check("ruh kutunu koparınca klon dağılıyor", not is_instance_valid(clones[1]) or clones[1].is_dead())
 
 
+## OD2-10: form 3'te Albastı hayalettir; kılıç işlemez, ruh kutunu koparınca bir süre ete kemiğe bürünür.
+func _test_form_three() -> void:
+	await _setup(30.0, "")
+	_boss.is_intangible = false
+	_boss.health.current = _boss.health.max_health * 0.33 + 4.0
+	await _tap(KEY_J)
+	await _frames(20)
+	_check("son üçte birde form 3'e geçiyor", _boss.phase == 3 and _state() == "PhaseShift")
+	_boss.set_physics_process(true)
+	await _until(func() -> bool: return _state() == "Chase", 300)
+	_check("hayalete dönüşüyor, klonlar gidiyor", _boss.is_ghost and _boss._clones.is_empty())
+	await _frames(25)
+	_check("hayalet yarı saydam", _boss.visual.modulate.a < 0.6)
+	await _setup(30.0, "")
+	var before: float = _boss.health.current
+	await _tap(KEY_J)
+	await _frames(25)
+	_check("kılıç hayaletin içinden geçiyor, nedeni yazıyor", is_equal_approx(_boss.health.current, before)
+			and _level.hud.subtitle_label.text.contains("ruh"))
+	_check("ruh kutunu koparabiliyor", _boss.can_be_ripped())
+	_boss.rip_kut(2.8)
+	_boss.set_physics_process(true)
+	_check("kutu kopunca diz çöküyor, yeniden koparılamıyor", _state() == "Stunned" and not _boss.can_be_ripped())
+	_player.facing = 1
+	await _tap(KEY_J)
+	await _frames(25)
+	_check("ete kemiğe bürününce kılıç işliyor", _boss.health.current < before)
+	var solid := 0
+	while not _boss.is_ghost and solid < 1200:
+		await physics_frame
+		_player.health.reset()
+		solid += 1
+	_check("bir süre sonra yeniden hayalet oluyor (%.1f sn)" % (solid / 60.0), _boss.is_ghost and solid > 240 and solid < 900)
+
+
 func _test_player_death() -> void:
 	_boss.set_physics_process(true)
 	_boss.summon_clones()
@@ -225,8 +261,12 @@ func _test_long_fight() -> void:
 		await physics_frame
 		seen[_state()] = true
 		_player.health.reset()
-		if i == 2400:
-			_boss.health.take_damage(_boss.health.max_health * 0.5)
+		if i == 1800:
+			_boss.health.take_damage(_boss.health.max_health * 0.34)
+		if i == 4200:
+			_boss.health.take_damage(_boss.health.max_health * 0.33)
+		if i % 400 == 0 and _boss.can_be_ripped():
+			_boss.rip_kut(2.8)
 		if i % 90 == 0:
 			_key(direction_key, false)
 			direction_key = [KEY_A, KEY_D].pick_random()
@@ -235,14 +275,14 @@ func _test_long_fight() -> void:
 			_key(KEY_J, true)
 		if i % 70 == 3:
 			_key(KEY_J, false)
-		if _boss.health.current < 100.0:
+		if _boss.health.current < (_boss.health.max_health * 0.4 if i < 4200 else 100.0):
 			_boss.health.heal(150.0) # Test oyuncusu ölümsüz; boss da ölmesin.
 		var local: Vector2 = _boss.position
-		out_of_bounds = out_of_bounds or local.x < 0.0 or local.x > 560.0 or local.y > 2.0 or local.y < -224.0
+		out_of_bounds = out_of_bounds or local.x < 0.0 or local.x > 832.0 or local.y > 2.0 or local.y < -256.0
 	_key(direction_key, false)
 	_key(KEY_J, false)
 	var missing: Array[String] = []
-	for move: String in ["Chase", "Attack", "Slam", "Teleport", "PhaseShift", "Summon"]:
+	for move: String in ["Chase", "Attack", "Slam", "Teleport", "PhaseShift", "Summon", "Lash", "Dash", "Fade", "Stunned"]:
 		if not seen.has(move):
 			missing.append(move)
 	_check("uzun dövüşte tüm hamleler kullanılıyor %s" % [missing], missing.is_empty())

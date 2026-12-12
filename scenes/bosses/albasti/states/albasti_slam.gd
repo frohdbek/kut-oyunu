@@ -1,5 +1,6 @@
 extends AlbastiState
 ## Hedefin üstüne yükselir, asılı kalır ve yere çakılır. İnişten sonra uzun süre açıktır.
+## Form 2'de üst üste çakılır; form 2 ve 3'te iki yanından saç kazıkları çıkar.
 
 enum Step { CROUCH, RISE, HOVER, DROP, LANDED }
 
@@ -15,9 +16,11 @@ const AIR_POSES: Dictionary[Step, StringName] = {
 
 var _step := Step.CROUCH
 var _elapsed := 0.0
+var _slams_left := 0
 
 
 func enter() -> void:
+	_slams_left = boss.boss_stats().phase_two_slams if boss.phase == 2 else 1
 	_set_step(Step.CROUCH)
 	boss.hitbox.start(boss.boss_stats().slam_attack, boss.facing)
 
@@ -64,6 +67,12 @@ func physics_update(delta: float) -> void:
 			boss.velocity.x = 0.0
 			if _elapsed >= LANDING_HIT_TIME:
 				boss.hitbox.interrupt()
+				if _slams_left > 1:
+					_slams_left -= 1
+					boss.face_target()
+					boss.hitbox.start(stats.slam_attack, boss.facing)
+					_set_step(Step.CROUCH)
+					return
 			if boss.hitbox.phase == Hitbox.Phase.IDLE:
 				machine.transition_to(&"Chase")
 
@@ -81,3 +90,6 @@ func _play_landing() -> void:
 	boss.visual.squash(landing_squash)
 	for side: int in [-1, 1]:
 		GameFeel.spawn_particles(boss.arena, boss.global_position, side, boss.visual.slash_color)
+		if boss.phase > 1:
+			for i in boss.boss_stats().slam_hair:
+				boss.raise_hair(boss.global_position.x + side * (62.0 + i * boss.boss_stats().hair_spacing), i * boss.boss_stats().hair_delay)

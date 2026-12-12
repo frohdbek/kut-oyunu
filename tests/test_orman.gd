@@ -65,9 +65,16 @@ func _test_exit_door() -> void:
 
 
 func _test_travel() -> void:
-	# Arenanın ardındaki kuyudan tepedeki geçide çıkılır; geçidin başından yürünür
-	_player.respawn(Vector2(77.0 * TILE, GATEWAY))
+	var exit: Area2D = _level.get_node("ExitToForest")
+	_check("geçit merdivenin tepesinde", absf(exit.position.y - GATEWAY) < 1.0)
+	# OD2-11: arenadan taş merdivenle, hiç zıplamadan tepedeki geçide yürünür
+	_player.respawn(Vector2(85.0 * TILE, ARENA))
 	await _frames(5)
+	_key(KEY_D, true)
+	await _until(func() -> bool: return _player.position.x > 112.0 * TILE, 900)
+	_key(KEY_D, false)
+	_check("taş merdiven zıplamadan çıkılıyor (karo %d, y %.0f)" % [int(_player.position.x / TILE), _player.position.y],
+			_player.position.x > 112.0 * TILE and absf(_player.position.y - GATEWAY) < 4.0)
 	_player.health.take_damage(40.0)
 	_player.flask.set_charges(1)
 	var health: float = _player.health.current
@@ -279,11 +286,11 @@ func _test_return() -> void:
 	await _scene_ready()
 	_check("ormandan Oba'ya dönülüyor", _level.scene_file_path == OBA
 			and absf(_player.position.y - GATEWAY) < 8.0 and _player.position.x > 70.0 * TILE)
-	# Geçitten kuyuya, kuyudan arenaya inilir
-	_player.respawn(Vector2(74.0 * TILE, ARENA))
+	# Geçitten merdivenle arenaya inilir
+	_player.respawn(Vector2(112.0 * TILE, GATEWAY))
 	await _frames(5)
 	_key(KEY_A, true)
-	await _until(func() -> bool: return _player.position.x < 65.0 * TILE, 400)
+	await _until(func() -> bool: return _player.position.x < 65.0 * TILE, 900)
 	_key(KEY_A, false)
 	_check("yenilen Albastı'nın arenasından geçiliyor", _player.position.x < 65.0 * TILE
 			and not _level.get_node("AlbastiArena").is_fighting)

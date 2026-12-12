@@ -44,7 +44,7 @@ func _run() -> void:
 	var boss: Node = load(BOSS_SCENES + "albasti.tscn").instantiate()
 	var boss_attacks: Array[AttackData] = boss.stats.combo + boss.stats.phase_two_combo
 	boss_attacks.append(boss.stats.slam_attack)
-	_check_coverage("albasti", boss, boss_attacks, ["Attack", "Slam"])
+	_check_coverage("albasti", boss, boss_attacks, ["Attack", "Slam", "Lash", "Dash"])
 	boss.free()
 	var giant: Node = load("res://scenes/bosses/yelbegen/yelbegen.tscn").instantiate()
 	var giant_attacks: Array[AttackData] = giant.stats.combo.duplicate()

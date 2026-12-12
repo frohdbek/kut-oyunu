@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+is_spirit = true
+windup = 0.55
+active = 0.12
+recovery = 1.0
+damage = 24.0
+knockback = 170.0
+stamina_cost = 0.0
+block_stamina_cost = 45.0
+can_be_parried = false
+radial = true
+lunge_speed = 0.0
+size = Vector2(84, 40)
+offset = Vector2(0, -18)
+hit_stop_frames = 5
+shake = 5.0
+animation = "lash"
+slash_arc = false
+windup_sound = &"albasti_rise"
+hit_sound = &"hit_heavy"
+glint_offset = Vector2(18, -60)

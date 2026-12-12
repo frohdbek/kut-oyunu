@@ -17,6 +17,9 @@
 [ext_resource type="Script" path="res://scenes/bosses/albasti/states/albasti_teleport.gd" id="Teleport"]
 [ext_resource type="Script" path="res://scenes/bosses/albasti/states/albasti_summon.gd" id="Summon"]
 [ext_resource type="Script" path="res://scenes/bosses/albasti/states/albasti_phase_shift.gd" id="PhaseShift"]
+[ext_resource type="Script" path="res://scenes/bosses/albasti/states/albasti_lash.gd" id="Lash"]
+[ext_resource type="Script" path="res://scenes/bosses/albasti/states/albasti_dash.gd" id="Dash"]
+[ext_resource type="Script" path="res://scenes/bosses/albasti/states/albasti_fade.gd" id="Fade"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="Hurt"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="Stunned"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="Dead"]
@@ -24,7 +27,7 @@
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(30, 92)
 
-[node name="Albasti" type="CharacterBody2D" groups=["enemies", "hidden_in_dark"]]
+[node name="Albasti" type="CharacterBody2D" groups=["enemies", "hidden_in_dark", "spirit_sight"]]
 collision_layer = 4
 collision_mask = 33
 floor_snap_length = 4.0
@@ -136,6 +139,15 @@ script = ExtResource("Summon")
 
 [node name="PhaseShift" type="Node" parent="StateMachine"]
 script = ExtResource("PhaseShift")
+
+[node name="Lash" type="Node" parent="StateMachine"]
+script = ExtResource("Lash")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("Dash")
+
+[node name="Fade" type="Node" parent="StateMachine"]
+script = ExtResource("Fade")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("Hurt")

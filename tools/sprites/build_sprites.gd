@@ -72,6 +72,7 @@ var _props := {
 	shortcut_gate = "res://tools/environment/shortcut_gate.gd",
 	kut_pile = "res://tools/environment/kut_pile.gd",
 	fog_gate = "res://tools/environment/fog_gate.gd",
+	stair_step = "res://tools/environment/stair_step.gd",
 	stump = "res://tools/environment/stump.gd",
 	dark_pine = "res://tools/environment/dark_pine.gd",
 	glow_mushrooms = "res://tools/environment/glow_mushrooms.gd",

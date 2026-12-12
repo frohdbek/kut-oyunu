@@ -1,7 +1,7 @@
 class_name Uzut
 extends Enemy
 ## Üzüt: ölünün serseri ruhu. Yere basmaz, duvar tanımaz; bedene doğru süzülür, değince Tin emer ve alp'i
-## ağırlaştırır. Kılıç içinden geçer: yalnızca ruh kutunu koparırsa (Tin kazandırır) ya da büyü değerse dağılır.
+## ağırlaştırır; yakınındakine pençe de atar (`stats.combo`, gölge klonları gibi). Kılıç içinden geçer: yalnızca ruh kutunu koparırsa (Tin kazandırır) ya da büyü değerse dağılır.
 ## Bedendeyken belli belirsiz görünür, ruh çıkınca açıkça (spirit_sight).
 
 @export var drain_rate := 24.0 ## Değerken saniyede emilen Tin
@@ -25,6 +25,10 @@ func _physics_process(delta: float) -> void:
 		state_machine.physics_update(delta)
 		return
 	_time += delta
+	_cooldown_left -= delta
+	if hitbox.phase != Hitbox.Phase.IDLE:
+		_claw(delta)
+		return
 	var goal := _spawn_position
 	if target != null and not target.is_dead():
 		var distance := target.global_position.distance_to(global_position)
@@ -40,6 +44,9 @@ func _physics_process(delta: float) -> void:
 			if distance <= touch_range:
 				target.tin.drain(drain_rate * delta)
 				target.slow(slow_time)
+			if _can_claw():
+				facing = 1 if target.global_position.x >= global_position.x else -1
+				hitbox.start(stats.combo[0], facing)
 	var away := goal - global_position
 	velocity = away.limit_length(stats.move_speed) if away.length() > 2.0 else Vector2.ZERO
 	global_position += velocity * delta
@@ -52,7 +59,33 @@ func _physics_process(delta: float) -> void:
 
 func reset() -> void:
 	super()
+	hitbox.cancel()
 	_noticed = false
+
+
+func _can_claw() -> bool:
+	if stats.combo.is_empty() or _cooldown_left > 0.0:
+		return false
+	var offset := target.global_position - global_position
+	return absf(offset.x) <= stats.attack_range and absf(offset.y) <= 24.0
+
+
+## Pençe: durup kolunu kaldırır, vurur; parry ve kalkan işler.
+func _claw(delta: float) -> void:
+	hitbox.advance(delta)
+	velocity = Vector2(facing * hitbox.attack.lunge_speed, 0) if hitbox.phase == Hitbox.Phase.ACTIVE else Vector2.ZERO
+	global_position += velocity * delta
+	visual.set_facing(facing)
+	visual.show_attack(hitbox)
+	if hitbox.phase == Hitbox.Phase.IDLE:
+		start_attack_cooldown()
+
+
+## Savuşturulan pençe kesilir; üzüt bir süre vurmaz.
+func _on_hit_resolved(result: Hurtbox.Result) -> void:
+	if result == Hurtbox.Result.PARRIED:
+		hitbox.cancel()
+		_cooldown_left = stats.attack_cooldown * 2.0
 
 
 func can_be_ripped() -> bool:

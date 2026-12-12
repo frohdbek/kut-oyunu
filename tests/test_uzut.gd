@@ -45,6 +45,10 @@ func _run() -> void:
 	hit.direction = 1
 	_check("kılıç içinden geçiyor", uzut.hurtbox.receive(hit) == 0 and not uzut.is_dead())
 	# Ruh görünce açık
+	_player.restore()
+	var health: float = _player.health.current
+	await _until(func() -> bool: return _player.health.current < health, 300)
+	_check("üzüt pençesiyle bedeni yaralıyor (OD2-09)", _player.health.current < health)
 	get_nodes_in_group(&"spirit_sight").map(func(n: Node) -> void: n.show_spirit(true) if n.has_method(&"show_spirit") and n == uzut else null)
 	await _frames(30)
 	_check("ruh çıkınca açıkça görünüyor", uzut.visual.modulate.a > 0.9)

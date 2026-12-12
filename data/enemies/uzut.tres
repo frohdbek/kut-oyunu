@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
 [ext_resource type="Resource" path="res://data/items/ardic.tres" id="ardic"]
 
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/uzut_claw.tres" id="claw"]
+
 [resource]
 script = ExtResource("1")
 is_spirit = true
@@ -13,6 +16,9 @@ poise = 1.0
 drops = Dictionary[Resource, float]({
 ExtResource("ardic"): 0.02
 })
+combo = Array[ExtResource("attack")]([ExtResource("claw")])
+attack_range = 40.0
+attack_cooldown = 1.4
 move_speed = 30.0
 detection_range = 130.0
 lose_range = 260.0

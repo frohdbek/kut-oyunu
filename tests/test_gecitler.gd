@@ -27,11 +27,11 @@ func _run() -> void:
 	_tiles = oba.get_node("Tiles")
 	var exit: Node2D = oba.get_node("ExitToForest")
 	var gateway := _tiles.local_to_map(exit.position + exit.arrival_offset + Vector2(0, -4))
-	var arena := Vector2i(70, 54)
+	var arena := Vector2i(80, 54)
 	_check("arenadan geçide basamaklarla çıkılıyor", _reachable(arena).has(gateway))
 	_check("geçitten arenaya iniliyor", _reachable(gateway).has(arena))
 	var door: Node2D = oba.get_node("AlbastiArena/ExitDoor")
-	_check("mühürlü kapı kuyunun ağzında", door.global_position.x < 75.0 * 16.0 and door.global_position.x > 72.0 * 16.0)
+	_check("mühürlü kapı merdivenin ağzında", door.global_position.x < 90.0 * 16.0 and door.global_position.x > 87.0 * 16.0)
 	_check("geçit tünelden ayrı (üstünde iki sıra kaya)", _solid(gateway + Vector2i(0, -3)) and _solid(gateway + Vector2i(0, -4)))
 	oba.free()
 	# OD-02: Ak Yazı'nın kök kapısı doğu kayasındaki ağza dayanır; çıkış kayanın içindeki geçitte

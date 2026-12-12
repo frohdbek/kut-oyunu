@@ -274,6 +274,17 @@ func animations() -> Dictionary:
 	var spent := pose({lean = 48.0, head = 18.0, hip = Vector2(-8, -27), hand = Vector2(8, 27), claws = 120.0,
 			far_hand = Vector2(22, 23), far_claws = 105.0, hair_flow = Vector2(-0.35, 0.75), hem = Vector2(-5, -1), flare = 1.35})
 
+	# Saç kamçısı: başını geriye atar, saçını öne savurup yere vurur
+	var reared := pose({scream = true, lean = -26.0, head = -22.0, hip = Vector2(-4, -46), hand = Vector2(-14, 18), claws = 200.0,
+			far_hand = Vector2(18, 16), far_claws = 100.0, spread = 0.42, hair_flow = Vector2(-0.3, 0.3), hem = Vector2(8, -1), flare = 1.1})
+	var whip := pose({scream = true, lean = 54.0, head = 26.0, hip = Vector2(-2, -34), hand = Vector2(14, 24), claws = 150.0,
+			far_hand = Vector2(24, 18), far_claws = 130.0, spread = 0.4, hair_flow = Vector2(0.34, 0.45), hem = Vector2(-14, -1), flare = 1.35})
+	# Hayalet atılışı: yere koşut süzülür, saçı ve eteği ardında uzar
+	var coiled := pose({lean = -14.0, head = 8.0, hip = Vector2(-9, -42), hand = Vector2(-22, 2), claws = 250.0, far_hand = Vector2(-6, 10), far_claws = 220.0,
+			spread = 0.35, hair_flow = Vector2(-0.3, 0.85), hem = Vector2(4, -1), flare = 0.9})
+	var soaring := pose({scream = true, lean = 66.0, head = -34.0, hip = Vector2(-4, -44), hand = Vector2(30, 2), claws = 92.0, far_hand = Vector2(32, -6), far_claws = 84.0,
+			spread = 0.4, hair_flow = Vector2(-0.7, 0.1), hem = Vector2(-36, -14), flare = 0.8})
+
 	# Büyü, yara ve ölüm
 	var curled := pose({lean = 40.0, head = 24.0, hip = Vector2(-5, -38), hand = Vector2(16, -2), claws = 30.0, far_hand = Vector2(17, -6), far_claws = -10.0,
 			hair_flow = Vector2(-0.1, 1.0), hem = Vector2(-2, -1)})
@@ -301,6 +312,13 @@ func animations() -> Dictionary:
 		slam_active = _once([pose({shock = 1.0}, impact)]),
 		slam_recovery = _once([pose({shock = 1.5}, blend(impact, spent, 0.3)), pose({shock = 2.1}, blend(impact, spent, 0.7))]
 				+ _tween([spent, pose({hip = spent.hip + Vector2(0, 1)}, spent)], 2) + _tween([spent, stalk], 4)),
+		lash_windup = _once(_tween([stalk, reared], 5) + [pose({hip = reared.hip + Vector2(-1, -1)}, reared)]),
+		lash_active = _once([pose({shock = 0.8}, whip)]),
+		lash_recovery = _once(_tween([whip, pose({hip = whip.hip + Vector2(0, 1)}, whip)], 3) + _tween([whip, stalk], 4)),
+		dash_windup = _once(_tween([stalk, coiled], 5) + [pose({hip = coiled.hip + Vector2(-1, 0)}, coiled)]),
+		dash_active = _once(waving(soaring, 4, 1.0)),
+		dash_recovery = _once(_tween([soaring, spent], 3) + _tween([spent, pose({hip = spent.hip + Vector2(0, 1)}, spent)], 3) + _tween([spent, stalk], 3)),
+		Fade = _once(_tween([stalk, curled], 4) + _tween([curled, stalk], 4), 8.5),
 		Slam_rise = {fps = 10.0, loop = true, frames = waving(rising, 4, 0.0)},
 		Slam_hover = {fps = 12.0, loop = true, frames = waving(hovering, 6, 1.0)},
 		Slam_drop = {fps = 14.0, loop = true, frames = waving(diving, 4, 0.0)},

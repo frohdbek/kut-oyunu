@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/ulu_arcura/root_spike.tscn" id="1"]
+
+[node name="HairSpike" instance=ExtResource("1")]
+z_index = 9
+warn_time = 0.6
+up_time = 0.35
+height = 30.0
+root_color = Color(0.3, 0.09, 0.17, 1)
+seeks_target = false
