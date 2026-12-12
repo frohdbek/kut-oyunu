@@ -14,6 +14,7 @@ signal arrows_changed(count: int)
 signal horse_call_refused(reason: String) ## At çağrılamadı: neden altyazıda
 signal blinded(duration: float) ## Kuzgun gözünü oydu: ekran kenarı kararır
 
+const TELEPORT_STEP := 48.0 ## Bir karede bundan uzağa giden alp ışınlanmıştır, px
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
 	&"Roll": &"roll",
@@ -47,6 +48,9 @@ var step_sound := &"step_earth" ## Bölüm, zemine göre değiştirir
 
 ## Son basılan zemin. Ölünce Kut buraya düşer ki boşlukta kalmasın.
 var last_ground_position := Vector2.ZERO
+var fall_scale := 1.0 ## Bölümün verdiği düşüş payı (`Level.fall_scale`)
+var _peak_y := 0.0 ## Havadaki en yüksek nokta; iniş buradan ölçülür
+var _tracked_at := Vector2.ZERO
 
 ## Eylem adı → erken basılan tuşun geçerli kalacağı süre.
 var _buffers: Dictionary[StringName, float] = {}
@@ -139,10 +143,41 @@ func _physics_process(delta: float) -> void:
 	_try_switch_spell()
 	_try_call_horse()
 	move_and_slide()
+	_track_fall()
 	visual.set_facing(facing)
 	visual.set_motion(velocity.x * facing)
 	visual.set_status(is_invulnerable, charge)
 	visual.show_attack(hitbox)
+
+
+## Yüksekten inişi ölçer. Işınlanma (diriliş, geçit) düşüş sayılmaz.
+func _track_fall() -> void:
+	if swallowed_by != null or global_position.distance_to(_tracked_at) > TELEPORT_STEP:
+		_peak_y = global_position.y
+	_tracked_at = global_position
+	_peak_y = minf(_peak_y, global_position.y)
+	if not is_on_floor():
+		return
+	var height := (global_position.y - _peak_y) * fall_scale * (stats.ride_fall_scale if horse != null else 1.0)
+	_peak_y = global_position.y
+	var ratio := stats.fall_damage(height)
+	if ratio > 0.0 and not is_dead():
+		_land_hard(ratio)
+
+
+## Sert iniş: zırh, takla ve dokunulmazlık korumaz. Atlıysa alp attan da düşer.
+func _land_hard(ratio: float) -> void:
+	if horse != null:
+		AudioManager.play_at(&"horse_neigh", global_position)
+		dismount()
+	health.take_damage(health.max_health * ratio)
+	velocity = Vector2.ZERO
+	stagger_duration = stats.fall_stagger
+	AudioManager.play_at(&"body_fall", global_position)
+	AudioManager.play_at(&"hurt", global_position)
+	GameFeel.shake(2.0 + 4.0 * ratio)
+	GameFeel.spawn_dust(get_parent(), global_position, 1.0 + ratio)
+	state_machine.transition_to(&"Dead" if is_dead() else &"Hurt")
 
 
 func is_dead() -> bool:

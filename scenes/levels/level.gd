@@ -13,6 +13,7 @@ const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığ
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
+@export var fall_scale := 1.0 ## Düşüşün sayılan payı; Bayterek'in gövdesinde hava düşeni tutar
 
 @export_group("Ses")
 @export var ambience: AudioStream
@@ -61,6 +62,7 @@ func _ready() -> void:
 	player.camera.limit_top = _bounds.position.y
 	player.camera.limit_right = _bounds.end.x
 	player.camera.limit_bottom = _bounds.end.y
+	player.fall_scale = fall_scale
 	_make_moon()
 	if kut_light:
 		player.add_child(KUT_LIGHT.instantiate())

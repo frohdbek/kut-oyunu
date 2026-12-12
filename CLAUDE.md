@@ -63,6 +63,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - Yürüme, koşma, zıplama
 - **Takla / kaçınma (dodge roll):** Kısa süreli dokunulmazlık (i-frame, ~0.25 sn)
 - Merdiven / sarmaşık tırmanma
+- **Düşme hasarı** (`Player._track_fall`, `PlayerStats` "Düşme" grubu): 14 karoya kadar yaralamaz, 30 karoda öldürür; atta düşüşün %60'ı sayılır ve yaralayan iniş attan düşürür. `Level.fall_scale` bölümün payıdır (Bayterek 0.5). Haritayı değiştirince `tools/environment/fall_audit.gd` ile yüksek inişlere bak; `tests/test_dusme.gd` denetler
 - Kenara tutunma (ileride)
 
 ### Dövüş

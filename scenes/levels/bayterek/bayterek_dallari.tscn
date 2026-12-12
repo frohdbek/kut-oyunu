@@ -26,6 +26,7 @@
 
 [node name="BayterekDallari" type="Node2D" unique_id=514473676]
 script = ExtResource("1_874ew")
+fall_scale = 0.5
 display_name = "BAYTEREK'İN DALLARI"
 ambience = ExtResource("2_nhvc8")
 deep_ambience = ExtResource("3_c73ae")

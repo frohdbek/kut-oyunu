@@ -45,6 +45,12 @@ extends Resource
 ## Hafif, orta, ağır zırhta takla stamina bedelinin çarpanı
 @export var weight_roll_cost: Array[float] = [1.0, 1.15, 1.4]
 
+@export_group("Düşme")
+@export var fall_safe_height := 224.0 ## Havadaki en yüksek noktadan buraya kadar düşüş yaralamaz, px (14 karo; zıplama 3,5 karo)
+@export var fall_deadly_height := 480.0 ## Buradan düşen ölür, px
+@export_range(0.0, 1.0) var fall_damage_min := 0.12 ## Güvenli sınırın hemen üstünde giden can, en yüksek canın oranı
+@export var fall_stagger := 0.45 ## Sert inişte sendeleme, sn
+@export_range(0.0, 1.0) var ride_fall_scale := 0.6 ## Atlıyken düşüşün sayılan payı: at inişi yumuşatır
 @export_group("At")
 @export var ride_speed := 240.0 ## Dörtnal hızı; stamina harcamaz
 @export var ride_acceleration := 260.0 ## At yavaş hızlanır
@@ -89,6 +95,13 @@ extends Resource
 @export_group("Kımız")
 @export var heal_duration := 1.1 ## İçme animasyonunun tamamı, sn
 @export var heal_moment := 0.7 ## Şifanın geldiği an, sn
+
+
+## Düşüşün götürdüğü can, en yüksek canın oranı. Güvenli sınırın altında 0, ölümcül sınırda 1.
+func fall_damage(height: float) -> float:
+	if height <= fall_safe_height:
+		return 0.0
+	return lerpf(fall_damage_min, 1.0, minf((height - fall_safe_height) / (fall_deadly_height - fall_safe_height), 1.0))
 
 
 func jump_velocity() -> float:
