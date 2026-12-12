@@ -21,6 +21,8 @@ const PAIRS := [
 	[YER_UCU, "ExitToTamu", TAMU, "ExitToYerUcu"],
 ]
 
+const Pilot := preload("res://tests/pilot.gd")
+
 var _failures := 0
 var _save: Node
 var _game: Node
@@ -265,12 +267,14 @@ func _test_hidden_kurgan() -> void:
 	await _until(func() -> bool: return _player.global_position.y > 470.0 and _player.is_on_floor(), 240)
 	_check("kuyudan mezar odasına iniliyor", _player.global_position.y > 470.0)
 	_check("mezar odası yeraltı sayılıyor", _level._is_deep)
-	_player.respawn(gate.position + Vector2(-30, 0))
-	await _frames(10)
-	_check("dromos içeriden açılıyor", gate._is_on_opening_side())
 	for name in ["TinRelic1", "YeleBagi", "KalkanliGolge1"]:
 		var thing: Node2D = _level.get_node(name)
 		_check("%s mezar odasında" % name, absf(thing.position.y - 480.0) < 4.0 and thing.position.x > 2800.0 and thing.position.x < 3320.0)
+	_level.get_node("KalkanliGolge1").process_mode = Node.PROCESS_MODE_DISABLED # Yalnızca yol denetleniyor
+	var pilot: RefCounted = Pilot.new(self, _player)
+	var is_out: bool = await pilot.walk(1, func() -> bool: return _player.is_on_floor() and _player.global_position.y < 324.0)
+	_check("mezar odasına düşen alp dromostan yüzeye yürüyor (OD2-02)", is_out and gate.is_open and _player.global_position.x > gate.position.x)
+	await _close()
 	await _open(KURGAN)
 	plug = _level.get_node("Capstone")
 	_check("kayıttan açılınca kaya dipte, zemin kırık", plug.has_landed and plug.cracks.visible and plug.pivot.position.y > 150.0)

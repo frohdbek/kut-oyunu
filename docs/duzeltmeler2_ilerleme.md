@@ -4,7 +4,7 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 
 ## A. Hatalar
 - [x] OD2-01 Bezirgan bedava satıyor; demirciyi de denetle
-- [ ] OD2-02 Kurgan Yazısı'nın mezar odasından yüzeye dönüş
+- [x] OD2-02 Kurgan Yazısı'nın mezar odasından yüzeye dönüş
 - [ ] OD2-03 Duvardan geçme: bütün geçitlerin denetimi, kalıcı test
   - [ ] OD2-03a Tepegöz'ün Mağarası çıkışı: gök renkli sis kapı
   - [ ] OD2-03b Bayterek'in Dalları girişinin üstündeki duvar
@@ -42,6 +42,7 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-02:** Dromosun basamakları 2 karoydu ama tavan 4 karo yükseklikteydi: zıplayan alp'in başı tavana çarpıyor, basamağa yetişemiyordu. Tavan her basamağın önünde yükseltildi (en az 5 karo açıklık). Kapı zaten çalışıyordu. Önceki test alp'i kapının yanına ışınladığı için bunu görmemişti; yeni `tests/pilot.gd` alp'i tuşlarla yürütür, mezar odasından yüzeye çıkışı böyle denetler.
 - **OD2-01:** Kod doğruydu, hata yalnızca **paketlenmiş oyundaydı**: Godot dışa aktarırken metin sahneleri ikiliye çeviriyor, alt sahnede verilen `Packed…Array` değerleri (Bezirgan'ın fiyatları ve sözleri, Tarkan'ın sözleri, Siyah Tilki'nin durakları) bölümdeki kopyada boşalıyordu; fiyat 0 sayılıyordu. Çevirme kapatıldı (`editor/export/convert_text_resources_to_binary = false`). `tools/export_check.gd` paketi projeyle karşılaştırır; paketleme adımına girdi. Ayrıca fiyatı olmayan mal artık satılmaz, Kut yetmeyen satır soluktur, alışverişin bedeli yazılır. Demirci denetlendi: Kut ve polad alıyor, testi var; yalnızca sözleri pakette boştu.
 
 ## Kullanıcıya sorular
