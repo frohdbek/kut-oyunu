@@ -1,0 +1,7 @@
+# OD2-03: iki uçtaki mağara ağzı haritanın kenarına kadar açık
+fill 0 19 3 23 _
+fill 0 19 3 23 w
+fill 239 19 239 23 _
+fill 239 19 239 23 w
+set ExitToOba mouth_length=80.0 mouth_height=80.0
+set ExitToMagara mouth_length=48.0 mouth_height=80.0

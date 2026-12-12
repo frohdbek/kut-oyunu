@@ -1,0 +1,8 @@
+# OD2-03: kökün altındaki oyuk kenara kadar açık; Tamu ağzının içi kaya duvarı (gök görünmesin)
+fill 0 14 5 19 _
+fill 0 14 5 19 w
+fill 250 16 259 19 w
+set ExitToBayterek mouth_length=112.0 mouth_height=96.0
+set ExitToTamu mouth_length=48.0 mouth_height=64.0 mouth_color=Color(0.16,0.02,0.02,1)
+move ExitToBayterek 60 320
+set ExitToBayterek mouth_length=64.0 mouth_height=96.0 mouth_fade=40.0 arrival_offset=Vector2(96,0)

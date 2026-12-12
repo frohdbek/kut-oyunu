@@ -138,7 +138,7 @@ regions = Array[Dictionary]([{
 &"name": "Bayterek'in Dalları",
 &"offset": Vector2(740, 4),
 &"posts": {},
-&"rect": Rect2i(0, 0, 100, 130),
+&"rect": Rect2i(0, 16, 100, 114),
 &"tree_names": {
 "bayterek_besinci": "Göğün beşinci katı",
 "bayterek_kok": "Bayterek'in kökü"
@@ -151,7 +151,7 @@ regions = Array[Dictionary]([{
 &"boss": {},
 &"color": Color(0.654902, 0.63529414, 0.69803923, 1),
 &"exits": {
-"kus_yerucu": Vector2(7, 20),
+"kus_yerucu": Vector2(4, 20),
 "yer_tamu": Vector2(258.5, 20)
 },
 &"id": "yer_ucu",

@@ -10,6 +10,7 @@ const MIST_RISE := 5.0 ## Sis zeminden kaç karo yükselir
 @export var surface: AtmosphereData
 @export var deep: AtmosphereData ## Boşsa yeraltı yüzey gibidir
 @export var moon_color := Color(0.62, 0.72, 1.0) ## Bölüm kendi ayınınkini yazar
+@export var shade_reach := 0.0 ## Örtünün gölgesi kaç karo aşağıda dağılır; 0 ise dibe kadar iner (mağara). Dikey bölümde dalların gölgesi duvar gibi görünmesin
 @export var deep_rim_color := Color(0.72, 0.7, 0.76)
 
 var depth := 0.0: ## 0 yüzey, 1 yeraltı
@@ -114,7 +115,10 @@ func _map_air(ground: TileMapLayer, area: Rect2i) -> Image:
 			image.set_pixel(x, y, Color(shown, 0.0, 0.0))
 		var sky := 1.0
 		for y in area.size.y:
-			sky = maxf(sky - (0.5 if solid[y] else 0.0), 0.0)
+			if solid[y]:
+				sky = maxf(sky - 0.5, 0.0)
+			elif shade_reach > 0.0:
+				sky = minf(sky + 1.0 / shade_reach, 1.0)
 			image.set_pixel(x, y, Color(image.get_pixel(x, y).r, sky, 0.0))
 	return image
 

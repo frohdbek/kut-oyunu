@@ -7,6 +7,16 @@ const LEVELS: Dictionary[String, String] = {
 	"Oba": "res://scenes/levels/oba/yagmalanmis_oba.tscn",
 	"Kara Orman": "res://scenes/levels/orman/kara_orman.tscn",
 }
+const ALL_LEVELS := [
+	"res://scenes/levels/oba/yagmalanmis_oba.tscn",
+	"res://scenes/levels/yazi/kurgan_yazisi.tscn",
+	"res://scenes/levels/orman/kara_orman.tscn",
+	"res://scenes/levels/magara/tepegoz_magarasi.tscn",
+	"res://scenes/levels/yazi/ak_yazi.tscn",
+	"res://scenes/levels/bayterek/bayterek_dallari.tscn",
+	"res://scenes/levels/yer_ucu/yer_ucu.tscn",
+	"res://scenes/levels/tamu/tamu.tscn",
+]
 const SOLID: Array[StringName] = [&"earth", &"stone"]
 
 var _failures := 0
@@ -39,6 +49,7 @@ func _run() -> void:
 			await _test_fire()
 		_level.queue_free()
 		await _frames(3)
+	await _test_passages()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
@@ -138,6 +149,56 @@ func _test_fire() -> void:
 	var lights: Array = _level.get_node("Campfire2/Glow")._lights.keys()
 	_check("ateşin gölgesi yalnızca arkadaki yüzeylerde", lights.size() == 2 and lights.all(
 			func(light: PointLight2D) -> bool: return not light.shadow_enabled or light.range_z_max < 0))
+
+
+## Bütün bölge geçitleri ve kapılar (OD2-03): yol görünür biçimde açık olmalı, alp karonun içinden geçmemeli.
+## Çıkıştan sonra yol ya haritanın kenarına kadar sürer ya da boyalı ağızla (karanlık, ışık) biter;
+## üstü kayayla örtülü yolun ardında gök değil duvar görünür. Kapılar dolu karonun içinde durmaz.
+func _test_passages() -> void:
+	var pairs: Dictionary[String, int] = {}
+	for path: String in ALL_LEVELS:
+		_level = load(path).instantiate()
+		root.add_child(_level)
+		await _frames(2)
+		var place: String = path.get_file().get_basename()
+		var used: Rect2i = _level.tiles.get_used_rect()
+		for exit: Node2D in get_nodes_in_group(&"level_exits"):
+			pairs[exit.exit_id] = pairs.get(exit.exit_id, 0) + 1
+			var feet: Vector2i = _level.tiles.local_to_map(exit.global_position + Vector2(0, -2))
+			var way := int(exit.heading())
+			var back := floori(absf(exit.arrival_offset.x) / 16.0)
+			var blocked: Array[Vector2i] = []
+			var sky: Array[Vector2i] = []
+			var ahead := 0
+			for step in range(-back, 40):
+				var x := feet.x + step * way
+				if x < used.position.x or x >= used.end.x:
+					ahead = 99 # Yol haritanın kenarından çıkıyor
+					break
+				var column := range(3).map(func(up: int) -> Vector2i: return Vector2i(x, feet.y - up))
+				if column.any(_is_solid):
+					if step <= 0:
+						blocked.append(column[0])
+					break
+				ahead = step
+				if _has_roof(Vector2i(x, feet.y)) and column.any(func(cell: Vector2i) -> bool: return _level.get_node("BackTiles").get_cell_source_id(cell) == -1):
+					sky.append(column[0])
+			_check("%s %s: yol açık %s" % [place, exit.name, blocked], blocked.is_empty())
+			_check("%s %s: kayanın altındaki yolun ardı duvar %s" % [place, exit.name, sky], sky.is_empty())
+			var painted := roundi(exit.mouth_length / 16.0)
+			_check("%s %s: yol duvarda bitmiyor (%d karo açık, %d boyalı)" % [place, exit.name, ahead, painted], ahead == 99 or (painted > 0 and painted >= ahead))
+			_check("%s %s: üstünden atlanamıyor" % [place, exit.name], exit.get_node("CollisionShape2D").shape.size.y >= 64.0)
+		for gate: Node2D in _level.find_children("*", "StaticBody2D", true, false):
+			if gate.get_script() == load("res://scenes/objects/shortcut_gate.gd") or gate.name in [&"ExitDoor", &"Door"]:
+				var cell: Vector2i = _level.tiles.local_to_map(gate.get_node("CollisionShape2D").global_position)
+				_check("%s %s: kapı açıklıkta duruyor %s" % [place, gate.name, cell], not _is_solid(cell) and not _is_solid(cell + Vector2i.UP))
+		_level.queue_free()
+		await _frames(2)
+	_check("her geçidin karşılığı var %s" % [pairs], pairs.values().all(func(count: int) -> bool: return count == 2))
+
+
+func _has_roof(cell: Vector2i) -> bool:
+	return range(3, 9).any(func(up: int) -> bool: return _is_solid(cell - Vector2i(0, up)))
 
 
 func _is_solid(cell: Vector2i) -> bool:

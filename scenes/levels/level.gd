@@ -65,6 +65,7 @@ func _ready() -> void:
 	player.camera.limit_right = _bounds.end.x
 	player.camera.limit_bottom = _bounds.end.y
 	player.fall_scale = fall_scale
+	_make_edges()
 	_make_moon()
 	if kut_light:
 		player.add_child(KUT_LIGHT.instantiate())
@@ -102,6 +103,21 @@ func _ready() -> void:
 	if not display_name.is_empty():
 		hud.show_title(display_name)
 		AudioManager.play(&"title")
+
+
+## Haritanın iki yanı görünmez duvardır: kenarı açık bölümde kimse dışarı çıkıp düşmez.
+func _make_edges() -> void:
+	var body := StaticBody2D.new()
+	body.name = "Edges"
+	body.collision_mask = 0
+	for side: int in [-1, 1]:
+		var shape := CollisionShape2D.new()
+		var plane := WorldBoundaryShape2D.new()
+		plane.normal = Vector2(-side, 0)
+		shape.shape = plane
+		shape.position.x = float(_bounds.position.x if side < 0 else _bounds.end.x)
+		body.add_child(shape)
+	add_child(body)
 
 
 func _physics_process(_delta: float) -> void:

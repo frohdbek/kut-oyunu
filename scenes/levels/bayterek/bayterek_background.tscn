@@ -88,5 +88,6 @@ texture = ExtResource("deep_front")
 centered = false
 
 [node name="Atmosphere" parent="." instance=ExtResource("atmosphere")]
+shade_reach = 16.0
 surface = ExtResource("surface")
 deep = ExtResource("deep")

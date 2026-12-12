@@ -10,11 +10,44 @@ extends Area2D
 @export var arrival_offset := Vector2(40, 0) ## Buradan çıkan oyuncunun yeri; alanın dışında olmalı
 @export var preload_reach := 960.0 ## Alp bu kadar yaklaşınca hedef bölüm yüklenmeye başlar, px
 
+@export_group("Ağız")
+@export var mouth_length := 0.0 ## Çıkıştan öteye boyanan yol, px; 0 ise ağız boyanmaz (açık bozkır)
+@export var mouth_height := 64.0 ## Tünelin yüksekliği, px
+@export var mouth_color := Color.BLACK ## Yolun karıştığı renk: karanlık, gün ışığı ya da Tamu kızılı
+@export var mouth_fade := 72.0 ## Rengin çıkıştan önce koyulaşmaya başladığı uzaklık, px
+
+const MOUTH_Z := 5 ## Alp ağzın içinde kaybolur: karakterlerin önünde
+
 var _player: Player
 
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	if mouth_length > 0.0:
+		z_index = MOUTH_Z
+		var unlit := CanvasItemMaterial.new()
+		unlit.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+		material = unlit
+
+
+## Yolun öteye sürdüğü görünsün: tünel renge karışır, alp duvara değil ağzın içine yürür.
+func _draw() -> void:
+	if mouth_length <= 0.0:
+		return
+	var way := heading()
+	var clear := Color(mouth_color, 0.0)
+	_draw_band(-mouth_fade * way, 0.0, clear, mouth_color)
+	_draw_band(0.0, mouth_length * way, mouth_color, mouth_color)
+
+
+func _draw_band(from: float, to: float, start: Color, end: Color) -> void:
+	draw_polygon(PackedVector2Array([Vector2(from, -mouth_height), Vector2(to, -mouth_height), Vector2(to, 0), Vector2(from, 0)]),
+			PackedColorArray([start, end, end, start]))
+
+
+## Geçide giriş yönü: varış yerinin tersi (buradan çıkan oyuncu geçitten uzaklaşır).
+func heading() -> float:
+	return -signf(arrival_offset.x)
 
 
 func _physics_process(_delta: float) -> void:
@@ -30,10 +63,9 @@ func _physics_process(_delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is not Player or body.is_dead() or ScreenFade.is_busy:
 		return
-	# Geçide giriş yönü: varış yerinin tersi (buradan çıkan oyuncu geçitten uzaklaşır).
-	var heading := -signf(arrival_offset.x) if not is_zero_approx(arrival_offset.x) else float(body.facing)
+	var way := heading() if not is_zero_approx(arrival_offset.x) else float(body.facing)
 	GameManager.start_travel(exit_id, body.health.current, body.flask.charges, body.horse != null)
-	GameManager.travel_speed = absf(body.velocity.x) if signf(body.velocity.x) == heading else 0.0
+	GameManager.travel_speed = absf(body.velocity.x) if signf(body.velocity.x) == way else 0.0
 	SaveManager.save_game()
 	get_tree().paused = true # Geçerken oyuncu ölmesin; geçiş duraklatmayı kaldırır.
-	ScreenFade.sweep_scene(target_level, int(heading))
+	ScreenFade.sweep_scene(target_level, int(way))

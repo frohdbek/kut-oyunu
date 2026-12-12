@@ -75,7 +75,7 @@ func _stands(cell: Vector2i) -> bool:
 func _reachable(start: Vector2i) -> Dictionary:
 	var seen := {start: true}
 	var queue: Array[Vector2i] = [start]
-	var rect := _tiles.get_used_rect()
+	var rect := _tiles.get_used_rect().expand(Vector2i.ZERO) # Göğün boş satırları da haritadır
 	while not queue.is_empty():
 		var at: Vector2i = queue.pop_front()
 		for dx in range(-JUMP_COLS, JUMP_COLS + 1):
