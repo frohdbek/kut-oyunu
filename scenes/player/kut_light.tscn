@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/kut_light.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+light_mode = 1
+
+[node name="KutLight" type="Sprite2D"]
+z_index = -1
+modulate = Color(0.62, 0.85, 1, 0.3)
+material = SubResource("add")
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("light")
+script = ExtResource("script")
+flicker = 0.14
+speed = 2.5
+energy = 0.8
+back_energy = 7.0
+reach = 4.6
+height = 30.0

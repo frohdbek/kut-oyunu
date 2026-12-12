@@ -5,6 +5,7 @@ extends Node2D
 const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 const ATMOSPHERE := preload("res://scenes/levels/atmosphere/atmosphere.tscn")
 const HEYBE := preload("res://scenes/ui/heybe.tscn")
+const KUT_LIGHT := preload("res://scenes/player/kut_light.tscn")
 const ITEM_DROP := preload("res://scenes/objects/item_drop.tscn")
 const TRAVEL_MENU := preload("res://scenes/ui/travel_menu.tscn")
 const AWAKE_REACH := 480.0 ## Bu kadar yakında uyanık düşman varsa kazıktan yola çıkılmaz, px
@@ -28,6 +29,7 @@ const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığ
 @export var moon_color := Color(0.62, 0.72, 1.0)
 @export var moon_angle := 35.0 ## Düşeyden sağa, derece
 @export var light_fade := 0.8
+@export var kut_light := false ## Günsüz bölge: alp'in kutu çevresine ışık saçar (Tamu)
 
 var _bounds: Rect2i
 var _moon: DirectionalLight2D
@@ -60,6 +62,8 @@ func _ready() -> void:
 	player.camera.limit_right = _bounds.end.x
 	player.camera.limit_bottom = _bounds.end.y
 	_make_moon()
+	if kut_light:
+		player.add_child(KUT_LIGHT.instantiate())
 	if atmosphere == null: # Arka planı olmayan bölüm
 		atmosphere = ATMOSPHERE.instantiate()
 		add_child(atmosphere)

@@ -43,13 +43,14 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 ## E. Bölgeler ve çevre
 - [x] OD-24 Kara Kuş'tan sonra Yer Ucu'na görünür yol
 - [x] OD-25 Bayterek'in basamak ve zeminleri ak kayın
-- [ ] OD-26 Tamu'da ruh ışığı
+- [x] OD-26 Tamu'da ruh ışığı
 
 ## F. Yeni sistemler
 - [ ] OD-27 Düşme hasarı
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-26 Tamu'da ruh ışığı:** `KutLight` (`FlickerLight`'tan türer), `Level.kut_light` açık bölgede alp'e eklenir; yalnızca Tamu'da açık. Işık alp'in göğsündedir, ruh çıkınca ruhla gider. Ruhu mühürleyen takı (Peri Yüzüğü) takılınca 0,7 sn'de söner, çıkınca yanar. Düşük efektte hale ve titreme yok, gerçek ışık kalır: yolu görmek ayara bağlı olmasın. Tamu'nun kendi ışığı değişmedi.
 - **OD-25 Bayterek karoları:** Basamaklar tahta kalas yerine ince ak kayın dalı (`_twig`), taş döşeme yerine lifli, kara kertikli, yosunlu dal sırtı (`_limb_color`). Yuva ve bulut dalları topraktı, ak kabuk oldu. Kök dibindeki zemin toprak kaldı: orası henüz yer. Çarpışma değişmedi.
 - **OD-24 Yer Ucu'na yol:** Geçit boşluktaydı, oyuncu kenardan düşerek geçiyordu. Yuvanın doğu kapısının ardına basamak basamak inen bir dal ve ucuna kökle sarılı eşik (`KokEsigi`) kondu; eşi Yer Ucu'nda inilen yerde.
 - **OD-23 Ortadaki kaya:** Kaldırılmadı. Kaya (`Capstone`) gizli kurganın ruh düğümüyle açılan kapak taşı; kaldırılsa mezar odası baştan açık kalırdı.

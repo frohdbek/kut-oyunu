@@ -28,6 +28,23 @@ func _run() -> void:
 	var player: CharacterBody2D = level.player
 	_check("alp ocağın yanında yerde", player.is_on_floor())
 	_check("bölümün tamamı yeraltı", level.deep_y < 0.0)
+	# OD-26: alp'in kutu Tamu'yu aydınlatır, Peri Yüzüğü takılınca söner
+	var kut: Node2D = player.get_node("KutLight")
+	_check("alp'in kutu ışık saçıyor", kut.lit > 0.9 and kut._lights.size() == 2 and kut.global_position.distance_to(player.global_position) < 40.0)
+	var game: Node = root.get_node("GameManager")
+	var slots: Array = game.talisman_slots.duplicate()
+	var ring: Resource = load("res://data/talismans/peri_yuzugu.tres")
+	ring.grant(player)
+	await _frames(60)
+	_check("Peri Yüzüğü takılıyken ışık yok", player.worn_talismans().has(ring) and kut.lit < 0.01)
+	game.talisman_slots.assign(slots)
+	await _frames(60)
+	_check("yüzük çıkınca ışık dönüyor", kut.lit > 0.9)
+	var graphics: Node = root.get_node("GraphicsSettings")
+	var effects: int = graphics.effects
+	graphics.effects = 0
+	_check("Düşük efektte hale yok, ışık var", kut.self_modulate.a == 0.0 and kut._lights.keys()[0].energy > 0.5)
+	graphics.effects = effects
 	var exit: Node = level.get_node("ExitToYerUcu")
 	_check("geçit Yer Ucu'na", exit.target_level == YER_UCU and exit.exit_id == "yer_tamu")
 	_check("dinlenme yeri Erlik'in ocağı", level.get_node("Ocak").tree_id == "tamu_ocak")
