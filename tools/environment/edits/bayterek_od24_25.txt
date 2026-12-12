@@ -1,0 +1,13 @@
+# OD-25: yuva ve bulut dalları toprak değil, ak kayın dalı
+fill 20 16 45 18 S
+fill 54 16 79 18 S
+fill 66 57 93 58 S
+fill 6 60 33 61 S
+# OD-24: yuvanın doğusundan inen dal ve kabuktaki açıklık
+fill 80 17 86 18 S
+fill 87 18 93 20 S
+fill 94 19 99 21 S
+fill 99 13 99 18 _
+add KokEsigi res://scenes/objects/decor/root_gate.tscn 1536 304
+move ExitToYerUcu 1576 304
+set ExitToYerUcu arrival_offset=Vector2(-72,0)

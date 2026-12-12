@@ -210,7 +210,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Gövdenin içi:** Kabuk duvarlarının arasında tahta basamaklı baca, iki kertik (dinlenme çıkıntısı); kamın göğe çıktığı kertikli ağaç
 3. **Bulut katı:** Gövdenin tepesinden iki yana dallar, bulut basamakları
 4. **Beşinci kat:** Büyük dal ve ağacı (`bayterek_besinci`)
-5. **Yuva:** Tepedeki geniş dal; Kara Kuş'un arenası olacak
+5. **Yuva:** Tepedeki geniş dal; Kara Kuş'un arenası. Doğu kapısının ardında basamak basamak inen dal, ucunda Yer Ucu'na açılan kök eşiği
 
 ### Bölge 5 planı: Tamu
 `scenes/levels/tamu/tamu.tscn` (160 × 60 karo, bütünü yeraltı; `magara` karoları, `tamu` havası; yapım sürüyor). Yer Ucu'nun doğusundaki ata mağarasından (`yer_tamu`) inilir.
@@ -324,7 +324,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Havada tüyü kılıcı geçirmez** (`air_ratio`, %20). Yuvanın iki ucunda kara düğümlü yavrular (`ChickKnot`): ruh düğümü çözünce ana yavrusuna iner, diz çöker (`descend`, `kneel_time`); yerde tam yaralanır. Düğüm bir süre sonra yeniden bağlanır
 - Alp'in tepesinde süzülür, dalar (parry edilir); dibe inince yakındakini kanatla savurur (`kara_kus_wing`, bloklanmaz, parry edilmez, yere serer)
 - **Faz 2 (%50 can):** Öfke müziği; dalışların arasında yelpaze gibi beş tüy atar
-- **Ödül:** Yada taşı (hikâye eşyası, yuvada belirir). Zaferle yuvanın doğu kapısı açılır, ardındaki çıkış Yer Ucu'na iner
+- **Ödül:** Yada taşı (hikâye eşyası, yuvada belirir). Zaferle yuvanın doğu kapısı açılır, ardındaki dal Yer Ucu'na açılan eşiğe iner
 
 ### Boss: Erlik Han
 - Yeraltının hanı, alacaklı (`scenes/bosses/erlik/`). Tamu'nun alt katının doğusundaki otağında (`ErlikArena`). Çizimi `tools/sprites/erlik.gd` (Kara Gölge iskeleti, iki kat boy; demir taç, boynuz, kara sakal, kızıl astarlı kaftan); iki vuruşluk kombo, ikincisi yere serer
@@ -375,7 +375,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Ufuktaki Bayterek** (`Landmark`, `scenes/levels/landmark.tscn`): Arka plan sahnesine konur, kamerayı izler. `near_from` → `near_to` bölümün batısından doğusuna ağaca yakınlıktır; ağaç büyür, ayağı ufkun altına iner. Oba 0–0.1, Kurgan Yazısı 0.12–0.32, dağ eteği 0.35–0.45, Ak Yazı 0.55–1. Ormanda yoktur, yeraltında söner
 - **Hikâye noktaları:** `LoreSpot` (E ile okunan satırlar, ilk okunuşta `flag`), `GoodsPickup` (yerdeki `GoodsData`, heybenin Eşyalar sekmesine girer)
 - **Su** (`Water`): Zeminin üst çizgisine konur, çarpışması yoktur. Gölet zeminin önünde durur ve altı dolu toprak olmalıdır; `is_puddle` yürünen yüzeydedir, yüksekliği 10–14 px. Yerleşimi `tests/test_dunya.gd` denetler
-- **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`, `magara`, `bayterek`); her tema kendi karo resmini ve TileSet'ini alır. `bayterek` temasında taş ak kayın kabuğu (`_bark`), arka duvar öz odunudur (`_heartwood`)
+- **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`, `magara`, `bayterek`); her tema kendi karo resmini ve TileSet'ini alır. `bayterek` temasında taş ak kayın kabuğu (`_bark`), arka duvar öz odunudur (`_heartwood`), basamaklar ince kayın dalıdır (`_twig`), döşeme dal sırtıdır (`_limb_color`)
 - **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`, dağ: `mountain_backdrop.gd`, bozkır geçitleri ve Bayterek: `steppe_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder. Uzak katmanlar `SOFTNESS` ile önceden bulanıklaştırılır, sahnede `texture_filter = Linear`
 - **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
 - **Arayüz çizimleri:** `tools/ui/build_ui.gd` → `assets/ui/frames/` (üretim: `godot --headless --path . -s res://tools/ui/build_ui.gd`, sona ad eklenirse yalnızca onlar). Keçe zemin, dikişli deri kenar, köşelerde koçboynuzu (`panel`), altın kemer tokası seçili düğme (`button_focus`), kilim şeridi (`divider`), koçboynuzlu boss barı (`bar_boss`, boyu 14 px sabit), kurt başı madalyonu, Kut ve kımız simgeleri, Heybe sekme simgeleri, logo. Dokuz dilimli çizimlerin kenar payı betikteki `MARGINS` ile `ui_theme.tres` içinde aynı olmalı (`tests/test_arayuz.gd` denetler)

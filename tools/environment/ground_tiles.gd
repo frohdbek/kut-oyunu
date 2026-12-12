@@ -447,6 +447,8 @@ static func _paint_rows(tile: Image, rows: Array, at: Vector2i, color: Color) ->
 
 ## Tek yönlü tahta platform: üstte kalaslar, uçlarda halat bağı ve payanda.
 static func _wood(index: int) -> Image:
+	if _is_tree:
+		return _twig(index)
 	var tile := _blank()
 	var left := index == 0 or index == 4
 	var right := index == 3 or index == 4
@@ -474,6 +476,42 @@ static func _wood(index: int) -> Image:
 		for i in 5:
 			tile.set_pixel(x - side[2] + i * side[2] * 1, 5 + (4 - i), timber_ramp[1])
 			tile.set_pixel(x - side[2] + i * side[2] * 1, 6 + (4 - i), timber_ramp[0])
+	return tile
+
+
+## Bayterek'te basamak tahta değil, gövdeden çıkan ince ak kayın dalıdır: üstü aydınlık, altı gölgeli, kara kertikli.
+static func _twig(index: int) -> Image:
+	var tile := _blank()
+	var left := index == 0 or index == 4
+	var right := index == 3 or index == 4
+	for x in TILE:
+		var edge := mini(x if left else 99, TILE - 1 - x if right else 99)
+		if edge < 1:
+			continue
+		var wx := index * TILE + x
+		var bottom := 5 + int(_smooth(wx, 0.0, Vector2(8, 1), 401) * 2.4) - maxi(0, 3 - edge)
+		for y in bottom + 1:
+			var tone := 5 if y == 0 else 4
+			if y >= bottom - 1:
+				tone = 2
+			elif y >= bottom - 2 or _noise(x / 3, y, 403 + index) > 0.8:
+				tone = 3
+			if y == bottom or edge == 1:
+				tone = 1
+			tile.set_pixel(x, y, rock_ramp[tone])
+		# Kara kertikler dalın çevresini dolanır
+		if _noise(wx / 2, 0, 409) > 0.82:
+			for y in range(1, bottom - int(_noise(wx / 2, 1, 411) * 3.0)):
+				tile.set_pixel(x, y, rock_ramp[1])
+		if _noise(wx / 3, 2, 413) > 0.8:
+			tile.set_pixel(x, 0, moss_ramp[2])
+			tile.set_pixel(x, 1, moss_ramp[1])
+	# Kırık sürgün ve yapraklar
+	if index in [1, 3]:
+		for i in 4:
+			tile.set_pixel(6 + i, 7 + i, rock_ramp[2])
+		for leaf: Vector2i in [Vector2i(10, 10), Vector2i(11, 11), Vector2i(9, 12), Vector2i(10, 12)]:
+			tile.set_pixel(leaf.x, leaf.y, turf_ramp[2 if leaf.y % 2 else 3])
 	return tile
 
 
@@ -666,6 +704,8 @@ static func _lip(index: int) -> Image:
 
 ## Taş döşeme: geriye gittikçe daralan sıralar, sıralar arasında kaymış derzler.
 static func _slab_color(x: int, depth: int) -> Color:
+	if _is_tree:
+		return _limb_color(x, depth)
 	var rows := [-BACK_DEPTH, -12, -7, -1, 99]
 	var row := 0
 	while depth >= rows[row + 1]:
@@ -687,6 +727,19 @@ static func _slab_color(x: int, depth: int) -> Color:
 	return color.darkened((1.0 - t) * 0.45)
 
 
+## Bayterek: yukarıdan görünen dalın sırtı; lifler dal boyunca uzanır, arada kara kertik ve yosun.
+static func _limb_color(x: int, depth: int) -> Color:
+	var t := float(depth + BACK_DEPTH) / (BACK_DEPTH + FRONT_DEPTH)
+	var fiber := _smooth(x, depth * 3.0, Vector2(16, 2), 421) * 0.7 + _noise(x / 3, depth, 423) * 0.3
+	var tone := 5 if fiber > 0.62 else 4 if fiber > 0.34 else 3
+	if _noise(x / 2, depth / 4, 427) > 0.93 and _noise(x / 2, depth, 429) > 0.2:
+		tone = 1
+	var color := rock_ramp[tone]
+	if _smooth(x, depth + 40, Vector2(8, 4), 431) > 0.76:
+		color = moss_ramp[2 if _noise(x, depth, 433) > 0.4 else 1]
+	return color.darkened((1.0 - t) * 0.4)
+
+
 static func _slab_top(index: int) -> Image:
 	var tile := _blank()
 	for x in TILE:
@@ -704,7 +757,7 @@ static func _slab_lip(index: int) -> Image:
 		if _end_distance(x, index) < 1:
 			continue
 		var lip := FRONT_DEPTH - int(_noise(wx / 3, 5, 283) > 0.8)
-		var joint := posmod(wx + 27, 32) == 0
+		var joint := not _is_tree and posmod(wx + 27, 32) == 0
 		for y in lip:
 			tile.set_pixel(x, y, _slab_color(wx, y))
 		tile.set_pixel(x, lip - 1, rock_ramp[0 if joint else 5 if _noise(wx / 2, 7, 293) > 0.3 else 4])
@@ -759,13 +812,16 @@ static func _bank_base(index: int) -> Image:
 
 
 static func _plank_top(index: int) -> Image:
+	var ramp := timber_ramp
+	if _is_tree: # Ak dalın arkada kalan sırtı
+		ramp = [rock_ramp[2], rock_ramp[3], rock_ramp[4], rock_ramp[5]]
 	var tile := _blank()
 	var left := index == 0 or index == 4
 	var right := index == 3 or index == 4
 	for y in range(10, TILE):
 		for x in range(int(left) * (1 + (15 - y) / 2), TILE - int(right) * (1 + (15 - y) / 2)):
 			var tone := 2 if _noise(x / 4, y, 359 + index) > 0.4 else 1
-			if y == 12 or x == [10, 6, 12, 5, 8][index]:
+			if not _is_tree and (y == 12 or x == [10, 6, 12, 5, 8][index]):
 				tone = 0
-			tile.set_pixel(x, y, timber_ramp[tone].darkened((15 - y) * 0.06))
+			tile.set_pixel(x, y, ramp[tone].darkened((15 - y) * 0.06))
 	return tile

@@ -1,7 +1,6 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_874ew"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/yazi_sabah.wav" id="2_nhvc8"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_c73ae"]
 [ext_resource type="PackedScene" path="res://scenes/levels/yer_ucu/yer_ucu_background.tscn" id="3_y7tcp"]
@@ -16,6 +15,7 @@
 [ext_resource type="Script" path="res://scenes/objects/world/ground_birds.gd" id="17_b4iog"]
 [ext_resource type="PackedScene" path="res://scenes/objects/horse/hitching_post.tscn" id="18_7qjtg"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="18_k4xrs"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decor/root_gate.tscn" id="20_gapo0"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/tug.tscn" id="21_d1knc"]
 [ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="26_3rmbh"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="56_c0alx"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
 
 [node name="YerUcu" type="Node2D" unique_id=514473676]
 script = ExtResource("1_874ew")
@@ -136,6 +137,9 @@ position = Vector2(4136, 320)
 target_level = "res://scenes/levels/tamu/tamu.tscn"
 exit_id = "yer_tamu"
 arrival_offset = Vector2(-56, 0)
+
+[node name="KokEsigi" parent="." unique_id=154533077 instance=ExtResource("20_gapo0")]
+position = Vector2(112, 320)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

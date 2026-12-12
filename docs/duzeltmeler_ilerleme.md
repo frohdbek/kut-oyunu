@@ -38,11 +38,11 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [x] OD-20 Kurgan Yazısı: yılkı azalsın, arka planda koşan sürü
 - [x] OD-21 Kurgan Yazısı'nın doğu kapısı anlamlı engel olsun
 - [x] OD-22 Kurgan Yazısı'nın ortasındaki aşağı kapı
-- [ ] OD-23 Kurgan Yazısı'nın ortasındaki kaya
+- [x] OD-23 Kurgan Yazısı'nın ortasındaki kaya
 
 ## E. Bölgeler ve çevre
-- [ ] OD-24 Kara Kuş'tan sonra Yer Ucu'na görünür yol
-- [ ] OD-25 Bayterek'in basamak ve zeminleri ak kayın
+- [x] OD-24 Kara Kuş'tan sonra Yer Ucu'na görünür yol
+- [x] OD-25 Bayterek'in basamak ve zeminleri ak kayın
 - [ ] OD-26 Tamu'da ruh ışığı
 
 ## F. Yeni sistemler
@@ -50,6 +50,9 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - [ ] OD-28 Harita ekranı ve haritadan Kazık Yolu
 
 ## Kararlar
+- **OD-25 Bayterek karoları:** Basamaklar tahta kalas yerine ince ak kayın dalı (`_twig`), taş döşeme yerine lifli, kara kertikli, yosunlu dal sırtı (`_limb_color`). Yuva ve bulut dalları topraktı, ak kabuk oldu. Kök dibindeki zemin toprak kaldı: orası henüz yer. Çarpışma değişmedi.
+- **OD-24 Yer Ucu'na yol:** Geçit boşluktaydı, oyuncu kenardan düşerek geçiyordu. Yuvanın doğu kapısının ardına basamak basamak inen bir dal ve ucuna kökle sarılı eşik (`KokEsigi`) kondu; eşi Yer Ucu'nda inilen yerde.
+- **OD-23 Ortadaki kaya:** Kaldırılmadı. Kaya (`Capstone`) gizli kurganın ruh düğümüyle açılan kapak taşı; kaldırılsa mezar odası baştan açık kalırdı.
 - **OD-22 Ortadaki alt kapı:** Gizli kurganın mezar odasından yüzeye çıkan dromosun kapısı; içeriden açılan kısayol olarak kaldı. Tahta kapı yerine **kurgan kapı taşı** (taş söve, kurt tamgası yarısı kazınmış) kondu. Dışarıdan E ile üç kısa söz okunur (`ShortcutGate.locked_lines`). Kayıt bayrağı aynı. Kapı taşının ölüyü içeride tutması [YORUM].
 - **OD-21 Kurgan Yazısı'nın doğu kapısı:** Kapı aslında Kara Orman'ın batı kayasında (`YaziGate`), Yazı'dan gelince ilk görülen yer. Düz tahta kapı yerine **devrik kayın** kondu: kökünden sökülmüş ak kabuklu bir ağaç, kök tabağı Yazı'ya dönük bir duvar gibi dikili, kırık gövdesi ormana yatar. Yazı tarafından "Kökü dikili; ormandan itilir" der; ormandan E ile itilince kayın devrilip kayanın kenarından düşer. Kayıt bayrağı aynı (`yazi_kapisi`): eski kayıtta açılmış kapı açık kalır. `ShortcutGate` genelleşti: `topple` açısı verilirse kalkmak yerine devrilir, `open_sound` ile kendi sesi. Ormanın Yazı'ya kapanışı, orman iyesinin yol kesmesi [YORUM].
 - **OD-20 Kurgan Yazısı'nın atları:** Çevredeki yılkı 13'ten 7'ye indi (Herd1 3, Herd2 4). Arka plana `DistantHerd` kondu: yakın paralaks katmanının çocuğu, sırtın çizgisini katmanın resminden okur, dokuz yılkı 22 sn dörtnala geçer, 33 sn görünmez; oynanışa dokunmaz, Düşük efektte çizilmez. Yakın tepeler oyun zemininin arkasında kalıyordu, sürü görünsün diye katman 50 px yukarı alındı; böylece sırttaki balbal ve ağaç silüetleri de göründü.
@@ -79,6 +82,7 @@ Kullanıcının oyun testinden çıkan düzeltme ve eklemeler (`.claude/commands
 - **OD-10:** Mağaranın içindeki Oba düşmanlarının yerine yeni bir tür geldi: **Kulaklı**, Er-Töştük'teki yerin dibinin kulaklı devlerinden (Ögel M1 s. 540, 544–545). Yeni çizimi var. Kör Tepegöz'ün ses kuralını bölgeye yayıyor: sessiz yürüyen alp yanından geçebilir, koşan ya da vuran duyulur. Mağara bu sayede gizlenerek geçilen bir yere dönüşüyor ve Tepegöz'ün ikinci fazına hazırlık oluyor. Üç Kara Gölge ve bir Kalkanlı Gölge kalktı, yerlerine dört Kulaklı kondu. Kalkanlı Gölge'lerden ikisi kaldı (plan B.1: "azalır"); yamaçtaki kurtlar ve okçular dağ eteğinde, açıkta oldukları için kaldı. Mağaranın düşman ailesi artık Kazancı, Kulaklı ve Aşçıbaşı.
 
 ## Kullanıcıya sorular
+- **Kurgan Yazısı'nın ortasındaki kaya (OD-23):** Gizli kurganın kapak taşı; yanındaki düğümü ruhunla çözünce açılır, altında ata tılsımı ve Yele Bağı var. Bu yüzden duruyor. Yine de kaldırılmasını ister misin?
 - **Boss adlarının Göktürk yazımı** (`tools/ui/build_runes.gd`, `WORDS`): Albastı, Yelbegen, Tepegöz, Kara Kuş, Erlik için harf seçimleri ses aktarımıdır; bir Göktürk yazısı bilenin bakması iyi olur.
 
 ## Ertelenenler

@@ -49,6 +49,17 @@ func _run() -> void:
 	_check("Kara Kuş yenilince doğu kapısı açık", door.get_node("CollisionShape2D").disabled)
 	var exit: Node2D = bayterek.get_node("ExitToYerUcu")
 	_check("kapının ardında Yer Ucu'na iniş", exit.exit_id == "kus_yerucu" and exit.position.x > door.global_position.x)
+	# OD-24: yuvadan eşiğe kesintisiz, en çok birer karo inen bir dal uzanır
+	var tiles: TileMapLayer = bayterek.get_node("Tiles")
+	var last := 16
+	var walkable := true
+	for x in range(78, 100):
+		var row := 14
+		while row < 30 and tiles.get_cell_source_id(Vector2i(x, row)) == -1:
+			row += 1
+		walkable = walkable and row - last in [0, 1]
+		last = row
+	_check("yuvadan kök eşiğine yürünen dal var (OD-24)", walkable and bayterek.has_node("KokEsigi"))
 	bayterek.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
