@@ -10,7 +10,7 @@ max_health = 40.0
 kut_reward = 60
 poise = 12.0
 drops = Dictionary[Resource, float]({
-ExtResource("kurut"): 0.1
+ExtResource("kurut"): 0.02
 })
 move_speed = 110.0
 detection_range = 200.0

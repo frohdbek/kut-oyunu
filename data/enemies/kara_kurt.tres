@@ -9,7 +9,7 @@
 script = ExtResource("1")
 display_name = "Kara Kurt"
 drops = Dictionary[Resource, float]({
-ExtResource("kak_et"): 0.1
+ExtResource("kak_et"): 0.02
 })
 max_health = 40.0
 kut_reward = 25

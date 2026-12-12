@@ -25,5 +25,5 @@ alert_sound = &"tepegoz_windup"
 death_sound = &"golge_death"
 hurt_duration = 0.3
 drops = Dictionary[Resource, float]({
-ExtResource("merhem"): 0.1
+ExtResource("merhem"): 0.02
 })

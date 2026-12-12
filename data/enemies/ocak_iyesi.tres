@@ -14,7 +14,7 @@ kut_reward = 90
 poise = 30.0
 blood_color = Color(1, 0.5, 0.2, 1)
 drops = Dictionary[Resource, float]({
-ExtResource("kul"): 0.12
+ExtResource("kul"): 0.02
 })
 move_speed = 44.0
 detection_range = 90.0

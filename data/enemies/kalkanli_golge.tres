@@ -9,7 +9,7 @@
 script = ExtResource("1")
 display_name = "Kalkanlı Gölge"
 drops = Dictionary[Resource, float]({
-ExtResource("golge_zirhi"): 0.02
+ExtResource("golge_zirhi"): 0.01
 })
 max_health = 90.0
 kut_reward = 60

@@ -10,8 +10,8 @@
 script = ExtResource("1")
 display_name = "Abası Okçu"
 drops = Dictionary[Resource, float]({
-ExtResource("kurut"): 0.12,
-ExtResource("abasi"): 0.02
+ExtResource("kurut"): 0.02,
+ExtResource("abasi"): 0.01
 })
 max_health = 45.0
 kut_reward = 35

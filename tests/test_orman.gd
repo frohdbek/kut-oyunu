@@ -45,6 +45,8 @@ func _run() -> void:
 	await _test_full_loop()
 	await _test_return()
 
+	await _open(ORMAN)
+	await _test_archer_tower()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
@@ -330,6 +332,15 @@ func _descend(target_y: float) -> void:
 
 
 ## Olduğu yerde zıplayarak üst üste platformlara çıkar.
+## OD2-06: ilk okçunun kulesine yerden tek zıplayışta çıkılıyor.
+func _test_archer_tower() -> void:
+	var top := 17.0 * TILE
+	_player.respawn(Vector2(91.0 * TILE + 8.0, HILL))
+	await _frames(20)
+	await _climb(top)
+	_check("okçunun basamağına zıplanıyor (y %.0f, basamak %.0f)" % [_player.position.y, top], _player.is_on_floor() and absf(_player.position.y - top) < 2.0)
+
+
 func _climb(target_y: float) -> void:
 	for i in 8:
 		if _player.position.y <= target_y + 1.0:

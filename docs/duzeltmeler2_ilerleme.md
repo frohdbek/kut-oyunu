@@ -11,8 +11,8 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
   - [x] OD2-03c Tamu girişinin karoları ve arka planı
 - [x] OD2-04 Ak Yazı'da at: çağırma, yolda düşme
 - [x] OD2-05 Bayterek'in ilk dinlenme ağacı kalksın
-- [ ] OD2-06 Kara Orman'ın ilk okçusunun basamağı
-- [ ] OD2-07 Eşya düşme oranı
+- [x] OD2-06 Kara Orman'ın ilk okçusunun basamağı
+- [x] OD2-07 Eşya düşme oranı
 
 ## B. Albastı
 - [ ] OD2-08 Büyük arena
@@ -42,6 +42,8 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-07:** Zar ve kod doğruydu; oran yüksek kalmıştı çünkü OD-08 yalnızca silah ve zırhı indirmişti, sarf eşyaları sekiz düşman türünde hâlâ %10–12 idi. Şimdi sarf %2, zırh %1. Mini boss ödülleri olasılık değil, yere konmuş tek seferlik eşyadır; onlara dokunulmadı. Ölen düşmandan akan ışık tanesi eşya değil Kut’tur. Test her türü 50 kez öldürüp ortalamayı ölçer.
+- **OD2-06:** Kule bir karo alçaldı (yerden 48 px, zıplama 56 px). Okçu hâlâ yukarıda ama kılıçla yanına çıkılıyor.
 - **OD2-05:** Ağaç kaldırıldı, yerine bir şey konmadı: Ak Yazı’nın kök ağacı geçidin 50 karo ötesinde. Kazık zaten yoktu. Kayıtta son ağacı bu olan oyuncu Ak Yazı’nın kök ağacında uyanır (`GameManager.REMOVED_TREES`).
 - **OD2-04:** İki ayrı hata vardı. **Düşme:** binilen alan (`HorseZone`) hendeklerin dibini kapsamıyordu ve Ak Yazı’nın tam ortasındaki kurgan kuyusunun ağzı atlıya da açıktı; alandan çıkan alp attan iniyordu. Alanlar hendek dibine uzatıldı, kuyu ağızlarına yalnızca atlıyı taşıyan görünmez geçit kondu (`RiderBridge`; Oba’nın sağ kuyusuna ve Kurgan Yazısı’nın dromosuna da). Yer Ucu’nun hendeğine atlının çıkabileceği basamak eklendi. **Çağırma:** kazığına dönen at hendeğin duvarında toprağın içine gömülüyor, sonra ıslığa gelemiyordu; zemin artık yukarıdan aranıyor. Uzaktaki at ekranın hemen dışından koşarak gelir (beklenmesin). `test_binis` üç bozkırı iki yönde atla geçer, her 13 karoda atı çağırır.
 - **OD2-03:** Sorun çıkış alanlarının yerinde değil, **tünellerin ucundaydı**: geçitlerin çoğu çıkıştan 1–3 karo sonra düz duvarla bitiyor, alp duvarın içinde kayboluyordu. Şimdi tüneller haritanın kenarına kadar açık; haritanın içinde bitenler boyalı bir ağza karışıyor (`LevelExit.mouth_*`: karanlık, Tepegöz’ün yatağında sabah ışığı, Yer Ucu’nda Tamu kızılı) ve alp ağzın içinde siliniyor. Tepegöz’ün çıkışını Albastı’nınki gibi gök renkli sis tutuyor, zaferle açılıyor. Bayterek’te iki kenar sütunu kalktı; haritanın kenarını artık bölüm görünmez duvarla tutuyor (`Level._make_edges`). Yer Ucu ve Ak Yazı’nın mağara ağızlarında kayanın altından gök görünüyordu, arkalarına kaya duvarı kondu. `test_dunya` bütün geçit ve kapıları denetliyor.

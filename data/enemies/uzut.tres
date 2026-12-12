@@ -11,7 +11,7 @@ max_health = 1.0
 kut_reward = 35
 poise = 1.0
 drops = Dictionary[Resource, float]({
-ExtResource("ardic"): 0.1
+ExtResource("ardic"): 0.02
 })
 move_speed = 30.0
 detection_range = 130.0

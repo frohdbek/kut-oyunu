@@ -57,12 +57,43 @@ func _test_tables() -> void:
 			if is_gear and stats.drops[item] > 0.025:
 				rare.append(path)
 	_check("silah, zırh ve takı düşme olasılığı en çok %%2,5 %s" % [rare], rare.is_empty())
+	_test_average()
 	var spear_from: Array[String] = []
 	for path in DirAccess.get_files_at("res://data/enemies"):
 		if path.ends_with(".tres") and "drops" in load("res://data/enemies/" + path) and load("res://data/enemies/" + path).drops.has(load(SPEAR)):
 			spear_from.append(path)
 	_check("mızrak hiçbir düşmandan düşmüyor (OD-09) %s" % [spear_from], spear_from.is_empty())
 	_check("Abası Okçu keçe aba taşıyor", archer.stats.drops.get(load(ABASI), 0.0) > 0.0)
+
+
+## OD2-07: her düşman türü 50 kez öldürülür; gerçek düşürme koduyla (Level._drop_items) ortalama ölçülür.
+func _test_average() -> void:
+	var victim: Node = _level.get_node("KaraGolge1")
+	var own: Resource = victim.stats
+	var total := 0
+	var kills := 0
+	var worst := ""
+	var most := 0
+	_level.drop_rng.seed = 20
+	for path in DirAccess.get_files_at("res://data/enemies"):
+		var stats: Resource = load("res://data/enemies/" + path) if path.ends_with(".tres") else null
+		if stats == null or not "drops" in stats or stats.drops.is_empty():
+			continue
+		victim.stats = stats
+		var dropped := 0
+		for i in 50:
+			_level._drop_items(victim)
+			for drop: Node in get_nodes_in_group(&"item_drops"):
+				dropped += 1
+				drop.free()
+		kills += 50
+		total += dropped
+		if dropped > most:
+			most = dropped
+			worst = path
+	victim.stats = own
+	_check("50 öldürmede en çok 5 eşya düşüyor (%s: %d)" % [worst, most], most <= 5)
+	_check("ortalama öldürme başına %%4'ün altında (%d/%d)" % [total, kills], total < kills * 0.04)
 
 
 func _test_no_luck() -> void:

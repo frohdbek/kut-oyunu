@@ -10,7 +10,7 @@
 script = ExtResource("1")
 display_name = "Arçura"
 drops = Dictionary[Resource, float]({
-ExtResource("ardic"): 0.12
+ExtResource("ardic"): 0.02
 })
 max_health = 110.0
 kut_reward = 70
