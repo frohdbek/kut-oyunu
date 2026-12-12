@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
 [ext_resource type="Script" path="res://scenes/enemies/ors_kurbagasi/ors_kurbagasi.gd" id="1"]
-[ext_resource type="Resource" path="res://data/attacks/ors_iron.tres" id="iron"]
 [ext_resource type="Resource" path="res://data/enemies/ors_kurbagasi.tres" id="stats"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/ors_kurbagasi_frames.tres" id="frames"]
@@ -28,7 +27,6 @@ collision_mask = 33
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")
-iron_attack = ExtResource("iron")
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1

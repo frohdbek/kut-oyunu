@@ -26,6 +26,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="ek1"]
 [ext_resource type="Resource" path="res://data/breakables/kara_kup.tres" id="ek2"]
 [ext_resource type="Resource" path="res://data/breakables/kara_comlek.tres" id="ek3"]
+[ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="ek4"]
+[ext_resource type="Resource" path="res://data/talismans/arbag.tres" id="ek5"]
 
 [node name="Tamu" type="Node2D" unique_id=379125551]
 script = ExtResource("1_mnrlh")
@@ -232,6 +234,12 @@ data = ExtResource("ek2")
 [node name="Kirik18" parent="." instance=ExtResource("ek1")]
 position = Vector2(1864, 768)
 data = ExtResource("ek3")
+
+[node name="Arbag" parent="." instance=ExtResource("ek4")]
+position = Vector2(664, 192)
+talisman = ExtResource("ek5")
+title = "ARBAĞ"
+description = "Zehir çok az işler.  I: Heybe"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(120, 192)

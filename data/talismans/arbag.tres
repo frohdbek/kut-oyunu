@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/talisman_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/arbag.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+poison_resist = 0.75
+id = "arbag"
+display_name = "Arbağ"
+description = "İçinde sedef otu, ağzında kızıl ip. Arbavcı yılanı da böceği de adıyla çağırır, 'çık' der, zehir çıkar.\n\nZehir çok az işler ve çabuk geçer. Örsten doğanın zehri de bir zehirdir."
+icon = ExtResource("icon")

@@ -85,6 +85,7 @@ var arrows := 0 ## Yayın kalan oku
 @onready var flask: FlaskComponent = $Flask
 @onready var tin: TinComponent = $Tin
 @onready var boons := Boons.new()
+@onready var poison := Poison.new()
 @onready var spirit: Spirit = $Spirit
 @onready var sight: CanvasModulate = $SpiritSight
 @onready var hitbox: Hitbox = $Hitbox
@@ -99,6 +100,8 @@ func _ready() -> void:
 	_base_tin = tin.max_tin
 	add_child(boons)
 	boons.setup(health, stamina, hitbox)
+	add_child(poison)
+	poison.drained_out.connect(_succumb)
 	hurtbox.handler = _receive_hit
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	GameManager.weapon_upgraded.connect(_apply_attributes.unbind(1))
@@ -644,6 +647,7 @@ func restore() -> void:
 	arrows = stats.arrow_capacity
 	arrows_changed.emit(arrows)
 	boons.clear()
+	poison.cure()
 	refresh_tin()
 	_ride_guard_used = 0
 
@@ -674,6 +678,23 @@ func weapon_power() -> float:
 	return 1.0 + (GameManager.weapon_level(weapon.id) * stats.upgrade_damage if weapon != null else 0.0)
 
 
+## Vuruşun zehri kana karışır; takı (Arbağ) hem gücünü hem süresini düşürür.
+func _take_poison(hit: HitInfo) -> void:
+	if hit.attack == null or is_dead():
+		return
+	var resist := 1.0 - minf(talisman_total(&"poison_resist"), 1.0)
+	poison.infect(hit.attack.poison * resist, hit.attack.poison_time * lerpf(1.0, resist, 0.5))
+
+
+## Zehir son canı götürdü.
+func _succumb() -> void:
+	if horse != null:
+		dismount()
+	if swallowed_by != null:
+		swallow(null)
+	state_machine.transition_to(&"Dead")
+
+
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_dead() or _hurt_protection_left > 0.0 or (is_invulnerable and not _outrun(hit)):
 		return Hurtbox.Result.IGNORED
@@ -685,6 +706,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	var guarded := boons.is_guarded() and not is_empty_body
 	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body)
 			* (1.0 - boons.guard_ratio if guarded else 1.0))
+	_take_poison(hit)
 	if is_empty_body:
 		tin.drain(stats.body_hit_tin)
 	if guarded and not is_dead():

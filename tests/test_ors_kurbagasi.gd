@@ -1,5 +1,5 @@
 extends SceneTree
-## Örs Kurbağası testi (OD-11): sıçrayıp vurur; ölünce kızgın demire döner, basanı yakar.
+## Örs Kurbağası testi (OD-11, OD2-19): sıçrayıp vurur; zehirler; ölünce ardında bir şey bırakmaz. Kımız ve Arbağ zehre karşı.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_ors_kurbagasi.gd
 
 const ARENA := Vector2(2450.0, 256.0)
@@ -29,21 +29,50 @@ func _run() -> void:
 	await _until(func() -> bool: return _player.health.current < full, 240)
 	_check("sıçrayıp üstüne iniyor", _player.health.current < full)
 
+	_check("vuruşu zehirliyor", _player.poison.is_active())
+	_check("HUD zehri gösteriyor", _level.hud.poison_label.visible)
+	_frog.set_physics_process(false)
+	var after_hit: float = _player.health.current
+	await _frames(400)
+	var lost: float = after_hit - _player.health.current
+	_check("zehir canı yavaş yavaş götürüyor (%.0f)" % lost, lost > 18.0 and lost < 34.0)
+	_check("zehir süresi dolunca geçiyor", not _player.poison.is_active() and not _level.hud.poison_label.visible)
+
+	_player.poison.infect(30.0, 6.0)
+	_player.flask.charges = 2
+	_player.health.take_damage(5.0)
+	_key(KEY_R, true)
+	await _frames(3)
+	_key(KEY_R, false)
+	await _frames(90)
+	_check("kımız zehri temizliyor", not _player.poison.is_active())
+
+	var leap: Resource = load("res://data/attacks/ors_leap.tres")
+	var arbag: Resource = load("res://data/talismans/arbag.tres")
+	root.get_node("GameManager").set_flag(arbag.save_flag())
+	_player.put_on(arbag)
+	_player.health.reset()
+	var hit := HitInfo.new()
+	hit.attack = leap
+	hit.damage = 1.0
+	hit.direction = 1
+	await _frames(60)
+	_player.hurtbox.receive(hit)
+	_check("Arbağ takılıyken zehir hafif ve kısa (%.1f)" % (_player.poison.rate * _player.poison.left),
+			_player.poison.rate * _player.poison.left < leap.poison * 0.3 and _player.poison.left < leap.poison_time)
+	_player.take_off(arbag)
+	_player.restore()
+
+	_player.health.take_damage(_player.health.current - 3.0)
+	_player.poison.infect(30.0, 6.0)
+	await _frames(120)
+	_check("zehir son canı da götürebilir", _player.is_dead() and _player.state_machine.current.name == &"Dead")
+
 	await _setup(120.0)
 	_frog.set_physics_process(false)
-	var at: Vector2 = _frog.global_position
 	_frog.die()
-	await _frames(5)
-	var irons := get_nodes_in_group(&"projectiles")
-	_check("ölünce yerinde kızgın demir kalıyor", irons.size() == 1
-			and absf(irons[0].global_position.x - at.x) < 4.0)
-	_player.health.reset()
-	full = _player.health.current
-	_player.respawn(at)
-	await _until(func() -> bool: return _player.health.current < full, 60)
-	_check("demire basan yanıyor", _player.health.current < full)
-	await _frames(240)
-	_check("demir soğuyup kayboluyor", get_nodes_in_group(&"projectiles").is_empty())
+	await _frames(10)
+	_check("ölünce ardında bir şey bırakmıyor", get_nodes_in_group(&"projectiles").is_empty())
 
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)

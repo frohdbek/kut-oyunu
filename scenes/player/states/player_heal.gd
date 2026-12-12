@@ -18,5 +18,6 @@ func physics_update(delta: float) -> void:
 		_drunk = true
 		player.flask.consume()
 		player.health.heal(player.flask.heal_amount)
+		player.poison.cure()
 	if _elapsed >= player.stats.heal_duration:
 		transition_to_neutral()

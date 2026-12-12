@@ -36,12 +36,13 @@ Kullanıcının ikinci oyun testinden çıkan maddeler (`.claude/commands/duzelt
 - [x] OD2-18 Kara Kuş'un ikinci formu
 
 ## G. Tamu ve Erlik Han
-- [ ] OD2-19 Örs Kurbağası'nın zehri ve karşı eşya
+- [x] OD2-19 Örs Kurbağası'nın zehri ve karşı eşya
 - [ ] OD2-20 Erlik Han'ın üç formu
 - [ ] OD2-21 Kut ile bedenin birliği
 - [ ] OD2-22 Savaşın dengesi ve kazanılabilirlik testi
 
 ## Kararlar
+- **OD2-19:** Vuruş 6 saniyede 26 can götüren zehir verir (üst üste binmez, süre yenilenir). HUD: can barı yeşile döner, yanında kalan saniye. Karşı eşya Arbağ takısı (afsun kesesi; İnan s. 145–148): zehir %75 az işler, yarıdan kısa sürer. Yeri Tamu'nun üst katı, ilk kurbağanın hemen önü. Kımız ve dinlenmek zehri siler. Kızgın demir kalktı (Temir Kan'ınki duruyor).
 - **OD2-18:** Kara Kuş baştan çizildi (tek tek tüylü kartal). Canı yarıya inince 3.6 saniyelik ara sahne: kanatlarını açar, tüylerine gök rengi ve şimşek yürür, büyür, fırtına kopar (gök kararır, gökte dev gölge, yağmur, şimşek; Düşük efektte şimşek ve yağmur yok). Yeni saldırılar: çift dalış, beşli tüy yelpazesi, alp'i sürükleyen kasırga (kalkan ardında dörtte biri), göğe çıkıp tüy yağmuru (yerde işaretlenir, aralar güvenli). Zaferle hava açılır.
 - **OD2-17:** Tüy oktan iki kat hızlı (430 px/sn), ıslıkla gelir, zemine saplanır. Kalkan tutar, parry edilmez. Takla yalnızca ilk 0.09 saniyesinde kurtarır (PlayerStats.tight_iframe). Kara Kuş (ilk formda iki, ikincide beş), Tuğrul (üç) ve Kuzgun (tek) atar. Kordoy atmaz: kendi saldırısı kokuşmuş bulut. Kuşlar boss savaşı sürerken arenaya karışmaz.
 - **OD2-16:** Beş bölgede 86 nesne, on tür: Oba çadır sandığı ve çömlek; Orman çürük kütük ve mantar; Mağara kemik yığını, kazan, çömlek; Bayterek kuru dal ve yel uyası; Tamu kara çömlek ve küp. Her vuruş, takla ve atla geçiş kırar, yolu kesmez. Kırılınca %2 bir yudum kımız, %10 5-15 Kut. Vuruş Tin kazandırmaz (yoksa çömlekten Tin toplanırdı). Dinlenince döner.

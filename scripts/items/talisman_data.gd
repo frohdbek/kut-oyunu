@@ -12,6 +12,7 @@ extends ItemData
 @export var knot_hold_bonus := 0.0 ## Süreli düğümlerin tutma süresine eklenen oran
 @export_range(0.0, 1.0) var spirit_drain_cut := 0.0 ## Ruh dışarıdayken Tin'in daha yavaş gitmesi, oran
 @export_range(0.0, 1.0) var spell_cost_cut := 0.0 ## Büyülerin Tin bedelinden düşülen oran
+@export_range(0.0, 1.0) var poison_resist := 0.0 ## Zehrin götürdüğü candan ve süresinden düşülen oran; 1 zehri hiç tutturmaz
 @export_range(0.0, 1.0) var spirit_foe_defense := 0.0 ## Ruhani yaratıkların vuruşundan düşülen oran
 
 

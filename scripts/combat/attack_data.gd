@@ -19,6 +19,8 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export var can_be_parried := true
 @export var can_be_blocked := true ## Tuzaklarda kapalı: kalkan değil takla kurtarır
 @export var outruns_roll := false ## Takla yalnızca ilk anında kurtarır (`PlayerStats.tight_iframe`); kalkan durdurur
+@export var poison := 0.0 ## İsabet edince `poison_time` boyunca götürdüğü toplam can (yalnızca alp'i zehirler)
+@export var poison_time := 6.0
 @export var is_spell := false ## Kam büyüsünün vuruşu; kılıcın geçtiği üzüt yalnızca buna dağılır
 @export var is_spirit := false ## Ruhani bir yaratığın vuruşu (Albastı, klonlar); Kızıl Şerit buna karşı korur
 @export var breaks_guard := false ## Kalkanı yarar: hasar vermez ama kalkanlı düşman sersemler

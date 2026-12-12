@@ -376,6 +376,8 @@ func _talisman_stats(talisman: TalismanData) -> String:
 		parts.append("Ruh Tin'i %d%% yavaş harcar" % roundi(talisman.spirit_drain_cut * 100.0))
 	if talisman.spirit_foe_defense > 0.0:
 		parts.append("Ruhani yaratıklara %d%%" % roundi(talisman.spirit_foe_defense * 100.0))
+	if talisman.poison_resist > 0.0:
+		parts.append("Zehre %d%%" % roundi(talisman.poison_resist * 100.0))
 	if talisman.spell_cost_cut > 0.0:
 		parts.append("Büyü bedeli -%d%%" % roundi(talisman.spell_cost_cut * 100.0))
 	if talisman.seals_spirit:

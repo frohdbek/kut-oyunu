@@ -3,6 +3,7 @@ extends CanvasLayer
 
 @export var pixels_per_point := 1.2 ## Barlar özellik arttıkça uzar
 @export var max_bar_width := 300.0
+@export var poison_color := Color(0.36, 0.6, 0.2) ## Zehirliyken can barının rengi
 @export var title_fade := 0.8
 @export var title_hold := 1.8
 @export var subtitle_hold := 4.0
@@ -16,6 +17,8 @@ var _blindfold: TextureRect
 @onready var stamina_bar: StatBar = $StaminaBar
 @onready var tin_bar: StatBar = $TinBar
 @onready var flask_label: Label = $FlaskLabel
+@onready var poison_label: Label = $PoisonLabel
+@onready var _health_color := health_bar.fill_color
 @onready var weapon_label: Label = $WeaponLabel
 @onready var spell_label: Label = $SpellLabel
 @onready var kut_label: Label = $KutLabel
@@ -34,6 +37,7 @@ func bind(player: Player) -> void:
 	_show_kut(GameManager.kut)
 	player.flask.changed.connect(_show_flask)
 	_show_flask(player.flask.charges)
+	player.poison.changed.connect(_show_poison)
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
 	_show_weapon(player)
 	player.spells_changed.connect(_show_spell.bind(player))
@@ -121,6 +125,15 @@ func _show_kut(amount: int) -> void:
 
 func _show_flask(charges: int) -> void:
 	flask_label.text = str(charges)
+
+
+## Zehir: can barı yeşile döner, yanında kalan saniye yazar.
+func _show_poison(seconds: float) -> void:
+	var active := seconds > 0.0
+	poison_label.visible = active
+	poison_label.text = "Zehir  %d" % ceili(seconds)
+	health_bar.fill_color = poison_color if active else _health_color
+	health_bar.queue_redraw()
 
 
 ## Tek silah varken adını göstermeye gerek yok.
