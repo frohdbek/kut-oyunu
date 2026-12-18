@@ -489,7 +489,7 @@ res://
 - Kayıt sistemi JSON ile `user://` klasörüne
 - Her çalışan özellikten sonra git commit at
 - Testler `tests/` klasöründe; değişiklikten sonra çalıştır: `godot --headless --fixed-fps 60 --path . -s res://tests/test_<ad>.gd`. `user://` gerçek kaydı da tutar: aynı anda iki oyun çalışacaksa her birine ayrı `APPDATA` ver
-- **Paketleme (Windows):** `godot --headless --path . --export-pack Windows build/KUT/KUT.pck`, yanına Godot programının kopyası `KUT.exe` adıyla konur; ikisi aynı klasörde durmalı. `build/` git'e girmez. Yayın için dışa aktarma şablonları kurulup `--export-release Windows` kullanılmalı Her paketten sonra `tools/export_check.gd` projede ve pakette çalıştırılıp çıktılar karşılaştırılır: dışa aktarma bazı değerleri sessizce bozabilir
+- **Paketleme (Windows):** `godot --headless --path . --export-pack Windows build/KUT/KUT.pck`, yanına Godot programının kopyası `KUT.exe` adıyla konur; ikisi aynı klasörde durmalı. `build/` git'e girmez. Yayın için dışa aktarma şablonları kurulup `--export-release Windows` kullanılmalı Her paketten sonra `tools/export_check.gd` projede ve pakette çalıştırılıp çıktılar karşılaştırılır: dışa aktarma bazı değerleri sessizce bozabilir. Yayından önce pakette gizli dosya kalmadığına bak: `all_resources` noktayla başlayan json dosyalarını da alır, `.mcp.json` (API anahtarı) bu yüzden `exclude_filter` içindedir
 - Yeni bosslar `Boss` sınıfından türesin ve bir `BossArena` sahnesine konsun (`scenes/bosses/`)
 
 ## 12. Yol Haritası
