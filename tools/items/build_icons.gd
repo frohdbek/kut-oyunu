@@ -37,6 +37,7 @@ var _icons := {
 	yada_tasi = _yada_tasi,
 	demir_asa = _demir_asa,
 	arbag = _arbag,
+	kam_cingiragi = _kam_cingiragi,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -470,6 +471,18 @@ func _arbag(canvas: Canvas) -> void:
 		canvas.dot(Vector2(lerpf(-6.0, 6.0, t), 3.0 + sin(t * TAU) * 2.4), Palette.CRIMSON[3 if i % 3 else 2])
 		canvas.dot(Vector2(lerpf(-6.0, 6.0, t), 4.0 + sin(t * TAU) * 2.4), Palette.CRIMSON[1])
 	canvas.dot(Vector2(6, 2), Palette.GOLD[3])
+
+
+## Kam çıngırağı: deri kayışta üç bakır koni, içlerinde dil.
+func _kam_cingiragi(canvas: Canvas) -> void:
+	canvas.capsule(Vector2(-8, -7), Vector2(8, -7), 1.8, 1.8, Palette.LEATHER)
+	for i in 3:
+		var x := -6.0 + i * 6.0
+		var low := 5.0 + (3.0 if i == 1 else 0.0)
+		canvas.line(Vector2(x, -6), Vector2(x, -2), Palette.LEATHER[2])
+		canvas.cloth(PackedVector2Array([Vector2(x - 1, -3), Vector2(x + 1, -3), Vector2(x + 3, low), Vector2(x - 3, low)]), Palette.GOLD)
+		canvas.dot(Vector2(x, low + 2), Palette.GOLD[3])
+		canvas.dot(Vector2(x, low + 1), Palette.GOLD[1])
 
 
 ## Yada taşı: yumurta biçimli boz taş, içinde mavi damar.

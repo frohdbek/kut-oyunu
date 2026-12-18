@@ -1,0 +1,144 @@
+extends SceneTree
+## GN-01 testi: Tamu'nun yeni parçaları. Kıl köprü zırhın ağırlığına göre kopar, düğümü çözülünce kopmaz; çekiç, kurşun
+## ve kara su yaralar; üç ocak Alazlama ile yanınca kapı açılır; Oba kapısı önce yalnızca Tamu tarafından açılır.
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_tamu_genis.gd
+
+const TAMU := "res://scenes/levels/tamu/tamu.tscn"
+const OBA := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+
+var _failures := 0
+var _save: Node
+var _level: Node2D
+var _player: CharacterBody2D
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	_save = root.get_node("SaveManager")
+	_save.save_path = "user://test_save.json"
+	_save.delete_save()
+	_save.load_game()
+	await _open(TAMU)
+	await _bridges()
+	await _hazards()
+	await _hearths()
+	_check("OcakOtag dinlenme yeri", _level.get_node("OcakOtag").tree_id == "tamu_otag")
+	_check("Kam Çıngırağı alp'in takı listesinde", _player.talismans.any(func(item: Resource) -> bool: return item.id == "kam_cingiragi"))
+	await _close()
+	await _open(TAMU)
+	_check("ocaklar, kapı ve köprü kayıtta", _level.get_node("SonukOcak1").is_lit and _level.get_node("ColKapisi").is_open and _level.get_node("KilKopru3").is_braided)
+	await _close()
+	await _gate()
+	_save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _bridges() -> void:
+	var bridge: Node2D = _level.get_node("KilKopru1")
+	var light: Node2D = _level.get_node("KilKopru3")
+	for armor: Array in [["kaftan", true, true], ["golge_zirhi", true, false], ["kuyak", false, false]]:
+		_player.armor = load("res://data/armors/%s.tres" % armor[0])
+		for pair: Array in [[bridge, armor[1]], [light, armor[2]]]:
+			_player.respawn(pair[0].global_position + Vector2(0, -2))
+			await _frames(70)
+			var stayed: bool = _player.global_position.y < pair[0].global_position.y + 8.0
+			_check("%s: %s %s" % [armor[0], pair[0].name, "taşıyor" if pair[1] else "kopuyor"], stayed == pair[1])
+			await _frames(int(60 * 4.3))
+			_check("%s: yeniden gerili" % pair[0].name, pair[0].state == 0)
+	var seal: Node2D = _level.get_node("KilDugum3")
+	var bank := light.global_position + Vector2(-light.length * 0.5 - 12.0, -20)
+	_check("düğüme yakadan ruh erişiyor (%d px)" % seal.global_position.distance_to(bank), seal.global_position.distance_to(bank) < _player.spirit.tether_length())
+	seal.untie()
+	_player.respawn(light.global_position + Vector2(0, -2))
+	await _frames(90)
+	_check("örülen köprü ağır zırhı taşıyor", _player.global_position.y < light.global_position.y + 8.0)
+	_player.armor = _player.armors[0]
+
+
+func _hazards() -> void:
+	var hammer: Node2D = _level.get_node("Cekic4")
+	_player.respawn(hammer.global_position + Vector2(0, -2))
+	_check("çekiç üç saniyede vuruyor", await _hurt(200))
+	_player.respawn(_level.get_node("Kursun3").global_position + Vector2(0, -4))
+	_check("kurşun yakıyor", await _hurt(60))
+	_player.respawn(Vector2(107 * 16, 62 * 16 - 2))
+	await _frames(20)
+	var shore := _player.global_position
+	_player.global_position = Vector2(97 * 16, 62 * 16 + 4)
+	_check("kara su yaralıyor", await _hurt(60))
+	await _frames(20)
+	_check("ve son basılan kıyıya atıyor", _player.global_position.distance_to(shore) < 60.0 and not _player.is_dead())
+	var stone: Node2D = _level.get_node("BatanTas1")
+	_player.respawn(stone.global_position + Vector2(0, -2))
+	await _frames(25)
+	_check("batan taş önce taşıyor", _player.is_on_floor() and _player.global_position.y < stone.global_position.y + 6.0)
+	await _frames(60)
+	_check("sonra batıyor", _player.global_position.distance_to(stone.global_position) > 12.0)
+
+
+func _hearths() -> void:
+	var fire: Resource = load("res://data/spells/alazlama.tres")
+	var gate: Node = _level.get_node("ColKapisi")
+	for i in 3:
+		var hearth: Node2D = _level.get_node("SonukOcak%d" % (i + 1))
+		_check("ocak %d sönük, kapı kapalı" % (i + 1), not hearth.is_lit and not gate.is_open)
+		_player.respawn(hearth.global_position + Vector2(20, -2))
+		await _frames(10)
+		fire.cast(_player)
+		await _frames(5)
+		_check("Alazlama ocağı yakıyor", hearth.is_lit)
+	await _frames(90)
+	_check("üç ocak yanınca kapı açık", gate.is_open)
+
+
+func _gate() -> void:
+	for step: Array in [[-30, false, "Oba'dan açılmıyor"], [30, true, "Tamu tarafından açılıyor"]]:
+		await _open(OBA)
+		var gate: Node2D = _level.get_node("TamuKapisi")
+		_player.respawn(gate.global_position + Vector2(step[0], -2))
+		await _frames(20)
+		gate.interactable.interacted.emit()
+		await _frames(80)
+		_check(step[2], gate.is_open == step[1])
+		await _close()
+	await _open(OBA)
+	_check("kapı kayıtta açık, iki yana geçiliyor", _level.get_node("TamuKapisi").is_open)
+	await _close()
+
+
+func _hurt(limit: int) -> bool:
+	var before: float = _player.health.current
+	for i in limit:
+		await physics_frame
+		if _player.health.current < before:
+			return true
+	return false
+
+
+func _open(path: String) -> void:
+	_level = load(path).instantiate()
+	root.add_child(_level)
+	await _frames(10)
+	_player = _level.player
+	for enemy in get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
+	await _frames(2)
+
+
+func _close() -> void:
+	_level.queue_free()
+	await _frames(3)
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(label: String, passed: bool) -> void:
+	print("%s  %s" % ["OK  " if passed else "HATA", label])
+	_failures += int(not passed)

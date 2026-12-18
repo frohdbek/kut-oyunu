@@ -1,19 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/backgrounds/magara_sky.png" id="sky"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/magara_far.png" id="far"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/magara_middle.png" id="middle"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/magara_near.png" id="near"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tamu_sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tamu_far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tamu_middle.png" id="middle"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tamu_near.png" id="near"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/orman_fog.png" id="fog"]
 [ext_resource type="Script" path="res://scenes/levels/foreground.gd" id="front_script"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/dag_front.png" id="front"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/magara_front.png" id="front"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/magara_front.png" id="deep_front"]
 [ext_resource type="PackedScene" path="res://scenes/levels/atmosphere/atmosphere.tscn" id="atmosphere"]
 [ext_resource type="Resource" path="res://scenes/levels/atmosphere/tamu.tres" id="surface"]
 [ext_resource type="Resource" path="res://scenes/levels/atmosphere/tamu.tres" id="deep"]
-[ext_resource type="PackedScene" path="res://scenes/levels/landmark.tscn" id="landmark"]
 
-[node name="MagaraBackground" type="Node2D"]
+[node name="TamuBackground" type="Node2D"]
 
 [node name="SkyLayer" type="CanvasLayer" parent="."]
 layer = -10
@@ -22,13 +21,10 @@ layer = -10
 texture_filter = 2
 texture = ExtResource("sky")
 centered = false
-
-[node name="Bayterek" parent="." instance=ExtResource("landmark")]
-modulate = Color(0.68, 0.66, 0.78, 1)
-near_from = 0.35
-near_to = 0.45
+modulate = Color(1.9, 1.7, 1.6, 1)
 
 [node name="Far" type="Parallax2D" parent="."]
+modulate = Color(2.1, 1.8, 1.7, 1)
 z_index = -20
 scroll_scale = Vector2(0.08, 0)
 repeat_size = Vector2(640, 0)
@@ -40,6 +36,7 @@ texture = ExtResource("far")
 centered = false
 
 [node name="Middle" type="Parallax2D" parent="."]
+modulate = Color(1.7, 1.5, 1.5, 1)
 z_index = -20
 scroll_scale = Vector2(0.2, 0)
 repeat_size = Vector2(640, 0)
@@ -56,7 +53,7 @@ scroll_scale = Vector2(0.26, 0)
 repeat_size = Vector2(640, 0)
 repeat_times = 3
 autoscroll = Vector2(-7, 0)
-modulate = Color(0.75, 0.75, 0.9, 0.22)
+modulate = Color(0.7, 0.24, 0.16, 0.16)
 scroll_offset = Vector2(0, 140)
 
 [node name="Image" type="Sprite2D" parent="MistBehind"]

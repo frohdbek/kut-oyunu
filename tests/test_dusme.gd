@@ -6,7 +6,7 @@ const KURGAN := "res://scenes/levels/yazi/kurgan_yazisi.tscn"
 ## Bilinen yüksek kenarlar: çıkılamayan kaya sırtı ve tahta basamaklı kuyuların basamak atlanan yanı (bölüm → sütunlar)
 const KNOWN := {
 	"res://scenes/levels/magara/tepegoz_magarasi.tscn": [98, 101],
-	"res://scenes/levels/tamu/tamu.tscn": [65, 66],
+	"res://scenes/levels/tamu/tamu.tscn": [64, 65, 66, 100, 117, 130, 147, 190], ## Kuyular ve kopan köprülerin altı: 12-13 karo, yaralamaz
 }
 
 var _failures := 0

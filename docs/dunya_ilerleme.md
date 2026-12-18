@@ -16,6 +16,8 @@
 
 ## Uygulama maddeleri
 
+`[~]` iskelet ya da yarım demektir; eksik kısmı yanında yazar. Genişletme: `docs/genisletme.md`.
+
 Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler → commit `[DT-xx] ...`.
 
 - [x] DT-01 Ak Yazı: hendeğe yaya basamağı, yaya yolunu test et
@@ -27,7 +29,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-07 Kam yetenekleri sistemi: SpellData, iki yuva, C/RT ve V/sol ok, Heybe Kam sekmesi, Tin bedeli, Davul büyüsü, kayıt, test
 - [x] DT-08 Büyüler: Alazlama, Aba Töz, Kut Çekme, Yel Soluğu; yerleşim, test
 - [x] DT-09 Geyik Boynuzu Tokmak takısı
-- [x] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (iskelet)
+- [x] DT-10 Kırılan duvar (`BreakableWall`) ve Oba gizli odası OBA-18 (Tamu'dan gelen kapı GN-01'de)
 - [x] DT-11 Balbal Beyi mini boss ve OBA-18 ödülleri (Kızıl Şerit taşınırsa, Balbal Taşı Parçası)
 - [x] DT-12 Üzüt düşmanı (sprite, ses, davranış, yerleşim, test)
 - [x] DT-13 Azgın Ocak İyesi ve ocağa saçı
@@ -35,21 +37,21 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-15 Ulu Arçura ve Aşçıbaşı mini bossları
 - [x] DT-16 Bezirgan (tüccar NPC, alış menüsü)
 - [x] DT-17 Kol nesnesi ve ruh + kol bulmacası
-- [x] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası)
+- [~] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası) — eksik: açtığı kurgan odası, yaya kovalayanı çektiği çukur
 - [x] DT-19 Demirci Tarkan Usta ve silah geliştirme
 - [x] DT-20 Çomak ve Yay
-- [x] DT-21 Bayterek'in Dalları
-  - [x] DT-21a Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
+- [~] DT-21 Bayterek'in Dalları — eksik: dört kat (kaz geçidi, Demir Kazık ve Yayuçı, ay dalı, güneş dalı)
+  - [~] DT-21a (eksik: 110 × 170 boyut, dokuz kertik) Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
   - [x] DT-21b Kuzgun
   - [x] DT-21c Kara Kız
   - [x] DT-21d Hollotuk
-  - [x] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava
+  - [~] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava — eksik: kendi göğü, bulut basamaklar, kat kat ışık, itici rüzgâr
   - [x] DT-21f Tuğrul (mini boss)
-  - [x] DT-21g Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
-- [x] DT-22 Yer Ucu ve Tamu (kalanı Ertelenenler'de)
-  - [x] DT-22a Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
+  - [~] DT-21g (eksik: alp'i taşıması, yavru çizimi, müzik) Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
+- [~] DT-22 Yer Ucu ve Tamu (kalanı Ertelenenler'de)
+  - [~] DT-22a (eksik: Kara Alp) Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
   - [x] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
-  - [x] DT-22c Erlik Han
+  - [~] DT-22c Erlik Han — eksik: müzik, üç son
 
 ## Kararlar
 
@@ -109,6 +111,6 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 - **Kara Kuş'un kendi müziği, yavru çizimi ve fırtınası (DT-21g):** Yelbegen'in müziği kullanılıyor; yavrular kodla çizilen yuvarlaklar. Planlanan fırtına (rüzgârın alp'i itmesi) yapılmadı, faz 2 yalnızca tüy atışı.
 
-- **Tamu'nun kalanı (DT-22b):** Ocak dinlenme nesnesi, kıl köprü (zırh ağırlığıyla kopan), Yek'in kendi çizimi, Örs Kurbağası, Kordoy, Aldaçı, mini bosslar Yutpa ve Temir Kan, Pay-Tengis kıyısı, Tamu → Oba (OBA-18) tek yönlü kısayolu.
+- **Yapıldı (GN-01, `docs/genisletme.md`) — Tamu'nun kalanı (DT-22b):** Ocak dinlenme nesnesi, kıl köprü (zırh ağırlığıyla kopan), Yek'in kendi çizimi, Örs Kurbağası, Kordoy, Aldaçı, mini bosslar Yutpa ve Temir Kan, Pay-Tengis kıyısı, Tamu → Oba (OBA-18) tek yönlü kısayolu.
 
 - **Erlik Han'ın kendi çizimi, müziği ve üç son (DT-22c):** Erlik Han için büyük boss çizimi ve müzik; savaştan sonra hanın ruhunun yazgısına göre üç son, Asena'nın "Seni buraya ilk ben getirmedim" sahnesi.

@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/sacred_tree.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/asena.tscn" id="asena"]
+[ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/erlik_ocagi_frames.tres" id="frames"]
+[ext_resource type="Shader" path="res://scenes/objects/world/wind_prop.gdshader" id="wind"]
+[ext_resource type="Shader" path="res://scenes/objects/world/sparks.gdshader" id="sparks"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(44, 40)
+
+[sub_resource type="ShaderMaterial" id="wind"]
+shader = ExtResource("wind")
+shader_parameter/frame = Vector2(96, 88)
+shader_parameter/foot = Vector2(48, 84)
+shader_parameter/stiff = -1.0
+shader_parameter/low = 16.0
+shader_parameter/high = 74.0
+shader_parameter/bend = Vector2(5, 0)
+shader_parameter/ripple = 0.05
+
+[sub_resource type="ShaderMaterial" id="motes"]
+shader = ExtResource("sparks")
+shader_parameter/width = 40.0
+shader_parameter/rise = 80.0
+shader_parameter/lifetime = 2.6
+shader_parameter/hot = Color(1, 0.75, 0.35, 1)
+shader_parameter/cold = Color(0.8, 0.2, 0.08, 1)
+shader_parameter/halo = 0.7
+
+[node name="Ocak" type="Area2D" groups=["sacred_trees"]]
+z_index = -1
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1")
+dormant_tint = Color(0.82, 0.74, 0.76, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("area")
+
+[node name="Light" type="Node2D" parent="."]
+
+[node name="Glow" type="Sprite2D" parent="Light"]
+modulate = Color(1, 0.5, 0.18, 0.42)
+material = SubResource("add")
+position = Vector2(0, -34)
+scale = Vector2(2, 2)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+flicker = 0.3
+speed = 1.6
+energy = 1.5
+
+[node name="Motes" type="MeshInstance2D" parent="Light"]
+z_index = 2
+material = SubResource("motes")
+position = Vector2(0, -24)
+script = ExtResource("swarm")
+count = 40
+bounds = Rect2(-60, -110, 120, 130)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+material = SubResource("wind")
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-48, -84)
+script = ExtResource("prop")
+
+[node name="Coals" type="Sprite2D" parent="."]
+modulate = Color(1, 0.42, 0.14, 0.34)
+material = SubResource("add")
+position = Vector2(0, -22)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+reach = 2.4
+casts_shadow = true
+
+[node name="Asena" parent="." instance=ExtResource("asena")]
+position = Vector2(-62, 0)
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = -40.0
+offset_top = -104.0
+offset_right = 40.0
+offset_bottom = -88.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "E: Isın"
+horizontal_alignment = 1

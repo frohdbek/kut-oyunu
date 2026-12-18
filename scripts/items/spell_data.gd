@@ -44,6 +44,10 @@ func cast(player: Player) -> bool:
 	match effect:
 		Effect.DRUM, Effect.FIRE, Effect.WIND:
 			_strike_around(player)
+			if effect == Effect.FIRE:
+				for hearth: ColdHearth in player.get_tree().get_nodes_in_group(&"cold_hearths"):
+					if _reaches(player, hearth.global_position + Vector2(0, -12)):
+						hearth.ignite()
 		Effect.GUARD:
 			player.boons.guard(guard_ratio, guard_time)
 		Effect.KUT_DRAW:

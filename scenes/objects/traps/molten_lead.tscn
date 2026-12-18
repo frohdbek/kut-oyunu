@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/traps/molten_lead.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/trap_lead.tres" id="attack"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[node name="MoltenLead" type="Area2D"]
+z_index = 1
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("1")
+attack = ExtResource("attack")
+continuous = true
+repeat_delay = 1.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 0.42, 0.12, 0.35)
+material = SubResource("add")
+position = Vector2(0, -2)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+flicker = 0.2
+speed = 2.4
+energy = 1.3

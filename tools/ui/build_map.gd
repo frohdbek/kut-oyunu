@@ -26,7 +26,7 @@ const REGIONS := [
 const TREES := {
 	giris = "Oba'nın girişi", bozkir = "Bozkırın başı", orman_agzi = "Orman ağzı", orman_ici = "Orman içi",
 	agil = "Çobanın ağılı", magara_ici = "Mağaranın derini",
-	bayterek_besinci = "Göğün beşinci katı", tamu_ocak = "Erlik'in ocağı", kurgan_yazisi = "Balbal dizisi",
+	bayterek_besinci = "Göğün beşinci katı", tamu_ocak = "Erlik'in ocağı", tamu_otag = "Otağın önü", kurgan_yazisi = "Balbal dizisi",
 	ak_yazi = "Bayterek'in dibi", yer_ucu = "Kökün yanı",
 }
 

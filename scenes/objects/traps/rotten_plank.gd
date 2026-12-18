@@ -6,6 +6,7 @@ extends StaticBody2D
 @export var return_time := 3.0
 @export var fall_distance := 60.0
 @export var fall_time := 0.45
+@export var crack_sound := &"plank_crack"
 
 var is_fallen := false
 
@@ -36,7 +37,7 @@ func reset() -> void:
 
 
 func _collapse() -> void:
-	AudioManager.play_at(&"plank_crack", global_position)
+	AudioManager.play_at(crack_sound, global_position)
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_tween.tween_method(_shake, 0.0, 1.0, hold_time)
 	_tween.tween_callback(_drop)

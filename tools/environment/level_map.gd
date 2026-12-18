@@ -9,7 +9,8 @@ extends SceneTree
 ##   fill x0 y0 x1 y1 <harf>     dikdörtgeni doldurur (karo koordinatı, uçlar dahil).
 ##                               Ön katman: # S = _ (_ siler). Arka katman: w r | , (virgül siler)
 ##   row y x0 <dizi>             x0'dan başlayarak bir satırı harf harf yazar (aynı harfler)
-##   add <ad> <sahne.tscn> x y [özellik=değer ...]   sahne örneği koyar; x y piksel. Değer Godot ifadesidir (str_to_var)
+##   add <ad> <sahne.tscn> x y [özellik=değer ...]   sahne örneği koyar; x y piksel. Değer Godot ifadesidir (str_to_var);
+##                               @Ad bölümdeki düğümdür (bound=@Kapi)
 ##   move <ad> x y               düğümü taşır (piksel)
 ##   set <ad> özellik=değer ...  düğümün özelliğini değiştirir
 ##   remove <ad>                 düğümü siler
@@ -109,17 +110,17 @@ func _apply(level: Node, text: String) -> bool:
 				var node: Node = load(parts[2]).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 				node.name = parts[1]
 				node.position = Vector2(float(parts[3]), float(parts[4]))
-				_set_props(node, parts.slice(5))
 				var anchor := level.get_node_or_null("SpawnPoint")
 				level.add_child(node)
 				if anchor != null:
 					level.move_child(node, anchor.get_index())
 				node.owner = level
+				_set_props(level, node, parts.slice(5))
 			"move":
 				var node: Node2D = level.get_node(parts[1])
 				node.position = Vector2(float(parts[2]), float(parts[3]))
 			"set":
-				_set_props(level.get_node(parts[1]), parts.slice(2))
+				_set_props(level, level.get_node(parts[1]), parts.slice(2))
 			"remove":
 				var node := level.get_node(parts[1])
 				level.remove_child(node)
@@ -141,9 +142,9 @@ func _put(tiles: TileMapLayer, back: TileMapLayer, cell: Vector2i, c: String) ->
 		back.set_cell(cell, 0, BACK[c])
 
 
-func _set_props(node: Node, props: Array) -> void:
+func _set_props(level: Node, node: Node, props: Array) -> void:
 	for prop in props:
 		var eq: int = prop.find("=")
 		var key: String = prop.substr(0, eq)
-		var value: Variant = str_to_var(prop.substr(eq + 1).replace("\\s", " "))
-		node.set(key, value)
+		var text: String = prop.substr(eq + 1).replace("\\s", " ")
+		node.set(key, level.get_node(text.substr(1)) if text.begins_with("@") else str_to_var(text))

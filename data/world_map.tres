@@ -12,7 +12,8 @@ regions = Array[Dictionary]([{
 &"color": Color(0.34117648, 0.40784314, 0.627451, 1),
 &"exits": {
 "oba_orman": Vector2(116.5, 41),
-"oba_yazi": Vector2(186, 20)
+"oba_yazi": Vector2(186, 20),
+"tamu_oba": Vector2(191.5, 41)
 },
 &"id": "yagmalanmis_oba",
 &"level": "res://scenes/levels/oba/yagmalanmis_oba.tscn",
@@ -168,11 +169,12 @@ regions = Array[Dictionary]([{
 }
 }, {
 &"boss": {
-&"at": Vector2(121, 48),
+&"at": Vector2(112, 102),
 &"id": "erlik_han"
 },
 &"color": Color(0.7529412, 0.2509804, 0.21176471, 1),
 &"exits": {
+"tamu_oba": Vector2(1.5, 84),
 "yer_tamu": Vector2(1.5, 12)
 },
 &"id": "tamu",
@@ -180,11 +182,13 @@ regions = Array[Dictionary]([{
 &"name": "Tamu",
 &"offset": Vector2(938, 72),
 &"posts": {},
-&"rect": Rect2i(0, 0, 160, 60),
+&"rect": Rect2i(0, 0, 240, 110),
 &"tree_names": {
-"tamu_ocak": "Erlik'in ocağı"
+"tamu_ocak": "Erlik'in ocağı",
+"tamu_otag": "Otağın önü"
 },
 &"trees": {
-"tamu_ocak": Vector2(25, 12)
+"tamu_ocak": Vector2(25, 12),
+"tamu_otag": Vector2(103.5, 102)
 }
 }])

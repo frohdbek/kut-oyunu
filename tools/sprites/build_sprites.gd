@@ -126,6 +126,16 @@ var _variants := {
 	kir_yuva = ["res://tools/environment/breakables.gd", "yuva"],
 	kir_kara_comlek = ["res://tools/environment/breakables.gd", "kara_comlek"],
 	kir_kara_kup = ["res://tools/environment/breakables.gd", "kara_kup"],
+	erlik_ocagi = ["res://tools/environment/tamu_props.gd", "ocak"],
+	ocak_tas = ["res://tools/environment/tamu_props.gd", "ocak_tas"],
+	ocak_alev = ["res://tools/environment/tamu_props.gd", "ocak_alev"],
+	batan_tas = ["res://tools/environment/tamu_props.gd", "batan_tas"],
+	demir_cekic = ["res://tools/environment/tamu_props.gd", "cekic"],
+	erlik_orsu = ["res://tools/environment/tamu_props.gd", "ors"],
+	erlik_korugu = ["res://tools/environment/tamu_props.gd", "koruk"],
+	erlik_tahti = ["res://tools/environment/tamu_props.gd", "taht"],
+	otag_diregi = ["res://tools/environment/tamu_props.gd", "direk"],
+	kam_iskeleti = ["res://tools/environment/tamu_props.gd", "kam"],
 }
 
 

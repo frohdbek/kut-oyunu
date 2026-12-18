@@ -1,0 +1,9 @@
+# GN-01: Balbal Beyi'nin odasının doğusundan Tamu'ya inen yol; kapısı yalnızca Tamu tarafından açılır
+fill 172 41 193 44 S
+fill 172 45 193 65 #
+fill 169 37 193 40 _
+fill 169 37 193 40 w
+fill 178 37 187 38 r
+add TamuKapisi res://scenes/objects/shortcut_gate.tscn 2760 656 gate_id="tamu" opens_from=1 locked_lines=PackedStringArray("Kapının\sardından\ssıcak\sbir\ssoluk\sgeliyor.","Üstünde\stek\sharf:\sborç.\sBu\syandan\stutacak\syeri\syok.")
+add ExitToTamu res://scenes/objects/level_exit.tscn 3064 656 target_level="res://scenes/levels/tamu/tamu.tscn" exit_id="tamu_oba" arrival_offset=Vector2(-56,0) mouth_length=40.0 mouth_height=64.0 mouth_color=Color(0.1,0.02,0.02)
+add KemikTamuYolu res://scenes/objects/decor/bone_pile.tscn 2888 656

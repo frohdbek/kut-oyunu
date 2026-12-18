@@ -326,8 +326,16 @@ func _place_kut_pile() -> void:
 		return
 	_kut_pile = KUT_PILE.instantiate()
 	_kut_pile.position = GameManager.dropped_position
+	if _is_buried(GameManager.dropped_position): # Bölüm genişledi, eski kayıttaki yer kayanın içinde kaldı
+		var tree := _checkpoint_tree()
+		_kut_pile.position = (tree.global_position if tree else spawn_point.global_position) + Vector2(40, 0)
 	_kut_pile.collected.connect(_on_kut_collected)
 	add_child(_kut_pile)
+
+
+func _is_buried(at: Vector2) -> bool:
+	var data := tiles.get_cell_tile_data(tiles.local_to_map(at + Vector2(0, -4)))
+	return data != null and data.get_custom_data("kind") in [&"earth", &"stone"]
 
 
 func _on_enemy_died(enemy: Enemy) -> void:

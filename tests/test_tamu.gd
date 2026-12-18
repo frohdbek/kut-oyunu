@@ -11,6 +11,7 @@ const JUMP_COLS := 5
 
 var _failures := 0
 var _tiles: TileMapLayer
+var _boards: Dictionary[Vector2i, bool] = {} ## Karo olmayan basamaklar: kıl köprüler ve batan taşlar
 
 
 func _initialize() -> void:
@@ -57,14 +58,18 @@ func _run() -> void:
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		kinds[enemy.stats.display_name] = true
 		# Uçanlar (Kuzgun ailesi) yere basmaz
-		var grounded: bool = enemy.is_on_floor() or "dive_attack" in enemy or enemy.is_in_group(&"bosses")
+		var grounded: bool = enemy.is_on_floor() or "dive_attack" in enemy or enemy.stats.display_name == "Üzüt" or enemy.is_in_group(&"bosses")
 		if not grounded or enemy.state_machine.current.name not in [&"Idle", &"Asleep", &"Landed"]:
 			misplaced.append(enemy.name)
 	_check("düşmanlar yerinde %s" % [misplaced], misplaced.is_empty())
 	_check("Örs Kurbağası, Kordoy ve Aldaçı Tamu'da", kinds.has("Örs Kurbağası") and kinds.has("Kordoy") and kinds.has("Aldaçı"))
 	_tiles = level.get_node("Tiles")
+	for board: Node2D in get_nodes_in_group(&"traps"):
+		var half: float = board.length * 0.5 if "creak_time" in board else 24.0 if "crack_sound" in board else 0.0
+		for x in range(int(board.position.x - half), int(board.position.x + half), 16):
+			_boards[_tiles.local_to_map(Vector2(x, board.position.y))] = true
 	var start := _tiles.local_to_map(player.global_position + Vector2(0, -4))
-	var otag := Vector2i(140, 47)
+	var otag := Vector2i(142, 101)
 	var down := _reachable(start)
 	_check("ocaktan otağa iniliyor", down.has(otag))
 	var up := _reachable(otag)
@@ -72,6 +77,9 @@ func _run() -> void:
 	for c: Vector2i in up:
 		top = mini(top, c.y)
 	_check("otağdan ocağa geri çıkılıyor (%d)" % top, up.has(start))
+	for place: Array in [["kıl köprülerin altı", Vector2i(110, 41)], ["demirhanenin doğusu", Vector2i(225, 57)], ["Pay-Tengis'in batı kıyısı", Vector2i(20, 61)],
+			["sarı çöl", Vector2i(200, 79)], ["Oba yolu", Vector2i(5, 83)]]:
+		_check("%s: gidiliyor ve dönülüyor" % place[0], down.has(place[1]) and _reachable(place[1]).has(start))
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
@@ -93,7 +101,7 @@ func _stands(cell: Vector2i) -> bool:
 		if _solid(cell + Vector2i(0, -up)):
 			return false
 	var below := _kind(cell + Vector2i.DOWN)
-	return below in SOLID or below == &"wood"
+	return below in SOLID or below == &"wood" or _boards.has(cell + Vector2i.DOWN)
 
 
 ## Yürüme, düşme ve zıplamayla erişilen duruş yerleri.
@@ -104,7 +112,7 @@ func _reachable(start: Vector2i) -> Dictionary:
 	while not queue.is_empty():
 		var at: Vector2i = queue.pop_front()
 		for dx in range(-JUMP_COLS, JUMP_COLS + 1):
-			for dy in range(-JUMP_ROWS, 40):
+			for dy in range(-JUMP_ROWS, 16):
 				var to := at + Vector2i(dx, dy)
 				if seen.has(to) or not rect.has_point(to) or not _stands(to):
 					continue

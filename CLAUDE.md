@@ -148,7 +148,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Sarf eşyaları** (`ConsumableData`, `data/items/`): Heybe'nin Eşyalar sekmesinde sayısıyla durur, Enter ile ve yalnızca dururken kullanılır; dinlenince dolmaz. Sayılar `GameManager.goods` ile kayda geçer, `max_carry` dolunca düşman düşürmez (`ItemData.can_drop`). Etkiler sayıdır: `heal`, `heal_over`/`heal_time`, `tin`, `stamina_boost`, `power_boost`/`boost_time`; süreliler `Boons` (oyuncunun çocuğu) ile yürür, dinlenince biter. Yerdeki tane `GoodsPickup` (`pickup_flag`, `amount`). Keçe külü (Oba çadırları), dağ çiçeği merhemi (dağ eteği), kurut (Abası Okçu), kak et (Kara Kurt), ardıç tütsüsü (Arçura)
 - **Adak** (`Offering`, `scenes/objects/offering.tscn`): E ile taş koy, ok bırak, saçı saç (bir yudum kımız) ya da bez bağla; bir kez yapılır (`adak:<id>`), karşılığı Kut, Tin, eşya ya da `bound.open()`
 - **Takılar** (`data/talismans/`, `TalismanData`): İki takı yuvası (`GameManager.talisman_slots`). Heybe'nin Takılar sekmesinden Enter ile takılır ve çıkarılır, yalnızca dururken. Bulunan takı boş yuva varsa kendiliğinden takılır; yerdeki takı `TalismanPickup`. Etkiler sayıdır: `weapon_defense` (bloklanabilen ve fırlatılan vuruşa), `empty_body_defense`, `critical_bonus`, `kill_tin`, `seals_spirit`, `tether_bonus`, `knot_hold_bonus`, `spirit_drain_cut`, `spirit_foe_defense` (`AttackData.is_spirit` vuruşlara). Yeni takı: `Player.talismans` listesine ekle, simgesini çiz
-  - Takılar: **Peri Yüzüğü** (silah ve ok %25 az yaralar, ama ruh bedenden çıkamaz; Tepegöz'ün ödülü), **Kutas** (kritik ve bitirici güçlenir, öldürmek Tin doldurur; Oba'da gözcü kulesinin tepesinde), **Muska** (ruh dışarıdayken beden yarı yarıya az yaralanır; Kara Orman'ın kök geçidinde), **Yele Bağı** (atlıyken ilk vuruşta düşmezsin; Kurgan Yazısı'nın gizli kurganında), **Bakır Ayna** (ruh ipi %30 uzun; Ak Yazı'nın sırt altı kurganında, kolla açılan odada), **Dokuz Düğümlü Börk** (süreli düğümler uzun tutar, ruh Tin'i yavaş harcar; mağaranın dar yarığının ötesi), **Kızıl Şerit** (ruhani yaratıklar az yaralar; Oba'nın gizli odası), **Arbağ** (afsun kesesi: zehir %75 az işler; Tamu'nun üst katı), **Geyik Boynuzu Tokmak** (büyüler %25 az Tin ister, `spell_cost_cut`; Kara Orman'ın kök geçidi)
+  - Takılar: **Peri Yüzüğü** (silah ve ok %25 az yaralar, ama ruh bedenden çıkamaz; Tepegöz'ün ödülü), **Kutas** (kritik ve bitirici güçlenir, öldürmek Tin doldurur; Oba'da gözcü kulesinin tepesinde), **Muska** (ruh dışarıdayken beden yarı yarıya az yaralanır; Kara Orman'ın kök geçidinde), **Yele Bağı** (atlıyken ilk vuruşta düşmezsin; Kurgan Yazısı'nın gizli kurganında), **Bakır Ayna** (ruh ipi %30 uzun; Ak Yazı'nın sırt altı kurganında, kolla açılan odada), **Dokuz Düğümlü Börk** (süreli düğümler uzun tutar, ruh Tin'i yavaş harcar; mağaranın dar yarığının ötesi), **Kızıl Şerit** (ruhani yaratıklar az yaralar; Oba'nın gizli odası), **Arbağ** (afsun kesesi: zehir %75 az işler; Tamu'nun üst katı), **Kam Çıngırağı** (ruh dışarıdayken Tin %25 az gider, beden %20 az yaralanır; Tamu'nun sarı çölü), **Geyik Boynuzu Tokmak** (büyüler %25 az Tin ister, `spell_cost_cut`; Kara Orman'ın kök geçidi)
 - **Efektler** (Düşük / Orta / Yüksek) Ayarlar'ın Görüntü sekmesinde; `GraphicsSettings.effects`, `user://settings.cfg` içinde `[graphics]`. Düşük'te tam ekran geçişi ve menü kıpırtısı yoktur; yeni efektler de buna uymalı
 - **Ölüm ekranı:** "KUTUN SAVRULDU"; ekran tamamen kararınca diriliş olur
 - Sahne geçişleri `ScreenFade.change_scene()` ile yapılır
@@ -181,7 +181,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Bölge 1 (Albastı), Bölge 2 (Yelbegen), Bölge 3 (Tepegöz) ve Bölge 4 (Kara Kuş) bitti. Bölge 5 (Tamu) düşmanları, mini bossları ve Erlik Han'ı ile oynanır; kısayolu ve üç son sürüyor (`docs/dunya_ilerleme.md`).**
+**Bölge 1 (Albastı), Bölge 2 (Yelbegen), Bölge 3 (Tepegöz) ve Bölge 4 (Kara Kuş) bitti. Bölge 5 (Tamu) düşmanları, mini bossları ve Erlik Han'ı ile oynanır; üç son kaldı (`docs/dunya_ilerleme.md`).**
 
 **Gün ve gece:** Gerçek zamanlı döngü yoktur; ışık elle ayarlanır ve saldırı hazırlıkları her zaman okunmalıdır. Her bölgenin kendi saati vardır, yolculuk geceden güne, sonra yeraltının karanlığına gider: Oba gece, Kara Orman alacakaranlık ve pus, dağ eteği şafak, Bayterek'in dalları öğle, Tamu günsüz. Saati hikâye değiştirir: boss yenilince bölgenin ışığı kalıcı olarak döner (örneğin Albastı ölünce Oba'ya şafak söker). Bu, bölgenin `AtmosphereData` değerlerinin ikinci bir takımıyla yapılır (ileride)
 
@@ -223,11 +223,13 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 5. **Yuva:** Tepedeki geniş dal; Kara Kuş'un arenası. Doğu kapısının ardında basamak basamak inen dal, ucunda Yer Ucu'na açılan kök eşiği
 
 ### Bölge 5 planı: Tamu
-`scenes/levels/tamu/tamu.tscn` (160 × 60 karo, bütünü yeraltı; `magara` karoları, `tamu` havası; yapım sürüyor). Yer Ucu'nun doğusundaki ata mağarasından (`yer_tamu`) inilir.
-1. **Üst kat:** Ata mağarasının dibi ve Erlik'in ocağı (`Ocak`, kutsal ağaç yerine; `tamu_ocak`)
-2. **Kuyu:** İki yanlı tahta basamaklar
-3. **Kıl köprüler katı:** Yekler; dipsiz çukurun üstünde ortası açık tahta köprü, çukur alt kata düşer
-4. **Alt kat:** Uzun salon, sol uçta orta kata dönüş kuyusu; doğuda yüksek tavanlı **Erlik'in otağı** ve Erlik Han'ın arenası; girişte yankı: "Bana verileni aldım"
+`scenes/levels/tamu/tamu.tscn` (240 × 110 karo, bütünü yeraltı; kendi `tamu` karoları ve arka planı). Yer Ucu'nun doğusundaki ata mağarasından (`yer_tamu`) inilir. Harita `tools/environment/edits/tamu_gn01.js` ile yazıldı; bütün kollar iki yönde geçilir (`tests/test_tamu.gd`, yeni parçalar `tests/test_tamu_genis.gd`).
+1. **Giriş:** Ata mağarasının dibi ve Erlik'in ocağı (`scenes/objects/ocak/ocak.tscn`, `tamu_ocak`), sağında ilk kuyu; kuyunun solunda Arbağ
+2. **Kıl köprüler katı:** Üç `HairBridge`; zırhın ağırlığı `holds` sınırını aşarsa kopar (ilk ikisi ağır, üçüncüsü orta zırhta da). Düğümü ruhla çözülen örülür, bir daha kopmaz. Altta kam iskeletlerinin yolu ve kırılan duvarın ardında kovuk; düşen iki uçtaki basamaklardan çıkar
+3. **Demirhane:** İkinci kuyunun dibi. Doğuda örs, körük ve **Temir Kan**; batıya giden yolda `ForgeHammer` ve `MoltenLead`
+4. **Pay-Tengis kıyısı:** `BlackWater` düşeni yutar, yaralar, son bastığı kıyıya atar; üstünde batan taşlar ve ada. Batı kıyısında **Yutpa** ve ata tılsımı
+5. **Ölülerin yolu:** Üçüncü kuyunun dibi, hanın Kara Gölgeleri. Batı ucu Oba'nın gizli odasına çıkar (`tamu_oba`; kapı yalnızca Tamu tarafından açılır, sonra iki yönlüdür). Doğusunda basamaklar → otağın önündeki ocak (`tamu_otag`) → **Erlik'in otağı**: taht, direkler, arena
+6. **Kamların sarı çölü (isteğe bağlı):** Temir Kan'ın ardındaki kuyudan. `DarkZone` içinde üç `ColdHearth`; yalnızca Alazlama yakar, üçü yanınca kapı açılır, ardında **Kam Çıngırağı**. Ortadakinin yanında Aldaçı büyüyü susturur
 
 ### Bozkır geçitleri
 Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata binilir, ortalarında bir kutsal ağaç ve Asena, ağaçların yanında kazık durur. Yılkı otlar, toygarlar otların arasından havalanır, yaban kazları Kuş Yolu boyunca Bayterek'e uçar. Arka planları `steppe_backdrop.gd`, havaları `yazi_gece` ve `yazi_sabah`. Bozkıra açılan uçlarda (Oba'nın doğusu, Kurgan Yazısı'nın iki ucu) kenar duvarı yoktur, düzlük geçide kadar açık sürer; haritanın en üst karosu duvar olmayınca kameranın üst sınırı bölümün `sky_top` değeridir
@@ -262,6 +264,11 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 | **Sallanan kütük** | Hızlıyken vurur ve savurur, yavaşladığı uçlarda zararsızdır. Düğümü varsa ruh çözer: düşer, altındakini ezer, bir daha sallanmaz |
 | **Çürük tahta** | Basınca çatırdar, yarım saniye sonra düşer, sonra yerine gelir |
 | **Kazıklar** | Değdikçe yaralar |
+| **Kıl köprü** | Ağır zırhı taşımaz: sızlar, kopar, sonra yeniden gerilir. Düğümü çözülünce kopmaz |
+| **Batan taş** | Basınca 0,8 saniye taşır, sonra suya batar |
+| **Kara su** | Yutar, yaralar, son basılan kıyıya atar |
+| **Kaynar kurşun** | İçinde duranı yakar; Tamu'nun yaratıklarına dokunmaz |
+| **Demirhane çekici** | Titreyip kıvılcım döker, sonra iner; ritmi okunarak geçilir |
 | **Sarkıt** | Altına yaklaşanı sezer: çatırdar, toz döker, sonra düşüp parçalanır. Yürüyen yaralanır; duran veya koşan kurtulur. Dinlenince yerine gelir |
 
 - Tuzaklar bloklanamaz (`AttackData.can_be_blocked = false`) ve düşmanları da yaralar. Düşmanı kütüğün erişiminden (yaklaşık 6 karo) uzağa yerleştir
@@ -363,7 +370,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 
 - **Alp (oyuncu):** İsimsiz genç savaşçı, kürk yakalı kaftan, sivri börk. Kam soyundandır, ata ruhları onu seçmiştir
 - **Bezirgan** (`scenes/npcs/bezirgan/`): Kervandan kalmış tüccar; Kurgan Yazısı'nın ıssız obasında ve Ak Yazı'nın kervan konağında oturur. E ile alışveriş menüsü (`ShopMenu`, oyun durur): `stock` ve `prices` ile sarf eşyası satar, Kut düşer, heybe dolunca satmaz. Her açılışta sıradaki sözü (`lines`). Çizimi `tools/environment/bezirgan.gd`
-- **Tarkan Usta** (`scenes/npcs/tarkan/`, demirci): Tepegöz'ün Mağarası'nın ağılında, örsün başında. E ile örs menüsü (`SmithMenu`): sahip olunan silah Kut ve bir **kara polad** karşılığı +1…+5 güçlenir (her kademe %8 hasar, `PlayerStats.upgrade_damage`, `upgrade_costs`). Kademe kayda geçer (`GameManager.weapon_levels`), Heybe'de görünür. Kara polad (`usable = false` sarf) beş yerde: Balbal Beyi, Ulu Arçura, Aşçıbaşı ödülleri, gizli kurgan, dar yarığın ötesi
+- **Tarkan Usta** (`scenes/npcs/tarkan/`, demirci): Tepegöz'ün Mağarası'nın ağılında, örsün başında. E ile örs menüsü (`SmithMenu`): sahip olunan silah Kut ve bir **kara polad** karşılığı +1…+5 güçlenir (her kademe %8 hasar, `PlayerStats.upgrade_damage`, `upgrade_costs`). Kademe kayda geçer (`GameManager.weapon_levels`), Heybe'de görünür. Kara polad (`usable = false` sarf) yedi yerde: Temir Kan ve sarı çöl (Tamu), Balbal Beyi, Ulu Arçura, Aşçıbaşı ödülleri, gizli kurgan, dar yarığın ötesi
 - **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir. Oyuncu yaklaşınca belirir, uzaklaşınca kaybolur; her belirişinde ağacın `guide_lines` listesindeki sıradaki sözü söyler (ekranın altında). Boyun ata kurdu, alp'in ana-hayvanı; sırrı sonda açılır
 - **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar. Alp'in "ata" kamı olur: ruhların adlarını öğretir, sınavı tanır
 - **Umay Ana:** Gizli NPC, oyuncuya kutsama verir (ileride). Kesilen kayından elini çekmiştir
@@ -402,7 +409,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Ufuktaki Bayterek** (`Landmark`, `scenes/levels/landmark.tscn`): Arka plan sahnesine konur, kamerayı izler. `near_from` → `near_to` bölümün batısından doğusuna ağaca yakınlıktır; ağaç büyür, ayağı ufkun altına iner. Oba 0–0.1, Kurgan Yazısı 0.12–0.32, dağ eteği 0.35–0.45, Ak Yazı 0.55–1. Ormanda yoktur, yeraltında söner
 - **Hikâye noktaları:** `LoreSpot` (E ile okunan satırlar, ilk okunuşta `flag`), `GoodsPickup` (yerdeki `GoodsData`, heybenin Eşyalar sekmesine girer)
 - **Su** (`Water`): Zeminin üst çizgisine konur, çarpışması yoktur. Gölet zeminin önünde durur ve altı dolu toprak olmalıdır; `is_puddle` yürünen yüzeydedir, yüksekliği 10–14 px. Yerleşimi `tests/test_dunya.gd` denetler
-- **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`, `magara`, `bayterek`); her tema kendi karo resmini ve TileSet'ini alır. `bayterek` temasında taş ak kayın kabuğu (`_bark`), arka duvar öz odunudur (`_heartwood`), basamaklar ince kayın dalıdır (`_twig`), döşeme dal sırtıdır (`_limb_color`)
+- **Karo temaları:** `ground_tiles.gd` içindeki `THEMES` (`oba`, `orman`, `magara`, `bayterek`, `tamu`); her tema kendi karo resmini ve TileSet'ini alır. `bayterek` temasında taş ak kayın kabuğu (`_bark`), arka duvar öz odunudur (`_heartwood`), basamaklar ince kayın dalıdır (`_twig`), döşeme dal sırtıdır (`_limb_color`)
 - **Arka plan:** `build_backdrop.gd` (orman katmanları ve sis: `forest_backdrop.gd`, dağ: `mountain_backdrop.gd`, bozkır geçitleri ve Bayterek: `steppe_backdrop.gd`) → `assets/backgrounds/`. Gök ekrana sabit, bulut ve dağ katmanları 640 pikselde bir tekrar eder. Uzak katmanlar `SOFTNESS` ile önceden bulanıklaştırılır, sahnede `texture_filter = Linear`
 - **Duvar yazıları:** Gerçek Göktürk harfleri, sağdan sola okunur: *kut*, *alp*, *kök* (gök)
 - **Arayüz çizimleri:** `tools/ui/build_ui.gd` → `assets/ui/frames/` (üretim: `godot --headless --path . -s res://tools/ui/build_ui.gd`, sona ad eklenirse yalnızca onlar). Keçe zemin, dikişli deri kenar, köşelerde koçboynuzu (`panel`), altın kemer tokası seçili düğme (`button_focus`), kilim şeridi (`divider`), koçboynuzlu boss barı (`bar_boss`, boyu 14 px sabit), kurt başı madalyonu, Kut ve kımız simgeleri, Heybe sekme simgeleri, logo. Dokuz dilimli çizimlerin kenar payı betikteki `MARGINS` ile `ui_theme.tres` içinde aynı olmalı (`tests/test_arayuz.gd` denetler)
@@ -566,6 +573,6 @@ res://
 - [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
 - [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)
-- [ ] Bölge 5: Tamu (Erlik Han): bölüm, düşmanlar, mini bosslar ve Erlik Han var; kısayol ve sonlar kaldı, `docs/dunya_ilerleme.md` Ertelenenler
+- [ ] Bölge 5: Tamu (Erlik Han): bölüm bitti (GN-01); üç son ve Erlik'in müziği kaldı, `docs/dunya_ilerleme.md` Ertelenenler
 - [ ] Yaşayan NPC'ler
 - [ ] Üç son
