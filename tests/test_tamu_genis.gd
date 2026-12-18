@@ -32,6 +32,7 @@ func _run() -> void:
 	_check("ocaklar, kapı ve köprü kayıtta", _level.get_node("SonukOcak1").is_lit and _level.get_node("ColKapisi").is_open and _level.get_node("KilKopru3").is_braided)
 	await _close()
 	await _gate()
+	await _old_kut()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
@@ -108,6 +109,19 @@ func _gate() -> void:
 	await _open(OBA)
 	_check("kapı kayıtta açık, iki yana geçiliyor", _level.get_node("TamuKapisi").is_open)
 	await _close()
+
+
+## Genişlemeden önceki kayıt: düşen Kut havada ya da kayada kalırsa ocağın yanına gelir; yerindeyse kıpırdamaz.
+func _old_kut() -> void:
+	var game: Node = root.get_node("GameManager")
+	for place: Array in [[Vector2(2100, 768), false], [Vector2(1000, 400), false], [Vector2(40 * 16, 12 * 16), true], [Vector2(124 * 16, 30 * 16), true]]:
+		game.dropped_amount = 500
+		game.dropped_level = TAMU
+		game.dropped_position = place[0]
+		await _open(TAMU)
+		var moved: bool = _level._kut_pile.position != place[0]
+		_check("düşen Kut %s: %s" % [place[0], "yerinde" if place[1] else "ocağın yanına geldi"], moved != place[1])
+		await _close()
 
 
 func _hurt(limit: int) -> bool:

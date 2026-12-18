@@ -123,8 +123,10 @@ func _run() -> void:
 	for i in 5400:
 		await physics_frame
 		player.health.reset()
-		if i % 400 == 0:
-			player.respawn(arena.global_position + Vector2(90 + 420 * (i / 400 % 2), 0))
+		if i % 200 == 0: # Uzaklık değişsin: kamçı ve atılış orta mesafe ister
+			var side := 1.0 if erlik.global_position.x < arena.global_position.x + 300.0 else -1.0
+			var away: float = [150.0, 60.0, 260.0][i / 200 % 3]
+			player.respawn(Vector2(erlik.global_position.x + side * away, arena.global_position.y))
 			player.health.max_health = 99999.0
 		if erlik.hitbox.attack != null:
 			effects[erlik.hitbox.attack.resource_path.get_file()] = true

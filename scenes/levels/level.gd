@@ -326,16 +326,28 @@ func _place_kut_pile() -> void:
 		return
 	_kut_pile = KUT_PILE.instantiate()
 	_kut_pile.position = GameManager.dropped_position
-	if _is_buried(GameManager.dropped_position): # Bölüm genişledi, eski kayıttaki yer kayanın içinde kaldı
+	if _is_lost(GameManager.dropped_position): # Bölüm genişledi; eski kayıttaki yer kayanın içinde ya da havada kaldı
 		var tree := _checkpoint_tree()
 		_kut_pile.position = (tree.global_position if tree else spawn_point.global_position) + Vector2(40, 0)
 	_kut_pile.collected.connect(_on_kut_collected)
 	add_child(_kut_pile)
 
 
-func _is_buried(at: Vector2) -> bool:
-	var data := tiles.get_cell_tile_data(tiles.local_to_map(at + Vector2(0, -4)))
-	return data != null and data.get_custom_data("kind") in [&"earth", &"stone"]
+## Kayanın içinde mi, ya da altında ne zemin ne köprü, taş, tahta var mı?
+func _is_lost(at: Vector2) -> bool:
+	if _kind_at(at + Vector2(0, -4)) in [&"earth", &"stone"]:
+		return true
+	if _kind_at(at + Vector2(0, 8)) != &"" or _kind_at(at + Vector2(-10, 8)) != &"" or _kind_at(at + Vector2(10, 8)) != &"":
+		return false
+	return not get_tree().get_nodes_in_group(&"traps").any(func(trap: Node2D) -> bool: return trap.global_position.distance_to(at) < 150.0)
+
+
+func _kind_at(at: Vector2) -> StringName:
+	var data := tiles.get_cell_tile_data(tiles.local_to_map(at))
+	if data == null:
+		return &""
+	var kind: Variant = data.get_custom_data("kind") if tiles.tile_set.has_custom_data_layer_by_name("kind") else null
+	return &"other" if kind == null else kind
 
 
 func _on_enemy_died(enemy: Enemy) -> void:
