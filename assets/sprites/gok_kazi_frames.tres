@@ -1,0 +1,105 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/gok_kazi.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/gok_kazi_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Sleep_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Sleep_1"]
+atlas = SubResource("lit")
+region = Rect2(128, 0, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Sleep_2"]
+atlas = SubResource("lit")
+region = Rect2(256, 0, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Sleep_3"]
+atlas = SubResource("lit")
+region = Rect2(384, 0, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 88, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = SubResource("lit")
+region = Rect2(128, 88, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = SubResource("lit")
+region = Rect2(256, 88, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = SubResource("lit")
+region = Rect2(384, 88, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_4"]
+atlas = SubResource("lit")
+region = Rect2(512, 88, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_5"]
+atlas = SubResource("lit")
+region = Rect2(640, 88, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_6"]
+atlas = SubResource("lit")
+region = Rect2(768, 88, 128, 88)
+
+[sub_resource type="AtlasTexture" id="Idle_7"]
+atlas = SubResource("lit")
+region = Rect2(896, 88, 128, 88)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Sleep_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sleep_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sleep_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Sleep_3")
+}],
+"loop": true,
+"name": &"Sleep",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_7")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 9.0
+}]

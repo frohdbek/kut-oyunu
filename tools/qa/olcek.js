@@ -12,7 +12,7 @@ const L = {
 	orman: { ad: "Kara Orman", dosya: "orman/kara_orman", yol: [[9, 23], [112, 24], [118, 42], [156, 42], [156, 23], [238, 23]], sapak: [[[112, 36], [62, 36]]] },
 	magara: { ad: "Mağara", dosya: "magara/tepegoz_magarasi", yol: [[9, 23], [100, 29], [170, 41], [180, 53], [110, 53], [110, 71], [155, 71]], sapak: [[[110, 53], [50, 53]], [[33, 61], [17, 61]]] },
 	ak_yazi: { ad: "Ak Yazı", dosya: "yazi/ak_yazi", bozkir: true, yol: [[11, 19], [375, 19]], sapak: [[[184, 26], [206, 26]]] },
-	bayterek: { ad: "Bayterek", dosya: "bayterek/bayterek_dallari", yol: [[4, 123], [50, 94], [50, 59], [44, 39], [51, 24], [30, 15], [98, 18]], sapak: [[[19, 59], [86, 56]]] },
+	bayterek: { ad: "Bayterek", dosya: "bayterek/bayterek_dallari", yol: [[4, 163], [48, 160], [38, 133], [50, 112], [98, 111], [102, 105], [90, 99], [44, 99], [29, 90], [89, 90], [104, 84], [94, 78], [48, 78], [19, 75], [48, 63], [94, 60], [104, 54], [94, 48], [26, 48], [19, 45], [40, 39], [48, 24], [30, 15], [107, 18]], sapak: [[[40, 109], [15, 111]], [[48, 78], [18, 78]], [[34, 63], [16, 64]], [[24, 48], [16, 55]], [[16, 55], [31, 55]]] },
 	yer_ucu: { ad: "Yer Ucu", dosya: "yer_ucu/yer_ucu", bozkir: true, yol: [[11, 19], [257, 19]], sapak: [] },
 	tamu: { ad: "Tamu", dosya: "tamu/tamu", yol: [[4, 11], [60, 11], [66, 29], [185, 29], [188, 57], [112, 61], [57, 61], [48, 83], [77, 83], [102, 101], [142, 101]], sapak: [[[48, 83], [2, 83]], [[190, 57], [232, 57]], [[232, 57], [169, 79]], [[46, 61], [14, 61]], [[90, 41], [160, 41]]] },
 };
@@ -67,8 +67,8 @@ for (const [id, l] of Object.entries(L)) {
 	rows.push({ id, ad: l.ad, bozkir: !!l.bozkir, w: m.w, h: m.h, yol: legs.reduce((a, b) => a + b, 0), legs, side: side.reduce((a, b) => a + b, 0), sides: side,
 		normal: normal.length, tur: new Set(normal.map(name)).size, kume: groups.length, mini: mini.length, boss: BOSS[id] ? 1 : 0,
 		can: normal.reduce((s, n) => s + hp(n), 0), miniCan: mini.reduce((s, n) => s + hp(n), 0), bossCan: boss,
-		agac: count(/^(sacred_tree|ocak)$/), kisayol: count(/shortcut_gate|_gate$/) - count(/root_gate/), tuzak: count(/jaw_trap|spikes|rotten_plank|hair_bridge|sinking_stone|molten_lead|forge_hammer|black_water|swinging_log|stalactite/),
-		bulmaca: count(/spirit_seal|cold_hearth|lever|breakable_wall/), odul: count(/pickup|relic|planted|fallen_|kuyak/), npc: count(/bezirgan|tarkan|kam$/), soz: count(/lore_spot|spirit_echo|stele/) });
+		agac: count(/^(sacred_tree|ocak)$/), kisayol: count(/shortcut_gate|_gate$/) - count(/root_gate/) + nodes.filter((n) => n.ad === "KazInis").length, tuzak: count(/jaw_trap|spikes|rotten_plank|hair_bridge|sinking_stone|molten_lead|forge_hammer|black_water|swinging_log|stalactite|lightning_mark|wind_zone|cloud_step|moon_step|sun_zone/),
+		bulmaca: count(/spirit_seal|cold_hearth|lever|breakable_wall|yayuci|pole_wheel/), odul: count(/pickup|relic|planted|fallen_|kuyak|asili_/), npc: count(/bezirgan|tarkan|yayuci|kam$/), soz: count(/lore_spot|spirit_echo|stele/) });
 }
 const sum = (f, of = rows) => of.reduce((s, r) => s + f(r), 0), f1 = (x) => x.toFixed(1), mm = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 say("# Ölçek"); say();

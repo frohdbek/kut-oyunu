@@ -9,6 +9,7 @@ const Axe := preload("res://tools/sprites/axe.gd")
 const Spear := preload("res://tools/sprites/spear.gd")
 const Club := preload("res://tools/sprites/club.gd")
 const Bow := preload("res://tools/sprites/bow.gd")
+const Mace := preload("res://tools/sprites/mace.gd")
 const OUTPUT := "res://assets/ui/icons/"
 const SIZE := Vector2i(24, 24)
 const CENTER := Vector2(12, 12) ## Çizim koordinatlarının sıfırı simgenin ortasıdır
@@ -52,6 +53,9 @@ var _icons := {
 	kut_cekme = _kut_cekme,
 	yel_solugu = _yel_solugu,
 	geyik_tokmak = _geyik_tokmak,
+	gurz = _gurz,
+	kam_elbisesi = _kam_elbisesi,
+	bori_cagrisi = _bori_cagrisi,
 }
 
 
@@ -163,6 +167,31 @@ func _belt(canvas: Canvas) -> void:
 
 func _yay(canvas: Canvas) -> void:
 	Bow.draw(canvas, Vector2(3, -1), Vector2(1, 0.4).normalized(), 2.0)
+
+
+func _gurz(canvas: Canvas) -> void:
+	Mace.draw(canvas, Vector2(-7, 8), Vector2(1, -1.1).normalized())
+
+
+## Kam elbisesi: deri manyak, bakır çıngıraklar, etekte renkli şeritler.
+func _kam_elbisesi(canvas: Canvas) -> void:
+	_coat(canvas, Palette.BELLY)
+	for i in 7:
+		var ramp: Array[Color] = [Palette.CRIMSON, Palette.SKY, Palette.LEATHER][i % 3]
+		canvas.line(Vector2(-8 + i * 2.7, 6), Vector2(-8 + i * 2.7, 11), ramp[2])
+	for at: Vector2 in [Vector2(-3, -5), Vector2(3, -5), Vector2(0, -1)]:
+		canvas.ellipse(at, Vector2(1.6, 1.6), Palette.BRASS)
+	_belt(canvas)
+
+
+## Böri Çağrısı: gök yeleli kurdun uluyan başı.
+func _bori_cagrisi(canvas: Canvas) -> void:
+	canvas.cloth(PackedVector2Array([Vector2(-9, 10), Vector2(-7, 0), Vector2(-2, -5), Vector2(4, -10), Vector2(7, -9), Vector2(4, -4), Vector2(5, 1), Vector2(1, 10)]), Palette.SKY, 2)
+	canvas.line(Vector2(5, -4), Vector2(9, -7), Palette.SKY[2])
+	canvas.cloth(PackedVector2Array([Vector2(-3, -4), Vector2(-7, -9), Vector2(0, -7)]), Palette.SKY)
+	canvas.dot(Vector2(1, -5), Palette.GOLD[3])
+	for i in 5:
+		canvas.line(Vector2(-7 + i, 0 + i * 2), Vector2(-10 + i, 2 + i * 2), Palette.SKY[3])
 
 
 func _comak(canvas: Canvas) -> void:

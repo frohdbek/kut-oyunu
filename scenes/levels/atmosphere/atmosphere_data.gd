@@ -11,6 +11,7 @@ extends Resource
 @export_range(0.0, 1.0) var haze := 0.25
 @export var haze_top := 0.35 ## Pusun başladığı yer, ekran yüksekliğine oranla
 @export var moon_at := Vector2(0.775, 0.215) ## Ayın ekrandaki yeri; huzmeler buradan yayılır
+@export var moon_hole := 0.06 ## Ayın yuvarlağı: hale bunun dışından başlar; gökte ay ya da güneş yoksa 0
 @export var moon_glow := Color(0.1, 0.14, 0.26)
 @export var moon_glow_falloff := 2.6
 @export_range(0.0, 1.0) var back_shade := 0.15 ## Karakterlerin arkasındaki her şeyi karartır; dövüş okunaklı kalır

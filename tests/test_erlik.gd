@@ -120,7 +120,10 @@ func _run() -> void:
 
 	# Bütün hamleler
 	var effects := {}
-	for i in 5400:
+	var wanted := ["erlik_1.tres", "erlik_2.tres", "erlik_slam.tres", "erlik_lash.tres", "erlik_rush.tres", "erlik_call.tres", "erlik_flame.tscn", "dead_hand.tscn"]
+	for i in 16200: # Hamle zarla seçilir: hepsi görülünce biter
+		if wanted.all(func(n: String) -> bool: return effects.has(n)):
+			break
 		await physics_frame
 		player.health.reset()
 		if i % 200 == 0: # Uzaklık değişsin: kamçı ve atılış orta mesafe ister
@@ -132,7 +135,6 @@ func _run() -> void:
 			effects[erlik.hitbox.attack.resource_path.get_file()] = true
 		for node in get_nodes_in_group(&"projectiles"):
 			effects[node.scene_file_path.get_file()] = true
-	var wanted := ["erlik_1.tres", "erlik_2.tres", "erlik_slam.tres", "erlik_lash.tres", "erlik_rush.tres", "erlik_call.tres", "erlik_flame.tscn", "dead_hand.tscn"]
 	_check("üçüncü formda bütün hamleler (%s)" % ", ".join(wanted.filter(func(n: String) -> bool: return not effects.has(n))), wanted.all(func(n: String) -> bool: return effects.has(n)))
 	erlik.die()
 	await _frames(200)

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/bayterek/lightning_mark.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/objects/traps/hazard.gd" id="hazard"]
+[ext_resource type="Resource" path="res://data/attacks/trap_lightning.tres" id="attack"]
+
+[sub_resource type="RectangleShape2D" id="bolt"]
+size = Vector2(26, 70)
+
+[node name="LightningMark" type="Node2D" groups=["traps"]]
+z_index = 3
+script = ExtResource("1")
+
+[node name="Hazard" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 24
+monitorable = false
+script = ExtResource("hazard")
+attack = ExtResource("attack")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]
+position = Vector2(0, -35)
+shape = SubResource("bolt")

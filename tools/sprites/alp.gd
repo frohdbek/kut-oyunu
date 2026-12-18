@@ -82,6 +82,8 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	canvas.line(waist + Vector2(3, 0), Vector2(lerpf(hip.x + 3.0, front, 0.5), hem), _coat()[0], true)
 	if armor == "kuyak":
 		_kuyak_skirt(canvas, waist, front, back, hem)
+	elif armor == "elbise":
+		_elbise_skirt(canvas, front, back, hem)
 
 	var across := Vector2.RIGHT.rotated(deg_to_rad(p.lean))
 	var body := PackedVector2Array([
@@ -93,6 +95,8 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	canvas.line(top + across * 3.5 + Vector2(0, 3), waist + Vector2(3.5, 0), Palette.GOLD[1], true)
 	if armor in ["kuyak", "golge"]:
 		_kuyak_body(canvas, top, across, waist)
+	elif armor == "elbise":
+		_elbise_body(canvas, top, across, waist)
 	# Kemer ve toka
 	for row in 3:
 		var left := waist + Vector2(-5.4, row - 1.0)
@@ -115,7 +119,27 @@ func _coat() -> Array[Color]:
 			return Palette.MOSS
 		"golge":
 			return Palette.SHADE
+		"elbise":
+			return Palette.BELLY
 	return Palette.CRIMSON
+
+
+## Kam elbisesi: göğüste bakır çıngıraklar, bel üstünde dokuz kukla.
+func _elbise_body(canvas: Canvas, top: Vector2, across: Vector2, waist: Vector2) -> void:
+	for i in 9:
+		var at := waist + Vector2(-4.5 + i * 1.2, -3.0)
+		canvas.dot(at, Palette.CRIMSON[2], true)
+		canvas.dot(at + Vector2(0, 1), Palette.BONE[3], true)
+	for at: Vector2 in [top - across * 2.5 + Vector2(0, 5), top + across * 2.5 + Vector2(0, 5), top + Vector2(0.5, 8)]:
+		canvas.ellipse(at, Vector2(1.5, 1.5), Palette.BRASS)
+
+
+## Etekten sarkan kızıl, gök ve deri şeritler.
+func _elbise_skirt(canvas: Canvas, front: float, back: float, hem: float) -> void:
+	for i in 8:
+		var x := lerpf(back, front, i / 7.0)
+		var ramp: Array[Color] = [Palette.CRIMSON, Palette.SKY, Palette.LEATHER][i % 3]
+		canvas.line(Vector2(x, hem - 5.0), Vector2(x - 0.8, hem + 2.5 + i % 2), ramp[2])
 
 
 ## Göktürk tipi pullu zırh: sıra sıra demir pullar, kenarı deri bağlı.

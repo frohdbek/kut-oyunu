@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/floor_sky.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/levels/floor_look.gd" id="look"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/yuva.tres" id="yuva"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/gunes.tres" id="gunes"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/ay.tres" id="ay"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/kazik.tres" id="kazik"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/kaz.tres" id="kaz"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/bulut.tres" id="bulut"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/govde.tres" id="govde"]
+[ext_resource type="Resource" path="res://scenes/levels/bayterek/kat/kok.tres" id="kok"]
+
+[node name="Katlar" type="Node"]
+script = ExtResource("1")
+floors = Array[ExtResource("look")]([ExtResource("yuva"), ExtResource("gunes"), ExtResource("ay"), ExtResource("kazik"), ExtResource("kaz"), ExtResource("bulut"), ExtResource("govde"), ExtResource("kok")])

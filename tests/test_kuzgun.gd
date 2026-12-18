@@ -23,7 +23,7 @@ func _run() -> void:
 	root.add_child(_level)
 	await _frames(10)
 	_player = _level.player
-	_check("bayterekte dört kuzgun", _count() == 4)
+	_check("bayterekte sekiz kuzgun", _count() == 8)
 	var bird: Node = _level.get_node("Kuzgun1")
 	for other in ["Kuzgun2", "Kuzgun3", "Kuzgun4"]:
 		_level.get_node(other).queue_free()

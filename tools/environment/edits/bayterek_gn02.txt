@@ -1,0 +1,266 @@
+# GN-02: bu dosyayı bayterek_gn02.js üretir
+remove Kuzgun1
+remove Kuzgun2
+remove Kuzgun3
+remove Kuzgun4
+remove KaraKiz1
+remove KaraKiz2
+remove Hollotuk1
+remove Hollotuk2
+remove Kirik1
+remove Kirik2
+remove Kirik3
+remove Kirik4
+remove Kirik5
+remove Kirik6
+remove Kirik7
+remove Kirik8
+remove Kirik9
+remove Kirik10
+remove Kirik11
+remove Kirik12
+fill 0 0 109 169 .
+fill 0 164 109 169 #
+fill 30 112 33 158 S
+fill 64 112 67 158 S
+fill 34 112 63 163 w
+fill 30 159 33 163 w
+fill 64 159 67 163 w
+fill 42 150 42 153 ,
+fill 60 145 60 148 ,
+fill 38 139 38 142 ,
+fill 59 132 59 135 ,
+fill 37 127 37 130 ,
+fill 59 120 59 123 ,
+fill 47 115 47 117 ,
+fill 41 110 41 111 w
+fill 42 109 42 111 w
+fill 43 111 43 111 w
+fill 44 110 44 111 w
+fill 45 108 45 111 w
+fill 46 108 46 111 w
+fill 47 110 47 111 w
+fill 48 111 48 111 w
+fill 49 109 49 111 w
+fill 50 110 50 111 w
+fill 51 111 51 111 w
+fill 52 111 52 111 w
+fill 53 109 53 111 w
+fill 54 108 54 111 w
+fill 55 110 55 111 w
+fill 56 110 56 111 w
+fill 57 111 57 111 w
+fill 58 109 58 111 w
+fill 59 110 59 111 w
+fill 60 108 60 111 w
+fill 61 109 61 111 w
+fill 62 111 62 111 w
+fill 63 110 63 111 w
+fill 34 158 41 158 S
+fill 34 146 41 146 S
+fill 34 134 41 134 S
+fill 34 122 41 122 S
+fill 56 152 63 152 S
+fill 56 140 63 140 S
+fill 56 128 63 128 S
+fill 56 116 63 116 S
+fill 34 110 40 111 S
+fill 44 161 53 161 =
+fill 44 155 53 155 =
+fill 44 143 53 143 =
+fill 44 131 53 131 =
+fill 44 119 53 119 =
+fill 44 113 53 113 =
+fill 54 111 59 111 =
+fill 14 112 33 113 S
+fill 64 112 104 113 S
+fill 34 112 40 112 S
+fill 78 100 96 101 S
+fill 40 100 66 101 S
+fill 14 91 30 92 S
+fill 88 91 106 92 S
+fill 100 88 103 88 =
+fill 104 85 107 85 =
+fill 100 82 103 82 =
+fill 74 79 98 80 S
+fill 14 79 51 80 S
+fill 54 87 70 87 =
+fill 69 84 71 84 =
+fill 71 81 73 81 =
+fill 18 76 21 76 =
+fill 34 64 62 65 S
+fill 84 61 104 62 S
+fill 14 65 20 66 S
+fill 100 58 103 58 =
+fill 104 55 107 55 =
+fill 100 52 103 52 =
+fill 62 49 98 50 S
+fill 24 49 55 50 S
+fill 14 56 36 57 S
+fill 34 51 36 55 S
+fill 24 51 33 55 w
+fill 17 53 19 53 =
+fill 20 51 22 51 =
+fill 18 46 21 46 =
+fill 23 43 26 43 =
+fill 28 40 44 41 S
+fill 46 37 49 37 =
+fill 51 34 54 34 =
+fill 46 31 49 31 =
+fill 51 28 54 28 =
+fill 46 25 49 25 =
+fill 51 22 54 22 =
+fill 47 19 51 19 =
+fill 20 16 45 18 S
+fill 54 16 77 18 S
+fill 46 16 53 16 =
+fill 78 17 84 19 S
+fill 85 18 92 20 S
+fill 93 19 109 21 S
+move ExitToYazi 24 2624
+move SpawnPoint 200 2624
+move Player 200 2624
+move ExitToYerUcu 1736 304
+move KokEsigi 1696 304
+move TreeFifth 1496 1264
+move Tugrul 584 528
+move KartalTuyu 616 640
+set TreeFifth guide_lines=PackedStringArray("Dokuz\skertik\sçıktın.\sKamlar\sburada\ssoluklanır,\ssonra\sgöğe\sad\ssorar.",\s"Yayuçı\sdokur.\sKopan\sipliği\so\sda\sbağlayamaz.",\s"Cevabı\sbende\sarama.\sAşağıda,\sölülerin\sdilinde.")
+add TreeSun res://scenes/objects/sacred_tree.tscn 1512 784 tree_id="bayterek_gunes" guide_lines=PackedStringArray("Buradan\söte\sgölgeden\sgölgeye.\sIşık\sda\syakar,\skaranlık\sgibi.",\s"Yuvada\sbir\sana\svar.\sYavrularının\sboynundaki\sdüğümü\sboyun\sbağladı.",\s"Düğümü\sçözmek\syetmez,\skoyacak\syer\sister.\sSurete\sbırak.")
+add Katlar res://scenes/levels/bayterek/katlar.tscn 8 0 
+add CurukKertik1 res://scenes/objects/traps/rotten_plank.tscn 736 2384 
+add CurukKertik2 res://scenes/objects/traps/rotten_plank.tscn 784 2384 
+add CurukKertik3 res://scenes/objects/traps/rotten_plank.tscn 832 2384 
+add CurukKertik4 res://scenes/objects/traps/rotten_plank.tscn 736 2192 
+add CurukKertik5 res://scenes/objects/traps/rotten_plank.tscn 784 2192 
+add CurukKertik6 res://scenes/objects/traps/rotten_plank.tscn 832 2192 
+add CurukKertik7 res://scenes/objects/traps/rotten_plank.tscn 736 2000 
+add CurukKertik8 res://scenes/objects/traps/rotten_plank.tscn 784 2000 
+add CurukKertik9 res://scenes/objects/traps/rotten_plank.tscn 832 2000 
+add CurukDal res://scenes/objects/traps/rotten_plank.tscn 944 784 
+add Bulut1 res://scenes/objects/bayterek/cloud_step.tscn 1608 1744 
+add Bulut2 res://scenes/objects/bayterek/cloud_step.tscn 1672 1696 
+add Bulut3 res://scenes/objects/bayterek/cloud_step.tscn 1608 1648 
+add Bulut4 res://scenes/objects/bayterek/cloud_step.tscn 1200 1600 
+add Bulut5 res://scenes/objects/bayterek/cloud_step.tscn 1120 1600 
+add Bulut6 res://scenes/objects/bayterek/cloud_step.tscn 584 1552 
+add Bulut7 res://scenes/objects/bayterek/cloud_step.tscn 520 1504 
+add Yildirim1 res://scenes/objects/bayterek/lightning_mark.tscn 1176 1792 phase=0.0 height=160.0
+add Yildirim2 res://scenes/objects/bayterek/lightning_mark.tscn 1320 1792 phase=0.9 height=160.0
+add Yildirim3 res://scenes/objects/bayterek/lightning_mark.tscn 1464 1792 phase=1.8 height=160.0
+add Yildirim4 res://scenes/objects/bayterek/lightning_mark.tscn 1448 1600 phase=0.4
+add Yildirim5 res://scenes/objects/bayterek/lightning_mark.tscn 1304 1600 phase=1.5
+add Yildirim6 res://scenes/objects/bayterek/lightning_mark.tscn 968 1600 phase=0.2
+add Yildirim7 res://scenes/objects/bayterek/lightning_mark.tscn 808 1600 phase=1.2
+add Yel1 res://scenes/objects/bayterek/wind_zone.tscn 1128 1664 size=Vector2(512,132) push=-62.0
+add Yel2 res://scenes/objects/bayterek/wind_zone.tscn 664 1472 size=Vector2(400,132) push=58.0 phase=2.0
+add YelDugumu res://scenes/objects/bayterek/wind_zone.tscn 280 1664 size=Vector2(272,132) push=230.0 rest_time=0.0 knot_id="bayterek_bati" knot_at=Vector2(168,104) streaks=34
+add DemirKazik res://scenes/objects/bayterek/pole_wheel.tscn 1000 1264 radius=Vector2(112,52)
+add AyBasamak1 res://scenes/objects/bayterek/moon_step.tscn 376 1168 phase=0.0
+add AyBasamak2 res://scenes/objects/bayterek/moon_step.tscn 440 1120 phase=4.6
+add AyBasamak3 res://scenes/objects/bayterek/moon_step.tscn 504 1072 phase=3.9
+add AyBasamak4 res://scenes/objects/bayterek/moon_step.tscn 1048 1008 phase=0.0
+add AyBasamak5 res://scenes/objects/bayterek/moon_step.tscn 1128 992 phase=4.6
+add AyBasamak6 res://scenes/objects/bayterek/moon_step.tscn 1208 992 phase=3.9
+add AyBasamak7 res://scenes/objects/bayterek/moon_step.tscn 1288 976 phase=3.2
+add AyGizli1 res://scenes/objects/bayterek/moon_step.tscn 472 1040 phase=0.0 lit_time=0.9 dark_time=2.6 blink_time=0.4
+add AyGizli2 res://scenes/objects/bayterek/moon_step.tscn 392 1040 phase=2.4 lit_time=0.9 dark_time=2.6 blink_time=0.4
+add AyBulutu res://scenes/objects/bayterek/moon_cloud.tscn 408 960 steps=[@AyGizli1,@AyGizli2]
+add GunesAlani res://scenes/objects/bayterek/sun_zone.tscn 384 656 size=Vector2(1024,136) grace=1.2 first_words="Işık\sburada\syakar.\sGölgeden\sgölgeye."
+add Golge1 res://scenes/objects/bayterek/shade.tscn 1352 784 size=Vector2(80,92)
+add Golge2 res://scenes/objects/bayterek/shade.tscn 1192 784 size=Vector2(80,92)
+add Golge3 res://scenes/objects/bayterek/shade.tscn 1048 784 size=Vector2(80,92)
+add Golge4 res://scenes/objects/bayterek/shade.tscn 856 784 size=Vector2(72,92)
+add Golge5 res://scenes/objects/bayterek/shade.tscn 488 784 size=Vector2(96,92)
+add GolgeDali res://scenes/objects/bayterek/shade.tscn 696 784 size=Vector2(112,92) is_furled=true
+add GokKazi res://scenes/objects/bayterek/goose_ride.tscn 544 1456 travel=Vector2(816,0)
+add KazDugumu res://scenes/objects/spirit/spirit_seal.tscn 584 1376 seal_id="gok_kazi" bound=@GokKazi
+add KazInis res://scenes/objects/bayterek/goose_ride.tscn 152 1264 travel=Vector2(0,1328) speed=175.0
+add KazInisDugumu res://scenes/objects/spirit/spirit_seal.tscn 152 1168 seal_id="kaz_inis" bound=@KazInis
+add AyDugumu res://scenes/objects/spirit/spirit_seal.tscn 440 968 seal_id="ay_bulutu" bound=@AyBulutu hold_time=11.0
+add GolgeDugumu res://scenes/objects/spirit/spirit_seal.tscn 712 696 seal_id="golge_dali" bound=@GolgeDali hold_time=9.0
+add BulutKapi res://scenes/objects/bayterek/cloud_gate.tscn 424 1264 gate_id="yayuci_kapisi"
+add Yayuci res://scenes/npcs/yayuci/yayuci.tscn 584 1264 bound=@BulutKapi
+add KovukDuvari res://scenes/objects/walls/breakable_wall.tscn 384 896 wall_id="gurz_kovugu" size=Vector2(16,80) stone=Color(0.78,0.75,0.72) mortar=Color(0.4,0.37,0.38)
+add Kuzgun1 res://scenes/enemies/kuzgun/kuzgun.tscn 776 2432 
+add Kuzgun2 res://scenes/enemies/kuzgun/kuzgun.tscn 680 2224 
+add Kuzgun3 res://scenes/enemies/kuzgun/kuzgun.tscn 920 1936 
+add Kuzgun4 res://scenes/enemies/kuzgun/kuzgun.tscn 360 1680 
+add Kuzgun5 res://scenes/enemies/kuzgun/kuzgun.tscn 968 1360 
+add Kuzgun6 res://scenes/enemies/kuzgun/kuzgun.tscn 1000 1136 
+add Kuzgun7 res://scenes/enemies/kuzgun/kuzgun.tscn 1128 672 
+add Kuzgun8 res://scenes/enemies/kuzgun/kuzgun.tscn 632 672 
+add Hollotuk1 res://scenes/enemies/hollotuk/hollotuk.tscn 1384 1792 
+add Hollotuk2 res://scenes/enemies/hollotuk/hollotuk.tscn 1352 1600 
+add Hollotuk3 res://scenes/enemies/hollotuk/hollotuk.tscn 888 1600 
+add Hollotuk4 res://scenes/enemies/hollotuk/hollotuk.tscn 760 784 
+add KaraKiz1 res://scenes/enemies/kara_kiz/kara_kiz.tscn 376 1376 
+add KaraKiz2 res://scenes/enemies/kara_kiz/kara_kiz.tscn 760 960 
+add KaraKiz3 res://scenes/enemies/kara_kiz/kara_kiz.tscn 1176 912 
+add KaraKiz4 res://scenes/enemies/kara_kiz/kara_kiz.tscn 1512 912 
+add Uzut1 res://scenes/enemies/uzut/uzut.tscn 888 1024 
+add Uzut2 res://scenes/enemies/uzut/uzut.tscn 1576 976 
+add BoriCagrisi res://scenes/objects/spell_pickup.tscn 488 1264 spell=Resource("res://data/spells/bori_cagrisi.tres") title="BÖRİ\sÇAĞRISI" description="Soyunu\sbildin;\so\sda\sseni.\s\sI:\sHeybe,\sKam" needs_flag="yayuci"
+add KamElbisesi res://scenes/objects/asili_elbise.tscn 296 1264 
+add Gurz res://scenes/objects/planted_gurz.tscn 504 896 
+add TilsimAy res://scenes/objects/spirit/tin_relic.tscn 264 1040 relic_id="bayterek_ay" title="ATA\sTILSIMI" description="Ayın\sönünü\saçan\sbir\skamdan\skalma.\sTin\sarttı."
+add PoladBayterek res://scenes/objects/goods_pickup.tscn 248 1792 goods=Resource("res://data/items/kara_polad.tres") title="KARA\sPOLAD" description="Yelin\ssakladığı\sdemir.\s\sI:\sHeybe" pickup_flag="polad:bayterek"
+add ArdicKertik res://scenes/objects/goods_pickup.tscn 984 2240 goods=Resource("res://data/items/ardic.tres") title="ARDIÇ\sTÜTSÜSÜ" description="Kertiğe\ssıkıştırılmış.\s\sI:\sHeybe" pickup_flag="sarf:bayterek_ardic" amount=2
+add MerhemBulut res://scenes/objects/goods_pickup.tscn 1528 1600 goods=Resource("res://data/items/merhem.tres") title="DAĞ\sÇİÇEĞİ\sMERHEMİ" description="Bulutun\sıslattığı\sbez\siçinde.\s\sI:\sHeybe" pickup_flag="sarf:bayterek_merhem" amount=2
+add KurutKaz res://scenes/objects/goods_pickup.tscn 248 1456 goods=Resource("res://data/items/kurut.tres") title="KURUT" description="Kazın\sönüne\sbırakılmış.\s\sI:\sHeybe" pickup_flag="sarf:bayterek_kurut" amount=2
+add KakEtAy res://scenes/objects/goods_pickup.tscn 1656 976 goods=Resource("res://data/items/kak_et.tres") title="KAK\sET" description="Ay\sışığında\skurumuş.\s\sI:\sHeybe" pickup_flag="sarf:bayterek_kak_et" amount=2
+add YankiKertik res://scenes/objects/spirit/spirit_echo.tscn 608 2130 line="Doğmadan\sönce\shepimiz\sbu\sdalların\sarasında\skuştuk.\sKimimiz\sinmek\sistemedi."
+add YankiBulut res://scenes/objects/spirit/spirit_echo.tscn 1488 1778 line="Boyumuzu\smağarada\sbir\skurt\semzirdi.\sGök\sgürleyince\sçocuklar\shâlâ\sona\ssığınır."
+add YankiKaz res://scenes/objects/spirit/spirit_echo.tscn 336 1442 line="Kökü\sdüşman\skesmedi.\sBorcu\solan\skesti;\skendi\shanımız."
+add YankiKazik res://scenes/objects/spirit/spirit_echo.tscn 1280 1250 line="Gök\sbu\sdemirin\sçevresinde\sdöner.\sÇakan\susta\sbile\sgevşediğini\ssöylüyor."
+add YankiAy res://scenes/objects/spirit/spirit_echo.tscn 656 1010 line="Ay\sher\sgece\sbiraz\sdaha\syeniyor.\sÜlgen\ssarıyor,\syetişemiyor."
+add YankiGunes res://scenes/objects/spirit/spirit_echo.tscn 1152 770 line="Güneş\skimseye\skızmaz.\sGölgesini\ssatan\syanar."
+add YankiYuva res://scenes/objects/spirit/spirit_echo.tscn 512 626 line="Kuş\syukarıda\sbekliyor.\sSeni\sdeğil,\shanını."
+add Yaprak1 res://scenes/objects/decor/yaprak_tac.tscn 296 1712 scale=Vector2(0.8,0.8)
+add Yaprak2 res://scenes/objects/decor/yaprak_tac.tscn 1624 1712 scale=Vector2(-0.9500000000000001,0.9500000000000001)
+add Yaprak3 res://scenes/objects/decor/yaprak_tac.tscn 1064 1712 scale=Vector2(1.1,1.1)
+add Yaprak4 res://scenes/objects/decor/yaprak_tac.tscn 712 1520 scale=Vector2(0.8,0.8)
+add Yaprak5 res://scenes/objects/decor/yaprak_tac.tscn 1496 1520 scale=Vector2(-0.9500000000000001,0.9500000000000001)
+add Yaprak6 res://scenes/objects/decor/yaprak_tac.tscn 424 1376 scale=Vector2(1.1,1.1)
+add Yaprak7 res://scenes/objects/decor/yaprak_tac.tscn 1480 1376 scale=Vector2(0.8,0.8)
+add Yaprak8 res://scenes/objects/decor/yaprak_tac.tscn 1672 1376 scale=Vector2(-0.9500000000000001,0.9500000000000001)
+add Yaprak9 res://scenes/objects/decor/yaprak_tac.tscn 1368 1184 scale=Vector2(1.1,1.1)
+add Yaprak10 res://scenes/objects/decor/yaprak_tac.tscn 728 1184 scale=Vector2(-0.8,0.8)
+add Yaprak11 res://scenes/objects/decor/yaprak_tac.tscn 280 1184 scale=Vector2(0.9500000000000001,0.9500000000000001)
+add Yaprak12 res://scenes/objects/decor/yaprak_tac.tscn 600 944 scale=Vector2(1.1,1.1)
+add Yaprak13 res://scenes/objects/decor/yaprak_tac.tscn 968 944 scale=Vector2(-0.8,0.8)
+add Yaprak14 res://scenes/objects/decor/yaprak_tac.tscn 1416 896 scale=Vector2(0.9500000000000001,0.9500000000000001)
+add Yaprak15 res://scenes/objects/decor/yaprak_tac.tscn 1544 704 scale=Vector2(-1.1,1.1)
+add Yaprak16 res://scenes/objects/decor/yaprak_tac.tscn 664 560 scale=Vector2(-0.8,0.8)
+add Kirik1 res://scenes/objects/breakables/breakable.tscn 296 2624 data=Resource("res://data/breakables/dal.tres")
+add Kirik2 res://scenes/objects/breakables/breakable.tscn 424 2624 data=Resource("res://data/breakables/yuva.tres")
+add Kirik3 res://scenes/objects/breakables/breakable.tscn 1160 2624 data=Resource("res://data/breakables/dal.tres")
+add Kirik4 res://scenes/objects/breakables/breakable.tscn 1352 2624 data=Resource("res://data/breakables/yuva.tres")
+add Kirik5 res://scenes/objects/breakables/breakable.tscn 1560 2624 data=Resource("res://data/breakables/dal.tres")
+add Kirik6 res://scenes/objects/breakables/breakable.tscn 936 2432 data=Resource("res://data/breakables/yuva.tres")
+add Kirik7 res://scenes/objects/breakables/breakable.tscn 600 2336 data=Resource("res://data/breakables/dal.tres")
+add Kirik8 res://scenes/objects/breakables/breakable.tscn 968 2048 data=Resource("res://data/breakables/yuva.tres")
+add Kirik9 res://scenes/objects/breakables/breakable.tscn 1128 1792 data=Resource("res://data/breakables/dal.tres")
+add Kirik10 res://scenes/objects/breakables/breakable.tscn 1416 1792 data=Resource("res://data/breakables/yuva.tres")
+add Kirik11 res://scenes/objects/breakables/breakable.tscn 1592 1792 data=Resource("res://data/breakables/dal.tres")
+add Kirik12 res://scenes/objects/breakables/breakable.tscn 472 1792 data=Resource("res://data/breakables/yuva.tres")
+add Kirik13 res://scenes/objects/breakables/breakable.tscn 1288 1600 data=Resource("res://data/breakables/dal.tres")
+add Kirik14 res://scenes/objects/breakables/breakable.tscn 1016 1600 data=Resource("res://data/breakables/yuva.tres")
+add Kirik15 res://scenes/objects/breakables/breakable.tscn 696 1600 data=Resource("res://data/breakables/dal.tres")
+add Kirik16 res://scenes/objects/breakables/breakable.tscn 296 1456 data=Resource("res://data/breakables/yuva.tres")
+add Kirik17 res://scenes/objects/breakables/breakable.tscn 456 1456 data=Resource("res://data/breakables/dal.tres")
+add Kirik18 res://scenes/objects/breakables/breakable.tscn 1448 1456 data=Resource("res://data/breakables/yuva.tres")
+add Kirik19 res://scenes/objects/breakables/breakable.tscn 1656 1456 data=Resource("res://data/breakables/dal.tres")
+add Kirik20 res://scenes/objects/breakables/breakable.tscn 1256 1264 data=Resource("res://data/breakables/yuva.tres")
+add Kirik21 res://scenes/objects/breakables/breakable.tscn 1416 1264 data=Resource("res://data/breakables/dal.tres")
+add Kirik22 res://scenes/objects/breakables/breakable.tscn 776 1264 data=Resource("res://data/breakables/yuva.tres")
+add Kirik23 res://scenes/objects/breakables/breakable.tscn 664 1264 data=Resource("res://data/breakables/dal.tres")
+add Kirik24 res://scenes/objects/breakables/breakable.tscn 328 1264 data=Resource("res://data/breakables/yuva.tres")
+add Kirik25 res://scenes/objects/breakables/breakable.tscn 712 1024 data=Resource("res://data/breakables/dal.tres")
+add Kirik26 res://scenes/objects/breakables/breakable.tscn 936 1024 data=Resource("res://data/breakables/yuva.tres")
+add Kirik27 res://scenes/objects/breakables/breakable.tscn 1400 976 data=Resource("res://data/breakables/dal.tres")
+add Kirik28 res://scenes/objects/breakables/breakable.tscn 1096 784 data=Resource("res://data/breakables/yuva.tres")
+add Kirik29 res://scenes/objects/breakables/breakable.tscn 1432 784 data=Resource("res://data/breakables/dal.tres")
+add Kirik30 res://scenes/objects/breakables/breakable.tscn 456 784 data=Resource("res://data/breakables/yuva.tres")
+add Kirik31 res://scenes/objects/breakables/breakable.tscn 600 784 data=Resource("res://data/breakables/dal.tres")
+add Kirik32 res://scenes/objects/breakables/breakable.tscn 696 640 data=Resource("res://data/breakables/yuva.tres")

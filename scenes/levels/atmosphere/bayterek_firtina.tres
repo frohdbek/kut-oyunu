@@ -11,6 +11,7 @@ haze_color = Color(0.16, 0.2, 0.32, 1)
 haze = 0.45
 haze_top = 0.28
 moon_at = Vector2(0.5, 0.08)
+moon_hole = 0.0
 moon_glow = Color(0.06, 0.08, 0.16, 1)
 moon_glow_falloff = 1.6
 shaft_color = Color(1, 0.95, 0.8, 1)

@@ -21,7 +21,7 @@ func _run() -> void:
 	root.add_child(level)
 	await _frames(10)
 	var player: CharacterBody2D = level.player
-	_check("bayterekte iki hollotuk", level.has_node("Hollotuk1") and level.has_node("Hollotuk2"))
+	_check("bayterekte dört hollotuk", level.has_node("Hollotuk1") and level.has_node("Hollotuk4"))
 	for name in ["Kuzgun1", "Kuzgun2", "Kuzgun3", "Kuzgun4", "KaraKiz1", "KaraKiz2", "Hollotuk2"]:
 		level.get_node(name).queue_free()
 	var wind: Node = level.get_node("Hollotuk1")

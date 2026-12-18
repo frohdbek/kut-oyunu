@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bulut_kapi_frames.tres" id="image"]
+[ext_resource type="Script" path="res://scenes/objects/shortcut_gate.gd" id="1"]
+
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="door"]
+size = Vector2(16, 112)
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(70, 40)
+
+[node name="CloudGate" type="StaticBody2D"]
+z_index = -1
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1")
+opens_from = 0
+open_height = 130.0
+open_time = 1.6
+open_sound = &"klon_vanish"
+lever_text = "Bulut dokunmuş gibi sık"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -56)
+shape = SubResource("door")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("image")
+animation = &"Idle"
+autoplay = "Idle"
+centered = false
+offset = Vector2(-28, -122)
+
+[node name="Interactable" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -20)
+shape = SubResource("area")
+
+[node name="Prompt" type="Label" parent="Interactable"]
+visible = false
+z_index = 10
+offset_left = -70.0
+offset_top = -88.0
+offset_right = 70.0
+offset_bottom = -72.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+horizontal_alignment = 1

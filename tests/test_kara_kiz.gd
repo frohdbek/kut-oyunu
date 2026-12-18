@@ -21,12 +21,12 @@ func _run() -> void:
 	root.add_child(level)
 	await _frames(10)
 	var player: CharacterBody2D = level.player
-	_check("bayterekte iki kara kız", level.has_node("KaraKiz1") and level.has_node("KaraKiz2"))
+	_check("bayterekte dört kara kız", level.has_node("KaraKiz1") and level.has_node("KaraKiz4"))
 	for name in ["Kuzgun1", "Kuzgun2", "Kuzgun3", "Kuzgun4", "KaraKiz2"]:
 		level.get_node(name).queue_free()
 	var kiz: Node = level.get_node("KaraKiz1")
 	# Kızın altındaki dala, yakınına konur
-	player.respawn(Vector2(560, 960))
+	player.respawn(Vector2(24 * 16, 91 * 16 - 2))
 	await _frames(20)
 	var start: Vector2 = kiz.global_position
 	await _frames(60)

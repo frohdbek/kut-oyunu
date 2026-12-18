@@ -15,7 +15,7 @@ Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, 
 | Kara Orman | 240 × 58, korunur | 240 × 58 | 258 + 49 | 17 | 19 | 6 | 8 | 3 |
 | Mağara | 196 × 78, korunur | 196 × 78 | 331 + 74 | 13 | 12 | 1 | 9 | 2 |
 | Ak Yazı | 380 × 41, sırt altına kurgan | 380 × 41 | 364 + 21 | 0 | 0 | 2 | 3 | 2 |
-| **Bayterek** | **110 × 170, 8 kat** | **100 × 114 dolu satır, 4 kat** | 225 + 67 | 8 | 0 | 0 | 2 | 0 |
+| **Bayterek** (GN-02 öncesi; sonrası 3b) | **110 × 170, 8 kat** | **100 × 114 dolu satır, 4 kat** | 225 + 67 | 8 | 0 | 0 | 2 | 0 |
 | Yer Ucu | sayı yok | 260 × 41 | 246 | 0 | 0 | 0 | 1 | 1 |
 | **Tamu** | **üç kat, dört bölüm; sayı yok** | **160 × 60** | 241 + 64 | 11 | 0 | 0 | 1 | 2 |
 | **Hedef** (ilk üç savaş bölgesinin ortalaması) | | | **334 + 58** | **17** | **10** | **3** | **9** | **3** |
@@ -75,28 +75,30 @@ Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, 
 
 | | Planda | Oyunda | Durum |
 |---|---|---|---|
-| Boyut | 110 × 170 | 100 × 114 | [~] |
+| Boyut | 110 × 170 | 110 × 170 (en üst 16 satır yuvanın göğü) | [x] |
 | Kat 1 | Kök kapısı | Kök dibi | [x] |
-| Kat 2 | Gövdenin içi, dokuz kertik | Baca var, 2 kertik; içinde tek Kuzgun | [~] |
-| Kat 3 | Bulut ve yıldırım; açık, rüzgârlı | İki yana dal, 2 Hollotuk; yıldırım, rüzgâr ve bulut basamak yok | [~] |
-| Kat 4 | Kaz geçidi (ruh) | Yok | [ ] |
-| Kat 5 | Demir Kazık ve Yayuçı | Ağaçlı büyük dal var; Demir Kazık ve Yayuçı yok | [~] |
-| Kat 6 | Ay dalı | Yok | [ ] |
-| Kat 7 | Güneş dalı | Yok | [ ] |
+| Kat 2 | Gövdenin içi, dokuz kertik | Dokuz kertik, aralarında çürük basamaklar, 3 Kuzgun | [x] |
+| Kat 3 | Bulut ve yıldırım; açık, rüzgârlı | Yedi bulut basamağı, yedi yıldırım, iki yel, 3 Hollotuk | [x] |
+| Kat 4 | Kaz geçidi (ruh) | Ruhun uyandırdığı gök kazı alp'i 51 karo taşır | [x] |
+| Kat 5 | Demir Kazık ve Yayuçı | Dönen beş yıldız basamağı, Yayuçı'nın üç sorusu, bulut kapısı | [x] |
+| Kat 6 | Ay dalı | Yanıp sönen yedi ay basamağı; ayın düğümüyle gizli dal | [x] |
+| Kat 7 | Güneş dalı | Yakan ışık, altı gölge, biri ruhla açılır | [x] |
 | Kat 8 | Yuva | Var | [x] |
-| Işık | Her katın ışığı ve tehlikesi farklı | Bütün harita tek öğle ışığı | [ ] |
-| Gök | Kendi göğü, bulut basamaklar | Ak Yazı'nın göğü, dal basamaklar | [ ] |
-| Düşman | Kuzgun, Kara Kız, Hollotuk | 4 + 2 + 2 | [x] tür, [~] sayı (8/17) |
-| Mini boss | Tuğrul | Var; çizimi büyütülmüş Kuzgun | [~] |
-| Tuzak | Rüzgâr (`WindZone`), yıldırım | Yok | [ ] |
-| Bulmaca | Yayuçı'nın soy sorusu | Yok | [ ] |
-| Bulmaca | Kartal sureti (yavrunun düğümü) | Düğüm doğrudan ruhla çözülüyor | [ ] |
-| Bulmaca | Yel Soluğu ile rüzgâr düğümleri ve Hollotuk | Yok; büyü Hollotuk'a işlemiyor | [ ] |
-| Ödül | Kam Elbisesi, Altı Kanatlı Gürz, Böri Çağrısı | Yok | [ ] |
-| Ödül | Kartal tüyü, yada taşı | Var | [x], toplam 7 eksik |
-| Söz | Asena'nın beşinci kattaki sözleri, yankılar | Ağaç suskun, hiç yankı yok | [ ] |
-| Kısayol | Planda yok | Yok | [ ] en az 1 |
-| Çizim | Kara Kız, Tuğrul, yavrular | Ödünç ya da geçici | [~] |
+| Işık | Her katın ışığı ve tehlikesi farklı | Sekiz kat, yedi ayrı gök (`FloorSky`) | [x] |
+| Düşman | Kuzgun, Kara Kız, Hollotuk | 8 + 4 + 4, ayrıca 2 Üzüt; bölgede 18 düşman | [x] |
+| Mini boss | Tuğrul | Kendi çizimiyle | [x] |
+| Tuzak | Rüzgâr (`WindZone`), yıldırım | Var | [x] |
+| Bulmaca | Yayuçı'nın soy sorusu | Cevaplar bölgenin ilk üç yankısında | [x] |
+| Bulmaca | Kartal sureti (yavrunun düğümü) | Ruh düğümü surete taşırsa yavru savaşın sonuna dek kurtulur | [x] |
+| Bulmaca | Yel Soluğu ile rüzgâr düğümleri ve Hollotuk | Büyü yelin düğümünü çözer, Hollotuk'u dağıtır | [x] |
+| Ödül | Kam Elbisesi, Altı Kanatlı Gürz, Böri Çağrısı | Var; elbise ile büyü Yayuçı'nın kapısının ardında, gürz kırılan duvarın ardında | [x] |
+| Ödül | Toplam en az 9 | 11 | [x] |
+| Söz | Asena'nın sözleri, yankılar | İki ağaçta üçer söz, 7 yankı | [x] |
+| Kısayol | Planda yok | Demir Kazık katından kök dibine inen ikinci kaz | [x] |
+| Çizim | Kara Kız, Tuğrul, yavrular | Üçünün de kendi çizimi var | [x] |
+| Müzik | Kara Kuş'un müziği | Yelbegen'in müziği çalıyor | [~] eksik: kendi müziği (bu işin kapsamı dışında) |
+
+**Ölçüm (GN-02):** ana yol 700, sapak 93 karo; 18 düşman, 37 tuzak, 7 bulmaca, 11 ödül, 7 yankı. Hedef (ilk üç bölge): 17, 10, 3, 9.
 
 **Öneri:** 110 × 170, tek sahne, aşağıdan yukarıya:
 
@@ -158,7 +160,7 @@ Her bölgeden sonra: testler → `build_map.gd` → ekran turu → `olcek.js` �
 
 1. [x] **GN-00** İlerleme dosyasında `[~]` düzeltmesi; `olcek.js` yeni tuzak ve bulmacaları tanısın
 2. [x] **GN-01 Tamu** + Oba'daki kapının eşi (OBA-18)
-3. **GN-02 Bayterek**
+3. [x] **GN-02 Bayterek**
 4. **GN-03 Kurgan Yazısı yeraltı**
 5. **GN-04 Mezar Yolu**
 

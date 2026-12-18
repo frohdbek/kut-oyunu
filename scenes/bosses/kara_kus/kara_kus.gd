@@ -14,6 +14,7 @@ extends Boss
 @export var hover_offset := 72.0
 @export var dive_speed := 320.0
 @export var air_ratio := 0.2 ## Havadayken vuruşun geçen payı
+@export var freed_ratio := 0.3 ## Düğümü surete taşınan her yavru, havada geçen payı bu kadar artırır
 @export var kneel_time := 5.0 ## Yavrusuna inen ananın yerde kaldığı süre
 @export var feather_count := 2 ## İlk formda
 @export var feather_spread := 12.0
@@ -52,6 +53,8 @@ var _wait := 0.0
 var _calm_frames: SpriteFrames
 
 @onready var storm: Storm = get_parent().get_node_or_null(^"Storm")
+
+var chicks_freed := 0
 
 
 func _ready() -> void:
@@ -110,6 +113,7 @@ func reset() -> void:
 	phase = 1
 	_attacks = 0
 	_dives_left = 0
+	chicks_freed = 0
 	hitbox.cancel()
 	hitbox.tempo = 1.0
 	hitbox.power = 1.0
@@ -151,13 +155,20 @@ func descend() -> void:
 	AudioManager.play_at(stats.alert_sound, global_position)
 
 
+## Bir yavrunun düğümü kartal suretinde kaldı: ana bu savaşta daha az korunur.
+func free_chick() -> void:
+	chicks_freed += 1
+	visual.flash()
+	AudioManager.play_at(stats.alert_sound, global_position)
+
+
 func can_be_ripped() -> bool:
 	return false
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if not is_grounded():
-		hit.damage *= air_ratio
+		hit.damage *= minf(air_ratio + chicks_freed * freed_ratio, 1.0)
 	return super(hit)
 
 

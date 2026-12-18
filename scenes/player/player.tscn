@@ -32,6 +32,9 @@
 [ext_resource type="Resource" path="res://data/armors/golge_zirhi.tres" id="golge_zirhi"]
 [ext_resource type="Resource" path="res://data/weapons/spear.tres" id="spear"]
 [ext_resource type="Resource" path="res://data/weapons/comak.tres" id="comak"]
+[ext_resource type="Resource" path="res://data/weapons/gurz.tres" id="gurz"]
+[ext_resource type="Resource" path="res://data/armors/kam_elbisesi.tres" id="kam_elbisesi"]
+[ext_resource type="Resource" path="res://data/spells/bori_cagrisi.tres" id="bori_cagrisi"]
 [ext_resource type="Resource" path="res://data/weapons/yay.tres" id="yay"]
 [ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="armor_data"]
 [ext_resource type="Script" path="res://scripts/items/talisman_data.gd" id="talisman_data"]
@@ -86,10 +89,10 @@ floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("2")
 weapon = ExtResource("sword")
-weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe"), ExtResource("spear"), ExtResource("comak"), ExtResource("yay")])
-armors = Array[ExtResource("armor_data")]([ExtResource("kaftan"), ExtResource("kuyak"), ExtResource("abasi"), ExtResource("golge_zirhi")])
+weapons = Array[ExtResource("weapon_data")]([ExtResource("sword"), ExtResource("axe"), ExtResource("spear"), ExtResource("comak"), ExtResource("yay"), ExtResource("gurz")])
+armors = Array[ExtResource("armor_data")]([ExtResource("kaftan"), ExtResource("kuyak"), ExtResource("abasi"), ExtResource("golge_zirhi"), ExtResource("kam_elbisesi")])
 talismans = Array[ExtResource("talisman_data")]([ExtResource("peri_yuzugu"), ExtResource("kutas"), ExtResource("muska"), ExtResource("yele_bagi"), ExtResource("bakir_ayna"), ExtResource("dokuz_dugum"), ExtResource("kizil_serit"), ExtResource("geyik_tokmak"), ExtResource("arbag"), ExtResource("kam_cingiragi")])
-spells = Array[ExtResource("spell_data")]([ExtResource("davul"), ExtResource("alazlama"), ExtResource("aba_toz"), ExtResource("kut_cekme"), ExtResource("yel_solugu")])
+spells = Array[ExtResource("spell_data")]([ExtResource("davul"), ExtResource("alazlama"), ExtResource("aba_toz"), ExtResource("kut_cekme"), ExtResource("yel_solugu"), ExtResource("bori_cagrisi")])
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1

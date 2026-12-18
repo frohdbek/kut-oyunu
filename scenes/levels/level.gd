@@ -277,6 +277,19 @@ func set_storm(stormy: bool, duration: float) -> void:
 	atmosphere.set_deep(stormy, duration)
 
 
+## Katlı bölümde (Bayterek) alp'in bulunduğu katın ışığı; kat değişince `FloorSky` çağırır.
+func set_floor_light(look: FloorLook, duration: float) -> void:
+	ambient = look.ambient
+	moon_energy = look.moon_energy
+	moon_color = look.moon_color
+	_light_tween = _restart_tween(_light_tween).set_parallel()
+	_light_tween.tween_property(_moon, "energy", moon_energy, duration)
+	_light_tween.tween_property(_moon, "color", moon_color, duration)
+	_light_tween.tween_property(_moon, "rotation_degrees", look.moon_angle, duration)
+	player.set_ambient(ambient, duration)
+	atmosphere.set_surface(look.air, moon_color, duration)
+
+
 func _make_moon() -> void:
 	_moon = DirectionalLight2D.new()
 	_moon.color = moon_color

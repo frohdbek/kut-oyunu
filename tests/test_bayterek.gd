@@ -1,6 +1,7 @@
 extends SceneTree
 ## Bayterek'in Dalları testi: bölüm açılır, alp kök dibinde yerde durur; Ak Yazı'nın kök kapısıyla karşılıklı
-## geçit; beşinci katta kutsal ağaç; kök dibinden yuvaya kadar zıplanarak çıkılabilir (karo haritasında arama).
+## geçit; iki kutsal ağaç; kök dibinden yuvaya kadar zıplanarak çıkılabilir (karo haritasında arama; bulut, ay ve yıldız
+## basamakları ile kaz da basılacak yer sayılır). Gerçek tuşlarla tırmanış: test_bayterek_genis.gd
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_bayterek.gd
 
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
@@ -12,6 +13,7 @@ const NEST_ROW := 15 ## Yuvanın üstünde durulan satır
 
 var _failures := 0
 var _tiles: TileMapLayer
+var _extra := {} ## Düğüm olan basamakların karoları
 
 
 func _initialize() -> void:
@@ -31,12 +33,13 @@ func _run() -> void:
 	var exit: Node = level.get_node("ExitToYazi")
 	_check("geçit Ak Yazı'ya", exit.target_level == AK and exit.exit_id == "yazi_bayterek")
 	var trees := level.get_tree().get_nodes_in_group(&"sacred_trees").size()
-	_check("tek kutsal ağaç beşinci katta (%d)" % trees, trees == 1 and level.has_node("TreeFifth"))
+	_check("iki kutsal ağaç: beşinci kat ve güneş dalının başı (%d)" % trees, trees == 2 and level.has_node("TreeFifth") and level.has_node("TreeSun"))
 	var game: Node = root.get_node("GameManager")
 	game.from_dict({"checkpoint_level": BAYTEREK, "checkpoint_tree": "bayterek_kok"})
 	_check("kaldırılan ağaçta uyuyan Ak Yazı ağacında uyanıyor (OD2-05)", game.checkpoint_level == AK and game.checkpoint_tree == "ak_yazi")
 	game.from_dict({})
 	_tiles = level.get_node("Tiles")
+	_steps(level)
 	var start := _tiles.local_to_map(player.global_position + Vector2(0, -4))
 	var reached := _reachable(start)
 	var top := 9999
@@ -66,11 +69,31 @@ func _solid(cell: Vector2i) -> bool:
 	return _kind(cell) in SOLID
 
 
+## Karo olmayan basamaklar: çürük, bulut ve ay basamağı; kazın iki ucu ve yolu; yıldızların dolandığı yer.
+func _steps(level: Node) -> void:
+	for node in level.get_children():
+		var file := node.scene_file_path.get_file()
+		if file in ["rotten_plank.tscn", "cloud_step.tscn", "moon_step.tscn"]:
+			_plank(node.position, 1)
+		elif file == "goose_ride.tscn":
+			for i in 41:
+				_plank(node.position + node.travel * i / 40.0, 1)
+		elif file == "pole_wheel.tscn":
+			_plank(node.position, int(node.radius.x / 16.0) + 1)
+
+
+func _plank(at: Vector2, half: int) -> void:
+	for dx in range(-half, half + 1):
+		_extra[_tiles.local_to_map(at + Vector2(dx * 16, 2))] = true
+
+
 ## Alp'in durabileceği yer: kendisi ve üstündeki iki karo dolu değil, altı dolu ya da tahta.
 func _stands(cell: Vector2i) -> bool:
 	for up in 3:
 		if _solid(cell + Vector2i(0, -up)):
 			return false
+	if _extra.has(cell + Vector2i.DOWN):
+		return true
 	var below := _kind(cell + Vector2i.DOWN)
 	return below in SOLID or below == &"wood"
 

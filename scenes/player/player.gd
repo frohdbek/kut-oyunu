@@ -331,9 +331,9 @@ func try_heal() -> bool:
 	return flask.charges > 0 and health.current < health.max_health
 
 
-## Büyünün Tin bedeli: takılar düşürür (Geyik Boynuzu Tokmak).
+## Büyünün Tin bedeli: takı (Geyik Boynuzu Tokmak) ve zırh (Kam Elbisesi) düşürür.
 func spell_cost(item: SpellData) -> float:
-	return item.tin_cost * (1.0 - minf(talisman_total(&"spell_cost_cut"), 0.9))
+	return item.tin_cost * (1.0 - minf(gear_total(&"spell_cost_cut"), 0.9))
 
 
 ## Büyü yalnızca bedendeyken, yerde ve dururken; Tin yetmiyorsa başlamaz.
@@ -493,6 +493,11 @@ func talisman_total(property: StringName) -> float:
 	for talisman in worn_talismans():
 		total += talisman.get(property)
 	return total
+
+
+## Takıların ve giyili zırhın aynı adlı etkisinin toplamı.
+func gear_total(property: StringName) -> float:
+	return talisman_total(property) + (armor.get(property) if armor != null else 0.0)
 
 
 ## Takıların gelen vuruştan geçirdiği oran: silah ve ok vuruşuna, ruhsuz bedene ayrı korur.

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/armor_pickup.gd" id="1"]
+[ext_resource type="Resource" path="res://data/armors/kam_elbisesi.tres" id="armor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/asili_elbise_lit.tres" id="texture"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="area"]
+size = Vector2(32, 20)
+
+[node name="AsiliElbise" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1")
+title = "KAM ELBİSESİ"
+description = "Dalda asılı bekliyordu. Çıngırakları sen yaklaşınca sustu.
+Hafif, büyücünün elbisesi. Heybe: I"
+armor = ExtResource("armor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("area")
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(0.6, 0.66, 0.85, 0.35)
+material = SubResource("add")
+position = Vector2(0, -30)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("light")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+centered = false
+offset = Vector2(-28, -60)

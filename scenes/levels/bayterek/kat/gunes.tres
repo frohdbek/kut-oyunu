@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FloorLook" format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/floor_look.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bayterek_gunes_sky.png" id="sky"]
+[ext_resource type="Resource" path="res://scenes/levels/atmosphere/bayterek_gunes.tres" id="air"]
+
+[resource]
+script = ExtResource("1")
+top_row = 30
+sky = ExtResource("sky")
+ambient = Color(0.84, 0.72, 0.56, 1)
+moon_energy = 0.6
+moon_color = Color(1, 0.84, 0.5, 1)
+moon_angle = 5
+air = ExtResource("air")
+ground_share = 0
+mist = Color(1, 0.85, 0.6, 0.35)

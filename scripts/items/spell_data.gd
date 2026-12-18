@@ -4,7 +4,9 @@ extends ItemData
 ## V (sol ok) yuvalar arasında geçer. Büyü hasar değil açıklık yaratır: sersemletir, iter, korur, kut çeker.
 ## Yapılışı `Cast` durumudur: alp davulu kaldırır, cast_moment anında etki çıkar; vurulursa büyü boşa gider, Tin gitmez.
 
-enum Effect { DRUM, FIRE, GUARD, KUT_DRAW, WIND }
+const WOLF_SCENE := "res://scenes/objects/bayterek/wolf_shadow.tscn"
+
+enum Effect { DRUM, FIRE, GUARD, KUT_DRAW, WIND, WOLF }
 
 @export var effect := Effect.DRUM
 @export var tin_cost := 35.0
@@ -48,6 +50,15 @@ func cast(player: Player) -> bool:
 				for hearth: ColdHearth in player.get_tree().get_nodes_in_group(&"cold_hearths"):
 					if _reaches(player, hearth.global_position + Vector2(0, -12)):
 						hearth.ignite()
+			if effect == Effect.WIND: # Yelin düğümleri ve Hollotuk
+				for thing: Node2D in player.get_tree().get_nodes_in_group(&"wind_things"):
+					if _reaches(player, thing.blow_point()):
+						thing.be_blown()
+		Effect.WOLF:
+			var wolf: Node2D = (load(WOLF_SCENE) as PackedScene).instantiate()
+			wolf.setup(player, attack, radius)
+			wolf.position = player.position
+			player.get_parent().add_child(wolf)
 		Effect.GUARD:
 			player.boons.guard(guard_ratio, guard_time)
 		Effect.KUT_DRAW:

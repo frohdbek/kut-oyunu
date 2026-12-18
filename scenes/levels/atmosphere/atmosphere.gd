@@ -17,10 +17,16 @@ var depth := 0.0: ## 0 yüzey, 1 yeraltı
 	set(value):
 		depth = value
 		_apply()
+var blend := 1.0: ## Kat değişirken önceki havadan yenisine geçiş
+	set(value):
+		blend = value
+		_apply()
 var rim_color: Color
 var rim_strength: float
 var wind_strength: float
 
+var _before: AtmosphereData
+var _blend_tween: Tween
 var _tween: Tween
 var _fields: Array[StringName] = []
 
@@ -71,6 +77,30 @@ func set_deep(is_deep: bool, duration: float) -> void:
 	_tween.tween_property(self, "depth", 1.0 if is_deep else 0.0, duration)
 
 
+## Yüzeyin havasını yumuşakça değiştirir (katlı bölüm).
+func set_surface(data: AtmosphereData, moon: Color, duration: float) -> void:
+	_before = surface
+	surface = data
+	if _blend_tween != null:
+		_blend_tween.kill()
+	blend = 0.0
+	_blend_tween = create_tween().set_parallel()
+	_blend_tween.tween_property(self, "blend", 1.0, maxf(duration, 0.01))
+	_blend_tween.tween_property(self, "moon_color", moon, maxf(duration, 0.01))
+
+
+func _on_surface(field: StringName) -> Variant:
+	if _before == null or blend >= 1.0:
+		return surface.get(field)
+	# Göğün ışığı yerinden kaymaz: eskisi söner, yenisi kendi yerinde yanar
+	var nearer := _before if blend < 0.5 else surface
+	if field in [&"moon_at", &"moon_hole"]:
+		return nearer.get(field)
+	if field in [&"moon_glow", &"shaft_behind", &"shaft_front"]:
+		return nearer.get(field) * absf(blend * 2.0 - 1.0)
+	return lerp(_before.get(field), surface.get(field), blend)
+
+
 func _refresh_quality() -> void:
 	for veil in veils:
 		veil.visible = GraphicsSettings.effects >= GraphicsSettings.Effects.MEDIUM
@@ -84,16 +114,16 @@ func _apply() -> void:
 		return
 	var target := deep if deep != null else surface
 	for field in _fields:
-		var value: Variant = lerp(surface.get(field), target.get(field), depth)
+		var value: Variant = lerp(_on_surface(field), target.get(field), depth)
 		for veil in veils:
 			_set_uniform(veil, field, value)
 	rim_color = moon_color.lerp(deep_rim_color, depth)
-	rim_strength = lerpf(surface.rim_strength, target.rim_strength, depth)
-	wind_strength = lerpf(surface.wind_strength, target.wind_strength, depth)
+	rim_strength = lerpf(_on_surface(&"rim_strength"), target.rim_strength, depth)
+	wind_strength = lerpf(_on_surface(&"wind_strength"), target.wind_strength, depth)
 	RenderingServer.global_shader_parameter_set(&"rim_color", rim_color)
 	RenderingServer.global_shader_parameter_set(&"rim_strength", rim_strength)
 	RenderingServer.global_shader_parameter_set(&"wind_strength", wind_strength)
-	RenderingServer.global_shader_parameter_set(&"wind_wave", lerpf(surface.wind_wave, target.wind_wave, depth))
+	RenderingServer.global_shader_parameter_set(&"wind_wave", lerpf(_on_surface(&"wind_wave"), target.wind_wave, depth))
 
 
 func _set_uniform(veil: ColorRect, uniform_name: StringName, value: Variant) -> void:

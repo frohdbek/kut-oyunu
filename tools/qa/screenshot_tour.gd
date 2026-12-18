@@ -54,6 +54,9 @@ func _open(id: String) -> void:
 	await _wait(40)
 	_level = current_scene
 	_player = _level.player
+	for node in _level.get_children(): # Geçide ışınlanan alp bölümden çıkmasın
+		if node.scene_file_path.ends_with("level_exit.tscn"):
+			node.queue_free()
 
 
 func _wait(frames: int) -> void:
@@ -100,7 +103,7 @@ func _walk_level(id: String) -> void:
 			index += 1
 			_player.respawn(Vector2(x, y) * 16.0 + Vector2(8, 0))
 			_player.shelter(9.0)
-			await _wait(26)
+			await _wait(26 if not _level.has_node("Katlar") else 110) # Katların göğü değişirken bekle
 			_player.shelter(9.0)
 			await _shot("%s/%03d_%d_%d" % [id, index, x, y])
 			total += 1

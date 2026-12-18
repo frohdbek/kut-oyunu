@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/bayterek/moon_cloud.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ay_bulutu_lit.tres" id="image"]
+
+[node name="MoonCloud" type="Node2D"]
+z_index = -2
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("image")

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/bori_cagrisi.png" id="icon"]
+[ext_resource type="Resource" path="res://data/attacks/kam_bori.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+effect = 5
+tin_cost = 50.0
+radius = 260.0
+attack = ExtResource("2")
+sound = &"kam_davul"
+ring_color = Color(0.5, 0.8, 1, 1)
+id = "bori_cagrisi"
+display_name = "Böri Çağrısı"
+description = "Her kamın bir ana-hayvanı vardır; o ölürse kam da ölür. Seninki çoktan yanında yürüyor.\n\nAsena'nın gölgesi ileri atılır, önüne çıkan ilk düşmanı yere serer."
+icon = ExtResource("icon")

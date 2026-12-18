@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kam_elbisesi.png" id="icon"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_elbise_frames.tres" id="kilic"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_elbise_frames.tres" id="balta"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_mizrak_elbise_frames.tres" id="mizrak"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_elbise_frames.tres" id="comak"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_elbise_frames.tres" id="yay"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_gurz_elbise_frames.tres" id="gurz"]
+
+[resource]
+script = ExtResource("1")
+defense = 0.05
+spell_cost_cut = 0.2
+spirit_drain_cut = 0.25
+frames = Dictionary[String, SpriteFrames]({
+"kilic": ExtResource("kilic"),
+"balta": ExtResource("balta"),
+"mizrak": ExtResource("mizrak"),
+"comak": ExtResource("comak"),
+"yay": ExtResource("yay"),
+"gurz": ExtResource("gurz")
+})
+id = "kam_elbisesi"
+display_name = "Kam Elbisesi"
+description = "Manyak: deriden biçilmiş kam elbisesi. Belinde göğün dokuz kızı sayılan dokuz kukla, omuzlarında çıngıraklar. Kimin için dikildiğini elbise bilir; sana uydu.\n\nHafif, az korur. Büyüler daha az Tin ister, dışarıdaki ruh Tin'i yavaş harcar."
+icon = ExtResource("icon")

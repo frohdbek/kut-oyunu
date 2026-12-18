@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/npcs/yayuci/yayuci.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/interactable.gd" id="interact"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yayuci_frames.tres" id="frames"]
+[ext_resource type="PackedScene" path="res://scenes/ui/riddle_menu.tscn" id="menu"]
+[ext_resource type="Script" path="res://scripts/items/riddle_question.gd" id="q"]
+
+[sub_resource type="RectangleShape2D" id="near"]
+size = Vector2(64, 44)
+
+[sub_resource type="Resource" id="q1"]
+script = ExtResource("q")
+text = "Doğmadan önce neredeydin?"
+answers = PackedStringArray("Erlik'in ocağında, bir kor", "Bu dalların arasında, bir kuş", "Bozkırda, bir taşın altında")
+right = 1
+
+[sub_resource type="Resource" id="q2"]
+script = ExtResource("q")
+text = "Boyunu kim emzirdi?"
+answers = PackedStringArray("Mağaradaki kurt", "Yuvadaki kartal", "Sudaki ak kaz")
+right = 0
+
+[sub_resource type="Resource" id="q3"]
+script = ExtResource("q")
+text = "Kökünü kim kesti?"
+answers = PackedStringArray("Alacaklı olan", "Gökten inen", "Borçlu olan, kendi hanın")
+right = 2
+
+[node name="Yayuci" type="Node2D" groups=["traps"]]
+z_index = -1
+script = ExtResource("1")
+questions = Array[ExtResource("q")]([SubResource("q1"), SubResource("q2"), SubResource("q3")])
+greeting = "Kimin kalıntısısın, kimin torunusun? Kanatlıların uçmadığı bu yere nasıl geldin?"
+silence_words = "Soyunu bilmeyen buradan geçmez. Dinlen, ölülerini dinle, sonra gel."
+pass_words = "Soyunu bildin, suçu da bildin. Geç. Yukarıda bunu senden duymak istemeyecek."
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+autoplay = "Idle"
+centered = false
+offset = Vector2(-48, -76)
+
+[node name="Look" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("interact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Look"]
+position = Vector2(0, -20)
+shape = SubResource("near")
+
+[node name="Prompt" type="Label" parent="Look"]
+visible = false
+z_index = 10
+offset_left = -60.0
+offset_top = -90.0
+offset_right = 60.0
+offset_bottom = -74.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "E: Konuş"
+horizontal_alignment = 1
+
+[node name="RiddleMenu" parent="." instance=ExtResource("menu")]

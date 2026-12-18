@@ -1,7 +1,7 @@
 class_name Hollotuk
 extends Enemy
 ## Hollotuk: hortumun içindeki ruh. Dalın üstünde gidip gelir, alp'i görünce ona yürür; değdiğini savurur
-## (bloklanmaz, yere serer). Kılıç ve büyü rüzgâra işlemez: ruh hortumun içine girip ortadaki iyenin kutunu
+## (bloklanmaz, yere serer). Kılıç işlemez; büyülerden yalnızca Yel Soluğu dağıtır. Ya da ruh hortumun içine girip ortadaki iyenin kutunu
 ## koparırsa hortum dağılır.
 
 @export var gust: AttackData
@@ -9,6 +9,11 @@ extends Enemy
 @export var reach := 26.0 ## Bu kadar yakındakini savurur
 
 var _noticed := false
+
+
+func _ready() -> void:
+	super()
+	add_to_group(&"wind_things")
 
 
 func _physics_process(delta: float) -> void:
@@ -60,7 +65,17 @@ func _watch() -> void:
 		state_machine.transition_to(&"Idle")
 
 
-## Rüzgâra kılıç da büyü de işlemez.
+## Yel Soluğu hortumu kendi yeliyle dağıtır (`SpellData.Effect.WIND`).
+func blow_point() -> Vector2:
+	return hurtbox.global_position
+
+
+func be_blown() -> void:
+	if not is_dead():
+		die()
+
+
+## Rüzgâra kılıç işlemez.
 func _receive_hit(_hit: HitInfo) -> Hurtbox.Result:
 	return Hurtbox.Result.IGNORED
 

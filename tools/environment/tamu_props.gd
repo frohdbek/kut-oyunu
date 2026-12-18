@@ -15,6 +15,7 @@ var kind := "ocak":
 		kind = value
 		frame_size = SIZES[value][0]
 		foot = SIZES[value][1]
+		rest.airborne = value == "batan_tas" # Basılan yerden aşağısı çizilir
 
 
 func _init() -> void:

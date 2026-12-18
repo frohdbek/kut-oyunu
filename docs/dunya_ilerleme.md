@@ -40,14 +40,14 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [~] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası) — eksik: açtığı kurgan odası, yaya kovalayanı çektiği çukur
 - [x] DT-19 Demirci Tarkan Usta ve silah geliştirme
 - [x] DT-20 Çomak ve Yay
-- [~] DT-21 Bayterek'in Dalları — eksik: dört kat (kaz geçidi, Demir Kazık ve Yayuçı, ay dalı, güneş dalı)
-  - [~] DT-21a (eksik: 110 × 170 boyut, dokuz kertik) Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
+- [~] DT-21 Bayterek'in Dalları (GN-02'de 110 × 170'e büyüdü) — eksik: Kara Kuş'un kendi müziği, alp'i taşıması
+  - [x] DT-21a Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
   - [x] DT-21b Kuzgun
   - [x] DT-21c Kara Kız
   - [x] DT-21d Hollotuk
-  - [~] DT-21e Çevre: karo teması, gök arka planı, rüzgâr, hava — eksik: kendi göğü, bulut basamaklar, kat kat ışık, itici rüzgâr
+  - [x] DT-21e Çevre: karo teması, kat kat gök ve ışık, bulut basamaklar, itici rüzgâr, hava
   - [x] DT-21f Tuğrul (mini boss)
-  - [~] DT-21g (eksik: alp'i taşıması, yavru çizimi, müzik) Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
+  - [~] DT-21g (eksik: alp'i taşıması, müzik) Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
 - [~] DT-22 Yer Ucu ve Tamu (kalanı Ertelenenler'de)
   - [~] DT-22a (eksik: Kara Alp) Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
   - [x] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
@@ -103,13 +103,13 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 - **Ok sayacı ve ok türleri (DT-20):** HUD'da ok sayısı gösterilmiyor (Heybe'de var). Yanan ok, ıslık oku (Ögel ordu cildi) ileride sarf olarak eklenebilir.
 
-- **Kara Kız'ın kendi çizimi (DT-21c):** Ocak İyesi'nin çizimi koyu boyayla kullanılıyor; uzun kara saçlı, ip tutan bir kız çizimi yapılmalı.
+- **Yapıldı (GN-02) — Kara Kız'ın kendi çizimi (DT-21c):** Ocak İyesi'nin çizimi koyu boyayla kullanılıyor; uzun kara saçlı, ip tutan bir kız çizimi yapılmalı.
 
-- **Bayterek'in kendi göğü ve bulut basamakları (DT-21e):** Gök katına özgü bulutlu arka plan (`build_backdrop.gd`) ve bulut biçimli basamak karosu yapılmadı; Ak Yazı'nın göğü ve tahta basamaklar kullanılıyor.
+- **Yapıldı (GN-02) — Bayterek'in kendi göğü ve bulut basamakları (DT-21e):** Gök katına özgü bulutlu arka plan (`build_backdrop.gd`) ve bulut biçimli basamak karosu yapılmadı; Ak Yazı'nın göğü ve tahta basamaklar kullanılıyor.
 
-- **Tuğrul'un kendi çizimi (DT-21f):** Kuzgun çizimi büyütülüp boyanıyor; anka gibi, uzun kuyruklu, alacalı kanatlı bir kuş çizilmeli.
+- **Yapıldı (GN-02) — Tuğrul'un kendi çizimi (DT-21f):** Kuzgun çizimi büyütülüp boyanıyor; anka gibi, uzun kuyruklu, alacalı kanatlı bir kuş çizilmeli.
 
-- **Kara Kuş'un kendi müziği, yavru çizimi ve fırtınası (DT-21g):** Yelbegen'in müziği kullanılıyor; yavrular kodla çizilen yuvarlaklar. Planlanan fırtına (rüzgârın alp'i itmesi) yapılmadı, faz 2 yalnızca tüy atışı.
+- **Kara Kuş'un kendi müziği (DT-21g):** Yelbegen'in müziği kullanılıyor. (Yavru çizimi GN-02'de, fırtına OD2-18'de yapıldı.)
 
 - **Yapıldı (GN-01, `docs/genisletme.md`) — Tamu'nun kalanı (DT-22b):** Ocak dinlenme nesnesi, kıl köprü (zırh ağırlığıyla kopan), Yek'in kendi çizimi, Örs Kurbağası, Kordoy, Aldaçı, mini bosslar Yutpa ve Temir Kan, Pay-Tengis kıyısı, Tamu → Oba (OBA-18) tek yönlü kısayolu.
 

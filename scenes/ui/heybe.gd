@@ -324,7 +324,12 @@ func _stats(item: ItemData) -> String:
 		return _talisman_stats(item)
 	if item is ArmorData:
 		var armor := item as ArmorData
-		return "Savunma %d%%\n%s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
+		var worn := "Savunma %d%%\n%s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
+		if armor.spell_cost_cut > 0.0:
+			worn += "\nBüyü bedeli -%d%%" % roundi(armor.spell_cost_cut * 100.0)
+		if armor.spirit_drain_cut > 0.0:
+			worn += "\nRuh Tin'i %d%% yavaş harcar" % roundi(armor.spirit_drain_cut * 100.0)
+		return worn
 	if item is ConsumableData:
 		return _consumable_stats(item)
 	if item is SpellData:

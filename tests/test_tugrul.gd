@@ -26,7 +26,7 @@ func _run() -> void:
 	_check("kartal tüyü baştan gizli", not reward.visible)
 	for name in ["Kuzgun1", "Kuzgun2", "Kuzgun3", "Kuzgun4", "KaraKiz1", "KaraKiz2", "Hollotuk1", "Hollotuk2"]:
 		_level.get_node(name).queue_free()
-	player.respawn(Vector2(880, 640))
+	player.respawn(Vector2(640, 638))
 	player.health.max_health = 9999.0
 	player.health.reset()
 	await _frames(5)

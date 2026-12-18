@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/enemies/kara_kiz/kara_kiz.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/kara_kiz.tres" id="stats"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/ocak_iyesi_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kiz_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
@@ -28,7 +28,7 @@ shape = SubResource("body")
 disabled = true
 
 [node name="Visual" type="Node2D" parent="."]
-modulate = Color(0.45, 0.25, 0.4, 0)
+modulate = Color(1, 1, 1, 0)
 script = ExtResource("visual")
 size_scale = 0.8
 dissolve_color = Color(0.6, 0.15, 0.3, 1)

@@ -10,7 +10,7 @@ extends SceneTree
 ##                               Ön katman: # S = _ (_ siler). Arka katman: w r | , (virgül siler)
 ##   row y x0 <dizi>             x0'dan başlayarak bir satırı harf harf yazar (aynı harfler)
 ##   add <ad> <sahne.tscn> x y [özellik=değer ...]   sahne örneği koyar; x y piksel. Değer Godot ifadesidir (str_to_var);
-##                               @Ad bölümdeki düğümdür (bound=@Kapi)
+##                               @Ad bölümdeki düğümdür (bound=@Kapi), [@A,@B] düğüm listesi
 ##   move <ad> x y               düğümü taşır (piksel)
 ##   set <ad> özellik=değer ...  düğümün özelliğini değiştirir
 ##   remove <ad>                 düğümü siler
@@ -109,7 +109,8 @@ func _apply(level: Node, text: String) -> bool:
 			"add":
 				var node: Node = load(parts[2]).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 				node.name = parts[1]
-				node.position = Vector2(float(parts[3]), float(parts[4]))
+				if node is Node2D:
+					node.position = Vector2(float(parts[3]), float(parts[4]))
 				var anchor := level.get_node_or_null("SpawnPoint")
 				level.add_child(node)
 				if anchor != null:
@@ -147,4 +148,11 @@ func _set_props(level: Node, node: Node, props: Array) -> void:
 		var eq: int = prop.find("=")
 		var key: String = prop.substr(0, eq)
 		var text: String = prop.substr(eq + 1).replace("\\s", " ")
+		if text.begins_with("[@"): # Düğüm listesi
+			var list: Array = node.get(key).duplicate()
+			list.clear()
+			for id in text.trim_prefix("[").trim_suffix("]").split(","):
+				list.append(level.get_node(id.substr(1)))
+			node.set(key, list)
+			continue
 		node.set(key, level.get_node(text.substr(1)) if text.begins_with("@") else str_to_var(text))
