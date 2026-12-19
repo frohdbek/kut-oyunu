@@ -69,6 +69,8 @@ func _run() -> void:
 	var arrows: Array = level.get_tree().get_nodes_in_group(&"projectiles")
 	_check("şarjlı ok güçlü", not arrows.is_empty() and arrows[-1].power >= 1.6)
 	player.hitbox.damage_multiplier = 1.0
+	await _test_aim(level, player)
+	await _test_draw(player)
 	level.queue_free()
 	await _frames(2)
 	root.get_node("GameManager").from_dict({})
@@ -80,6 +82,61 @@ func _run() -> void:
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## Yön tuşları oku yatay, çapraz, dümdüz yukarı ve çapraz aşağı yollar; duruş da döner.
+func _test_aim(level: Node, player: Node) -> void:
+	for enemy in level.get_tree().get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
+	for way: Array in [["düz", [], 0.0, "light_1"], ["çapraz yukarı", [&"move_up", &"move_right"], 45.0, "aim_rise"], ["sol çapraz yukarı", [&"move_up", &"move_left"], 135.0, "aim_rise"],
+			["dümdüz yukarı", [&"move_up"], 90.0, "aim_up"], ["çapraz aşağı", [&"move_down", &"move_right"], -45.0, "aim_fall"]]:
+		for arrow in level.get_tree().get_nodes_in_group(&"projectiles"):
+			arrow.queue_free()
+		await _frames(50)
+		player.facing = 1
+		player.stamina.reset()
+		for key: StringName in way[1]:
+			Input.action_press(key)
+		player.state_machine.transition_to(&"LightAttack")
+		await _frames(6)
+		_check("%s: alp o yöne geriyor" % way[0], player.visual.sprite.animation == StringName(way[3] + "_windup"))
+		var shot: Node = null
+		for i in 30:
+			await _frames(1)
+			for arrow in level.get_tree().get_nodes_in_group(&"projectiles"):
+				if arrow.attack == player.weapon.light_combo[0]:
+					shot = arrow
+			if shot != null:
+				break
+		_check("%s: ok o yöne gidiyor" % way[0], shot != null and absf(angle_difference(-shot.rotation, deg_to_rad(way[2]))) < 0.02)
+		for key: StringName in way[1]:
+			Input.action_release(key)
+
+
+## Ağır atış tuş bırakılana kadar gerili kalır, uzun gerilen ok güçlüdür; stamina bitince ok yerinde kalır.
+func _test_draw(player: Node) -> void:
+	var powers := []
+	for hold: int in [24, 60, 150]:
+		await _frames(60)
+		player.stamina.reset()
+		var left: int = player.arrows
+		Input.action_press(&"heavy_attack")
+		player.state_machine.transition_to(&"HeavyAttack")
+		await _frames(hold)
+		_check("%d kare: tuş basılıyken ok çıkmıyor" % hold, player.arrows == left and player.hitbox.phase == 1)
+		powers.append(player.hitbox.damage_multiplier)
+		Input.action_release(&"heavy_attack")
+		await _frames(3)
+		_check("%d kare: bırakınca ok çıkıyor" % hold, player.arrows == left - 1)
+	_check("uzun gerilen güçlü, üst sınırı var %s" % [powers], powers[0] < powers[1] and powers[1] < powers[2] and is_equal_approx(powers[2], player.weapon.charge_multiplier))
+	await _frames(60)
+	player.stamina.reset()
+	var kept: int = player.arrows
+	Input.action_press(&"heavy_attack")
+	player.state_machine.transition_to(&"HeavyAttack")
+	await _frames(600)
+	_check("stamina bitince yay gevşiyor, ok yerinde", player.arrows == kept and player.hitbox.phase == 0)
+	Input.action_release(&"heavy_attack")
 
 
 func _frames(count: int) -> void:

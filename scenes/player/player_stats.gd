@@ -36,6 +36,7 @@ extends Resource
 @export var tight_iframe := 0.09 ## Çok hızlı vuruşlara (kuşların tüyü) karşı dokunulmazlığın süresi
 
 @export_group("Yay")
+@export var drawn_arrow_speed := 1.45 ## Sonuna kadar gerilen yayın okunun hız çarpanı
 @export var arrow_capacity := 16 ## Yayla birlikte bulunan ok; ağaçta dolmaz, bezirgan satar
 
 @export_group("Demirci")

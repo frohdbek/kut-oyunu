@@ -73,8 +73,8 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 **Yay ve ok**
 
-- [ ] **OT-37** Ok atış yönleri: yatay ve çapraz yukarı; klavyede yön WASD, gamepad'de sol çubuk; nişan alırken yön yayın ve alp'in duruşundan belli olsun. [SOR] Dümdüz yukarı ve çapraz aşağı da olsun mu? _(Karar: ikisi de)_
-- [ ] **OT-38** Okla ağır saldırı: basılı tutuldukça alp durur, yay gerili kalır, saldırı kendiliğinden bitmez; ok tuş bırakılınca atılır; ne kadar gerilirse (üst sınıra kadar) o kadar güçlü. [SOR] Gerili tutarken stamina azalsın mı? _(Karar: yavaşça azalsın; bitince yay gevşer, ok yerinde kalır)_
+- [x] **OT-37** Ok atış yönleri: yatay ve çapraz yukarı; klavyede yön WASD, gamepad'de sol çubuk; nişan alırken yön yayın ve alp'in duruşundan belli olsun. [SOR] Dümdüz yukarı ve çapraz aşağı da olsun mu? _(Karar: ikisi de)_
+- [x] **OT-38** Okla ağır saldırı: basılı tutuldukça alp durur, yay gerili kalır, saldırı kendiliğinden bitmez; ok tuş bırakılınca atılır; ne kadar gerilirse (üst sınıra kadar) o kadar güçlü. [SOR] Gerili tutarken stamina azalsın mı? _(Karar: yavaşça azalsın; bitince yay gevşer, ok yerinde kalır)_
 
 **Tamu**
 
@@ -135,6 +135,8 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-34:** Oba dilek ağacını korudu. Mezar Yolu: ardıçlı mezar; Kurgan Yazısı: oba yığını; Kara Orman: yuvalı kara çam; dağ eteği ve mağara: kutlu pınar; Ak Yazı: dokuz köklü ak kayın; Bayterek: altın yapraklı bay kayın; Yer Ucu: demir kavak; Tamu: Erlik'in ocağı. Aynı bölgedeki iki dinlenme yeri aynı görünür. Kimlikler değişmedi, eski kayıtlar çalışır. CL-17 bu çalışmadan önce giderilmişti (Asena beşinci katta konuşuyor); şimdi testi de var.
 - **OT-35:** Ballı talkan: staminayı o an bütünüyle doldurur (kurut yalnızca dolumu hızlandırır). 70 Kut, yalnızca bezirganda; düşmandan düşmez, yerde bulunmaz.
 - **OT-36:** Dokunulmadı.
+- **OT-37:** Beş yön: yatay, çapraz yukarı, dümdüz yukarı, çapraz aşağı (her iki yana). Yön germe sürerken değiştirilebilir, ok çıkınca sabitlenir. Yaya, havada ve at üstünde çalışır. Her yönün kendi duruşu var, gerili yayda ok görünür.
+- **OT-38:** Ok en az 0,32 saniye gerilir, sonra 1,3 saniyede 2,2 kata kadar güçlenir ve hızlanır; sınıra varınca alp altın rengi çakar. Gerili tutmak saniyede 13 stamina yer; bitince yay gevşer, ok yerinde kalır.
 - **OT-39:** Sebep: ilk iki köprü yalnızca ağır zırhta (demir kuyak) kopuyordu, öbür bütün zırhlarla hep taşıyordu. Artık üçü de yalnızca hafif zırhla yürüyeni taşır; orta ya da ağır zırh, koşan, takla atan ve üstüne atlayan koparır. Düğümü çözülen köprü herkesi taşır. Asena'nın sözü de değişti ("ağır geçeni de koşanı da taşımaz"). CL-19 kapandı.
 
 ## Ertelenenler

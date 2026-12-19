@@ -35,7 +35,9 @@ func _physics_process(delta: float) -> void:
 	position += _velocity * delta
 
 
-func _hit_direction(_hurtbox: Hurtbox) -> int:
+func _hit_direction(hurtbox: Hurtbox) -> int:
+	if absf(_velocity.x) < 1.0: # Dümdüz yukarı atılan ok
+		return 1 if hurtbox.global_position.x >= global_position.x else -1
 	return 1 if _velocity.x > 0.0 else -1
 
 

@@ -172,7 +172,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 | Mızrak | Uzun menzil, hızlı dürtme, kılıçtan az hasar; üçüncü dürtüş yere serer. Tepegöz'ün Mağarası'nın derin geçidinde, bir alpın kemiklerine saplı; hiçbir düşmandan düşmez |
 | Çomak | Kısa, hızlı, kesmez ezer: her vuruş duruşu çok kırar, ağır vuruş kalkanı yarar. Mağara ağılında çobanın mezarına saplı |
 | Altı Kanatlı Gürz | En ağırı: yavaş, her vuruşu kalkanı yarar, üçüncüsü yere serer. Çizimi baltadan türer (`alp_gurz.gd`, `mace.gd`). Bayterek'in güneş dalının altındaki kovukta |
-| Yay | Uzaktan ok (`AttackData.projectile` → `Player.release_arrow`, `player_arrow.tscn`); ok sarf eşyasıdır (`data/items/ok.tres`, `Player.arrows`): yayla birlikte 16 gelir, ağaçta dolmaz, bezirgan sekizlik demetle satar (`ConsumableData.bundle`); bitince atış boşa gider. Attan da atılır, şarjlı ağır atış güçlüdür; bitirici yayın ucuyla dürtüş. Ak Yazı'nın sırt altı kurganında |
+| Yay | Uzaktan ok (`AttackData.projectile` → `Player.release_arrow`, `player_arrow.tscn`); ok sarf eşyasıdır (`data/items/ok.tres`, `Player.arrows`): yayla birlikte 16 gelir, ağaçta dolmaz, bezirgan sekizlik demetle satar (`ConsumableData.bundle`); bitince atış boşa gider. Nişan yön tuşlarıyla (`Player.read_aim`): yatay, iki çapraz, dümdüz yukarı; duruşlar `alp_yay.gd` `AIMS`. Ağır atış tuş bırakılana kadar gerili kalır, uzadıkça güçlenir, stamina yer (`WeaponData.hold_stamina`). Attan da atılır; bitirici yayın ucuyla dürtüş. Ak Yazı'nın sırt altı kurganında |
 
 ## 5. Dünya ve Bölgeler
 
@@ -474,7 +474,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Takla | Shift (kısa basış) | B (kısa basış) |
 | Koşma | Shift (basılı tut) | B (basılı tut) |
 | Hafif saldırı (havada, koşarken, takladan çıkarken, kutsuz düşmana bitirici) | J | X |
-| Ağır saldırı | K | Y |
+| Ağır saldırı (yayda basılı tut, bırakınca ok çıkar) | K | Y |
+| Yayın yönü (saldırırken) | W A S D | Sol çubuk |
 | Blok / Parry | L | LB |
 | Şifa (kımız) | R | RB |
 | Ruhunu ayır / bedene dön | Q | LT |

@@ -531,6 +531,210 @@ region = Rect2(0, 3280, 96, 80)
 atlas = SubResource("lit")
 region = Rect2(96, 3280, 96, 80)
 
+[sub_resource type="AtlasTexture" id="aim_up_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3360, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_up_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 3360, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_up_windup_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 3360, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_up_windup_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 3360, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_up_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3440, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_up_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3520, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_up_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 3520, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_up_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3600, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_up_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 3600, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_up_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3680, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_up_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3760, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_up_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 3760, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_up_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3840, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_up_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 3840, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_up_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 3920, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_up_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4000, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_up_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4000, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_rise_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4080, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_rise_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4080, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_rise_windup_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 4080, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_rise_windup_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 4080, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_rise_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4160, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_rise_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4240, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_rise_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4240, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_rise_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4320, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_rise_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4320, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_rise_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4400, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_rise_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4480, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_rise_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4480, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_rise_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4560, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_rise_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4560, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_rise_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4640, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_rise_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4720, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_rise_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4720, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_fall_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_fall_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_fall_windup_2"]
+atlas = SubResource("lit")
+region = Rect2(192, 4800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_fall_windup_3"]
+atlas = SubResource("lit")
+region = Rect2(288, 4800, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_fall_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4880, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_fall_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 4960, 96, 80)
+
+[sub_resource type="AtlasTexture" id="aim_fall_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 4960, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_fall_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 5040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_fall_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 5040, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_fall_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 5120, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_fall_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 5200, 96, 80)
+
+[sub_resource type="AtlasTexture" id="air_aim_fall_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 5200, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_fall_windup_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 5280, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_fall_windup_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 5280, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_fall_active_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 5360, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_fall_recovery_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 5440, 96, 80)
+
+[sub_resource type="AtlasTexture" id="ride_aim_fall_recovery_1"]
+atlas = SubResource("lit")
+region = Rect2(96, 5440, 96, 80)
+
 [resource]
 animations = [{
 "frames": [{
@@ -1134,5 +1338,293 @@ animations = [{
 }],
 "loop": false,
 "name": &"ride_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_up_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_up_windup_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_up_windup_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_up_windup_3")
+}],
+"loop": false,
+"name": &"aim_up_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_up_active_0")
+}],
+"loop": false,
+"name": &"aim_up_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_up_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_up_recovery_1")
+}],
+"loop": false,
+"name": &"aim_up_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_up_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("air_aim_up_windup_1")
+}],
+"loop": false,
+"name": &"air_aim_up_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_up_active_0")
+}],
+"loop": false,
+"name": &"air_aim_up_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_up_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("air_aim_up_recovery_1")
+}],
+"loop": false,
+"name": &"air_aim_up_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_up_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ride_aim_up_windup_1")
+}],
+"loop": false,
+"name": &"ride_aim_up_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_up_active_0")
+}],
+"loop": false,
+"name": &"ride_aim_up_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_up_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ride_aim_up_recovery_1")
+}],
+"loop": false,
+"name": &"ride_aim_up_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_rise_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_rise_windup_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_rise_windup_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_rise_windup_3")
+}],
+"loop": false,
+"name": &"aim_rise_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_rise_active_0")
+}],
+"loop": false,
+"name": &"aim_rise_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_rise_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_rise_recovery_1")
+}],
+"loop": false,
+"name": &"aim_rise_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_rise_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("air_aim_rise_windup_1")
+}],
+"loop": false,
+"name": &"air_aim_rise_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_rise_active_0")
+}],
+"loop": false,
+"name": &"air_aim_rise_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_rise_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("air_aim_rise_recovery_1")
+}],
+"loop": false,
+"name": &"air_aim_rise_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_rise_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ride_aim_rise_windup_1")
+}],
+"loop": false,
+"name": &"ride_aim_rise_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_rise_active_0")
+}],
+"loop": false,
+"name": &"ride_aim_rise_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_rise_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ride_aim_rise_recovery_1")
+}],
+"loop": false,
+"name": &"ride_aim_rise_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_fall_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_fall_windup_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_fall_windup_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_fall_windup_3")
+}],
+"loop": false,
+"name": &"aim_fall_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_fall_active_0")
+}],
+"loop": false,
+"name": &"aim_fall_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("aim_fall_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("aim_fall_recovery_1")
+}],
+"loop": false,
+"name": &"aim_fall_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_fall_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("air_aim_fall_windup_1")
+}],
+"loop": false,
+"name": &"air_aim_fall_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_fall_active_0")
+}],
+"loop": false,
+"name": &"air_aim_fall_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("air_aim_fall_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("air_aim_fall_recovery_1")
+}],
+"loop": false,
+"name": &"air_aim_fall_recovery",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_fall_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ride_aim_fall_windup_1")
+}],
+"loop": false,
+"name": &"ride_aim_fall_windup",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_fall_active_0")
+}],
+"loop": false,
+"name": &"ride_aim_fall_active",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ride_aim_fall_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ride_aim_fall_recovery_1")
+}],
+"loop": false,
+"name": &"ride_aim_fall_recovery",
 "speed": 10.0
 }]

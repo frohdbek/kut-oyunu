@@ -53,6 +53,7 @@ var wind := 0.0 ## Bu karede esen yelin sürüklediği hız (Kara Kuş'un kasır
 var swallowed_by: Node2D = null ## Yutpa'nın karnındaysa: beden yalnızca ruhunu çıkarabilir
 ## Ağır saldırının şarj oranı, 0–1.
 var charge := 0.0
+var aim := Vector2.RIGHT ## Okun gideceği yön (read_aim)
 ## Hurt durumunun süresi; normal vuruş ve blok kırılması farklıdır.
 var stagger_duration := 0.0
 
@@ -364,6 +365,19 @@ func _fill_quiver(found: WeaponData) -> void:
 		arrows = stats.arrow_capacity
 
 
+## Nişan: yön tuşları ya da sol çubuk, 45 derecelik adımlarla. Yön yoksa baktığı yere; yalnızca yukarı dümdüz yukarıdır,
+## aşağı her zaman çaprazdır. Atlıyken alp atın gittiği yöne bakar, yalnızca yükseklik seçilir.
+func read_aim() -> void:
+	var wish := Vector2(move_input(), 0.0 if input_locked or swallowed_by != null else Input.get_axis(&"move_up", &"move_down"))
+	if horse == null and absf(wish.x) > 0.3:
+		facing = 1 if wish.x > 0.0 else -1
+	var angle := 0.0
+	if wish.length() > 0.3:
+		angle = clampf(snappedf(atan2(-wish.y, absf(wish.x)), PI * 0.25), -PI * 0.25, PI * 0.5)
+	aim = Vector2(cos(angle) * facing, -sin(angle))
+	visual.set_aim(angle, horse != null, not is_on_floor())
+
+
 ## Yayın oku sayılıdır, ağaçta dolmaz. Ok kalmamışsa kiriş boş çınlar.
 func release_arrow(attack: AttackData) -> void:
 	if arrows <= 0:
@@ -371,10 +385,11 @@ func release_arrow(attack: AttackData) -> void:
 		return
 	arrows -= 1
 	var arrow: Projectile = attack.projectile.instantiate()
-	arrow.position = position + Vector2(attack.offset.x * facing, attack.offset.y)
+	arrow.position = position + Vector2(0, attack.offset.y) + aim * attack.offset.x
+	arrow.speed *= lerpf(1.0, stats.drawn_arrow_speed, charge)
 	get_parent().add_child(arrow)
 	arrow.power = hitbox.power * hitbox.damage_multiplier
-	arrow.launch(attack, Vector2(facing, 0))
+	arrow.launch(attack, aim)
 
 
 func try_attack(action: StringName, attack: AttackData) -> bool:

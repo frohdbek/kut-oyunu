@@ -8,6 +8,7 @@ extends SpriteVisual
 @export var unity_time := 0.35 ## Rengin oturma süresi, sn
 
 var unity := 0.0 ## 0 beden, 1 kut haline gelmiş
+var _shot_pose := "" ## Nişan yönünün saldırı animasyonu; düz atışta boş
 var _unity_tween: Tween
 
 
@@ -16,6 +17,18 @@ func set_unity(active: bool) -> void:
 		_unity_tween.kill()
 	_unity_tween = create_tween()
 	_unity_tween.tween_property(self, "unity", 1.0 if active else 0.0, unity_time)
+
+
+## Yayın yönü: alp.gd'den türeyen yay sayfasında her yönün kendi duruşu vardır (alp_yay.gd, AIMS).
+func set_aim(angle: float, is_riding: bool, in_air: bool) -> void:
+	_shot_pose = ""
+	if not is_zero_approx(angle):
+		var way := "fall" if angle < 0.0 else ("up" if angle > 1.2 else "rise")
+		_shot_pose = ("ride_" if is_riding else "air_" if in_air else "") + "aim_" + way
+
+
+func attack_animation(attack: AttackData) -> String:
+	return super(attack) if attack.projectile == null or _shot_pose.is_empty() else _shot_pose
 
 
 func _update_paint() -> void:

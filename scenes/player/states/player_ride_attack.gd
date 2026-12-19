@@ -6,6 +6,7 @@ const Ride := preload("res://scenes/player/states/player_ride.gd")
 
 func enter() -> void:
 	var speed := absf(player.velocity.x) / player.stats.ride_speed
+	player.read_aim()
 	player.hitbox.start(player.weapon.ride_attack, player.facing)
 	player.hitbox.critical_multiplier = player.critical_multiplier()
 	player.hitbox.damage_multiplier = lerpf(player.stats.ride_damage_min, player.stats.ride_damage_max, clampf(speed, 0.0, 1.0))

@@ -73,7 +73,7 @@ func show_attack(hitbox: Hitbox) -> void:
 		if sprite.animation != held_pose or not sprite.is_playing():
 			sprite.play(held_pose)
 		return
-	var animation := StringName(hitbox.attack.animation + PHASE_SUFFIXES[hitbox.phase])
+	var animation := StringName(attack_animation(hitbox.attack) + PHASE_SUFFIXES[hitbox.phase])
 	var count := sprite.sprite_frames.get_frame_count(animation)
 	sprite.pause()
 	sprite.animation = animation
@@ -82,6 +82,11 @@ func show_attack(hitbox: Hitbox) -> void:
 	if hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.has_connected():
 		progress = 1.0
 	sprite.frame = mini(int(progress * count), count - 1)
+
+
+## Saldırının animasyon adı; yön seçen silahta değişir (PlayerVisual).
+func attack_animation(attack: AttackData) -> String:
+	return attack.animation
 
 
 func _update_paint() -> void:

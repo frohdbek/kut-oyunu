@@ -5,6 +5,8 @@ extends PlayerState
 
 func begin(attack: AttackData) -> void:
 	player.face_input()
+	if attack.projectile != null:
+		player.read_aim()
 	player.hitbox.start(attack, player.facing)
 	player.hitbox.critical_multiplier = player.critical_multiplier()
 
@@ -29,6 +31,8 @@ func advance(delta: float) -> void:
 	var hitbox := player.hitbox
 	var was_active := hitbox.phase == Hitbox.Phase.ACTIVE
 	var was_windup := hitbox.phase == Hitbox.Phase.WINDUP
+	if was_windup and hitbox.attack.projectile != null:
+		player.read_aim()
 	hitbox.advance(delta, holds_windup(delta))
 	if was_windup and hitbox.phase == Hitbox.Phase.ACTIVE and hitbox.attack.projectile != null:
 		player.release_arrow(hitbox.attack)
