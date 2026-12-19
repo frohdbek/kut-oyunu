@@ -7,7 +7,7 @@ extends SceneTree
 const OUT := "res://qa/ekran/"
 const STEP := 20 ## Duraklar arası, karo
 const LEVELS := {
-	oba = "res://scenes/levels/oba/yagmalanmis_oba.tscn", kurgan = "res://scenes/levels/yazi/kurgan_yazisi.tscn",
+	oba = "res://scenes/levels/oba/yagmalanmis_oba.tscn", mezar = "res://scenes/levels/oba/mezar_yolu.tscn", kurgan = "res://scenes/levels/yazi/kurgan_yazisi.tscn",
 	orman = "res://scenes/levels/orman/kara_orman.tscn", magara = "res://scenes/levels/magara/tepegoz_magarasi.tscn",
 	ak_yazi = "res://scenes/levels/yazi/ak_yazi.tscn", bayterek = "res://scenes/levels/bayterek/bayterek_dallari.tscn",
 	yer_ucu = "res://scenes/levels/yer_ucu/yer_ucu.tscn", tamu = "res://scenes/levels/tamu/tamu.tscn",

@@ -97,7 +97,7 @@ func _draw_region(region: Dictionary) -> void:
 			draw_texture_rect_region(image, Rect2(origin + part.position, part.size), part)
 
 
-## Ad, bölgenin ekranda görünen parçasının altında ortalanır; sığmayan görünmez.
+## Ad, bölgenin ekranda görünen parçasının altında ortalanır; sığmayan görünmez. Yeraltı yolunun adı kendi çiziminin dibindedir.
 func _draw_name(region: Dictionary) -> void:
 	if not is_known(region):
 		return
@@ -110,6 +110,8 @@ func _draw_name(region: Dictionary) -> void:
 	if right - left < minf(width, to - from) * 0.6:
 		return
 	var at := Vector2(roundf(clampf((left + right - width) * 0.5, _scroll + 2.0, maxf(_scroll + size.x - width - 2.0, _scroll + 2.0))), size.y - 3.0)
+	if region.is_under:
+		at.y = WorldMap.to_map(region, Vector2(region.rect.end)).y + 8.0
 	draw_string(font, at, region.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, (region.color as Color).lightened(0.3))
 
 

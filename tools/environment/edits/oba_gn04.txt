@@ -1,0 +1,18 @@
+# GN-04: bu dosyayı mezar_gn04.js üretir
+remove ArenaMerdiveni
+remove @StaticBody2D@2
+remove @Node2D@3
+remove ExitToForest
+remove Balbal14
+fill 88 37 118 54 S
+fill 88 37 118 54 ,
+fill 88 50 111 54 _
+fill 88 50 111 54 w
+fill 93 51 99 51 r
+add ExitToMezar res://scenes/objects/level_exit.tscn 1736 880 target_level="res://scenes/levels/oba/mezar_yolu.tscn" exit_id="oba_mezar" arrival_offset=Vector2(-44,0) mouth_length=56.0 mouth_height=80.0
+add Balbal14 res://scenes/objects/decor/balbal.tscn 1480 880 
+add Balbal15 res://scenes/objects/decor/balbal.tscn 1624 880 scale=Vector2(-1,1)
+add MangalMezar res://scenes/objects/decor/brazier.tscn 1544 880 
+add TugDogu res://scenes/objects/decor/tug.tscn 2808 320 
+add BalbalDogu res://scenes/objects/decor/balbal.tscn 2920 320 
+add TugDoguLore res://scenes/objects/lore_spot.tscn 2808 320 lines=PackedStringArray("Tuğun\sucu\sdoğuya\sbakıyor.\sBoy\sbu\syoldan\ssefere\sçıkardı.",\s"Giden\satların\sizi\sderin.\sDönenlerin\sizi\syok.")

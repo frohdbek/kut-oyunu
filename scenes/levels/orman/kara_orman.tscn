@@ -344,10 +344,10 @@ gate_id = "orman_kapisi"
 [node name="ThornWall" parent="." unique_id=1282591865 instance=ExtResource("17_373fd")]
 position = Vector2(2928, 384)
 
-[node name="ExitToOba" parent="." unique_id=98016381 instance=ExtResource("18_n0r52")]
+[node name="ExitToMezar" parent="." unique_id=98016381 instance=ExtResource("18_n0r52")]
 position = Vector2(73.6, 384)
-target_level = "res://scenes/levels/oba/yagmalanmis_oba.tscn"
-exit_id = "oba_orman"
+target_level = "res://scenes/levels/oba/mezar_yolu.tscn"
+exit_id = "mezar_orman"
 arrival_offset = Vector2(44, 0)
 mouth_length = 80.0
 mouth_height = 80.0

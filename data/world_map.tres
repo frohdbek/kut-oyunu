@@ -11,11 +11,12 @@ regions = Array[Dictionary]([{
 },
 &"color": Color(0.34117648, 0.40784314, 0.627451, 1),
 &"exits": {
-"oba_orman": Vector2(116.5, 41),
+"oba_mezar": Vector2(108.5, 55),
 "oba_yazi": Vector2(186, 20),
 "tamu_oba": Vector2(191.5, 41)
 },
 &"id": "yagmalanmis_oba",
+&"is_under": false,
 &"level": "res://scenes/levels/oba/yagmalanmis_oba.tscn",
 &"name": "Yağmalanmış Oba",
 &"offset": Vector2(0, 56),
@@ -33,12 +34,29 @@ regions = Array[Dictionary]([{
 }
 }, {
 &"boss": {},
+&"color": Color(0.34117648, 0.40784314, 0.627451, 1),
+&"exits": {
+"mezar_orman": Vector2(117, 10),
+"oba_mezar": Vector2(3, 14)
+},
+&"id": "mezar_yolu",
+&"is_under": true,
+&"level": "res://scenes/levels/oba/mezar_yolu.tscn",
+&"name": "Mezar Yolu",
+&"offset": Vector2(114, 88),
+&"posts": {},
+&"rect": Rect2i(0, 0, 120, 50),
+&"tree_names": {},
+&"trees": {}
+}, {
+&"boss": {},
 &"color": Color(0.42745098, 0.3764706, 0.5882353, 1),
 &"exits": {
 "oba_yazi": Vector2(5, 20),
 "yazi_orman": Vector2(374.5, 20)
 },
 &"id": "kurgan_yazisi",
+&"is_under": false,
 &"level": "res://scenes/levels/yazi/kurgan_yazisi.tscn",
 &"name": "Kurgan Yazısı",
 &"offset": Vector2(106, 56),
@@ -60,11 +78,12 @@ regions = Array[Dictionary]([{
 },
 &"color": Color(0.4117647, 0.5137255, 0.2901961, 1),
 &"exits": {
-"oba_orman": Vector2(4.5, 24),
+"mezar_orman": Vector2(4.5, 24),
 "orman_magara": Vector2(237.5, 24),
 "yazi_orman": Vector2(3, 15)
 },
 &"id": "kara_orman",
+&"is_under": false,
 &"level": "res://scenes/levels/orman/kara_orman.tscn",
 &"name": "Kara Orman",
 &"offset": Vector2(305, 54),
@@ -89,6 +108,7 @@ regions = Array[Dictionary]([{
 "orman_magara": Vector2(4.5, 24)
 },
 &"id": "tepegoz_magarasi",
+&"is_under": false,
 &"level": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
 &"name": "Tepegöz'ün Mağarası",
 &"offset": Vector2(434, 54),
@@ -110,6 +130,7 @@ regions = Array[Dictionary]([{
 "yazi_bayterek": Vector2(379, 20)
 },
 &"id": "ak_yazi",
+&"is_under": false,
 &"level": "res://scenes/levels/yazi/ak_yazi.tscn",
 &"name": "Ak Yazı",
 &"offset": Vector2(541, 56),
@@ -135,6 +156,7 @@ regions = Array[Dictionary]([{
 "yazi_bayterek": Vector2(1.5, 164)
 },
 &"id": "bayterek_dallari",
+&"is_under": false,
 &"level": "res://scenes/levels/bayterek/bayterek_dallari.tscn",
 &"name": "Bayterek'in Dalları",
 &"offset": Vector2(740, 4),
@@ -156,6 +178,7 @@ regions = Array[Dictionary]([{
 "yer_tamu": Vector2(258.5, 20)
 },
 &"id": "yer_ucu",
+&"is_under": false,
 &"level": "res://scenes/levels/yer_ucu/yer_ucu.tscn",
 &"name": "Yer Ucu",
 &"offset": Vector2(804, 56),
@@ -180,6 +203,7 @@ regions = Array[Dictionary]([{
 "yer_tamu": Vector2(1.5, 12)
 },
 &"id": "tamu",
+&"is_under": false,
 &"level": "res://scenes/levels/tamu/tamu.tscn",
 &"name": "Tamu",
 &"offset": Vector2(943, 72),

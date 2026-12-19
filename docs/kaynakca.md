@@ -507,6 +507,12 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Kervan konağı (Ak Yazı):** Kervana arkış denir, hem ticaret hem vergi taşır (Ögel TKTG1, s. 368); Kutadgu Bilig dünyayı bir konağa benzetir (TKTG1, s. 369). Konağın yeri ve ocağı [YORUM].
 - **Tamganın sahibinin kurganı (Ak Yazı):** Kıpçaklar mezar üstüne kurgan yapardı (İnan, s. 179). Ölünün yanındaki bakır ayna için bkz. Bakır Ayna takısı.
 
+### Mezar Yolu (GN-04)
+- **Kamın oyuğu:** Kam ölünce davulu ormana götürülür, parçalanıp bir ağacın dalına asılır, ölüsü o ağacın yanına gömülür (İnan, *Tarihte ve Bugün Şamanizm*, s. 95). Davulun yeraltında köke asılması [YORUM].
+- **Ana ile çocuğun mezarı:** Orman kavimleri süt çocuğunu ölen anasının yanına bırakırdı (İnan, s. 186; Beltir rivayeti). Umay'ın elini çekmesine bağlanması [YORUM].
+- **Ölülerin Orman'a giden yolu, çöken salon:** [UYDURMA]; İnan'ın anlattığı, ormana götürülen ölülerden esinlenildi.
+- **Doğu ucundaki tuğ (Oba):** Sefer yolunun işareti [YORUM]; tuğ için bkz. Kurt başlı tuğ.
+
 ### Düzeltmeler (OD)
 - **Mızrak Tepegöz'ün Mağarası'nda (OD-09):** Tepegöz'e karşı çıkan Oğuz yiğitleri ölür, Oğuz her gün ona iki adam ve beş yüz koyun vermeye razı olur (DK, s. 105–106). Mızrağın böyle bir alpın kemiklerine saplı kalması [YORUM].
 - **Balta Kara Orman'da (OD-09):** Yeri [UYDURMA]; açıklamadaki "biri saplamış, sonra gitmiş" sırrı değişmedi.

@@ -1,6 +1,6 @@
 # Haritaları plandaki boyuta getirme
 
-Tarih: 2026-12-18. Durum: liste onaylandı; GN-01, GN-02 ve GN-03 bitti, GN-04 sırada.
+Tarih: 2026-12-18. Durum: liste onaylandı; GN-01, GN-02, GN-03 ve GN-04 bitti.
 
 Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, Ertelenenler), iki düzeltme dosyası ve bölüm sahneleri. Sayılar `tools/qa/olcek.js` çıktısından.
 
@@ -129,16 +129,17 @@ Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, 
 
 | | İstenen | Oyunda | Durum |
 |---|---|---|---|
-| Çıkış | Önce düz ya da aşağı, sonra kökler arasından Orman'a | 28 basamaklı taş merdiven | [ ] |
+| Çıkış | Önce düz ya da aşağı, sonra kökler arasından Orman'a | Ayrı sahne: Mezar Yolu, 120 × 50 | [x] |
 | Tamu kapısı | OBA-18'in sonunda | Var, Tamu'dan açılır | [x] |
-| Yüzey | Doğu ucunda işaret (OBA-07) | Boş düzlük, tek taş yığını | [~] |
+| Yüzey | Doğu ucunda işaret (OBA-07) | Sefer yolunun tuğu ve balbalı, iki söz | [x] |
 | Boss önü | OBA-15 | Boş; gerilim koridoru olarak bilinçli | [x] |
-| Tuzak | Planda "yok" diye not edilmiş | 0 | Mezar Yolu ilk tuzakları getirir |
+| Tuzak | Planda "yok" diye not edilmiş | Oba'da yine 0; Mezar Yolu'nda 6 | [x] |
 
 **Öneri: ayrı sahne** (`scenes/levels/oba/mezar_yolu.tscn`, 120 × 50 karo). Arenanın altında haritada 10 satır kalıyor, doğusunu da iki ölümcül çukur (x 120–123 ve x 128–130) dibe kadar kesiyor; aşağı inen bir yol Oba'ya sığmıyor.
 - Yol: arenanın doğu kapısı → düz mezar koridoru → aşağı çöken balbal odası → köklerin sardığı yarık → Kara Orman'ın mağara ağzı.
 - Geçitler: `oba_mezar` ve `mezar_orman`; `oba_orman` kalkar. İkisi de kararmadan, önceden yüklenerek.
 - Yoğunluk: 7 düşman (Üzüt, Kalkanlı Gölge, sonunda Arçura), 4 tuzak, 3 ödül, 2 yankı.
+- **Ölçüm (GN-04):** ana yol 141, sapak 84 karo; 7 düşman (4 tür), 6 tuzak, 2 bulmaca, 3 ödül, 3 yankı. Öneri: 7, 4, –, 3, 2.
 - Alazlama arenada kalır. Eski kayıtlar etkilenmez: bu yolda kutsal ağaç yoktu.
 
 ## 4. Bu işin dışında kalan bölgeler
@@ -164,7 +165,7 @@ Her bölgeden sonra: testler → `build_map.gd` → ekran turu → `olcek.js` �
 2. [x] **GN-01 Tamu** + Oba'daki kapının eşi (OBA-18)
 3. [x] **GN-02 Bayterek**
 4. [x] **GN-03 Kurgan Yazısı yeraltı**; ayrıca Kara Kuş'un ve Erlik'in kendi müzikleri
-5. **GN-04 Mezar Yolu**
+5. [x] **GN-04 Mezar Yolu**
 
 Bölge tamam sayılması için: hedef sayılara ulaşmış, iki yönde tuşlarla yürünmüş (`tests/pilot.gd`), eski kayıtla açılmış olmalı. Eksik kalan madde `[~]` ile ve eksik kısmıyla yazılır.
 

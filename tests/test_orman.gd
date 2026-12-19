@@ -4,12 +4,12 @@ extends SceneTree
 
 const OBA := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 const ORMAN := "res://scenes/levels/orman/kara_orman.tscn"
+const MEZAR := "res://scenes/levels/oba/mezar_yolu.tscn"
 const TILE := 16.0
 const SURFACE := 24.0 * TILE
 const HILL := 20.0 * TILE
 const TUNNEL := 43.0 * TILE
 const ARENA := 55.0 * TILE
-const GATEWAY := 41.0 * TILE ## Arenanın ardındaki kuyunun tepesindeki geçit
 
 var _failures := 0
 var _game: Node
@@ -65,30 +65,41 @@ func _test_exit_door() -> void:
 
 
 func _test_travel() -> void:
-	var exit: Area2D = _level.get_node("ExitToForest")
-	_check("geçit merdivenin tepesinde", absf(exit.position.y - GATEWAY) < 1.0)
-	# OD2-11: arenadan taş merdivenle, hiç zıplamadan tepedeki geçide yürünür
+	var exit: Area2D = _level.get_node("ExitToMezar")
+	_check("geçit arenayla aynı hizada", absf(exit.position.y - ARENA) < 1.0)
+	# GN-04: arenadan düz koridorla Mezar Yolu'na, oradan Kara Orman'a
 	_player.respawn(Vector2(85.0 * TILE, ARENA))
 	await _frames(5)
 	_key(KEY_D, true)
-	await _until(func() -> bool: return _player.position.x > 112.0 * TILE, 900)
+	await _until(func() -> bool: return _player.position.x > 101.0 * TILE, 900)
 	_key(KEY_D, false)
-	_check("taş merdiven zıplamadan çıkılıyor (karo %d, y %.0f)" % [int(_player.position.x / TILE), _player.position.y],
-			_player.position.x > 112.0 * TILE and absf(_player.position.y - GATEWAY) < 4.0)
+	_check("mezar koridoru zıplamadan yürünüyor (karo %d, y %.0f)" % [int(_player.position.x / TILE), _player.position.y],
+			_player.position.x > 101.0 * TILE and absf(_player.position.y - ARENA) < 4.0)
 	_player.health.take_damage(40.0)
 	_player.flask.set_charges(1)
 	var health: float = _player.health.current
 	var preloaded := [false]
 	_key(KEY_D, true)
 	await _until(func() -> bool:
-		preloaded[0] = preloaded[0] or _fade.is_preloading(ORMAN)
+		preloaded[0] = preloaded[0] or _fade.is_preloading(MEZAR)
 		return _fade.is_busy, 600)
 	_check("geçide yürünüyor", _fade.is_busy)
-	_check("orman geçide varmadan yükleniyor", preloaded[0])
+	_check("Mezar Yolu geçide varmadan yükleniyor", preloaded[0])
 	_check("geçişte ekran kararmıyor, hız taşınıyor", not _fade._black.visible and _game.travel_speed > 0.0)
 	await _scene_ready()
 	_key(KEY_D, false)
-	_check("geçit Kara Orman'a çıkıyor", _level.scene_file_path == ORMAN and not paused)
+	_check("geçit Mezar Yolu'na çıkıyor", _level.scene_file_path == MEZAR and not paused and _player.facing == 1)
+	call_group(&"enemies", &"queue_free")
+	_player.respawn(_level.get_node("ExitToForest").position + Vector2(-60, 0))
+	await _frames(5)
+	_player.health.take_damage(40.0)
+	_player.flask.set_charges(1)
+	health = _player.health.current
+	_key(KEY_D, true)
+	await _until(func() -> bool: return _fade.is_busy, 300)
+	await _scene_ready()
+	_key(KEY_D, false)
+	_check("Mezar Yolu Kara Orman'a çıkıyor", _level.scene_file_path == ORMAN and not paused)
 	_check("alp aynı yöne bakıyor", _player.facing == 1)
 	_check("can ve kımız taşınıyor", is_equal_approx(_player.health.current, health)
 			and _player.flask.charges == 1)
@@ -284,10 +295,17 @@ func _test_return() -> void:
 	await _until(func() -> bool: return _fade.is_busy, 200)
 	_key(KEY_A, false)
 	await _scene_ready()
-	_check("ormandan Oba'ya dönülüyor", _level.scene_file_path == OBA
-			and absf(_player.position.y - GATEWAY) < 8.0 and _player.position.x > 70.0 * TILE)
-	# Geçitten merdivenle arenaya inilir
-	_player.respawn(Vector2(112.0 * TILE, GATEWAY))
+	_check("ormandan Mezar Yolu'na dönülüyor", _level.scene_file_path == MEZAR and _player.position.x > 105.0 * TILE)
+	call_group(&"enemies", &"queue_free")
+	_player.respawn(_level.get_node("ExitToOba").position + Vector2(60, 0))
+	await _frames(5)
+	_key(KEY_A, true)
+	await _until(func() -> bool: return _fade.is_busy, 200)
+	_key(KEY_A, false)
+	await _scene_ready()
+	_check("Mezar Yolu'ndan Oba'ya dönülüyor", _level.scene_file_path == OBA
+			and absf(_player.position.y - ARENA) < 8.0 and _player.position.x > 95.0 * TILE)
+	# Koridordan arenaya yürünür
 	await _frames(5)
 	_key(KEY_A, true)
 	await _until(func() -> bool: return _player.position.x < 65.0 * TILE, 900)

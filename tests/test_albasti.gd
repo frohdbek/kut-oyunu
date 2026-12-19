@@ -254,6 +254,7 @@ func _test_player_death() -> void:
 func _test_long_fight() -> void:
 	_enter_arena()
 	await _until(func() -> bool: return _arena.is_fighting)
+	seed(5) # Dövüş önceki denemelerin harcadığı zarlara bağlı kalmasın
 	var seen := {}
 	var out_of_bounds := false
 	var direction_key := KEY_D

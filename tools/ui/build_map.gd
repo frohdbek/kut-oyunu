@@ -11,9 +11,11 @@ const TILES_PER_PIXEL := 2
 const SURFACE := 66 ## Yer çizgisinin haritadaki yüksekliği, px
 const GAP := 9 ## Bölgelerin arası, px
 
-## Batıdan doğuya bölgeler: [bölüm, ad, yüzey satırı (karo), yer çizgisinden aşağı kayma (px), renk dizisi]
+## Batıdan doğuya bölgeler: [bölüm, ad, yüzey satırı (karo), yer çizgisinden aşağı kayma (px), renk dizisi].
+## Altıncı değeri olan bölge yeraltı yoludur: komşularının altına, haritada o x'e konur ve sırayı ilerletmez
 const REGIONS := [
 	["res://scenes/levels/oba/yagmalanmis_oba.tscn", "Yağmalanmış Oba", 20, 0, Palette.NAVY],
+	["res://scenes/levels/oba/mezar_yolu.tscn", "Mezar Yolu", 14, 29, Palette.NAVY, 114],
 	["res://scenes/levels/yazi/kurgan_yazisi.tscn", "Kurgan Yazısı", 20, 0, Palette.SHADE],
 	["res://scenes/levels/orman/kara_orman.tscn", "Kara Orman", 24, 0, Palette.FOREST],
 	["res://scenes/levels/magara/tepegoz_magarasi.tscn", "Tepegöz'ün Mağarası", 24, 0, Palette.LEATHER],
@@ -39,13 +41,21 @@ func _initialize() -> void:
 	for entry: Array in REGIONS:
 		var level: Node = load(entry[0]).instantiate()
 		var image := draw(level, entry[4])
-		var region := describe(level, entry, x)
+		var region := describe(level, entry, left_of(entry, x))
 		image.save_png(OUTPUT + region.id + ".png")
 		data.regions.append(region)
-		x += image.get_width() + GAP
+		x += advance(entry, image)
 		print("%s: %d×%d" % [region.id, image.get_width(), image.get_height()])
 		level.free()
 	print(DATA, ": ", error_string(ResourceSaver.save(data, DATA)))
+
+
+static func left_of(entry: Array, x: int) -> int:
+	return entry[5] if entry.size() > 5 else x
+
+
+static func advance(entry: Array, image: Image) -> int:
+	return 0 if entry.size() > 5 else image.get_width() + GAP
 
 
 ## Bölgenin haritadaki yeri ve işaretleri. İşaretlerin yeri karo cinsindendir.
@@ -54,7 +64,7 @@ static func describe(level: Node, entry: Array, x: int) -> Dictionary:
 	var region := {
 		id = (entry[0] as String).get_file().get_basename(), level = entry[0], name = entry[1],
 		offset = Vector2(x - rect.position.x / float(TILES_PER_PIXEL), SURFACE + entry[3] - entry[2] / float(TILES_PER_PIXEL)),
-		rect = rect, color = entry[4][3], trees = {}, tree_names = {}, posts = {}, exits = {}, boss = {},
+		rect = rect, color = entry[4][3], trees = {}, tree_names = {}, posts = {}, exits = {}, boss = {}, is_under = entry.size() > 5,
 	}
 	for node in level.get_children():
 		if not node is Node2D:

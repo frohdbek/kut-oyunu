@@ -1,0 +1,131 @@
+# GN-04: bu dosyayı mezar_gn04.js üretir
+fill 0 0 34 49 S
+fill 35 0 119 49 #
+fill 0 9 34 13 _
+fill 0 9 34 13 w
+fill 8 10 16 10 r
+fill 35 6 70 13 _
+fill 35 6 70 13 w
+fill 40 8 48 8 r
+fill 50 14 53 19 _
+fill 50 14 53 19 w
+fill 67 14 70 27 _
+fill 67 14 70 27 w
+fill 38 20 71 27 _
+fill 38 20 71 27 w
+fill 41 22 47 22 r
+fill 69 25 70 25 =
+fill 67 22 68 22 =
+fill 69 19 70 19 =
+fill 67 16 68 16 =
+fill 72 25 104 30 _
+fill 72 25 104 30 w
+fill 72 29 72 30 #
+fill 73 30 73 30 #
+fill 82 31 87 35 _
+fill 82 31 87 35 w
+fill 86 33 87 33 =
+fill 70 33 81 35 _
+fill 70 33 81 35 w
+fill 44 33 69 41 _
+fill 44 33 69 41 w
+fill 67 39 69 41 #
+fill 52 35 60 35 r
+fill 88 5 104 30 _
+fill 88 5 104 30 w
+fill 88 5 89 15 #
+fill 88 19 89 24 #
+fill 78 15 87 24 _
+fill 78 15 87 24 w
+fill 73 15 77 18 _
+fill 73 15 77 18 w
+fill 98 28 104 28 #
+fill 88 25 95 25 #
+fill 98 22 104 22 #
+fill 90 19 94 19 #
+fill 97 16 104 16 #
+fill 90 13 94 13 #
+fill 97 5 119 9 _
+fill 97 5 119 9 w
+fill 97 10 104 10 #
+fill 96 22 97 22 =
+add ExitToOba res://scenes/objects/level_exit.tscn 48 224 target_level="res://scenes/levels/oba/yagmalanmis_oba.tscn" exit_id="oba_mezar" arrival_offset=Vector2(52,0) mouth_length=48.0 mouth_height=80.0
+add ExitToForest res://scenes/objects/level_exit.tscn 1872 160 target_level="res://scenes/levels/orman/kara_orman.tscn" exit_id="mezar_orman" arrival_offset=Vector2(-44,0) mouth_length=48.0 mouth_height=80.0
+move SpawnPoint 112 224
+move Player 112 224
+add Sarkit1 res://scenes/objects/traps/stalactite.tscn 280 144 
+add Sarkit2 res://scenes/objects/traps/stalactite.tscn 1240 400 
+add CokenTaban res://scenes/objects/traps/false_ground.tscn 832 224 columns=4
+add CurukTahta1 res://scenes/objects/traps/rotten_plank.tscn 1336 496 
+add CurukTahta2 res://scenes/objects/traps/rotten_plank.tscn 1384 496 
+add Kapan1 res://scenes/objects/traps/jaw_trap.tscn 1640 160 
+add AnaDuvari res://scenes/objects/walls/breakable_wall.tscn 1224 576 wall_id="mezar_ana" size=Vector2(16,48) stone=Color(0.2,0.17,0.23,1) mortar=Color(0.09,0.07,0.11,1)
+add KamKoprusu res://scenes/objects/spirit/root_bridge.tscn 1328 304
+add KamDugumu res://scenes/objects/spirit/spirit_seal.tscn 1248 272 seal_id="mezar_kopru" bound=@KamKoprusu
+add Uzut1 res://scenes/enemies/uzut/uzut.tscn 424 216 
+add KalkanliGolge1 res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn 968 224 
+add KaraGolge1 res://scenes/enemies/kara_golge/kara_golge.tscn 744 448 start_facing=1
+add KaraGolge2 res://scenes/enemies/kara_golge/kara_golge.tscn 968 448 
+add Uzut2 res://scenes/enemies/uzut/uzut.tscn 888 664 
+add Uzut3 res://scenes/enemies/uzut/uzut.tscn 1560 488 
+add Arcura1 res://scenes/enemies/arcura/arcura.tscn 1704 160 
+add KurutSalon res://scenes/objects/goods_pickup.tscn 648 448 goods=Resource("res://data/items/kurut.tres") title="KURUT" description="Ölünün\syol\sazığı.\s\sI:\sHeybe" pickup_flag="sarf:mezar_kurut" amount=2
+add MerhemAna res://scenes/objects/goods_pickup.tscn 760 672 goods=Resource("res://data/items/merhem.tres") title="DAĞ\sÇİÇEĞİ\sMERHEMİ" description="Beşiğin\syanında\sduruyordu.\s\sI:\sHeybe" pickup_flag="sarf:mezar_merhem" amount=2
+add PoladKam res://scenes/objects/goods_pickup.tscn 1192 304 goods=Resource("res://data/items/kara_polad.tres") title="KARA\sPOLAD" description="Demirci\sister.\s\sI:\sHeybe" pickup_flag="polad:mezar"
+add YankiYol res://scenes/objects/spirit/spirit_echo.tscn 192 206 line="Bu\syol\sölüler\siçindi.\sSen\sdirisin,\syine\sde\sbizimle\syürüyorsun."
+add YankiAna res://scenes/objects/spirit/spirit_echo.tscn 800 654 line="Oğlumu\syanıma\skoydular.\sUmay\selini\sçekeli\suyumuyor."
+add YankiKam res://scenes/objects/spirit/spirit_echo.tscn 1472 286 line="Davulumu\sparçalayıp\sköke\sastılar,\sbeni\sdibine\syatırdılar.\sKök\sçürüyor,\sduyuyorum."
+add Balbal1 res://scenes/objects/decor/balbal.tscn 152 224 scale=Vector2(1,1)
+add Balbal2 res://scenes/objects/decor/balbal.tscn 248 224 scale=Vector2(-1,1)
+add Balbal3 res://scenes/objects/decor/balbal.tscn 344 224 scale=Vector2(1,1)
+add Balbal4 res://scenes/objects/decor/balbal.tscn 504 224 scale=Vector2(-1,1)
+add Balbal5 res://scenes/objects/decor/balbal.tscn 632 224 scale=Vector2(1,1)
+add Balbal6 res://scenes/objects/decor/balbal.tscn 712 224 scale=Vector2(-1,1)
+add Balbal7 res://scenes/objects/decor/balbal.tscn 920 224 scale=Vector2(1,1)
+add Balbal8 res://scenes/objects/decor/balbal.tscn 1032 224 scale=Vector2(-1,1)
+add Balbal9 res://scenes/objects/decor/balbal.tscn 696 448 scale=Vector2(1,1)
+add Balbal10 res://scenes/objects/decor/balbal.tscn 1032 448 scale=Vector2(-1,1)
+add Mangal1 res://scenes/objects/decor/brazier.tscn 104 224 
+add Mangal2 res://scenes/objects/decor/brazier.tscn 536 224 
+add Mangal3 res://scenes/objects/decor/brazier.tscn 760 224 
+add Mangal4 res://scenes/objects/decor/brazier.tscn 1000 224 
+add Mangal5 res://scenes/objects/decor/brazier.tscn 856 448 
+add Mangal6 res://scenes/objects/decor/brazier.tscn 1208 496 
+add Mangal7 res://scenes/objects/decor/brazier.tscn 1048 672 
+add Kemik1 res://scenes/objects/decor/bone_pile.tscn 456 224 
+add Kemik2 res://scenes/objects/decor/bone_pile.tscn 920 448 
+add Kemik3 res://scenes/objects/decor/bone_pile.tscn 1288 496 
+add Kemik4 res://scenes/objects/decor/bone_pile.tscn 792 672 
+add Kemik5 res://scenes/objects/decor/bone_pile.tscn 984 672 
+add Mantar1 res://scenes/objects/decor/glow_mushrooms.tscn 1464 496 
+add Mantar2 res://scenes/objects/decor/glow_mushrooms.tscn 1624 496 
+add Mantar3 res://scenes/objects/decor/glow_mushrooms.tscn 1656 352 
+add Mantar4 res://scenes/objects/decor/glow_mushrooms.tscn 1480 208 
+add Mantar5 res://scenes/objects/decor/glow_mushrooms.tscn 1768 160 
+add Kutuk1 res://scenes/objects/decor/stump.tscn 1752 160 
+add Kutuk2 res://scenes/objects/decor/stump.tscn 1672 496 scale=Vector2(-1,1)
+add KirikDavul res://scenes/objects/decor/kirik_davul.tscn 1224 240 
+add SarkanKok1 res://scenes/objects/decor/sarkan_kok.tscn 1304 240 scale=Vector2(1,1)
+add SarkanKok2 res://scenes/objects/decor/sarkan_kok.tscn 1448 80 scale=Vector2(-1,1)
+add SarkanKok3 res://scenes/objects/decor/sarkan_kok.tscn 1528 80 scale=Vector2(1,1)
+add SarkanKok4 res://scenes/objects/decor/sarkan_kok.tscn 1608 176 scale=Vector2(-1,1)
+add SarkanKok5 res://scenes/objects/decor/sarkan_kok.tscn 1656 80 scale=Vector2(1,1)
+add SarkanKok6 res://scenes/objects/decor/sarkan_kok.tscn 1736 80 scale=Vector2(-1,1)
+add SarkanKok7 res://scenes/objects/decor/sarkan_kok.tscn 1496 224 scale=Vector2(1,1)
+add SarkanKok8 res://scenes/objects/decor/sarkan_kok.tscn 1624 272 scale=Vector2(1,1)
+add SarkanKok9 res://scenes/objects/decor/sarkan_kok.tscn 1480 320 scale=Vector2(-1,1)
+add SarkanKok10 res://scenes/objects/decor/sarkan_kok.tscn 1048 96 scale=Vector2(1,1)
+add SarkanKok11 res://scenes/objects/decor/sarkan_kok.tscn 888 528 scale=Vector2(-1,1)
+add Kirik1 res://scenes/objects/breakables/breakable.tscn 184 224 data=Resource("res://data/breakables/comlek.tres")
+add Kirik2 res://scenes/objects/breakables/breakable.tscn 488 224 data=Resource("res://data/breakables/kemik.tres")
+add Kirik3 res://scenes/objects/breakables/breakable.tscn 584 224 data=Resource("res://data/breakables/comlek.tres")
+add Kirik4 res://scenes/objects/breakables/breakable.tscn 1064 224 data=Resource("res://data/breakables/kemik.tres")
+add Kirik5 res://scenes/objects/breakables/breakable.tscn 632 448 data=Resource("res://data/breakables/comlek.tres")
+add Kirik6 res://scenes/objects/breakables/breakable.tscn 1064 448 data=Resource("res://data/breakables/kemik.tres")
+add Kirik7 res://scenes/objects/breakables/breakable.tscn 1272 496 data=Resource("res://data/breakables/comlek.tres")
+add Kirik8 res://scenes/objects/breakables/breakable.tscn 744 672 data=Resource("res://data/breakables/kemik.tres")
+add Kirik9 res://scenes/objects/breakables/breakable.tscn 1016 672 data=Resource("res://data/breakables/comlek.tres")
+add Kirik10 res://scenes/objects/breakables/breakable.tscn 1608 496 data=Resource("res://data/breakables/kemik.tres")
+add Kirik11 res://scenes/objects/breakables/breakable.tscn 936 224 data=Resource("res://data/breakables/comlek.tres")
+add Kirik12 res://scenes/objects/breakables/breakable.tscn 824 448 data=Resource("res://data/breakables/kemik.tres")
+add Kirik13 res://scenes/objects/breakables/breakable.tscn 872 672 data=Resource("res://data/breakables/comlek.tres")

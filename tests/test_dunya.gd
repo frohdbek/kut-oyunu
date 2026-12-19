@@ -9,6 +9,7 @@ const LEVELS: Dictionary[String, String] = {
 }
 const ALL_LEVELS := [
 	"res://scenes/levels/oba/yagmalanmis_oba.tscn",
+	"res://scenes/levels/oba/mezar_yolu.tscn",
 	"res://scenes/levels/yazi/kurgan_yazisi.tscn",
 	"res://scenes/levels/orman/kara_orman.tscn",
 	"res://scenes/levels/magara/tepegoz_magarasi.tscn",

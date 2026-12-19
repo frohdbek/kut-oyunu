@@ -22,17 +22,17 @@ func _run() -> void:
 	save.save_path = "user://test_save.json"
 	save.delete_save()
 	save.load_game()
-	# OD-01: Albastı'nın arenasından kuyunun basamaklarıyla tepedeki geçide çıkılır
+	# OD-01, GN-04: Albastı'nın arenasından düz bir mezar koridoruyla Mezar Yolu'na geçilir
 	var oba: Node = load(OBA).instantiate()
 	_tiles = oba.get_node("Tiles")
-	var exit: Node2D = oba.get_node("ExitToForest")
+	var exit: Node2D = oba.get_node("ExitToMezar")
 	var gateway := _tiles.local_to_map(exit.position + exit.arrival_offset + Vector2(0, -4))
 	var arena := Vector2i(80, 54)
-	_check("arenadan geçide basamaklarla çıkılıyor", _reachable(arena).has(gateway))
-	_check("geçitten arenaya iniliyor", _reachable(gateway).has(arena))
+	_check("arenadan geçide yürünüyor", _reachable(arena).has(gateway))
+	_check("geçitten arenaya dönülüyor", _reachable(gateway).has(arena))
 	var door: Node2D = oba.get_node("AlbastiArena/ExitDoor")
-	_check("mühürlü kapı merdivenin ağzında", door.global_position.x < 90.0 * 16.0 and door.global_position.x > 87.0 * 16.0)
-	_check("geçit tünelden ayrı (üstünde iki sıra kaya)", _solid(gateway + Vector2i(0, -3)) and _solid(gateway + Vector2i(0, -4)))
+	_check("mühürlü kapı koridorun ağzında", door.global_position.x < 90.0 * 16.0 and door.global_position.x > 87.0 * 16.0)
+	_check("koridorun üstü kaya", _solid(gateway + Vector2i(0, -5)) and _solid(gateway + Vector2i(0, -6)))
 	oba.free()
 	# OD-02: Ak Yazı'nın kök kapısı doğu kayasındaki ağza dayanır; çıkış kayanın içindeki geçitte
 	var ak: Node = load(AK).instantiate()

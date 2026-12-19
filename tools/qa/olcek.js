@@ -7,7 +7,8 @@ const WALK = 100 / 16, SPRINT = 155 / 16, RIDE = 240 / 16; // karo/sn (PlayerSta
 const DPS = 2700 / 127; // Erlik'in canı / test_erlik_savas.gd sürücüsünün kazandığı savaşların ortalama süresi (136, 121 ve 127 sn'nin ortancası)
 // Bölüm: ana yolun durakları (karo). Kapılar ve kuyular gerçek sırayla; isteğe bağlı sapaklar ayrı
 const L = {
-	oba: { ad: "Oba", dosya: "oba/yagmalanmis_oba", yol: [[22, 19], [159, 19], [171, 30], [60, 34], [20, 34], [37, 54], [88, 54], [117, 40]], sapak: [[[20, 25], [32, 25]], [[132, 40], [169, 40]], [[93, 13], [93, 19]]] },
+	oba: { ad: "Oba", dosya: "oba/yagmalanmis_oba", yol: [[22, 19], [159, 19], [171, 30], [60, 34], [20, 34], [37, 54], [88, 54], [110, 54]], sapak: [[[20, 25], [32, 25]], [[132, 40], [169, 40]], [[93, 13], [93, 19]]] },
+	mezar: { ad: "Mezar Yolu", dosya: "oba/mezar_yolu", yol: [[3, 13], [66, 13], [69, 27], [74, 29], [97, 30], [101, 9], [117, 9]], sapak: [[[69, 27], [40, 27]], [[85, 35], [47, 41]], [[92, 18], [74, 18]]] },
 	kurgan: { ad: "Kurgan Yazısı", dosya: "yazi/kurgan_yazisi", bozkir: true, yol: [[9, 19], [374, 19]], sapak: [[[178, 29], [215, 29]], [[178, 29], [226, 42]], [[226, 42], [322, 42]], [[304, 42], [322, 54]], [[322, 42], [338, 30]], [[338, 30], [370, 30]]] },
 	orman: { ad: "Kara Orman", dosya: "orman/kara_orman", yol: [[9, 23], [112, 24], [118, 42], [156, 42], [156, 23], [238, 23]], sapak: [[[112, 36], [62, 36]]] },
 	magara: { ad: "Mağara", dosya: "magara/tepegoz_magarasi", yol: [[9, 23], [100, 29], [170, 41], [180, 53], [110, 53], [110, 71], [155, 71]], sapak: [[[110, 53], [50, 53]], [[33, 61], [17, 61]]] },

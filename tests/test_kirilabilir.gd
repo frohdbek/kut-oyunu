@@ -4,6 +4,7 @@ extends SceneTree
 
 const REGIONS := {
 	"res://scenes/levels/oba/yagmalanmis_oba.tscn": ["sandik", "comlek"],
+	"res://scenes/levels/oba/mezar_yolu.tscn": ["comlek", "kemik"],
 	"res://scenes/levels/orman/kara_orman.tscn": ["kutuk", "mantar"],
 	"res://scenes/levels/magara/tepegoz_magarasi.tscn": ["kemik", "kazan"],
 	"res://scenes/levels/bayterek/bayterek_dallari.tscn": ["dal", "yuva"],

@@ -1,0 +1,104 @@
+extends "res://tests/test_bayterek_genis.gd"
+## GN-04 testi: Mezar Yolu. Oba'dan Kara Orman'a ve geri tuşlarla yürünür; salonun tabanı çöker, yaralamaz;
+## kırılan duvarın ve kök köprünün ardına varılır ve dönülür; kayıtta kalır. Arçura Orman'dan geleni hemen fark etmez.
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_mezar_yolu.gd
+
+const MEZAR := "res://scenes/levels/oba/mezar_yolu.tscn"
+const EAST := [[34, 14], [48, 14], [56, 14], [66, 14], [67.5, 16], [69, 19], [67.5, 22], [69, 25], [70, 28], [76, 31], [80, 31], "CurukTahta1", "CurukTahta2",
+		[92, 31], [97, 31], [100, 28], [93, 25], [100, 22], [92, 19], [100, 16], [92, 13], [100, 10], [113, 10]]
+const WEST := [[101, 10], [96, 22], [94, 25], [97, 31], [89, 31], "CurukTahta2", "CurukTahta1", [78, 31], [70, 28],
+		[69, 25], [67.5, 22], [69, 19], [67.5, 16], [65, 14], [55, 14], [48, 14], [10, 14]]
+const MOTHER := [[79, 36], [71, 36], [68, 39], [64, 42], [47, 42], [64, 42], [68, 39], [71, 36], [84, 36], [86, 33], [89, 31]]
+
+var _game: Node
+
+
+func _run() -> void:
+	_game = root.get_node("GameManager")
+	_save = root.get_node("SaveManager")
+	_save.save_path = "user://test_save.json"
+	_save.delete_save()
+	_save.load_game()
+	await _quiet()
+	await _open()
+	_stand(Vector2(8, 14))
+	await _frames(20)
+	await _climb("Oba'dan Orman'a yol", EAST)
+	await _climb("Orman'dan Oba'ya yol", WEST)
+	await _floor()
+	await _walls()
+	await _close()
+	await _open()
+	_check("duvar ve kök köprü kayıtta", _level.get_node("AnaDuvari").is_broken and _level.get_node("KamKoprusu").is_open)
+	await _close()
+	_save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+## Düşmanlar yerinde, iki ağızda da alp'e saldırmadan bekliyorlar.
+func _quiet() -> void:
+	_level = load(MEZAR).instantiate()
+	root.add_child(_level)
+	await _frames(10)
+	_player = _level.player
+	_check("yedi düşman", get_node_count_in_group(&"enemies") == 7)
+	for exit: Node2D in get_nodes_in_group(&"level_exits"):
+		_player.respawn(exit.global_position + exit.arrival_offset)
+		await _frames(90)
+		var woken := get_nodes_in_group(&"enemies").filter(func(foe: Node) -> bool: return foe.state_machine.current.name != &"Idle")
+		_check("%s: varışta kimse uyanmıyor %s" % [exit.name, woken], woken.is_empty() and _player.is_on_floor())
+	await _close()
+
+
+func _floor() -> void:
+	var pit: Node2D = _level.get_node("CokenTaban")
+	for node in get_nodes_in_group(&"traps"):
+		node.reset()
+	await _frames(3)
+	_player.respawn(Vector2(52, 13.8) * 16)
+	var health: float = _player.health.current
+	await _frames(170)
+	_check("salonun tabanı çöküyor, düşüş yaralamıyor (%s)" % (_player.global_position / 16.0).round(), pit.is_open
+			and _player.global_position.y > 27 * 16 and _player.health.current >= health)
+	await _climb("çukurdan salona geri", [[66, 28], [69, 25], [67.5, 22], [69, 19], [67.5, 16], [65, 14], [56, 14], [48, 14]])
+	await _climb("alt salonun ucu", [[65, 14]])
+
+
+func _walls() -> void:
+	var wall: Node2D = _level.get_node("AnaDuvari")
+	_stand(Vector2(82.5, 36))
+	await _frames(20)
+	Input.action_press(&"move_left")
+	await _frames(120)
+	Input.action_release(&"move_left")
+	_check("duvar sağlamken durduruyor", _player.global_position.x > wall.global_position.x)
+	for i in wall.strength:
+		var hit := HitInfo.new()
+		hit.attack = load("res://data/attacks/kam_davul.tres").duplicate()
+		hit.attack.force = 1
+		hit.direction = -1
+		wall.hurtbox.receive(hit)
+	await _frames(5)
+	_check("ağır vuruş duvarı yıkıyor", wall.is_broken)
+	_stand(Vector2(82.5, 36))
+	await _climb("ana ile çocuğun mezarına gidiş dönüş", MOTHER)
+	var seal: Node2D = _level.get_node("KamDugumu")
+	_reach_knot(seal, Vector2(90, 19))
+	_stand(Vector2(93, 19))
+	await _frames(20)
+	_check("boşluk köprüsüz atlanmıyor", not await _hop([75, 19], true))
+	seal.untie()
+	await _frames(90)
+	_stand(Vector2(92, 19))
+	await _climb("kök köprüden kamın oyuğuna gidiş dönüş", [[83, 19], [74, 19], [83, 19], [92, 19]])
+
+
+func _open() -> void:
+	_level = load(MEZAR).instantiate()
+	root.add_child(_level)
+	await _frames(10)
+	_player = _level.player
+	for enemy in get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
+	await _frames(2)

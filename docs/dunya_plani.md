@@ -18,7 +18,7 @@ Bu dosyanın iki işi var. **Bölüm A**, dünyanın bugünkü hâlinin döküm�
 | Boyut | 194 × 66 karo = 3104 × 1056 px |
 | Saat / hava | Gece; `oba.tres` (yüzey), ay açısı 40°, `deep_y` 432 px (y 27'den aşağısı yeraltı) |
 | Boss | **Albastı** (`AlbastiArena`, konum (576, 880) px = karo (36, 55)). `bounds` varsayılan 560 × 224 px: **x 36–70, y 41–54, zemin y 55** (35 × 14 karo). Giriş sisi x 35.5, çıkış kapısı (`ExitDoor`) x 71.5; üç mangal |
-| Bağlantılar | `oba_orman`: `ExitToForest` karo (78, 55) → `kara_orman.tscn` `ExitToOba` · `oba_yazi`: `ExitToYazi` karo (186, 20) → `kurgan_yazisi.tscn` `ExitToOba` |
+| Bağlantılar | `oba_mezar`: `ExitToMezar` karo (108, 55) → `mezar_yolu.tscn` `ExitToOba` (GN-04; `oba_orman` kalktı) · `oba_yazi`: `ExitToYazi` karo (186, 20) → `kurgan_yazisi.tscn` `ExitToOba` |
 | Dinlenme | `TreeEntrance` "giris" (34, 20), `TreeSteppe` "bozkir" (159, 20) |
 | At | `HorseZone` merkez (1990, 256) px, boy 2040 × 176 → **x 60–188**, y 10–21. Kazık `oba_bozkir` (153, 20); Boz At (151, 20), düğümü `boz_at` (150, 17) |
 
@@ -42,7 +42,7 @@ Yüzey düz zemini **y 20**. İki tepe: x 46–60 (tepe y 18, kesik kayın) ve x
 | OBA-14 | Ata Odası | x 14–33, y 22–25 (zemin 26) | Ruh perdesi (19), mühür `ata_muhru` (23, 23), 2 yankı, Balbal13, **Kalkanlı Gölge ×1** (28), **ata tılsımı** `ata_odasi` (32) | Bedenden ayrılmanın öğretildiği yer |
 | OBA-15 | Mezar Odası Önü | x 22–35, y 41–49 (zemin 50) | Tahta basamaklar (y 44, 47) | Kuyudan iniş sahanlığı, boş |
 | OBA-16 | Albastı Arenası | x 36–71, y 41–54 (zemin 55) | Albastı, 3 mangal, `ExitDoor` | Duvarda Göktürk yazısı |
-| OBA-17 | Orman Geçidi | x 72–78, y 50–54 | `ExitToForest` (78, 55) | Zaferle açılır |
+| OBA-17 | Mezar Koridoru | x 88–111, y 50–54 | `ExitToMezar` (108, 55) | Zaferle açılır |
 
 - **Düşmanlar (18):** Kara Gölge 7, Kara Kurt 5, Kalkanlı Gölge 4, Abası Okçu 2. Boss: Albastı.
 - **Tuzak:** Yok (yalnızca OBA-10'daki iki dipsiz çukur).
@@ -95,7 +95,7 @@ Yüzey düz zemini **y 20**. İki tepe: x 46–60 (tepe y 18, kesik kayın) ve x
 | Boyut | 240 × 58 karo = 3840 × 928 px |
 | Saat / hava | Alacakaranlık ve pus; `orman.tres` / `kok.tres`, ay açısı −35°, `deep_y` 480 px (y 30) |
 | Boss | **Yelbegen** (`YelbegenArena`, (3104, 384) px = karo (194, 24)). `bounds` 640 × 384 px: **x 194–233, y 0–23, zemin y 24** (40 × 24 karo). Çıkış kapısı x 233.5; üç mangal |
-| Bağlantılar | `oba_orman`: `ExitToOba` (4, 24) → Oba · `yazi_orman`: `ExitToYazi` (3, 15), kayanın üstünde → Kurgan Yazısı · `orman_magara`: `ExitToMagara` (237, 24) → `tepegoz_magarasi.tscn` |
+| Bağlantılar | `mezar_orman`: `ExitToMezar` (4, 24) → Mezar Yolu · `yazi_orman`: `ExitToYazi` (3, 15), kayanın üstünde → Kurgan Yazısı · `orman_magara`: `ExitToMagara` (237, 24) → `tepegoz_magarasi.tscn` |
 | Dinlenme | `TreeEdge` "orman_agzi" (22, 24), `TreeDeep` "orman_ici" (150, 24) |
 
 Yüzey zemini y 24. x 45–60'ta y 22/20'ye, x 67–101'de y 20'ye yükselir. Kök geçidi y 29–36, kök tüneli y 34–42 (zemin 43).
@@ -271,7 +271,8 @@ flowchart LR
         OBA_14["OBA-14 Ata Odası"]
         OBA_15["OBA-15 Mezar Odası Önü"]
         OBA_16["OBA-16 Albastı Arenası"]
-        OBA_17["OBA-17 Orman Geçidi"]
+        OBA_17["OBA-17 Mezar Koridoru"]
+        MEZ["Mezar Yolu (ayrı sahne)"]
     end
     subgraph KY["Kurgan Yazısı"]
         KY_01["KY-01 Batı Kazığı"]
@@ -384,7 +385,8 @@ flowchart LR
 
     %% Bölgeler arası geçitler
     OBA_07 <-->|"oba_yazi"| KY_01
-    OBA_17 <-->|"oba_orman"| ORM_01
+    OBA_17 <-->|"oba_mezar"| MEZ
+    MEZ <-->|"mezar_orman"| ORM_01
     KY_09 <-->|"yazi_orman"| ORM_02
     ORM_18 <-->|"orman_magara"| MAG_01
     MAG_17 <-->|"magara_yazi"| AY_01
@@ -492,7 +494,8 @@ flowchart LR
     OBA["1 Yağmalanmış Oba"] -->|oba_yazi| KY["Y1 Kurgan Yazısı"]
     KY -->|yazi_orman| ORM["2 Kara Orman"]
     ORM -.->|"yazi_kapisi (tek yön)"| KY
-    OBA -->|"oba_orman (Albastı sonrası)"| ORM
+    OBA -->|"oba_mezar (Albastı sonrası)"| MEZ["1b Mezar Yolu"]
+    MEZ -->|mezar_orman| ORM
     ORM -->|"orman_magara (Yelbegen sonrası)"| MAG["3 Tepegöz'ün Mağarası"]
     MAG -->|"magara_yazi (Tepegöz sonrası)"| AY["Y2 Ak Yazı"]
     AY -->|yazi_bayterek| B4["4 Bayterek'in Dalları"]
