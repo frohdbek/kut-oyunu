@@ -69,6 +69,26 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - [x] **OT-35** Stamina veren bir eşya ekle. Sadece tüccar satsın. _(Kurut stamina doluşunu hızlandırıyor ama düşmandan düşüyor; yeni eşya ayrı olacak)_
 - [x] **OT-36** [SOR] Geyik boynuzu bir büyüden bahsediyor ama oyunda büyü kullanılamıyor. Büyü sistemi oyunda var mı, yoksa erişilemiyor mu kontrol et ve bana raporla. Fikir iyi, sonradan açılan bir yetenek olarak kalsın, ama şimdilik ekleme. _(Rapor: sistem var ve çalışıyor (altı büyü, C / V, Heybe Kam sekmesi); oyuncu dört büyü öğrenmiş ama kullanıldığını fark etmemiş. Karar: dokunma)_
 
+## 11. HİKÂYEDEN ÖNCE DÜZELTMELER
+
+**Yay ve ok**
+
+- [ ] **OT-37** Ok atış yönleri: yatay ve çapraz yukarı; klavyede yön WASD, gamepad'de sol çubuk; nişan alırken yön yayın ve alp'in duruşundan belli olsun. [SOR] Dümdüz yukarı ve çapraz aşağı da olsun mu? _(Karar: ikisi de)_
+- [ ] **OT-38** Okla ağır saldırı: basılı tutuldukça alp durur, yay gerili kalır, saldırı kendiliğinden bitmez; ok tuş bırakılınca atılır; ne kadar gerilirse (üst sınıra kadar) o kadar güçlü. [SOR] Gerili tutarken stamina azalsın mı? _(Karar: yavaşça azalsın; bitince yay gevşer, ok yerinde kalır)_
+
+**Tamu**
+
+- [x] **OT-39** Kıl köprüler ruhla sabitlenmese bile kopmuyor. Sabitlenmeyen köprü, üstünden ağır geçen olunca kopsun. _(İlgili: CL-19)_
+
+**Karakter tasarımı**
+
+- [ ] **OT-40** Alp bütün yaratıklara kıyasla fazla barışçıl. Karakter ve bütün giysi, zırh setleri baştan tasarlansın: sert, yıpranmış, savaştan çıkmış; siluet uzaktan bile tehlikeli. Bütün silah ve zırh birleşimleri ile normal map'ler `tools/sprites/` ile yeniden üretilsin. Önce 2–3 öneri ekran görüntüsüyle gösterilip onay beklenecek.
+
+**Büyüler**
+
+- [ ] **OT-41** Bütün büyüler aynı görünüyor ve çalışıyor. Her birine kendi görsel efekti (renk, biçim, parçacık, ışık), davranışı (menzil, alan, süre, etki) ve sesi. Önce tablo ve öneriler, sonra onay beklenecek.
+- [ ] **OT-42** Büyüler için ayrı arayüz: seçim ve hazır yuvalar; kemerle (OT-05) aynı görsel dil, tuşları çakışmasın; OT-36 ile (büyünün ne zaman ve nasıl açılacağı) birlikte düşünülsün.
+
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
 - Oyun şu an eşyaları ve yetenekleri denemeye yetecek kadar büyük değil
@@ -115,5 +135,6 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-34:** Oba dilek ağacını korudu. Mezar Yolu: ardıçlı mezar; Kurgan Yazısı: oba yığını; Kara Orman: yuvalı kara çam; dağ eteği ve mağara: kutlu pınar; Ak Yazı: dokuz köklü ak kayın; Bayterek: altın yapraklı bay kayın; Yer Ucu: demir kavak; Tamu: Erlik'in ocağı. Aynı bölgedeki iki dinlenme yeri aynı görünür. Kimlikler değişmedi, eski kayıtlar çalışır. CL-17 bu çalışmadan önce giderilmişti (Asena beşinci katta konuşuyor); şimdi testi de var.
 - **OT-35:** Ballı talkan: staminayı o an bütünüyle doldurur (kurut yalnızca dolumu hızlandırır). 70 Kut, yalnızca bezirganda; düşmandan düşmez, yerde bulunmaz.
 - **OT-36:** Dokunulmadı.
+- **OT-39:** Sebep: ilk iki köprü yalnızca ağır zırhta (demir kuyak) kopuyordu, öbür bütün zırhlarla hep taşıyordu. Artık üçü de yalnızca hafif zırhla yürüyeni taşır; orta ya da ağır zırh, koşan, takla atan ve üstüne atlayan koparır. Düğümü çözülen köprü herkesi taşır. Asena'nın sözü de değişti ("ağır geçeni de koşanı da taşımaz"). CL-19 kapandı.
 
 ## Ertelenenler

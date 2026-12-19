@@ -41,7 +41,7 @@ func _run() -> void:
 func _bridges() -> void:
 	var bridge: Node2D = _level.get_node("KilKopru1")
 	var light: Node2D = _level.get_node("KilKopru3")
-	for armor: Array in [["kaftan", true, true], ["golge_zirhi", true, false], ["kuyak", false, false]]:
+	for armor: Array in [["golge_zirhi", false, false], ["kuyak", false, false]]:
 		_player.armor = load("res://data/armors/%s.tres" % armor[0])
 		for pair: Array in [[bridge, armor[1]], [light, armor[2]]]:
 			_player.respawn(pair[0].global_position + Vector2(0, -2))
@@ -50,6 +50,23 @@ func _bridges() -> void:
 			_check("%s: %s %s" % [armor[0], pair[0].name, "taşıyor" if pair[1] else "kopuyor"], stayed == pair[1])
 			await _frames(int(60 * 4.3))
 			_check("%s: yeniden gerili" % pair[0].name, pair[0].state == 0)
+	_player.armor = load("res://data/armors/kaftan.tres")
+	for gait: Array in [["yürüyen", 94.0, true], ["koşan", 155.0, false]]:
+		var lost := false
+		for i in 100:
+			if i == 0:
+				_player.respawn(bridge.global_position + Vector2(-bridge.length * 0.5 + 8.0, -2))
+			_player.velocity.x = gait[1]
+			_player.global_position.x = minf(_player.global_position.x, bridge.global_position.x + 60.0)
+			await _frames(1)
+			lost = lost or bridge.state == 2
+		_check("kaftanla %s: %s" % [gait[0], "taşıyor" if gait[2] else "kopuyor"], lost != gait[2])
+		await _frames(int(60 * 4.3))
+	_player.respawn(bridge.global_position + Vector2(0, -60))
+	await _frames(80)
+	_check("üstüne atlayan düşüyor", _player.global_position.y > bridge.global_position.y + 8.0)
+	_player.armor = load("res://data/armors/kuyak.tres")
+	await _frames(int(60 * 4.3))
 	var seal: Node2D = _level.get_node("KilDugum3")
 	var bank := light.global_position + Vector2(-light.length * 0.5 - 12.0, -20)
 	_check("düğüme yakadan ruh erişiyor (%d px)" % seal.global_position.distance_to(bank), seal.global_position.distance_to(bank) < _player.spirit.tether_length())

@@ -1,6 +1,7 @@
 class_name HairBridge
 extends StaticBody2D
-## Kıl köprü: Tamu'nun uçurumlarında gerili saç örgüsü. Zırhının ağırlığı `holds` sınırını aşan alp'in altında
+## Kıl köprü: Tamu'nun uçurumlarında gerili saç örgüsü. Yükü `holds` sınırını aşan alp'in altında (zırhının ağırlığı;
+## koşan, takla atan ya da üstüne atlayan bir kat ağır basar)
 ## önce gerilip sızlar, sonra kopar; bir süre sonra kendiliğinden yeniden gerilir.
 ## Düğümü (SpiritSeal) ruhla çözülürse örgü kalınlaşır, bir daha kopmaz (`open`).
 ## Düğüm köprünün ortasına, iki yakanın zemin hizasına konur.
@@ -8,7 +9,8 @@ extends StaticBody2D
 enum Knit { HELD, CREAKING, BROKEN }
 
 @export var length := 192.0 ## İki yakanın arası, px
-@export var holds := ArmorData.Weight.MEDIUM ## Taşıdığı en ağır zırh
+@export var holds := ArmorData.Weight.LIGHT ## Taşıdığı en ağır yük
+@export var careful_speed := 105.0 ## Bundan hızlı geçen ağır basar, px/sn
 @export var creak_time := 0.55 ## Koptuğu ana kadar sızladığı süre, sn
 @export var return_time := 4.0
 @export var sag := 5.0 ## Ortadaki sarkma, yalnızca çizimde, px
@@ -20,6 +22,8 @@ var state := Knit.HELD
 var is_braided := false
 
 var _left := 0.0
+var _was_on := false
+var _has_landed := false ## Üstüne yürüyerek değil, atlayarak gelindi
 var _fall := 0.0 ## Kopan uçların sarkması, 0–1
 var _press := Vector2.ZERO ## Üstündekinin yeri (x) ve köprüyü eğmesi (y)
 var _time := 0.0
@@ -43,6 +47,9 @@ func _physics_process(delta: float) -> void:
 	_press.y = move_toward(_press.y, 1.0 if walker != null else 0.0, delta * 6.0)
 	if walker != null:
 		_press.x = to_local(walker.global_position).x
+	if walker != null and not _was_on:
+		_has_landed = absf(_press.x) < length * 0.5 - 20.0
+	_was_on = walker != null
 	match state:
 		Knit.HELD:
 			if walker != null and not carries(walker):
@@ -63,7 +70,8 @@ func _physics_process(delta: float) -> void:
 
 
 func carries(player: Player) -> bool:
-	return is_braided or player.armor.weight <= holds
+	var hurries := _has_landed or absf(player.velocity.x) > careful_speed
+	return is_braided or int(player.armor.weight) + int(hurries) <= holds
 
 
 func reset() -> void:

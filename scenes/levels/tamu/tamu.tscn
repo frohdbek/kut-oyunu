@@ -151,7 +151,7 @@ description = "Zehir çok az işler.  I: Heybe"
 [node name="Ocak" parent="." unique_id=121936638 instance=ExtResource("13_2vria")]
 position = Vector2(400, 192)
 tree_id = "tamu_ocak"
-guide_lines = PackedStringArray("Burada ağaç yok. Erlik\'in ocağı söner mi hiç? Isın, geç.", "Kıl köprüden ağır geçen düşer. Hafif ol.", "Düğümü çözülen kıl kopmaz. Elinle değil, ruhunla.")
+guide_lines = PackedStringArray("Burada ağaç yok. Erlik\'in ocağı söner mi hiç? Isın, geç.", "Kıl köprü ağır geçeni de koşanı da taşımaz. Yavaş bas.", "Düğümü çözülen kıl kopmaz. Elinle değil, ruhunla.")
 
 [node name="OcakOtag" parent="." unique_id=1511789423 instance=ExtResource("13_2vria")]
 position = Vector2(1656, 1632)
@@ -176,7 +176,6 @@ length = 224.0
 [node name="KilKopru3" parent="." unique_id=1087618713 instance=ExtResource("14_ot3b3")]
 position = Vector2(2480, 480)
 length = 256.0
-holds = 0
 
 [node name="KilDugum2" parent="." unique_id=1948263914 node_paths=PackedStringArray("bound") instance=ExtResource("15_1hjn6")]
 position = Vector2(1984, 368)

@@ -244,7 +244,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 ### Bölge 5 planı: Tamu
 `scenes/levels/tamu/tamu.tscn` (240 × 110 karo, bütünü yeraltı; kendi `tamu` karoları ve arka planı). Yer Ucu'nun doğusundaki ata mağarasından (`yer_tamu`) inilir. Harita `tools/environment/edits/tamu_gn01.js` ile yazıldı; bütün kollar iki yönde geçilir (`tests/test_tamu.gd`, yeni parçalar `tests/test_tamu_genis.gd`).
 1. **Giriş:** Ata mağarasının dibi ve Erlik'in ocağı (`scenes/objects/ocak/ocak.tscn`, `tamu_ocak`), sağında ilk kuyu; kuyunun solunda Arbağ
-2. **Kıl köprüler katı:** Üç `HairBridge`; zırhın ağırlığı `holds` sınırını aşarsa kopar (ilk ikisi ağır, üçüncüsü orta zırhta da). Düğümü ruhla çözülen örülür, bir daha kopmaz. Altta kam iskeletlerinin yolu ve kırılan duvarın ardında kovuk; düşen iki uçtaki basamaklardan çıkar
+2. **Kıl köprüler katı:** Üç `HairBridge`; yalnızca hafif zırhla yürüyeni taşır; daha ağır zırh, koşmak, takla ve üstüne atlamak koparır (`holds`, `careful_speed`). Düğümü ruhla çözülen örülür, bir daha kopmaz. Altta kam iskeletlerinin yolu ve kırılan duvarın ardında kovuk; düşen iki uçtaki basamaklardan çıkar
 3. **Demirhane:** İkinci kuyunun dibi. Doğuda örs, körük ve **Temir Kan**; batıya giden yolda `ForgeHammer` ve `MoltenLead`
 4. **Pay-Tengis kıyısı:** `BlackWater` düşeni yutar, yaralar, son bastığı kıyıya atar; üstünde batan taşlar ve ada. Batı kıyısında **Yutpa** ve ata tılsımı
 5. **Ölülerin yolu:** Üçüncü kuyunun dibi, hanın Kara Gölgeleri. Batı ucu Oba'nın gizli odasına çıkar (`tamu_oba`; kapı yalnızca Tamu tarafından açılır, sonra iki yönlüdür). Doğusunda basamaklar → otağın önündeki ocak (`tamu_otag`) → **Erlik'in otağı**: taht, direkler, arena
@@ -284,7 +284,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 | **Sallanan kütük** | Hızlıyken vurur ve savurur, yavaşladığı uçlarda zararsızdır. Düğümü varsa ruh çözer: düşer, altındakini ezer, bir daha sallanmaz |
 | **Çürük tahta** | Basınca çatırdar, yarım saniye sonra düşer, sonra yerine gelir |
 | **Kazıklar** | Değdikçe yaralar |
-| **Kıl köprü** | Ağır zırhı taşımaz: sızlar, kopar, sonra yeniden gerilir. Düğümü çözülünce kopmaz |
+| **Kıl köprü** | Ağır zırhı, koşanı ve üstüne atlayanı taşımaz: sızlar, kopar, sonra yeniden gerilir. Düğümü çözülünce kopmaz |
 | **Batan taş** | Basınca 0,8 saniye taşır, sonra suya batar |
 | **Kara su** | Yutar, yaralar, son basılan kıyıya atar |
 | **Çöken zemin** (`FalseGround`) | Yayanın altında çöker, atlıyı taşır; alttan tırmanan da açar. `by_foot` kapalıysa yalnızca `open` çökertir |
