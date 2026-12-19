@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TalismanData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/talisman_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/kara_tilki_borku.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+stealth = 0.4
+id = "kara_tilki_borku"
+display_name = "Kara Tilki Börkü"
+description = "Yeraltı hanının kızının bıraktığı kara kürkten. Karanlıkta giyenin yalnız gözleri görünür. Bir yiğit bu tilkiyi avlamaya çıkmış; kayada bir kapı açılmış, atıyla içeri girmiş.
+
+Düşmanlar seni yarıya yakın mesafeden, geç fark eder."
+icon = ExtResource("icon")

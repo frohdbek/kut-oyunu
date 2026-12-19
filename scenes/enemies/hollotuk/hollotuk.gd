@@ -56,7 +56,7 @@ func _watch() -> void:
 		_noticed = false
 		return
 	var distance := target.global_position.distance_to(global_position)
-	if not _noticed and distance <= stats.detection_range:
+	if not _noticed and distance <= notice_range():
 		_noticed = true
 		AudioManager.play_at(stats.alert_sound, global_position)
 		state_machine.transition_to(&"Chase")

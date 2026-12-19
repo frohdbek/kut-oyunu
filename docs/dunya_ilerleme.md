@@ -37,21 +37,21 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - [x] DT-15 Ulu Arçura ve Aşçıbaşı mini bossları
 - [x] DT-16 Bezirgan (tüccar NPC, alış menüsü)
 - [x] DT-17 Kol nesnesi ve ruh + kol bulmacası
-- [~] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası) — eksik: açtığı kurgan odası, yaya kovalayanı çektiği çukur
+- [x] DT-18 Siyah Tilki (Kurgan Yazısı kovalamacası); ini, çukuru ve kurganlar zinciri GN-03'te
 - [x] DT-19 Demirci Tarkan Usta ve silah geliştirme
 - [x] DT-20 Çomak ve Yay
-- [~] DT-21 Bayterek'in Dalları (GN-02'de 110 × 170'e büyüdü) — eksik: Kara Kuş'un kendi müziği, alp'i taşıması
+- [x] DT-21 Bayterek'in Dalları (GN-02'de 110 × 170'e büyüdü, müziği GN-03'te)
   - [x] DT-21a Harita iskeleti ve geçiş (Ak Yazı kök kapısı ↔ kök dibi; gövdenin içi, bulut katı, beşinci kat, yuva; iki ağaç)
   - [x] DT-21b Kuzgun
   - [x] DT-21c Kara Kız
   - [x] DT-21d Hollotuk
   - [x] DT-21e Çevre: karo teması, kat kat gök ve ışık, bulut basamaklar, itici rüzgâr, hava
   - [x] DT-21f Tuğrul (mini boss)
-  - [~] DT-21g (eksik: alp'i taşıması, müzik) Kara Kuş (boss) ve Yer Ucu'na taşınma (taşınma DT-22'ye kaldı)
+  - [x] DT-21g Kara Kuş (boss). Alp'i taşıması yerine Yer Ucu'na inen görünür yol var (OD-24)
 - [~] DT-22 Yer Ucu ve Tamu (kalanı Ertelenenler'de)
   - [~] DT-22a (eksik: Kara Alp) Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
   - [x] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
-  - [~] DT-22c Erlik Han — eksik: müzik, üç son
+  - [~] DT-22c Erlik Han — eksik: üç son
 
 ## Kararlar
 
@@ -68,7 +68,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 - **Bayterek iskeleti (DT-21a):** Harita 100 × 130 karo (planda 110 × 170); önce tırmanış yolu kuruldu, katlar düşmanlarla birlikte genişleyecek. Şimdilik Oba'nın karo takımı ve Ak Yazı'nın sabah göğü kullanılıyor (DT-21e'de kendi teması). Gövdenin içi tahta basamaklı bir baca, dalların altındaki basamaklar aralığın altına dizili; tırmanılabilirlik `test_bayterek` içinde karo haritasında aranarak denetleniyor. Bölümde at yok: atlı gelen alp yaya varır.
 - **Çomak ve Yay (DT-20):** Çomak kılıcın pozlarını kullanır (yeni çizim yalnızca silah). Yay nişan pozlarını kendisi çizer, bitirici mızrağın dürtüşüdür. Ok sayısı kayda geçmez: yükleyince ve dinlenince sadak doludur. Yay Bezirgan'da satılmıyor, kurganda bulunuyor; HUD'da ok sayacı yok, sayı Heybe'de görünür.
 - **Demirci (DT-19):** Yalnızca silah güçlenir; zırh geliştirme Ertelenenler'de. Beş kara polad var, bu da bir silahı +5'e ya da iki silahı kısmen yükseltmeye yeter. Bedeller 300–2200 Kut.
-- **Siyah Tilki (DT-18):** Ödülü şimdilik 800 Kut ve üç söz. Plandaki "tilkinin açtığı ikinci kurgan odası" ve "yaya kovalayanı çukura çekmesi" Ertelenenler'de. Mini boss değil, kovalamaca: düşman grubuna girmez, can barı yoktur.
+- **Siyah Tilki (DT-18, GN-03):** Üçüncü yakalanışta 800 Kut verir ve doğudaki tümsekte inini açar. Yaya kovalayan hendeğe inince taban çöker: "dipsiz çukur" öldürmez, kurganlar zincirine düşürür, oradan tırmanılıp çıkılır. Görünmeyen ölümcül tuzak haksız olurdu; kaynakta da tilki yiğidi yeraltına çeker. Can barı yoktur.
 - **Kol bulmacası (DT-17):** Ak Yazı'nın sırt altı kurganına kondu, Bakır Ayna kapının ardına taşındı. Ruhun kapıdan geçmesi için kapı 6. katmana (`body_only`) alındı. Süreli düğüm 5 sn tutar; kol düğüme ruh ipinden uzaktadır.
 - **Bezirgan (DT-16):** İki yerde aynı tüccar duruyor (Kurgan Yazısı ıssız oba, Ak Yazı kervan konağı). Planda ok, kapama ve yay da vardı; ok ve yay henüz yok (DT-20), kapama atılabilir eşyası yok: şimdilik yalnızca beş sarf satıyor. Fiyatlar 50–120 Kut.
 - **Mini bosslar (DT-15):** Ulu Arçura ve Aşçıbaşı yeni çizim almadı; Arçura ve Kazancı sayfaları büyütülüp boyandı. "Bir kez yenilme" `Enemy.once_id` ile ortaklaştı. Ulu Arçura'nın ödülü planda yoktu: üç ardıç tütsüsü verildi.
@@ -97,7 +97,6 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 - **Ocak yakma (Alazlama):** Planda Alazlama sönmüş ocak ve mangalları yakıp karanlık geçidi aydınlatıyordu. Sönük ocak nesnesi henüz yok; Tamu ile (DT-22) ya da Oba gizli odasıyla (DT-10) birlikte yapılacak.
 
-- **Siyah Tilki'nin kurganı ve tuzağı (DT-18):** Tilkinin açacağı ikinci kurgan odası (KY-09 altı) ve yaya kovalayanı dipsiz çukura çekmesi yapılmadı; şimdilik ödül Kut. Kurgan Yazısı'nın yeraltı haritası genişletilince eklenecek.
 
 - **Zırh geliştirme (DT-19):** Planda demirci zırhı da güçlendiriyordu; şimdilik yalnızca silah. Zırhın savunma oranı kademeyle artırılabilir.
 
@@ -109,8 +108,7 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 - **Yapıldı (GN-02) — Tuğrul'un kendi çizimi (DT-21f):** Kuzgun çizimi büyütülüp boyanıyor; anka gibi, uzun kuyruklu, alacalı kanatlı bir kuş çizilmeli.
 
-- **Kara Kuş'un kendi müziği (DT-21g):** Yelbegen'in müziği kullanılıyor. (Yavru çizimi GN-02'de, fırtına OD2-18'de yapıldı.)
 
 - **Yapıldı (GN-01, `docs/genisletme.md`) — Tamu'nun kalanı (DT-22b):** Ocak dinlenme nesnesi, kıl köprü (zırh ağırlığıyla kopan), Yek'in kendi çizimi, Örs Kurbağası, Kordoy, Aldaçı, mini bosslar Yutpa ve Temir Kan, Pay-Tengis kıyısı, Tamu → Oba (OBA-18) tek yönlü kısayolu.
 
-- **Erlik Han'ın kendi çizimi, müziği ve üç son (DT-22c):** Erlik Han için büyük boss çizimi ve müzik; savaştan sonra hanın ruhunun yazgısına göre üç son, Asena'nın "Seni buraya ilk ben getirmedim" sahnesi.
+- **Üç son (DT-22c):** Savaştan sonra hanın ruhunun yazgısına göre üç son, Asena'nın "Seni buraya ilk ben getirmedim" sahnesi.

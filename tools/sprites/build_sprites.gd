@@ -114,6 +114,7 @@ var _props := {
 	rock_crack = "res://tools/environment/rock_crack.gd",
 	stalactite = "res://tools/environment/stalactite.gd",
 	bone_pile = "res://tools/environment/bone_pile.gd",
+	at_iskeleti = "res://tools/environment/at_iskeleti.gd",
 	cut_birch = "res://tools/environment/cut_birch.gd",
 	stele = "res://tools/environment/stele.gd",
 	tas_yigini = "res://tools/environment/tas_yigini.gd",

@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	var goal := _spawn_position
 	if target != null and not target.is_dead():
 		var distance := target.global_position.distance_to(global_position)
-		if not _noticed and distance <= stats.detection_range:
+		if not _noticed and distance <= notice_range():
 			_noticed = true
 			AudioManager.play_at(stats.alert_sound, global_position)
 			state_machine.transition_to(&"Chase")

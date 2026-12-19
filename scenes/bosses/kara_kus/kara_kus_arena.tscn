@@ -9,8 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/kara_kus/kara_kus.tscn" id="4"]
 
 [ext_resource type="Script" path="res://scenes/bosses/kara_kus/chick_knot.gd" id="5"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen.wav" id="music"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen_ofke.wav" id="rage"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/kara_kus.wav" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/kara_kus_ofke.wav" id="rage"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/kara_kus.png" id="intro_runes"]
 [ext_resource type="Script" path="res://scenes/bosses/kara_kus/storm.gd" id="storm"]

@@ -373,6 +373,8 @@ func _talisman_stats(talisman: TalismanData) -> String:
 		parts.append("Kritik +%d%%" % roundi(talisman.critical_bonus / _player.weapon.critical_multiplier * 100.0))
 	if talisman.kill_tin > 0.0:
 		parts.append("Öldürünce Tin +%d" % roundi(talisman.kill_tin))
+	if talisman.stealth > 0.0:
+		parts.append("Fark edilme −%d%%" % roundi(talisman.stealth * 100.0))
 	if talisman.tether_bonus > 0.0:
 		parts.append("Ruh ipi +%d%%" % roundi(talisman.tether_bonus * 100.0))
 	if talisman.knot_hold_bonus > 0.0:

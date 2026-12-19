@@ -39,6 +39,7 @@ var _icons := {
 	demir_asa = _demir_asa,
 	arbag = _arbag,
 	kam_cingiragi = _kam_cingiragi,
+	kara_tilki_borku = _kara_tilki_borku,
 	kurut = _kurut,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -512,6 +513,19 @@ func _kam_cingiragi(canvas: Canvas) -> void:
 		canvas.cloth(PackedVector2Array([Vector2(x - 1, -3), Vector2(x + 1, -3), Vector2(x + 3, low), Vector2(x - 3, low)]), Palette.GOLD)
 		canvas.dot(Vector2(x, low + 2), Palette.GOLD[3])
 		canvas.dot(Vector2(x, low + 1), Palette.GOLD[1])
+
+
+## Kara tilki börkü: sivri kara kürk, altta ağarmış kıvrım, yanından sarkan ucu ak kuyruk.
+func _kara_tilki_borku(canvas: Canvas) -> void:
+	canvas.cloth(PackedVector2Array([Vector2(-8, 3), Vector2(-5, -5), Vector2(1, -10), Vector2(5, -4), Vector2(7, 3)]), Palette.WOLF, 2)
+	canvas.line(Vector2(0, -8), Vector2(0, 1), Palette.CRIMSON[2])
+	canvas.capsule(Vector2(6, 4), Vector2(8, 9), 2.6, 1.6, Palette.HAIR)
+	canvas.dot(Vector2(8, 10), Palette.BONE[3])
+	canvas.dot(Vector2(8, 11), Palette.BONE[2])
+	canvas.capsule(Vector2(-7, 4), Vector2(7, 4), 3.0, 3.0, Palette.HAIR)
+	for i in 7:
+		canvas.dot(Vector2(-8 + i * 2.6, 2 + i % 2), Palette.ASH[2])
+	canvas.dot(Vector2(1, -10), Palette.GOLD[3])
 
 
 ## Yada taşı: yumurta biçimli boz taş, içinde mavi damar.

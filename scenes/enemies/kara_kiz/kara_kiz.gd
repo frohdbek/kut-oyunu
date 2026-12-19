@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 	if spirit_out:
 		var spirit: Spirit = target.spirit
 		var distance := spirit.global_position.distance_to(global_position)
-		if not _noticed and distance <= stats.detection_range:
+		if not _noticed and distance <= notice_range():
 			_noticed = true
 			AudioManager.play_at(stats.alert_sound, global_position)
 			state_machine.transition_to(&"Chase")

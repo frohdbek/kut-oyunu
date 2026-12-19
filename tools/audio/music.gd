@@ -2,7 +2,8 @@ extends RefCounted
 ## Müzikler: kopuz, kam davulu, hömey. Hepsi re üstüne beş sesli bozkır dizisi (re fa sol la do).
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0, tepegoz = -12.0, tepegoz_ofke = -15.0, bozkir = -16.0}
+const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0, tepegoz = -12.0, tepegoz_ofke = -15.0, bozkir = -16.0,
+		kara_kus = -12.0, kara_kus_ofke = -14.0, erlik = -12.0, erlik_ofke = -14.0}
 
 const LOW_D := 73.42
 const BAR := 16 ## Bir ölçüdeki adım (on altılık) sayısı
@@ -25,6 +26,18 @@ const CAVE_STEP := 4800.0 / Synth.RATE
 const CAVE_A := ["d...d...f..d....", "d...d...g..f..d.", "d...d...f..d....", "c...a...g..f..d."]
 const CAVE_B := ["D...c...a..g....", "a...g...f..g..a.", "D...F...D..c....", "a...g...f..d...."]
 const CAVE_C := ["d...............", "........f.......", "d...............", "........c...d..."]
+## Kara Kuş: kanat çırpışı gibi üçerli davul, açık göğün tiz kopuzu.
+const SKY_BARS := 32
+const SKY_STEP := 3780.0 / Synth.RATE
+const SKY_A := ["D..F..G...F..D..", "c..D..a...g.....", "D..F..A...G..F..", "G..F..D........."]
+const SKY_B := ["A..A..G..F..G...", "F..F..D..c..D...", "a..c..D..F..G..A", "G..F..D..c..a..."]
+const SKY_C := ["D...............", "....F.....G.....", "A...............", "....G.....D....."]
+## Erlik: örse inen çekiç, iki kopuzun sürtüşen yarım sesi, en dipte hömey.
+const FORGE_BARS := 32
+const FORGE_STEP := 4200.0 / Synth.RATE
+const FORGE_A := ["d.....d.f...d...", "d.....d.g...f...", "d.....d.f...d...", "c.....a.g.f.d..."]
+const FORGE_B := ["D...D.c.a...g...", "a...a.g.f...d...", "D...F.D.c...a...", "g.a.g.f.d......."]
+const FORGE_C := ["d...............", "........f...d...", "d...............", "........c......."]
 const MENU := [
 	"d.....f...g.....", "a.....g...f.d...", "D.....c...a.....", "g...f.....d.....",
 	"d.....f...a.....", "c.....a...g.f...", "g.....f...d.....", "f.........d.....",
@@ -175,6 +188,111 @@ func tepegoz_ofke() -> Synth:
 	s.squash(1.3)
 	s.reverb(0.3, 1.8)
 	return s
+
+
+func kara_kus() -> Synth:
+	var s := Synth.new(SKY_BARS * BAR * SKY_STEP, true, 51)
+	for bar in SKY_BARS:
+		var start := bar * BAR * SKY_STEP
+		var section := bar / 8
+		var is_calm := section == 2
+		var line: String = [SKY_A, SKY_B, SKY_C, SKY_B][section][bar % 4]
+		_drums(s, start, "X.....x........." if is_calm else "X..x..X..x..x.x.", 0.95, 64.0, 0.16, SKY_STEP)
+		if bar % 8 == 7:
+			_drums(s, start + 8 * SKY_STEP, "xxxxxxxx", 0.8, 84.0, 0.1, SKY_STEP)
+		_kopuz(s, start, line, 0.5, 2.0 if is_calm else 0.8, SKY_STEP)
+		s.pluck(start, LOW_D, 0.55, 2.0, 0.4, 0.997)
+		s.pluck(start + 8 * SKY_STEP, LOW_D * 1.5, 0.35, 1.6, 0.4, 0.997)
+		# Kanat: iki ölçüde bir yükselip alçalan yel
+		if bar % 2 == 0:
+			s.noise(start, BAR * SKY_STEP * 1.6, 380.0, 900.0, 3.0, 0.1, 0.7, 1.2)
+	for phrase in SKY_BARS / 4:
+		var length := 4 * BAR * SKY_STEP
+		var melody: Array[float] = []
+		for harmonic: int in [[8, 9, 12, 10, 9], [12, 16, 12, 10, 8]][phrase % 2]:
+			melody.append_array([harmonic * LOW_D, harmonic * LOW_D])
+		s.voice(phrase * length, length, [LOW_D], [[[320.0, 420.0, 320.0], 4.0, 0.7], [melody, 26.0, 0.8]], 0.26, 0.6, 0.6, 0.005, 0.05)
+	s.squash(1.45)
+	s.reverb(0.3, 2.2)
+	return s
+
+
+## Fırtına formu: dolu gibi davul, keskin yel, tiz çığlık çizgisi.
+func kara_kus_ofke() -> Synth:
+	var s := Synth.new(SKY_BARS * BAR * SKY_STEP, true, 52)
+	for bar in SKY_BARS:
+		var start := bar * BAR * SKY_STEP
+		_drums(s, start, "xxxxxxxxxxxxXxxx", 0.5, 104.0, 0.08, SKY_STEP)
+		for step: int in [3, 9, 12]:
+			s.rattle(start + step * SKY_STEP, 0.7)
+		var root := LOW_D * 8.0 * pow(2.0, [0, 3, 5, -2][bar % 4] / 12.0)
+		for step in range(0, BAR, 3):
+			s.pluck(start + step * SKY_STEP, root, 0.34, 0.35, 0.85, 0.985)
+		if bar % 4 == 2:
+			s.noise(start, BAR * SKY_STEP * 1.9, 700.0, 2100.0, 5.0, 0.16, 0.9, 1.4)
+	for phrase in SKY_BARS / 4:
+		var length := 4 * BAR * SKY_STEP
+		var melody: Array[float] = []
+		for harmonic: int in [[12, 14, 16, 14, 12, 10], [16, 14, 12, 14, 16, 18]][phrase % 2]:
+			melody.append_array([harmonic * LOW_D, harmonic * LOW_D])
+		s.voice(phrase * length, length, [LOW_D], [[melody, 32.0, 2.1], [[440.0], 3.0, 0.5]], 0.42, 0.3, 0.4, 0.006, 0.05)
+	s.squash(1.3)
+	s.reverb(0.28, 2.0)
+	return s
+
+
+func erlik() -> Synth:
+	var s := Synth.new(FORGE_BARS * BAR * FORGE_STEP, true, 61)
+	for bar in FORGE_BARS:
+		var start := bar * BAR * FORGE_STEP
+		var section := bar / 8
+		var is_calm := section == 2 and bar % 8 < 4
+		var line: String = (FORGE_C if is_calm else FORGE_B if section % 2 == 1 else FORGE_A)[bar % 4]
+		_drums(s, start, "X.......X......." if is_calm else "X..x..X.X..x.xx.", 1.0, 40.0, 0.32, FORGE_STEP)
+		if not is_calm:
+			_anvil(s, start + 4 * FORGE_STEP, 0.16)
+			_anvil(s, start + 12 * FORGE_STEP, 0.22)
+		_kopuz(s, start, line, 0.5, 2.2 if is_calm else 0.9, FORGE_STEP)
+		s.pluck(start, LOW_D * 0.5, 0.8, 3.0, 0.5, 0.998)
+		if bar % 4 == 3:
+			s.pluck(start + 8 * FORGE_STEP, LOW_D * 0.5 * pow(2.0, 1.0 / 12.0), 0.5, 1.6, 0.5, 0.998)
+	for phrase in FORGE_BARS / 2:
+		var length := 2 * BAR * FORGE_STEP
+		var root: float = LOW_D * [1.0, 1.0, 1.059, 0.891][phrase % 4]
+		s.voice(phrase * length, length, [root * 0.5], [[[240.0, 360.0, 260.0], 3.5, 1.0], [[460.0, 600.0, 500.0], 12.0, 0.5]],
+				0.4, 0.4, 0.6, 0.012, 0.08)
+	s.squash(1.6)
+	s.reverb(0.35, 2.4)
+	return s
+
+
+## Formlar ilerleyince: sıklaşan çekiç, zincir şıkırtısı, yükselen tiz hömey.
+func erlik_ofke() -> Synth:
+	var s := Synth.new(FORGE_BARS * BAR * FORGE_STEP, true, 62)
+	for bar in FORGE_BARS:
+		var start := bar * BAR * FORGE_STEP
+		_drums(s, start, "x.xxx.x.x.xxx.xx", 0.6, 76.0, 0.11, FORGE_STEP)
+		for step: int in [0, 6, 8, 14]:
+			_anvil(s, start + step * FORGE_STEP, 0.12)
+		for step: int in [2, 10]:
+			s.rattle(start + step * FORGE_STEP, 0.9)
+		var root := LOW_D * 4.0 * pow(2.0, [0, 1, 3, 1][bar % 4] / 12.0)
+		for step in range(0, BAR, 2):
+			s.pluck(start + step * FORGE_STEP, root, 0.4 if step % 8 == 0 else 0.24, 0.35, 0.8, 0.986)
+	for phrase in FORGE_BARS / 4:
+		var length := 4 * BAR * FORGE_STEP
+		var melody: Array[float] = []
+		for harmonic: int in [[8, 9, 10, 12, 10, 9], [12, 14, 16, 14, 12, 10]][phrase % 2]:
+			melody.append_array([harmonic * LOW_D, harmonic * LOW_D])
+		s.voice(phrase * length, length, [LOW_D], [[melody, 30.0, 2.1], [[400.0], 3.0, 0.6]], 0.45, 0.3, 0.4, 0.008, 0.06)
+	s.squash(1.35)
+	s.reverb(0.3, 2.0)
+	return s
+
+
+## Örse inen çekiç: tam sayı olmayan katlarıyla demir.
+func _anvil(s: Synth, at: float, level: float) -> void:
+	s.tone(at, 0.5, 880.0, 872.0, level, 0.002, 0.28, [[1.0, 1.0], [2.76, 0.6], [5.4, 0.35], [8.9, 0.15]])
 
 
 ## Ana menü: seyrek kopuz, uzun hömey, uzak davul.

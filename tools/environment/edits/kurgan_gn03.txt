@@ -1,0 +1,125 @@
+# GN-03: bu dosyayı kurgan_gn03.js üretir
+fill 0 46 379 61 #
+fill 172 26 175 38 _
+fill 172 26 175 38 w
+fill 172 35 218 38 _
+fill 172 35 218 38 w
+fill 172 30 173 30 =
+fill 174 33 175 33 =
+fill 172 36 173 36 =
+fill 216 33 248 42 _
+fill 216 33 248 42 w
+fill 216 39 218 42 #
+fill 219 40 220 42 #
+fill 221 41 222 42 #
+fill 223 42 224 42 #
+fill 228 35 238 35 r
+fill 249 38 263 42 _
+fill 249 38 263 42 w
+fill 253 43 258 45 _
+fill 253 43 258 45 w
+fill 264 32 294 42 _
+fill 264 32 294 42 w
+fill 277 23 280 31 _
+fill 277 23 280 31 w
+fill 273 35 284 35 =
+fill 277 32 278 32 =
+fill 279 29 280 29 =
+fill 277 26 278 26 =
+fill 268 40 270 40 =
+fill 270 37 272 37 =
+fill 285 37 287 37 =
+fill 287 40 289 40 =
+fill 295 39 299 42 _
+fill 295 39 299 42 w
+fill 300 33 325 42 _
+fill 300 33 325 42 w
+fill 303 43 306 54 _
+fill 303 43 306 54 w
+fill 298 50 324 54 _
+fill 298 50 324 54 w
+fill 303 46 304 46 =
+fill 305 49 306 49 =
+fill 303 52 304 52 =
+fill 309 35 318 35 r
+fill 326 24 329 42 _
+fill 326 24 329 42 w
+fill 326 24 357 30 _
+fill 326 24 357 30 w
+fill 348 19 350 23 _
+fill 348 19 350 23 w
+fill 358 27 372 30 _
+fill 358 27 372 30 w
+fill 326 40 327 40 =
+fill 328 37 329 37 =
+fill 326 34 327 34 =
+fill 348 22 349 22 =
+fill 349 25 350 25 =
+fill 348 28 349 28 =
+fill 332 26 344 26 r
+fill 330 31 372 32 S
+add ZincirKapisi res://scenes/objects/kurgan_kapi_gate.tscn 3432 624 gate_id="kurgan_zincir" opens_from=-1
+add TilkiCukuru res://scenes/objects/traps/false_ground.tscn 4464 368 columns=4
+add TilkiIni res://scenes/objects/traps/false_ground.tscn 5592 304 columns=3 by_foot=false
+set SiyahTilki den=@TilkiIni
+add MahzenPerdesi res://scenes/objects/spirit/spirit_veil.tscn 5080 880 
+add MahzenDugumu res://scenes/objects/spirit/spirit_seal.tscn 4800 832 seal_id="kurgan_mahzen" hold_time=3.2 bound=@MahzenPerdesi
+add TilkiKapisi res://scenes/objects/shortcut_gate.tscn 5752 496 collision_layer=32 gate_id="kurgan_tilki_kol" opens_from=0
+add TilkiKolu res://scenes/objects/lever.tscn 5480 496 lever_id="kurgan_tilki" bound=@TilkiKapisi
+add TilkiDugumu res://scenes/objects/spirit/spirit_seal.tscn 5824 472 seal_id="kurgan_tilki_kol" hold_time=5.0 bound=@TilkiKolu
+set TilkiKolu partner=@TilkiDugumu
+add Sarkit1 res://scenes/objects/traps/stalactite.tscn 3016 560 
+add Sarkit2 res://scenes/objects/traps/stalactite.tscn 3272 560 
+add CurukTahta1 res://scenes/objects/traps/rotten_plank.tscn 4072 688 
+add CurukTahta2 res://scenes/objects/traps/rotten_plank.tscn 4120 688 
+add Kazik1 res://scenes/objects/traps/spikes.tscn 4072 736 
+add Kazik2 res://scenes/objects/traps/spikes.tscn 4120 736 
+add Kazik3 res://scenes/objects/traps/spikes.tscn 4440 688 
+add Kazik4 res://scenes/objects/traps/spikes.tscn 4488 688 
+add Uzut2 res://scenes/enemies/uzut/uzut.tscn 3144 616 
+add Uzut3 res://scenes/enemies/uzut/uzut.tscn 4312 680 
+add Uzut4 res://scenes/enemies/uzut/uzut.tscn 5416 488 
+add KaraGolge1 res://scenes/enemies/kara_golge/kara_golge.tscn 3688 688 
+add KaraGolge2 res://scenes/enemies/kara_golge/kara_golge.tscn 4664 688 
+add KaraGolge3 res://scenes/enemies/kara_golge/kara_golge.tscn 5096 688 
+add KalkanliGolge2 res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn 3880 688 
+add KalkanliGolge3 res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn 4984 880 
+add ArdicGomut res://scenes/objects/goods_pickup.tscn 3752 688 goods=Resource("res://data/items/ardic.tres") title="ARDIÇ\sTÜTSÜSÜ" description="Atla\sbirlikte\skonmuş.\s\sI:\sHeybe" pickup_flag="sarf:kurgan_ardic" amount=2
+add KurutCukur res://scenes/objects/goods_pickup.tscn 4536 688 goods=Resource("res://data/items/kurut.tres") title="KURUT" description="Düşenin\sazığı.\s\sI:\sHeybe" pickup_flag="sarf:kurgan_kurut" amount=2
+add TilsimMahzen res://scenes/objects/spirit/tin_relic.tscn 5160 880 relic_id="kurgan_mahzen" title="ATA\sTILSIMI" description="Atalarının\snefesi.\sKutun\sbedeninden\sdaha\suzun\sayrı\skalır."
+add PoladTilki res://scenes/objects/goods_pickup.tscn 5896 496 goods=Resource("res://data/items/kara_polad.tres") title="KARA\sPOLAD" description="Demirci\sister.\s\sI:\sHeybe" pickup_flag="polad:tilki"
+add TilkiBorku res://scenes/objects/talisman_pickup.tscn 5352 496 talisman=Resource("res://data/talismans/kara_tilki_borku.tres") title="KARA\sTİLKİ\sBÖRKÜ" description="Seni\sgeç\sfark\sederler.\s\sI:\sHeybe" needs_flag="tilki:kurgan"
+add YankiAt res://scenes/objects/spirit/spirit_echo.tscn 3632 670 line="Atımı\seyeriyle\syanıma\skoydular.\sYol\suzun,\sdediler,\syaya\sgitme."
+add YankiCukur res://scenes/objects/spirit/spirit_echo.tscn 4400 542 line="Tilki\skaçtı,\sben\skoştum.\sAtımdan\sinmiştim."
+add YankiTilki res://scenes/objects/spirit/spirit_echo.tscn 5392 478 line="Babam\sölüleri\ssayar,\sben\syaşayanları.\sSeni\süç\skez\ssaydım."
+add AtIskeleti1 res://scenes/objects/decor/at_iskeleti.tscn 3672 688 
+add AtIskeleti2 res://scenes/objects/decor/at_iskeleti.tscn 3816 688 scale=Vector2(-1,1)
+add AtIskeleti3 res://scenes/objects/decor/at_iskeleti.tscn 3944 688 
+add KemikAlt1 res://scenes/objects/decor/bone_pile.tscn 3208 624 
+add KemikAlt2 res://scenes/objects/decor/bone_pile.tscn 4264 688 
+add KemikAlt3 res://scenes/objects/decor/bone_pile.tscn 5144 688 
+add KemikAlt4 res://scenes/objects/decor/bone_pile.tscn 4808 880 
+add KemikAlt5 res://scenes/objects/decor/bone_pile.tscn 5656 496 
+add BalbalAlt1 res://scenes/objects/decor/balbal.tscn 4936 688 scale=Vector2(1,1)
+add BalbalAlt2 res://scenes/objects/decor/balbal.tscn 5016 688 scale=Vector2(-1,1)
+add BalbalAlt3 res://scenes/objects/decor/balbal.tscn 5160 688 scale=Vector2(1,1)
+add BalbalAlt4 res://scenes/objects/decor/balbal.tscn 5304 496 scale=Vector2(-1,1)
+add BalbalAlt5 res://scenes/objects/decor/balbal.tscn 5528 496 scale=Vector2(1,1)
+add Mangal1 res://scenes/objects/decor/brazier.tscn 3080 624 
+add Mangal2 res://scenes/objects/decor/brazier.tscn 3608 688 
+add Mangal3 res://scenes/objects/decor/brazier.tscn 3880 688 
+add Mangal4 res://scenes/objects/decor/brazier.tscn 4184 688 
+add Mangal5 res://scenes/objects/decor/brazier.tscn 4680 688 
+add Mangal6 res://scenes/objects/decor/brazier.tscn 5048 688 
+add Mangal7 res://scenes/objects/decor/brazier.tscn 4936 880 
+add Mangal8 res://scenes/objects/decor/brazier.tscn 5704 496 
+add TilkiOcagi res://scenes/objects/decor/campfire.tscn 5448 496 
+add KirikAlt1 res://scenes/objects/breakables/breakable.tscn 2888 624 data=Resource("res://data/breakables/comlek.tres")
+add KirikAlt2 res://scenes/objects/breakables/breakable.tscn 3368 624 data=Resource("res://data/breakables/kemik.tres")
+add KirikAlt3 res://scenes/objects/breakables/breakable.tscn 3624 688 data=Resource("res://data/breakables/comlek.tres")
+add KirikAlt4 res://scenes/objects/breakables/breakable.tscn 4200 688 data=Resource("res://data/breakables/kemik.tres")
+add KirikAlt5 res://scenes/objects/breakables/breakable.tscn 4696 688 data=Resource("res://data/breakables/comlek.tres")
+add KirikAlt6 res://scenes/objects/breakables/breakable.tscn 4824 688 data=Resource("res://data/breakables/kemik.tres")
+add KirikAlt7 res://scenes/objects/breakables/breakable.tscn 5016 880 data=Resource("res://data/breakables/comlek.tres")
+add KirikAlt8 res://scenes/objects/breakables/breakable.tscn 5616 496 data=Resource("res://data/breakables/kemik.tres")
+add KirikAlt9 res://scenes/objects/breakables/breakable.tscn 5944 496 data=Resource("res://data/breakables/comlek.tres")

@@ -472,6 +472,9 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Aşçıbaşı ve kazan kulpu:** Kurban etini "kazancı" denen uzmanlar pişirir, kazana başkası yaklaşamaz (İnan, s. 105); Yer Kara Alp'in aşçısı (Ögel, *Türk Mitolojisi* II, s. 264–265); kutlu kazanlar dokuz kulpludur, kulp tutmak toplulukta yer almaktır (Ögel, s. 585). İki kazan [YORUM].
 - **Bezirgan:** Dede Korkut'ta bezirgan kervanı (Ergin, *Dede Korkut Kitabı*, s. 38, 47); arkış kervanı ve kervan vergisi (Ögel, *Türk Kültür Tarihine Giriş* I, s. 368, 375). Sözleri [YORUM].
 - **Siyah Tilki:** Ölülerin hanı Irle Han'ın kızı siyah tilki kılığında yiğitleri yer altına çeker (Ögel, *Türk Mitolojisi* II, s. 263); bir bilgenin eş-ruhu kızıl tilki (İnan, s. 82). Atlı kovalamaca ve üç yakalanış [YORUM].
+- **Tilkinin ini ve çukuru (GN-03):** Siyah tilkiyi avlamaya giden çocuğa kayada bir kapı açılır, atıyla mağaraya girer (Ögel, *Türk Mitolojisi* II, s. 18). Üçüncü yakalanışta tümseğin çökmesi ve hendeğin yayayı yutması [YORUM].
+- **Kara Tilki Börkü (GN-03):** Bir kam duasında ruha "kara tilki derisinden külahın vardır" denir (İnan, s. 126). Geç fark edilme etkisi [YORUM].
+- **At gömütü (GN-03):** Ölü, atı ve eşyasıyla gömülür (İnan, s. 188); elbisesi, yemeği ve atının eyer takımı yanına konur (İnan, s. 186). Odanın düzeni [YORUM].
 - **Tarkan Usta ve kara polad:** Kam ile demirci bir yuvadandır (Ögel, *Türk Mitolojisi* I, s. 68; İnan, s. 84); Manas'ta demirciye tarkan denir (Ögel, *Türk Mitolojisi* I, s. 69); kara polad (Ögel, *Türk Kültür Tarihine Giriş* VI, s. 442). Tepegöz'den kaçması ve kınsız kılıcı dövmesi [YORUM]; kademeler [UYDURMA].
 - **Çomak:** "Vurmayı bilen yiğide çomak, ok ve kılıçtan iyidir" sözü ve Karacık Çoban'ın çomağı (Dede Korkut, Ergin, s. 9, 24–25). Çobanın mezarı ağılda [YORUM].
 - **Yay:** Teke boynuzundan yay (Dede Korkut, Ergin, s. 106); ak kirişli yay (s. 38). Yayın ölüyle gömülmesi [YORUM]; ok sayısı ve ağaçta dolması [UYDURMA].

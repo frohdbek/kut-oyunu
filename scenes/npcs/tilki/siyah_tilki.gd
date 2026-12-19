@@ -14,6 +14,7 @@ const FLAG := "tilki:kurgan"
 @export var jump_speed := 260.0
 @export var gravity := 900.0
 @export var reward_kut := 800
+@export var den: Node2D ## Üçüncü yakalanışta açılan in (`open`, kalıcı)
 @export_multiline var caught_lines: PackedStringArray = []
 
 var catches := 0
@@ -21,6 +22,7 @@ var is_fleeing := false
 
 var _stop := 0
 var _target: Player
+var _floor_y := 0.0
 var _fade: Tween
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -29,9 +31,12 @@ var _fade: Tween
 
 func _ready() -> void:
 	if GameManager.has_flag(FLAG):
+		if den != null:
+			den.open.call_deferred(true)
 		queue_free()
 		return
 	hurtbox.handler = _receive_hit
+	_floor_y = global_position.y - 40.0
 	if not stops.is_empty():
 		global_position.x = stops[0]
 
@@ -60,6 +65,8 @@ func _physics_process(delta: float) -> void:
 			_stop += 1
 			is_fleeing = false
 	move_and_slide()
+	if global_position.y > _floor_y + 200.0: # Kendi çukuruna düşmez
+		global_position = Vector2(stops[mini(_stop + 1, stops.size() - 1)], _floor_y)
 	if not is_zero_approx(velocity.x):
 		sprite.flip_h = velocity.x < 0.0
 	elif _target != null:
@@ -82,6 +89,8 @@ func catch() -> void:
 	if catches >= catches_needed:
 		GameManager.set_flag(FLAG)
 		GameManager.add_kut(reward_kut)
+		if den != null:
+			den.open()
 		SaveManager.save_game()
 		_vanish(true)
 		return

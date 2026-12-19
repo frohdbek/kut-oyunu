@@ -16,7 +16,7 @@ collision_mask = 1
 floor_snap_length = 4.0
 script = ExtResource("1")
 stops = PackedFloat32Array(1600, 2240, 2880, 3520, 4160, 4800, 5440)
-caught_lines = PackedStringArray("Tilki kaçtı. Arkasında bir kadın gülüşü kaldı.", "\"Yiğitleri yer altına çağırırım. Sen atından inmedin.\"", "Kara kürk yere düştü. Altında bir kızın ayak izi, bir de bırakılmış Kut.")
+caught_lines = PackedStringArray("Tilki kaçtı. Arkasında bir kadın gülüşü kaldı.", "\"Yiğitleri yer altına çağırırım. Sen atından inmedin.\"", "Kara kürk yere düştü. Doğudaki tümseğin tepesi çöktü: inin ağzı açık.")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -7)

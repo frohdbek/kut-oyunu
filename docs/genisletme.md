@@ -1,6 +1,6 @@
 # Haritaları plandaki boyuta getirme
 
-Tarih: 2026-12-18. Durum: **liste hazır, onay bekliyor.** Kod, sahne ve veri değişmedi.
+Tarih: 2026-12-18. Durum: liste onaylandı; GN-01, GN-02 ve GN-03 bitti, GN-04 sırada.
 
 Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, Ertelenenler), iki düzeltme dosyası ve bölüm sahneleri. Sayılar `tools/qa/olcek.js` çıktısından.
 
@@ -96,7 +96,7 @@ Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, 
 | Söz | Asena'nın sözleri, yankılar | İki ağaçta üçer söz, 7 yankı | [x] |
 | Kısayol | Planda yok | Demir Kazık katından kök dibine inen ikinci kaz | [x] |
 | Çizim | Kara Kız, Tuğrul, yavrular | Üçünün de kendi çizimi var | [x] |
-| Müzik | Kara Kuş'un müziği | Yelbegen'in müziği çalıyor | [~] eksik: kendi müziği (bu işin kapsamı dışında) |
+| Müzik | Kara Kuş'un müziği | Kendi müziği ve fırtına katmanı (GN-03) | [x] |
 
 **Ölçüm (GN-02):** ana yol 700, sapak 93 karo; 18 düşman, 37 tuzak, 7 bulmaca, 11 ödül, 7 yankı. Hedef (ilk üç bölge): 17, 10, 3, 9.
 
@@ -116,10 +116,12 @@ Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, 
 
 | | Planda | Oyunda | Durum |
 |---|---|---|---|
-| Odalar | Gizli kurganlar zinciri (y 30–45) | Tek mezar odası ve dromosu | [~] |
-| Oda | Tilkinin üçüncü yakalanışta açtığı kurgan (KY-09 altı, x 261–373) | Yok; ödül 800 Kut | [ ] |
-| Tuzak | Yaya kovalayanı dipsiz çukura çekmesi | Yok | [ ] |
-| Düşman | Üzüt, Kalkanlı Gölge | 1 + 1 | [~] |
+| Odalar | Gizli kurganlar zinciri (y 30–45) | Alt geçit, at gömütü, çürük geçit, tilkinin çukuru, balballı oda, mahzen | [x] |
+| Oda | Tilkinin üçüncü yakalanışta açtığı kurgan | Doğu tümseğinin altında (x 330–372); içinde Kara Tilki Börkü | [x] |
+| Tuzak | Yaya kovalayanı dipsiz çukura çekmesi | Hendeğin tabanı yayanın altında çöker, zincire düşürür (öldürmez) | [x] |
+| Düşman | Üzüt, Kalkanlı Gölge | 4 + 3, ayrıca 3 Kara Gölge | [x] |
+
+**Ölçüm (GN-03), bütün bölge:** ana yol 366, sapak 270 karo; 10 düşman, 10 tuzak, 4 bulmaca, 9 ödül, 12 söz. Yeni yeraltı: 8 düşman, 10 tuzak, 2 bulmaca (süreli düğümlü mahzen, kolla açılan göz), 5 ödül, 3 yankı. Öneri: 8, 5, 2, 4, 2. Mezar odasına bağlanan kapı yalnızca mezar odasından açılır, böylece kapak taşının ödülleri Demir Asa'yı bekler.
 
 **Öneri:** Mezar odasından doğuya dört odalık zincir, sonunda Tilki'nin odası; harita aşağı doğru 46. satırdan 62. satıra uzar. Zincirde 8 düşman, 5 tuzak, 4 ödül, 2 bulmaca, 2 yankı. Hedefin yarısı seçildi, çünkü burası isteğe bağlı bir sapak. Dipsiz çukur yalnızca yayayı alır, atlı üstünden geçer (`RiderBridge`).
 
@@ -161,7 +163,7 @@ Her bölgeden sonra: testler → `build_map.gd` → ekran turu → `olcek.js` �
 1. [x] **GN-00** İlerleme dosyasında `[~]` düzeltmesi; `olcek.js` yeni tuzak ve bulmacaları tanısın
 2. [x] **GN-01 Tamu** + Oba'daki kapının eşi (OBA-18)
 3. [x] **GN-02 Bayterek**
-4. **GN-03 Kurgan Yazısı yeraltı**
+4. [x] **GN-03 Kurgan Yazısı yeraltı**; ayrıca Kara Kuş'un ve Erlik'in kendi müzikleri
 5. **GN-04 Mezar Yolu**
 
 Bölge tamam sayılması için: hedef sayılara ulaşmış, iki yönde tuşlarla yürünmüş (`tests/pilot.gd`), eski kayıtla açılmış olmalı. Eksik kalan madde `[~]` ile ve eksik kısmıyla yazılır.

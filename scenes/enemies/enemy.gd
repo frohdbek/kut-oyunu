@@ -141,6 +141,11 @@ func can_sense_target(distance: float) -> bool:
 	return absf(offset.x) <= distance and absf(offset.y) <= stats.vertical_range
 
 
+## Fark etme uzaklığı, px. Kara tilki börkü (`stealth`) kısaltır.
+func notice_range() -> float:
+	return stats.detection_range * (1.0 - minf(target.talisman_total(&"stealth"), 0.8) if target != null else 1.0)
+
+
 func can_attack() -> bool:
 	return _cooldown_left <= 0.0 and is_facing_target() and is_in_attack_position(1.0)
 

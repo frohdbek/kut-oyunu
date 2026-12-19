@@ -9,8 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/erlik/erlik_han.tscn" id="4"]
 
 [ext_resource type="Script" path="res://scenes/bosses/erlik/han_chain.gd" id="5"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/albasti.wav" id="music"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/albasti_ofke.wav" id="rage"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/erlik.wav" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/erlik_ofke.wav" id="rage"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/erlik.png" id="intro_runes"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/arena_brazier.tscn" id="brazier"]

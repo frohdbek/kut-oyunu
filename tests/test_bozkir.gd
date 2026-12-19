@@ -341,7 +341,7 @@ func _hit() -> void:
 func _test_story() -> void:
 	await _open(KURGAN)
 	_check("Kurgan Yazısı inişli çıkışlı (düz y 20 payı %75'in altında)", _flat_share(_level.tiles, 20) < 0.75)
-	_check("Kurgan Yazısı'nda yaya her yükseltiyi aşıyor", _max_rise(_level.tiles, 6, 185) <= 3 and _max_rise(_level.tiles, 192, 375) <= 3)
+	_check("Kurgan Yazısı'nda yaya her yükseltiyi aşıyor", _max_rise(_level.tiles, 6, 185) <= 3 and [[192, 276], [281, 347], [351, 375]].all(func(part: Array) -> bool: return _max_rise(_level.tiles, part[0], part[1]) <= 3)) # Aralar çöken zemin: test_kurgan_zinciri
 	var offerings := _level.get_children().filter(func(n: Node) -> bool: return n.scene_file_path.ends_with("offering.tscn"))
 	_check("Kurgan Yazısı'nda adaklar var (taş, ok, saçı)", offerings.size() >= 3)
 	var stele: Node = _level.get_node("Inscription")

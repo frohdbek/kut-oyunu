@@ -8,7 +8,7 @@ const DPS = 2700 / 127; // Erlik'in canı / test_erlik_savas.gd sürücüsünün
 // Bölüm: ana yolun durakları (karo). Kapılar ve kuyular gerçek sırayla; isteğe bağlı sapaklar ayrı
 const L = {
 	oba: { ad: "Oba", dosya: "oba/yagmalanmis_oba", yol: [[22, 19], [159, 19], [171, 30], [60, 34], [20, 34], [37, 54], [88, 54], [117, 40]], sapak: [[[20, 25], [32, 25]], [[132, 40], [169, 40]], [[93, 13], [93, 19]]] },
-	kurgan: { ad: "Kurgan Yazısı", dosya: "yazi/kurgan_yazisi", bozkir: true, yol: [[9, 19], [374, 19]], sapak: [[[178, 29], [215, 29]]] },
+	kurgan: { ad: "Kurgan Yazısı", dosya: "yazi/kurgan_yazisi", bozkir: true, yol: [[9, 19], [374, 19]], sapak: [[[178, 29], [215, 29]], [[178, 29], [226, 42]], [[226, 42], [322, 42]], [[304, 42], [322, 54]], [[322, 42], [338, 30]], [[338, 30], [370, 30]]] },
 	orman: { ad: "Kara Orman", dosya: "orman/kara_orman", yol: [[9, 23], [112, 24], [118, 42], [156, 42], [156, 23], [238, 23]], sapak: [[[112, 36], [62, 36]]] },
 	magara: { ad: "Mağara", dosya: "magara/tepegoz_magarasi", yol: [[9, 23], [100, 29], [170, 41], [180, 53], [110, 53], [110, 71], [155, 71]], sapak: [[[110, 53], [50, 53]], [[33, 61], [17, 61]]] },
 	ak_yazi: { ad: "Ak Yazı", dosya: "yazi/ak_yazi", bozkir: true, yol: [[11, 19], [375, 19]], sapak: [[[184, 26], [206, 26]]] },
@@ -67,7 +67,7 @@ for (const [id, l] of Object.entries(L)) {
 	rows.push({ id, ad: l.ad, bozkir: !!l.bozkir, w: m.w, h: m.h, yol: legs.reduce((a, b) => a + b, 0), legs, side: side.reduce((a, b) => a + b, 0), sides: side,
 		normal: normal.length, tur: new Set(normal.map(name)).size, kume: groups.length, mini: mini.length, boss: BOSS[id] ? 1 : 0,
 		can: normal.reduce((s, n) => s + hp(n), 0), miniCan: mini.reduce((s, n) => s + hp(n), 0), bossCan: boss,
-		agac: count(/^(sacred_tree|ocak)$/), kisayol: count(/shortcut_gate|_gate$/) - count(/root_gate/) + nodes.filter((n) => n.ad === "KazInis").length, tuzak: count(/jaw_trap|spikes|rotten_plank|hair_bridge|sinking_stone|molten_lead|forge_hammer|black_water|swinging_log|stalactite|lightning_mark|wind_zone|cloud_step|moon_step|sun_zone/),
+		agac: count(/^(sacred_tree|ocak)$/), kisayol: count(/shortcut_gate|_gate$/) - count(/root_gate/) + nodes.filter((n) => n.ad === "KazInis").length, tuzak: count(/jaw_trap|spikes|rotten_plank|hair_bridge|sinking_stone|molten_lead|forge_hammer|black_water|swinging_log|stalactite|lightning_mark|wind_zone|cloud_step|moon_step|sun_zone|false_ground/),
 		bulmaca: count(/spirit_seal|cold_hearth|lever|breakable_wall|yayuci|pole_wheel/), odul: count(/pickup|relic|planted|fallen_|kuyak|asili_/), npc: count(/bezirgan|tarkan|yayuci|kam$/), soz: count(/lore_spot|spirit_echo|stele/) });
 }
 const sum = (f, of = rows) => of.reduce((s, r) => s + f(r), 0), f1 = (x) => x.toFixed(1), mm = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
