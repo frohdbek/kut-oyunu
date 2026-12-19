@@ -160,10 +160,37 @@ func _physics_process(delta: float) -> void:
 	visual.show_attack(hitbox)
 
 
+## Düşmanın bedeninden yürüyerek, koşarak ya da saldırarak geçilmez: yol gövdesinin kenarında biter.
+## Takla geçer (Kalkanlı Gölge kendi kuralıyla savurur); at ezip geçer. Üstünden zıplanır, iç içe kalan dışarı yürür.
+func _stop_at_enemies() -> void:
+	if is_zero_approx(velocity.x) or horse != null or swallowed_by != null or state_machine.current.name == &"Roll":
+		return
+	var step := velocity.x * get_physics_process_delta_time()
+	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
+		if not enemy.blocks_body():
+			continue
+		var size := enemy.body_size()
+		var rise := enemy.global_position.y - global_position.y
+		if rise > size.y * 0.5 or rise < -body_size().y:
+			continue
+		var gap := enemy.global_position.x - global_position.x
+		if gap * step <= 0.0:
+			continue
+		var room := maxf(absf(gap) - (size.x + body_size().x) * 0.5, 0.0)
+		if absf(step) > room:
+			step = signf(step) * room
+			velocity.x = step / get_physics_process_delta_time()
+
+
+func body_size() -> Vector2:
+	return ($CollisionShape2D.shape as RectangleShape2D).size
+
+
 ## Yel, alp'in kendi hızına eklenir; kalkanın ardına çömelen az sürüklenir, ruhsuz beden ve atlı sürüklenmez.
 func _move() -> void:
 	var push := wind
 	wind = 0.0
+	_stop_at_enemies()
 	if push == 0.0 or horse != null or swallowed_by != null or is_spirit_out() or is_dead():
 		move_and_slide()
 		return
@@ -263,7 +290,44 @@ func try_jump() -> bool:
 		return false
 	_buffers.erase(&"jump")
 	_coyote_left = 0.0
+	return stamina.try_spend(stats.jump_stamina_cost)
+
+
+## Aşağı + zıpla: ayağın altı bütünüyle tek yönlü platformsa içinden aşağı iner. Sağlam zeminde olağan zıplamadır.
+func try_drop() -> bool:
+	if not is_on_floor() or not is_held(&"move_down") or not _is_buffered(&"jump") or not _stands_on_platform():
+		return false
+	_buffers.erase(&"jump")
+	_coyote_left = 0.0
+	position.y += stats.drop_nudge
+	velocity.y = maxf(velocity.y, 0.0)
 	return true
+
+
+func _stands_on_platform() -> bool:
+	var body: CollisionShape2D = $CollisionShape2D
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = body.shape
+	query.transform = body.global_transform.translated(Vector2(0.0, stats.drop_nudge))
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+	var below := get_world_2d().direct_space_state.intersect_shape(query)
+	return not below.is_empty() and below.all(_is_one_way)
+
+
+func _is_one_way(hit: Dictionary) -> bool:
+	if hit.collider is TileMapLayer:
+		# Karoların çarpışması öbek öbek birleşir; ayağın değdiği karolara tek tek bakılır.
+		var tiles: TileMapLayer = hit.collider
+		var foot := tiles.to_local(global_position + Vector2(0.0, stats.drop_nudge))
+		var half := body_size().x * 0.5 - 0.5
+		for x in range(tiles.local_to_map(foot - Vector2(half, 0.0)).x, tiles.local_to_map(foot + Vector2(half, 0.0)).x + 1):
+			var data := tiles.get_cell_tile_data(Vector2i(x, tiles.local_to_map(foot).y))
+			if data != null and data.get_collision_polygons_count(0) > 0 and not data.is_collision_polygon_one_way(0, 0):
+				return false
+		return true
+	var owner_id: int = hit.collider.shape_find_owner(hit.shape)
+	return hit.collider.is_shape_owner_one_way_collision_enabled(owner_id)
 
 
 func try_roll() -> bool:

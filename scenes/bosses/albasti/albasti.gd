@@ -114,6 +114,10 @@ func enter_form() -> void:
 	GameFeel.burst(arena, hurtbox.global_position, Color(0.55, 0.8, 1.0))
 
 
+func blocks_body() -> bool:
+	return super() and not is_ghost and not is_intangible
+
+
 func floor_y() -> float:
 	return _spawn_position.y
 

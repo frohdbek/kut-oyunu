@@ -51,7 +51,7 @@ func _test_pickup() -> void:
 	root.add_child(_level)
 	await _frames(10)
 	_player = _level.player
-	call_group(&"enemies", &"set_physics_process", false)
+	set_group(&"enemies", &"process_mode", Node.PROCESS_MODE_DISABLED)
 	var axe: Node2D = _level.get_node("PlantedAxe")
 	_player.respawn(axe.position + Vector2(-60.0, 0.0))
 	_key(KEY_D, true)

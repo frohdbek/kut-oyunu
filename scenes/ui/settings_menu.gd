@@ -11,6 +11,7 @@ enum Page { SOUND, DISPLAY, CONTROLS }
 const CONTROLS := [
 	["Hareket", "A / D", "Sol çubuk"],
 	["Zıpla", "Space", "A"],
+	["Basamaktan in", "S + Space", "Aşağı + A"],
 	["Takla / koş", "Shift (kısa / basılı)", "B (kısa / basılı)"],
 	["Hafif / ağır saldırı", "J / K", "X / Y"],
 	["Blok / parry", "L", "LB"],

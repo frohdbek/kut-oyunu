@@ -96,6 +96,7 @@ func _test_water_places(place: String) -> void:
 
 
 func _test_walkers() -> void:
+	set_group(&"enemies", &"process_mode", Node.PROCESS_MODE_DISABLED) # Kurt yolu kesmesin
 	_player.respawn(Vector2(2180, 320))
 	await _frames(20)
 	var air: Node2D = _level.get_node("Air")

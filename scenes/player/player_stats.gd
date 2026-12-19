@@ -15,6 +15,8 @@ extends Resource
 
 @export_group("Zıplama")
 @export var jump_height := 56.0 ## px
+@export var jump_stamina_cost := 10.0 ## Zıplamanın bedeli; atın zıplaması bedelsizdir
+@export var drop_nudge := 3.0 ## Tek yönlü platformdan inerken ayağın platformun içine kayması, px
 @export var time_to_apex := 0.38 ## sn
 @export var time_to_fall := 0.32 ## Tepeden yere iniş süresi, sn
 @export var max_fall_speed := 380.0

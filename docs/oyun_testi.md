@@ -1,0 +1,84 @@
+# Oyun testi notları (OT)
+
+Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapılmadı · `[~]` yarım, eksiği yazılı · `[x]` bitti
+
+
+## 1. HAREKET VE DÖVÜŞ
+
+- [x] **OT-01** Zıplamak stamina harcamıyor. Harcasın.
+- [x] **OT-02** Üstünden geçilebilen platformdayken aşağı inilemiyor. Aşağı (S / sol çubuk aşağı) + zıpla ile platformdan aşağı insin.
+- [x] **OT-03** Mızraklı düşmana dash atılamıyor, bu iyi. Ama yürüyerek içinden geçilebiliyor. Yürürken de geçilemesin.
+- [x] **OT-04** Tepegöz'ün Mağarası'nda düşmanların içinden yürüyerek geçilebiliyor. Geçilemesin. Bunu bütün düşmanlar için genel bir kural yap (dash ile geçmenin kuralı ayrı kalsın).
+
+## 2. ARAYÜZ
+
+- [ ] **OT-05** Kullanılabilir eşyalar için ayrı bir arayüz: Eşyalar bu arayüze eklenip çıkarılabilsin, 1-2-3-4 tuşlarıyla kullanılsın (4 hızlı kullanım yuvası). Gamepad karşılığını da belirle. _(İlgili: CL-02, CL-10 (Heybe taşması))_
+- [ ] **OT-06** Can, Tin ve stamina göstergesini (HUD) görsel olarak geliştir.
+
+## 3. AT VE BOZKIR
+
+- [ ] **OT-07** Atın animasyonları çok kötü. Baştan yap.
+- [ ] **OT-08** [SOR] At yalnızca Oba'da kullanılacak şekilde tasarlansın. (Ancak OT-11 ve OT-12 atın bozkırlarda da olduğunu varsayıyor. Hangisinin geçerli olduğunu bana sor.) _(Karar: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; savaş bölgelerinde yok (bugünkü hâl))_
+- [ ] **OT-09** Yağmalanmış Oba'da at, mağara girişindeki kuyudan aşağı düşmüyor, üstünden geçiyor. Düzelt.
+- [ ] **OT-10** İlk bozkırdaki Kara Kurt kesilemesin, sadece dolaşsın (atmosfer için). Bozkırda arka planda dolaşan atlar dışında başka at olmasın. _(Siyah Tilki olduğu gibi kalır (karar); ilk bozkırda Kara Kurt yok)_
+- [ ] **OT-11** Bozkırda attan inince at kaçıyor. Olduğu yerde dursun.
+- [ ] **OT-12** Yeni bir bozkıra girildiğinde at girişte kendiliğinden belirmesin, oyuncu çağırsın.
+- [ ] **OT-13** Oba'nın atmosferini Kingdom Two Crowns tarzına yaklaştır (deneme). Önce birkaç ekran görüntüsüyle öneri göster.
+
+## 4. OBA VE ALBASTI
+
+- [ ] **OT-14** Albastı'nın 3. formu: Ruhla sersemletildikten sonra ruh formuna geri dönmüyor, sürekli vurulabilir kalıyor. Düzelt.
+- [ ] **OT-15** Albastı hiçbir düşman öldürülmeden yenilebiliyor. Dengele.
+- [ ] **OT-16** Albastı'nın mezar odasındaki yerine bir mini boss koy.
+- [ ] **OT-17** Albastı'nın arenası, Albastı'dan sonraki mekânın (Mezar Yolu) derinine taşınsın. Kara Orman'a ilerlemek için Albastı'nın düşürdüğü eşyanın ruha eklenmesi gereksin (Oba'daki taş gibi). Bu madde Mezar Yolu planına bağlı (docs/genisletme.md). _(Bağlı: genisletme.md §3d (GN-04))_
+
+## 5. BOSSLAR: GENEL
+
+- [ ] **OT-18** Boss ara sahneleri (girişte ve form değişiminde) atlanamasın.
+
+## 6. KARA ORMAN VE YELBEGEN
+
+- [ ] **OT-19** Yelbegen'in girişindeki mini boss, ağaç adamın büyük hali olsun. Ama görünüşü ve yetenekleri ağaç adamdan açıkça farklı olsun.
+- [ ] **OT-20** Yelbegen'in 2. formundaki yetenekleri yeniden tasarla.
+- [ ] **OT-21** Yelbegen'in 2. formundaki ağır saldırı: Oyuncu kalkanla bloklasa da bloklamasa da canı azalsın ve geri savrulsun. Sadece tam zamanında yapılan dash ile kaçılabilsin.
+
+## 7. TEPEGÖZ
+
+- [ ] **OT-22** Tepegöz'ün mağarasının atmosferi Kurgan Yazısı'yla aynı. Mağaraya kendine ait bir atmosfer ver.
+- [ ] **OT-23** Tepegöz'ü baştan tasarla: - Yenmesi çok kolay. - Oyuncu bacaklarının arasına girince vuramıyor. - Görünüşü zayıf, korkutucu değil. - Kızgın şişi gözüne saplama mekaniğini oyuncu kendiliğinden öğrenemiyor. Fikir iyi ama grafikler ve mekanik kötü. - Kınsız kılıç mekaniği için de aynısı geçerli.
+- [ ] **OT-24** [SOR] Menzilli bir silah olarak yay ekle: Bayterek'in Dalları'nın girişinde, hikâyesi olan bir yay. Oklar tüccardan alınsın. (Oyunda zaten bir yay ya da ok sistemi var mı kontrol et. Yay Tepegöz savaşı için gerekiyorsa, Bayterek Tepegöz'den sonra geldiği için yerini bana sor.) _(Karar: yay Ak Yazı'da kalır; hikâyesi ve tüccardan ok eklenir)_
+
+## 8. BAYTEREK'İN DALLARI VE KARA KUŞ
+
+- [ ] **OT-25** Işık süzmesi ve pencereler güzel ama gerçekçi değil. Işık, kütüğün arkasındayken de süzülüyor. Işığı pencerelerle eşleştir. _(İlgili: CL-07)_
+- [ ] **OT-26** Kara Polat'ın olduğu yerde ruh da rüzgâra kapılıyor. Kapılmasın.
+- [ ] **OT-27** Kırmızı hayaletler: - Ruhu emsin, Tin azaltsın ve hasar versin. - Tek vuruşta ölmesin. İlk vuruştan sonra üstüne ruh bariyeri alsın, oyuncu bariyer kalkana kadar beklesin. İkinci vuruşta ölsün.
+- [ ] **OT-28** Bayterek'in üstündeki yakma mekaniği her yerde çalışmıyor. Hatayı bul ve düzelt.
+- [ ] **OT-29** Kara Kuş çok zayıf, ilk vuruşta ölüyor: - 3 form ekle. Formları sen tasarla, beni şaşırt. - Görünüşünü görkemli bir hale getir. - Arenası çok küçük, büyüt. _(İlgili: CL-21, CL-22 (CL-20 GN-03'te bitti))_
+
+## 9. YER UCU VE TAMU
+
+- [ ] **OT-30** Yer Ucu'nun sonundaki eşyanın adı yok (CL-04 ile aynı). _(= CL-04)_
+- [ ] **OT-31** Tamu ve Bayterek'teki gri hayaletler, Albastı'nın hayaletleriyle aynı görünüyor. Kendi görünüşlerini ver. _(= CL-57 (Üzüt))_
+- [ ] **OT-32** Tamu'daki timsah: - Görünüşünü düzgün ve korkutucu yap. - Hata: Oyuncuyu son canına kadar yediğinde oyuncu ölümsüz oluyor ve hiçbir düşman artık vurmuyor. Düzelt.
+- [ ] **OT-33** Erlik Han yenilince "alacağını aldı" deyip oyun bitiyor. Şimdilik dokunma, sonlar sonraki aşamada yapılacak. Sadece kayıt altına al. _(= genisletme.md "üç son"; yalnızca kayıt)_
+
+## 10. GENEL SİSTEMLER
+
+- [ ] **OT-34** Her bölgenin kendine ait bir kutsal ağacı (dinlenme yeri) olsun, Tamu'daki Ocak gibi. _(İlgili: CL-17)_
+- [ ] **OT-35** Stamina veren bir eşya ekle. Sadece tüccar satsın. _(Kurut stamina doluşunu hızlandırıyor ama düşmandan düşüyor; yeni eşya ayrı olacak)_
+- [ ] **OT-36** [SOR] Geyik boynuzu bir büyüden bahsediyor ama oyunda büyü kullanılamıyor. Büyü sistemi oyunda var mı, yoksa erişilemiyor mu kontrol et ve bana raporla. Fikir iyi, sonradan açılan bir yetenek olarak kalsın, ama şimdilik ekleme. _(Rapor: sistem var ve çalışıyor (altı büyü, C / V, Heybe Kam sekmesi); oyuncu dört büyü öğrenmiş ama kullanıldığını fark etmemiş. Karar: dokunma)_
+
+## SONRAYA KALANLAR (yapma, sadece listeye ekle)
+
+- Oyun şu an eşyaları ve yetenekleri denemeye yetecek kadar büyük değil
+  (genişletme planı: docs/genisletme.md).
+- Hikâye yarım, ara sahneler yok.
+- Erlik Han'dan sonraki sonlar.
+
+## Kararlar
+
+- **OT-01:** Zıplama 10 stamina harcar; stamina bitince zıplanmaz.
+- **OT-04:** Boss'lar da yol keser. Ruhani ve uçan yaratıklar (üzüt, klon, Kara Kız, hollotuk, kuşlar) kesmez. Saldırı atılışı da düşmanın önünde durur.
+
+## Ertelenenler

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1")
+blocks_body = false
 display_name = "Kuzgun"
 max_health = 40.0
 kut_reward = 60

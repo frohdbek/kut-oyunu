@@ -84,6 +84,17 @@ func is_dead() -> bool:
 	return health.is_empty()
 
 
+## Alp'in yolunu keser mi? Yerde yatan ve kılık değiştirip bekleyen (Rise) kesmez.
+func blocks_body() -> bool:
+	var state := state_machine.current.name
+	return stats.blocks_body and can_process() and not is_dead() and state != &"Fallen" \
+			and not (state == &"Idle" and state_machine.has_node(^"Rise"))
+
+
+func body_size() -> Vector2:
+	return ($CollisionShape2D.shape as RectangleShape2D).size
+
+
 func die() -> void:
 	if state_machine.current.name == &"Dead":
 		return

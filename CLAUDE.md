@@ -60,7 +60,9 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 ## 4. Mekanikler
 
 ### Hareket
-- Yürüme, koşma, zıplama
+- Yürüme, koşma, zıplama. Zıplamak stamina harcar (`jump_stamina_cost`), stamina bitince zıplanmaz; atın zıplaması bedelsizdir
+- **Platformdan inme:** Aşağı + zıpla (`Player.try_drop`); ayağın altı bütünüyle tek yönlü platformsa içinden iner, sağlam zeminde olağan zıplamadır
+- **Düşmanın bedeni yol keser** (`Player._stop_at_enemies`, `Enemy.blocks_body`): yürüyerek, koşarak ya da saldırarak içinden geçilmez, üstünden zıplanır, takla geçer. Ruhani ve uçan yaratıklarda `EnemyStats.blocks_body` kapalıdır. Boss da keser; hayalet Albastı kesmez
 - **Takla / kaçınma (dodge roll):** Kısa süreli dokunulmazlık (i-frame, ~0.25 sn)
 - Merdiven / sarmaşık tırmanma
 - **Düşme hasarı** (`Player._track_fall`, `PlayerStats` "Düşme" grubu): 14 karoya kadar yaralamaz, 30 karoda öldürür; atta düşüşün %60'ı sayılır ve yaralayan iniş attan düşürür. `Level.fall_scale` bölümün payıdır (Bayterek 0.5). Haritayı değiştirince `tools/environment/fall_audit.gd` ile yüksek inişlere bak; `tests/test_dusme.gd` denetler
@@ -455,6 +457,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 |---|---|---|
 | Hareket | A / D | Sol çubuk |
 | Zıpla | Space | A |
+| Platformdan in | S + Space | Aşağı + A |
 | Takla | Shift (kısa basış) | B (kısa basış) |
 | Koşma | Shift (basılı tut) | B (basılı tut) |
 | Hafif saldırı (havada, koşarken, takladan çıkarken, kutsuz düşmana bitirici) | J | X |

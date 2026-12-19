@@ -6,6 +6,7 @@ extends Resource
 @export var kut_reward := 40
 @export var poise := 35.0 ## Bu kadar duruş hasarı birikince sersemler
 @export var poise_reset_time := 2.5 ## Vurulmadan geçen bu süre sonunda duruş yenilenir, sn
+@export var blocks_body := true ## Bedeni yol keser: alp yürüyerek içinden geçemez. Ruhani ve uçan yaratıklarda kapalı
 @export var guards_front := false ## Önden gelen vuruşları kalkanla karşılar
 
 @export var blood_color := Color(0.72, 0.1, 0.12) ## Vurulunca sıçrayan
