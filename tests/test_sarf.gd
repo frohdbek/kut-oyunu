@@ -6,6 +6,7 @@ extends SceneTree
 const OBA := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 const KECE := "res://data/items/kece_kulu.tres"
 const MERHEM := "res://data/items/merhem.tres"
+const TALKAN := "res://data/items/balli_talkan.tres"
 const KURUT := "res://data/items/kurut.tres"
 const KAK := "res://data/items/kak_et.tres"
 const ARDIC := "res://data/items/ardic.tres"
@@ -20,6 +21,20 @@ var _heybe: CanvasLayer
 
 func _initialize() -> void:
 	_run()
+
+
+## Eşyayı veren sahne ve düşman dosyaları.
+func _sources_of(file: String) -> Array:
+	var found := []
+	var folders := ["res://scenes", "res://data/enemies"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for sub in DirAccess.get_directories_at(folder):
+			folders.append(folder.path_join(sub))
+		for entry in DirAccess.get_files_at(folder):
+			if entry.get_extension() in ["tscn", "tres"] and FileAccess.get_file_as_string(folder.path_join(entry)).contains("items/" + file):
+				found.append(folder.path_join(entry))
+	return found
 
 
 func _run() -> void:
@@ -129,6 +144,12 @@ func _test_effects() -> void:
 	load(KAK).use(_player)
 	_check("kurut stamina dolumunu hızlandırıyor", _player.stamina.boost > 1.0)
 	_check("kak et hasarı artırıyor", _player.hitbox.boost > 1.0)
+	# Ballı talkan
+	_player.stamina.drain(90.0)
+	load(TALKAN).grant(_player)
+	load(TALKAN).use(_player)
+	_check("ballı talkan staminayı o an dolduruyor", is_equal_approx(_player.stamina.current, _player.stamina.max_stamina))
+	_check("ballı talkan yalnızca bezirganda", _sources_of("balli_talkan.tres") == ["res://scenes/npcs/bezirgan/bezirgan.tscn"])
 	# Ardıç
 	_player.tin.drain(80.0)
 	before = _player.tin.current

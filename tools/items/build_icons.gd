@@ -42,6 +42,7 @@ var _icons := {
 	kam_cingiragi = _kam_cingiragi,
 	kara_tilki_borku = _kara_tilki_borku,
 	kurut = _kurut,
+	balli_talkan = _balli_talkan,
 	ok = _ok,
 	kak_et = _kak_et,
 	ardic = _ardic,
@@ -306,6 +307,14 @@ func _kurut(canvas: Canvas) -> void:
 	canvas.cloth(PackedVector2Array([Vector2(-10, 4), Vector2(10, 4), Vector2(8, 9), Vector2(-8, 9)]), Palette.RAG, 1)
 	for at: Vector2 in [Vector2(-5, 2), Vector2(1, 3), Vector2(6, 1), Vector2(-2, -3), Vector2(4, -4)]:
 		canvas.ellipse(at, Vector2(3.2, 2.8), Palette.BONE)
+
+
+## Ballı talkan: tahta çanakta kavrulmuş un topakları, üstünden akan bal.
+func _balli_talkan(canvas: Canvas) -> void:
+	for at: Vector2 in [Vector2(-5, 0), Vector2(5, 0), Vector2(0, -1), Vector2(-2, -5), Vector2(3, -5)]:
+		canvas.ellipse(at, Vector2(3.8, 3.2), Palette.LEATHER)
+	canvas.merged([[Vector2(-4, -7), Vector2(4, -7), 1.8, 1.8], [Vector2(-3, -6), Vector2(-4, 0), 1.2, 0.9], [Vector2(3, -6), Vector2(4, 1), 1.2, 1.0]], Palette.GOLD, Palette.GOLD[0])
+	canvas.cloth(PackedVector2Array([Vector2(-10, 2), Vector2(10, 2), Vector2(6, 9), Vector2(-6, 9)]), Palette.RAG, 1)
 
 
 ## Kak et: ipe dizilmiş kurutulmuş et şeritleri.

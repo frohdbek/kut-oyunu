@@ -65,8 +65,8 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 ## 10. GENEL SİSTEMLER
 
-- [ ] **OT-34** Her bölgenin kendine ait bir kutsal ağacı (dinlenme yeri) olsun, Tamu'daki Ocak gibi. _(İlgili: CL-17)_
-- [ ] **OT-35** Stamina veren bir eşya ekle. Sadece tüccar satsın. _(Kurut stamina doluşunu hızlandırıyor ama düşmandan düşüyor; yeni eşya ayrı olacak)_
+- [x] **OT-34** Her bölgenin kendine ait bir kutsal ağacı (dinlenme yeri) olsun, Tamu'daki Ocak gibi. _(İlgili: CL-17)_
+- [x] **OT-35** Stamina veren bir eşya ekle. Sadece tüccar satsın. _(Kurut stamina doluşunu hızlandırıyor ama düşmandan düşüyor; yeni eşya ayrı olacak)_
 - [x] **OT-36** [SOR] Geyik boynuzu bir büyüden bahsediyor ama oyunda büyü kullanılamıyor. Büyü sistemi oyunda var mı, yoksa erişilemiyor mu kontrol et ve bana raporla. Fikir iyi, sonradan açılan bir yetenek olarak kalsın, ama şimdilik ekleme. _(Rapor: sistem var ve çalışıyor (altı büyü, C / V, Heybe Kam sekmesi); oyuncu dört büyü öğrenmiş ama kullanıldığını fark etmemiş. Karar: dokunma)_
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
@@ -111,5 +111,9 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-31:** Üzüt'ün kendi çizimi var: mezar keçesine sarılı kurukafa, göğsünde soluk yeşil kor. Bedendeyken yine belli belirsizdir.
 - **OT-32:** Yutpa kitaptaki tasvire göre yeniden çizildi: kestane derili, uzun boyunlu, dört kısa ayaklı, çatal kuyruklu. Ölümsüzlük hatası [OT-7] ile giderilmişti, şimdi testi de var.
 - **OT-33:** Dokunulmadı; Erlik'ten sonrası üç sonla birlikte yapılacak.
+
+- **OT-34:** Oba dilek ağacını korudu. Mezar Yolu: ardıçlı mezar; Kurgan Yazısı: oba yığını; Kara Orman: yuvalı kara çam; dağ eteği ve mağara: kutlu pınar; Ak Yazı: dokuz köklü ak kayın; Bayterek: altın yapraklı bay kayın; Yer Ucu: demir kavak; Tamu: Erlik'in ocağı. Aynı bölgedeki iki dinlenme yeri aynı görünür. Kimlikler değişmedi, eski kayıtlar çalışır. CL-17 bu çalışmadan önce giderilmişti (Asena beşinci katta konuşuyor); şimdi testi de var.
+- **OT-35:** Ballı talkan: staminayı o an bütünüyle doldurur (kurut yalnızca dolumu hızlandırır). 70 Kut, yalnızca bezirganda; düşmandan düşmez, yerde bulunmaz.
+- **OT-36:** Dokunulmadı.
 
 ## Ertelenenler

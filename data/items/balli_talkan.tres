@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/balli_talkan.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = "balli_talkan"
+display_name = "Ballı Talkan"
+description = "Yağda kavrulmuş un, balla yoğrulmuş. Kervancı bunu kuşağında taşır, atından inmeden yer.\n\nYiyenin gücü o an yerine gelir. Kervan bir daha geçmeyeceği için bezirgandan başkasında yoktur."
+icon = ExtResource("icon")
+max_carry = 5
+stamina = 100.0
+use_sound = &"drink"

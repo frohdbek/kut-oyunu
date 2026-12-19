@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/sacred_tree.tscn" id="base"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/ak_kayin_frames.tres" id="frames"]
+[ext_resource type="Shader" path="res://scenes/objects/world/wind_prop.gdshader" id="wind"]
+[ext_resource type="Shader" path="res://scenes/objects/world/sparks.gdshader" id="sparks"]
+
+[sub_resource type="ShaderMaterial" id="wind"]
+shader = ExtResource("wind")
+shader_parameter/frame = Vector2(152, 140)
+shader_parameter/foot = Vector2(76, 137)
+shader_parameter/stiff = 7.0
+shader_parameter/spread = 30.0
+shader_parameter/low = 50.0
+shader_parameter/high = 90.0
+shader_parameter/bend = Vector2(2.6, 1.8)
+shader_parameter/ripple = 0.05
+
+[sub_resource type="ShaderMaterial" id="motes"]
+shader = ExtResource("sparks")
+shader_parameter/width = 116.0
+shader_parameter/rise = -74.0
+shader_parameter/lifetime = 7.0
+shader_parameter/hot = Color(1, 1, 0.85, 1)
+shader_parameter/cold = Color(0.7, 0.85, 0.6, 1)
+shader_parameter/halo = 0.7
+
+[node name="AkKayin" instance=ExtResource("base")]
+
+[node name="Glow" parent="Light" index="0"]
+modulate = Color(0.98, 0.95, 0.78, 0.3)
+position = Vector2(0, -66)
+
+[node name="Motes" parent="Light" index="1"]
+material = SubResource("motes")
+
+[node name="Sprite" parent="Visual" index="0"]
+material = SubResource("wind")
+sprite_frames = ExtResource("frames")

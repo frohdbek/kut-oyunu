@@ -51,6 +51,7 @@ func _run() -> void:
 		_level.queue_free()
 		await _frames(3)
 	await _test_passages()
+	_test_rest_places()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
@@ -197,6 +198,21 @@ func _test_passages() -> void:
 		_level.queue_free()
 		await _frames(2)
 	_check("her geçidin karşılığı var %s" % [pairs], pairs.values().all(func(count: int) -> bool: return count == 2))
+
+
+## Her bölgenin dinlenme yeri kendine aittir (OT-34) ve Asena her birinde konuşur.
+func _test_rest_places() -> void:
+	var owners := {}
+	for path: String in ALL_LEVELS:
+		var level: Node = load(path).instantiate()
+		var looks := {}
+		for tree in level.find_children("*", "SacredTree", true, false):
+			looks[tree.get_node("Visual/Sprite").sprite_frames.resource_path] = true
+			_check("%s: Asena konuşuyor" % tree.tree_id, not tree.guide_lines.is_empty())
+		_check("%s: tek ve kendine ait dinlenme yeri" % path.get_file(), looks.size() == 1 and not owners.has(looks.keys()[0]))
+		for look in looks:
+			owners[look] = path
+		level.free()
 
 
 func _has_roof(cell: Vector2i) -> bool:

@@ -10,6 +10,7 @@ extends GoodsData
 @export var heal_over := 0.0 ## heal_time boyunca yavaş yavaş dolan can
 @export var heal_time := 0.0
 @export var tin := 0.0 ## Anında dolan Tin
+@export var stamina := 0.0 ## Anında dolan stamina
 @export var stamina_boost := 1.0 ## Stamina dolma çarpanı, boost_time boyunca
 @export var power_boost := 1.0 ## Hasar çarpanı, boost_time boyunca
 @export var boost_time := 0.0
@@ -61,6 +62,8 @@ func use(player: Player) -> bool:
 		player.health.heal(heal)
 	if tin > 0.0:
 		player.tin.gain(tin)
+	if stamina > 0.0:
+		player.stamina.gain(stamina)
 	player.boons.apply(self)
 	AudioManager.play(use_sound)
 	return true

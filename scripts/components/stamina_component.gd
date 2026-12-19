@@ -48,5 +48,12 @@ func drain(amount: float) -> void:
 	changed.emit(current, max_stamina)
 
 
+## Anında dolar ve dolma gecikmesini siler (sarf eşyası).
+func gain(amount: float) -> void:
+	current = minf(current + amount, max_stamina)
+	_delay_left = 0.0
+	changed.emit(current, max_stamina)
+
+
 func is_empty() -> bool:
 	return current <= 0.0

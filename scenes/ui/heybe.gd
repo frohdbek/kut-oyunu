@@ -393,6 +393,8 @@ func _consumable_stats(item: ConsumableData) -> String:
 		parts.append("Can +%d, %d sn" % [roundi(item.heal_over), roundi(item.heal_time)])
 	if item.tin > 0.0:
 		parts.append("Tin +%d" % roundi(item.tin))
+	if item.stamina > 0.0:
+		parts.append("Stamina +%d" % roundi(item.stamina))
 	if item.stamina_boost > 1.0:
 		parts.append("Stamina dolumu +%d%%, %d sn" % [roundi((item.stamina_boost - 1.0) * 100.0), roundi(item.boost_time)])
 	if item.power_boost > 1.0:
