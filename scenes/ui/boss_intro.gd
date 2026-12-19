@@ -1,13 +1,12 @@
 class_name BossIntro
 extends CanvasLayer
 ## Boss savaşının girişi: kara şeritler iner, kamera boss'a kayar, adı Göktürk harfleriyle ve Türkçe belirir.
-## Tek tuş (onay, saldırı, zıplama, duraklat) geçer. İlk görüşten sonra yalnızca kısa bir ad bandıdır:
+## Oyuncu geçemez (OT-18). İlk görüşten sonra yalnızca kısa bir ad bandıdır:
 ## oyunu durdurmaz. Düşük efektte kayma yoktur.
 
 signal finished
 
 const BAR_HEIGHT := 34.0
-const SKIP_ACTIONS: Array[StringName] = [&"ui_accept", &"light_attack", &"jump", &"pause"]
 
 var focus := Vector2(0, -40) ## Kameranın baktığı yer, boss'un ayağına göre
 
@@ -58,6 +57,7 @@ func is_blocking() -> bool:
 	return _full and not _done
 
 
+## Savaş bozulunca (alp öldü, bölüm yeniden kuruldu) arena çağırır.
 func skip() -> void:
 	_finish()
 
@@ -66,11 +66,6 @@ func _process(delta: float) -> void:
 	if _done:
 		return
 	_left -= delta
-	if _full:
-		for action: StringName in SKIP_ACTIONS:
-			if Input.is_action_just_pressed(action):
-				_finish()
-				return
 	if _left <= 0.0:
 		_finish()
 

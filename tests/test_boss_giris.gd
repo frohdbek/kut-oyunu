@@ -1,9 +1,9 @@
 extends SceneTree
 ## Boss girişi testi (OD-13): ilk girişte kara şeritler, Göktürk ve Türkçe ad; alp kilitli, boss bekler.
-## Tek tuş geçer. Görülen giriş kayda geçer; ikinci denemede yalnızca kısa ad bandı çıkar, savaş hemen başlar.
+## Tuşla geçilmez, süresi dolunca savaş başlar (OT-18). Görülen giriş kayda geçer; ikinci denemede yalnızca kısa ad bandı çıkar, savaş hemen başlar.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_boss_giris.gd
 
-const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const LEVEL := "res://scenes/levels/oba/mezar_yolu.tscn"
 
 var _failures := 0
 var _level: Node2D
@@ -36,9 +36,13 @@ func _run() -> void:
 		_check("Göktürk harfli ad ve Türkçe ad", intro.runes.texture != null and intro.title.text == "ALBASTI")
 	_check("giriş sürerken alp kilitli, boss bekliyor", _player.input_locked and boss.state_machine.current.name == &"Idle")
 	_check("giriş görüldü diye kayda geçiyor", game.has_flag(_arena.intro_flag()))
-	await _tap(KEY_ENTER)
+	for code: Key in [KEY_ENTER, KEY_J, KEY_SPACE]:
+		await _tap(code)
 	await _frames(5)
-	_check("tek tuşla geçiliyor", not _player.input_locked and boss.state_machine.current.name != &"Idle"
+	_check("tuşlar sahneyi geçmiyor", _player.input_locked and boss.state_machine.current.name == &"Idle" and is_instance_valid(_arena.intro))
+	await _until(func() -> bool: return not _player.input_locked, 400)
+	await _frames(5)
+	_check("süresi dolunca savaş başlıyor", not _player.input_locked and boss.state_machine.current.name != &"Idle"
 			and _level.hud.boss_panel.visible)
 	# Ölüp yeniden girince kısa bant
 	_player.die()
