@@ -688,7 +688,7 @@ func mount_horse(new_horse: Horse, arriving := false) -> void:
 	AudioManager.play_at(&"equip", global_position)
 
 
-## Attan iner; at kazığına döner.
+## Attan iner; at olduğu yerde kalır.
 func dismount() -> void:
 	var old := horse
 	horse = null
@@ -696,10 +696,12 @@ func dismount() -> void:
 		old.dismount()
 
 
-## Atlıyken vurulan alp yere düşer, uzun sendeler; at kaçıp kazığına döner.
+## Atlıyken vurulan alp yere düşer, uzun sendeler; at şahlanır ama yanında kalır.
 func _fall_from_horse(hit: HitInfo) -> Hurtbox.Result:
-	AudioManager.play_at(&"horse_neigh", global_position) # Ürken at kişneyip kaçar
+	AudioManager.play_at(&"horse_neigh", global_position)
+	var old := horse
 	dismount()
+	old.startle()
 	health.take_damage(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
 	visual.take_hit(hit)
 	AudioManager.play_at(&"hurt", global_position)

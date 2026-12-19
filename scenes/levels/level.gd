@@ -9,7 +9,6 @@ const KUT_LIGHT := preload("res://scenes/player/kut_light.tscn")
 const ITEM_DROP := preload("res://scenes/objects/item_drop.tscn")
 const MAP_SCREEN := preload("res://scenes/ui/map_screen.tscn")
 const AWAKE_REACH := 480.0 ## Bu kadar yakında uyanık düşman varsa kazıktan yola çıkılmaz, px
-const POST_REACH := 600.0 ## Atlı gelen alp'in atı bu kadar yakındaki kazığa bağlanır
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
@@ -188,25 +187,13 @@ func _arrive() -> void:
 	GameManager.travel_mounted = false
 
 
-## Bozkır çıkışına atlı giren alp öbür bölgede de atlı başlar; at o bölgenin kazığından gelir.
+## Bozkır çıkışına atlı giren alp öbür bölgede de atlı başlar.
 func _mount_on_arrival() -> void:
 	for horse: Horse in get_tree().get_nodes_in_group(&"horses"):
 		if horse.is_free() and horse.zone != null and horse.zone.contains(player.global_position):
 			horse.global_position = player.global_position
-			var post := _nearest_post(player.global_position)
-			if post != null:
-				horse.home = post.global_position + Vector2(-32, 0)
 			player.mount_horse(horse, true)
 			return
-
-
-## At, varılan yere en yakın kazığa bağlanır; inince oraya döner.
-func _nearest_post(at: Vector2) -> HitchingPost:
-	var nearest: HitchingPost = null
-	for post: HitchingPost in get_tree().get_nodes_in_group(&"hitching_posts"):
-		if post.global_position.distance_to(at) < POST_REACH and (nearest == null or post.global_position.distance_to(at) < nearest.global_position.distance_to(at)):
-			nearest = post
-	return nearest
 
 
 ## Kazıktan yol menüsü: yakında uyanık düşman varsa açılmaz.

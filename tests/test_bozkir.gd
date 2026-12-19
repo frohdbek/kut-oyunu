@@ -154,7 +154,6 @@ func _test_posts() -> void:
 	var horse: Node2D = _level.get_node("BozAt")
 	_check("kazığa atlı varılıyor", _player.horse == horse and _player.global_position.distance_to(west.global_position + west.arrival_offset) < 4.0)
 	_check("can ve kımız yolculukta değişmiyor", is_equal_approx(_player.health.current, 80.0) and _player.flask.charges == 2)
-	_check("at varılan kazığa bağlanıyor", horse.home.distance_to(west.global_position) < 40.0)
 	_save.save_game()
 	await _close()
 	_game.flags.clear()
@@ -199,31 +198,11 @@ func _test_landmark() -> void:
 	await _close()
 
 
-## Yaya yaklaşanı yılkı kaçar; dörtnalda geçenle yanında koşar.
+## OT-10: ön planda Boz At'tan başka at yok; uzakta sırtın üstünden dörtnala geçen sürü var.
 func _test_herd() -> void:
 	await _open(KURGAN)
-	var herd: Node2D = _level.get_node("Herd1")
-	_check("yılkı otluyor", not herd.is_running())
-	_player.respawn(herd.global_position)
-	await _frames(20)
-	_check("yaya yaklaşınca yılkı kaçıyor", herd.is_running() and herd.animals.any(func(a: Dictionary) -> bool: return a.mode == herd.Mode.FLEE))
-	await _close()
-	await _open(KURGAN)
-	herd = _level.get_node("Herd2")
-	var horse: Node2D = _level.get_node("BozAt")
-	_player.respawn(herd.global_position + Vector2(-500, 0))
-	horse.global_position = _player.global_position
-	await _frames(5)
-	_player.mount_horse(horse)
-	Input.action_press(&"move_right")
-	await _until(func() -> bool: return herd.animals.any(func(a: Dictionary) -> bool: return a.mode == herd.Mode.RUN_WITH and a.speed > 60.0), 600)
-	Input.action_release(&"move_right")
-	_check("dörtnalda geçenle yılkı yanında koşuyor", herd.animals.any(func(a: Dictionary) -> bool: return a.mode == herd.Mode.RUN_WITH and a.speed > 60.0))
-	await _close()
-	# OD-20: çevrede az yılkı, uzakta sırtın üstünden dörtnala geçen sürü
-	await _open(KURGAN)
-	var near_herd: int = _level.get_node("Herd1").count + _level.get_node("Herd2").count
-	_check("Kurgan Yazısı'nda yılkı azaldı (%d)" % near_herd, near_herd <= 8)
+	_check("ön planda başka at yok", get_nodes_in_group(&"horses").size() == 1 and not _level.has_node("Herd1"))
+	_check("yeni bozkıra girince at ortada yok", not _level.get_node("BozAt").visible)
 	var distant: Node2D = _level.get_node("Background/Near/DistantHerd")
 	_check("uzak sürü paralaks katmanında", distant.get_parent().get_class() == "Parallax2D" and distant.get_child_count() >= 6)
 	distant._time = 5.0

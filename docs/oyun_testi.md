@@ -17,12 +17,12 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 ## 3. AT VE BOZKIR
 
-- [ ] **OT-07** Atın animasyonları çok kötü. Baştan yap.
-- [ ] **OT-08** [SOR] At yalnızca Oba'da kullanılacak şekilde tasarlansın. (Ancak OT-11 ve OT-12 atın bozkırlarda da olduğunu varsayıyor. Hangisinin geçerli olduğunu bana sor.) _(Karar: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; savaş bölgelerinde yok (bugünkü hâl))_
-- [ ] **OT-09** Yağmalanmış Oba'da at, mağara girişindeki kuyudan aşağı düşmüyor, üstünden geçiyor. Düzelt.
-- [ ] **OT-10** İlk bozkırdaki Kara Kurt kesilemesin, sadece dolaşsın (atmosfer için). Bozkırda arka planda dolaşan atlar dışında başka at olmasın. _(Siyah Tilki olduğu gibi kalır (karar); ilk bozkırda Kara Kurt yok)_
-- [ ] **OT-11** Bozkırda attan inince at kaçıyor. Olduğu yerde dursun.
-- [ ] **OT-12** Yeni bir bozkıra girildiğinde at girişte kendiliğinden belirmesin, oyuncu çağırsın.
+- [x] **OT-07** Atın animasyonları çok kötü. Baştan yap.
+- [x] **OT-08** [SOR] At yalnızca Oba'da kullanılacak şekilde tasarlansın. (Ancak OT-11 ve OT-12 atın bozkırlarda da olduğunu varsayıyor. Hangisinin geçerli olduğunu bana sor.) _(Karar: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; savaş bölgelerinde yok (bugünkü hâl))_
+- [x] **OT-09** Yağmalanmış Oba'da at, mağara girişindeki kuyudan aşağı düşmüyor, üstünden geçiyor. Düzelt.
+- [x] **OT-10** İlk bozkırdaki Kara Kurt kesilemesin, sadece dolaşsın (atmosfer için). Bozkırda arka planda dolaşan atlar dışında başka at olmasın. _(Siyah Tilki olduğu gibi kalır (karar); ilk bozkırda Kara Kurt yok)_
+- [x] **OT-11** Bozkırda attan inince at kaçıyor. Olduğu yerde dursun.
+- [x] **OT-12** Yeni bir bozkıra girildiğinde at girişte kendiliğinden belirmesin, oyuncu çağırsın.
 - [ ] **OT-13** Oba'nın atmosferini Kingdom Two Crowns tarzına yaklaştır (deneme). Önce birkaç ekran görüntüsüyle öneri göster.
 
 ## 4. OBA VE ALBASTI
@@ -82,5 +82,9 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-04:** Boss'lar da yol keser. Ruhani ve uçan yaratıklar (üzüt, klon, Kara Kız, hollotuk, kuşlar) kesmez. Saldırı atılışı da düşmanın önünde durur.
 - **OT-05:** Kemer adıyla yapıldı. Gamepad'de boş tuş kalmadığı için LB (blok) basılıyken yön tuşları. Heybe listesi artık kayıyor (CL-02) ve satır yazısı küçüldü (CL-10).
 - **OT-06:** Kurt madalyonu büyüdü; barlar taşlı tokayla bitiyor, 25 puanda bir çentik, can azalınca nabız, Tin'de akan ışık.
+- **OT-07:** `at.gd` baştan yazıldı: duruş, otlama, yürüyüş, tırıs, dörtnal, duruş kayması, sıçrayış, şahlanma.
+- **OT-09:** Oba kuyusundaki görünmez atlı geçidi kalktı; at düşer ya da zıplayıp geçer. Dibinde kalan at kaybolur, ıslıkla gelir.
+- **OT-10:** Ön plandaki yılkılar kalktı, ufukta koşan sürü kaldı.
+- **OT-11:** Vurulup düşünce de at kaçmaz. Kazık Yolu'yla ve atlı geçişle varan alp atının üstündedir (OT-12 yalnızca yaya giriş içindir).
 
 ## Ertelenenler

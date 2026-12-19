@@ -10,9 +10,6 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/horse/hitching_post.tscn" id="9_dfhek"]
 [ext_resource type="Script" path="res://scenes/objects/horse/horse_zone.gd" id="12_2t6k1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/horse/horse.tscn" id="13_al4f8"]
-[ext_resource type="Script" path="res://scenes/objects/world/herd.gd" id="15_r6s2h"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/yilki_frames.tres" id="16_120yd"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/yilki_kara_frames.tres" id="17_qtm3o"]
 [ext_resource type="Script" path="res://scenes/objects/world/ground_birds.gd" id="18_yrvaq"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/stele.tscn" id="19_mcsbs"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="20_d3t4f"]
@@ -152,18 +149,6 @@ size = Vector2(5952, 224)
 position = Vector2(224, 320)
 zone = NodePath("../HorseZone")
 needs_seal = false
-
-[node name="Herd1" type="Node2D" parent="." unique_id=155837846]
-position = Vector2(640, 320)
-script = ExtResource("15_r6s2h")
-sheets = Array[SpriteFrames]([ExtResource("16_120yd"), ExtResource("17_qtm3o")])
-count = 3
-
-[node name="Herd2" type="Node2D" parent="." unique_id=1915824444]
-position = Vector2(5300, 320)
-script = ExtResource("15_r6s2h")
-sheets = Array[SpriteFrames]([ExtResource("16_120yd"), ExtResource("17_qtm3o")])
-count = 4
 
 [node name="Birds1" type="Node2D" parent="." unique_id=626632988]
 position = Vector2(1300, 320)

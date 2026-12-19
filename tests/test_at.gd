@@ -57,9 +57,9 @@ func _test_drawings() -> void:
 					missing.append("%s/%s" % [frames.resource_path.get_file(), animation])
 	_check("her silah ve zırhla atlı alp çizili %s" % [missing], missing.is_empty())
 	var horse_frames: SpriteFrames = _horse.sprite.sprite_frames
-	_check("atın çizimleri var", ["Idle", "Graze", "Gallop", "Jump", "Rear"].all(horse_frames.has_animation))
-	_check("Ride_move atın dörtnalıyla aynı kare sayısında",
-			horse_frames.get_frame_count(&"Gallop") == _player.weapon.frames.get_frame_count(&"Ride_move"))
+	_check("atın çizimleri var", ["Idle", "Graze", "Walk", "Trot", "Gallop", "Halt", "Jump", "Rear"].all(horse_frames.has_animation))
+	_check("Ride_move atın adımlarıyla aynı kare sayısında", ["Walk", "Trot", "Gallop"].all(func(gait: String) -> bool:
+		return horse_frames.get_frame_count(gait) == _player.weapon.frames.get_frame_count(&"Ride_move")))
 
 
 func _test_wild() -> void:
@@ -137,9 +137,12 @@ func _test_dismount() -> void:
 	await _tap(KEY_E)
 	await _frames(5)
 	_check("E ile iniliyor", _state() == &"Idle" and _player.horse == null)
-	_check("at kazığına dönüyor", _horse.mode == _horse.Mode.RETURNING)
-	await _until(func() -> bool: return _horse.mode == _horse.Mode.WAITING, 600)
-	_check("at kazığına vardı", _horse.global_position.distance_to(_horse.home) < 1.0)
+	var left: Vector2 = _horse.global_position
+	_player.respawn(left + Vector2(300, -4))
+	await _frames(120)
+	_check("at bırakıldığı yerde bekliyor", _horse.mode == _horse.Mode.WAITING and _horse.global_position.distance_to(left) < 2.0)
+	await _until(func() -> bool: return _horse.sprite.animation == &"Graze", 600)
+	_check("bekleyen at otluyor", _horse.sprite.animation == &"Graze")
 
 
 func _mount_again() -> void:
@@ -157,7 +160,29 @@ func _test_zone() -> void:
 	await _frames(5)
 	_check("ata binilen yerin dışında alp iniyor", _player.horse == null and _state() != &"Ride")
 	_check("ata binilen yer bozkırı kapsıyor", zone.contains(_horse.home) and zone.contains(Vector2(2208, 320)))
-	await _until(func() -> bool: return _horse.mode == _horse.Mode.WAITING, 900)
+	_check("bozkırın dışında bırakılan at kayboluyor", _horse.mode == _horse.Mode.ABSENT)
+	# OT-09: mağara girişindeki kuyu atlıyı taşımıyor
+	_player.respawn(Vector2(2500, 316))
+	await _frames(10)
+	await _call()
+	_check("kaybolan at ıslıkla geri geliyor", _horse.mode == _horse.Mode.WAITING and _horse.visible)
+	_player.mount_horse(_horse)
+	await _frames(10)
+	Input.action_press(&"move_right")
+	await _until(func() -> bool: return _player.global_position.y > 400.0 or _player.global_position.x > 2860.0, 400)
+	Input.action_release(&"move_right")
+	_check("at kuyunun üstünden yürümüyor, düşüyor %s" % (_player.global_position / 16.0), _player.global_position.y > 400.0)
+	await _frames(60)
+	_check("kuyunun dibinde yaya", _player.horse == null)
+	_player.respawn(_horse.home)
+	await _frames(10)
+	await _call()
+
+
+func _call() -> void:
+	_player._buffers[&"call_horse"] = 0.2
+	await _frames(3)
+	await _until(func() -> bool: return _horse.mode == _horse.Mode.WAITING, 400)
 
 
 func _test_fall() -> void:
@@ -172,14 +197,16 @@ func _test_fall() -> void:
 	await _frames(2)
 	_check("atlıyken vurulan alp attan düşüyor", _player.horse == null and _state() == &"Hurt"
 			and _player.stagger_duration == _player.stats.ride_fall_duration)
-	_check("at kaçıp kazığına dönüyor", _horse.mode == _horse.Mode.RETURNING)
+	_check("at şahlanıyor ama kaçmıyor", _horse.mode == _horse.Mode.WAITING and _horse.sprite.animation == &"Rear")
+	await _frames(60)
 	await _mount_again()
 	_player.die()
 	await _frames(5)
 	_check("ölünce attan iniliyor", _player.horse == null)
+	var left: Vector2 = _horse.global_position
 	_level.restart()
 	await _frames(5)
-	_check("dirilince at kazığında", _horse.mode == _horse.Mode.WAITING and _horse.global_position == _horse.home)
+	_check("dirilince at bırakıldığı yerde", _horse.mode == _horse.Mode.WAITING and _horse.global_position.distance_to(left) < 20.0)
 
 
 ## OD-17: bozkırda ıslıkla çağrılan at koşup gelir; bölgenin dışında gelmez.
@@ -201,8 +228,7 @@ func _test_call() -> void:
 	await _frames(int(_player.stats.dismount_delay * 60.0) + 2)
 	await _tap(KEY_E)
 	await _frames(5)
-	_check("inince at kazığına dönüyor", _horse.mode == _horse.Mode.RETURNING)
-	await _until(func() -> bool: return _horse.mode == _horse.Mode.WAITING, 600)
+	_check("inince at yanında kalıyor", _horse.mode == _horse.Mode.WAITING)
 	var outside := Vector2(zone.global_position.x - zone.size.x * 0.5 - 60.0, 320.0)
 	_player.respawn(outside)
 	await _frames(10)

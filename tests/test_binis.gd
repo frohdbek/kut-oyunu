@@ -1,6 +1,6 @@
 extends SceneTree
 ## Atlı geçiş testi (OD2-04): her bozkır baştan sona atla geçilir, alp hendekte ya da kuyu ağzında attan düşmez;
-## at her yerden (hendeğin dibinden de) çağrılır ve kazığına dönerken toprağa gömülmez.
+## at her yerden (hendeğin dibinden de) çağrılır, toprağa gömülmez.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_binis.gd
 
 const Pilot := preload("res://tests/pilot.gd")
@@ -68,7 +68,7 @@ func _test_ride(place: String, goal: float) -> void:
 	await _frames(5)
 
 
-## Alp bozkırın her 30 karosunda ıslık çalar; at gelip yanında durur, sonra kazığına döner.
+## Alp bozkırın her 30 karosunda ıslık çalar; at gelip yanında durur.
 func _test_calls(place: String) -> void:
 	var zone: Node2D = _horse.zone
 	var tiles: TileMapLayer = _level.tiles
@@ -87,12 +87,8 @@ func _test_calls(place: String) -> void:
 			await _until(func() -> bool: return _horse.mode == _horse.Mode.WAITING and absf(_horse.global_position.x - _player.global_position.x) < 48.0, 240)
 			if absf(_horse.global_position.x - _player.global_position.x) > 48.0:
 				deaf.append(x)
-			_horse.mode = _horse.Mode.RETURNING
-			for i in 40:
-				await physics_frame
-				if tiles.get_cell_source_id(tiles.local_to_map(_horse.global_position + Vector2(0, -6))) != -1:
-					buried.append(x)
-					break
+			if tiles.get_cell_source_id(tiles.local_to_map(_horse.global_position + Vector2(0, -6))) != -1:
+				buried.append(x)
 		x += 13
 	_check("%s: at her yerden çağrılıyor %s" % [place, deaf], deaf.is_empty())
 	_check("%s: at toprağa gömülmüyor %s" % [place, buried], buried.is_empty())

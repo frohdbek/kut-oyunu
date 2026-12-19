@@ -1,27 +1,29 @@
 class_name Horse
 extends Node2D
 ## Boz At. Kutu koparılmış, bozkırda başıboş otlar; ruh düğümünü çözünce (SpiritSeal → open) alp'i tanır.
-## Kazığının yanında bekler, E ile binilir. Alp inince ya da düşünce kazığına döner.
-## Bulunduktan sonra alp ıslık çalınca (call_horse) bozkırda (HorseZone) koşup yanına gelir, orada bekler;
-## alp uzaklaşırsa kazığına döner.
-## needs_seal kapalı atlar (öteki bölgelerdeki kazıklar) yalnızca at bulunmuşsa görünür.
+## E ile binilir. Alp inince ya da düşünce olduğu yerde kalır, bekler, sıkılınca otlar.
+## Bulunduktan sonra alp ıslık çalınca (call_horse) bozkırda (HorseZone) koşup yanına gelir.
+## needs_seal kapalı atlar (öteki bozkırlar) bölüme girince görünmez; ıslığa ya da kazık yoluna gelir.
 
 signal freed
 
-enum Mode { WILD, WAITING, RIDDEN, RETURNING, ABSENT, CALLED }
+enum Mode { WILD, WAITING, RIDDEN, ABSENT, CALLED }
 
 const STEP := 20.0 ## At ile alp arasında binmeye engel olmayan yükselti, px
 const GROUND_UP := 112.0
 const GROUND_DOWN := 160.0
+const GAITS: Array[StringName] = [&"Walk", &"Trot", &"Gallop"] ## Binenin "Ride_move" karesiyle eş giden adımlar
 const FLAG := "at:boz_at" ## Atın bulunduğu; bütün bölgelerdeki kazıklar bunu okur
 
 @export var zone: HorseZone
 @export var needs_seal := true ## Açıksa bulunmadan önce ruh düğümüyle bağlı otlar
-@export var return_speed := 150.0
+@export var trot_speed := 60.0 ## Bu hızın üstünde tırısa, gallop_speed üstünde dörtnala kalkar, px/sn
+@export var gallop_speed := 150.0
+@export var graze_after := 7.0 ## Bekleyen at bu kadar sonra otlamaya başlar, sn
+@export var leave_time := 0.7 ## Bozkırın dışında bırakılan atın gözden kaybolma süresi, sn
 @export var call_speed := 230.0 ## Çağrılınca koşusu, px/sn
 @export var call_side := 30.0 ## Alp'in ne kadar yanında durur, px
 @export var call_reach := 320.0 ## Daha uzaktaysa at ekranın hemen dışından koşarak gelir, px
-@export var stray_distance := 640.0 ## Çağrıldığı yerde beklerken alp bu kadar uzaklaşırsa kazığına döner
 @export var wild_tint := Color(0.62, 0.66, 0.82, 0.8) ## Kutsuz atın soluk rengi
 @export var start_facing := -1
 
@@ -30,6 +32,8 @@ var home := Vector2.ZERO
 var rider: Player
 var _caller: Player
 var _hoof_left := 0.0
+var _waited := 0.0
+var _last_speed := 0.0
 var _breath_left := 2.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -45,13 +49,13 @@ func _ready() -> void:
 	sprite.material = paint
 	home = global_position
 	take.interacted.connect(_on_take)
-	reset()
+	_start()
 
 
 # Dörtnalda atın adımı binenin iniş kalkışıyla aynı karede kalır. Binenin karesi ilerledikten sonra okunur.
 func _process(_delta: float) -> void:
-	var synced := mode == Mode.RIDDEN and sprite.animation == &"Gallop" and rider.visual.sprite.animation == &"Ride_move"
-	sprite.speed_scale = 0.0 if synced or GameFeel.is_frozen() else 1.0
+	var synced := mode == Mode.RIDDEN and sprite.animation in GAITS and rider.visual.sprite.animation == &"Ride_move"
+	sprite.speed_scale = 0.0 if synced or sprite.animation == &"Jump" or GameFeel.is_frozen() else 1.0
 	if synced:
 		sprite.frame = rider.visual.sprite.frame
 
@@ -62,12 +66,10 @@ func _physics_process(delta: float) -> void:
 	match mode:
 		Mode.RIDDEN:
 			_follow_rider()
-		Mode.RETURNING:
-			_return_home(delta)
 		Mode.CALLED:
 			_answer(delta)
 		Mode.WAITING:
-			_watch_caller()
+			_rest(delta)
 
 
 ## Düğüm çözülünce: at kutuna kavuşur, şahlanır ve kazığında beklemeye başlar.
@@ -77,36 +79,41 @@ func open(instant := false) -> void:
 	GameManager.set_flag(FLAG)
 	_wait()
 	if not instant:
-		sprite.play(&"Rear")
-		sprite.animation_finished.connect(_wait, CONNECT_ONE_SHOT)
+		_rear()
 		AudioManager.play_at(&"seal_untie", global_position)
 		freed.emit()
 
 
 ## Islığa gelebilir mi: bulunmuş, boşta ve alp kendi bölgesinin içinde.
 func can_answer(player: Player) -> bool:
-	return is_free() and visible and mode in [Mode.WAITING, Mode.RETURNING, Mode.CALLED] \
-			and zone != null and zone.contains(player.global_position) and zone.contains(global_position)
+	return is_free() and mode in [Mode.WAITING, Mode.CALLED, Mode.ABSENT] \
+			and zone != null and zone.contains(player.global_position)
 
 
 func summon(player: Player) -> void:
 	_caller = player
+	if mode == Mode.ABSENT:
+		global_position = Vector2(player.global_position.x - player.facing * call_reach * 2.0, player.global_position.y)
 	mode = Mode.CALLED
 	take.enabled = false
+	show()
+	modulate.a = 1.0
+	sprite.modulate = Color.WHITE
 	_come_closer()
 	AudioManager.play_at(&"horse_neigh", global_position)
-
 
 
 # Bozkırın öbür ucundaki at beklenmesin: kendi yönünden, ekranın hemen dışından girer.
 func _come_closer() -> void:
 	var gap := global_position.x - _caller.global_position.x
-	if absf(gap) <= call_reach:
-		return
 	var left := zone.global_position.x - zone.size.x * 0.5
-	var near := Vector2(clampf(_caller.global_position.x + signf(gap) * call_reach, left, left + zone.size.x), _caller.global_position.y)
-	near.y = _ground_at(near)
-	global_position = near
+	if absf(gap) > call_reach or not zone.contains(global_position):
+		var side := signf(gap) if not is_zero_approx(gap) else 1.0
+		var at := _caller.global_position.x + side * call_reach
+		if at < left or at > left + zone.size.x: # O yanda bozkır bitiyor: öbür yandan gelir
+			at = _caller.global_position.x - side * call_reach
+		global_position = Vector2(clampf(at, left, left + zone.size.x), _caller.global_position.y)
+	global_position.y = _ground_at(global_position)
 
 
 func is_free() -> bool:
@@ -123,20 +130,50 @@ func mount(player: Player) -> void:
 	z_index = player.z_index - 1
 
 
-## Alp inince ya da düşünce at kazığına döner.
+## Alp inince ya da düşünce at olduğu yerde kalır. Bozkırın dışında (kuyunun dibinde) kalırsa kaybolur, ıslıkla gelir.
 func dismount() -> void:
+	if rider != null:
+		global_position = rider.global_position
 	rider = null
+	if not is_inside_tree():
+		return
 	z_index = 0
-	mode = Mode.RETURNING
+	if zone != null and not zone.contains(global_position):
+		mode = Mode.ABSENT
+		take.enabled = false
+		create_tween().tween_property(self, "modulate:a", 0.0, leave_time)
+		return
+	global_position.y = _ground_at(global_position)
+	_wait()
 
 
-## Dinlenince ve dirilince at kazığına döner.
+## Binicisi vurulan at şahlanır ama kaçmaz.
+func startle() -> void:
+	if mode == Mode.WAITING:
+		_rear()
+
+
+func _rear() -> void:
+	_waited = 0.0
+	sprite.play(&"Rear")
+	if not sprite.animation_finished.is_connected(_calm):
+		sprite.animation_finished.connect(_calm, CONNECT_ONE_SHOT)
+
+
+func _calm() -> void:
+	if mode == Mode.WAITING:
+		sprite.play(&"Idle")
+
+
+## Dinlenince ve dirilince at bırakıldığı yerde bekler.
 func reset() -> void:
-	rider = null
-	_caller = null
+	if mode == Mode.CALLED:
+		_wait()
+
+
+func _start() -> void:
 	global_position = home
-	z_index = 0
-	if is_free():
+	if is_free() and needs_seal:
 		_wait()
 	elif needs_seal:
 		mode = Mode.WILD
@@ -153,16 +190,17 @@ func reset() -> void:
 
 func _wait() -> void:
 	mode = Mode.WAITING
+	_waited = 0.0
 	show()
+	modulate.a = 1.0
 	take.enabled = true
 	sprite.modulate = Color.WHITE
 	sprite.play(&"Idle")
-	_face(start_facing)
 
 
 func _answer(delta: float) -> void:
 	if not is_instance_valid(_caller) or _caller.is_dead() or not zone.contains(_caller.global_position):
-		mode = Mode.RETURNING
+		_wait()
 		return
 	var goal := _stand_x()
 	var gap := goal - global_position.x
@@ -171,13 +209,13 @@ func _answer(delta: float) -> void:
 		_face(1 if _caller.global_position.x > global_position.x else -1)
 		AudioManager.play_at(&"horse_snort", global_position)
 		return
-	var step := signf(gap) * minf(call_speed * delta, absf(gap))
-	var next := global_position + Vector2(step, 0.0)
+	# Yaklaşınca dörtnaldan tırısa, sonra yürüyüşe iner
+	var speed := minf(call_speed, 40.0 + absf(gap) * 2.4)
+	var next := global_position + Vector2(signf(gap) * minf(speed * delta, absf(gap)), 0.0)
 	next.y = _ground_at(next)
 	global_position = next
 	_face(-1 if gap < 0.0 else 1)
-	if sprite.animation != &"Gallop":
-		sprite.play(&"Gallop")
+	_show(_gait(speed))
 	_gallop_sound(delta)
 
 
@@ -190,50 +228,43 @@ func _stand_x() -> float:
 	return at.x
 
 
-# Çağrıldığı yerde bekleyen at, alp uzaklaşınca kazığına döner.
-func _watch_caller() -> void:
-	if not is_instance_valid(_caller) or global_position.distance_to(home) < 2.0:
-		return
-	if _caller.horse == self:
-		return
-	if _caller.global_position.distance_to(global_position) > stray_distance or not zone.contains(_caller.global_position):
-		_caller = null
-		take.enabled = false
-		mode = Mode.RETURNING
+# Beklerken bir süre sonra başını indirip otlar.
+func _rest(delta: float) -> void:
+	_waited += delta
+	if _waited > graze_after and sprite.animation == &"Idle":
+		_show(&"Graze")
+
+
+func _gait(speed: float) -> StringName:
+	return GAITS[2 if speed > gallop_speed else 1 if speed > trot_speed else 0]
+
+
+func _show(animation: StringName) -> void:
+	if sprite.animation != animation:
+		sprite.play(animation)
 
 
 func _follow_rider() -> void:
 	global_position = rider.global_position
 	_face(rider.facing)
+	var speed := absf(rider.velocity.x)
 	var animation := &"Idle"
 	if not rider.is_on_floor():
 		animation = &"Jump"
-	elif absf(rider.velocity.x) > 20.0:
-		animation = &"Gallop"
-	if sprite.animation != animation:
-		sprite.play(animation)
+	elif speed < _last_speed - 0.5 and speed > trot_speed: # Dizgin çekilince ayaklarını diker
+		animation = &"Halt"
+	elif speed > 12.0:
+		animation = _gait(speed)
+	_last_speed = speed
+	_show(animation)
+	if animation == &"Jump":
+		sprite.frame = 0 if rider.velocity.y < -110.0 else 1 if rider.velocity.y < 110.0 else 2
 	# Dörtnalda arada bir soluk
 	if animation == &"Gallop":
 		_breath_left -= get_physics_process_delta_time()
 		if _breath_left <= 0.0:
 			_breath_left = randf_range(2.0, 3.5)
 			AudioManager.play_at(&"horse_breath", global_position)
-
-
-func _return_home(delta: float) -> void:
-	var gap := home.x - global_position.x
-	if absf(gap) < 2.0:
-		global_position = home
-		_wait()
-		return
-	var step := signf(gap) * minf(return_speed * delta, absf(gap))
-	var next := global_position + Vector2(step, 0.0)
-	next.y = _ground_at(next)
-	global_position = next
-	_face(-1 if gap < 0.0 else 1)
-	if sprite.animation != &"Gallop":
-		sprite.play(&"Gallop")
-	_gallop_sound(delta)
 
 
 func _gallop_sound(delta: float) -> void:
