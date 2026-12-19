@@ -172,7 +172,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 | Mızrak | Uzun menzil, hızlı dürtme, kılıçtan az hasar; üçüncü dürtüş yere serer. Tepegöz'ün Mağarası'nın derin geçidinde, bir alpın kemiklerine saplı; hiçbir düşmandan düşmez |
 | Çomak | Kısa, hızlı, kesmez ezer: her vuruş duruşu çok kırar, ağır vuruş kalkanı yarar. Mağara ağılında çobanın mezarına saplı |
 | Altı Kanatlı Gürz | En ağırı: yavaş, her vuruşu kalkanı yarar, üçüncüsü yere serer. Çizimi baltadan türer (`alp_gurz.gd`, `mace.gd`). Bayterek'in güneş dalının altındaki kovukta |
-| Yay | Uzaktan ok (`AttackData.projectile` → `Player.release_arrow`, `player_arrow.tscn`); sadakta `PlayerStats.arrow_capacity` ok, ağaçta dolar, bitince atış boşa gider. Attan da atılır, şarjlı ağır atış güçlüdür; bitirici yayın ucuyla dürtüş. Ak Yazı'nın sırt altı kurganında |
+| Yay | Uzaktan ok (`AttackData.projectile` → `Player.release_arrow`, `player_arrow.tscn`); ok sarf eşyasıdır (`data/items/ok.tres`, `Player.arrows`): yayla birlikte 16 gelir, ağaçta dolmaz, bezirgan sekizlik demetle satar (`ConsumableData.bundle`); bitince atış boşa gider. Attan da atılır, şarjlı ağır atış güçlüdür; bitirici yayın ucuyla dürtüş. Ak Yazı'nın sırt altı kurganında |
 
 ## 5. Dünya ve Bölgeler
 
@@ -221,6 +221,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 
 ### Bölge 3 planı: Tepegöz'ün Mağarası
 `scenes/levels/magara/tepegoz_magarasi.tscn`. Dede Korkut'taki Tepegöz: çobanın ve perinin oğlu, yurdun koyununu ve insanını yiyen tek gözlü dev.
+0. **Görünüş:** Mağara isli sarı kireç taşıdır (`magara` teması), duvarda aşı boyası resimler, asılı postlar (`asili_post`), eski bir tek gözlünün iskeleti (`dev_kaburga`); dağ eteği kanlı şafaktır. Ortam sesleri `dag` ve `magara` (uyuyan devin soluğu)
 1. **Dağ eteği (yüzey, soldan sağa):** Orman çıkışı → yağmalanmış çoban ağılı (kırık çit, koyun kemikleri) → ağıl ağacı → kayalık yamaç (okçular) → mağara ağzı
 2. **Mağara (yeraltı):** Üst mağara sağa ve aşağı iner (kemik odası, düşen sarkıtlar; kemik odasında ölmüş savaşçının **demir kuyağı**). Kuyudan inilen derin geçit sola döner: kemik köprü (dipsiz yarığın üstünde çürük tahtalar), okçu kayası, mağara ağacı, kazıklı çukur
 3. **Kısayol:** Derin geçidin sol ucundaki kapı yalnızca içeriden açılır, ağıldan inen kuyuya bağlar
@@ -366,13 +367,15 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Ruhu çıkarmanın yeri uzun açıklıklardır: saplı kalan topuz, duvara çarpma, boyun yağmurunun sonu ve ay yutma
 
 ### Boss: Tepegöz
-- Çobanla perinin oğlu, tepesinde tek göz (Dede Korkut). Ocağın başında uyur, arenaya girilince doğrulur
-- **Yüzük ve göz:** Peri anasının yüzüğü derisini kılıca kapatır, bedene vuruş seker; seken vuruşta yüzük parlar ve çınlar (`TepegozRing.flash`). Yalnızca tek gözü yaralanır. Ayaktayken göz zıplayarak bile erişilmez, dev eğilince iner: yumruk (`slam`, kalkanla durur), yakalama (`grab`, takla ile kaçılır, kalkan tutmaz), parry edilen savurma (`swipe`). Gözün her karedeki yeri `data/enemies/tepegoz_eye.tres` içindedir (`SpritePoints`); çizim değişince `tools/sprites/tepegoz_eye.gd` yeniden çalıştırılır
+- Çobanla perinin oğlu, alnını kaplayan tek göz (Dede Korkut). Ceset tenli, kambur, kafatası kuşaklı; kare 360×264, ayak (156, 256). Ocağın başında uyur, arenaya girilince doğrulur. Yatağın ağzındaki duvar resmi (`tepegoz_resmi.tscn`) nasıl yenildiğini üç karede gösterir
+- **Yüzük ve göz:** Peri anasının yüzüğü derisini kılıca kapatır, bedene vuruş seker; seken vuruşta yüzük parlar ve çınlar (`TepegozRing.flash`). Yalnızca tek gözü yaralanır. Ayaktayken göz zıplayarak bile erişilmez, dev eğilince iner. Gözün her karedeki yeri `data/enemies/tepegoz_eye.tres` içindedir (`SpritePoints`); çizim değişince `tools/sprites/tepegoz_eye.gd` yeniden çalıştırılır
+- **Hamleler:** dönüşlü savurma (`swipe` + `back`, parry edilir), yumruk (`slam`), çiğneme (`stomp`: bacaklarının arasına gireni hemen, `underfoot`), sıçrayış (`Leap`: ineceği yer işaretli, inince göz yerde), yakalama (`grab` → `Eat`: avucunda ısırır; ruh yüzüğü koparınca el açılır, dev sersemler)
 - **Kaya:** Söktüğü kayayı oyuncunun durduğu yere atar (`ThrownRock`). Kaya yerde kalır, üstüne çıkılır; oradan zıplayınca ayaktaki göze erişilir. Arenada bir kaya olur
 - **Göz ruhu görür:** Gözün önüne gelen ruhu kapar (`Snatch`), Tin'ini emer, ruhu bedene savurur; hızla kaçan ruh kurtulur. Gözün gerisinden gelen ruh yüzüğü koparır (`TepegozRing`): deri birkaç saniye kılıca açılır
-- **Kör etme (%50 can):** Can tabanda durur, dev gözünü tutup gölcüğe gider ve yıkar (`Reel`, `Wash`). O sırada ocaktaki kızgın şiş kullanılır (E) ve dev kör olur. Kaçırılırsa savaşa döner; göze bir vuruş daha onu yine gölcüğe yollar
-- **Faz 2:** Kör, sese döner ve oraya koşup saldırır. Koşmak, takla, saldırı ve kımız içmek ses çıkarır (yerde halka görünür); yürümek ve ruh sessizdir. Kör dev ruhu görmez: yüzük her yönden koparılır, deri yalnızca yüzük kopukken kesilir
-- **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür. Ruh zincirin düğümünü çözer (`SwordKnot`), kılıç düşüp saplanır (`KinsizKilic`); E ile alınır, devin yanında hafif saldırı başını keser
+- **Kör etme (%50 can):** Can tabanda durur, dev gölcüğe koşarken ocaktaki koyunu devirir: şişin ucu akkordur (`Reel`, `Wash`). Şiş E ile kapılır, elde taşınır, suya eğilen gözün dibinde hafif saldırı tuşuyla saplanır (`TepegozArena.carrier`, `can_stab`). Kaçırılırsa şiş ocağa döner; göze bir vuruş daha onu yine gölcüğe yollar
+- **Faz 2:** Kör, sese döner ve oraya koşar ya da sıçrar; hamleleri hızlı ve ağırdır (`phase_two_tempo`, `phase_two_power`), savurması yumrukla biter. Koşmak, takla, saldırı ve kımız içmek ses çıkarır (yerde halka görünür); yürümek ve ruh sessizdir ama dibine geleni duyar. Kör dev ruhu görmez: yüzük her yönden koparılır, deri yalnızca yüzük kopukken kesilir
+- **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür: kılıç zincirinde titrer ve ışıldar. Ruh düğümünü çözer (`SwordKnot`), kılıç düşüp saplanır (`KinsizKilic`); E ile alınır, devin yanında hafif saldırı başını keser
+- Yeni anlarda ekranın altında kısa söz belirir (`TepegozArena.HINTS`)
 - **Ödül:** Peri Yüzüğü (`taki:peri_yuzugu`), Heybe'den takılır
 
 ### Boss: Kara Kuş
@@ -415,8 +418,8 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Palet:** Koyu lacivert, kömür siyahı, kemik beyazı, kan kırmızısı, altın sarısı vurgular
 - **Motifler:** Göktürk yazısı, koçboynuzu ve kurt motifleri, balbal taşları, kurgan mezarları
 - **Sprite üretimi:** Karakterler `tools/sprites/` içindeki betiklerle çizilir (ortak palet, iskelet, elle çizilmiş baş). Üretim: `godot --headless --path . -s res://tools/sprites/build_sprites.gd`, ardından `--import`. Çıktı: `assets/sprites/<ad>.png` ve `<ad>_frames.tres`. Araç çalışınca PNG'nin üstüne yazar; elle çizilen karakteri `build_sprites.gd` listesinden çıkar
-- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar) → `erlik.gd` → `erlik_kor.gd`, `yek.gd`, `kulakli.gd` → `aldaci.gd`, `alp.gd` → `alp_balta.gd`, `alp_mizrak.gd` (silah başına ayrı sayfa; silah çizimleri `axe.gd`, `spear.gd`, `club.gd`, `bow.gd`; `alp_comak.gd` kılıcın, `alp_yay.gd` mızrağın saldırılarından türer), `alp_<silah>_<zırh>.gd` (zırh başına ayrı sayfa: `kuyak`, `abasi`, `golge`, `elbise`); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `at.gd` (Boz At, eyerli; binen alp ayrı çizilir) → `yilki.gd`, `yilki_kara.gd` (eyersiz yılkı); `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`, `ocak_iyesi.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.2) → `tepegoz_kor.gd` (faz 2)
-- **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178); Tepegöz 216×176, ayak (96, 170)); sahnede `Sprite.offset = -foot`
+- **İskeletler:** `rig.gd` (insan) → `golge.gd` (kutu çalınmışlar) → `erlik.gd` → `erlik_kor.gd`, `yek.gd`, `kulakli.gd` → `aldaci.gd`, `alp.gd` → `alp_balta.gd`, `alp_mizrak.gd` (silah başına ayrı sayfa; silah çizimleri `axe.gd`, `spear.gd`, `club.gd`, `bow.gd`; `alp_comak.gd` kılıcın, `alp_yay.gd` mızrağın saldırılarından türer), `alp_<silah>_<zırh>.gd` (zırh başına ayrı sayfa: `kuyak`, `abasi`, `golge`, `elbise`); `kurt.gd` (dört ayaklı) → `kara_kurt.gd`, `asena.gd`; `at.gd` (Boz At, eyerli; binen alp ayrı çizilir) → `yilki.gd`, `yilki_kara.gd` (eyersiz yılkı); `albasti.gd` (süzülen ruh, dalgalanan saç) → `golge_klon.gd`, `ocak_iyesi.gd`; `arcura.gd` (kütük kılığı `tools/environment/stump.gd` ile ortak); `yelbegen.gd` (yedi boyun) → `yelbegen_yarali.gd` (faz 2); `tepegoz.gd` (tek göz, `zoom` 1.65) → `tepegoz_kor.gd` (faz 2)
+- **Sprite kareleri:** 96×80 px, ayak noktası (48, 76), sağa bakar, her satır bir animasyon. Bosslar daha büyük kare kullanır (`frame_size`, `foot`; Albastı 184×168, ayak (92, 140); Yelbegen 232×184, ayak (104, 178); Tepegöz 360×264, ayak (156, 256)); sahnede `Sprite.offset = -foot`
 - **Parlayan katman:** `glow_colors` verilen karakter için ayrıca `<ad>_glow` sayfası üretilir (Albastı'nın karanlıkta yanan gözleri)
 - **Karakter boyası:** Bütün karakterler `character.gdshader` kullanır: kenar ışığı, vuruş parlaması, durum rengi, tehlike çevresi, dağılma. Ölüm ve ışınlanma karelerine dağılma çizilmez, `visual.dissolve` yapar
 - **Vuruş parçaları:** Kan, kıvılcım, toz, köz ve Kut taneleri tek düğümdedir (`HitDebris`), sayıları sınırlıdır; `GameFeel` üzerinden çağrılır

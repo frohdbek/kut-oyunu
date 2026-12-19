@@ -36,7 +36,7 @@ extends Resource
 @export var tight_iframe := 0.09 ## Çok hızlı vuruşlara (kuşların tüyü) karşı dokunulmazlığın süresi
 
 @export_group("Yay")
-@export var arrow_capacity := 16 ## Sadaktaki ok; ağaçta dolar
+@export var arrow_capacity := 16 ## Yayla birlikte bulunan ok; ağaçta dolmaz, bezirgan satar
 
 @export_group("Demirci")
 @export var upgrade_damage := 0.08 ## Her silah kademesinin hasar artışı

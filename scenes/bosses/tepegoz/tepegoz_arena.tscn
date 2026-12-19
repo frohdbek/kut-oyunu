@@ -12,6 +12,14 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/tepegoz_ofke.wav" id="rage"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/tepegoz.png" id="intro_runes"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kizgin_sis_frames.tres" id="sis"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kinsiz_kilic_frames.tres" id="kilic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -39,16 +47,25 @@ position = Vector2(600, 0)
 
 [node name="Fire" parent="Hearth" instance=ExtResource("fire")]
 
-[node name="Glow" type="Polygon2D" parent="Hearth"]
+[node name="Skewer" type="AnimatedSprite2D" parent="Hearth"]
+z_index = 1
+sprite_frames = ExtResource("sis")
+animation = &"Roast"
+centered = false
+offset = Vector2(-56, -60)
+
+[node name="Glow" type="Sprite2D" parent="Hearth"]
 visible = false
 z_index = 2
-color = Color(1, 0.55, 0.18, 1)
-polygon = PackedVector2Array(-12, -9, 10, -12, 11, -10, -12, -7)
-
-[node name="Rod" type="Polygon2D" parent="Hearth"]
-z_index = 1
-color = Color(0.35, 0.36, 0.45, 1)
-polygon = PackedVector2Array(-22, -6, 10, -12, 11, -10, -22, -4)
+modulate = Color(1, 0.5, 0.16, 0.42)
+material = SubResource("add")
+position = Vector2(26, -30)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+flicker = 0.5
+energy = 0.6
+reach = 1.8
 
 [node name="Spit" type="Area2D" parent="Hearth"]
 collision_layer = 0
@@ -71,7 +88,27 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.72, 0.38, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "E: Kızgın şişi göze sapla"
+text = "E: Kızgın şişi kap"
+horizontal_alignment = 1
+
+[node name="Held" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 4
+sprite_frames = ExtResource("sis")
+animation = &"Held"
+centered = false
+offset = Vector2(-56, -56)
+
+[node name="StabPrompt" type="Label" parent="."]
+visible = false
+z_index = 12
+offset_right = 140.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.72, 0.38, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "J: Göze sapla"
 horizontal_alignment = 1
 
 [node name="Sword" type="Node2D" parent="."]
@@ -80,9 +117,39 @@ position = Vector2(760, -150)
 script = ExtResource("sword")
 chain_length = 106.0
 
+[node name="Blade" type="AnimatedSprite2D" parent="Sword"]
+sprite_frames = ExtResource("kilic")
+animation = &"Idle"
+centered = false
+offset = Vector2(-20, -10)
+
+[node name="Glow" type="Sprite2D" parent="Sword"]
+modulate = Color(0.55, 0.85, 1, 0.4)
+material = SubResource("add")
+position = Vector2(0, 26)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+speed = 3.0
+energy = 0.8
+reach = 2.4
+
+[node name="Prompt" type="Label" parent="Sword"]
+visible = false
+top_level = true
+z_index = 12
+offset_right = 140.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.75, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
+theme_override_constants/outline_size = 4
+text = "J: Başını kes"
+horizontal_alignment = 1
+
 [node name="Knot" type="Node2D" parent="Sword" groups=["spirit_seals", "spirit_sight"]]
 z_index = 9
-position = Vector2(0, -40)
+position = Vector2(0, -34)
 script = ExtResource("knot")
 
 [node name="Take" type="Area2D" parent="Sword"]
@@ -92,7 +159,7 @@ monitorable = false
 script = ExtResource("interact")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/Take"]
-position = Vector2(0, 20)
+position = Vector2(0, 34)
 shape = SubResource("near")
 
 [node name="Prompt" type="Label" parent="Sword/Take"]

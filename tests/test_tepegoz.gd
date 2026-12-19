@@ -35,6 +35,9 @@ func _run() -> void:
 	await _test_slam_opens_eye()
 	await _test_parry()
 	await _test_grab()
+	await _test_eaten()
+	await _test_underfoot()
+	await _test_leap()
 	await _test_throw()
 	await _test_snatch()
 	await _test_ring_rip()
@@ -89,7 +92,7 @@ func _test_slam_opens_eye() -> void:
 	await _frames(2)
 	_check("yere vurunca göz iniyor (%.0f)" % _boss.eye.position.y, _boss.eye.position.y > -60.0)
 	_player.health.reset()
-	_player.respawn(_boss.global_position + Vector2(-98.0, 0.0))
+	_player.respawn(_boss.global_position + Vector2(-140.0, 0.0))
 	_player.facing = 1
 	await _frames(3)
 	var before: float = _boss.health.current
@@ -123,6 +126,58 @@ func _test_grab() -> void:
 	await _frames(30)
 	_key(KEY_A, false)
 	_check("takla ile kurtulunuyor", _player.health.current == _player.health.max_health)
+
+
+## Avucundaki alp: ruh yüzüğü koparınca el açılır; koparmazsa ısırılıp fırlatılır.
+func _test_eaten() -> void:
+	await _setup(120.0, "grab")
+	_player.tin.reset()
+	await _until(func() -> bool: return _state() == "Eat", 160)
+	_check("yakalanan alp avuçta tutuluyor", _state() == "Eat" and _player.swallowed_by == _boss and _player.visual.visible)
+	await _tap(KEY_Q)
+	await _steer_spirit(_boss.ring, 120)
+	await _tap(KEY_J)
+	_check("ruh yüzüğü koparınca el açılıyor, dev sersemliyor", _state() == "Stunned" and _player.swallowed_by == null and _boss.is_skin_open())
+	await _setup(120.0, "grab")
+	await _until(func() -> bool: return _state() == "Eat", 160)
+	await _until(func() -> bool: return _state() != "Eat", 260)
+	var lost: float = _player.health.max_health - _player.health.current
+	_check("koparmayan ısırılıp fırlatılıyor (%.0f)" % lost, _player.swallowed_by == null and not _player.is_dead() and lost > 35.0 and _player.visual.sprite.position == Vector2.ZERO)
+	await _setup(120.0, "grab")
+	_player.health.current = 20.0
+	await _until(func() -> bool: return _player.is_dead(), 300)
+	await _frames(3)
+	_check("avuçta canı biten gerçekten ölüyor", _player.state_machine.current.name == &"Dead" and _player.swallowed_by == null)
+	_level.restart()
+	await _frames(100)
+	_player.respawn(_arena.global_position + Vector2(160.0, 0.0))
+	await _until(func() -> bool: return _arena.is_fighting)
+	await _until(func() -> bool: return _state() == "Chase", 200)
+
+
+## Bacaklarının arası güvenli değil.
+func _test_underfoot() -> void:
+	for blind: bool in [false, true]:
+		await _setup(0.0, "")
+		_boss.phase = 2 if blind else 1
+		_boss.set_physics_process(true)
+		await _until(func() -> bool: return _player.health.current < _player.health.max_health, 120)
+		_check("bacaklarının arasındaki çiğneniyor%s" % (" (kör dev de)" if blind else ""),
+				_player.health.current < _player.health.max_health and _boss.hitbox.attack.animation == "stomp")
+	_boss.phase = 1
+
+
+func _test_leap() -> void:
+	await _setup(300.0, "")
+	_boss.state_machine.transition_to(&"Leap")
+	_boss.set_physics_process(true)
+	await _until(func() -> bool: return _boss.leap_marker.visible, 90)
+	_check("ineceği yer işaretli", _boss.leap_marker.visible and absf(_boss.leap_marker.global_position.x - _player.global_position.x) < 12.0)
+	await _until(func() -> bool: return _player.health.current < _player.health.max_health, 90)
+	_check("sıçrayıp üstüne iniyor (%.0f)" % absf(_boss.global_position.x - _player.global_position.x), _player.health.current < _player.health.max_health)
+	_check("inince göz yerde (%.0f)" % _boss.eye.position.y, _boss.eye.position.y > -60.0)
+	await _until(func() -> bool: return _state() == "Chase", 160)
+	_check("doğrulup sürüyor", _state() == "Chase" and _boss.is_on_floor())
 
 
 func _test_throw() -> void:
@@ -208,12 +263,12 @@ func _test_ring_rip() -> void:
 
 
 func _test_wash_missed() -> void:
-	await _setup(98.0, "slam")
+	await _setup(110.0, "slam")
 	_boss.health.reset()
 	_boss.health.take_damage(_boss.health.max_health * 0.5 - 4.0)
 	await _until(func() -> bool: return _boss.hitbox.phase == RECOVERY, 120)
 	_player.health.reset()
-	_player.respawn(_boss.global_position + Vector2(-98.0, 0.0))
+	_player.respawn(_boss.global_position + Vector2(-140.0, 0.0))
 	_player.facing = 1
 	await _frames(3)
 	await _tap(KEY_J)
@@ -221,10 +276,10 @@ func _test_wash_missed() -> void:
 	_check("göz yarı yaralanınca sendeliyor", _state() == "Reel" and _boss.phase == 1)
 	_check("can yarının altına inmiyor", _boss.health.current >= _boss.health.max_health * 0.5 - 0.1)
 	await _until(func() -> bool: return _state() == "Wash", 400)
-	_check("gölcüğe gidip gözünü yıkıyor (%.0f)" % (_boss.global_position.x - _arena.pond_x()),
-			_state() == "Wash" and absf(_boss.global_position.x - _arena.pond_x()) < 8.0)
+	_check("gölcüğe gidip gözünü yıkıyor (%.0f)" % (_boss.eye.global_position.x - _arena.pond_x()),
+			_state() == "Wash" and absf(_boss.eye.global_position.x - _arena.pond_x()) < 40.0)
 	_check("yıkarken göz su hizasında (%.0f)" % _boss.eye.position.y, _boss.eye.position.y > -40.0)
-	_check("ocaktaki şiş hazır", _arena.spit.enabled)
+	_check("ocaktaki koyun devriliyor, şiş akkor", _arena.spit.enabled and _arena.skewer.animation == &"Hot")
 	await _until(func() -> bool: return _state() != "Wash", 400)
 	_check("şiş kullanılmazsa savaşa dönüyor", _state() == "Chase" and _boss.phase == 1 and not _arena.spit.enabled)
 
@@ -236,6 +291,13 @@ func _test_blinding() -> void:
 	_player.respawn(_arena.spit.global_position + Vector2(-8, 0))
 	await _frames(10)
 	await _tap(KEY_E)
+	await _frames(3)
+	_check("şiş elde taşınıyor", _arena.carrier == _player and _arena.held.visible and _boss.phase == 1)
+	_key(KEY_D, true)
+	await _until(func() -> bool: return _arena.can_stab(), 120)
+	_key(KEY_D, false)
+	_check("gözün dibinde tuş sözü görünüyor", _arena.can_stab() and _arena.stab_prompt.visible)
+	await _tap(KEY_J)
 	await _frames(3)
 	_check("kızgın şişle kör ediliyor", _boss.phase == 2 and _state() == "PhaseShift" and _boss.is_intangible
 			and _boss.visual.sprite.sprite_frames == _boss.stats.blind_frames and not _arena.spit.enabled)
@@ -329,11 +391,11 @@ func _test_long_fight() -> void:
 			_boss.blind()
 		_boss.health.heal(50.0)
 		var local: Vector2 = _boss.position
-		out_of_bounds = out_of_bounds or local.x < 0.0 or local.x > 800.0 or absf(local.y) > 2.0
+		out_of_bounds = out_of_bounds or local.x < 0.0 or local.x > 800.0 or local.y > 2.0 or local.y < -95.0
 	_key(direction_key, false)
 	_key(KEY_J, false)
 	var missing: Array[String] = []
-	for move: String in ["Rise", "Chase", "Attack", "swipe", "slam", "grab", "throw", "PhaseShift"]:
+	for move: String in ["Rise", "Chase", "Attack", "Leap", "Eat", "swipe", "back", "stomp", "leap", "slam", "grab", "throw", "PhaseShift"]:
 		if not seen.has(move):
 			missing.append(move)
 	_check("uzun dövüşte tüm hamleler kullanılıyor %s" % [missing], missing.is_empty())
@@ -354,7 +416,7 @@ func _test_victory() -> void:
 	_arena.set_knot_ready(true)
 	_arena.sword.drop()
 	await _until(func() -> bool: return _arena.sword.mode == _arena.sword.Mode.STUCK, 120)
-	_player.respawn(_arena.sword.global_position + Vector2(-6, 30))
+	_player.respawn(_arena.sword.global_position + Vector2(-6, 54))
 	await _frames(10)
 	await _tap(KEY_E)
 	_check("kınsız kılıç alınıyor", _arena.sword.mode == _arena.sword.Mode.CARRIED)

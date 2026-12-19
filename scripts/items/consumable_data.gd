@@ -4,6 +4,7 @@ extends GoodsData
 ## düşmandan düşer, yerde bulunur ya da tüccardan alınır. Etkiler sayıdır, süreli olanları `Boons` yürütür.
 
 @export var max_carry := 5 ## Taşınabilecek en çok sayı; dolunca düşmanlar düşürmez
+@export var bundle := 1 ## Bir alışta ya da bulunuşta gelen sayı (ok demeti)
 @export var usable := true ## Malzeme (kara polad) kullanılmaz, yalnızca harcanır
 @export var heal := 0.0 ## Anında dolan can
 @export var heal_over := 0.0 ## heal_time boyunca yavaş yavaş dolan can
@@ -47,7 +48,7 @@ func amount_text(_player: Player) -> String:
 
 func grant(_player: Player) -> void:
 	var is_first := usable and not GameManager.goods.has(id)
-	GameManager.add_goods(id, 1, max_carry)
+	GameManager.add_goods(id, bundle, max_carry)
 	if is_first: # İlk bulunan, boş yer varsa kendiliğinden kemere girer
 		GameManager.add_quick(id)
 

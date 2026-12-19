@@ -279,5 +279,7 @@ func from_dict(data: Dictionary) -> void:
 	goods_changed.emit()
 	for flag in data.get("flags", []):
 		set_flag(str(flag))
+	if has_flag(WEAPON + "yay") and not goods.has("ok"):
+		goods["ok"] = 16 # Eski kayıt: ok ağaçta doluyordu, sadak boş kalmasın
 	dropped_position = Vector2(float(data.get("dropped_x", 0.0)), float(data.get("dropped_y", 0.0)))
 	kut_changed.emit(kut)

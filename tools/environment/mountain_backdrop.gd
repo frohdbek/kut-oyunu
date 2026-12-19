@@ -1,54 +1,63 @@
 extends "res://tools/environment/backdrop.gd"
-## Bölge 3 arka planı: Tepegöz'ün dağı. Soğuk gece göğü, sivri kayalık zirveler, yakında iri kaya blokları.
+## Bölge 3 arka planı: Tepegöz'ün dağı. Kanlı şafak göğü ve ocağın isi, sivri kayalık zirveler, yakında iri kaya blokları.
 ## Gök ekrana sabittir; öbür katmanlar WIDTH pikselde bir dikişsiz tekrar eder.
 
+## Şafak: yukarıda soğuk kül rengi, ufukta kanlı altın. Mağaranın ağzından çıkan is göğü boyar.
 const DAG_SKY: Array[Color] = [
-	Color("05070d"), Color("080b13"), Color("0c1019"), Color("111520"), Color("171a27"),
-	Color("1f202e"), Color("2a2734"), Color("372e37"),
+	Color("1c1a26"), Color("292430"), Color("3a2f38"), Color("54393b"), Color("75463a"),
+	Color("9a5a38"), Color("c17a3e"), Color("e2a552"),
 ]
-const SMALL_MOON := Vector2(96, 48)
-const CRAG_FAR: Array[Color] = [Color("12131d"), Color("191a26"), Color("222331"), Color("33343f")]
-const CRAG_MIDDLE: Array[Color] = [Color("0d0d15"), Color("13131c"), Color("1b1a24"), Color("292731")]
-const CRAG_NEAR: Array[Color] = [Color("08080d"), Color("0e0d14"), Color("16141c"), Color("221f28")]
+const SUN := Vector2(392, 168) ## Henüz doğmadı; sırtın ardında
+const SMOKE: Array[Color] = [Color("17131a"), Color("221a20"), Color("30242a")]
+const CRAG_FAR: Array[Color] = [Color("3a2a30"), Color("4b3436"), Color("66443c"), Color("a06a45")]
+const CRAG_MIDDLE: Array[Color] = [Color("231a20"), Color("2f2226"), Color("422d2b"), Color("744a35")]
+const CRAG_NEAR: Array[Color] = [Color("120d10"), Color("1b1316"), Color("281b1b"), Color("452e25")]
 
 
 static func images() -> Dictionary[String, Image]:
 	return {
-		magara_sky = _night(),
-		magara_far = _crags(CRAG_FAR, 150.0, 70.0, 1),
-		magara_middle = _crags(CRAG_MIDDLE, 178.0, 52.0, 2),
-		magara_near = _boulders(),
+		magara_sky = _dawn(),
+		magara_far = _crags(CRAG_FAR, 150.0, 70.0, 1, 1.0),
+		magara_middle = _crags(CRAG_MIDDLE, 178.0, 52.0, 2, 1.0),
+		magara_near = _boulders(1.0),
 	}
 
 
-static func _night() -> Image:
+static func _dawn() -> Image:
 	var image := Image.create_empty(SCREEN.x, SCREEN.y, false, Image.FORMAT_RGBA8)
 	for y in SCREEN.y:
 		for x in SCREEN.x:
-			var height := clampf(y / 190.0, 0.0, 1.0)
-			var value := pow(height, 1.3) * (DAG_SKY.size() - 1.0) * 0.85
-			value += maxf(0.0, 1.0 - Vector2(x, y).distance_to(SMALL_MOON) / 80.0) * 1.3
+			var height := clampf(y / 178.0, 0.0, 1.0)
+			var value := pow(height, 1.6) * (DAG_SKY.size() - 1.0) * 0.72
+			value += maxf(0.0, 1.0 - (Vector2(x, y) - SUN).length() / 190.0) * 2.4
+			# Uzun, ince şafak bulutları
+			var streak := sin(y * 0.55 + sin(x * 0.011) * 3.0) + sin(y * 0.23 + x * 0.013 + 2.0)
+			if streak > 1.1 and y < 165:
+				value -= (streak - 1.1) * 1.6 * height
 			image.set_pixel(x, y, _blend(DAG_SKY, value))
-	var random := RandomNumberGenerator.new()
-	random.seed = 31
-	for i in 150:
-		var at := Vector2i(random.randi_range(1, SCREEN.x - 2), random.randi_range(1, 150))
-		if Vector2(at).distance_to(SMALL_MOON) < 26.0:
-			continue
-		image.set_pixelv(at, Color("323748").lerp(Color("cfd3e0"), random.randf() * (1.0 - at.y / 200.0)))
-	# Küçük, soluk ay; ışığı sahnedeki ay ışığıdır.
-	for y in range(-11, 12):
-		for x in range(-11, 12):
-			var offset := Vector2(x, y) / 10.0
-			if offset.length() <= 1.0:
-				var value := 2.6 - maxf(0.0, offset.dot(Vector2(0.7, 0.7)) + 0.2) * 1.7
-				image.set_pixel(int(SMALL_MOON.x) + x, int(SMALL_MOON.y) + y, MOON_TONES[clampi(_dither(value, x, y), 0, 3)])
+	# Son yıldızlar
+	for i in 26:
+		var at := Vector2i(int(_noise(i, 1, 31) * 478.0), int(_noise(i, 2, 31) * 60.0))
+		image.set_pixelv(at, image.get_pixelv(at).lerp(Color("e8dcc8"), 0.25 + _noise(i, 3, 31) * 0.3))
+	# Dağın içindeki ocağın isi: geniş, yana yatan duman
+	for i in 70:
+		var t := i / 69.0
+		var center := Vector2(150.0 + t * 150.0 + sin(t * 9.0) * 9.0, 176.0 - pow(t, 0.8) * 168.0)
+		var radius := 7.0 + t * 34.0
+		for y in range(int(center.y - radius), int(center.y + radius)):
+			for x in range(int(center.x - radius), int(center.x + radius)):
+				if not Rect2i(Vector2i.ZERO, SCREEN).has_point(Vector2i(x, y)):
+					continue
+				var away := Vector2(x - center.x, y - center.y).length() / radius
+				if away < 1.0:
+					var here := image.get_pixel(x, y)
+					image.set_pixel(x, y, here.lerp(SMOKE[2 if x - center.x > radius * 0.2 else 1], (1.0 - away) * 0.17 * (1.15 - t)))
 	return image
 
 
 ## Kırık sırtlı zirveler. Her tepe iki yamaçtır; yamaçları sürekli gürültü kırar.
-## Ay soldan vurur: öndeki tepenin sol yamacı aydınlıktır.
-static func _crags(ramp: Array[Color], base: float, rise: float, salt: int) -> Image:
+## Güneş sağdan doğar: tepelerin sağ yamacı aydınlıktır.
+static func _crags(ramp: Array[Color], base: float, rise: float, salt: int, lit_side := -1.0) -> Image:
 	var image := Image.create_empty(WIDTH, SCREEN.y, false, Image.FORMAT_RGBA8)
 	var peaks := 6 + salt * 3
 	for x in WIDTH:
@@ -63,7 +72,7 @@ static func _crags(ramp: Array[Color], base: float, rise: float, salt: int) -> I
 			var here := base - height + pow(absf(side), 0.92) * slope + jag * minf(absf(side) / 12.0, 1.0)
 			if here < top:
 				top = here
-				lit = side < 0.0
+				lit = side * lit_side > 0.0
 		for y in range(maxi(int(top), 0), SCREEN.y):
 			var depth := (y - top) / 70.0
 			var value := (2.4 if lit else 1.2) - depth * 1.5
@@ -87,7 +96,7 @@ static func _smooth(x: float, cycles: int, salt: int) -> float:
 
 
 ## Yakın yamaç: yuvarlak kaya blokları ve aralarda kuru dikenler.
-static func _boulders() -> Image:
+static func _boulders(lit_side := -1.0) -> Image:
 	var image := Image.create_empty(WIDTH, SCREEN.y, false, Image.FORMAT_RGBA8)
 	var ground := [[1, 6.0, 0.2], [4, 4.0, 0.5], [9, 1.5, 0.1]]
 	for x in WIDTH:
@@ -101,7 +110,7 @@ static func _boulders() -> Image:
 				var offset := Vector2(x - center.x, minf(y - center.y, 0.0)) / radius
 				var inside := pow(absf(offset.x), 2.2) + pow(absf(offset.y), 2.2)
 				if inside < 1.0:
-					var value := 1.0 + (0.9 if offset.x < -0.1 and offset.y < -0.3 else 0.0) - maxf(offset.y, 0.0)
+					var value := 1.0 + (0.9 if offset.x * lit_side > 0.1 and offset.y < -0.3 else 0.0) - maxf(offset.y, 0.0)
 					image.set_pixel(posmod(x, WIDTH), y, CRAG_NEAR[clampi(_dither(value, x, y), 0, 3)])
 	for i in 40:
 		var x := _noise(i, 6, 43) * WIDTH

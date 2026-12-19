@@ -42,6 +42,7 @@ var _icons := {
 	kam_cingiragi = _kam_cingiragi,
 	kara_tilki_borku = _kara_tilki_borku,
 	kurut = _kurut,
+	ok = _ok,
 	kak_et = _kak_et,
 	ardic = _ardic,
 	merhem = _merhem,
@@ -285,6 +286,19 @@ func _kirik_tamga(canvas: Canvas) -> void:
 		for i in points.size() - 1:
 			canvas.capsule(points[i], points[i + 1], 1.0, 1.0, Palette.IRON)
 	canvas.dot(Vector2(4, -6), Palette.EMBER[2])
+
+
+## Ok demeti: kirişle bağlı üç ok, telekleri aşağıda.
+func _ok(canvas: Canvas) -> void:
+	for i in 3:
+		var tail := Vector2(-7 + i * 2.5, 9 - i * 0.6)
+		var tip := Vector2(0 + i * 4.0, -8 + i * 2.2)
+		canvas.capsule(tail, tip, 0.9, 0.8, Palette.LEATHER)
+		var along := (tip - tail).normalized()
+		canvas.capsule(tip, tip + along * 3.5, 1.9, 0.4, Palette.IRON)
+		for side: float in [-1.0, 1.0]:
+			canvas.capsule(tail + along * 5.0, tail + along * 0.5 + along.orthogonal() * side * 2.4, 0.7, 1.0, Palette.CRIMSON if i == 1 else Palette.BONE)
+	canvas.line(Vector2(-4, 1), Vector2(4, 4), Palette.GOLD[2])
 
 
 ## Kurut: kurutulmuş yoğurt topakları, bez üstünde.

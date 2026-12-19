@@ -24,7 +24,7 @@ texture = ExtResource("sky")
 centered = false
 
 [node name="Bayterek" parent="." instance=ExtResource("landmark")]
-modulate = Color(0.68, 0.66, 0.78, 1)
+modulate = Color(0.62, 0.42, 0.42, 1)
 near_from = 0.35
 near_to = 0.45
 

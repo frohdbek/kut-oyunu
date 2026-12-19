@@ -195,7 +195,7 @@ position = Vector2(3104, 432)
 
 [node name="KurganOdaLore" parent="." unique_id=1948902284 instance=ExtResource("29_2rfs5")]
 position = Vector2(3104, 432)
-lines = PackedStringArray("Küçük bir kurgan. Ölünün yanına bakır bir ayna koymuşlar.", "Tamganın sahibi burada yatıyor. Obasını göçürüp geri dönmüş, ölmüş.")
+lines = PackedStringArray("Küçük bir kurgan. Ölünün yanına bakır bir ayna koymuşlar.", "Tamganın sahibi burada yatıyor. Obasını göçürüp geri dönmüş, ölmüş.", "Yanında tek bir ok. Sapında hanın buyruğu kazılı: boyunu topla, batıya getir. Ok atılmamış.")
 flag = "yazi:tamga_mezari"
 
 [node name="KurtTug" parent="." unique_id=121858725 instance=ExtResource("21_d1knc")]

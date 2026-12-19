@@ -17,6 +17,7 @@ signal unity_changed(active: bool) ## Kut bedenle birleşti ya da ayrıldı
 signal unity_refused(reason: String)
 signal blinded(duration: float) ## Kuzgun gözünü oydu: ekran kenarı kararır
 
+const ARROWS := "ok" ## data/items/ok.tres
 const TELEPORT_STEP := 48.0 ## Bir karede bundan uzağa giden alp ışınlanmıştır, px
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Jump": &"jump",
@@ -89,7 +90,14 @@ var _slow_left := 0.0 ## Üzüt değdikçe alp ağırlaşır
 @onready var visual: PlayerVisual = $Visual
 @onready var health: HealthComponent = $Health
 @onready var stamina: StaminaComponent = $Stamina
-var arrows := 0 ## Yayın kalan oku
+## Yayın kalan oku: heybede sarf eşyası olarak durur, kayda geçer, bezirgandan alınır (OT-24).
+var arrows: int:
+	get:
+		return GameManager.goods_count(ARROWS)
+	set(value):
+		GameManager.goods[ARROWS] = value
+		GameManager.goods_changed.emit()
+		arrows_changed.emit(value)
 @onready var flask: FlaskComponent = $Flask
 @onready var tin: TinComponent = $Tin
 @onready var boons := Boons.new()
@@ -349,13 +357,18 @@ func blind(duration: float) -> void:
 	blinded.emit(duration)
 
 
-## Yayın oku: sayılıdır, ağaçta dolar. Ok kalmamışsa kiriş boş çınlar.
+## Yayla birlikte gelen ilk sadak; sonrası bezirgandan.
+func _fill_quiver(found: WeaponData) -> void:
+	if found.light_combo[0].projectile != null and not GameManager.goods.has(ARROWS):
+		arrows = stats.arrow_capacity
+
+
+## Yayın oku sayılıdır, ağaçta dolmaz. Ok kalmamışsa kiriş boş çınlar.
 func release_arrow(attack: AttackData) -> void:
 	if arrows <= 0:
 		AudioManager.play_at(&"ui_back", global_position)
 		return
 	arrows -= 1
-	arrows_changed.emit(arrows)
 	var arrow: Projectile = attack.projectile.instantiate()
 	arrow.position = position + Vector2(attack.offset.x * facing, attack.offset.y)
 	get_parent().add_child(arrow)
@@ -638,6 +651,7 @@ func equip(new_weapon: WeaponData) -> void:
 
 ## Silahı eldekine dokunmadan boş yuvaya koyar; boş yuva yoksa yalnızca heybede durur.
 func stow_weapon(new_weapon: WeaponData) -> void:
+	_fill_quiver(new_weapon)
 	var empty := GameManager.weapon_slots.find("")
 	if empty != -1 and new_weapon.id not in GameManager.weapon_slots:
 		GameManager.weapon_slots[empty] = new_weapon.id
@@ -646,6 +660,7 @@ func stow_weapon(new_weapon: WeaponData) -> void:
 
 ## Yeni bulunan silah boş yuvaya girer, yoksa eldekinin yerini alır; her iki durumda kuşanılır.
 func take_weapon(new_weapon: WeaponData) -> void:
+	_fill_quiver(new_weapon)
 	var empty := GameManager.weapon_slots.find("")
 	if empty != -1 and new_weapon.id not in GameManager.weapon_slots:
 		GameManager.active_slot = empty
@@ -754,10 +769,13 @@ func _read_belt() -> void:
 
 
 ## Yutpa yutar: beden görünmez, karnın içinde kalır. null verilince dışarı tükürülür.
-func swallow(by: Node2D) -> void:
+## shown: beden görünür kalır (devin avucunda); yerini tutan çizer.
+func swallow(by: Node2D, shown := false) -> void:
 	unite(false)
 	swallowed_by = by
-	visual.visible = by == null
+	visual.visible = by == null or shown
+	visual.sprite.position = Vector2.ZERO
+	visual.sprite.rotation = 0.0
 	velocity = Vector2.ZERO
 	if by == null:
 		is_invulnerable = false
@@ -766,7 +784,8 @@ func swallow(by: Node2D) -> void:
 func die() -> void:
 	if swallowed_by != null:
 		swallow(null)
-	if is_dead():
+	# Cana bakılmaz: eriyen, gagalanan ya da yanan beden buraya canı zaten bitmişken gelir (OT-32).
+	if state_machine.current.name == &"Dead":
 		return
 	if horse != null:
 		dismount()
@@ -780,8 +799,6 @@ func restore() -> void:
 	health.reset()
 	stamina.reset()
 	flask.refill()
-	arrows = stats.arrow_capacity
-	arrows_changed.emit(arrows)
 	boons.clear()
 	poison.cure()
 	unite(false)

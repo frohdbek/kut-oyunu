@@ -9,8 +9,7 @@ enum Mode { HANGING, FALLING, STUCK, CARRIED }
 @export var chain_length := 96.0 ## Tavandan kılıcın kabzasına, px
 @export var bob := 8.0 ## Asılıyken inip kalkma, px
 @export var fall_speed := 420.0
-@export var behead_range := 70.0 ## Taşıyan, dev bu kadar yakınken başını keser, px
-@export var blade_color := Color("c9d2dc")
+@export var behead_range := 96.0 ## Taşıyan, dev bu kadar yakınken başını keser, px
 @export var chain_color := Color("595b72")
 
 var mode := Mode.HANGING
@@ -19,9 +18,13 @@ var _time := 0.0
 var _rest := Vector2.ZERO
 var _ground_y := 0.0
 var _player: Player
+var _glow := 0.0 ## Düğüm hazır olunca kılıç ışıldar
 
 @onready var knot: SwordKnot = $Knot
 @onready var take: Interactable = $Take
+@onready var blade: AnimatedSprite2D = $Blade
+@onready var light: FlickerLight = $Glow
+@onready var prompt: Label = $Prompt
 
 
 func _ready() -> void:
@@ -34,15 +37,19 @@ func _physics_process(delta: float) -> void:
 	if GameFeel.is_frozen():
 		return
 	_time += delta
+	light.lit = move_toward(light.lit, 1.0 if _glow > 0.0 else 0.12, delta * 1.5)
+	prompt.hide()
 	match mode:
 		Mode.HANGING:
-			position = _rest + Vector2(0, sin(_time * 1.6) * bob)
+			position = _rest + Vector2(sin(_time * 34.0) * 1.2 * float(knot.is_ready), sin(_time * 1.6) * bob)
 		Mode.FALLING:
 			position.y = minf(position.y + fall_speed * delta, _ground_y)
 			if position.y >= _ground_y:
 				_stick()
 		Mode.CARRIED:
-			global_position = _player.global_position + Vector2(-_player.facing * 6.0, -30.0)
+			global_position = _player.global_position + Vector2(-_player.facing * 4.0, -24.0)
+			blade.rotation = -2.5 * _player.facing
+			_show_prompt()
 			if Input.is_action_just_pressed(&"light_attack"):
 				_try_behead()
 	queue_redraw()
@@ -50,12 +57,17 @@ func _physics_process(delta: float) -> void:
 
 func set_knot_ready(ready: bool) -> void:
 	knot.is_ready = ready and mode == Mode.HANGING
+	if knot.is_ready:
+		_shine(true)
 
 
 func restore() -> void:
 	mode = Mode.HANGING
 	position = _rest
 	_player = null
+	show()
+	_shine(false)
+	blade.rotation = 0.0
 	knot.is_ready = false
 	knot.show()
 	take.enabled = false
@@ -71,6 +83,7 @@ func drop() -> void:
 
 func _stick() -> void:
 	mode = Mode.STUCK
+	blade.rotation = 0.1
 	take.enabled = true
 	GameFeel.shake(3.0)
 	GameFeel.spawn_dust(get_parent(), global_position, 0.8)
@@ -99,31 +112,29 @@ func _try_behead() -> void:
 	hide()
 
 
+func _shine(on: bool) -> void:
+	_glow = float(on)
+	blade.play(&"Ready" if on else &"Idle")
+
+
+func _show_prompt() -> void:
+	var boss := get_tree().get_first_node_in_group(&"tepegoz") as Tepegoz
+	prompt.visible = boss != null and boss.can_be_beheaded()
+	if prompt.visible:
+		prompt.global_position = boss.eye.global_position + Vector2(-70.0, -60.0)
+
+
 func _floor_below() -> float:
 	var from := global_position
 	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 400), 1)
 	var found := get_world_2d().direct_space_state.intersect_ray(query)
-	return (found.position.y - get_parent().global_position.y - 34.0) if not found.is_empty() else position.y + 100.0
+	return (found.position.y - get_parent().global_position.y - 54.0) if not found.is_empty() else position.y + 100.0
 
 
 func _draw() -> void:
-	var outline := Color(0.04, 0.035, 0.07)
-	if mode == Mode.HANGING or mode == Mode.FALLING:
-		var top := Vector2(0, -chain_length - (position.y - _rest.y))
-		if mode == Mode.HANGING:
-			for i in int(-top.y / 5.0):
-				var at := Vector2(0, top.y + i * 5.0)
-				draw_rect(Rect2(at + Vector2(-1, 0), Vector2(2, 3) if i % 2 else Vector2(3, 2)), chain_color)
-	var tilt := 0.0
-	if mode == Mode.STUCK:
-		tilt = 0.12
-	elif mode == Mode.CARRIED:
-		tilt = -2.4 * (_player.facing if _player != null else 1)
-	draw_set_transform(Vector2.ZERO, tilt)
-	# Kabza yukarıda, ağız aşağıda; kınsız, çıplak demir
-	draw_rect(Rect2(-1.5, 0, 3, 8), Color("5e3d2e"))
-	draw_rect(Rect2(-5, 8, 10, 2), Color("9a7130"))
-	draw_rect(Rect2(-2.5, 10, 5, 30), outline)
-	draw_rect(Rect2(-1.5, 10, 3, 29), blade_color)
-	draw_line(Vector2(-0.5, 11), Vector2(-0.5, 37), Color.WHITE, 1.0)
-	draw_set_transform(Vector2.ZERO)
+	if mode != Mode.HANGING:
+		return
+	var top := -chain_length - (position.y - _rest.y)
+	for i in int((-top - 8.0) / 5.0):
+		draw_rect(Rect2(Vector2(-1.5, top + i * 5.0), Vector2(2, 4) if i % 2 else Vector2(4, 3)), Color(0.04, 0.035, 0.07))
+		draw_rect(Rect2(Vector2(-1, top + i * 5.0), Vector2(1, 3) if i % 2 else Vector2(3, 2)), chain_color)

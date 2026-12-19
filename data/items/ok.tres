@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ok.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+max_carry = 48
+bundle = 8
+usable = false
+id = "ok"
+display_name = "Ok"
+description = "Kayın sapı, kartal teleği, demir temren. Yay buyurur, ok gider: eskiler elçiye de ok derdi.\n\nYalnızca yayla atılır. Ağaçta dolmaz; bezirgan demetle satar."
+icon = ExtResource("icon")

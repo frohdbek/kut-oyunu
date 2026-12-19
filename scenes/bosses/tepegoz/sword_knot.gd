@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	var alpha := (1.0 if _is_seen else 0.55) if is_ready else dormant_alpha
-	var pulse := 1.0 + sin(_time * 5.0) * 0.12 * float(is_ready)
+	var pulse := (1.7 + sin(_time * 5.0) * 0.25) if is_ready else 1.0
 	draw_circle(Vector2.ZERO, 5.0 * pulse, Color(color, 0.25 * alpha))
 	draw_arc(Vector2.ZERO, 4.0 * pulse, 0.0, TAU, 12, Color(color, alpha), 1.0)
 	draw_line(Vector2(-3, -3), Vector2(3, 3), Color(color, alpha), 1.0)

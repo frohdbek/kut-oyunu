@@ -2,7 +2,7 @@ extends RefCounted
 ## Döngülü ortam sesleri. Sessizliğe yakın: rüzgâr, ateş, uzak sesler.
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0, yazi_gece = -20.0, yazi_sabah = -20.0}
+const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0, yazi_gece = -20.0, yazi_sabah = -20.0, dag = -20.0, magara = -19.0}
 
 
 func build(id: String) -> Synth:
@@ -125,4 +125,37 @@ func yazi_sabah() -> Synth:
 	for at: float in [10.5, 11.1]:
 		s.voice(at, 0.45, [520.0, 600.0, 560.0], [[[700.0, 1300.0], 5.0, 1.0]], 0.035, 0.05, 0.15, 0.01, 0.1)
 	s.reverb(0.7, 3.2)
+	return s
+
+
+## Dağ eteği, şafak: kayalarda kesilen rüzgâr, sahipsiz kalmış koyunların çanı, bir karga.
+func dag() -> Synth:
+	var s := Synth.new(34.0, true, 31)
+	_wind(s, 340.0, 260.0, 1.6, 1.0)
+	_wind(s, 1100.0, 600.0, 5.0, 0.2)
+	for at: float in [4.2, 4.9, 12.6, 13.1, 14.0, 25.3, 26.4]:
+		for partial: float in [1.0, 2.71, 4.3]:
+			s.tone(at, 0.5, 620.0 * partial, 616.0 * partial, 0.022 / partial, 0.002, 0.16)
+	for at: float in [8.6, 9.2, 21.0]:
+		s.voice(at, 0.34, [520.0, 470.0, 400.0], [[[900.0, 1600.0], 4.0, 1.0]], 0.035, 0.03, 0.12, 0.05, 0.5)
+	s.reverb(0.6, 3.0)
+	return s
+
+
+## Tepegöz'ün mağarası: dağın içinde uyuyan devin ağır soluğu, damlayan su, uzakta kayan taş.
+func magara() -> Synth:
+	var s := Synth.new(30.0, true, 32)
+	_wind(s, 90.0, 30.0, 1.2, 0.7)
+	# Beş ağır soluk: alış gürültülü, veriş hırıltılı
+	for i in 5:
+		var at := i * 6.0 + 0.4
+		s.noise(at, 2.2, 240.0, 420.0, 2.0, 0.16, 1.2, 0.5)
+		s.voice(at + 2.6, 2.4, [52.0, 49.0, 44.0], [[[170.0, 420.0, 900.0], 4.0, 1.0]], 0.14, 0.5, 1.2, 0.03, 0.5)
+	for at: float in [1.9, 5.3, 11.2, 11.9, 17.4, 23.8, 28.1]:
+		var pitch := s.rng.randf_range(800.0, 1300.0)
+		s.tone(at, 0.12, pitch * 0.8, pitch * 1.6, 0.06, 0.002, 0.03)
+	for at: float in [9.1, 20.6]:
+		for i in 7:
+			s.noise(at + i * 0.11 + s.rng.randf() * 0.06, 0.05, 900.0 - i * 60.0, 400.0, 2.0, 0.07, 0.001, 0.02)
+	s.reverb(0.85, 3.4)
 	return s

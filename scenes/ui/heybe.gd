@@ -379,7 +379,7 @@ func _stats(item: ItemData) -> String:
 	var lines := ("Kademe +%d\n" % level if level > 0 else "") + "Hafif %d   Ağır %d" % [
 		roundi(weapon.light_combo[0].damage * power), roundi(weapon.heavy_attack.damage * power)]
 	if weapon.light_combo[0].projectile != null:
-		lines += "\nOk %d / %d" % [_player.arrows, _player.stats.arrow_capacity]
+		lines += "\nOk %d, bezirgan satar" % _player.arrows
 	if weapon.all_attacks().any(func(attack: AttackData) -> bool: return attack != null and attack.breaks_guard):
 		lines += "\nKalkan yarar"
 	return lines

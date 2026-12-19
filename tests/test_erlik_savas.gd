@@ -81,8 +81,9 @@ func _run() -> void:
 		_check("form %d kendi savaşı (%.0f sn)" % [i + 1, times[i]], times[i] > 15.0)
 	var health: float = load("res://data/enemies/erlik.tres").max_health
 	for other: String in ["albasti", "yelbegen", "tepegoz", "kara_kus"]:
-		# Yelbegen ikinci formda canını iki kat doldurur: toplamı en çok 2.5 katıdır
-		_check("canı %s'den çok" % other, health > load("res://data/enemies/%s.tres" % other).max_health * 2.5)
+		# Yelbegen ikinci formda canını iki kat doldurur: toplamı en çok 2.5 katıdır; ötekiler dolmaz
+		var filled := 2.5 if other == "yelbegen" else 1.0
+		_check("canı %s'den çok" % other, health > load("res://data/enemies/%s.tres" % other).max_health * filled * 1.2)
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))

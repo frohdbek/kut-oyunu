@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kinsiz_kilic.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kinsiz_kilic_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 40, 80)
+
+[sub_resource type="AtlasTexture" id="Ready_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 80, 40, 80)
+
+[sub_resource type="AtlasTexture" id="Ready_1"]
+atlas = SubResource("lit")
+region = Rect2(40, 80, 40, 80)
+
+[sub_resource type="AtlasTexture" id="Ready_2"]
+atlas = SubResource("lit")
+region = Rect2(80, 80, 40, 80)
+
+[sub_resource type="AtlasTexture" id="Ready_3"]
+atlas = SubResource("lit")
+region = Rect2(120, 80, 40, 80)
+
+[sub_resource type="AtlasTexture" id="Ready_4"]
+atlas = SubResource("lit")
+region = Rect2(160, 80, 40, 80)
+
+[sub_resource type="AtlasTexture" id="Ready_5"]
+atlas = SubResource("lit")
+region = Rect2(200, 80, 40, 80)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Ready_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Ready_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Ready_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Ready_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Ready_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Ready_5")
+}],
+"loop": true,
+"name": &"Ready",
+"speed": 8.0
+}]

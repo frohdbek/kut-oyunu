@@ -4,6 +4,9 @@
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
 [ext_resource type="Resource" path="res://data/attacks/tepegoz_swipe.tres" id="swipe"]
 [ext_resource type="Resource" path="res://data/attacks/tepegoz_slam.tres" id="slam"]
+[ext_resource type="Resource" path="res://data/attacks/tepegoz_back.tres" id="back"]
+[ext_resource type="Resource" path="res://data/attacks/tepegoz_stomp.tres" id="stomp"]
+[ext_resource type="Resource" path="res://data/attacks/tepegoz_leap.tres" id="leap"]
 [ext_resource type="Resource" path="res://data/attacks/tepegoz_grab.tres" id="grab"]
 [ext_resource type="Resource" path="res://data/attacks/tepegoz_throw.tres" id="throw"]
 [ext_resource type="Resource" path="res://data/enemies/tepegoz_eye.tres" id="eye"]
@@ -12,16 +15,16 @@
 [resource]
 script = ExtResource("1")
 display_name = "Tepegöz"
-max_health = 820.0
-kut_reward = 1200
+max_health = 1250.0
+kut_reward = 1500
 poise = 300.0
 poise_reset_time = 4.0
 heavy_stagger = 1.0
 can_be_ripped = false
-move_speed = 40.0
-turn_delay = 0.4
+move_speed = 62.0
+turn_delay = 0.3
 vertical_range = 220.0
-attack_range = 100.0
+attack_range = 128.0
 hurt_duration = 0.7
 stun_duration = 2.4
 death_duration = 3.0
@@ -35,3 +38,13 @@ blind_frames = ExtResource("blind")
 alert_sound = &"tepegoz_roar"
 death_sound = &"tepegoz_death"
 blood_color = Color(0.62, 0.1, 0.08, 1)
+think_time = Vector2(0.35, 0.8)
+phase_two_think_time = Vector2(0.2, 0.5)
+ring_cut_time = 5.0
+ring_return_time = 8.0
+blind_speed = 125.0
+sight_range = 130.0
+snatch_reach = 150.0
+back_attack = ExtResource("back")
+stomp_attack = ExtResource("stomp")
+leap_attack = ExtResource("leap")

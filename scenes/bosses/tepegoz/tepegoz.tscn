@@ -23,14 +23,17 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="Stunned"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="Dead"]
 
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_leap.gd" id="Leap"]
+[ext_resource type="Script" path="res://scenes/bosses/tepegoz/states/tepegoz_eat.gd" id="Eat"]
+
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(44, 98)
+size = Vector2(52, 124)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
-size = Vector2(84, 110)
+size = Vector2(112, 136)
 
 [sub_resource type="RectangleShape2D" id="eye"]
-size = Vector2(24, 26)
+size = Vector2(36, 34)
 
 [node name="Tepegoz" type="CharacterBody2D" groups=["enemies", "tepegoz"]]
 collision_layer = 4
@@ -42,10 +45,10 @@ stats = ExtResource("stats")
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
 script = ExtResource("shadow_script")
-half_width = 30.0
+half_width = 46.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -49)
+position = Vector2(0, -62)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -61,10 +64,10 @@ jolt_distances = Array[float]([1.0, 2.0, 2.0])
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-96, -170)
+offset = Vector2(-156, -256)
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -55)
+position = Vector2(0, -68)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
@@ -82,7 +85,7 @@ script = ExtResource("hitbox")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 
 [node name="FloorCheck" type="RayCast2D" parent="."]
-position = Vector2(26, -4)
+position = Vector2(30, -4)
 target_position = Vector2(0, 12)
 enabled = false
 
@@ -91,11 +94,11 @@ script = ExtResource("health")
 
 [node name="Ring" type="Node2D" parent="." groups=["spirit_seals", "spirit_sight"]]
 z_index = 9
-position = Vector2(24, -50)
+position = Vector2(25, -26)
 script = ExtResource("ring")
 
 [node name="Eye" type="Area2D" parent="."]
-position = Vector2(34, -109)
+position = Vector2(74, -128)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
@@ -104,6 +107,27 @@ script = ExtResource("hurtbox")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Eye"]
 position = Vector2(0, 4)
 shape = SubResource("eye")
+
+[node name="LeapMarker" type="Node2D" parent="."]
+visible = false
+top_level = true
+z_index = 9
+
+[node name="Wide" type="ColorRect" parent="LeapMarker"]
+offset_left = -96.0
+offset_top = -2.0
+offset_right = 96.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.85, 0.15, 0.2, 0.55)
+
+[node name="Core" type="ColorRect" parent="LeapMarker"]
+offset_left = -50.0
+offset_top = -3.0
+offset_right = 50.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.35, 0.3, 0.8)
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("machine")
@@ -121,6 +145,12 @@ script = ExtResource("Chase")
 
 [node name="Attack" type="Node" parent="StateMachine"]
 script = ExtResource("Attack")
+
+[node name="Leap" type="Node" parent="StateMachine"]
+script = ExtResource("Leap")
+
+[node name="Eat" type="Node" parent="StateMachine"]
+script = ExtResource("Eat")
 
 [node name="Snatch" type="Node" parent="StateMachine"]
 script = ExtResource("Snatch")

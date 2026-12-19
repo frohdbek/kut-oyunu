@@ -75,5 +75,5 @@ func _refresh() -> void:
 	kut_label.text = "Kut  %d" % GameManager.kut
 	for i in _buttons.size():
 		var item: ConsumableData = _merchant.stock[i]
-		_buttons[i].text = "%s   %d Kut   (%d/%d)" % [item.display_name, _merchant.price_of(item), item.count(), item.max_carry]
+		_buttons[i].text = "%s   %d Kut   (%d/%d)" % [item.display_name + (" ×%d" % item.bundle if item.bundle > 1 else ""), _merchant.price_of(item), item.count(), item.max_carry]
 		_buttons[i].self_modulate = Color.WHITE if _merchant.can_afford(item) and item.can_drop() else UNAFFORDABLE

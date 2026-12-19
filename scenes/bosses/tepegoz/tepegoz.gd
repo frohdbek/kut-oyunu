@@ -3,6 +3,7 @@ extends Boss
 ## Peri anasının yüzüğü derisini kılıca kapatır; yalnızca tepesindeki tek gözü yaralanır.
 ## Göz yüksektedir: dev eğilince (yumruk, yakalama, sersemleme) ya da fırlattığı kayanın üstünden erişilir.
 ## Göz ruhu da görür: önündeki ruhu kapar, Tin'ini emer. Bakmıyorken ruh yüzüğü koparırsa deri bir süre açılır.
+## Bacaklarının arasına gireni çiğner, uzaktakinin üstüne sıçrar, yakaladığını avucunda ısırır (OT-23).
 ## Göz yarı yaralanınca gölcüğe gidip gözünü yıkar; ocaktaki kızgın şişle kör edilir (faz 2).
 ## Kör dev sese saldırır. Canı azalınca diz çöker; zincirdeki kınsız kılıç düşürülüp onunla başı kesilir.
 
@@ -11,7 +12,7 @@ const NOISY_STATES: Array[StringName] = [
 	&"Sprint", &"Roll", &"LightAttack", &"HeavyAttack", &"AirAttack", &"SpecialAttack", &"Execute", &"Heal",
 ]
 ## Gözün yere eğildiği, ruhu göremediği durumlar.
-const BLIND_SPOTS: Array[StringName] = [&"Idle", &"Rise", &"Stunned", &"Reel", &"Wash", &"PhaseShift", &"Spent", &"Dead"]
+const BLIND_SPOTS: Array[StringName] = [&"Idle", &"Rise", &"Stunned", &"Reel", &"Wash", &"PhaseShift", &"Spent", &"Eat", &"Dead"]
 
 signal blinded
 signal spent
@@ -31,6 +32,7 @@ var _sighted_frames: SpriteFrames
 
 @onready var eye: Hurtbox = $Eye
 @onready var ring: TepegozRing = $Ring
+@onready var leap_marker: Node2D = $LeapMarker
 
 
 func _ready() -> void:
@@ -89,11 +91,42 @@ func is_skin_open() -> bool:
 ## Saldırı durumuna girmeden önce yapacağı vuruşu seçer.
 func choose_attack(move: StringName) -> void:
 	var stats_ := boss_stats()
-	var chosen: AttackData = {
-		&"swipe": stats_.swipe_attack, &"slam": stats_.slam_attack,
-		&"grab": stats_.grab_attack, &"throw": stats_.throw_attack,
-	}[move]
-	_combo = [chosen]
+	var furious := phase == 2
+	match move:
+		&"swipe":
+			_combo = [stats_.swipe_attack, stats_.back_attack]
+			if furious:
+				_combo.append(stats_.slam_attack)
+		&"stomp":
+			_combo = [stats_.stomp_attack]
+			if furious:
+				_combo.append(stats_.stomp_attack)
+		&"slam":
+			_combo = [stats_.slam_attack]
+		&"grab":
+			_combo = [stats_.grab_attack]
+		&"throw":
+			_combo = [stats_.throw_attack]
+
+
+## Alp bacaklarının arasında mı? Orası güvenli değildir: dev çiğner, kör dev de bedenine değeni duyar.
+func is_underfoot() -> bool:
+	return target != null and not target.is_dead() and absf(target.global_position.x - global_position.x) <= boss_stats().underfoot \
+			and target.global_position.y > global_position.y - 70.0
+
+
+## Avucundakini tuttuğu yer: ağzının önü.
+func mouth() -> Vector2:
+	return eye.global_position + Vector2(facing * 6.0, 34.0)
+
+
+func _on_hit_resolved(result: Hurtbox.Result) -> void:
+	super(result)
+	if result != Hurtbox.Result.HIT or hitbox.attack != boss_stats().grab_attack or target == null:
+		return
+	if target.is_dead() or target.horse != null or target.swallowed_by != null:
+		return
+	state_machine.transition_to(&"Eat")
 
 
 func current_combo() -> Array[AttackData]:
@@ -157,7 +190,11 @@ func lose_ring() -> void:
 	skin_open_left = boss_stats().ring_cut_time
 	visual.tint = visual.ripped_tint
 	visual.flash()
-	if state() in [&"Chase"]:
+	if state() == &"Eat":
+		# Yüzüğü koparılan el açılır: av düşer, dev sersemler.
+		stun_time = boss_stats().ring_drop_stun
+		state_machine.transition_to(&"Stunned")
+	elif state() in [&"Chase"]:
 		state_machine.transition_to(&"Hurt")
 
 
@@ -168,6 +205,8 @@ func blind() -> void:
 	phase = 2
 	visual.set_frames(boss_stats().blind_frames)
 	eye.set_deferred(&"monitorable", false)
+	hitbox.tempo = boss_stats().phase_two_tempo
+	hitbox.power = boss_stats().phase_two_power
 	heard_left = 0.0
 	state_machine.transition_to(&"PhaseShift")
 	blinded.emit()
@@ -213,6 +252,8 @@ func reset() -> void:
 	if arena == null or arena.is_defeated():
 		return
 	phase = 1
+	hitbox.tempo = 1.0
+	hitbox.power = 1.0
 	skin_open_left = 0.0
 	heard_left = 0.0
 	_ring_return_left = 0.0
@@ -275,7 +316,7 @@ func _is_same_swing(hit: HitInfo) -> bool:
 
 # Sendeleme, yıkanma, faz geçişi ve diz çökme vuruşla bölünmez.
 func _react(hit: HitInfo) -> void:
-	if state() not in [&"Reel", &"Wash", &"PhaseShift", &"Spent", &"Snatch"]:
+	if state() not in [&"Reel", &"Wash", &"PhaseShift", &"Spent", &"Snatch", &"Leap", &"Eat"]:
 		super(hit)
 
 
@@ -288,5 +329,5 @@ func _follow_eye() -> void:
 func _listen() -> void:
 	if target == null or target.is_dead() or _noise_cooldown_left > 0.0:
 		return
-	if target.state_machine.current.name in NOISY_STATES:
+	if target.state_machine.current.name in NOISY_STATES or is_underfoot():
 		hear(target.global_position)

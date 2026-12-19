@@ -44,9 +44,9 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 ## 7. TEPEGÖZ
 
-- [ ] **OT-22** Tepegöz'ün mağarasının atmosferi Kurgan Yazısı'yla aynı. Mağaraya kendine ait bir atmosfer ver.
-- [ ] **OT-23** Tepegöz'ü baştan tasarla: - Yenmesi çok kolay. - Oyuncu bacaklarının arasına girince vuramıyor. - Görünüşü zayıf, korkutucu değil. - Kızgın şişi gözüne saplama mekaniğini oyuncu kendiliğinden öğrenemiyor. Fikir iyi ama grafikler ve mekanik kötü. - Kınsız kılıç mekaniği için de aynısı geçerli.
-- [ ] **OT-24** [SOR] Menzilli bir silah olarak yay ekle: Bayterek'in Dalları'nın girişinde, hikâyesi olan bir yay. Oklar tüccardan alınsın. (Oyunda zaten bir yay ya da ok sistemi var mı kontrol et. Yay Tepegöz savaşı için gerekiyorsa, Bayterek Tepegöz'den sonra geldiği için yerini bana sor.) _(Karar: yay Ak Yazı'da kalır; hikâyesi ve tüccardan ok eklenir)_
+- [x] **OT-22** Tepegöz'ün mağarasının atmosferi Kurgan Yazısı'yla aynı. Mağaraya kendine ait bir atmosfer ver.
+- [x] **OT-23** Tepegöz'ü baştan tasarla: - Yenmesi çok kolay. - Oyuncu bacaklarının arasına girince vuramıyor. - Görünüşü zayıf, korkutucu değil. - Kızgın şişi gözüne saplama mekaniğini oyuncu kendiliğinden öğrenemiyor. Fikir iyi ama grafikler ve mekanik kötü. - Kınsız kılıç mekaniği için de aynısı geçerli.
+- [x] **OT-24** [SOR] Menzilli bir silah olarak yay ekle: Bayterek'in Dalları'nın girişinde, hikâyesi olan bir yay. Oklar tüccardan alınsın. (Oyunda zaten bir yay ya da ok sistemi var mı kontrol et. Yay Tepegöz savaşı için gerekiyorsa, Bayterek Tepegöz'den sonra geldiği için yerini bana sor.) _(Karar: yay Ak Yazı'da kalır; hikâyesi ve tüccardan ok eklenir)_
 
 ## 8. BAYTEREK'İN DALLARI VE KARA KUŞ
 
@@ -96,5 +96,9 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-19:** Ulu Arçura artık Arçura'nın büyütülmüş çizimi değil, kendi iskeleti var: kızıl yapraklı kambur dev. Toprağa gömülüp alttan fırlar; kutu koparılınca kor yüreği açılır.
 - **OT-20:** 2. formda topuz ve koşu kalktı; kopan başlar, boyun yağmuru, yer yaran ve ay soluğu geldi.
 - **OT-21:** Yer yaran, kalkan tutulsa da yaralar ve savurur. Takla penceresi dardır; zamanı alp'in çevresinde daralan halka öğretir.
+
+- **OT-22:** Mağara isli sarı kireç taşı, aşı boyası resimler, asılı postlar ve eski bir tek gözlünün iskeleti. Dağ eteğinde kanlı şafak; ikisinin de kendi ortam sesi var, mağaranınki uyuyan devin soluğu.
+- **OT-23:** Tepegöz baştan çizildi (yaklaşık bir buçuk kat iri, kambur, kafatası kuşaklı). Can 820 → 1250; dönüşlü savurma, çiğneme (bacak arası artık en tehlikeli yer), sıçrayış ve avucunda yeme geldi. Yakalanan alp yüzüğü ruhuyla koparınca el açılır. Şiş artık elde taşınıp göze saplanır. Öğretme: yatağın ağzında duvar resmi, devrilen koyun ve akkor şiş, ışıldayan kılıç, ekranın altında kısa söz, gözün üstünde tuş.
+- **OT-24:** Ok sarf eşyası oldu: yayla 16 gelir, ağaçta dolmaz, bezirgan sekizlik demeti 40 Kut'a satar. Yayın hikâyesi: han boylara "kurbana gelin" diye ok yolladı, yayın sahibi atmadı, obasını göçürdü. Eski kayıtta yayı olan 16 okla başlar.
 
 ## Ertelenenler

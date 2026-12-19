@@ -44,6 +44,8 @@ func bind(player: Player) -> void:
 	player.quick_used.connect(belt.flash)
 	player.unity_changed.connect(_show_unity)
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
+	player.arrows_changed.connect(_show_weapon.bind(player).unbind(1))
+	GameManager.goods_changed.connect(_show_weapon.bind(player))
 	_show_weapon(player)
 	player.spells_changed.connect(_show_spell.bind(player))
 	player.blinded.connect(_blind)
@@ -93,6 +95,10 @@ func show_title(text: String) -> void:
 
 ## Ekranın altında beliren söz (Asena).
 func show_subtitle(text: String) -> void:
+	# Boss'un can barı açıkken söz onun üstüne çıkar.
+	var rise := 34.0 if boss_panel.visible else 0.0
+	subtitle_label.offset_top = -46.0 - rise
+	subtitle_label.offset_bottom = -14.0 - rise
 	_subtitle_tween = _fade_text(subtitle_label, text, subtitle_hold, _subtitle_tween)
 
 
@@ -151,6 +157,8 @@ func _show_unity(active: bool) -> void:
 func _show_weapon(player: Player) -> void:
 	weapon_label.visible = player.owned_weapons().size() > 1
 	weapon_label.text = player.weapon.display_name
+	if player.weapon.light_combo[0].projectile != null:
+		weapon_label.text += "   Ok %d" % player.arrows
 
 
 ## Seçili kam yeteneği ve Tin bedeli; büyü öğrenilmeden görünmez.

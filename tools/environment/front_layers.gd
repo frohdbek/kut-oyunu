@@ -6,7 +6,7 @@ const WIDE := 1280
 const OBA: Array[Color] = [Color("05060e"), Color("0a0b16")]
 const FOREST: Array[Color] = [Color("03080a"), Color("081114")]
 const TOMB: Array[Color] = [Color("04040a"), Color("0a0a13")]
-const CAVE: Array[Color] = [Color("050406"), Color("0b090c")]
+const CAVE: Array[Color] = [Color("080504"), Color("150e09")]
 
 
 static func images() -> Dictionary[String, Image]:
@@ -117,8 +117,14 @@ static func _cave_front(ramp: Array[Color], salt: int) -> Image:
 	for i in 14:
 		_stone(image, Vector2((i + _noise(i, 1, salt)) * WIDE / 14.0, 270), Vector2(16.0 + _noise(i, 2, salt) * 22.0, 8.0 + _noise(i, 3, salt) * 14.0), ramp)
 	for i in 34:
-		# Tavandan sarkan kökler
+		# Tavandan sarkanlar: mağarada sarkıt, öbür yeraltlarında kök
 		var x := _noise(i, 4, salt) * WIDE
+		if ramp == CAVE:
+			var reach := 8.0 + pow(_noise(i, 5, salt), 2.0) * 46.0
+			for y in int(reach):
+				for thick in int((1.0 - y / reach) * (5.0 + reach * 0.16)):
+					_dot(image, x + thick - (1.0 - y / reach) * 4.0, y, ramp[int(thick == 0)])
+			continue
 		var length := 6.0 + pow(_noise(i, 5, salt), 2.0) * 34.0
 		for y in int(length):
 			for thick in 1 + int((1.0 - y / length) * 2.5):

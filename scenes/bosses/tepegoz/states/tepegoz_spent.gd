@@ -5,10 +5,12 @@ extends TepegozState
 func enter() -> void:
 	boss.hitbox.cancel()
 	boss.skin_open_left = 0.0
+	boss.visual.tint = Color.WHITE
 	GameFeel.spawn_dust(boss.get_parent(), boss.global_position, 1.6)
 	AudioManager.play_at(&"tepegoz_kneel", boss.global_position)
 	if boss.arena is TepegozArena:
 		boss.arena.set_knot_ready(true)
+		boss.arena.hint(&"sword")
 
 
 func physics_update(delta: float) -> void:

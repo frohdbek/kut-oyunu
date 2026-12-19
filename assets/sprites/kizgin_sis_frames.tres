@@ -1,0 +1,199 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kizgin_sis.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kizgin_sis_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Roast_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Roast_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 0, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Roast_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 0, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Roast_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 0, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Roast_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 0, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Roast_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 0, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Hot_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 64, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Hot_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 64, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Hot_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 64, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Hot_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 64, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Hot_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 64, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Hot_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 64, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Held_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 128, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Held_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 128, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Held_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 128, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Held_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 128, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Held_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 128, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Held_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 128, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Empty_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 192, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Empty_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 192, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Empty_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 192, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Empty_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 192, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Empty_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 192, 112, 64)
+
+[sub_resource type="AtlasTexture" id="Empty_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 192, 112, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Roast_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Roast_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Roast_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Roast_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Roast_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Roast_5")
+}],
+"loop": true,
+"name": &"Roast",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Hot_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hot_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hot_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hot_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hot_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hot_5")
+}],
+"loop": true,
+"name": &"Hot",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Held_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Held_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Held_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Held_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Held_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Held_5")
+}],
+"loop": true,
+"name": &"Held",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Empty_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Empty_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Empty_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Empty_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Empty_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Empty_5")
+}],
+"loop": true,
+"name": &"Empty",
+"speed": 6.0
+}]

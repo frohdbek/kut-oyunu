@@ -69,15 +69,15 @@ const THEMES := {
 		path = [Color("302f27"), Color("423d30"), Color("564e3b"), Color("6f6449")],
 		bank = [Color("0c1517"), Color("122124"), Color("182c2d"), Color("2a4640")],
 	},
-	magara = { ## Bölge 3: kuru dağ otu, ılık gri kaya, kemik rengi toprak
-		soil = [Color("0f0d10"), Color("1c1719"), Color("2b2324"), Color("3e322e"), Color("5a4a3f")],
-		turf = [Color("1d1c18"), Color("37352a"), Color("5a5539"), Color("8a8150")],
-		rock = [Color("100f14"), Color("1c1a20"), Color("29262c"), Color("39353a"), Color("544e50"), Color("7d7470")],
-		wall = [Color("0a090c"), Color("100e12"), Color("161318"), Color("1e1a1f")],
-		timber = [Color("161010"), Color("32231d"), Color("553c2b"), Color("7c5a3c")],
-		moss = [Color("2a2620"), Color("403a2d"), Color("5f5640")],
-		path = [Color("342c29"), Color("463b35"), Color("5c4d43"), Color("776557")],
-		bank = [Color("0e0c10"), Color("161318"), Color("1e1a20"), Color("352f33")],
+	magara = { ## Bölge 3: yağlı is bağlamış sarı kireç taşı, kuru ot; bütün mağara dışarısından sıcak
+		soil = [Color("120d0a"), Color("231811"), Color("38271a"), Color("553c26"), Color("7d5c38")],
+		turf = [Color("211a10"), Color("443619"), Color("766026"), Color("b3963f")],
+		rock = [Color("120d0a"), Color("2a1f16"), Color("443423"), Color("614b31"), Color("8a6d46"), Color("b89a68")],
+		wall = [Color("0d0907"), Color("1a120d"), Color("271c13"), Color("38291a")],
+		timber = [Color("150d09"), Color("35221a"), Color("5a3d28"), Color("84613b")],
+		moss = [Color("26260f"), Color("434318"), Color("6f6a29")],
+		path = [Color("3d2c1c"), Color("553f28"), Color("705536"), Color("917048")],
+		bank = [Color("120c0a"), Color("1e1410"), Color("2c1d15"), Color("4a3322")],
 	},
 	bayterek = { ## Bölge 4: ak kayın kabuğu, kara kertikler, öz odunu, solgun yosun
 		soil = [Color("16110f"), Color("2a201b"), Color("43332a"), Color("5e4a3b"), Color("82684f")],
@@ -114,11 +114,18 @@ const LETTERS := {
 	k = ["##..", "..##", "##.#", "..##", "...#", "...#", "...#", "...#"],
 	o = ["#..#", "##.#", "#.##", "#..#", "#...", "#...", "#...", "#..."],
 }
+## Mağara duvarındaki aşı boyası resimler: el izi, yaban keçisi, tek göz
+const CAVE_PAINT := [
+	["..#.#.#....", "..#.#.#.#..", "..#.#.#.#..", "#.#######..", "##.######..", ".########..", "..#######..", "...#####...", "...#####..."],
+	["..##.......", ".#..#......", "#....#.....", ".....##....", "....####...", "..########.", "..#######..", "..#.#..#.#.", "..#.#..#.#."],
+	["...#####...", ".##.....##.", "#...###...#", "#..#####..#", "#...###...#", ".##.....##.", "...#####...", "..#..#..#..", ".....#....."],
+]
 const WORDS := [["t", "u", "q"], ["p", "l", "a"], ["k", "o", "k"]] # kut, alp, kök
 
 static var _masks: Array[int] = []
 static var _is_forest := false
 static var _is_tree := false ## Bayterek: taş kayın kabuğu, arka duvar öz odunu olur
+static var _is_cave := false ## Tepegöz'ün mağarası: yontulmamış kaya, aşı boyası resimler, sarkıtlar
 static var soil_ramp: Array[Color] = []
 static var turf_ramp: Array[Color] = []
 static var rock_ramp: Array[Color] = []
@@ -132,6 +139,7 @@ static var bank_ramp: Array[Color] = []
 static func use(theme: String) -> void:
 	_is_forest = theme == "orman"
 	_is_tree = theme == "bayterek"
+	_is_cave = theme == "magara"
 	soil_ramp.assign(THEMES[theme].soil)
 	turf_ramp.assign(THEMES[theme].turf)
 	rock_ramp.assign(THEMES[theme].rock)
@@ -270,6 +278,8 @@ static func _turf(tile: Image, mask: int, variant: int) -> void:
 static func _stone(mask: int, variant: int) -> Image:
 	if _is_tree:
 		return _bark(mask, variant)
+	if _is_cave:
+		return _raw_rock(mask, variant)
 	var tile := _blank()
 	var has_floor := not mask & N
 	# Sıra başına derz yeri; taşlar karo sınırında kesilmeden sürer.
@@ -311,6 +321,77 @@ static func _stone(mask: int, variant: int) -> Image:
 		_crack(tile, Vector2i(3, 1), 5, rock_ramp[0])
 	if has_floor:
 		_slab(tile, mask, variant)
+	return tile
+
+
+## Yontulmamış kaya: üst üste oturmuş köşeli bloklar. Kenardaki çekirdekler bütün çeşitlerde aynıdır, karolar dikişsiz birleşir.
+static func _raw_rock(mask: int, variant: int) -> Image:
+	var tile := _blank()
+	var seeds: Array[Vector2] = [Vector2(0, 2), Vector2(9, 0), Vector2(1, 10), Vector2(14, 6)]
+	seeds.append([Vector2(7, 8), Vector2(8, 11), Vector2(6, 6)][variant])
+	if variant == 1:
+		seeds.append(Vector2(11, 12))
+	for y in TILE:
+		for x in TILE:
+			if _is_chipped(x, y, mask, 60 + variant):
+				continue
+			var near := 99.0
+			var second := 99.0
+			var toward := Vector2.ZERO
+			for seed_at in seeds:
+				for shift: Vector2 in [Vector2.ZERO, Vector2(16, 0), Vector2(-16, 0), Vector2(0, 16), Vector2(0, -16), Vector2(16, 16), Vector2(-16, -16), Vector2(16, -16), Vector2(-16, 16)]:
+					var offset := Vector2(x, y) - seed_at - shift
+					var away := absf(offset.x) * 0.75 + absf(offset.y) * 1.15
+					if away < near:
+						second = near
+						near = away
+						toward = offset
+					elif away < second:
+						second = away
+			var tone := 2
+			var light := -toward.y * 0.9 - toward.x * 0.45 + (_noise(x, y, 67 + variant) - 0.5) * 1.6
+			if light > 2.6:
+				tone = 3
+			elif light < -2.4:
+				tone = 1
+			if second - near < 0.95:
+				tone = 0
+			elif light > 2.2 and second - near < 2.4:
+				tone = 4 # Bloğun ışığa dönük kırığı
+			var distance := _edge_distance(x, y, mask)
+			if distance < 1.0:
+				tone = mini(tone, 1)
+			elif distance < 2.6 and tone > 0:
+				tone = mini(tone + 1, 4)
+			tile.set_pixel(x, y, rock_ramp[tone])
+	if not mask & N:
+		for x in TILE:
+			for y in 3:
+				if tile.get_pixel(x, y).a > 0.0:
+					tile.set_pixel(x, y, rock_ramp[[5, 4, 3][y] - int(_noise(x / 2, y, 79) > 0.7)])
+	return tile
+
+
+## Mağaranın arka duvarı: suyun oyduğu akıntılı kaya, isli çatlaklar.
+static func _raw_wall(index: int) -> Image:
+	var tile := _blank()
+	for y in TILE:
+		for x in TILE:
+			# Dalga karo sınırında başa döner
+			var flow := sin(x / 16.0 * TAU + sin(y / 16.0 * TAU) * 1.3) * cos(y / 16.0 * TAU + sin(x / 16.0 * TAU) * 1.1)
+			var tone := 1 + int(flow > 0.55) - int(flow < -0.72)
+			if _noise(x, y, 101 + index) > 0.93:
+				tone += 1
+			tile.set_pixel(x, y, wall_ramp[clampi(tone, 0, 3)])
+	match index:
+		2:
+			_crack(tile, Vector2i(4, 1), 12, wall_ramp[0])
+		5:
+			for y in range(4, 11):
+				for x in range(4, 12):
+					var offset := Vector2(x - 7.5, y - 7.0) / Vector2(4.0, 3.0)
+					if offset.length() < 1.0:
+						tile.set_pixel(x, y, wall_ramp[0 if offset.y < 0.4 else 3])
 	return tile
 
 
@@ -399,6 +480,8 @@ static func _crack(tile: Image, from: Vector2i, length: int, color: Color) -> vo
 static func _wall(index: int) -> Image:
 	if _is_tree:
 		return _heartwood(index)
+	if _is_cave:
+		return _raw_wall(index)
 	var tile := _blank()
 	var joint: int = [3, 9, 13, 6, 11, 2, 8, 5][index]
 	for y in TILE:
@@ -435,6 +518,9 @@ static func _wall(index: int) -> Image:
 
 static func _rune(index: int) -> Image:
 	var tile := _wall(index)
+	if _is_cave:
+		_paint_rows(tile, CAVE_PAINT[index], Vector2i(2, 2), Color("8a3a1e"))
+		return tile
 	var x := 0
 	var width := -1
 	for letter: String in WORDS[index]:
@@ -633,6 +719,17 @@ static func _hanging(index: int) -> Image:
 				if point.y >= 0 and point.x + point.y < 12:
 					tile.set_pixel(point.x if index == 3 else 15 - point.x, point.y, Color(rock_ramp[4], 0.45))
 		return tile
+	if _is_cave:
+		# Küçük sarkıtlar
+		for i in 2 + index:
+			var root := 2.0 + _noise(i, index, 167) * 11.0
+			var reach := 4.0 + _noise(i, index, 173) * 10.0
+			for y in int(reach):
+				var half := (1.0 - y / reach) * 2.2
+				for x in range(ceili(root - half), floori(root + half) + 1):
+					if x >= 0 and x < TILE:
+						tile.set_pixel(x, y, rock_ramp[4 if x < root - half * 0.3 else 2 if x < root + half * 0.5 else 1])
+		return tile
 	for i in 2 + index:
 		var x := 2 + int(_noise(i, index, 167) * 12.0)
 		var length := 5 + int(_noise(i, index, 173) * 10.0)
@@ -716,6 +813,13 @@ static func _lip(index: int) -> Image:
 static func _slab_color(x: int, depth: int) -> Color:
 	if _is_tree:
 		return _limb_color(x, depth)
+	if _is_cave:
+		# Aşınmış düz kaya: döşeme derzi yok, çukur ve kabartı var
+		var rise := _smooth(x, depth + 40, Vector2(16, 6), 431) * 0.65 + _smooth(x, depth + 40, Vector2(4, 3), 433) * 0.35
+		var raw := rock_ramp[clampi(1 + int(rise * 4.2), 1, 4)]
+		if rise < 0.24:
+			raw = rock_ramp[0]
+		return raw.darkened((1.0 - float(depth + BACK_DEPTH) / (BACK_DEPTH + FRONT_DEPTH)) * 0.45)
 	var rows := [-BACK_DEPTH, -12, -7, -1, 99]
 	var row := 0
 	while depth >= rows[row + 1]:
@@ -767,7 +871,7 @@ static func _slab_lip(index: int) -> Image:
 		if _end_distance(x, index) < 1:
 			continue
 		var lip := FRONT_DEPTH - int(_noise(wx / 3, 5, 283) > 0.8)
-		var joint := not _is_tree and posmod(wx + 27, 32) == 0
+		var joint := not _is_tree and not _is_cave and posmod(wx + 27, 32) == 0
 		for y in lip:
 			tile.set_pixel(x, y, _slab_color(wx, y))
 		tile.set_pixel(x, lip - 1, rock_ramp[0 if joint else 5 if _noise(wx / 2, 7, 293) > 0.3 else 4])

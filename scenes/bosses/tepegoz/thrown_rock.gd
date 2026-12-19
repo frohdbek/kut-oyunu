@@ -6,7 +6,7 @@ extends Projectile
 @export var fall_gravity := 620.0
 @export var flight_time := Vector2(0.7, 1.15) ## Yakına ve uzağa atışın havada kalma süresi, sn
 @export var rest_time := 14.0 ## Yerde kalma süresi, sn
-@export var radius := 13.0
+@export var radius := 18.0
 @export var colors: Array[Color] = [Color("17151c"), Color("38353f"), Color("5d5a63"), Color("8a8690")]
 
 var is_resting := false
