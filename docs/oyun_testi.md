@@ -82,12 +82,12 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 **Karakter tasarımı**
 
-- [ ] **OT-40** Alp bütün yaratıklara kıyasla fazla barışçıl. Karakter ve bütün giysi, zırh setleri baştan tasarlansın: sert, yıpranmış, savaştan çıkmış; siluet uzaktan bile tehlikeli. Bütün silah ve zırh birleşimleri ile normal map'ler `tools/sprites/` ile yeniden üretilsin. Önce 2–3 öneri ekran görüntüsüyle gösterilip onay beklenecek.
+- [~] **OT-40** Alp bütün yaratıklara kıyasla fazla barışçıl. Karakter ve bütün giysi, zırh setleri baştan tasarlansın: sert, yıpranmış, savaştan çıkmış; siluet uzaktan bile tehlikeli. Bütün silah ve zırh birleşimleri ile normal map'ler `tools/sprites/` ile yeniden üretilsin. Önce 2–3 öneri ekran görüntüsüyle gösterilip onay beklenecek.
 
 **Büyüler**
 
-- [ ] **OT-41** Bütün büyüler aynı görünüyor ve çalışıyor. Her birine kendi görsel efekti (renk, biçim, parçacık, ışık), davranışı (menzil, alan, süre, etki) ve sesi. Önce tablo ve öneriler, sonra onay beklenecek.
-- [ ] **OT-42** Büyüler için ayrı arayüz: seçim ve hazır yuvalar; kemerle (OT-05) aynı görsel dil, tuşları çakışmasın; OT-36 ile (büyünün ne zaman ve nasıl açılacağı) birlikte düşünülsün.
+- [~] **OT-41** Bütün büyüler aynı görünüyor ve çalışıyor. Her birine kendi görsel efekti (renk, biçim, parçacık, ışık), davranışı (menzil, alan, süre, etki) ve sesi. Önce tablo ve öneriler, sonra onay beklenecek.
+- [~] **OT-42** Büyüler için ayrı arayüz: seçim ve hazır yuvalar; kemerle (OT-05) aynı görsel dil, tuşları çakışmasın; OT-36 ile (büyünün ne zaman ve nasıl açılacağı) birlikte düşünülsün.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -137,6 +137,8 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-36:** Dokunulmadı.
 - **OT-37:** Beş yön: yatay, çapraz yukarı, dümdüz yukarı, çapraz aşağı (her iki yana). Yön germe sürerken değiştirilebilir, ok çıkınca sabitlenir. Yaya, havada ve at üstünde çalışır. Her yönün kendi duruşu var, gerili yayda ok görünür.
 - **OT-38:** Ok en az 0,32 saniye gerilir, sonra 1,3 saniyede 2,2 kata kadar güçlenir ve hızlanır; sınıra varınca alp altın rengi çakar. Gerili tutmak saniyede 13 stamina yer; bitince yay gevşer, ok yerinde kalır.
+- **OT-40:** Onay bekliyor. Üç taslak: A Böri (kurt postu; yiğitler kurt kürkü giyerdi, Ögel M2 s. 117), B Kara Tulga (zincir yüzlü, tuğlu miğfer), C Kutu Kopmuş (başı açık, yüzü kızıl boyalı).
+- **OT-41, OT-42:** Onay bekliyor. Tablo ve öneriler `docs/buyu_onerisi.md` içinde.
 - **OT-39:** Sebep: ilk iki köprü yalnızca ağır zırhta (demir kuyak) kopuyordu, öbür bütün zırhlarla hep taşıyordu. Artık üçü de yalnızca hafif zırhla yürüyeni taşır; orta ya da ağır zırh, koşan, takla atan ve üstüne atlayan koparır. Düğümü çözülen köprü herkesi taşır. Asena'nın sözü de değişti ("ağır geçeni de koşanı da taşımaz"). CL-19 kapandı.
 
 ## Ertelenenler
