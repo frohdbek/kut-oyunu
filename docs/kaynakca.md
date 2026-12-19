@@ -525,6 +525,8 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Kordoy (OD-11b):** Tanrı Erlik'in körüğünü ateşe atınca körükten Kordoy kuşu olur, bataklığı kokutan dişi kuş (Ögel M1 s. 462). Körük gibi şişkin gövde ve dalıştan sonra kalan kokuşmuş bulut [YORUM].
 - **Aldaçı (OD-11c):** Erlik'in elçisi; yaklaştığı yerde kamın davulu kirlenir (İnan s. 94–95). Çevresinde büyünün susması, maske ve davullu asa [YORUM].
 - **Yutpa (OD-11e):** Canlıyı diri diri yutan yeraltı canavarı (Ögel M1 s. 441); Er Yutpa'nın üst dudağı göğü, alt dudağı yeri kaplar (Ögel M2 s. 565–566). Ruhun içeriden kutunu koparması [YORUM].
+- **Yutpa'nın görünüşü (OT-32):** Timsaha benzer; koyu kestane renkli, kalın örgülü, uzun boyunlu, büyük ağızlı, dört kısa ayaklı, uzun çatal kuyruklu (Ögel M1 s. 440–441). Bakır göz aynı yerde Abra için geçer, sırt levhaları [YORUM].
+- **Üzüt'ün görünüşü (OT-31):** Üzüt ölü ruhudur, ona aş verilir (İnan, dizin ve Uygurca metin). Mezar keçesi, kurukafa ve göğsündeki kor [UYDURMA].
 - **Temir Kan (OD-11f):** Erlik'in oğullarından biri (İnan s. 40). Demirhanenin bekçisi olması, demir pulları ve örs çekici [YORUM].
 - **Erlik'in görünüşü (OD-11g):** Hakan olması (İnan s. 15, 39–40); taç, boynuz, kara bıyık ve sakal [YORUM], eldeki kitaplarda sayfası doğrulanmadı.
 - **Boss adlarının Göktürk yazısı (OD-13):** Harfler Unicode Old Turkic çizelgesinden; adların bu yazıyla yazılışı [YORUM] (yazıtlarda geçmezler).

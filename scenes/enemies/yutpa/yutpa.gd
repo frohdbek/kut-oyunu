@@ -86,6 +86,6 @@ func _spit() -> void:
 	if body == null:
 		return
 	body.swallow(null)
-	body.global_position = global_position + Vector2(facing * 30.0, -4.0)
+	body.global_position = global_position + Vector2(facing * 54.0, -4.0)
 	body.velocity = Vector2(facing * spit_speed, -120.0)
 	AudioManager.play_at(&"yutpa_spit", global_position)

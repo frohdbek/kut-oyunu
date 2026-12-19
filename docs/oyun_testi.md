@@ -58,16 +58,16 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 ## 9. YER UCU VE TAMU
 
-- [ ] **OT-30** Yer Ucu'nun sonundaki eşyanın adı yok (CL-04 ile aynı). _(= CL-04)_
-- [ ] **OT-31** Tamu ve Bayterek'teki gri hayaletler, Albastı'nın hayaletleriyle aynı görünüyor. Kendi görünüşlerini ver. _(= CL-57 (Üzüt))_
-- [ ] **OT-32** Tamu'daki timsah: - Görünüşünü düzgün ve korkutucu yap. - Hata: Oyuncuyu son canına kadar yediğinde oyuncu ölümsüz oluyor ve hiçbir düşman artık vurmuyor. Düzelt.
-- [ ] **OT-33** Erlik Han yenilince "alacağını aldı" deyip oyun bitiyor. Şimdilik dokunma, sonlar sonraki aşamada yapılacak. Sadece kayıt altına al. _(= genisletme.md "üç son"; yalnızca kayıt)_
+- [x] **OT-30** Yer Ucu'nun sonundaki eşyanın adı yok (CL-04 ile aynı). _(= CL-04)_
+- [x] **OT-31** Tamu ve Bayterek'teki gri hayaletler, Albastı'nın hayaletleriyle aynı görünüyor. Kendi görünüşlerini ver. _(= CL-57 (Üzüt))_
+- [x] **OT-32** Tamu'daki timsah: - Görünüşünü düzgün ve korkutucu yap. - Hata: Oyuncuyu son canına kadar yediğinde oyuncu ölümsüz oluyor ve hiçbir düşman artık vurmuyor. Düzelt.
+- [x] **OT-33** Erlik Han yenilince "alacağını aldı" deyip oyun bitiyor. Şimdilik dokunma, sonlar sonraki aşamada yapılacak. Sadece kayıt altına al. _(= genisletme.md "üç son"; yalnızca kayıt)_
 
 ## 10. GENEL SİSTEMLER
 
 - [ ] **OT-34** Her bölgenin kendine ait bir kutsal ağacı (dinlenme yeri) olsun, Tamu'daki Ocak gibi. _(İlgili: CL-17)_
 - [ ] **OT-35** Stamina veren bir eşya ekle. Sadece tüccar satsın. _(Kurut stamina doluşunu hızlandırıyor ama düşmandan düşüyor; yeni eşya ayrı olacak)_
-- [ ] **OT-36** [SOR] Geyik boynuzu bir büyüden bahsediyor ama oyunda büyü kullanılamıyor. Büyü sistemi oyunda var mı, yoksa erişilemiyor mu kontrol et ve bana raporla. Fikir iyi, sonradan açılan bir yetenek olarak kalsın, ama şimdilik ekleme. _(Rapor: sistem var ve çalışıyor (altı büyü, C / V, Heybe Kam sekmesi); oyuncu dört büyü öğrenmiş ama kullanıldığını fark etmemiş. Karar: dokunma)_
+- [x] **OT-36** [SOR] Geyik boynuzu bir büyüden bahsediyor ama oyunda büyü kullanılamıyor. Büyü sistemi oyunda var mı, yoksa erişilemiyor mu kontrol et ve bana raporla. Fikir iyi, sonradan açılan bir yetenek olarak kalsın, ama şimdilik ekleme. _(Rapor: sistem var ve çalışıyor (altı büyü, C / V, Heybe Kam sekmesi); oyuncu dört büyü öğrenmiş ama kullanıldığını fark etmemiş. Karar: dokunma)_
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -106,5 +106,10 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-27:** Kara Kız emerken yaralar (7 can, 0,7 saniyede bir). İlk koparış ya da büyü onu savurur ve dört saniyelik kabuğa çeker; kabuk kalkınca ikincisi dağıtır.
 - **OT-28:** Sebep: yakan alan güneş katının yalnızca alt şeridini örtüyordu; basamaklar, üst sahanlık ve iki uç dışarıda kalıyordu. Alan bütün katı örtüyor, yeni yolların üstüne gölgeler kondu (başlangıç ağacının altı da gölge).
 - **OT-29:** Kara Kuş baştan çizildi, canı 900 → 1900. Üç form: ana, fırtına (%66), gün ile ay (%33: sağ kanadı güneşi, sol kanadı ayı örter, gök tutulur). Güneş kanadı bulut gölgesi dışını yakar; ay kanadı karanlıktan üç kez süzdürür, sonra kuş yorgun konar. Vuruş formdan forma taşmaz, bir diz çöküşte canının en çok %13'ü gider. Yuva 60 karodan 90 karoya büyüdü, savaşta kamera yukarı bakar, dalış dalın içine girmez.
+
+- **OT-30:** Yerdeki eşyaya ayrıca başlık verilmemişse kendi adı ve açıklamasının ilk paragrafı görünür.
+- **OT-31:** Üzüt'ün kendi çizimi var: mezar keçesine sarılı kurukafa, göğsünde soluk yeşil kor. Bedendeyken yine belli belirsizdir.
+- **OT-32:** Yutpa kitaptaki tasvire göre yeniden çizildi: kestane derili, uzun boyunlu, dört kısa ayaklı, çatal kuyruklu. Ölümsüzlük hatası [OT-7] ile giderilmişti, şimdi testi de var.
+- **OT-33:** Dokunulmadı; Erlik'ten sonrası üç sonla birlikte yapılacak.
 
 ## Ertelenenler

@@ -9,155 +9,155 @@ normal_texture = ExtResource("normal")
 
 [sub_resource type="AtlasTexture" id="Idle_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 0, 160, 112)
+region = Rect2(0, 0, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Idle_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 0, 160, 112)
+region = Rect2(264, 0, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Idle_2"]
 atlas = SubResource("lit")
-region = Rect2(320, 0, 160, 112)
+region = Rect2(528, 0, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Idle_3"]
 atlas = SubResource("lit")
-region = Rect2(480, 0, 160, 112)
+region = Rect2(792, 0, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 112, 160, 112)
+region = Rect2(0, 152, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 112, 160, 112)
+region = Rect2(264, 152, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_2"]
 atlas = SubResource("lit")
-region = Rect2(320, 112, 160, 112)
+region = Rect2(528, 152, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_3"]
 atlas = SubResource("lit")
-region = Rect2(480, 112, 160, 112)
+region = Rect2(792, 152, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_move_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 224, 160, 112)
+region = Rect2(0, 304, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_move_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 224, 160, 112)
+region = Rect2(264, 304, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_move_2"]
 atlas = SubResource("lit")
-region = Rect2(320, 224, 160, 112)
+region = Rect2(528, 304, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_move_3"]
 atlas = SubResource("lit")
-region = Rect2(480, 224, 160, 112)
+region = Rect2(792, 304, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_move_4"]
 atlas = SubResource("lit")
-region = Rect2(640, 224, 160, 112)
+region = Rect2(1056, 304, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Chase_move_5"]
 atlas = SubResource("lit")
-region = Rect2(800, 224, 160, 112)
+region = Rect2(1320, 304, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_bite_windup_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 336, 160, 112)
+region = Rect2(0, 456, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_bite_windup_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 336, 160, 112)
+region = Rect2(264, 456, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_bite_active_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 448, 160, 112)
+region = Rect2(0, 608, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_bite_active_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 448, 160, 112)
+region = Rect2(264, 608, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_bite_recovery_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 560, 160, 112)
+region = Rect2(0, 760, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_bite_recovery_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 560, 160, 112)
+region = Rect2(264, 760, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_swallow_windup_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 672, 160, 112)
+region = Rect2(0, 912, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_swallow_windup_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 672, 160, 112)
+region = Rect2(264, 912, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_swallow_windup_2"]
 atlas = SubResource("lit")
-region = Rect2(320, 672, 160, 112)
+region = Rect2(528, 912, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_swallow_active_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 784, 160, 112)
+region = Rect2(0, 1064, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_swallow_active_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 784, 160, 112)
+region = Rect2(264, 1064, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_swallow_recovery_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 896, 160, 112)
+region = Rect2(0, 1216, 264, 152)
 
 [sub_resource type="AtlasTexture" id="yutpa_swallow_recovery_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 896, 160, 112)
+region = Rect2(264, 1216, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Full_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 1008, 160, 112)
+region = Rect2(0, 1368, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Full_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 1008, 160, 112)
+region = Rect2(264, 1368, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Full_2"]
 atlas = SubResource("lit")
-region = Rect2(320, 1008, 160, 112)
+region = Rect2(528, 1368, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Full_3"]
 atlas = SubResource("lit")
-region = Rect2(480, 1008, 160, 112)
+region = Rect2(792, 1368, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Hurt_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 1120, 160, 112)
+region = Rect2(0, 1520, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Hurt_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 1120, 160, 112)
+region = Rect2(264, 1520, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Stunned_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 1232, 160, 112)
+region = Rect2(0, 1672, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Stunned_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 1232, 160, 112)
+region = Rect2(264, 1672, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Dead_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 1344, 160, 112)
+region = Rect2(0, 1824, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Dead_1"]
 atlas = SubResource("lit")
-region = Rect2(160, 1344, 160, 112)
+region = Rect2(264, 1824, 264, 152)
 
 [sub_resource type="AtlasTexture" id="Dead_2"]
 atlas = SubResource("lit")
-region = Rect2(320, 1344, 160, 112)
+region = Rect2(528, 1824, 264, 152)
 
 [resource]
 animations = [{

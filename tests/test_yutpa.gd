@@ -57,6 +57,23 @@ func _run() -> void:
 	await _until(func() -> bool: return not _beast.is_holding(), 60 * 7)
 	_check("bir süre sonra kendiliğinden tükürüyor", not _beast.is_holding() and _player.visual.visible and not _player.is_dead())
 
+	# Son canı karnında biter: ölür, ölümsüz kalmaz
+	await _setup()
+	await _until(func() -> bool: return _beast.is_holding(), 600)
+	_player.health.current = 1.0
+	await _until(func() -> bool: return _player.is_dead(), 120)
+	_check("karnında canı biten alp ölüyor, beden görünüyor", _player.is_dead() and _player.swallowed_by == null and _player.visual.visible)
+	await _setup()
+	await _frames(90)
+	_beast.set_physics_process(false)
+	var blow := HitInfo.new()
+	blow.attack = load("res://data/attacks/yutpa_bite.tres")
+	blow.damage = 10.0
+	blow.direction = -1
+	var whole: float = _player.health.current
+	_player._receive_hit(blow)
+	_check("dirilince yine yaralanıyor", not _player.is_dead() and _player.health.current < whole)
+
 	# Bir kez yenilir
 	_beast.die()
 	_check("yenilince kayda geçiyor", root.get_node("GameManager").has_flag(_beast.defeat_flag()))

@@ -38,6 +38,7 @@ func _run() -> void:
 	await _frames(5)
 	_check("Demir Asa doğu tümseğinin üstünde, alana geçiyor (OD2-15)", id == "demir_asa"
 			and game.has_flag("esya:demir_asa") and level.player.is_on_floor() and absf(level.player.position.y - at.y) < 3.0)
+	_check("alınınca adı görünüyor (OT-30)", level.hud.title_label.text == "Demir Asa" and level.hud.subtitle_label.text.begins_with("İlk kamın"))
 	_check("doğuda uçurum duvarı", tiles.get_cell_source_id(Vector2i(252, 4)) != -1)
 	level.queue_free()
 	await _frames(2)

@@ -13,6 +13,10 @@ var _time := 0.0
 
 
 func _ready() -> void:
+	if title.is_empty(): # Verilmemişse eşyanın kendi adı ve açıklaması görünür
+		title = goods.display_name
+	if description.is_empty():
+		description = goods.description.get_slice("\n\n", 0)
 	super()
 	if not is_queued_for_deletion():
 		$Visual/Icon.texture = goods.icon

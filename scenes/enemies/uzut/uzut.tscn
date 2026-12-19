@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/enemies/uzut/uzut.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/uzut.tres" id="stats"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/golge_klon_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/uzut_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
@@ -27,10 +27,10 @@ shape = SubResource("body")
 disabled = true
 
 [node name="Visual" type="Node2D" parent="."]
-modulate = Color(0.7, 0.85, 1, 0.25)
+modulate = Color(0.9, 1, 0.94, 0.25)
 script = ExtResource("visual")
-size_scale = 0.8
-dissolve_color = Color(0.55, 0.75, 1, 1)
+size_scale = 0.9
+dissolve_color = Color(0.5, 1, 0.7, 1)
 random_phase = true
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Visual"]

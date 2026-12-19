@@ -19,7 +19,7 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(64, 36)
+size = Vector2(84, 42)
 
 [node name="Yutpa" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -35,7 +35,7 @@ collision_mask = 1
 script = ExtResource("shadow_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -18)
+position = Vector2(0, -21)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -48,10 +48,10 @@ telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-80, -108)
+offset = Vector2(-124, -144)
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -18)
+position = Vector2(0, -21)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
@@ -69,7 +69,7 @@ script = ExtResource("hitbox")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 
 [node name="FloorCheck" type="RayCast2D" parent="."]
-position = Vector2(34, -4)
+position = Vector2(44, -4)
 target_position = Vector2(0, 12)
 enabled = false
 
@@ -79,9 +79,9 @@ script = ExtResource("health")
 [node name="HealthBar" type="Control" parent="."]
 visible = false
 offset_left = -24.0
-offset_top = -60.0
+offset_top = -78.0
 offset_right = 24.0
-offset_bottom = -56.0
+offset_bottom = -74.0
 mouse_filter = 2
 script = ExtResource("bar")
 

@@ -51,6 +51,7 @@ var _characters := {
 	sari_albasti = "res://tools/sprites/sari_albasti.gd",
 	sari_teke = "res://tools/sprites/sari_teke.gd",
 	golge_klon = "res://tools/sprites/golge_klon.gd",
+	uzut = "res://tools/sprites/uzut.gd",
 	ocak_iyesi = "res://tools/sprites/ocak_iyesi.gd",
 	tilki = "res://tools/sprites/tilki.gd",
 	kuzgun = "res://tools/sprites/kuzgun.gd",
