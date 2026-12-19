@@ -1,5 +1,5 @@
 extends "res://tools/sprites/yelbegen.gd"
-## Yelbegen'in ikinci fazı: üç baş kesik boyunlarından cansız sarkar; derisi yanık kızıla döner, gövdesi,
+## Yelbegen'in ikinci fazı: üç baş kopmuştur (yerde diri kalırlar: kesik_bas), boyunlarının kökü kanar; derisi yanık kızıla döner, gövdesi,
 ## kolu, bacağı ve boyunları kanayan açık yaralarla dolu.
 
 ## Yanık, kızıla dönmüş deri
@@ -13,3 +13,4 @@ func _init() -> void:
 	hide = HIDE_RAGE
 	hide_far = HIDE_RAGE_FAR
 	scars = 5
+	are_severed = true

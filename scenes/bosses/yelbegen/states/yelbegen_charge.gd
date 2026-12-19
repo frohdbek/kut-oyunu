@@ -2,12 +2,10 @@ extends YelbegenState
 ## Başlarını eğip arenayı boydan boya koşar. Takla ile içinden geçilir; duvara çarpınca sersemler.
 
 var _elapsed := 0.0
-var _repeats_left := 0
 
 
 func enter() -> void:
 	_elapsed = 0.0
-	_repeats_left = boss.boss_stats().charge_repeat if boss.phase == 2 else 0
 	boss.hitbox.start(boss.boss_stats().charge_attack, boss.facing)
 
 
@@ -39,11 +37,3 @@ func physics_update(delta: float) -> void:
 		GameFeel.shake(hitbox.attack.impact_shake)
 		GameFeel.spawn_dust(boss.arena, boss.global_position + Vector2(boss.facing * 40.0, 0))
 		AudioManager.play_at(&"yelbegen_pound", boss.global_position)
-		if boss.phase == 2 and stats.wall_waves:
-			boss.spawn_waves()
-		if _repeats_left > 0 and not boss.target.is_dead():
-			# Sersemlemez: döner, bir daha koşar.
-			_repeats_left -= 1
-			_elapsed = 0.0
-			boss.facing = -boss.facing
-			hitbox.start(stats.charge_attack, boss.facing)

@@ -2,8 +2,8 @@ class_name Yelbegen
 extends Boss
 ## Derisi kılıcı zor geçirir. Soluğu (YelbegenBreath) başlar arasında gezer; ruh onu koparınca diz çöker.
 ## Faz 2: üç başı düşer, canı tam dolar ve iki katına çıkar; büyür, derisi kızıla döner, yaralar açılır.
-## Topuzu iki kez indirir, duvara çarpınca dalga yürür. Ayı yutar (arena kararmaz, vuruşu ağırlaşır);
-## yutarken soluğu koparılırsa ay kurtulur.
+## Kopan üç baş arenada diri kalır (SeveredHead). Topuz ve koşu yerine yeni hamleler: boyun yağmuru (Strike), yer yaran
+## (Crush) ve ayı yutunca ay soluğu (MoonBreath). Yutarken soluğu koparılırsa ay kurtulur.
 
 var phase := 1
 var is_dark := false
@@ -54,6 +54,17 @@ func think_time() -> float:
 
 func can_devour() -> bool:
 	return phase == 2 and not is_dark and _devour_cooldown_left <= 0.0
+
+
+func can_spew() -> bool:
+	return is_dark and _dark_left <= boss_stats().dark_time - boss_stats().moon_delay
+
+
+func moves(is_close: bool) -> Dictionary[StringName, float]:
+	var data := boss_stats()
+	if phase == 2:
+		return data.phase_two_close if is_close else data.phase_two_far
+	return data.close_moves if is_close else data.far_moves
 
 
 func start_devour_cooldown() -> void:
@@ -133,6 +144,16 @@ func _bleed(delta: float) -> void:
 
 func shed_heads() -> void:
 	visual.set_frames(boss_stats().wounded_frames)
+	_clear_heads()
+	for offset: float in boss_stats().head_drops:
+		var head: SeveredHead = boss_stats().head_scene.instantiate()
+		arena.add_child(head)
+		head.fall_from(global_position + Vector2(signf(offset) * 20.0, -100.0), Vector2(arena.clamp_x(global_position.x + offset, 26.0), _spawn_position.y))
+
+
+func _clear_heads() -> void:
+	for head: Node in get_tree().get_nodes_in_group(&"severed_heads"):
+		head.queue_free()
 
 
 ## Faz 2: dev büyür.
@@ -163,6 +184,7 @@ func reset() -> void:
 	visual.size_scale = 1.0
 	_devour_cooldown_left = 0.0
 	_raise_trees()
+	_clear_heads()
 	visual.set_frames(_whole_frames)
 	breath.restore()
 	release_moon()
@@ -171,6 +193,7 @@ func reset() -> void:
 func die() -> void:
 	super()
 	release_moon()
+	_clear_heads()
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:

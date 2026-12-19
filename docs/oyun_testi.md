@@ -38,9 +38,9 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 ## 6. KARA ORMAN VE YELBEGEN
 
-- [ ] **OT-19** Yelbegen'in girişindeki mini boss, ağaç adamın büyük hali olsun. Ama görünüşü ve yetenekleri ağaç adamdan açıkça farklı olsun.
-- [ ] **OT-20** Yelbegen'in 2. formundaki yetenekleri yeniden tasarla.
-- [ ] **OT-21** Yelbegen'in 2. formundaki ağır saldırı: Oyuncu kalkanla bloklasa da bloklamasa da canı azalsın ve geri savrulsun. Sadece tam zamanında yapılan dash ile kaçılabilsin.
+- [x] **OT-19** Yelbegen'in girişindeki mini boss, ağaç adamın büyük hali olsun. Ama görünüşü ve yetenekleri ağaç adamdan açıkça farklı olsun.
+- [x] **OT-20** Yelbegen'in 2. formundaki yetenekleri yeniden tasarla.
+- [x] **OT-21** Yelbegen'in 2. formundaki ağır saldırı: Oyuncu kalkanla bloklasa da bloklamasa da canı azalsın ve geri savrulsun. Sadece tam zamanında yapılan dash ile kaçılabilsin.
 
 ## 7. TEPEGÖZ
 
@@ -92,5 +92,9 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-16:** Sarı Albastı (İnan s. 169): kız ve teke kılığı. Teke postu kılıcı tutar, ruh koparır; duvara toslayınca da düşer. Canı azalınca yalvarır, sözü hiledir.
 - **OT-17:** Arena Mezar Yolu'nun dibinde. Çalınan Can olmadan ruh kök düğümünü çözemez. Önüne bir dinlenme ağacı kondu. Eski kayıtta yenilen Albastı yenilmiş sayılır; can arenada bekler.
 - **OT-18:** Giriş ve form sahneleri tuşla geçilmez. Görülen giriş sonraki denemede yine kısa addır.
+
+- **OT-19:** Ulu Arçura artık Arçura'nın büyütülmüş çizimi değil, kendi iskeleti var: kızıl yapraklı kambur dev. Toprağa gömülüp alttan fırlar; kutu koparılınca kor yüreği açılır.
+- **OT-20:** 2. formda topuz ve koşu kalktı; kopan başlar, boyun yağmuru, yer yaran ve ay soluğu geldi.
+- **OT-21:** Yer yaran, kalkan tutulsa da yaralar ve savurur. Takla penceresi dardır; zamanı alp'in çevresinde daralan halka öğretir.
 
 ## Ertelenenler

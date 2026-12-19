@@ -214,31 +214,70 @@ func _test_phase_two() -> void:
 	_check("ay bir süre sonra geri dönüyor", not _boss.is_dark and _arena.darkness.strength <= 0.01 and is_equal_approx(_boss.hitbox.power, _boss.stats.phase_two_power))
 
 
+## OT-20, OT-21: kopan başlar, boyun yağmuru, yer yaran ve ay soluğu.
 func _test_phase_two_moves() -> void:
 	_boss.phase = 2
-	await _setup(130.0, "Pound")
-	var waves := 0
-	var counted := {}
+	var heads := get_nodes_in_group(&"severed_heads")
+	_check("kopan üç baş arenada diri (%d)" % heads.size(), heads.size() == 3)
+	await _setup(300.0, "")
+	var head: Node2D = heads[0]
+	head.global_position = _player.global_position + Vector2(24, 0)
+	await _until(func() -> bool: return _player.health.current < _player.health.max_health, 160)
+	_check("kopan baş yaklaşanı ısırıyor", _player.health.current < _player.health.max_health)
+	await _frames(40)
+	await _tap(KEY_J)
+	await _frames(20)
+	_check("bir vuruş başı susturuyor", head.is_quiet)
+	head.global_position.x = _arena.global_position.x + 600.0
+
+	await _setup(170.0, "Strike")
+	var strikes := {}
 	for i in 60 * 5:
 		await physics_frame
-		for wave: Node in _arena.get_children():
-			if wave.get_script() != null and wave.get_script().resource_path.ends_with("ground_wave.gd") and not counted.has(wave):
-				counted[wave] = true
-				waves += 1
-		if _state() != "Pound":
+		_player.health.reset() if i < 20 else null
+		for node: Node in _arena.get_children():
+			if str(node.get_script().resource_path if node.get_script() else "").ends_with("head_strike.gd"):
+				strikes[node] = true
+		if _state() != "Strike":
 			break
-	_check("faz 2'de topuz iki kez iniyor (%d dalga)" % waves, waves >= 4)
-	await _setup(130.0, "Charge")
-	var sides := {}
-	for i in 60 * 8:
-		await physics_frame
-		if _boss.hitbox.phase == ACTIVE:
-			sides[_boss.facing] = true
-		if _state() != "Charge":
-			break
-	_check("faz 2'de duvardan dönüp yeniden koşuyor", sides.size() == 2)
+	_check("boyun yağmurunda dört baş iniyor, duranı yaralıyor", strikes.size() == 4 and _player.health.current < _player.health.max_health)
+
+	for guard: bool in [false, true]:
+		await _crush(guard, -1.0)
+		_check("yer yaran %s yaralıyor ve savuruyor" % ("kalkan tutanı da" if guard else "duranı"), _player.health.current < _player.health.max_health
+				and absf(_player.velocity.x) > 150.0)
+	await _crush(false, 0.12)
+	_check("tam zamanında takla kurtarıyor", _player.health.current == _player.health.max_health)
+	await _crush(false, 0.27)
+	_check("erken takla kurtarmıyor", _player.health.current < _player.health.max_health)
+
+	await _setup(170.0, "")
+	_boss.swallow_moon()
+	_boss._dark_left = _boss.stats.dark_time - _boss.stats.moon_delay
+	_check("ay karnındayken ay soluğu sırada", _boss.can_spew())
+	_boss.state_machine.transition_to(&"MoonBreath")
+	_boss.set_physics_process(true)
+	await _until(func() -> bool: return _player.health.current < _player.health.max_health, 300)
+	_check("ay soluğu yaralıyor", _player.health.current < _player.health.max_health)
+	await _until(func() -> bool:
+		_player.health.reset()
+		return _state() != "MoonBreath", 900)
+	_check("ışık geri dönüp sönüyor, ay kurtuluyor (%s %s)" % [_state(), _boss.is_dark], _state() == "Chase" and not _boss.is_dark)
 	await _sweep()
 	_boss.phase = 1
+
+
+## lead: vuruşa bu kadar kala takla (sn); eksi ise takla yok.
+func _crush(guard: bool, lead: float) -> void:
+	await _setup(220.0, "Crush")
+	_player.velocity = Vector2.ZERO
+	if guard:
+		_key(KEY_L, true)
+	if lead > 0.0:
+		await _until(func() -> bool: return _boss.hitbox.windup_left() <= lead, 200)
+		await _tap(KEY_SHIFT)
+	await _until(func() -> bool: return _boss.hitbox.phase == RECOVERY, 200)
+	_key(KEY_L, false)
 
 
 ## Alçak savurma ayakta duranı vurur, zıplayanın altından geçer.
@@ -312,7 +351,7 @@ func _test_long_fight() -> void:
 	_key(direction_key, false)
 	_key(KEY_J, false)
 	var missing: Array[String] = []
-	for move: String in ["Rise", "Chase", "Attack", "Pound", "Charge", "PhaseShift", "Devour"]:
+	for move: String in ["Rise", "Chase", "Attack", "Pound", "Charge", "PhaseShift", "Devour", "Strike", "Crush", "MoonBreath"]:
 		if not seen.has(move):
 			missing.append(move)
 	_check("uzun dövüşte tüm hamleler kullanılıyor %s" % [missing], missing.is_empty())

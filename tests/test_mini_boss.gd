@@ -36,7 +36,7 @@ func _test_ulu_arcura() -> void:
 	_check("Ulu Arçura dikenli duvarın önünde", ulu.is_in_group(&"enemies") and not _level.get_node("UluArdic").visible)
 	var height: float = ulu.visual.sprite.sprite_frames.get_frame_texture("Chase", 0).get_height()
 	_check("Ulu Arçura iri çizimiyle, önünde kapan yok (OD2-12)", height > 150.0 and not _level.has_node("JawTrap8"))
-	_player.respawn(ulu.global_position + Vector2(-76, -2))
+	_player.respawn(ulu.global_position + Vector2(-112, -2))
 	var rooted := false
 	var hurt := false
 	for i in 600:
@@ -45,11 +45,32 @@ func _test_ulu_arcura() -> void:
 		if rooted:
 			break
 		await physics_frame
-	_check("uzaktakinin altından kök fırlatıyor", rooted)
+	_check("uzaktakinin altından kök fırlatıyor (%s, %.0f px)" % [ulu.state_machine.current.name, _player.global_position.x - ulu.global_position.x], rooted)
 	var before: float = _player.health.current
 	await _frames(60)
 	hurt = _player.health.current < before
 	_check("duran alp'i kök yaralıyor", hurt)
+	_player.health.reset()
+	ulu._burrow_left = 0.0
+	_player.respawn(ulu.global_position + Vector2(-110, -2))
+	for i in 600:
+		if ulu.state_machine.current.name == &"Burrow":
+			break
+		await physics_frame
+	for i in 120:
+		if ulu.is_buried():
+			break
+		await physics_frame
+	_check("toprağa gömülüyor, gömülüyken vurulamıyor", ulu.is_buried() and not ulu.can_be_ripped())
+	for i in 200:
+		if _player.health.current < _player.health.max_health:
+			break
+		await physics_frame
+	_check("alp'in altından fırlıyor", _player.health.current < _player.health.max_health and absf(ulu.global_position.x - _player.global_position.x) < 80.0)
+	for i in 200:
+		if ulu.state_machine.current.name == &"Chase":
+			break
+		await physics_frame
 	ulu.rip_kut(1.0)
 	_check("kutu koparılınca kökleri kuruyor", not ulu.has_roots)
 	ulu.die()

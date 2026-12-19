@@ -326,7 +326,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Mini boss: Tuğrul** (`scenes/enemies/tugrul/`, Bayterek'te yuvaya çıkan basamakların başı): Kara Kuş'un kanat bekçisi, `Kuzgun`'dan türeyen iri kuş (çizimi `tools/sprites/tugrul.gd`). Süzülüp dalar ama başa konmaz; her üç dalışın birinde yelpaze gibi üç tüy atar (`feather.tscn`, parry edilmez). Ödülü **kartal tüyü** (hikâye eşyası).
 
-**Mini boss: Ulu Arçura** (`scenes/enemies/ulu_arcura/`, Kara Orman'da dikenli duvarın önü): Arçura'nın 1.8 katı, kendi çizimi var; uzun kollarla vurur, uzaktakinin altından kök fırlatır (`RootSpike`: toprak önce çatlar, zıplanır). Kutu koparılınca kökleri kurur. Ödülü ardıç tütsüsü.
+**Mini boss: Ulu Arçura** (`scenes/enemies/ulu_arcura/`, kendi iskeleti `tools/sprites/ulu_arcura.gd`, Kara Orman'da dikenli duvarın önü): Kızıl yapraklı, kambur eski orman iyesi; göğsünün kovuğunda kor yanar. Yumruklarıyla biçer ve ezer, uzaktakinin altından ve iki yanından kök fırlatır (zıplanır), toprağa gömülüp kabarmayı izleterek alp'in altından fırlar (`Burrow`, `ulu_burrow.gd`; gömülüyken vurulmaz). Kabuğu kılıcın yarısını geçirir (`bark_ratio`); kutu koparılınca yedi saniye kabuk tutmaz, kökler kurur, gömülemez. Ödülü ardıç tütsüsü.
 
 **Bölge 3'te ayrıca:** **Kazancı** (Tepegöz'ün aşçısı): sırtında kaynar kazan, elinde kepçe. Yakındakine iki vuruşluk kepçe kombosu (parry edilir), uzaktakinin önüne kaynar çorba döker (`BoilingSpill`): yere yayılır, birkaç saniye basanı haşlar, kalkan ve parry işlemez. Kutu koparılınca kazan devrilir, çorba kendi ayağına dökülür, bir daha dökemez.
 
@@ -357,8 +357,13 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Yedi yılan boyunlu dev; sökülmüş ağaç gövdesini topuz gibi taşır. Savaş başlayana kadar uyur
 - **Deri ve soluk:** Derisi kılıcın yalnızca üçte birini geçirir. Tek soluğu (`YelbegenBreath`) başların arasında gezer, bedendeyken belli belirsiz görünür. Ruh onu koparınca dev diz çöker (`Breathless`): deri yumuşar, ilk vuruş kritiktir, vuruşlar açıklığı kısaltmaz. Doğrulunca soluk bir süre koparılamaz
 - **Faz 1:** Başların ısırık kombosu (parry edilir), yere inen topuz ve iki yana yürüyen toprak dalgası (zıplanır), arenayı boydan boya koşu (takla ile içinden geçilir, duvarda sersemler)
-- **Faz 2 (%50 can):** Üç başı düşer, canı tam dolar ve iki katına çıkar (`health_scale`); dev büyür (`size_scale`, `CharacterVisual.size_scale`), derisi kızıla döner, kanlı yaraları açılır; geçiş ara sahnesinde kükrer, çamlar devrilir. Hazırlıkları hızlanır; alçak topuz savurması (zıplanır), birleşik kombolar ve ikinci koşu eklenir. Topuzu iki kez indirir (`pound_repeat`), duvara çarpınca dalga yürür. Ayı yutar (`Devour`): arena kararmaz, kesilmezse ay karnındayken vuruşları ağırlaşır. Yutarken soluğu koparılırsa ay kurtulur, dev daha uzun diz çöker
-- Ruhu çıkarmanın yeri uzun açıklıklardır: saplı kalan topuz, duvara çarpma ve ay yutma
+- **Faz 2 (%50 can):** Üç başı düşer, canı tam dolar ve iki katına çıkar (`health_scale`); dev büyür (`size_scale`, `CharacterVisual.size_scale`), derisi kızıla döner, kanlı yaraları açılır; geçiş ara sahnesinde kükrer, çamlar devrilir. Hamleleri baştan başkadır (Pound ve Charge yoktur):
+  - **Kopan başlar** (`SeveredHead`): arenada diri kalır, yaklaşanı ısırır; bir vuruş bir süre susturur
+  - **Boyun yağmuru** (`Strike`, `HeadStrike`): kalan dört baş sırayla işaretli yerlere iner
+  - **Yer yaran** (`Crush`, `CrushRing`): bütün arenayı yarar; kalkan tutsa da yaralar ve savurur, yalnızca halka daralınca atılan takla kurtarır (`AttackData.roll_window`)
+  - **Ay soluğu** (`Devour` → `MoonBreath`, `MoonFire`): yuttuğu ayı kusar; soğuk ışık duvara yürüyüp döner, ardında soğuk alev bırakır. Yutarken soluğu koparılırsa ay kurtulur, dev daha uzun diz çöker
+  - Alçak topuz savurması (zıplanır) ve birleşik ısırık kombosu
+- Ruhu çıkarmanın yeri uzun açıklıklardır: saplı kalan topuz, duvara çarpma, boyun yağmurunun sonu ve ay yutma
 
 ### Boss: Tepegöz
 - Çobanla perinin oğlu, tepesinde tek göz (Dede Korkut). Ocağın başında uyur, arenaya girilince doğrulur

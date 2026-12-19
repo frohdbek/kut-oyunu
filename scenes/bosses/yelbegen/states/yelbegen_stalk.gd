@@ -23,10 +23,13 @@ func physics_update(delta: float) -> void:
 	if _think_left > 0.0 or not boss.is_facing_target():
 		return
 	var stats := boss.boss_stats()
-	if boss.can_devour():
+	var is_close := distance <= stats.attack_range
+	if boss.can_spew():
+		_last_move = &"MoonBreath"
+	elif boss.can_devour():
 		_last_move = &"Devour"
 	else:
 		# Isırık dışındaki hamleler üst üste gelmez.
-		_last_move = boss.pick_move(stats.close_moves if distance <= stats.attack_range else stats.far_moves,
+		_last_move = boss.pick_move(boss.moves(is_close),
 				&"" if _last_move == &"Attack" else _last_move)
 	machine.transition_to(_last_move)

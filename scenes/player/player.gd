@@ -863,7 +863,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 ## Taklanın dokunulmazlığı çok hızlı vuruşa geç mi kaldı?
 func _outrun(hit: HitInfo) -> bool:
 	return (hit.attack != null and hit.attack.outruns_roll and state_machine.current.name == &"Roll"
-			and roll_age > stats.iframe_start + stats.tight_iframe)
+			and roll_age > stats.iframe_start + (hit.attack.roll_window if hit.attack.roll_window > 0.0 else stats.tight_iframe))
 
 
 ## Yaralamadan savurur (kalkanla itilme): takla dâhil ne yapıyorsa kesilir.

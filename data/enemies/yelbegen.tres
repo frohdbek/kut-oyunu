@@ -11,6 +11,11 @@
 
 [ext_resource type="Resource" path="res://data/attacks/yelbegen_sweep.tres" id="sweep"]
 
+[ext_resource type="Resource" path="res://data/attacks/yelbegen_crush.tres" id="crush"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/yelbegen/head_strike.tscn" id="strike"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/yelbegen/moon_fire.tscn" id="moon"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/yelbegen/severed_head.tscn" id="head"]
+
 [resource]
 script = ExtResource("1")
 display_name = "Yelbegen"
@@ -31,6 +36,10 @@ combo = Array[ExtResource("2")]([ExtResource("b1"), ExtResource("b2")])
 pound_attack = ExtResource("pound")
 charge_attack = ExtResource("charge")
 wave_scene = ExtResource("wave")
+crush_attack = ExtResource("crush")
+strike_scene = ExtResource("strike")
+moon_scene = ExtResource("moon")
+head_scene = ExtResource("head")
 wounded_frames = ExtResource("wounded")
 alert_sound = &"yelbegen_roar"
 death_sound = &"yelbegen_death"

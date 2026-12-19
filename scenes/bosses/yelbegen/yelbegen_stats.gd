@@ -35,13 +35,23 @@ extends EnemyStats
 @export var phase_two_tempo := 1.3 ## Faz 2'de hazırlık ve toparlanma bu kadar hızlıdır
 @export var phase_two_power := 1.2 ## Faz 2'de bütün vuruşların hasar çarpanı
 @export var phase_two_combos: Array[Array] = [] ## Isırığın yerine sırayla seçilen birleşik vuruşlar (AttackData dizileri)
-@export var charge_repeat := 1 ## Faz 2'de duvara çarpınca dönüp bu kadar kez daha koşar
 @export var bleed_every := 0.35 ## Açık yaralardan kan damlar, sn
 @export var wounded_frames: SpriteFrames ## Üç başı sarkan çizim
 @export var health_scale := 2.0 ## Faz 2'de en büyük can bu kadar katlanır, can tam dolar
 @export var size_scale := 1.2 ## Faz 2'de dev bu kadar büyür
-@export var pound_repeat := 1 ## Faz 2'de topuz bu kadar kez daha iner
-@export var wall_waves := true ## Faz 2'de duvara çarpınca toprak dalgası yürür
+## Topuz ve koşunun yerine geçen hamleler (OT-20). Ay karnındayken "MoonBreath" her zaman sıradadır.
+@export var phase_two_close: Dictionary[StringName, float] = {&"Attack": 2.4, &"Strike": 1.0, &"Crush": 1.3}
+@export var phase_two_far: Dictionary[StringName, float] = {&"Chase": 0.9, &"Strike": 1.7, &"Crush": 1.2}
+@export var crush_attack: AttackData ## Yer yaran: kalkan tutmaz, yalnızca tam zamanında takla (`AttackData.roll_window`)
+@export var strike_scene: PackedScene
+@export var strike_count := 4 ## Boyun yağmurunda inen baş
+@export var strike_raise := 0.45
+@export var strike_gap := 0.46
+@export var strike_rest := 1.5 ## Son baştan sonra boyunların yerde kaldığı süre, sn
+@export var moon_scene: PackedScene
+@export var moon_delay := 2.5 ## Yuttuktan bu kadar sonra ayı kusabilir, sn
+@export var head_scene: PackedScene ## Kopan baş
+@export var head_drops := PackedFloat32Array([-190.0, 120.0, 230.0]) ## Başların düştüğü yerler, deve göre, px
 @export var devour_time := 3.4 ## Ayı yutması; kesilmezse ay karnında kalır, vuruşu ağırlaşır, sn
 @export var devour_cooldown := 22.0
 @export var dark_time := 13.0 ## Ay bu kadar karnında kalır, sn (arena kararmaz)

@@ -45,6 +45,7 @@ const LENGTHS: Array[float] = [34.0, 44.0, 38.0, 50.0, 40.0, 46.0, 33.0]
 var dead_heads: Array[int] = []
 var hide: Array[Color] = Palette.HIDE ## Deri; faz 2'de başka renk
 var hide_far: Array[Color] = Palette.HIDE_FAR
+var are_severed := false ## Ölü başlar hiç çizilmez, kısa kanlı boyun kalır
 var scars := 0 ## Gövdedeki açık, kanayan yaralar (faz 2)
 
 const BLOOD: Array[Color] = [Color("2a0408"), Color("7a0a12"), Color("c4141c"), Color("ff4a3c")]
@@ -187,7 +188,7 @@ func _neck(canvas: Canvas, p: Dictionary, i: int) -> void:
 	var curl: float = p.curl
 	if is_dead:
 		angle = 158.0 if t > 0.5 else -150.0
-		length = 30.0
+		length = 16.0 if are_severed else 30.0
 		curl = 0.2
 	var points := PackedVector2Array([root])
 	var along := 0.0
@@ -211,6 +212,11 @@ func _neck(canvas: Canvas, p: Dictionary, i: int) -> void:
 			canvas.line(points[2], points[5], BLOOD[2], true)
 		elif i % 2 == 1:
 			_gash(canvas, points[3] + Vector2(-4, -2), points[3] + Vector2(4, 2), 1.6, i, p.wave)
+	if is_dead and are_severed:
+		canvas.ellipse(points[-1], Vector2(5, 4), BLOOD)
+		for drop in 3:
+			canvas.line(points[-1] + Vector2(drop * 3 - 3, 2), points[-1] + Vector2(drop * 3 - 3, 8 + fposmod(p.wave * 8.0 + drop * 3.0, 7.0)), BLOOD[2])
+		return
 	for j in range(1, points.size() - 1):
 		var side := (points[j + 1] - points[j]).normalized().orthogonal()
 		var back := points[j] - side * -5.0
@@ -317,7 +323,18 @@ func animations() -> Dictionary:
 	var kneeling := pose({hip = Vector2(-4, -25), lean = 34.0, near_foot = Vector2(-26, 0), far_foot = Vector2(18, 0), hand = Vector2(14, 38), club = 92.0, far_hand = Vector2(22, 40),
 			necks = 108.0, fan = 84.0, stretch = 0.85, curl = 0.4})
 	var fallen := pose({asleep = true, lean = 56.0, hip = Vector2(-4, -20), necks = 120.0, stretch = 0.9}, kneeling)
+	# Yer yaran: topuz iki elle göğe; boyun yağmuru: boyunlar yukarı uzanır; ay soluğu: başlar öne gerilir
+	var heaved := pose({hip = Vector2(-5, -45), lean = -18.0, hand = Vector2(-4, -36), club = -34.0, far_hand = Vector2(-16, -36), necks = -18.0, fan = 150.0, stretch = 0.95, roar = true})
+	var split := pose({shock = 1.6, hip = Vector2(12, -29), lean = 54.0, hand = Vector2(36, 36), far_hand = Vector2(24, 38), necks = 34.0, fan = 130.0}, smash)
+	var raised := pose({hip = Vector2(-2, -44), lean = 4.0, hand = Vector2(-20, 34), club = 200.0, far_hand = Vector2(26, 34), necks = 0.0, fan = 40.0, stretch = 1.5, curl = 0.5})
+	var spewing := pose({roar = true, hip = Vector2(2, -40), lean = 24.0, far_foot = Vector2(20, 0), hand = Vector2(-20, 32), club = 210.0, far_hand = Vector2(26, 30), necks = 62.0, fan = 40.0, stretch = 0.95, curl = 0.6})
 	return {
+		crush_windup = _once(_tween(ready, kneeling, 1) + _tween(ready, heaved, 4) + _waved(heaved, 4)),
+		crush_active = _once([split]),
+		crush_recovery = _once([pose({shock = 1.8}, split), pose({shock = 0.0, roar = false}, split)] + _breathe(pose({shock = 0.0, roar = false}, split), 3, 1.0) + _tween(split, ready, 2)),
+		Strike = _once(_tween(ready, raised, 3) + _breathe(raised, 10, 1.6) + _tween(raised, kneeling, 3) + _breathe(kneeling, 6, 1.0), 6.5),
+		MoonBreath = _once(_tween(ready, gulping, 4) + _waved(gulping, 2) + _tween(gulping, spewing, 2), 7.5),
+		MoonSpew = {fps = 9.0, loop = true, frames = _waved(spewing, 6)},
 		Idle = {fps = 4.0, loop = true, frames = _breathe(asleep, 6, 1.0)},
 		Rise = _once([asleep] + _tween(asleep, ready, 3) + _tween(ready, roaring, 2) + _waved(roaring, 2), 5.5),
 		Chase = {fps = 6.0, loop = true, frames = _breathe(ready, 6, 1.2)},

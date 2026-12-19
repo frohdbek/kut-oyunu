@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
-[ext_resource type="Resource" path="res://data/attacks/ulu_arcura_lash.tres" id="3"]
-[ext_resource type="Resource" path="res://data/attacks/ulu_arcura_pound.tres" id="4"]
+[ext_resource type="Resource" path="res://data/attacks/ulu_arcura_sweep.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/ulu_arcura_fists.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Ulu Arçura"
-max_health = 400.0
+max_health = 520.0
 kut_reward = 700
 poise = 110.0
-move_speed = 30.0
+move_speed = 36.0
 turn_delay = 0.4
-detection_range = 80.0
+detection_range = 120.0
 lose_range = 300.0
 attack_range = 180.0
 attack_cooldown = 1.0

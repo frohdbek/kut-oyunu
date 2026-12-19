@@ -23,6 +23,10 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="Stunned"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="Dead"]
 
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_crush.gd" id="Crush"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_strike.gd" id="Strike"]
+[ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_moon_breath.gd" id="MoonBreath"]
+
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(46, 92)
 
@@ -112,6 +116,15 @@ script = ExtResource("Pound")
 
 [node name="Charge" type="Node" parent="StateMachine"]
 script = ExtResource("Charge")
+
+[node name="Crush" type="Node" parent="StateMachine"]
+script = ExtResource("Crush")
+
+[node name="Strike" type="Node" parent="StateMachine"]
+script = ExtResource("Strike")
+
+[node name="MoonBreath" type="Node" parent="StateMachine"]
+script = ExtResource("MoonBreath")
 
 [node name="Devour" type="Node" parent="StateMachine"]
 script = ExtResource("Devour")
