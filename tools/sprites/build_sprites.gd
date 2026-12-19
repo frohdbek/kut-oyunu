@@ -59,6 +59,7 @@ var _characters := {
 	hollotuk = "res://tools/sprites/hollotuk.gd",
 	kara_kus = "res://tools/sprites/kara_kus.gd",
 	kara_kus_firtina = "res://tools/sprites/kara_kus_firtina.gd",
+	kara_kus_tutulma = "res://tools/sprites/kara_kus_tutulma.gd",
 	yelbegen = "res://tools/sprites/yelbegen.gd",
 	yelbegen_yarali = "res://tools/sprites/yelbegen_yarali.gd",
 	kesik_bas = "res://tools/sprites/kesik_bas.gd",

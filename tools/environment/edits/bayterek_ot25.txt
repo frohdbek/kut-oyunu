@@ -1,0 +1,8 @@
+# OT-25 pencereden giren ışık, OT-28 güneşin bütün katı yakması
+add PencereIsigi res://scenes/objects/bayterek/window_light.tscn 0 0
+set GunesAlani position=Vector2(0,480) size=Vector2(1760,312)
+add GolgeAgac res://scenes/objects/bayterek/shade.tscn 1512 784 size=Vector2(150,92)
+add GolgeYol1 res://scenes/objects/bayterek/shade.tscn 400 688 size=Vector2(64,84)
+add GolgeYol2 res://scenes/objects/bayterek/shade.tscn 496 640 size=Vector2(84,92)
+add GolgeYol3 res://scenes/objects/bayterek/shade.tscn 672 640 size=Vector2(84,92)
+add GolgeYol4 res://scenes/objects/bayterek/shade.tscn 848 544 size=Vector2(64,78)

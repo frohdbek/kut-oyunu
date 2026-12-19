@@ -12,6 +12,7 @@ extends Node2D
 @export var music: AudioStream
 @export var rage_music: AudioStream ## Müziğe eşlik eden katman; boss set_rage() ile açar
 @export var kindle_every := 0.18 ## Savaş başlayınca arenadaki ateşler (`arena_fires`) kapıdan öteye sırayla tutuşur, sn
+@export var camera_lift := 0.0 ## Savaşta kamera bu kadar yukarı bakar (havada dövüşen boss)
 @export_group("Giriş")
 @export var intro_runes: Texture2D ## Boss'un adı Göktürk harfleriyle (tools/ui/build_runes.gd)
 @export var intro_epithet := "" ## Adın altındaki kısa söz
@@ -102,6 +103,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 	if not is_instance_valid(boss):
 		return
 	is_fighting = true
+	_lift_camera(true)
 	_set_door_closed(true)
 	_kindle(true)
 	AudioManager.play_at(&"arena_door", $Door.global_position)
@@ -136,6 +138,7 @@ func _on_boss_died(_enemy: Enemy) -> void:
 
 func _end_fight() -> void:
 	is_fighting = false
+	_lift_camera(false)
 	if not is_defeated():
 		_kindle(false)
 	AudioManager.stop_music()
@@ -160,6 +163,15 @@ func _kindle(lit: bool, instant := false) -> void:
 		get_tree().create_timer(kindle_every * i).timeout.connect(func() -> void:
 			if is_instance_valid(fire) and is_fighting:
 				fire.set_lit(true))
+
+
+func _lift_camera(up: bool) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if camera_lift == 0.0 or player == null:
+		return
+	player.camera_rest = Player.CAMERA_REST - Vector2(0, camera_lift if up else 0.0)
+	if not player.is_spirit_out():
+		create_tween().tween_property(player.camera, "position", player.camera_rest, 0.0 if UI.is_calm() else 0.6)
 
 
 func _open_exit() -> void:

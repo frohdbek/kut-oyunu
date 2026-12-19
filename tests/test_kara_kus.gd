@@ -1,6 +1,7 @@
 extends SceneTree
 ## Kara Kuş testi: savaş yuvada başlar; havadayken kılıç az işler; ruh yavrunun kara düğümünü çözünce
-## ana iner ve yerde tam yaralanır; can yarıya inince tüy atar; yenilince kayda geçer, yada taşı belirir.
+## ana iner ve yerde tam yaralanır, ama bir açıklıkta canının ancak bir payını yitirir; %66'da fırtına, %33'te tutulma
+## başlar, vuruş formdan forma taşmaz; güneş kanadı gölgesiz yeri yakar, ay kanadından sonra kuş yorgun konar; yenilince kayda geçer, yada taşı belirir.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_kara_kus.gd
 
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
@@ -32,7 +33,7 @@ func _run() -> void:
 	_check("savaştan önce yavrunun düğümü çözülmez", not chick.can_be_untied())
 	player.health.max_health = 99999.0
 	player.health.reset()
-	player.respawn(arena.global_position + Vector2(480, 0))
+	player.respawn(arena.global_position + Vector2(760, 0))
 	await _frames(20)
 	_check("savaş başlıyor", arena.is_fighting)
 	await _frames(120)
@@ -57,11 +58,17 @@ func _run() -> void:
 	hit.direction = 1
 	bird.hurtbox.receive(hit)
 	_check("yerde tam yaralanıyor (%.0f)" % (before - bird.health.current), before - bird.health.current >= 100.0)
-	bird.health.take_damage(bird.health.current - bird.health.max_health * 0.4)
+	for i in 6:
+		_strike(bird, 60.0)
+		await _frames(2)
+	_check("bir açıklıkta canı tükenmiyor, savurup kalkıyor (%.0f)" % bird.health.current, not bird.is_grounded() and bird.phase == 1 and bird.health.current > bird.health.max_health * 0.66)
+	bird.health.current = bird.health.max_health * 0.67
+	_strike(bird, 5000.0)
+	_check("vuruş öbür forma taşmıyor", bird.health.current >= bird.health.max_health * 0.659)
 	await _frames(400)
 	_check("faz 2", bird.phase == 2)
 	var storm: Node = arena.get_node("Storm")
-	_check("fırtına koptu, gök karardı, kuş büyüdü", storm.is_raging and storm.sky.visible and bird.visual.size_scale > 1.1 and _level.atmosphere.depth > 0.9)
+	_check("fırtına koptu, gök karardı, kuş büyüdü", storm.is_raging and storm.sky.visible and bird.visual.size_scale > 1.05 and _level.atmosphere.depth > 0.9)
 	var feathers := 0
 	var seen := {}
 	var pushed := 0.0
@@ -80,17 +87,81 @@ func _run() -> void:
 	_check("fırtınada tüy atıyor (%d)" % feathers, feathers >= 5)
 	_check("dalış, kasırga, yükseliş ve tüy yağmuru görülüyor %s" % [seen.keys()], seen.has(1) and seen.has(3) and seen.has(4) and seen.has(5))
 	_check("kasırga alp'i sürüklüyor (%.2f px/kare)" % pushed, pushed > 1.0)
+	await _test_eclipse(player, arena, bird)
 	await _test_feather(player, bird)
 	bird.die()
 	await _frames(150)
 	_check("yenilince kayda geçiyor", game.has_flag(BAYTEREK + ":kara_kus"))
 	_check("savaş bitiyor", not arena.is_fighting)
+	_check("tutulma bitiyor", not arena.get_node("Eclipse").is_up)
 	_check("fırtına diniyor", not storm.is_raging and _level.atmosphere.depth < 0.1)
 	_check("yada taşı beliriyor", game.has_flag("esya:yada_tasi") or (is_instance_valid(reward) and reward.visible))
 	_level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+func _test_eclipse(player: CharacterBody2D, arena: Node, bird: Node) -> void:
+	bird.health.current = bird.health.max_health * 0.34
+	_strike(bird, 5000.0)
+	_strike(bird, 5000.0)
+	_check("ikinci formdan üçüncüye taşmıyor", bird.health.current >= bird.health.max_health * 0.329)
+	bird.health.current = bird.health.max_health * 0.33
+	for i in 600:
+		await physics_frame
+		player.health.reset()
+		if bird.phase == 3 and bird.mode != 2:
+			break
+	var eclipse: Node = arena.get_node("Eclipse")
+	_check("faz 3: gök tutuluyor, fırtına diniyor", bird.phase == 3 and eclipse.is_up and eclipse.sky.visible and not arena.get_node("Storm").is_raging)
+	_check("kanatları gün ile ay", bird.visual.sprite.sprite_frames == bird.eclipse_frames)
+	var blaze: Node
+	for i in 900:
+		await physics_frame
+		player.health.reset()
+		var found := get_nodes_in_group(&"sun_blaze")
+		if not found.is_empty():
+			blaze = found[0]
+			break
+	_check("güneş kanadı açılıyor, iki gölge var", blaze != null and blaze.shades.size() == 2)
+	if blaze != null:
+		while not blaze.is_burning():
+			await physics_frame
+		for node in get_nodes_in_group(&"projectiles"):
+			node.queue_free()
+		player.health.reset()
+		for i in 50:
+			player.global_position.x = blaze.shades[0]
+			await physics_frame
+		_check("bulutun gölgesi koruyor", player.health.current == player.health.max_health)
+		var bare: float = blaze.shades[0] + (60.0 if not blaze.is_shaded(blaze.shades[0] + 60.0) else -60.0)
+		for i in 40:
+			player.global_position.x = bare
+			await physics_frame
+		_check("gölgesiz yer yakıyor", player.health.current < player.health.max_health)
+	var was_night := false
+	var tired := false
+	var highest := -INF
+	for i in 2400:
+		await physics_frame
+		player.health.reset()
+		highest = maxf(highest, bird.global_position.y - arena.global_position.y)
+		was_night = was_night or bird.mode == 7 and eclipse.night > 0.8
+		if was_night and bird.is_grounded():
+			tired = true
+			break
+	_check("ay kanadı: gece iniyor, sonra yorgun konuyor", was_night and tired)
+	_check("dala gömülmüyor (%.0f)" % highest, highest <= 1.0)
+	await _frames(40)
+
+
+func _strike(bird: Node, damage: float) -> void:
+	var hit := HitInfo.new()
+	hit.attack = load("res://data/attacks/sword_heavy.tres")
+	hit.damage = damage
+	hit.direction = 1
+	bird.hurtbox.receive(hit)
 
 
 ## Tüyü kalkan durdurur; taklanın yalnızca ilk anı kurtarır, sonu kurtarmaz.

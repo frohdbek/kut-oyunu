@@ -50,11 +50,11 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 ## 8. BAYTEREK'İN DALLARI VE KARA KUŞ
 
-- [ ] **OT-25** Işık süzmesi ve pencereler güzel ama gerçekçi değil. Işık, kütüğün arkasındayken de süzülüyor. Işığı pencerelerle eşleştir. _(İlgili: CL-07)_
-- [ ] **OT-26** Kara Polat'ın olduğu yerde ruh da rüzgâra kapılıyor. Kapılmasın.
-- [ ] **OT-27** Kırmızı hayaletler: - Ruhu emsin, Tin azaltsın ve hasar versin. - Tek vuruşta ölmesin. İlk vuruştan sonra üstüne ruh bariyeri alsın, oyuncu bariyer kalkana kadar beklesin. İkinci vuruşta ölsün.
-- [ ] **OT-28** Bayterek'in üstündeki yakma mekaniği her yerde çalışmıyor. Hatayı bul ve düzelt.
-- [ ] **OT-29** Kara Kuş çok zayıf, ilk vuruşta ölüyor: - 3 form ekle. Formları sen tasarla, beni şaşırt. - Görünüşünü görkemli bir hale getir. - Arenası çok küçük, büyüt. _(İlgili: CL-21, CL-22 (CL-20 GN-03'te bitti))_
+- [x] **OT-25** Işık süzmesi ve pencereler güzel ama gerçekçi değil. Işık, kütüğün arkasındayken de süzülüyor. Işığı pencerelerle eşleştir. _(İlgili: CL-07)_
+- [x] **OT-26** Kara Polat'ın olduğu yerde ruh da rüzgâra kapılıyor. Kapılmasın.
+- [x] **OT-27** Kırmızı hayaletler: - Ruhu emsin, Tin azaltsın ve hasar versin. - Tek vuruşta ölmesin. İlk vuruştan sonra üstüne ruh bariyeri alsın, oyuncu bariyer kalkana kadar beklesin. İkinci vuruşta ölsün.
+- [x] **OT-28** Bayterek'in üstündeki yakma mekaniği her yerde çalışmıyor. Hatayı bul ve düzelt.
+- [x] **OT-29** Kara Kuş çok zayıf, ilk vuruşta ölüyor: - 3 form ekle. Formları sen tasarla, beni şaşırt. - Görünüşünü görkemli bir hale getir. - Arenası çok küçük, büyüt. _(İlgili: CL-21, CL-22 (CL-20 GN-03'te bitti))_
 
 ## 9. YER UCU VE TAMU
 
@@ -100,5 +100,11 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-22:** Mağara isli sarı kireç taşı, aşı boyası resimler, asılı postlar ve eski bir tek gözlünün iskeleti. Dağ eteğinde kanlı şafak; ikisinin de kendi ortam sesi var, mağaranınki uyuyan devin soluğu.
 - **OT-23:** Tepegöz baştan çizildi (yaklaşık bir buçuk kat iri, kambur, kafatası kuşaklı). Can 820 → 1250; dönüşlü savurma, çiğneme (bacak arası artık en tehlikeli yer), sıçrayış ve avucunda yeme geldi. Yakalanan alp yüzüğü ruhuyla koparınca el açılır. Şiş artık elde taşınıp göze saplanır. Öğretme: yatağın ağzında duvar resmi, devrilen koyun ve akkor şiş, ışıldayan kılıç, ekranın altında kısa söz, gözün üstünde tuş.
 - **OT-24:** Ok sarf eşyası oldu: yayla 16 gelir, ağaçta dolmaz, bezirgan sekizlik demeti 40 Kut'a satar. Yayın hikâyesi: han boylara "kurbana gelin" diye ok yolladı, yayın sahibi atmadı, obasını göçürdü. Eski kayıtta yayı olan 16 okla başlar.
+
+- **OT-25:** Işık artık yarıklardan girer (`WindowLight`): hepsi aynı yöne eğik iner, basamağa çarpınca orada kalır. Göğün huzmesi arka duvarın önüne düşmez.
+- **OT-26:** Yel ruhu hiç itmez; ruh bedensizdir.
+- **OT-27:** Kara Kız emerken yaralar (7 can, 0,7 saniyede bir). İlk koparış ya da büyü onu savurur ve dört saniyelik kabuğa çeker; kabuk kalkınca ikincisi dağıtır.
+- **OT-28:** Sebep: yakan alan güneş katının yalnızca alt şeridini örtüyordu; basamaklar, üst sahanlık ve iki uç dışarıda kalıyordu. Alan bütün katı örtüyor, yeni yolların üstüne gölgeler kondu (başlangıç ağacının altı da gölge).
+- **OT-29:** Kara Kuş baştan çizildi, canı 900 → 1900. Üç form: ana, fırtına (%66), gün ile ay (%33: sağ kanadı güneşi, sol kanadı ayı örter, gök tutulur). Güneş kanadı bulut gölgesi dışını yakar; ay kanadı karanlıktan üç kez süzdürür, sonra kuş yorgun konar. Vuruş formdan forma taşmaz, bir diz çöküşte canının en çok %13'ü gider. Yuva 60 karodan 90 karoya büyüdü, savaşta kamera yukarı bakar, dalış dalın içine girmez.
 
 ## Ertelenenler

@@ -197,8 +197,10 @@ func _effigy() -> void:
 	_player.health.max_health = 99999.0
 	_player.health.reset()
 	_player.tin.reset()
-	_player.respawn(arena.global_position + Vector2(300, -2))
-	await _frames(160)
+	_player.respawn(arena.global_position + Vector2(760, -2))
+	await _frames(20)
+	_player.respawn(arena.global_position + Vector2(280, -2))
+	await _frames(140)
 	var chick: Node2D = arena.get_node("Chick1")
 	var boss: Node2D = arena.get_node("Boss")
 	Input.action_press(&"spirit")

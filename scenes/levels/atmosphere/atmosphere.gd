@@ -55,10 +55,11 @@ func _process(_delta: float) -> void:
 
 
 ## Bölüm, haritası hazır olunca çağırır: sis zemine oturur, huzmeler göğü görmeyen yere girmez.
-func set_ground(ground: TileMapLayer) -> void:
+## `wall` arka duvardır: önünde gök yoktur, göğün huzmesi de düşmez.
+func set_ground(ground: TileMapLayer, wall: TileMapLayer = null) -> void:
 	var cell := Vector2(ground.tile_set.tile_size)
 	var area := ground.get_used_rect().grow_side(SIDE_TOP, int(MIST_RISE) + 1)
-	var map := ImageTexture.create_from_image(_map_air(ground, area))
+	var map := ImageTexture.create_from_image(_map_air(ground, area, wall))
 	for veil in veils:
 		_set_uniform(veil, &"air_map", map)
 		_set_uniform(veil, &"air_origin", ground.global_position + Vector2(area.position) * cell)
@@ -131,7 +132,7 @@ func _set_uniform(veil: ColorRect, uniform_name: StringName, value: Variant) -> 
 
 
 ## Karo başına bir piksel. Kırmızı: zemine yakınlık, yeşil: göğe açıklık.
-func _map_air(ground: TileMapLayer, area: Rect2i) -> Image:
+func _map_air(ground: TileMapLayer, area: Rect2i, wall: TileMapLayer) -> Image:
 	var image := Image.create_empty(area.size.x, area.size.y, false, Image.FORMAT_RGB8)
 	for x in area.size.x:
 		var solid: Array[bool] = []
@@ -149,7 +150,8 @@ func _map_air(ground: TileMapLayer, area: Rect2i) -> Image:
 				sky = maxf(sky - 0.5, 0.0)
 			elif shade_reach > 0.0:
 				sky = minf(sky + 1.0 / shade_reach, 1.0)
-			image.set_pixel(x, y, Color(image.get_pixel(x, y).r, sky, 0.0))
+			var is_walled := wall != null and wall.get_cell_source_id(area.position + Vector2i(x, y)) != -1
+			image.set_pixel(x, y, Color(image.get_pixel(x, y).r, 0.0 if is_walled else sky, 0.0))
 	return image
 
 

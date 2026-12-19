@@ -18,6 +18,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kara_yavru_frames.tres" id="chick_frames"]
 [ext_resource type="PackedScene" path="res://scenes/objects/bayterek/eagle_effigy.tscn" id="effigy"]
 
+[ext_resource type="Script" path="res://scenes/bosses/kara_kus/eclipse.gd" id="eclipse"]
+
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -31,7 +33,8 @@ boss_id = "kara_kus"
 victory_text = "KARA KUŞ YATIŞTI"
 intro_runes = ExtResource("intro_runes")
 intro_epithet = "Ağacın tepesindeki göz"
-bounds = Rect2(0, -256, 960, 256)
+bounds = Rect2(0, -256, 1440, 256)
+camera_lift = 68.0
 music = ExtResource("music")
 rage_music = ExtResource("rage")
 
@@ -48,10 +51,10 @@ centered = false
 offset = Vector2(-20, -28)
 
 [node name="Effigy1" parent="." instance=ExtResource("effigy")]
-position = Vector2(250, 0)
+position = Vector2(262, 0)
 
 [node name="Chick2" type="Node2D" parent="." groups=["spirit_seals", "spirit_sight"]]
-position = Vector2(864, 0)
+position = Vector2(1344, 0)
 script = ExtResource("5")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Chick2"]
@@ -64,7 +67,7 @@ centered = false
 offset = Vector2(-20, -28)
 
 [node name="Effigy2" parent="." instance=ExtResource("effigy")]
-position = Vector2(710, 0)
+position = Vector2(1178, 0)
 
 [node name="Door" type="StaticBody2D" parent="."]
 position = Vector2(-8, 0)
@@ -84,7 +87,7 @@ offset = Vector2(-16, -84)
 script = ExtResource("prop")
 
 [node name="ExitDoor" type="StaticBody2D" parent="."]
-position = Vector2(968, 0)
+position = Vector2(1448, 0)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
@@ -99,7 +102,7 @@ offset = Vector2(-16, -84)
 script = ExtResource("prop")
 
 [node name="Trigger" type="Area2D" parent="."]
-position = Vector2(480, -60)
+position = Vector2(760, -60)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -126,6 +129,14 @@ color = Color(0, 0, 0, 0)
 [node name="Shadow" type="AnimatedSprite2D" parent="Storm/Sky"]
 texture_filter = 2
 
+[node name="Eclipse" type="Node2D" parent="."]
+script = ExtResource("eclipse")
+
+[node name="Sky" type="CanvasLayer" parent="Eclipse"]
+layer = -9
+
+[node name="Disc" type="Node2D" parent="Eclipse/Sky"]
+
 [node name="Boss" parent="." instance=ExtResource("4")]
-position = Vector2(200, 0)
+position = Vector2(440, 0)
 

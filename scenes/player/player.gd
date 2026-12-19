@@ -17,6 +17,7 @@ signal unity_changed(active: bool) ## Kut bedenle birleşti ya da ayrıldı
 signal unity_refused(reason: String)
 signal blinded(duration: float) ## Kuzgun gözünü oydu: ekran kenarı kararır
 
+const CAMERA_REST := Vector2(0, -48)
 const ARROWS := "ok" ## data/items/ok.tres
 const TELEPORT_STEP := 48.0 ## Bir karede bundan uzağa giden alp ışınlanmıştır, px
 const STATE_SOUNDS: Dictionary[StringName, StringName] = {
@@ -107,7 +108,7 @@ var arrows: int:
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var camera: Camera2D = $Camera2D
-@onready var camera_rest := camera.position ## Kameranın bedene göre yeri
+@onready var camera_rest := CAMERA_REST ## Kameranın bedene göre yeri
 
 
 func _ready() -> void:

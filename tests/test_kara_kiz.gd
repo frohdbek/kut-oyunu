@@ -49,6 +49,7 @@ func _run() -> void:
 	_check("ruha süzülüp değiyor", touched)
 	_check("ruhu yolundan sürüklüyor (%.0f px)" % farthest, farthest > 20.0)
 	_check("Tin emiyor", player.tin.current < tin_before)
+	_check("ruhu emerken yaralıyor", player.health.current < player.health.max_health)
 	var hit := HitInfo.new()
 	hit.attack = load("res://data/attacks/sword_heavy.tres")
 	hit.damage = 200.0
@@ -56,7 +57,16 @@ func _run() -> void:
 	_check("kılıç işlemiyor", kiz.hurtbox.receive(hit) == 0 and not kiz.is_dead())
 	var tin: float = player.tin.current
 	kiz.rip_kut(1.0)
-	_check("ruh koparınca dağılıyor ve Tin veriyor", kiz.is_dead() and player.tin.current > tin)
+	_check("ilk koparışta dağılmıyor, kabuğa çekiliyor", not kiz.is_dead() and kiz.is_shelled() and not kiz.can_be_ripped())
+	kiz.rip_kut(1.0)
+	_check("kabuk varken işlemiyor", not kiz.is_dead())
+	player.health.max_health = 9999.0
+	player.health.reset()
+	await _frames(260)
+	_check("kabuk kalkıyor", not kiz.is_shelled() and kiz.can_be_ripped())
+	tin = player.tin.current
+	kiz.rip_kut(1.0)
+	_check("ikinci koparışta dağılıyor ve Tin veriyor", kiz.is_dead() and player.tin.current > tin)
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))

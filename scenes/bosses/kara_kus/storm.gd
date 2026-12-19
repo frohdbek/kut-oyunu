@@ -6,7 +6,7 @@ extends Node2D
 @export var frames: SpriteFrames ## Gölgenin kanat çırpışı
 @export var sky_tint := Color(0.05, 0.07, 0.15, 0.8)
 @export var shadow_color := Color(0.01, 0.015, 0.04, 0.85)
-@export var shadow_scale := 2.7
+@export var shadow_scale := 2.0
 @export var fade := 1.6
 @export var bolt_every := Vector2(3.5, 7.0)
 @export var streaks: Array[int] = [0, 26, 46] ## Efekt düzeyine göre yağmur çizgisi

@@ -72,7 +72,7 @@ func _ready() -> void:
 	if atmosphere == null: # Arka planı olmayan bölüm
 		atmosphere = ATMOSPHERE.instantiate()
 		add_child(atmosphere)
-	atmosphere.set_ground(tiles)
+	atmosphere.set_ground(tiles, get_node_or_null(^"BackTiles"))
 	atmosphere.set_moon(moon_color)
 	hud.bind(player)
 	heybe = HEYBE.instantiate()

@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1")
-windup = 0.45
+windup = 0.5
 active = 0.2
 recovery = 0.6
-damage = 18.0
+damage = 24.0
 poise_damage = 70.0
 knockback = 300.0
 force = 2
@@ -15,8 +15,8 @@ can_be_parried = false
 can_be_blocked = false
 radial = true
 lunge_speed = 0.0
-size = Vector2(120, 56)
-offset = Vector2(0, -28)
+size = Vector2(176, 70)
+offset = Vector2(0, -35)
 animation = "wing"
 glint_offset = Vector2(0, -60)
 slash_arc = false

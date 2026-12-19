@@ -124,10 +124,10 @@ func _boss(id: String) -> void:
 	await _wait(120)
 	_player.shelter(999.0)
 	await _fight(id, boss, "form1", 8)
-	var forms := 3 if id in ["albasti", "erlik"] else 1 if id == "sari" else 2
+	var forms := 3 if id in ["albasti", "erlik", "kara_kus"] else 1 if id == "sari" else 2
 	for form in range(2, forms + 1):
 		if id == "kara_kus":
-			boss.health.current = boss.health.max_health * 0.49
+			boss.health.take_damage(maxf(boss.health.current - boss.health.max_health * (0.65 if form == 2 else 0.32), 0.0))
 			boss._begin_shift()
 		elif id == "tepegoz":
 			boss.health.current = boss.health.max_health * 0.5

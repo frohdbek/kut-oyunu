@@ -19,8 +19,14 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kus_firtina_frames.tres" id="storm_frames"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
 
+[ext_resource type="Resource" path="res://data/attacks/kara_kus_moon.tres" id="moon"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kus_tutulma_frames.tres" id="eclipse_frames"]
+
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(56, 36)
+size = Vector2(60, 44)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(88, 72)
 
 [node name="KaraKus" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -32,10 +38,12 @@ wing_attack = ExtResource("wing")
 feather_attack = ExtResource("feather")
 gust_attack = ExtResource("gust")
 storm_frames = ExtResource("storm_frames")
+eclipse_frames = ExtResource("eclipse_frames")
+moon_attack = ExtResource("moon")
 start_facing = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -30)
+position = Vector2(0, -22)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -47,17 +55,17 @@ random_phase = true
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-144, -196)
+offset = Vector2(-184, -240)
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -30)
+position = Vector2(0, -46)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("hurtbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-shape = SubResource("body")
+shape = SubResource("hurt")
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 0

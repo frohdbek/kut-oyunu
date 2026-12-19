@@ -1,6 +1,6 @@
 class_name WindZone
 extends Node2D
-## Yandan esen yel: aralıklarla eser, alp'i `push` yönünde sürükler, ruhu daha çok iter.
+## Yandan esen yel: aralıklarla eser, alp'i `push` yönünde sürükler. Ruh bedensizdir, yel onu tutmaz.
 ## Esmeden önce çizgileri uçuşmaya başlar. Blok tutan alp az sürüklenir (`PlayerStats.wind_block_ratio`).
 ## `knot_id` verilirse yelin düğümü vardır: Yel Soluğu büyüsü düğümü çözer, yel bir daha esmez (kayda geçer).
 
@@ -8,7 +8,6 @@ const FLAG := "yel:"
 
 @export var size := Vector2(320, 96) ## Sol üst köşesi düğümün yeridir
 @export var push := -70.0 ## Alp'e eklenen hız, px/sn
-@export var spirit_push := 1.6 ## Ruhu bu kadar kat çok iter
 @export var warn_time := 0.8
 @export var blow_time := 2.2
 @export var rest_time := 1.9 ## 0 ise hiç durmadan eser
@@ -40,13 +39,9 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 	if is_still or not is_blowing():
 		return
-	var area := Rect2(global_position, size)
 	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if player != null:
-		if area.has_point(player.global_position + Vector2(0, -12)):
-			player.wind += push * strength
-		if player.is_spirit_out() and area.has_point(player.spirit.global_position):
-			player.spirit.pull(Vector2(push * spirit_push * strength, 0))
+	if player != null and Rect2(global_position, size).has_point(player.global_position + Vector2(0, -12)):
+		player.wind += push * strength
 
 
 ## Kuvvetin bu andaki hedefi; uyarı sırasında yalnızca çizgiler kıpırdar.

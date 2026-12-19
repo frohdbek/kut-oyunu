@@ -63,4 +63,6 @@ func _draw() -> void:
 	for i in int(size.x / 46.0): # Eğik ışık huzmeleri
 		var x := i * 46.0 + 8.0 * sin(i * 2.1)
 		var glow := 0.05 + 0.03 * sin(_time * 0.8 + i * 1.7)
-		draw_colored_polygon(PackedVector2Array([Vector2(x + 18, 0), Vector2(x + 38, 0), Vector2(x + 22, size.y), Vector2(x - 2, size.y)]), Color(1.0, 0.86, 0.5, glow))
+		var lit := Color(1.0, 0.86, 0.5, glow)
+		draw_polygon(PackedVector2Array([Vector2(x + 18, 0), Vector2(x + 38, 0), Vector2(x + 22, size.y), Vector2(x - 2, size.y)]),
+				PackedColorArray([Color(lit, 0.0), Color(lit, 0.0), lit, lit]) if i % 2 == 0 else PackedColorArray([lit, lit, Color(lit, 0.0), Color(lit, 0.0)]))
