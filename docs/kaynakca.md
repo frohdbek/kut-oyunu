@@ -551,3 +551,5 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Arçura:** Bayat'ın *Türk Mitolojik Sistemi* ya da başka bir İdil-Ural kaynağı gerekiyor.
 - **Ögel TKTG5:** takı ve küpe, kemer ve kemer tokası. PDF'in metin katmanı yok, OCR gerekiyor (kullanıcıya sorulacak).
 - **Ögel M1:** demircilik ve Ergenekon, 7. iş için. Demirci ile Albastı bağı s. 69'da.
+- **Sarı Albastı (OT-16):** Albastı'nın iki türünden biri; sarışın kadın suretinde, bazen keçi ya da tilki kılığında. Hoppa ve hilekârdır, dokunmayacağına söz verip fırsat bekler (İnan s. 169). Kumsal yerlerde keçi gibi bağırır (İnan s. 170). Postunun kılıcı tutması ve duvara toslaması [YORUM]. Asıl Albastı "kara" olandır: ağırbaşlıdır, ocaklıdan başkasından korkmaz (İnan s. 169).
+- **Çalınan Can (OT-17):** Albastı loğusanın ciğerini alıp suya atar; yakalanınca yerine koymak zorunda kalır, ölen dirilir (İnan s. 169). Ciğerin "can" olarak anılması ve kökün onu geri istemesi [YORUM].

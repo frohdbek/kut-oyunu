@@ -2,7 +2,7 @@ extends SceneTree
 ## Albastı savaşı testi.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_albasti.gd
 
-const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const LEVEL := "res://scenes/levels/oba/mezar_yolu.tscn"
 const ACTIVE := 2 # Hitbox.Phase.ACTIVE
 
 var _failures := 0

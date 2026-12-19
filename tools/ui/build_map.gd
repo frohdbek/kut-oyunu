@@ -27,7 +27,7 @@ const REGIONS := [
 
 const TREES := {
 	giris = "Oba'nın girişi", bozkir = "Bozkırın başı", orman_agzi = "Orman ağzı", orman_ici = "Orman içi",
-	agil = "Çobanın ağılı", magara_ici = "Mağaranın derini",
+	mezar_dibi = "Mezarın dibi", agil = "Çobanın ağılı", magara_ici = "Mağaranın derini",
 	bayterek_besinci = "Göğün beşinci katı", bayterek_gunes = "Güneş dalı", tamu_ocak = "Erlik'in ocağı", tamu_otag = "Otağın önü", kurgan_yazisi = "Balbal dizisi",
 	ak_yazi = "Bayterek'in dibi", yer_ucu = "Kökün yanı",
 }
@@ -78,7 +78,7 @@ static func describe(level: Node, entry: Array, x: int) -> Dictionary:
 		elif "exit_id" in node:
 			region.exits[node.exit_id] = at
 		elif "boss_id" in node and not str(node.boss_id).is_empty():
-			region.boss = {id = node.boss_id, at = at}
+			region.boss = {id = node.boss_id, at = at, level = entry[0] if node.flag_level.is_empty() else node.flag_level}
 	return region
 
 

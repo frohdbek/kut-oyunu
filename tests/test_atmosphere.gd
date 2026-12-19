@@ -61,8 +61,10 @@ func _open(path: String) -> void:
 
 ## Boss karanlığı (z 8) ve parlayan gözler (z 9) sisin üstünde kalmalı.
 func _test_layers() -> void:
-	var darkness: CanvasItem = _level.get_node("AlbastiArena").darkness
+	var tomb: Node2D = load("res://scenes/levels/oba/mezar_yolu.tscn").instantiate()
+	var darkness: CanvasItem = tomb.get_node("AlbastiArena/Darkness")
 	_check("boss karanlığı sisi ve huzmeyi örtüyor", _air.get_node("Front").z_index < darkness.z_index)
+	tomb.free()
 	_check("pus arka planda kalıyor", _air.get_node("Distance").z_index < _level.get_node("Bank").z_index)
 	_check("örtüler ışık almıyor", _air.veils.slice(0, 3).all(func(veil: ColorRect) -> bool: return veil.light_mask == 0))
 

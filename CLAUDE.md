@@ -106,7 +106,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Büyüler** (`data/spells/`, `SpellData`): Tin harcar; iki yuva (`GameManager.spell_slots`, `active_spell`). C (RT) seçili büyüyü yapar, V (sol ok) yuvalar arasında geçer; Aldaçı'nın halkasında büyü yapılmaz; Heybe'nin **Kam** sekmesinden takılır, çıkarılır. Yalnızca bedendeyken, yerde başlar (`Cast` durumu, alp davul çalar); etki `cast_moment` anında çıkar, Tin o an ödenir; önce vurulursa boşa gider. Tin yetmezse başlamaz (`Player.spell_refused`)
 - İlke: büyü hasar değil açıklık yaratır. Yeni büyü: `SpellData.Effect` ekle, `cast` içinde işle, `Player.spells` listesine koy, simgesini çiz. Öğrenilen yerde `SpellPickup` (`kam:<id>`)
 - **Davul** (35 Tin): Çevredeki düşmanların duruşunu kırar, kalkanı düşürür, uyuyanı uyandırır (`data/attacks/kam_davul.tres`, bosslara işlemez). Kurgan Yazısı'nda balbal dizisinin dibindeki kam mezarında
-- **Alazlama** (30 Tin): Kısa ateş halkası; ruhani yaratıkları (`EnemyStats.is_spirit`, klonlar dahil) dört kat yakar. Ata odasında, Albastı yenilince belirir (`Pickup.needs_flag`)
+- **Alazlama** (30 Tin): Kısa ateş halkası; ruhani yaratıkları (`EnemyStats.is_spirit`, klonlar dahil) dört kat yakar. Ata odasında, Sarı Albastı yenilince belirir (`Pickup.needs_flag`)
 - **Aba Töz** (40 Tin): Beş saniye gelen hasar %40 az, alp sendelenmez (`Boons.guard`). Kara Orman'ın kök geçidinde
 - **Kut Çekme** (25 Tin): Kutu koparılmış her yakın düşmandan 40 can çeker, bitiriciyi harcar; hedef yoksa Tin gitmez. Balbal Beyi'nin ödülü
 - **Yel Soluğu** (30 Tin): Öndeki düşmanları ve okları (`projectiles` grubu) savurur, yel düğümlerini ve Hollotuk'u dağıtır (`wind_things`). Yelbegen yenilince arenanın ardında
@@ -197,17 +197,18 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kesik kutlu kayın → kazıklı tepe (Kalkanlı Gölge) → bozkır (kurt sürüsü, kutsuz **Boz At** ve kazığı) → bozkır ağacı → sağ kuyunun üstünden (ortasında tahta basamak; atlı da düşer, zıplayarak geçer) Kurgan Yazısı'na
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
-4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; Albastı'nın arenası
+4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; mini boss **Sarı Albastı**'nın arenası (`SariArena`)
 5. **Balbal Beyinin odası (gizli, OBA-18):** Tünelin ikinci ölümcül çukurunun içinde, doğu kenarda tek taşlık çıkıntı; çıkıntıya düşen alp kırılan duvarı (`BreakableWall`) ağır vuruşla yıkar. Alçak tavanlı mezar salonu, **Balbal Beyi** (mini boss), uyuyan balballar, **Kızıl Şerit**; bey yenilince **Kut Çekme** ve **Balbal taşı parçası** belirir
 6. **Ata odası:** Sol kuyunun duvarında; ruh perdesi, mühür, Kalkanlı Gölge ve ata tılsımı. Bedenden ayrılmanın öğretildiği yer
-7. **Mezar Yolu:** Arenanın (52 karo) sağ ucunda mühürlü kapı (`ExitDoor`, gök renkli sis), ardında düz mezar koridoru; Albastı yenilince açılır. Koridor ayrı bir sahneye, Mezar Yolu'na geçer (`oba_mezar`)
+7. **Mezar Yolu:** Arenanın (52 karo) sağ ucunda mühürlü kapı (`ExitDoor`, gök renkli sis), ardında düz mezar koridoru; Sarı Albastı yenilince açılır. Koridor ayrı bir sahneye, Mezar Yolu'na geçer (`oba_mezar`)
 
 #### Mezar Yolu
-`scenes/levels/oba/mezar_yolu.tscn` (120 × 50, bütünü yeraltı). Oba ile Kara Orman'ı bağlar (`oba_mezar`, `mezar_orman`), iki yönde yürünür; ağaç ve kazık yoktur. Sahnenin iskeletini ve haritasını `tools/environment/edits/mezar_gn04.js` yazar (Oba ucuyla birlikte), `tests/test_mezar_yolu.gd` tuşlarla yürür.
+`scenes/levels/oba/mezar_yolu.tscn` (120 × 75, bütünü yeraltı). Oba ile Kara Orman'ı bağlar (`oba_mezar`, `mezar_orman`), iki yönde yürünür; kazık yoktur. Sahnenin iskeletini ve haritasını `tools/environment/edits/mezar_gn04.js` yazar (Oba ucuyla birlikte), ardından `mezar_ot17.js` uygulanır, `tests/test_mezar_yolu.gd` tuşlarla yürür.
 1. **Mezar koridoru** → **balballı salon**: ortasındaki taban yayanın altında çöker, alt salona düşürür; doğusundaki kuyudan basamaklarla da inilir
 2. **Alt salon** → çürük tahtalı geçit. Tahtaların altındaki çukurda kırılan duvar, ardında ana ile çocuğun mezarı
-3. **Kök yarığı:** Sarkan köklerin (`sarkan_kok`) arasından altı çıkıntıyla tırmanılır. Ortasından batıda kamın oyuğu: boşluğu ruh düğümüyle uzayan kök köprü örter; köke asılı kırık davul, kara polad
-4. **Orman'ın altı:** Kapan, kütük kılığında Arçura, Kara Orman'ın mağara ağzı
+3. **Albastı'nın dibi:** Alt salonun batı ucundaki kuyudan inilir; dibinde ağaç (`mezar_dibi`) ve **Albastı'nın arenası** (bayrağı `BossArena.flag_level` ile Oba'nın yolunda kalır, eski kayıtlar bozulmaz). Yenilince **Çalınan Can** belirir; arkadaki kuyu çürük tahtaların altına çıkar. Yarığın ağzını kök duvarı kapar (`KokDuvari`), düğümünü ruh ancak Çalınan Can ile çözer
+4. **Kök yarığı:** Sarkan köklerin (`sarkan_kok`) arasından altı çıkıntıyla tırmanılır. Ortasından batıda kamın oyuğu: boşluğu ruh düğümüyle uzayan kök köprü örter; köke asılı kırık davul, kara polad
+5. **Orman'ın altı:** Kapan, kütük kılığında Arçura, Kara Orman'ın mağara ağzı
 
 ### Bölge 2 planı: Kara Orman
 `scenes/levels/orman/kara_orman.tscn`:
@@ -317,6 +318,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Mini boss: Balbal Beyi** (`scenes/enemies/balbal_beyi/`, Oba'nın gizli odası): Hanın ilk öldürdüğü bey, balbalların başı. Kara Gölge'nin iri, taş kabuklu biçimi; iki vuruşluk kombo. Canı %66 ve %33'e inince yere vurur (`call_attack`, parry edilmez) ve en yakın iki uyuyan balbalı (`SleepingBalbal`) Kara Gölge olarak kaldırır. Ruh, balbalın düğümünü çözerse o balbal yatışır, bir daha uyanmaz. Bir kez yenilir (`<bölüm>:balbal_beyi`); ödüller `Pickup.needs_flag` ile o an belirir.
 
+**Mini boss: Sarı Albastı** (`scenes/bosses/sari_albasti/`, `tools/sprites/sari_albasti.gd` ve `sari_teke.gd`, Oba'nın mezar odası, `Boss` + `BossArena`): Kız kılığında pençe atar (parry) ve arkada belirir. Teke kılığında postu kılıcın çoğunu tutar (`pelt_ratio`), arenayı boydan boya koşar; duvara toslayınca ya da ruh postu koparınca kız olup diz çöker. Canı azalınca bir kez yalvarır (`Plea`), sözü hiledir: kalkıp koşar.
+
 **Mini boss: Yutpa** (`scenes/enemies/yutpa/`, `tools/sprites/yutpa.gd`, Tamu'nun alt salonunun batı ucu): Diri diri yutan yeraltı canavarı. Isırır, sonra ağzını açıp atılır (bloklanmaz, takla ile kaçılır): değerse alp'i yutar. Yutulan beden görünmez, kıpırdayamaz ve erir (`Player.swallowed_by`, `swallow()`); yalnızca ruh çıkar. Ruh içeriden kutunu koparınca beden tükürülür, Yutpa uzun sersemler; ruh çıkamazsa beş saniyede kendiliğinden tükürür.
 
 **Mini boss: Temir Kan** (`scenes/enemies/temir_kan/`, `tools/sprites/temir_kan.gd`, Tamu'nun orta katının doğu ucu): Erlik'in oğlu, demirhanenin bekçisi. Üç demir pulu kılıcın yalnızca bir payını geçirir (`armor_ratio`); ruh her koparışta bir pul düşürür. İki vuruşluk çekiç kombosu; üç saldırıda bir yere iner ve iki yanına kızgın demir saçar (`hot_iron.tscn`, parry edilmez).
@@ -341,13 +344,13 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Uzun saçlı, gölgeden oluşan dişi bir ruh
 - **Form 1:** Pençe kombosu, havaya sıçrayıp üstüne iniş, kısa ışınlanma
 - **Form 2 (%66 can):** Arenayı karanlığa gömer, sadece ışık alanlarında görünür; gölge klonları çağırır. Üst üste iki çakılma, yerden yürüyen saç kazıkları, üçlü pençe
-- **Form 3 (%33 can):** Hayalete dönüşür, kılıç içinden geçer; hayalet atılışı. Ruh kutunu koparınca diz çöker, bir süre ete kemiğe bürünür, sonra yine hayalet olur. Sayılar `AlbastiStats`
-- **Form geçişi** (her boss): `BossArena.play_shift(süre)` kısa ara sahnesi, tek tuşla geçilir; `Hitbox.tempo` ve `power` saldırıları forma göre hızlandırır ve ağırlaştırır
+- **Form 3 (%33 can):** Hayalete dönüşür, kılıç içinden geçer; hayalet atılışı. Ruh kutunu koparınca diz çöker, kısa süre ete kemiğe bürünür; süre (`solid_time`) ya da hasar payı (`solid_limit`) dolunca yine hayalet olur. Sayılar `AlbastiStats`
+- **Form geçişi** (her boss): `BossArena.play_shift(süre)` kısa ara sahnesi, geçilemez; `Hitbox.tempo` ve `power` saldırıları forma göre hızlandırır ve ağırlaştırır
 - Karanlıkta gizliyken bile saldırı hazırlığında gözleri parlar; yere çakılacağı nokta kırmızı işaretlenir
 - Pençeler parry edilebilir, yere çakılma edilemez (takla veya blok)
 - Klonlar (`golge_klon.gd`) hayalettir: kılıç ve ok içinden geçer (klon dalgalanır), yalnızca ruh kutunu koparınca ya da büyüyle dağılır; bedendeyken yarı saydamdır. Bir kez saldırıp dağılırlar
 - Boss can barı ekranın altında, adıyla birlikte
-- **Giriş sahnesi** (her boss, `BossIntro`, `scenes/ui/boss_intro.tscn`): Arenaya ilk girişte kara şeritler, kamera boss'a kayar, adı Göktürk harfleriyle (`BossArena.intro_runes`, `assets/ui/runes/`, üretim `tools/ui/build_runes.gd`) ve Türkçe, altında kısa söz (`intro_epithet`). Onay, saldırı, zıplama ya da duraklat geçer. Görülen giriş kayda geçer (`giris:<arena>`); sonra yalnızca kısa ad bandı. Testler `GameManager.skip_boss_intros` ile atlar
+- **Giriş sahnesi** (her boss, `BossIntro`, `scenes/ui/boss_intro.tscn`): Arenaya ilk girişte kara şeritler, kamera boss'a kayar, adı Göktürk harfleriyle (`BossArena.intro_runes`, `assets/ui/runes/`, üretim `tools/ui/build_runes.gd`) ve Türkçe, altında kısa söz (`intro_epithet`). Tuşla geçilmez. Görülen giriş kayda geçer (`giris:<arena>`); sonra yalnızca kısa ad bandı. Testler `GameManager.skip_boss_intros` ile atlar
 - Savaş başlayınca arena kapısı kapanır; yenilen boss kayda geçer ve geri gelmez
 
 ### Boss: Yelbegen

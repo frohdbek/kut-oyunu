@@ -2,6 +2,7 @@ extends SceneTree
 ## Ses testi: dosyalar sağlam mı, oyundaki her ses adının dosyası var mı, müzik ve ortam sesi doğru anda mı değişiyor?
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_audio.gd
 
+const MEZAR := "res://scenes/levels/oba/mezar_yolu.tscn"
 const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 const AUDIO := "res://assets/audio/"
 const TILE := 16.0
@@ -170,6 +171,11 @@ func _test_ambience() -> void:
 
 
 func _test_boss_music() -> void:
+	_level.free()
+	_level = load(MEZAR).instantiate()
+	root.add_child(_level)
+	await _frames(5)
+	_player = _level.get_node("Player")
 	var arena: Node2D = _level.get_node("AlbastiArena")
 	var boss: CharacterBody2D = arena.boss
 	_check("savaş dışında müzik yok", _audio.music == null)

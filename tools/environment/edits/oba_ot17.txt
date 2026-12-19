@@ -1,0 +1,4 @@
+# OT-16: bu dosyayı mezar_ot17.js üretir
+remove AlbastiArena
+add SariArena res://scenes/bosses/sari_albasti/sari_arena.tscn 576 880
+set Alazlama needs_flag="res://scenes/levels/oba/yagmalanmis_oba.tscn:sari_albasti"

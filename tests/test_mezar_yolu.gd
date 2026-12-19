@@ -5,9 +5,12 @@ extends "res://tests/test_bayterek_genis.gd"
 
 const MEZAR := "res://scenes/levels/oba/mezar_yolu.tscn"
 const EAST := [[34, 14], [48, 14], [56, 14], [66, 14], [67.5, 16], [69, 19], [67.5, 22], [69, 25], [70, 28], [76, 31], [80, 31], "CurukTahta1", "CurukTahta2",
-		[92, 31], [97, 31], [100, 28], [93, 25], [100, 22], [92, 19], [100, 16], [92, 13], [100, 10], [113, 10]]
+		[97, 31], [100, 28], [93, 25], [100, 22], [92, 19], [100, 16], [92, 13], [100, 10], [113, 10]]
 const WEST := [[101, 10], [96, 22], [94, 25], [97, 31], [89, 31], "CurukTahta2", "CurukTahta1", [78, 31], [70, 28],
 		[69, 25], [67.5, 22], [69, 19], [67.5, 16], [65, 14], [55, 14], [48, 14], [10, 14]]
+const ARENA_WAY := [[36, 64], [70, 64], [97, 64]]
+const UP := [[98.5, 61], [100.5, 58], [98.5, 55], [100.5, 52], [98.5, 49], [94, 46], [89, 46], [86.5, 43], [84.5, 40], [86.5, 38], [83.2, 36], [86.5, 33], [89, 31]]
+const SHAFT_UP := [[40.5, 61], [38.5, 58], [40.5, 55], [38.5, 52], [40.5, 49], [38.5, 46], [40.5, 43], [38.5, 40], [40.5, 37], [38.5, 34], [40.5, 31], [44, 28]]
 const MOTHER := [[79, 36], [71, 36], [68, 39], [64, 42], [47, 42], [64, 42], [68, 39], [71, 36], [84, 36], [86, 33], [89, 31]]
 
 var _game: Node
@@ -23,13 +26,16 @@ func _run() -> void:
 	await _open()
 	_stand(Vector2(8, 14))
 	await _frames(20)
+	await _root_gate()
+	_stand(Vector2(8, 14))
+	await _frames(20)
 	await _climb("Oba'dan Orman'a yol", EAST)
 	await _climb("Orman'dan Oba'ya yol", WEST)
 	await _floor()
 	await _walls()
 	await _close()
 	await _open()
-	_check("duvar ve kök köprü kayıtta", _level.get_node("AnaDuvari").is_broken and _level.get_node("KamKoprusu").is_open)
+	_check("duvar ve kök köprü kayıtta", _level.get_node("AnaDuvari").is_broken and _level.get_node("KamKoprusu").is_open and _level.get_node("KokDuvari").is_open)
 	await _close()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
@@ -42,13 +48,53 @@ func _quiet() -> void:
 	root.add_child(_level)
 	await _frames(10)
 	_player = _level.player
-	_check("yedi düşman", get_node_count_in_group(&"enemies") == 7)
+	_check("yedi düşman ve Albastı", get_node_count_in_group(&"enemies") == 8)
 	for exit: Node2D in get_nodes_in_group(&"level_exits"):
 		_player.respawn(exit.global_position + exit.arrival_offset)
 		await _frames(90)
 		var woken := get_nodes_in_group(&"enemies").filter(func(foe: Node) -> bool: return foe.state_machine.current.name != &"Idle")
 		_check("%s: varışta kimse uyanmıyor %s" % [exit.name, woken], woken.is_empty() and _player.is_on_floor())
 	await _close()
+
+
+## OT-17: kök yolu kapalı; Çalınan Can olmadan ruh düğümü çözemez. Arenanın iki kuyusu da iki yönde geçilir.
+func _root_gate() -> void:
+	var wall: Node2D = _level.get_node("KokDuvari")
+	var seal: Node2D = _level.get_node("KokDugumu")
+	_reach_knot(seal, Vector2(88, 31))
+	_stand(Vector2(88, 31))
+	await _frames(10)
+	Input.action_press(&"move_right")
+	await _frames(90)
+	Input.action_release(&"move_right")
+	_check("kök duvarı bedeni durduruyor", _player.global_position.x < wall.global_position.x)
+	seal.untie()
+	_check("can olmadan düğüm çözülmüyor", not seal.is_untied and not wall.is_open)
+	var arena: Node2D = _level.get_node("AlbastiArena")
+	var reward: Node2D = _level.get_node("CalinanCan")
+	_check("Albastı yaşarken can ortada yok, arka kapı kapalı", not reward.visible and not arena.get_node("ExitDoor/CollisionShape2D").disabled)
+	_game.set_flag(arena._flag())
+	arena.boss.queue_free()
+	arena._open_exit()
+	await _frames(5)
+	_stand(Vector2(43, 28))
+	await _frames(20)
+	for i in 60: # Kuyudan basamak basamak iner: sağa sola yürür
+		var side := &"move_left" if i % 2 == 0 else &"move_right"
+		Input.action_press(side)
+		await _frames(45)
+		Input.action_release(side)
+		if _player.global_position.y > 62 * 16:
+			break
+	_check("kuyudan yaralanmadan iniliyor", _player.global_position.y > 62 * 16 and _player.health.current >= _player.health.max_health)
+	await _climb("arenanın içinden arkasına", ARENA_WAY)
+	_check("can yoldayken alınıyor", load("res://data/items/calinan_can.tres").is_owned())
+	await _climb("arenanın ardından kök duvarına", UP)
+	_stand(Vector2(36, 64))
+	await _climb("kuyudan salona geri", SHAFT_UP)
+	seal.untie()
+	await _frames(5)
+	_check("canla düğüm çözülüyor, kök duvarı açılıyor", seal.is_untied and wall.is_open)
 
 
 func _floor() -> void:
@@ -100,5 +146,6 @@ func _open() -> void:
 	await _frames(10)
 	_player = _level.player
 	for enemy in get_nodes_in_group(&"enemies"):
-		enemy.queue_free()
+		if not "arena" in enemy:
+			enemy.queue_free()
 	await _frames(2)

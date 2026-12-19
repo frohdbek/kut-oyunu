@@ -205,7 +205,7 @@ func _test_gated() -> void:
 	await _open(OBA)
 	var pickup: Node2D = _level.get_node("Alazlama")
 	_check("Albastı yenilmeden Alazlama görünmüyor", not pickup.visible)
-	_game.set_flag("res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti")
+	_game.set_flag("res://scenes/levels/oba/yagmalanmis_oba.tscn:sari_albasti")
 	_check("Albastı yenilince Alazlama beliriyor", pickup.visible)
 	await _close()
 

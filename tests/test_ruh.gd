@@ -181,8 +181,8 @@ func _test_saved() -> void:
 
 
 func _test_boss() -> void:
-	var boss: Node = _level.get_node("AlbastiArena").boss
-	_check("Albastı'nın kutu koparılamıyor", not boss.can_be_ripped())
+	var boss: Node = _level.get_node("SariArena").boss
+	_check("Sarı Albastı'nın kız kılığında kutu koparılamıyor", not boss.can_be_ripped())
 
 
 func _open_level() -> void:

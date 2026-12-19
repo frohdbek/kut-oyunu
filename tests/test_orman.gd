@@ -54,14 +54,14 @@ func _run() -> void:
 
 func _test_exit_door() -> void:
 	await _open(OBA)
-	var arena: Node2D = _level.get_node("AlbastiArena")
+	var arena: Node2D = _level.get_node("SariArena")
 	var door: CollisionShape2D = arena.get_node("ExitDoor/CollisionShape2D")
-	_check("Albastı yaşarken orman yolu kapalı", not door.disabled)
+	_check("Sarı Albastı yaşarken orman yolu kapalı", not door.disabled)
 	_player.respawn(Vector2(60.0 * TILE, ARENA))
 	await _until(func() -> bool: return arena.is_fighting, 60)
 	arena.boss.die()
 	await _frames(40)
-	_check("Albastı yenilince yol açılıyor", door.disabled and arena.is_defeated())
+	_check("Sarı Albastı yenilince yol açılıyor", door.disabled and arena.is_defeated())
 
 
 func _test_travel() -> void:
@@ -310,8 +310,8 @@ func _test_return() -> void:
 	_key(KEY_A, true)
 	await _until(func() -> bool: return _player.position.x < 65.0 * TILE, 900)
 	_key(KEY_A, false)
-	_check("yenilen Albastı'nın arenasından geçiliyor", _player.position.x < 65.0 * TILE
-			and not _level.get_node("AlbastiArena").is_fighting)
+	_check("yenilen Sarı Albastı'nın arenasından geçiliyor", _player.position.x < 65.0 * TILE
+			and not _level.get_node("SariArena").is_fighting)
 
 
 func _open(path: String) -> void:

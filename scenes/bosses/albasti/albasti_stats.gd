@@ -53,8 +53,9 @@ extends EnemyStats
 @export_range(0.0, 1.0) var phase_three_darkness := 0.45
 @export var dash_attack: AttackData ## Hayalet atılışı: arenayı boydan boya süzülür
 @export var dash_count := 2
-@export var solid_stun := 3.2 ## Kutu koparılınca diz çöktüğü süre, sn
-@export var solid_time := 9.0 ## Kutu koparılınca ete kemiğe büründüğü süre; bitince yine hayalet olur, sn
+@export var solid_stun := 2.4 ## Kutu koparılınca diz çöktüğü süre, sn
+@export_range(0.0, 1.0) var solid_limit := 0.13 ## Ya da canının bu kadarını yitirince süre dolmadan hayalete döner
+@export var solid_time := 5.5 ## Kutu koparılınca ete kemiğe büründüğü süre; bitince yine hayalet olur, sn
 @export var fade_time := 0.9 ## Yeniden hayalete dönüşü, sn
 @export var ghost_color := Color(0.62, 0.86, 1.25, 0.5) ## Hayaletin boyası; ruh çıkınca saydamlığı gider
 @export_multiline var ghost_hint := "Kılıç içinden geçiyor. Kutunu ruh koparırsa ete kemiğe bürünür."

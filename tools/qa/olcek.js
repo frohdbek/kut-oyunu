@@ -18,7 +18,7 @@ const L = {
 	tamu: { ad: "Tamu", dosya: "tamu/tamu", yol: [[4, 11], [60, 11], [66, 29], [185, 29], [188, 57], [112, 61], [57, 61], [48, 83], [77, 83], [102, 101], [142, 101]], sapak: [[[48, 83], [2, 83]], [[190, 57], [232, 57]], [[232, 57], [169, 79]], [[46, 61], [14, 61]], [[90, 41], [160, 41]]] },
 };
 const MINI = ["balbal_beyi", "ulu_arcura", "asci_basi", "tugrul", "yutpa", "temir_kan"];
-const BOSS = { oba: "albasti", orman: "yelbegen", magara: "tepegoz", bayterek: "kara_kus", tamu: "erlik" };
+const BOSS = { oba: "sari_albasti", mezar: "albasti", orman: "yelbegen", magara: "tepegoz", bayterek: "kara_kus", tamu: "erlik" };
 const SKIP = ["sleeping_balbal"];
 
 function map(file) { // ASCII harita: ilk (ön) katman

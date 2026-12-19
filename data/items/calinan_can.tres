@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/calinan_can.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "esya:calinan_can"
+id = "calinan_can"
+display_name = "Çalınan Can"
+description = "Albastı'nın avucunda sıktığı can, sıcak ve kırmızı. Al karısı loğusanın canını alır, suya götürür. Yakalanınca yerine koymak zorundadır.\n\nMezar yolunda bir ana yatar, kökler onun yasını tutup yolu kapadı. Beden bu canı taşıyamaz, ruh taşır: düğüme dokundur, kök bıraksın."
+icon = ExtResource("icon")

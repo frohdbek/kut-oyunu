@@ -7,7 +7,8 @@ script = ExtResource("1_3lc5h")
 regions = Array[Dictionary]([{
 &"boss": {
 &"at": Vector2(36, 55),
-&"id": "albasti"
+&"id": "sari_albasti",
+&"level": "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 },
 &"color": Color(0.34117648, 0.40784314, 0.627451, 1),
 &"exits": {
@@ -33,7 +34,11 @@ regions = Array[Dictionary]([{
 "giris": Vector2(34, 20)
 }
 }, {
-&"boss": {},
+&"boss": {
+&"at": Vector2(44, 64),
+&"id": "albasti",
+&"level": "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+},
 &"color": Color(0.34117648, 0.40784314, 0.627451, 1),
 &"exits": {
 "mezar_orman": Vector2(117, 10),
@@ -45,9 +50,13 @@ regions = Array[Dictionary]([{
 &"name": "Mezar Yolu",
 &"offset": Vector2(114, 88),
 &"posts": {},
-&"rect": Rect2i(0, 0, 120, 50),
-&"tree_names": {},
-&"trees": {}
+&"rect": Rect2i(0, 0, 120, 75),
+&"tree_names": {
+"mezar_dibi": "Mezarın dibi"
+},
+&"trees": {
+"mezar_dibi": Vector2(32.5, 64)
+}
 }, {
 &"boss": {},
 &"color": Color(0.42745098, 0.3764706, 0.5882353, 1),
@@ -74,7 +83,8 @@ regions = Array[Dictionary]([{
 }, {
 &"boss": {
 &"at": Vector2(194, 24),
-&"id": "yelbegen"
+&"id": "yelbegen",
+&"level": "res://scenes/levels/orman/kara_orman.tscn"
 },
 &"color": Color(0.4117647, 0.5137255, 0.2901961, 1),
 &"exits": {
@@ -100,7 +110,8 @@ regions = Array[Dictionary]([{
 }, {
 &"boss": {
 &"at": Vector2(101, 72),
-&"id": "tepegoz"
+&"id": "tepegoz",
+&"level": "res://scenes/levels/magara/tepegoz_magarasi.tscn"
 },
 &"color": Color(0.5411765, 0.3764706, 0.25882354, 1),
 &"exits": {
@@ -148,7 +159,8 @@ regions = Array[Dictionary]([{
 }, {
 &"boss": {
 &"at": Vector2(20, 16),
-&"id": "kara_kus"
+&"id": "kara_kus",
+&"level": "res://scenes/levels/bayterek/bayterek_dallari.tscn"
 },
 &"color": Color(0.94509804, 0.9019608, 0.7921569, 1),
 &"exits": {
@@ -195,7 +207,8 @@ regions = Array[Dictionary]([{
 }, {
 &"boss": {
 &"at": Vector2(112, 102),
-&"id": "erlik_han"
+&"id": "erlik_han",
+&"level": "res://scenes/levels/tamu/tamu.tscn"
 },
 &"color": Color(0.7529412, 0.2509804, 0.21176471, 1),
 &"exits": {

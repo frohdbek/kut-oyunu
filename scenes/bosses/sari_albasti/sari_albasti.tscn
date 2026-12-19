@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/ground_shadow.gd" id="shadow_script"]
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/sari_albasti.gd" id="1"]
+[ext_resource type="Resource" path="res://data/enemies/sari_albasti.tres" id="stats"]
+[ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/sari_albasti_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/components/hitbox.gd" id="hitbox"]
+[ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="machine"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="Attack"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="Hurt"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="Stunned"]
+[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="Dead"]
+
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/states/sari_idle.gd" id="Idle"]
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/states/sari_stalk.gd" id="Chase"]
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/states/sari_charge.gd" id="Charge"]
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/states/sari_hoof.gd" id="Hoof"]
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/states/sari_shift.gd" id="Shift"]
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/states/sari_teleport.gd" id="Teleport"]
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/states/sari_plea.gd" id="Plea"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(34, 74)
+
+[node name="SariAlbasti" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 33
+floor_snap_length = 4.0
+script = ExtResource("1")
+stats = ExtResource("stats")
+
+[node name="Shadow" type="RayCast2D" parent="."]
+collision_mask = 1
+script = ExtResource("shadow_script")
+half_width = 22.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -37)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("visual")
+dissolve_color = Color(0.95, 0.72, 0.3, 1)
+glint_scale = 1.4
+softness = 0.6
+slash_color = Color(0.95, 0.75, 0.35, 0.85)
+slash_marks = 3
+random_phase = true
+telegraph_tint = Color(1.5, 0.95, 0.9, 1)
+stunned_tint = Color(1.35, 1.2, 0.85, 1)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-92, -140)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -37)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(18, -4)
+target_position = Vector2(0, 12)
+enabled = false
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("Idle")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("Chase")
+
+[node name="Charge" type="Node" parent="StateMachine"]
+script = ExtResource("Charge")
+
+[node name="Hoof" type="Node" parent="StateMachine"]
+script = ExtResource("Hoof")
+
+[node name="Shift" type="Node" parent="StateMachine"]
+script = ExtResource("Shift")
+
+[node name="Teleport" type="Node" parent="StateMachine"]
+script = ExtResource("Teleport")
+
+[node name="Plea" type="Node" parent="StateMachine"]
+script = ExtResource("Plea")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("Attack")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("Hurt")
+
+[node name="Stunned" type="Node" parent="StateMachine"]
+script = ExtResource("Stunned")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("Dead")

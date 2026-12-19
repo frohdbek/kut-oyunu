@@ -7,7 +7,7 @@ signal chosen(post_id: String)
 
 const WORLD: WorldMap = preload(WorldMap.PATH)
 const BOSSES := {
-	albasti = "Albastı", yelbegen = "Yelbegen", tepegoz = "Tepegöz", kara_kus = "Kara Kuş", erlik_han = "Erlik Han",
+	sari_albasti = "Sarı Albastı", albasti = "Albastı", yelbegen = "Yelbegen", tepegoz = "Tepegöz", kara_kus = "Kara Kuş", erlik_han = "Erlik Han",
 }
 const POST_DROP := Vector2(0, 18) ## Ağaçla kazık yan yanadır; kazık yerin altına çizilir ki ikisi de görünsün (karo)
 
@@ -162,7 +162,7 @@ func _collect(road: Array[String]) -> Array[Dictionary]:
 						"Atınla bu kazığa var" if is_road else "Bağlı kazık. Yola bir kazığın başından çıkılır",
 						id in road if is_road else true, id)
 		if not region.boss.is_empty():
-			var flag := "%s:%s" % [region.level, region.boss.id]
+			var flag := "%s:%s" % [region.boss.level, region.boss.id]
 			if GameManager.has_flag(flag) or GameManager.has_flag("giris:" + flag):
 				add.call("boss", region.boss.at, "%s: %s" % [region.name, BOSSES[region.boss.id]],
 						"Yenildi" if GameManager.has_flag(flag) else "Seni bekliyor", not is_road)

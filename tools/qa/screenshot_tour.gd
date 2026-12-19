@@ -13,7 +13,7 @@ const LEVELS := {
 	yer_ucu = "res://scenes/levels/yer_ucu/yer_ucu.tscn", tamu = "res://scenes/levels/tamu/tamu.tscn",
 }
 const ARENAS := {
-	albasti = ["oba", "AlbastiArena"], yelbegen = ["orman", "YelbegenArena"], tepegoz = ["magara", "TepegozArena"],
+	sari = ["oba", "SariArena"], albasti = ["mezar", "AlbastiArena"], yelbegen = ["orman", "YelbegenArena"], tepegoz = ["magara", "TepegozArena"],
 	kara_kus = ["bayterek", "KaraKusArena"], erlik = ["tamu", "ErlikArena"],
 }
 
@@ -124,7 +124,7 @@ func _boss(id: String) -> void:
 	await _wait(120)
 	_player.shelter(999.0)
 	await _fight(id, boss, "form1", 8)
-	var forms := 3 if id in ["albasti", "erlik"] else 2
+	var forms := 3 if id in ["albasti", "erlik"] else 1 if id == "sari" else 2
 	for form in range(2, forms + 1):
 		if id == "kara_kus":
 			boss.health.current = boss.health.max_health * 0.49

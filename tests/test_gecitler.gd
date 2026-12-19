@@ -22,7 +22,7 @@ func _run() -> void:
 	save.save_path = "user://test_save.json"
 	save.delete_save()
 	save.load_game()
-	# OD-01, GN-04: Albastı'nın arenasından düz bir mezar koridoruyla Mezar Yolu'na geçilir
+	# OD-01, GN-04: Sarı Albastı'nın arenasından düz bir mezar koridoruyla Mezar Yolu'na geçilir
 	var oba: Node = load(OBA).instantiate()
 	_tiles = oba.get_node("Tiles")
 	var exit: Node2D = oba.get_node("ExitToMezar")
@@ -30,7 +30,7 @@ func _run() -> void:
 	var arena := Vector2i(80, 54)
 	_check("arenadan geçide yürünüyor", _reachable(arena).has(gateway))
 	_check("geçitten arenaya dönülüyor", _reachable(gateway).has(arena))
-	var door: Node2D = oba.get_node("AlbastiArena/ExitDoor")
+	var door: Node2D = oba.get_node("SariArena/ExitDoor")
 	_check("mühürlü kapı koridorun ağzında", door.global_position.x < 90.0 * 16.0 and door.global_position.x > 87.0 * 16.0)
 	_check("koridorun üstü kaya", _solid(gateway + Vector2i(0, -5)) and _solid(gateway + Vector2i(0, -6)))
 	oba.free()

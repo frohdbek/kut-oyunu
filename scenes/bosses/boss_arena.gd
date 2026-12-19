@@ -4,6 +4,7 @@ extends Node2D
 ## Oyuncu ölürse her şey başa döner; boss ölürse sonuç kayda geçer.
 
 @export var boss_id := "" ## Bölüm içinde benzersiz olmalı; kayıtta kullanılır
+@export var flag_level := "" ## Arena başka bölüme taşındıysa eski bölümün yolu: eski kayıtlar geçerli kalır
 @export var victory_text := ""
 @export var bounds := Rect2(0, -224, 560, 224) ## Dövüş alanı, yerel koordinat; alt kenar zemindir
 @export var door_fade_time := 0.4
@@ -67,7 +68,7 @@ func set_rage(active: bool) -> void:
 
 
 ## Savaşın ortasındaki ara sahne (form değişimi): şeritler iner, kamera boss'a kayar, alp kilitlenir ve
-## yaralanmaz. Havadaki mermiler söner. Bosslar kendi hareketini sürdürür; oyuncu tek tuşla geçebilir.
+## yaralanmaz. Havadaki mermiler söner. Bosslar kendi hareketini sürdürür; oyuncu geçemez.
 func play_shift(duration: float) -> void:
 	for flying: Node in get_tree().get_nodes_in_group(&"projectiles"):
 		flying.queue_free()
@@ -183,4 +184,4 @@ func intro_flag() -> String:
 
 
 func _flag() -> String:
-	return "%s:%s" % [owner.scene_file_path, boss_id]
+	return "%s:%s" % [owner.scene_file_path if flag_level.is_empty() else flag_level, boss_id]

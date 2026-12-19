@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="SariAlbastiStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/sari_albasti/sari_albasti_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/sari_claw_1.tres" id="c1"]
+[ext_resource type="Resource" path="res://data/attacks/sari_claw_2.tres" id="c2"]
+[ext_resource type="Resource" path="res://data/attacks/sari_charge.tres" id="charge"]
+[ext_resource type="Resource" path="res://data/attacks/sari_hoof.tres" id="hoof"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/sari_teke_frames.tres" id="goat"]
+
+[resource]
+script = ExtResource("1")
+is_spirit = true
+goat_frames = ExtResource("goat")
+charge_attack = ExtResource("charge")
+hoof_attack = ExtResource("hoof")
+display_name = "Sarı Albastı"
+max_health = 460.0
+kut_reward = 450
+poise = 80.0
+poise_reset_time = 4.0
+heavy_stagger = 1.0
+move_speed = 70.0
+vertical_range = 200.0
+attack_range = 62.0
+hurt_duration = 0.6
+stun_duration = 1.8
+death_duration = 1.6
+combo = Array[ExtResource("2")]([ExtResource("c1"), ExtResource("c2")])
+alert_sound = &"albasti_scream"
+death_sound = &"albasti_death"
+blood_color = Color(0.72, 0.5, 0.16, 1)

@@ -8,6 +8,7 @@ extends Boss
 var phase := 1
 var is_casting := false
 var is_ghost := false
+var solid_damage := 0.0 ## Bu açıklıkta yediği hasar; `solid_limit` dolunca yine hayalet olur
 var solid_left := 0.0 ## Form 3'te kılıca açık kaldığı süre
 
 var _hinted := false
@@ -24,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	_clone_cooldown_left -= delta
 	if phase == 3 and not is_ghost and not GameFeel.is_frozen():
 		solid_left -= delta
-		if solid_left <= 0.0 and state_machine.current.name == &"Chase":
+		if solid_left <= 0.0 and state_machine.current.name not in [&"Fade", &"PhaseShift", &"Dead"]:
 			state_machine.transition_to(&"Fade")
 	# Karanlıkta görünmese de saldırı hazırlığında gözleri parlar. Göz katmanı gövdeyle aynı kareyi gösterir.
 	eye_glow.visible = phase >= 2 and (hitbox.phase == Hitbox.Phase.WINDUP or is_casting)
@@ -88,6 +89,7 @@ func can_be_ripped() -> bool:
 func rip_kut(_duration: float) -> void:
 	is_ghost = false
 	solid_left = boss_stats().solid_time
+	solid_damage = 0.0
 	hitbox.cancel()
 	create_tween().tween_property(visual, "modulate", Color.WHITE, 0.2)
 	super(boss_stats().solid_stun)
@@ -173,8 +175,14 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_ghost and not is_intangible and not is_dead() and not hit.attack.is_spell:
 		_pass_through(hit.direction)
 		return Hurtbox.Result.IGNORED
+	var before := health.current
 	var result := super(hit)
-	if is_dead() or phase == 3:
+	if is_dead():
+		return result
+	if phase == 3:
+		solid_damage += before - health.current
+		if solid_damage >= health.max_health * boss_stats().solid_limit:
+			solid_left = 0.0
 		return result
 	var limit := boss_stats().phase_two_ratio if phase == 1 else boss_stats().phase_three_ratio
 	if health.current <= health.max_health * limit:

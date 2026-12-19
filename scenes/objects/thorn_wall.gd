@@ -5,10 +5,19 @@ extends StaticBody2D
 @export var wither_time := 1.2
 @export var wither_drop := 46.0
 
+@export var height := 400.0 ## Bedeni durduran yükseklik; dar geçitte azaltılır, üstündeki yolu kapatmasın
+
 var is_open := false
 
 @onready var shape: CollisionShape2D = $CollisionShape2D
 @onready var sprite: Sprite2D = $Sprite
+
+
+func _ready() -> void:
+	var rect := (shape.shape as RectangleShape2D).duplicate()
+	rect.size.y = height
+	shape.shape = rect
+	shape.position.y = -height * 0.5
 
 
 func open(instant := false) -> void:
