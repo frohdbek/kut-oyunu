@@ -16,6 +16,7 @@ const CONTROLS := [
 	["Hafif / ağır saldırı", "J / K", "X / Y"],
 	["Blok / parry", "L", "LB"],
 	["Kımız", "R", "RB"],
+	["Kemerdeki eşya", "1 / 2 / 3 / 4", "LB + yön tuşları"],
 	["Ruhunu ayır / kut birliği", "Q / O", "LT / Sol çubuğa bas"],
 	["Silah değiştir", "F", "Sağ ok"],
 	["Büyü / büyü değiştir", "C / V", "RT / Sol ok"],

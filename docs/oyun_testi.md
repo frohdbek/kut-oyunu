@@ -12,8 +12,8 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 ## 2. ARAYÜZ
 
-- [ ] **OT-05** Kullanılabilir eşyalar için ayrı bir arayüz: Eşyalar bu arayüze eklenip çıkarılabilsin, 1-2-3-4 tuşlarıyla kullanılsın (4 hızlı kullanım yuvası). Gamepad karşılığını da belirle. _(İlgili: CL-02, CL-10 (Heybe taşması))_
-- [ ] **OT-06** Can, Tin ve stamina göstergesini (HUD) görsel olarak geliştir.
+- [x] **OT-05** Kullanılabilir eşyalar için ayrı bir arayüz: Eşyalar bu arayüze eklenip çıkarılabilsin, 1-2-3-4 tuşlarıyla kullanılsın (4 hızlı kullanım yuvası). Gamepad karşılığını da belirle. _(İlgili: CL-02, CL-10 (Heybe taşması))_
+- [x] **OT-06** Can, Tin ve stamina göstergesini (HUD) görsel olarak geliştir.
 
 ## 3. AT VE BOZKIR
 
@@ -80,5 +80,7 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 - **OT-01:** Zıplama 10 stamina harcar; stamina bitince zıplanmaz.
 - **OT-04:** Boss'lar da yol keser. Ruhani ve uçan yaratıklar (üzüt, klon, Kara Kız, hollotuk, kuşlar) kesmez. Saldırı atılışı da düşmanın önünde durur.
+- **OT-05:** Kemer adıyla yapıldı. Gamepad'de boş tuş kalmadığı için LB (blok) basılıyken yön tuşları. Heybe listesi artık kayıyor (CL-02) ve satır yazısı küçüldü (CL-10).
+- **OT-06:** Kurt madalyonu büyüdü; barlar taşlı tokayla bitiyor, 25 puanda bir çentik, can azalınca nabız, Tin'de akan ışık.
 
 ## Ertelenenler

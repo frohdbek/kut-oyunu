@@ -15,6 +15,16 @@ extends GoodsData
 @export var use_sound := &"drink"
 
 
+const PATH := "res://data/items/%s.tres"
+
+
+## Kimliğiyle sarf eşyası; boş ya da bilinmeyen kimlikte null.
+static func find(item_id: String) -> ConsumableData:
+	if item_id.is_empty() or not ResourceLoader.exists(PATH % item_id):
+		return null
+	return load(PATH % item_id) as ConsumableData
+
+
 func save_flag() -> String:
 	return ""
 
@@ -36,7 +46,10 @@ func amount_text(_player: Player) -> String:
 
 
 func grant(_player: Player) -> void:
+	var is_first := usable and not GameManager.goods.has(id)
 	GameManager.add_goods(id, 1, max_carry)
+	if is_first: # İlk bulunan, boş yer varsa kendiliğinden kemere girer
+		GameManager.add_quick(id)
 
 
 ## Bir tane harcar ve etkisini verir. Hiç kalmamışsa false.

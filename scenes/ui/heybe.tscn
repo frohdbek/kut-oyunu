@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/frames/tab_talismans.png" id="tt"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/tab_goods.png" id="tg"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/tab_kam.png" id="tk"]
+[ext_resource type="Script" path="res://scenes/ui/belt.gd" id="belt"]
 
 [node name="Heybe" type="CanvasLayer"]
 layer = 15
@@ -109,9 +110,16 @@ custom_minimum_size = Vector2(146, 0)
 layout_mode = 2
 theme_type_variation = &"InsetPanel"
 
-[node name="Rows" type="VBoxContainer" parent="Center/Panel/Body/Columns/List"]
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Body/Columns/List"]
 unique_name_in_owner = true
 layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel/Body/Columns/List/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 2
 
 [node name="Details" type="VBoxContainer" parent="Center/Panel/Body/Columns"]
@@ -168,6 +176,21 @@ size_flags_vertical = 0
 theme_type_variation = &"LoreLabel"
 theme_override_font_sizes/font_size = 9
 autowrap_mode = 3
+
+[node name="BeltRow" type="HBoxContainer" parent="Center/Panel/Body/Columns/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Center/Panel/Body/Columns/Details/BeltRow"]
+layout_mode = 2
+theme_type_variation = &"StatLabel"
+theme_override_font_sizes/font_size = 9
+text = "Kemer"
+
+[node name="Belt" type="Control" parent="Center/Panel/Body/Columns/Details/BeltRow"]
+layout_mode = 2
+script = ExtResource("belt")
 
 [node name="Hint" type="Label" parent="Center/Panel/Body"]
 unique_name_in_owner = true

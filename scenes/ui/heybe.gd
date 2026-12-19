@@ -30,6 +30,8 @@ var _hint_left := 0.0
 @onready var stats_label: Label = %Stats
 @onready var description_label: Label = %Description
 @onready var hint_label: Label = %Hint
+@onready var scroll: ScrollContainer = %Scroll
+@onready var belt_row: Control = %BeltRow
 
 
 func _ready() -> void:
@@ -72,6 +74,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"inventory") or event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause"):
 		AudioManager.play(&"ui_back")
 		close()
+	elif tab == Tab.GOODS and _belt_key(event) != -1:
+		put_in_belt(_belt_key(event))
 	elif event.is_action_pressed(&"ui_up") or event.is_action_pressed(&"move_up"):
 		select(index - 1)
 	elif event.is_action_pressed(&"ui_down") or event.is_action_pressed(&"move_down"):
@@ -163,6 +167,30 @@ func _consume(item: ConsumableData) -> void:
 		_refresh()
 
 
+## 1-4 seçili eşyayı o yuvaya koyar ya da çıkarır; K (gamepad Y) ilk boş yuvayı kullanır.
+func _belt_key(event: InputEvent) -> int:
+	for slot in Player.QUICK.size():
+		if event.is_action_pressed(Player.QUICK[slot]):
+			return slot
+	return GameManager.QUICK_SLOTS if event.is_action_pressed(&"heavy_attack") else -1
+
+
+func put_in_belt(slot: int) -> void:
+	var item := selected() as ConsumableData
+	if item == null or not item.usable:
+		_show_hint("Kemere yalnızca kullanılan eşya girer")
+		return
+	if slot == GameManager.QUICK_SLOTS:
+		slot = GameManager.quick_slots.find(item.id)
+		if slot == -1:
+			slot = GameManager.quick_slots.find("")
+		if slot == -1:
+			_show_hint("Kemer dolu; 1-4 ile yuvayı seç ya da birini çıkar")
+			return
+	GameManager.toggle_quick(slot, item.id)
+	AudioManager.play(&"equip")
+
+
 func _toggle_talisman(talisman: TalismanData) -> void:
 	if talisman in _player.worn_talismans():
 		_player.take_off(talisman)
@@ -215,7 +243,15 @@ func _refresh() -> void:
 		rows.add_child(empty)
 	for i in items.size():
 		rows.add_child(_row(items[i], i == index))
+	belt_row.visible = tab == Tab.GOODS
+	_keep_in_view.call_deferred()
 	_show_details(selected())
+
+
+## Uzun listede seçili satır görünür kalır.
+func _keep_in_view() -> void:
+	if index < rows.get_child_count():
+		scroll.ensure_control_visible(rows.get_child(index))
 
 
 ## Bir eşya satırı: seçiliyse altın toka çerçevesinde; kuşanılansa sağında toka rozeti ve yuvası.
@@ -228,6 +264,7 @@ func _row(item: ItemData, is_selected: bool) -> Control:
 	row.icon = item.icon
 	row.text = item.display_name
 	row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	row.add_theme_font_size_override(&"font_size", 9)
 	row.custom_minimum_size.y = ROW_HEIGHT
 	row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for side: StringName in [&"normal", &"hover", &"disabled"]:
@@ -399,7 +436,7 @@ func _default_hint() -> String:
 		Tab.TALISMANS, Tab.SPELLS:
 			return UI.hint([["accept", "tak / çıkar"], ["tab", "sekme"], ["back", "kapat"]])
 	if selected() is ConsumableData and (selected() as ConsumableData).usable:
-		return UI.hint([["accept", "kullan"], ["tab", "sekme"], ["back", "kapat"]])
+		return UI.hint([["accept", "kullan"], ["belt", "kemere koy / çıkar"], ["tab", "sekme"], ["back", "kapat"]])
 	return UI.hint([["tab", "sekme"], ["back", "kapat"]])
 
 

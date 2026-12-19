@@ -18,6 +18,7 @@ var _blindfold: TextureRect
 @onready var stamina_bar: StatBar = $StaminaBar
 @onready var tin_bar: StatBar = $TinBar
 @onready var flask_label: Label = $FlaskLabel
+@onready var belt: Belt = $Belt
 @onready var poison_label: Label = $PoisonLabel
 @onready var _tin_color := tin_bar.fill_color
 @onready var _health_color := health_bar.fill_color
@@ -40,6 +41,7 @@ func bind(player: Player) -> void:
 	player.flask.changed.connect(_show_flask)
 	_show_flask(player.flask.charges)
 	player.poison.changed.connect(_show_poison)
+	player.quick_used.connect(belt.flash)
 	player.unity_changed.connect(_show_unity)
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
 	_show_weapon(player)

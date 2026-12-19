@@ -42,6 +42,10 @@ var dropped_position := Vector2.ZERO
 ## Dünyadaki kalıcı değişiklikler: açılan kapılar, ileride yenilen bosslar.
 var flags: Dictionary[String, bool] = {}
 var goods: Dictionary[String, int] = {} ## Sarf eşyalarının sayısı
+signal goods_changed ## Sayı ya da kemer değişti
+const QUICK_SLOTS := 4
+var quick_slots: Array[String] = ["", "", "", ""] ## Kemer: 1-2-3-4 ile kullanılan sarf eşyaları
+var is_belt_unset := true ## Kemersiz eski kayıt: oyuncu eldekileri kendisi dizer
 var weapon_levels: Dictionary[String, int] = {} ## Demircinin güçlendirdiği silahlar: kimlik → kademe
 signal weapon_upgraded(id: String)
 ## Haritada açılan yerler: bölge kimliği → {parça numarası: true} (WorldMap).
@@ -147,12 +151,34 @@ func goods_count(id: String) -> int:
 ## Sarf eşyası ekler; most sayıyı geçmez.
 func add_goods(id: String, amount := 1, most := 99) -> void:
 	goods[id] = mini(goods_count(id) + amount, most)
+	goods_changed.emit()
+
+
+## Eşyayı yuvaya koyar; oradaysa çıkarır, başka yuvadaysa taşır.
+func toggle_quick(slot: int, id: String) -> void:
+	var was := quick_slots.find(id)
+	if was != -1:
+		quick_slots[was] = quick_slots[slot] if was != slot else ""
+	if was != slot:
+		quick_slots[slot] = id
+	goods_changed.emit()
+
+
+## Kemerde yoksa ilk boş yuvaya koyar. Yer yoksa false.
+func add_quick(id: String) -> bool:
+	var free := quick_slots.find("")
+	if id in quick_slots or free == -1:
+		return false
+	quick_slots[free] = id
+	goods_changed.emit()
+	return true
 
 
 func take_goods(id: String) -> bool:
 	if goods_count(id) <= 0:
 		return false
 	goods[id] -= 1
+	goods_changed.emit()
 	return true
 
 
@@ -193,6 +219,7 @@ func to_dict() -> Dictionary:
 		"dropped_y": dropped_position.y,
 		"flags": flags.keys(),
 		"goods": goods.duplicate(),
+		"quick_slots": quick_slots.duplicate(),
 		"weapon_levels": weapon_levels.duplicate(),
 		"seen": _saved_seen(),
 	}
@@ -244,6 +271,12 @@ func from_dict(data: Dictionary) -> void:
 	var saved_goods: Dictionary = data.get("goods", {})
 	for id in saved_goods:
 		goods[str(id)] = int(saved_goods[id])
+	is_belt_unset = not data.has("quick_slots")
+	quick_slots = ["", "", "", ""]
+	var saved_belt: Array = data.get("quick_slots", [])
+	for i in mini(saved_belt.size(), QUICK_SLOTS):
+		quick_slots[i] = str(saved_belt[i])
+	goods_changed.emit()
 	for flag in data.get("flags", []):
 		set_flag(str(flag))
 	dropped_position = Vector2(float(data.get("dropped_x", 0.0)), float(data.get("dropped_y", 0.0)))

@@ -11,6 +11,7 @@ signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 signal spell_refused(spell: SpellData) ## Tin yetmiyor
 signal spell_silenced(by: Node) ## Yakındaki biri (Aldaçı) büyüyü susturuyor
 signal arrows_changed(count: int)
+signal quick_used(slot: int, is_used: bool) ## Kemerin yuvası kullanıldı ya da kullanılamadı
 signal horse_call_refused(reason: String) ## At çağrılamadı: neden altyazıda
 signal unity_changed(active: bool) ## Kut bedenle birleşti ya da ayrıldı
 signal unity_refused(reason: String)
@@ -23,6 +24,9 @@ const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Heal": &"drink",
 	&"Spirit": &"spirit_leave",
 }
+## Gamepad'de kemer: blok basılıyken yön tuşları. Eylemlerin kendi işi o sırada yapılmaz.
+const PAD_BELT: Array[StringName] = [&"interact", &"switch_weapon", &"call_horse", &"switch_spell"]
+const QUICK: Array[StringName] = [&"quick_1", &"quick_2", &"quick_3", &"quick_4"]
 const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint", &"Ride_move"]
 
 @export var stats: PlayerStats
@@ -728,6 +732,25 @@ func can_interact() -> bool:
 	return is_on_floor() and state_machine.current.name in [&"Idle", &"Run"]
 
 
+## Kemerdeki eşyayı kullanır: yerdeyken, dururken, yürürken, kalkan ardında ya da at üstünde.
+func use_quick(slot: int) -> bool:
+	var item := ConsumableData.find(GameManager.quick_slots[slot])
+	var can_use := is_on_floor() and state_machine.current.name in [&"Idle", &"Run", &"Block", &"Ride"]
+	var is_used := item != null and can_use and item.use(self)
+	if not is_used:
+		AudioManager.play(&"ui_back")
+	quick_used.emit(slot, is_used)
+	return is_used
+
+
+func _read_belt() -> void:
+	var on_pad := UI.device == UI.Device.PAD and Input.is_action_pressed(&"block")
+	for slot in QUICK.size():
+		if Input.is_action_just_pressed(QUICK[slot]) or (on_pad and Input.is_action_just_pressed(PAD_BELT[slot])):
+			_buffers.erase(PAD_BELT[slot])
+			use_quick(slot)
+
+
 ## Yutpa yutar: beden görünmez, karnın içinde kalır. null verilince dışarı tükürülür.
 func swallow(by: Node2D) -> void:
 	unite(false)
@@ -909,6 +932,12 @@ func _fill_slots() -> void:
 				if id not in slots:
 					slots[i] = id
 					break
+	if GameManager.is_belt_unset:
+		GameManager.is_belt_unset = false
+		for id: String in GameManager.goods.keys():
+			var item := ConsumableData.find(id)
+			if item != null and item.usable and item.is_owned():
+				GameManager.add_quick(id)
 	# Sahip olunmayan ya da iki kez takılı takı yuvadan çıkar; takılar kendiliğinden takılmaz.
 	var worn := GameManager.talisman_slots
 	var owned_talismans := owned_talismans().map(func(item: TalismanData) -> String: return item.id)
@@ -1056,6 +1085,7 @@ func _read_input(delta: float) -> void:
 		_parry_left = stats.parry_window
 		_parry_cooldown_left = stats.parry_cooldown
 	_read_roll_button(delta)
+	_read_belt()
 
 
 ## Kısa basış takla (tuş bırakılınca), basılı tutma koşma.

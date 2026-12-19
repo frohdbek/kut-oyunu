@@ -33,10 +33,58 @@ func _run() -> void:
 	await _test_effects()
 	await _test_carry_and_save()
 	await _test_pickup()
+	await _test_belt()
 	_level.queue_free()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## Kemer: 1-4 ile kullanılır, Heybe'den dizilir, kayda geçer; eski kayıtta eldekiler kendiliğinden dizilir.
+func _test_belt() -> void:
+	_game.from_dict({"quick_slots": []})
+	for path in [KECE, MERHEM]:
+		load(path).grant(_player)
+	_check("ilk bulunan eşya kemere giriyor", _game.quick_slots == (["kece_kulu", "merhem", "", ""] as Array[String]))
+	await _frames(30)
+	_player.health.take_damage(60.0)
+	await _tap(&"quick_1")
+	_check("1 tuşu ilk yuvayı kullanıyor", _game.goods_count("kece_kulu") == 0 and _game.goods_count("merhem") == 1)
+	await _tap(&"quick_1")
+	_check("biten eşya yuvasında kalıyor", _game.quick_slots[0] == "kece_kulu" and _game.goods_count("kece_kulu") == 0)
+	var ui := root.get_node("UI")
+	ui.device = ui.Device.PAD
+	Input.action_press(&"block")
+	await _frames(6)
+	await _tap(&"switch_weapon")
+	Input.action_release(&"block")
+	_check("gamepad: LB basılıyken sağ ok ikinci yuvayı kullanıyor", _game.goods_count("merhem") == 0)
+	ui.device = ui.Device.KEYBOARD
+	load(KURUT).grant(_player)
+	_heybe.open()
+	_heybe.show_tab(3)
+	_heybe.select(_index_of("kurut"))
+	_heybe.put_in_belt(3)
+	_check("Heybe'de 4 tuşu eşyayı dördüncü yuvaya taşıyor", _game.quick_slots[3] == "kurut" and _game.quick_slots[2] == "")
+	_heybe.put_in_belt(3)
+	_check("aynı tuş çıkarıyor", "kurut" not in _game.quick_slots)
+	_heybe.put_in_belt(4)
+	_check("gamepad tuşu boş yuvaya koyuyor", _game.quick_slots[2] == "kurut")
+	_heybe.close()
+	var saved: Dictionary = _game.to_dict()
+	_game.from_dict({})
+	_game.from_dict(saved)
+	_check("kemer kayda geçiyor", _game.quick_slots[2] == "kurut" and _game.quick_slots[0] == "kece_kulu")
+	_game.from_dict({"goods": {"ardic": 2, "kara_polad": 1}})
+	_player._fill_slots()
+	_check("eski kayıtta eldeki eşya kemere diziliyor, malzeme girmiyor", _game.quick_slots[0] == "ardic" and _game.quick_slots[1] == "")
+
+
+func _tap(action: StringName) -> void:
+	Input.action_press(action)
+	await _frames(2)
+	Input.action_release(action)
+	await _frames(2)
 
 
 func _test_heybe() -> void:

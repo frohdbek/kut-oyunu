@@ -16,6 +16,7 @@ const KEYS := {
 	move = ["W / S", "Yön"],
 	adjust = ["A / D", "Yön"],
 	side = ["A / D", "Yön"],
+	belt = ["1 - 4", "Y"],
 }
 
 @export var open_time := 0.16 ## Panelin belirme süresi, sn

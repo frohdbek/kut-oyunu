@@ -22,6 +22,9 @@ const MARGINS := {
 	tab_focus = [5, 5, 5, 4],
 	bar = [2, 2, 2, 2],
 	bar_boss = [13, 5, 13, 3],
+	bar_life = [3, 3, 13, 3],
+	bar_stamina = [3, 2, 10, 2],
+	bar_tin = [3, 2, 10, 2],
 	strip = [14, 3, 14, 3],
 	slider = [2, 2, 2, 2],
 	slider_fill = [1, 2, 1, 2],
@@ -42,6 +45,10 @@ var _art := {
 	divider = _divider,
 	bar = _bar,
 	bar_boss = _bar_boss,
+	bar_life = _vital.bind(13, Palette.CRIMSON),
+	bar_stamina = _vital.bind(9, Palette.FOREST),
+	bar_tin = _vital.bind(9, Palette.SKY),
+	slot = _slot,
 	strip = _strip,
 	slider = _slider,
 	slider_fill = _slider_fill.bind(false),
@@ -297,6 +304,42 @@ func _bar() -> Image:
 	return image
 
 
+## Alp'in barı: altın kenar, sağ ucunda taşlı toka. Taş barın renginden; boyu sabittir.
+func _vital(h: int, gem: Array[Color]) -> Image:
+	var r := h / 2
+	var w := h * 2 + 8
+	var image := _blank(w, h)
+	var body := Rect2i(0, 1, w - r, h - 2)
+	_frame(image, body, X, X)
+	_frame(image, Rect2i(1, 2, w - r - 2, h - 4), Palette.GOLD[2], Palette.GOLD[0])
+	_rect(image, Rect2i(2, 3, w - 2 * r - 4, h - 6), Color.TRANSPARENT)
+	for y in h: # Baklava toka
+		for x in h:
+			var d := absi(x - r) + absi(y - r)
+			if d > r:
+				continue
+			var light := x + y < h - 1
+			var color: Color = X if d == r else Palette.GOLD[3 if light else 1] if d == r - 1 else gem[3 if x + y < r + 1 else 2 if light else 1]
+			_dot(image, w - h + x, y, color)
+	_dot(image, w - 1 - r, r, gem[3].lightened(0.4))
+	return image
+
+
+## Kemer yuvası: dikişli deri göz, köşelerinde altın perçin.
+func _slot() -> Image:
+	var image := _blank(20, 20)
+	var size := Rect2i(0, 0, 20, 20)
+	_felt(image, size.grow(-2), [Color("05060f"), Color("0a0c1b"), Color("0f1226"), Color("161b36")], 0.85, 9)
+	_frame(image, size, X, X)
+	_frame(image, size.grow(-1), Palette.LEATHER[3], Palette.LEATHER[1])
+	for i in range(5, 16, 3):
+		for p: Vector2i in [Vector2i(i, 1), Vector2i(i, 18), Vector2i(1, i), Vector2i(18, i)]:
+			_dot(image, p.x, p.y, Palette.BONE[1])
+	for corner: Vector2i in [Vector2i(1, 1), Vector2i(17, 1), Vector2i(1, 17), Vector2i(17, 17)]:
+		_stamp(image, ["32", "21"], GOLD_KEYS, corner)
+	return image
+
+
 ## Boss barı: iki ucunda içe kıvrılan koçboynuzu, ortası altın çerçeve. Boyu sabittir (14 px):
 ## boynuzlar dikey dilime taşar, bar bu boydan başka boyda çizilmemeli.
 func _bar_boss() -> Image:
@@ -386,33 +429,41 @@ func _grabber(focused: bool) -> Image:
 
 # --- HUD simgeleri
 
-## Kurt başı madalyonu: altın halka içinde sola bakan bozkurt başı (Göktürk tuğundaki kurt).
+## Kurt başı madalyonu: perçinli altın halka içinde bozkurt başı (Göktürk tuğundaki kurt), iki yanda koçboynuzu.
 func _medallion() -> Image:
-	var image := _blank(22, 22)
-	var center := Vector2(10.5, 10.5)
-	for y in 22:
-		for x in 22:
+	var image := _blank(36, 36)
+	var center := Vector2(17.5, 17.5)
+	for y in 36:
+		for x in 36:
 			var d := Vector2(x, y).distance_to(center)
-			if d <= 10.6:
-				var tone := 3 if x + y < 14 else 2 if x + y < 26 else 1
-				_dot(image, x, y, X if d > 9.8 else Palette.GOLD[tone] if d > 8.0 else Palette.NAVY[0])
-			if d > 8.0 and d <= 8.9:
-				_dot(image, x, y, Palette.GOLD[0])
-	var wolf := [
-		"......x.x.....",
-		".....xSxSx....",
-		"....xSsSsx....",
-		"...xSsssssxx..",
-		"..xSsBssssssx.",
-		".xSssssssssssx",
-		"xSsssssssxxxx.",
-		"xxsssssssx....",
-		".xxssssssx....",
-		"...xsssssx....",
-		"...xsssssx....",
-		"....xxxxx.....",
-	]
-	_stamp(image, wolf, GOLD_KEYS, Vector2i(4, 5), true)
+			if d > 17.4:
+				continue
+			var tone := 3 if x + y < 26 else 2 if x + y < 42 else 1
+			var sky := Palette.NAVY[1].lerp(Palette.SKY[1], clampf((y - 8) / 34.0, 0.0, 1.0) * 0.7)
+			_dot(image, x, y, X if d > 16.4 else Palette.GOLD[tone] if d > 14.4 else Palette.GOLD[0] if d > 13.4 else X if d > 12.6 else sky)
+	for i in 8: # Perçinler
+		var p := center + Vector2.from_angle(i * TAU / 8.0 + PI / 8.0) * 15.4
+		_stamp(image, ["rd", "dx"], GOLD_KEYS, Vector2i(p.round()) - Vector2i.ONE)
+	_stamp(image, [
+		"....x...x...........",
+		"...xSx.xSx..........",
+		"...xSsxSssx.........",
+		"..xSsssSsssx........",
+		"..xSssssssssxx......",
+		".xSssssssss3xsxx....",
+		".xSsssssssxxssssxx..",
+		"xSssssssssssssssssx.",
+		"xSsssssssssssssssxx.",
+		"xSssssssssBBBBBxx...",
+		"xSsssssssBxBxBx.....",
+		"xSssssssssxxxx......",
+		"xnsssssssBBBx.......",
+		"xnnssssssssx........",
+		".xnnsssssxx.........",
+		".xnnnssssx..........",
+		"..xnnnsssx..........",
+		"...xxxxxx...........",
+	], GOLD_KEYS, Vector2i(9, 9))
 	return image
 
 
