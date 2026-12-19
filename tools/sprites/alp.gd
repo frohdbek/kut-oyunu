@@ -1,39 +1,61 @@
 extends "res://tools/sprites/rig.gd"
-## Alp: sivri börk, kürk yakalı kızıl kaftan, altın kemer, eğri kılıç, yuvarlak kalkan.
+## Alp: kutu kopmuş savaşçı. Ak tenli, dağınık uzun saçlı, gözlerinin çevresi kızıl boyalı; göğsü sargılı, eteği parçalanmış,
+## sırtında yırtık pelerin. Zırh (armor) başını, omuzlarını ve giysisini değiştirir.
 
-const HEAD := [
-	"..H..........",
-	"..nM.........",
-	"..nNML.......",
-	".nnNNML......",
-	".nNNNNMML....",
-	"nNNNNNMMML...",
-	"dGGGGGGGHHH..",
-	"bBBbBBbBWBWb.",
-	"bBbBBBBWBBWW.",
-	"hhhhsSSSSSS..",
-	"hhhhssSkSkS..",
-	"hhhhssSSSSTS.",
-	".hhhhssSSST..",
-	".hhhhhsssS...",
-	"..hhhhdd.....",
-]
-const HEAD_ANCHOR := Vector2(5, 13)
+const HEADS := {
+	"": [
+		"......hh........", "...hhhhlh.......", "..hhlhhlhhh.....", ".hhlhhhhhlhh....", "hhlhhhhhhhhhh...",
+		"hlhhhhhhshhh....", "hhhhhhsTTTT.....", "hlhhsrrrrrrr....", "hhhhsrErrEr.....", "hhhhsSrTTrTS....",
+		".hlhsSTTTTS.....", ".hhhhsSkkS......", "h.hlhhsSS.......", "..h.hhdd........",
+	],
+	# Keçe abanın kukuletası
+	"abasi": [
+		"....xxx.........", "..xxXXXx........", ".xXXXYYXx.......", ".xXXYXXXXx......", "xXXYXXXXXXx.....",
+		"xXXXXkkkkkx.....", "xXXXkhhTTTT.....", "xXXXkrrrrrrr....", "xXXkhrErrEr.....", "xXXkhSrTTrTS....",
+		"xXXXkSTTTTS.....", ".xXXXkSkkS......", ".xXXXXkkk.......", "..xxXXx.........",
+	],
+	# Gölge zırhının yarım yüzlüğü
+	"golge": [
+		"......hh........", "...hhhhlh.......", "..hhlhhlhhh.....", ".hhlhhhhhlhh....", "hhlhhhhhhhhhh...",
+		"hlhhhhhhshhh....", "hhhhhhsTTTT.....", "hlhhsrrrrrrr....", "hhhhsrErrEr.....", "hhhhiIIJJIJi....",
+		".hlhiIkIkIkJ....", ".hhhhIIIIJ......", "h.hlhhiIJ.......", "..h.hhdd........",
+	],
+	# Demir kuyağın tulgası
+	"kuyak": [
+		".......g........", ".......g........", "......iIi.......", "....iiIIJi......", "...iIIIIIJi.....",
+		"..iIIIIIIJJi....", "..iIIIIIIJJi....", ".hggggggggggH...", "hlhhsrrrrkrr....", "hhhhsrErrkEr....",
+		"hhhhsSrTTkTS....", ".hlhsSTTTTS.....", ".hhhhsSkkS......", "h.hlhhsSS.......", "..h.hhdd........",
+	],
+	# Kam elbisesinin tüylü başlığı
+	"elbise": [
+		"..W...W.........", "..WW..WW..W.....", "..bW..bW..bW....", "...bW.bWb.bW....", "...kW.kWk.kW....",
+		"..rrhrrhrrrh....", ".hlhhhhhhlhh....", "hlhhhhhhshhh....", "hhhhhhsTTTT.....", "hlhhsrrrrrrr....",
+		"hhhhsrErrEr.....", "hhhhsSrTTrTS....", ".hlhsSTTTTS.....", ".hhhhsSkkS......", "h.hlhhsSS.......", "..h.hhdd........",
+	],
+}
+const STOOP := 7.0 ## Bütün pozlara eklenen kamburluk, derece
 
-## Kaftanın üstündeki zırh: "" kürk yakalı kaftan, "kuyak" demir pullu zırh, "abasi" keçe aba, "golge" gölge zırhı.
+## Giyilen zırh: "" parçalanmış kaftan, "kuyak" demir pullu zırh, "abasi" keçe aba, "golge" gölge zırhı.
 ## Silah sayfaları zırh başına ayrı üretilir.
 var armor := ""
 
 var _head_colors := {
-	n = Palette.NAVY[0], N = Palette.NAVY[1], M = Palette.NAVY[2], L = Palette.NAVY[3],
-	G = Palette.GOLD[2], d = Palette.SKIN[0],
-	b = Palette.BONE[1], B = Palette.BONE[2], W = Palette.BONE[3],
-	h = Palette.HAIR[1], s = Palette.SKIN[1], S = Palette.SKIN[2], T = Palette.SKIN[3],
-	H = Palette.GOLD[3], k = Palette.OUTLINE,
+	h = Palette.HAIR[1], l = Palette.HAIR[3], s = Palette.ASHEN[1], S = Palette.ASHEN[2], T = Palette.ASHEN[3], d = Palette.ASHEN[0],
+	r = Palette.CRIMSON[2], E = Palette.EMBER[3], k = Palette.OUTLINE, b = Palette.BONE[1], W = Palette.BONE[3],
+	i = Palette.IRON[0], I = Palette.IRON[1], J = Palette.IRON[3], g = Palette.GOLD[1], H = Palette.GOLD[2],
+	x = Palette.DUST[0], X = Palette.DUST[1], Y = Palette.DUST[2],
 }
 
 
-func draw(canvas: Canvas, p: Dictionary) -> void:
+## Pozun kambur hali: avına eğilmiş gövde. Dönen karelerde (takla, serilme) poz olduğu gibi kalır.
+func stance(p: Dictionary) -> Dictionary:
+	var stoop := STOOP * clampf(1.0 - p.lean / 24.0, 0.0, 1.0) # Zaten öne atılmış gövde daha eğilmez
+	return p if p.has("spin") else pose({lean = p.lean + stoop, hip = p.hip + Vector2(0, 0.8)}, p)
+
+
+func draw(canvas: Canvas, raw: Dictionary) -> void:
+	var p := stance(raw)
+	_back(canvas, p)
 	var guard: bool = p.get("guard", false)
 	if not guard:
 		_far_arm(canvas, p)
@@ -51,14 +73,37 @@ func finish(canvas: Canvas, p: Dictionary) -> void:
 		_blade(canvas, p.dropped, 88.0)
 
 
+## Yırtık pelerin ve savrulan saç: siluetin arkaya taşan parçası.
+func _back(canvas: Canvas, p: Dictionary) -> void:
+	if p.has("spin") and p.get("no_blade", false):
+		return # Taklada gövdeye sarılır
+	var top := shoulder(p)
+	var sway: float = p.sway
+	var low: float = minf(p.hip.y + (15.0 if armor == "abasi" else 13.0), -4.0)
+	var points := PackedVector2Array([top + Vector2(3, -2), top + Vector2(-8, 1), p.hip + Vector2(-10 - sway * 0.6, -3)])
+	for i in 8:
+		points.append(Vector2(p.hip.x - 14.0 - sway + i * 2.2, low - (5.0 if i % 2 == 1 else 0.0) + (i * 7 % 3)))
+	points.append(p.hip + Vector2(2, -2))
+	canvas.cloth(points, {"": Palette.COAL, "abasi": Palette.DUST, "golge": Palette.SHADE, "kuyak": Palette.WINE, "elbise": Palette.PELT}[armor], 4)
+	if armor == "abasi":
+		return # Saç kukuletanın içinde
+	var flow := maxf(sway, 0.0)
+	for k in 3:
+		var lock := strand(top + Vector2(-3, -9 + k * 3), Vector2(-0.3 - k * 0.08 - flow * 0.12, 0.9 - flow * 0.1), 12.0, 5, sway * 0.1 + k * 0.3, 2.0, true)
+		for part: Array in chain_capsules(lock, 1.8, 0.5):
+			canvas.capsule(part[0], part[1], part[2], part[3], Palette.HAIR)
+
+
 func _leg(canvas: Canvas, p: Dictionary, side: String) -> void:
 	var bend := knee(p, side)
 	var foot := ankle(p, side)
-	canvas.capsule(hip_joint(p, side), bend, 3.2, 2.6, Palette.NAVY)
-	canvas.capsule(bend, foot, 2.5, 2.0, Palette.LEATHER)
-	canvas.capsule(foot + Vector2(0, 0.6), toe(p, side, 4.2), 2.0, 1.5, Palette.LEATHER)
-	var cuff := bend.lerp(foot, 0.25)
-	canvas.line(cuff + Vector2(-2, 0), cuff + Vector2(2, 0), Palette.LEATHER[3], true)
+	var is_iron := armor == "kuyak"
+	canvas.capsule(hip_joint(p, side), bend, 3.4, 2.6, Palette.COAL)
+	canvas.capsule(bend, foot, 2.7, 2.1, Palette.IRON if is_iron else Palette.DUST)
+	canvas.capsule(foot + Vector2(0, 0.6), toe(p, side, 4.4), 2.1, 1.5, Palette.COAL)
+	for t: float in [0.25, 0.5, 0.75]:
+		var at := bend.lerp(foot, t)
+		canvas.line(at + Vector2(-2.4, 0.6), at + Vector2(2.4, -0.4), Palette.IRON[0] if is_iron else Palette.WRAP[1], true)
 
 
 func _kaftan(canvas: Canvas, p: Dictionary) -> void:
@@ -66,62 +111,72 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	var top := shoulder(p)
 	var near := knee(p, "near")
 	var far := knee(p, "far")
-	var back: float = minf(minf(near.x, far.x), hip.x - 3.0) - 3.2 - p.sway
-	var front: float = maxf(maxf(near.x, far.x), hip.x + 3.0) + 3.0
-	var hem: float = maxf(near.y, far.y) + 1.0
+	var back: float = minf(minf(near.x, far.x), hip.x - 3.0) - 3.6 - p.sway
+	var front: float = maxf(maxf(near.x, far.x), hip.x + 3.0) + 2.6
+	var hem: float = maxf(near.y, far.y) + 2.0
 	var waist := hip + Vector2(0, -2)
-	# Etek dizlerle birlikte açılır.
-	var skirt := PackedVector2Array([
-		waist + Vector2(-5.0, 0), waist + Vector2(5.5, 0),
-		Vector2(front, lerpf(hip.y, hem, 0.75)), Vector2(front - 0.5, hem),
-		Vector2((front + back) * 0.5 + 1.0, hem + 1.0), Vector2(back, hem + 1.0),
-	])
-	canvas.cloth(skirt, _coat(), 3)
-	canvas.line(Vector2(back + 0.5, hem), Vector2(front - 1.0, hem - 0.5), Palette.GOLD[1], true)
-	# Önde açılan yaka çizgisi
-	canvas.line(waist + Vector2(3, 0), Vector2(lerpf(hip.x + 3.0, front, 0.5), hem), _coat()[0], true)
+	var ramp := _coat()
+	# Dizlerle birlikte açılan, ucu parçalanmış etek
+	var skirt := PackedVector2Array([waist + Vector2(-5.2, 0), waist + Vector2(5.6, 0)])
+	for i in 9:
+		skirt.append(Vector2(lerpf(front, back, i / 8.0), hem - (5.0 if i % 2 == 1 else 0.0) - (i * 5 % 3)))
+	canvas.cloth(skirt, ramp, 4)
+	canvas.line(waist + Vector2(2.5, 0), Vector2(lerpf(hip.x + 2.0, front, 0.4), hem - 4), ramp[0], true)
 	if armor == "kuyak":
 		_kuyak_skirt(canvas, waist, front, back, hem)
 	elif armor == "elbise":
 		_elbise_skirt(canvas, front, back, hem)
 
 	var across := Vector2.RIGHT.rotated(deg_to_rad(p.lean))
-	var body := PackedVector2Array([
-		top - across * 6.2 + Vector2(0, 1), top - across * 3.0 + Vector2(0, -1.5),
-		top + across * 4.0 + Vector2(0, -1.5), top + across * 6.4 + Vector2(0, 2),
-		waist + Vector2(5.6, 0.5), waist + Vector2(-5.2, 0.5),
-	])
-	canvas.cloth(body, _coat())
-	canvas.line(top + across * 3.5 + Vector2(0, 3), waist + Vector2(3.5, 0), Palette.GOLD[1], true)
+	canvas.cloth(PackedVector2Array([
+		top - across * 7.0 + Vector2(0, 1), top - across * 3.0 + Vector2(0, -1.5),
+		top + across * 4.0 + Vector2(0, -1.5), top + across * 7.0 + Vector2(0, 2),
+		waist + Vector2(5.4, 0.5), waist + Vector2(-5.0, 0.5),
+	]), ramp)
 	if armor in ["kuyak", "golge"]:
 		_kuyak_body(canvas, top, across, waist)
 	elif armor == "elbise":
 		_elbise_body(canvas, top, across, waist)
-	# Kemer ve toka
-	for row in 3:
-		var left := waist + Vector2(-5.4, row - 1.0)
-		canvas.line(left, left + Vector2(10.8, 0), Palette.LEATHER[2 if row == 0 else 1], true)
-	for x: float in [-3.0, 0.0]:
-		canvas.dot(waist + Vector2(x, 0), Palette.GOLD[2], true)
-	canvas.line(waist + Vector2(3, -1), waist + Vector2(3, 1), Palette.GOLD[3], true)
-	canvas.line(waist + Vector2(4, -1), waist + Vector2(4, 1), Palette.GOLD[2], true)
-	# Kürk yaka
-	canvas.capsule(top - across * 5.6 + Vector2(0, 1.4), top + across * 5.0 + Vector2(0, 1.6), 3.0, 2.6, Palette.FUR)
-	for i in 6:
-		canvas.dot(top + across * (i * 2.2 - 6.5) + Vector2(0, 4.2 if i % 2 == 0 else 3.4), Palette.FUR[2], true)
-		canvas.dot(top + across * (i * 2.2 - 5.5) + Vector2(0, 1.0), Palette.FUR[1], true)
+	else:
+		_bare_chest(canvas, top, across, waist)
+	# Çapraz kayış, geniş kemer ve kemere asılı kemikler
+	canvas.line(top - across * 4.0 + Vector2(0, 2), waist + Vector2(4, -1), Palette.LEATHER[0], true)
+	canvas.line(top - across * 5.0 + Vector2(0, 2), waist + Vector2(3, -1), Palette.LEATHER[3], true)
+	for row in 4:
+		canvas.line(waist + Vector2(-5.4, row - 1.5), waist + Vector2(5.6, row - 1.5), Palette.LEATHER[2 if row == 0 else 1], true)
+	canvas.line(waist + Vector2(3, -1), waist + Vector2(3, 1), Palette.GOLD[1], true)
+	canvas.dot(waist + Vector2(4, 0), Palette.GOLD[2], true)
+	for i in 3:
+		canvas.line(waist + Vector2(-3 + i * 2.4, 2), waist + Vector2(-3.4 + i * 2.4 - p.sway * 0.3, 4.5 + i % 2), Palette.BONE[1 + i % 2], true)
+	# Omuz postu ve diş kolye
+	canvas.capsule(top - across * 6.0 + Vector2(0, 1.6), top - across * 1.0 + Vector2(0, 0.6), 3.4, 2.4, Palette.PELT)
+	for i in 5:
+		canvas.dot(top + across * (i * 2.0 - 1.0) + Vector2(0, [3.0, 4.0, 4.6, 4.0, 3.0][i]), Palette.BONE[3])
 
 
-## Kaftanın, kolların ve eteğin rengi: keçe aba yosun rengi, gölge zırhı gece moru, ötekiler kızıl.
+## Açık göğüs, kirli sargı ve kapanmamış yara.
+func _bare_chest(canvas: Canvas, top: Vector2, across: Vector2, waist: Vector2) -> void:
+	canvas.cloth(PackedVector2Array([
+		top + across * 0.5 + Vector2(0, 1), top + across * 5.8 + Vector2(0, 2), waist + Vector2(4.4, -1), waist + Vector2(1.0, -1),
+	]), Palette.ASHEN)
+	for t: float in [0.5, 0.7, 0.9]:
+		var at := top.lerp(waist, t)
+		canvas.line(at + Vector2(0, 1), at + Vector2(6, -0.5), Palette.WRAP[2], true)
+	canvas.line(top + Vector2(2, 3), top + Vector2(5, 8), Palette.CRIMSON[2], true)
+
+
+## Giysinin rengi: zırhsızken eski kızıl, keçe abada toprak, gölge zırhında gece moru, kuyağın altında is karası.
 func _coat() -> Array[Color]:
 	match armor:
 		"abasi":
-			return Palette.MOSS
+			return Palette.DUST
 		"golge":
 			return Palette.SHADE
+		"kuyak":
+			return Palette.COAL
 		"elbise":
-			return Palette.BELLY
-	return Palette.CRIMSON
+			return Palette.LEATHER
+	return Palette.WINE
 
 
 ## Kam elbisesi: göğüste bakır çıngıraklar, bel üstünde dokuz kukla.
@@ -179,9 +234,9 @@ func _plate_rows(canvas: Canvas, from_y: float, to_y: float, left: float, right:
 
 
 func _head(canvas: Canvas, p: Dictionary) -> void:
-	var tilt: float = p.lean * 0.35 + p.head
-	var neck := shoulder(p) + Vector2(0.5, -1.0).rotated(deg_to_rad(p.lean))
-	canvas.stamp(HEAD, _head_colors, neck, HEAD_ANCHOR, tilt)
+	var rows: Array = HEADS[armor]
+	var neck := shoulder(p) + Vector2(1.5, -0.5).rotated(deg_to_rad(p.lean))
+	canvas.stamp(rows, _head_colors, neck, Vector2(5.5, rows.size() - 1.0), p.lean * 0.35 + p.head)
 
 
 func _near_arm(canvas: Canvas, p: Dictionary) -> void:
@@ -209,24 +264,30 @@ func _far_arm(canvas: Canvas, p: Dictionary) -> void:
 
 
 func _sleeve(canvas: Canvas, start: Vector2, elbow: Vector2, hand: Vector2) -> void:
-	canvas.capsule(start, elbow, 3.0, 2.5, _coat())
-	var wrist := elbow.lerp(hand, 0.72)
-	canvas.capsule(elbow, wrist, 2.5, 2.2, _coat())
+	var is_bare := armor == ""
+	canvas.capsule(start, elbow, 3.2, 2.5, Palette.ASHEN if is_bare else _coat())
+	canvas.capsule(elbow, hand, 2.5, 2.1, Palette.WRAP if is_bare else Palette.DUST)
 	if armor in ["kuyak", "golge"]:
 		# Omuzluk ve demir kolluk
-		canvas.capsule(start, start.lerp(elbow, 0.5), 3.4, 3.0, Palette.IRON)
-		canvas.capsule(elbow.lerp(wrist, 0.3), wrist, 2.7, 2.5, Palette.IRON)
-	canvas.capsule(wrist, wrist.move_toward(hand, 0.8), 2.1, 2.1, Palette.GOLD)
-	canvas.capsule(hand, hand, 1.9, 1.9, Palette.SKIN)
+		canvas.capsule(start + Vector2(0, -1), start.lerp(elbow, 0.6), 4.2 if armor == "kuyak" else 3.6, 3.1, Palette.IRON)
+		canvas.line(start + Vector2(-3, 2), start + Vector2(3, 2), Palette.IRON[0], true)
+		canvas.capsule(elbow.lerp(hand, 0.2), elbow.lerp(hand, 0.8), 2.8, 2.5, Palette.IRON)
+	for t: float in [0.3, 0.55, 0.8]:
+		var at := elbow.lerp(hand, t)
+		canvas.line(at + Vector2(-1.5, -1.5), at + Vector2(1.5, 1.5), Palette.WRAP[1], true)
+	canvas.capsule(hand, hand, 2.0, 2.0, Palette.ASHEN)
 
 
+## Pençe izli demir kalkan
 func _shield(canvas: Canvas, at: Vector2, width: float) -> void:
-	canvas.ellipse(at, Vector2(width, 8.5), Palette.LEATHER)
-	canvas.ellipse(at + Vector2(0.4, 0), Vector2(width - 1.2, 6.8), Palette.CRIMSON)
-	canvas.ellipse(at + Vector2(0.6, 0), Vector2(maxf(width * 0.45, 1.3), 2.6), Palette.GOLD)
+	canvas.ellipse(at, Vector2(width, 8.8), Palette.IRON)
+	canvas.ellipse(at + Vector2(0.4, 0), Vector2(width - 1.1, 7.2), Palette.DUST)
+	canvas.ellipse(at + Vector2(0.6, 0), Vector2(maxf(width * 0.4, 1.2), 2.4), Palette.IRON)
+	for k in 3:
+		canvas.line(at + Vector2(-1.5 + k * 1.4, -5.5), at + Vector2(-0.5 + k * 1.4, -1.5), Palette.OUTLINE, true)
 
 
-## Kılıç hafif geriye eğridir; ağzı açık, sırtı koyu.
+## Kılıç hafif geriye eğridir; ağzı açık ve çentikli, sırtı koyu.
 func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	var direction := blade_direction(angle)
 	var side := direction.rotated(PI * 0.5)
@@ -236,7 +297,9 @@ func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
 		canvas.dot(at, Palette.STEEL[1])
 		if t < 0.93:
 			canvas.dot(at + side * 0.9, Palette.STEEL[2 if t < 0.55 else 3])
-	canvas.line(hand - direction * 3.5, hand + direction * 1.0, Palette.LEATHER[2])
+	for i: float in [9.0, 14.0, 15.0, 19.0]:
+		canvas.dot(hand + direction * i + side * 0.6, Palette.STEEL[0], true)
+	canvas.line(hand - direction * 3.5, hand + direction * 1.0, Palette.WRAP[1])
 	canvas.line(hand + direction * 2.0 - side * 2.4, hand + direction * 2.0 + side * 2.4, Palette.GOLD[2])
 	canvas.dot(hand - direction * 4.0, Palette.GOLD[3])
 

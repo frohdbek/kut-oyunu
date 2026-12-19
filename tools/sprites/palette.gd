@@ -13,6 +13,14 @@ const LEATHER: Array[Color] = [Color("1b1015"), Color("3a2422"), Color("5e3d2e")
 const STEEL: Array[Color] = [Color("2a2e40"), Color("666f88"), Color("a9b3c4"), Color("eef3f5")]
 const HAIR: Array[Color] = [Color("0d0b12"), Color("1a161d"), Color("2c252b"), Color("463a3c")]
 
+## Alp: kanı çekilmiş ak ten, yıpranmış kumaş, post ve sargı.
+const ASHEN: Array[Color] = [Color("4a4656"), Color("878294"), Color("bdb7c3"), Color("e6e1e4")]
+const WINE: Array[Color] = [Color("16080d"), Color("32101a"), Color("561a22"), Color("7d2c2b")]
+const COAL: Array[Color] = [Color("0c0b12"), Color("1c1a24"), Color("302d39"), Color("4d4853")]
+const DUST: Array[Color] = [Color("17120f"), Color("352a24"), Color("564438"), Color("7d6653")]
+const PELT: Array[Color] = [Color("12121b"), Color("2b2c38"), Color("4b4c5a"), Color("7d7c86")]
+const WRAP: Array[Color] = [Color("2c2622"), Color("5c5047"), Color("8d7e6c"), Color("b5a68d")]
+
 ## Kutu çalınmışların renkleri: soluk mor gölge, paslı demir, kül rengi ten ve kor.
 const SHADE: Array[Color] = [Color("120f1f"), Color("2a2342"), Color("463b66"), Color("6d6096")]
 const IRON: Array[Color] = [Color("171724"), Color("353649"), Color("595b72"), Color("8f93a8")]

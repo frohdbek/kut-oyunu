@@ -130,7 +130,7 @@ func _peri_yuzugu(canvas: Canvas) -> void:
 
 ## Önden kaftan: kızıl gövde, iki yana açılan etek, altın kemer, kürk yaka.
 func _kaftan(canvas: Canvas) -> void:
-	_coat(canvas, Palette.CRIMSON)
+	_coat(canvas, Palette.WINE)
 	canvas.line(Vector2(0, -6), Vector2(0, 10), Palette.CRIMSON[0], true)
 	_belt(canvas)
 	canvas.capsule(Vector2(-5, -8), Vector2(5, -8), 2.6, 2.6, Palette.FUR)
@@ -208,7 +208,7 @@ func _mizrak(canvas: Canvas) -> void:
 
 ## Keçe aba: yosun rengi kalın keçe, kenarları kemik rengi dikişli.
 func _abasi(canvas: Canvas) -> void:
-	_coat(canvas, Palette.MOSS)
+	_coat(canvas, Palette.DUST)
 	canvas.line(Vector2(0, -6), Vector2(0, 10), Palette.MOSS[0], true)
 	for y in range(-6, 10, 3):
 		canvas.dot(Vector2(-1, y), Palette.BONE[1], true)

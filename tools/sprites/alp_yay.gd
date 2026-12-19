@@ -9,7 +9,7 @@ var _pose := {}
 
 
 func draw(canvas: Canvas, p: Dictionary) -> void:
-	_pose = p
+	_pose = stance(p)
 	super(canvas, p)
 
 

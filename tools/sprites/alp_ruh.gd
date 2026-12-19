@@ -56,4 +56,4 @@ func _ghost(color: Color, depth: float) -> Color:
 	if light < 0.06:
 		return Color(Palette.SKY[1], 0.85 - depth * 0.4)
 	var ramp: Array[Color] = [Palette.SKY[1], Palette.SKY[2], Palette.SKY[2].lerp(Palette.SKY[3], 0.5), Palette.SKY[3], WHITE]
-	return Color(ramp[mini(int(light * 7.0), 4)], 0.92 - depth * 0.35)
+	return Color(ramp[mini(int(light * 3.6), 4)], 0.92 - depth * 0.35)

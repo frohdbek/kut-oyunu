@@ -249,14 +249,14 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
 
 **Börk**
 - **Kaynak:** 11. yüzyılda börkçü dükkânı geçer; "kelin geleceği yer börkçü dükkânıdır" atasözü bilinir (Ögel M2, s. 78–80).
-- **Oyunda:** Alp'in sivri börkü.
+- **Oyunda:** Zırhsız alp başı açıktır; börkün yerini zırhların başlıkları aldı. Kam elbisesinin tüylü başlığı kuş tüylü kam başlığından gelir (Ögel M1, s. 38).
 - **Uyum:** Uyumlu.
 
 **Kaftan**
 - **Kaynak:**
   - Kaftanın kolları, ilikleri ve kuşağı vardır (Ögel TKTG5, s. 6).
   - Dede Korkut'ta kırmızı ve ak kaftan, mutlu gün kaftanı geçer (Ögel TKTG6, s. 420).
-- **Oyunda:** Kürk yakalı kaftan. Heybede ilk zırh, hafif.
+- **Oyunda:** Yırtık kaftan. Heybede ilk zırh, hafif. Alp'in ak teni ve göz çevresindeki kızıl boya [YORUM]: kutu kopan bedenin kanı çekilir.
 - **Uyum:** Uyumlu.
 
 **Zırh (demir kuyak)**
