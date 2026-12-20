@@ -1,26 +1,33 @@
 class_name SpellData
 extends ItemData
-## Kam yeteneği: Tin harcar, iki yuvadan birine takılır (`GameManager.spell_slots`). C (RT) ile yapılır,
-## V (sol ok) yuvalar arasında geçer. Büyü hasar değil açıklık yaratır: sersemletir, iter, korur, kut çeker.
-## Yapılışı `Cast` durumudur: alp davulu kaldırır, cast_moment anında etki çıkar; vurulursa büyü boşa gider, Tin gitmez.
-
-const WOLF_SCENE := "res://scenes/objects/bayterek/wolf_shadow.tscn"
+## Kam yeteneği: Tin harcar, üç yuvadan birine takılır (`GameManager.spell_slots`). C (RT) ile yapılır,
+## V (sol ok) sıradakine geçer, basılı tutulunca büyü çemberi açılır. Büyü hasar değil açıklık yaratır.
+## Yapılışı `Cast` durumudur: cast_moment anında etki çıkar; önce vurulursa boşa gider, Tin gitmez.
+## Davul tuş basılı tutuldukça yeniden vurur (`beats`), Kut Çekme basılı tutuldukça sürer (`is_channeled`).
+## Her büyünün dünyadaki etkisi `scenes/objects/spells/` içindeki bir SpellEffect'tir.
 
 enum Effect { DRUM, FIRE, GUARD, KUT_DRAW, WIND, WOLF }
 
 @export var effect := Effect.DRUM
-@export var tin_cost := 35.0
-@export var radius := 96.0 ## Etkinin alp'in çevresindeki yarıçapı, px
-@export var attack: AttackData ## Çevredeki düşmanlara giden vuruş (duruş kırma, itme)
+@export var tin_cost := 12.0 ## Davulda her vuruşun bedeli
+@export var radius := 96.0 ## Davulun dalgası, ateş çemberi, hortumun yolu, kurdun ve ipliğin erişimi, px
+@export var attack: AttackData ## Büyünün asıl vuruşu
+@export var follow_attacks: Array[AttackData] = [] ## Davulun sonraki vuruşları, çemberin koru, duvara çarpma, kurdun ilk ısırıkları
+@export var beats := 1 ## Davulun en çok vuruşu, Aba Töz'ün taşıdığı darbe, kurdun atılışı
+@export var beat_gap := 0.45 ## Davulun iki vuruşu arası, sn
+@export var is_channeled := false ## Tuş basılı kaldıkça sürer
+@export var duration := 0.0 ## Çember, koruma, kurt ya da ipliğin ömrü, sn
+@export var tick_time := 0.6 ## Ateş çemberi aynı düşmanı bu aralıkla yakar, sn
+@export var speed := 0.0 ## Hortumun hızı, px/sn
 @export var cast_moment := 0.4 ## Etkinin çıktığı an, sn
 @export var cast_duration := 0.9 ## Bütün yapılış, sn
-@export var sound := &"kam_davul"
-@export var ring_color := Color(0.95, 0.78, 0.45)
-@export var front_only := false ## Yalnızca alp'in baktığı yöndekiler (Yel Soluğu); fırlatılanları da savurur
+@export var sounds: Array[StringName] = [&"kam_davul"] ## Davulda her vuruşun kendi sesi
+@export var ring_color := Color(0.95, 0.78, 0.45) ## Yuvanın ve çemberin rengi
 @export var spirit_bonus := 1.0 ## Ruhani yaratıklara hasar çarpanı (Alazlama)
-@export var guard_time := 0.0 ## Aba Töz: koruma süresi, sn
 @export_range(0.0, 1.0) var guard_ratio := 0.0 ## Aba Töz: gelen hasardan düşülen oran; koruma sürerken sendelenmez
-@export var heal_per_kut := 0.0 ## Kut Çekme: kutu koparılmış her düşmandan gelen can
+@export var heal_rate := 0.0 ## Kut Çekme: kutu kopmuş her düşmandan saniyede gelen can
+@export_range(0.0, 1.0) var weak_ratio := 0.4 ## Kut Çekme: kutu kopmamış yorgun düşmandan gelen pay
+@export_range(0.0, 1.0) var weak_health := 0.4 ## Canı bu oranın altındaki düşman yorgun sayılır
 
 
 func save_flag() -> String:
@@ -34,82 +41,62 @@ func grant(player: Player) -> void:
 
 
 ## Büyünün etkisi. Tin'i Cast durumu öder; etki bulamayan büyü (çekilecek kut yoksa) false döner, Tin gitmez.
-func cast(player: Player) -> bool:
-	if effect == Effect.KUT_DRAW and _ripped_near(player).is_empty():
+func cast(player: Player, beat := 0) -> bool:
+	if effect == Effect.KUT_DRAW and kut_sources(player).is_empty():
 		return false
-	AudioManager.play_at(sound, player.global_position)
-	var ring := SpellRing.new()
-	ring.radius = radius
-	ring.color = ring_color
-	player.get_parent().add_child(ring)
-	ring.global_position = player.global_position + Vector2(0, -20)
+	AudioManager.play_at(sounds[mini(beat, sounds.size() - 1)], player.global_position)
 	match effect:
-		Effect.DRUM, Effect.FIRE, Effect.WIND:
-			_strike_around(player)
-			if effect == Effect.FIRE:
-				for hearth: ColdHearth in player.get_tree().get_nodes_in_group(&"cold_hearths"):
-					if _reaches(player, hearth.global_position + Vector2(0, -12)):
-						hearth.ignite()
-			if effect == Effect.WIND: # Yelin düğümleri ve Hollotuk
-				for thing: Node2D in player.get_tree().get_nodes_in_group(&"wind_things"):
-					if _reaches(player, thing.blow_point()):
-						thing.be_blown()
-		Effect.WOLF:
-			var wolf: Node2D = (load(WOLF_SCENE) as PackedScene).instantiate()
-			wolf.setup(player, attack, radius)
-			wolf.position = player.position
-			player.get_parent().add_child(wolf)
+		Effect.DRUM:
+			var wave := DrumWave.new()
+			wave.beat = beat
+			_place(wave, player)
+			_strike_around(player, follow_attacks[beat - 1] if beat > 0 else attack, beat)
+			GameFeel.shake(2.0 + beat * 1.5)
+		Effect.FIRE:
+			_place(FireRing.new(), player)
+			_strike_around(player, attack)
+			for hearth: ColdHearth in player.get_tree().get_nodes_in_group(&"cold_hearths"):
+				if _reaches(player, hearth.global_position + Vector2(0, -12)):
+					hearth.ignite()
 		Effect.GUARD:
-			player.boons.guard(guard_ratio, guard_time)
+			var had_bear := player.boons.is_guarded()
+			player.boons.guard(guard_ratio, duration, beats)
+			if not had_bear:
+				_place(BearGuard.new(), player)
 		Effect.KUT_DRAW:
-			for enemy in _ripped_near(player):
-				enemy.is_ripped = false
-				enemy.visual.tint = Color.WHITE
-				player.health.heal(heal_per_kut)
-				GameFeel.spawn_particles(enemy.get_parent(), enemy.hurtbox.global_position, -enemy.facing, Color(0.75, 0.9, 1.0), 8)
+			_place(KutThreads.new(), player)
+		Effect.WIND:
+			_place(Whirlwind.new(), player, Vector2(player.facing * 14, 0))
+		Effect.WOLF:
+			_place(WolfShadow.new(), player, Vector2(-player.facing * 22, 0))
 	return true
 
 
-## Çevredeki, kutu koparılmış düşmanlar.
-func _ripped_near(player: Player) -> Array[Enemy]:
-	var found: Array[Enemy] = []
-	for node in _foes(player):
-		var enemy := node as Enemy
-		if enemy != null and not enemy.is_dead() and enemy.is_ripped and _reaches(player, enemy.global_position + Vector2(0, -20)):
-			found.append(enemy)
-	return found
+## Kut Çekme'nin kaynakları: kutu kopmuş düşmanlar, ayrıca yorgun düşmüş sıradan düşmanlar.
+func kut_sources(player: Player) -> Array[Enemy]:
+	return SpellEffect.foes_of(player.get_tree()).filter(func(enemy: Enemy) -> bool:
+		if not _reaches(player, enemy.global_position + Vector2(0, -20)):
+			return false
+		var is_weak := enemy is not Boss and enemy.stats.can_be_ripped and enemy.health.current <= enemy.health.max_health * weak_health
+		return enemy.is_ripped or is_weak)
 
 
-## Düşmanlar ve bossun çağırdıkları (gölge klonları).
-func _foes(player: Player) -> Array[Node]:
-	return player.get_tree().get_nodes_in_group(&"enemies") + player.get_tree().get_nodes_in_group(&"boss_minions")
+func _place(made: SpellEffect, player: Player, offset := Vector2.ZERO) -> SpellEffect:
+	made.setup(player, self)
+	made.position = player.position + offset
+	player.get_parent().add_child(made)
+	return made
 
 
 func _reaches(player: Player, at: Vector2) -> bool:
-	var away := at - (player.global_position + Vector2(0, -20))
-	if away.length() > radius:
-		return false
-	return not front_only or away.x * player.facing > 0.0
+	return at.distance_to(player.global_position + Vector2(0, -20)) <= radius
 
 
-func _strike_around(player: Player) -> void:
-	if attack == null:
-		return
-	for node in _foes(player):
-		var enemy := node as Enemy
-		if enemy == null or enemy.is_dead() or enemy.hurtbox == null:
-			continue
+func _strike_around(player: Player, blow: AttackData, beat := 0) -> void:
+	for enemy in SpellEffect.foes_of(player.get_tree()):
 		if not _reaches(player, enemy.hurtbox.global_position):
 			continue
-		var away := enemy.hurtbox.global_position - player.global_position
-		var hit := HitInfo.new()
-		hit.attack = attack
-		hit.damage = attack.damage * player.hitbox.power * (spirit_bonus if enemy.stats.is_spirit else 1.0)
-		hit.direction = 1 if away.x >= 0.0 else -1
-		var result := enemy.hurtbox.receive(hit)
-		if result != Hurtbox.Result.IGNORED:
-			GameFeel.spawn_dust(enemy.get_parent(), enemy.global_position, 0.6)
-	if front_only:
-		for projectile in player.get_tree().get_nodes_in_group(&"projectiles"):
-			if projectile is Node2D and _reaches(player, projectile.global_position):
-				projectile.queue_free()
+		var side := 1 if enemy.hurtbox.global_position.x >= player.global_position.x else -1
+		SpellEffect.strike_with(player, enemy, blow, side, spirit_bonus if enemy.stats.is_spirit else 1.0)
+		if effect == Effect.DRUM and beat < 2:
+			enemy.rattle(beat == 1)

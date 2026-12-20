@@ -2,17 +2,22 @@
 
 [ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/aba_toz.png" id="icon"]
+[ext_resource type="Resource" path="res://data/attacks/kam_pence.tres" id="2"]
 
 [resource]
 script = ExtResource("1")
+sounds = Array[StringName]([&"kam_ayi"])
+cast_duration = 0.85
+cast_moment = 0.4
+beats = 3
+duration = 12.0
+attack = ExtResource("2")
 effect = 2
 tin_cost = 40.0
 radius = 40.0
-guard_time = 5.0
-guard_ratio = 0.4
-sound = &"kam_davul"
+guard_ratio = 0.5
 ring_color = Color(0.7, 0.55, 0.35, 1)
 id = "aba_toz"
 display_name = "Aba Töz"
-description = "Ayı tözü. Keçeden ya da deriden yapılıp çadırda saklanır, sahibini korur; ona da yağ ve kımız sürülür.\n\nBeş saniye gelen hasar azalır, alp sendelenmez."
+description = "Ayı tözü. Keçeden ya da deriden yapılıp çadırda saklanır, sahibini korur; ona da yağ ve kımız sürülür.\n\nAyı ardında dikilir, üç darbeyi seninle taşır: canın az gider, sendelemezsin. Her darbede pençesi vurana iner. On iki saniye bekler."
 icon = ExtResource("icon")

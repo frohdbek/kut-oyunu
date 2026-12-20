@@ -3,14 +3,22 @@
 [ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/attacks/kam_davul.tres" id="2"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/davul.png" id="icon"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="ad"]
+[ext_resource type="Resource" path="res://data/attacks/kam_davul_2.tres" id="a2"]
+[ext_resource type="Resource" path="res://data/attacks/kam_davul_3.tres" id="a3"]
 
 [resource]
 script = ExtResource("1")
+sounds = Array[StringName]([&"kam_davul", &"kam_davul_orta", &"kam_davul_kalin"])
+follow_attacks = Array[ExtResource("ad")]([ExtResource("a2"), ExtResource("a3")])
+cast_duration = 0.62
+cast_moment = 0.3
+beats = 3
 effect = 0
-tin_cost = 35.0
+tin_cost = 12.0
 radius = 96.0
 attack = ExtResource("2")
 id = "davul"
 display_name = "Davul"
-description = "Kam davulu kamın atıdır; onunla göğe çıkar, onunla kötü ruhu kovar. Kasnağı ardıçla tütsülenir, derisine ata ruhları bağlanır.\n\nYakındakilerin duruşunu kırar, kalkanı düşürür, uyuyanı uyandırır."
+description = "Kam davulu kamın atıdır; onunla göğe çıkar, onunla kötü ruhu kovar. Kasnağı ardıçla tütsülenir, derisine ata ruhları bağlanır.\n\nC basılı tutulursa üç kez vurur, her vuruş 12 Tin: ilki sarsar, ikincisi kalkanı düşürür, üçüncüsü yere serer."
 icon = ExtResource("icon")

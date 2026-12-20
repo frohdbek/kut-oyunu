@@ -3,17 +3,22 @@
 [ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/yel_solugu.png" id="icon"]
 [ext_resource type="Resource" path="res://data/attacks/kam_yel.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="ad"]
+[ext_resource type="Resource" path="res://data/attacks/kam_yel_duvar.tres" id="a2"]
 
 [resource]
 script = ExtResource("1")
+sounds = Array[StringName]([&"kam_yel"])
+follow_attacks = Array[ExtResource("ad")]([ExtResource("a2")])
+cast_duration = 0.9
+cast_moment = 0.45
+speed = 250.0
 effect = 4
 tin_cost = 30.0
-radius = 110.0
+radius = 200.0
 attack = ExtResource("2")
-front_only = true
-sound = &"kam_yel"
 ring_color = Color(0.8, 0.9, 1, 1)
 id = "yel_solugu"
 display_name = "Yel Soluğu"
-description = "Tın soluk demektir, rüzgâr demektir. Yedi başlı devin son soluğu alp'te kaldı.\n\nÖndeki düşmanları ve okları savurur."
+description = "Tın soluk demektir, rüzgâr demektir. Yedi başlı devin son soluğu alp'te kaldı.\n\nYerde yürüyen dar bir hortum. Önüne çıkanı taşır, duvara çarpanı ezer, okları geri çevirir."
 icon = ExtResource("icon")

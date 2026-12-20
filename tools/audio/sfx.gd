@@ -37,7 +37,8 @@ const PEAKS := {
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
-	birds_flush = -14.0, offering = -12.0, kam_davul = -5.0, kam_alaz = -8.0, kam_yel = -8.0,
+	birds_flush = -14.0, offering = -12.0, kam_davul = -6.0, kam_davul_orta = -5.0, kam_davul_kalin = -3.0,
+	kam_alaz = -9.0, kam_yel = -7.0, kam_ayi = -6.0, kam_ayi_pence = -5.0, kam_kut = -10.0, kam_uluma = -7.0,
 }
 
 
@@ -1243,34 +1244,85 @@ func offering() -> Synth:
 	return s
 
 
-## Kam davulu: iki derin vuruş, kasnağın çıngırakları, ardından yayılan uğultu.
-func kam_davul() -> Synth:
-	var s := Synth.new(1.8)
-	s.drum(0.0, 0.9, 62.0, 0.45)
-	s.drum(0.14, 0.9, 58.0, 0.5)
-	for i in 8:
-		s.noise(0.02 + i * 0.03, 0.08, 5200.0, 3800.0, 2.0, 0.25, 0.002, 0.05)
-	s.voice(0.1, 1.2, [65.4], [[[320.0], 4.0, 0.6], [[700.0, 900.0], 14.0, 0.5]], 0.3, 0.2, 0.8, 0.003, 0.03)
-	s.reverb(0.5, 1.6)
+## Kam davulu: tek derin vuruş, kasnağın çıngırakları. Basılı tutulunca her vuruş kalınlaşır.
+func kam_davul() -> Synth: return _kam_drum(1.0, 0.0)
+func kam_davul_orta() -> Synth: return _kam_drum(0.84, 0.35)
+func kam_davul_kalin() -> Synth: return _kam_drum(0.66, 1.0)
+
+
+func _kam_drum(pitch: float, weight: float) -> Synth:
+	var s := Synth.new(1.3 + weight * 0.8)
+	s.drum(0.0, 1.0, 66.0 * pitch, 0.4 + weight * 0.25)
+	s.noise(0.0, 0.05, 900.0 * pitch, 300.0, 1.2, 0.5, 0.001, 0.03)
+	for i in 6:
+		s.noise(0.02 + i * 0.03, 0.08, 5200.0, 3800.0, 2.0, 0.22, 0.002, 0.05)
+	if weight > 0.0: # Dem: vuruşlar ilerledikçe gırtlak sesi girer
+		s.voice(0.06, 0.9 + weight * 0.6, [65.4 * pitch], [[[320.0], 4.0, 0.6], [[700.0, 980.0], 14.0, 0.6]], 0.35 * weight, 0.12, 0.6, 0.003, 0.03)
+	s.reverb(0.35 + weight * 0.25, 1.3 + weight * 0.5)
 	return s
 
 
-## Alazlama: tutuşan paçavranın hışırtısı, yükselen alev.
+## Alazlama: sürtünen tokmak, tutuşan yağlı paçavra, sonra çember sönene kadar çıtırdayan ateş.
 func kam_alaz() -> Synth:
-	var s := Synth.new(1.4)
-	s.noise(0.0, 0.25, 600.0, 2600.0, 1.2, 0.8, 0.01, 0.2)
-	s.noise(0.08, 1.0, 1800.0, 700.0, 0.7, 0.6, 0.05, 0.6)
-	for i in 10:
-		s.noise(0.1 + i * 0.07, 0.03, 4000.0, 3000.0, 2.0, 0.3, 0.001, 0.02)
-	s.drum(0.0, 0.5, 70.0, 0.3)
-	s.reverb(0.3, 0.9)
+	var s := Synth.new(4.4, false, 41)
+	s.noise(0.0, 0.16, 3200.0, 1800.0, 2.5, 0.5, 0.01, 0.1)
+	s.noise(0.1, 0.5, 420.0, 2600.0, 0.9, 1.0, 0.04, 0.3)
+	s.drum(0.12, 0.6, 58.0, 0.3)
+	s.noise(0.3, 3.6, 520.0, 380.0, 0.6, 0.34, 0.3, 2.6)
+	s.noise(0.3, 3.4, 1700.0, 1300.0, 0.8, 0.16, 0.3, 2.4)
+	for i in 46:
+		var at := 0.35 + s.rng.randf() * 3.5
+		s.noise(at, 0.02, 2600.0 + s.rng.randf() * 3000.0, 1800.0, 2.5, (0.2 + s.rng.randf() * 0.45) * (1.0 - at * 0.17), 0.001, 0.012)
+	s.reverb(0.2, 0.7)
 	return s
 
 
-## Yel Soluğu: gırtlaktan çıkan uzun soluk, ardından savuran rüzgâr.
+## Aba Töz: ayının göğsünden gelen kalın homurtu, altında tek davul.
+func kam_ayi() -> Synth:
+	var s := Synth.new(1.9)
+	s.drum(0.0, 0.8, 52.0, 0.4)
+	s.voice(0.1, 1.3, [44.0, 58.0, 50.0, 38.0], [[[300.0, 480.0, 340.0], 2.2, 1.0], [[900.0, 1200.0, 800.0], 3.0, 0.45]], 1.0, 0.12, 0.4, 0.4, 0.95)
+	s.noise(0.15, 1.1, 260.0, 160.0, 1.0, 0.35, 0.15, 0.5)
+	s.reverb(0.35, 1.2)
+	return s
+
+
+## Ayının pençesi: kısa böğürtü, savrulan kol, yırtılan et.
+func kam_ayi_pence() -> Synth:
+	var s := Synth.new(0.9)
+	s.voice(0.0, 0.5, [70.0, 92.0, 56.0], [[[420.0, 700.0, 380.0], 2.4, 1.0], [[1300.0], 3.0, 0.5]], 1.0, 0.02, 0.2, 0.4, 0.9)
+	s.noise(0.02, 0.2, 500.0, 1900.0, 1.4, 0.6, 0.03, 0.1)
+	s.noise(0.14, 0.14, 2400.0, 700.0, 1.0, 0.8, 0.002, 0.07)
+	s.reverb(0.2, 0.7)
+	return s
+
+
+## Kut Çekme: ters çalınan ıslık; ses sondan başa kabarır ve eline varınca kesilir.
+func kam_kut() -> Synth:
+	var s := Synth.new(1.9)
+	for part in 3:
+		s.tone(part * 0.16, 1.2, 620.0 + part * 210.0, 1240.0 + part * 330.0, 0.34 - part * 0.07, 1.1, 0.05)
+	s.noise(0.1, 1.15, 900.0, 3400.0, 3.0, 0.4, 1.0, 0.05)
+	s.voice(0.2, 1.1, [98.0, 147.0], [[[420.0], 4.0, 0.5], [[900.0, 1500.0], 18.0, 0.9]], 0.4, 0.9, 0.1, 0.004, 0.05)
+	s.reverb(0.5, 1.3)
+	return s
+
+
+## Yel Soluğu: derin soluk alış, ardından yükselip uzaklaşan yel uğultusu.
 func kam_yel() -> Synth:
-	var s := Synth.new(1.6)
-	s.voice(0.0, 0.5, [98.0, 82.0], [[[400.0, 300.0], 4.0, 0.6], [[900.0, 1300.0], 10.0, 0.4]], 0.4, 0.05, 0.2, 0.01, 0.5)
-	s.noise(0.15, 1.1, 300.0, 2400.0, 0.6, 0.9, 0.08, 0.7)
-	s.reverb(0.4, 1.2)
+	var s := Synth.new(2.3)
+	s.noise(0.0, 0.4, 1800.0, 700.0, 1.6, 0.35, 0.3, 0.08)
+	s.voice(0.4, 0.5, [98.0, 82.0], [[[400.0, 300.0], 4.0, 0.6], [[900.0, 1300.0], 10.0, 0.4]], 0.4, 0.05, 0.2, 0.01, 0.5)
+	s.noise(0.4, 1.3, 260.0, 1900.0, 2.4, 1.0, 0.25, 0.6)
+	s.noise(0.5, 1.3, 520.0, 2900.0, 5.0, 0.6, 0.3, 0.6)
+	s.reverb(0.4, 1.3)
+	return s
+
+
+## Böri Çağrısı: alp'in uluması, ardından ona cevap veren kurt.
+func kam_uluma() -> Synth:
+	var s := Synth.new(3.0)
+	s.voice(0.0, 1.3, [130.0, 247.0, 262.0, 255.0, 196.0], [[[420.0, 700.0, 740.0, 500.0], 4.0, 1.0], [[1500.0], 5.0, 0.3]], 0.9, 0.25, 0.5, 0.01, 0.12)
+	s.voice(0.7, 1.7, [247.0, 440.0, 466.0, 455.0, 349.0], [[[520.0, 820.0, 860.0, 600.0], 4.0, 1.0]], 0.6, 0.35, 0.8, 0.004, 0.06)
+	s.reverb(0.8, 2.0)
 	return s

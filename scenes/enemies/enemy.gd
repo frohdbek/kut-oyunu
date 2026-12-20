@@ -279,6 +279,15 @@ func _break_guard(hit: HitInfo) -> void:
 	state_machine.transition_to(&"Stunned")
 
 
+## Davul kalkanın ardındakini de sarsar: ilk vuruşta saldırısı kesilir (`drops` yok), sonrakinde kalkanı düşer.
+func rattle(drops: bool) -> void:
+	if not stats.guards_front or is_dead() or state_machine.current.name in [&"Stunned", &"Fallen"]:
+		return
+	stagger_scale = 1.0
+	stun_time = stats.guard_break_stun
+	state_machine.transition_to(&"Stunned" if drops else &"Hurt")
+
+
 ## Duruşu kırılan düşmanın darbenin gücüne göre tepkisi.
 func _react(hit: HitInfo) -> void:
 	_throw(hit)

@@ -233,7 +233,7 @@ func _rewards() -> void:
 	_player.facing = -1
 	await _frames(5)
 	load("res://data/spells/yel_solugu.tres").cast(_player)
-	await _frames(5)
+	await _frames(60)
 	_check("Yel Soluğu yelin düğümünü çözüyor", knot.is_still)
 	await _frames(60)
 	_check("kara polada yürünüyor", await _hop([16, 112]))
@@ -247,7 +247,7 @@ func _rewards() -> void:
 	var before: float = foe.health.current
 	load("res://data/spells/bori_cagrisi.tres").cast(_player)
 	var fell := false
-	for i in 60:
+	for i in 360:
 		await physics_frame
 		fell = fell or foe.state_machine.current.name == &"Fallen"
 	_check("Asena'nın gölgesi düşmanı seriyor", fell and foe.health.current < before)

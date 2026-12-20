@@ -80,6 +80,9 @@ func _test_names() -> void:
 			for property: Dictionary in data.get_property_list():
 				if (property.name.ends_with("_sound") or property.name == "sound") and not String(data.get(property.name)).is_empty():
 					used[String(data.get(property.name))] = true
+			if data.get("sounds") is Array:
+				for id in data.sounds:
+					used[String(id)] = true
 	var literal := RegEx.create_from_string("&\"([a-z_]+)\"")
 	for path in _scripts("res://scenes/") + _scripts("res://scripts/"):
 		for line in FileAccess.get_file_as_string(path).split("\n"):

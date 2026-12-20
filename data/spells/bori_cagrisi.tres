@@ -3,16 +3,23 @@
 [ext_resource type="Script" path="res://scripts/items/spell_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/bori_cagrisi.png" id="icon"]
 [ext_resource type="Resource" path="res://data/attacks/kam_bori.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="ad"]
+[ext_resource type="Resource" path="res://data/attacks/kam_bori_ilk.tres" id="a2"]
 
 [resource]
 script = ExtResource("1")
+sounds = Array[StringName]([&"kam_uluma"])
+follow_attacks = Array[ExtResource("ad")]([ExtResource("a2")])
+cast_duration = 1.1
+cast_moment = 0.55
+beats = 3
+duration = 6.0
 effect = 5
 tin_cost = 50.0
-radius = 260.0
+radius = 230.0
 attack = ExtResource("2")
-sound = &"kam_davul"
 ring_color = Color(0.5, 0.8, 1, 1)
 id = "bori_cagrisi"
 display_name = "Böri Çağrısı"
-description = "Her kamın bir ana-hayvanı vardır; o ölürse kam da ölür. Seninki çoktan yanında yürüyor.\n\nAsena'nın gölgesi ileri atılır, önüne çıkan ilk düşmanı yere serer."
+description = "Her kamın bir ana-hayvanı vardır; o ölürse kam da ölür. Seninki çoktan yanında yürüyor.\n\nAsena'nın gölgesi altı saniye yanında kalır, en yakın düşmana üç kez atılır; sonuncusu yere serer."
 icon = ExtResource("icon")

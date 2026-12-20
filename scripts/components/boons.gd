@@ -3,12 +3,15 @@ extends Node
 ## Sarf eşyalarının süreli etkileri: yavaş dolan can, hızlı dolan stamina, artan hasar.
 ## Aynı etki yeniden verilince süresi baştan başlar. Dinlenince, dirilince ve ölünce biter.
 
+signal guard_struck(direction: int) ## Aba Töz bir darbe taşıdı; yön darbenin gittiği yön
+
 var heal_rate := 0.0
 var heal_left := 0.0
 var stamina_left := 0.0
 var power_left := 0.0
 var guard_left := 0.0 ## Aba Töz
 var guard_ratio := 0.0
+var guard_charges := 0 ## Ayının taşıyacağı darbe
 
 var _stamina: StaminaComponent
 var _health: HealthComponent
@@ -33,14 +36,20 @@ func apply(item: ConsumableData) -> void:
 		power_left = item.boost_time
 
 
-## Aba Töz: süre boyunca gelen hasar azalır, alp sendelenmez.
-func guard(ratio: float, duration: float) -> void:
+## Aba Töz: süre ya da darbe hakkı bitene kadar gelen hasar azalır, alp sendelenmez.
+func guard(ratio: float, duration: float, charges: int) -> void:
 	guard_ratio = ratio
+	guard_charges = charges
 	guard_left = duration
 
 
 func is_guarded() -> bool:
-	return guard_left > 0.0
+	return guard_left > 0.0 and guard_charges > 0
+
+
+func spend_guard(direction: int) -> void:
+	guard_charges -= 1
+	guard_struck.emit(direction)
 
 
 func clear() -> void:

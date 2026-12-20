@@ -33,6 +33,7 @@ const HEADS := {
 		"hhhhsrErrEr.....", "hhhhsSrTTrTS....", ".hlhsSTTTTS.....", ".hhhhsSkkS......", "h.hlhhsSS.......", "..h.hhdd........",
 	],
 }
+const FIRE: Array[Color] = [Color("5e1512"), Color("d4581c"), Color("f59a2e"), Color("ffe08a")]
 const STOOP := 7.0 ## Bütün pozlara eklenen kamburluk, derece
 
 ## Giyilen zırh: "" parçalanmış kaftan, "kuyak" demir pullu zırh, "abasi" keçe aba, "golge" gölge zırhı.
@@ -244,7 +245,7 @@ func _near_arm(canvas: Canvas, p: Dictionary) -> void:
 	var hand := reach(start, start + p.hand, UPPER_ARM + FOREARM)
 	var elbow := joint(start, hand, UPPER_ARM, FOREARM, -1.0)
 	if p.get("stick", false):
-		_stick(canvas, hand, p.blade)
+		_stick(canvas, hand, p.blade, p.get("fire", false))
 	elif p.get("flask", false):
 		_flask(canvas, hand, p.blade)
 	elif not p.get("no_blade", false):
@@ -321,10 +322,14 @@ func _drum(canvas: Canvas, at: Vector2) -> void:
 
 
 ## Davul tokmağı: kısa, ucu keçe sarılı.
-func _stick(canvas: Canvas, hand: Vector2, angle: float) -> void:
+func _stick(canvas: Canvas, hand: Vector2, angle: float, burning := false) -> void:
 	var direction := blade_direction(angle)
 	canvas.line(hand - direction * 2.0, hand + direction * 7.0, Palette.BARK[2])
 	canvas.capsule(hand + direction * 7.0, hand + direction * 8.5, 1.5, 1.5, Palette.FUR)
+	if burning: # Alazlamanın yağlı paçavrası
+		for i in 5:
+			var at := hand + direction * 8.0 + Vector2(0, -i * 1.7)
+			canvas.ellipse(at, Vector2(2.6 - i * 0.45, 1.6), FIRE)
 
 
 func animations() -> Dictionary:
@@ -454,6 +459,12 @@ func animations() -> Dictionary:
 		Block_move = {fps = 8.0, loop = true, frames = _block_walk()},
 		Heal = {fps = 7.3, loop = false, frames = _heal()},
 		Cast = {fps = 10.0, loop = false, frames = _cast()},
+		Cast_davul = {fps = 12.0, loop = false, frames = _cast_drum()},
+		Cast_alazlama = {fps = 12.0, loop = false, frames = _cast_fire()},
+		Cast_aba_toz = {fps = 10.0, loop = false, frames = _cast_bear()},
+		Cast_kut_cekme = {fps = 10.0, loop = false, frames = _cast_draw()},
+		Cast_yel_solugu = {fps = 10.0, loop = false, frames = _cast_breath()},
+		Cast_bori_cagrisi = {fps = 10.0, loop = false, frames = _cast_howl()},
 		Spirit = {fps = 10.0, loop = false, frames = _kneel()},
 		Hurt = {fps = 12.0, loop = false, frames = [
 			pose({hip = Vector2(-2, -18.5), lean = -20.0, head = -14.0, near_foot = Vector2(-8, 0), far_foot = Vector2(6, 0), hand = Vector2(5, 8), far_hand = Vector2(9, 4), blade = 100.0, sway = -3.0}),
@@ -572,6 +583,61 @@ func _cast() -> Array:
 	var struck := pose(base.merged({lean = 6.0, hand = Vector2(6, -3), blade = 20.0, sway = 1.0}))
 	var low := pose(base.merged({far_hand = Vector2(6, 2), hand = Vector2(2, 6), blade = 60.0, head = 0.0}))
 	return [low, blend(low, lifted, 0.5), lifted, struck, struck, lifted, struck, blend(struck, low, 0.5), low]
+
+
+## Davul: tokmak geriye kalkar, dördüncü karede deriye iner. Tuş basılıysa ikinci kareden yeniden oynar.
+func _cast_drum() -> Array:
+	var base := {drum = true, stick = true, no_blade = true, no_shield = true, far_hand = Vector2(10, -6), head = -8.0}
+	var lifted := pose(base.merged({lean = -8.0, hand = Vector2(-9, -8), blade = -70.0, far_foot = Vector2(8, 0)}, true))
+	var struck := pose(base.merged({hip = Vector2(2, -17.5), lean = 10.0, hand = Vector2(8, -3), blade = 62.0, far_foot = Vector2(11, 0), near_foot = Vector2(-9, 0), sway = 2.0}, true))
+	var low := pose(base.merged({far_hand = Vector2(7, 1), hand = Vector2(0, 7), blade = 60.0, head = 0.0}, true))
+	return [low, lifted, lifted, struck, struck, blend(struck, lifted, 0.4), low]
+
+
+## Alazlama: tokmağı yere sürtüp tutuşturur, ateşi çevresinde dolandırır, başının üstüne kaldırır.
+func _cast_fire() -> Array:
+	var base := {stick = true, fire = true, no_blade = true, no_shield = true, hip = Vector2(0, -14.0), near_foot = Vector2(-10, 0), far_foot = Vector2(11, 0)}
+	var scrape := pose(base.merged({lean = 30.0, hand = Vector2(-7, 12), blade = 205.0, far_hand = Vector2(8, 6), fire = false}, true))
+	var drag := pose(base.merged({lean = 32.0, hand = Vector2(4, 13), blade = 150.0, far_hand = Vector2(-4, 7), sway = 2.0}, true))
+	var sweep := pose(base.merged({hip = Vector2(2, -15.5), lean = 18.0, hand = Vector2(13, 5), blade = 100.0, far_hand = Vector2(-8, 4), sway = 4.0}, true))
+	var around := pose(base.merged({hip = Vector2(0, -17.0), lean = -4.0, hand = Vector2(-11, 1), blade = 265.0, far_hand = Vector2(9, 3), sway = -4.0}, true))
+	var raised := pose(base.merged({hip = Vector2(0, -19.0), lean = -6.0, head = -14.0, hand = Vector2(2, -13), blade = 5.0, far_hand = Vector2(7, 6), near_foot = Vector2(-7, 0), far_foot = Vector2(7, 0), sway = 2.0}, true))
+	return [scrape, drag, sweep, around, sweep, raised, raised, raised, blend(raised, pose({stick = true, no_blade = true, no_shield = true}), 0.5), pose({stick = true, no_blade = true, no_shield = true})]
+
+
+## Aba Töz: davulu iki eliyle göğsüne basar, başını eğer, sonra omuzlarını gerip doğrulur.
+func _cast_bear() -> Array:
+	var base := {drum = true, no_blade = true, no_shield = true}
+	var offered := pose(base.merged({lean = 0.0, far_hand = Vector2(11, -1), hand = Vector2(9, 1), head = -6.0}, true))
+	var pressed := pose(base.merged({hip = Vector2(-1, -16.5), lean = 16.0, head = 16.0, far_hand = Vector2(4, 4), hand = Vector2(6, 5), near_foot = Vector2(-8, 0), far_foot = Vector2(8, 0)}, true))
+	var broad := pose(base.merged({hip = Vector2(0, -18.5), lean = -8.0, head = -12.0, far_hand = Vector2(9, 6), hand = Vector2(-9, 8), near_foot = Vector2(-10, 0), far_foot = Vector2(10, 0), sway = 2.0}, true))
+	return [offered, blend(offered, pressed, 0.6), pressed, pressed, broad, broad, broad, blend(broad, rest, 0.6)]
+
+
+## Kut Çekme: boş elini uzatır, yumruğunu kapayıp kendine çeker; son kare tuş bırakılana kadar kalır.
+func _cast_draw() -> Array:
+	var base := {no_blade = true, no_shield = true, near_foot = Vector2(-10, 0), far_foot = Vector2(9, 0)}
+	var gather := pose(base.merged({lean = 4.0, hand = Vector2(-6, 5), far_hand = Vector2(5, 7)}, true))
+	var reached := pose(base.merged({hip = Vector2(2, -17.5), lean = 18.0, hand = Vector2(6, 9), far_hand = Vector2(14, -3), head = -6.0, sway = 3.0}, true))
+	var held := pose(base.merged({hip = Vector2(-3, -16.0), lean = -10.0, hand = Vector2(-8, 8), far_hand = Vector2(12, -2), head = -4.0, sway = -2.0}, true))
+	return [gather, reached, reached, held, blend(held, reached, 0.12), held]
+
+
+## Yel Soluğu: göğsünü şişirip geri yaslanır, sonra öne eğilip üfler.
+func _cast_breath() -> Array:
+	var base := {no_blade = true, no_shield = true}
+	var fill := pose(base.merged({hip = Vector2(-1, -19.5), lean = -14.0, head = -20.0, hand = Vector2(-8, 6), far_hand = Vector2(-3, 8), sway = -3.0}, true))
+	var blow := pose(base.merged({hip = Vector2(2, -16.0), lean = 28.0, head = -22.0, hand = Vector2(8, -4), far_hand = Vector2(10, -2), near_foot = Vector2(-11, 0), far_foot = Vector2(11, 0), sway = 5.0}, true))
+	return [blend(rest, fill, 0.5), fill, fill, blend(fill, blow, 0.5), blow, blow, blow, blend(blow, pose(base), 0.5), pose(base)]
+
+
+## Böri Çağrısı: dizini kırıp başını göğe kaldırır, uzun uzun ulur.
+func _cast_howl() -> Array:
+	var base := {no_blade = true, no_shield = true, near_foot = Vector2(-9, 0), far_foot = Vector2(8, 0)}
+	var crouched := pose(base.merged({hip = Vector2(0, -15.0), lean = 24.0, head = 14.0, hand = Vector2(2, 12), far_hand = Vector2(6, 11)}, true))
+	var howl := pose(base.merged({hip = Vector2(0, -18.0), lean = -16.0, head = -46.0, hand = Vector2(-10, 8), far_hand = Vector2(-4, 10), sway = -3.0}, true))
+	var sway := pose(base.merged({hip = Vector2(0, -18.0), lean = -18.0, head = -50.0, hand = Vector2(-11, 7), far_hand = Vector2(-5, 9), sway = -4.0}, true))
+	return [crouched, crouched, blend(crouched, howl, 0.6), howl, sway, howl, sway, howl, sway, blend(howl, pose(base), 0.6), pose(base)]
 
 
 ## Ruh çıkınca beden kılıcına dayanıp diz çöker.

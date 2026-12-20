@@ -5,13 +5,17 @@
 
 [resource]
 script = ExtResource("1")
+sounds = Array[StringName]([&"kam_kut"])
+cast_duration = 0.65
+cast_moment = 0.3
+heal_rate = 18.0
+duration = 2.6
+is_channeled = true
 effect = 3
 tin_cost = 25.0
-radius = 80.0
-heal_per_kut = 40.0
-sound = &"kut_recover"
+radius = 110.0
 ring_color = Color(0.75, 0.9, 1, 1)
 id = "kut_cekme"
 display_name = "Kut Çekme"
-description = "Kurbanın kutu yakalanır, kam onu ekmeğe katıp halka dağıtır. Kopan kut boşa gitmez.\n\nKutu koparılmış her düşmandan can çeker; bitirici vuruşu harcar."
+description = "Kurbanın kutu yakalanır, kam onu ekmeğe katıp halka dağıtır. Kopan kut boşa gitmez.\n\nC basılı tutuldukça kutu kopmuş düşmanlardan can akar; kıpırdarsan iplik kopar. Yorgun düşmandan da az gelir. Bitirici vuruşu harcar."
 icon = ExtResource("icon")

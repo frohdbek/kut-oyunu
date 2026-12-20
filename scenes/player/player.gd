@@ -882,6 +882,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if guarded and not is_dead():
 		visual.take_hit(hit)
 		AudioManager.play_at(&"block_1", global_position)
+		boons.spend_guard(hit.direction)
 		_hurt_protection_left = stats.hurt_protection
 		return Hurtbox.Result.HIT
 	visual.take_hit(hit)

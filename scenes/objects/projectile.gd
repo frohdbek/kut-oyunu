@@ -2,6 +2,8 @@ class_name Projectile
 extends Area2D
 ## Ok gibi düz giden mermi. Takla atan hedefin içinden geçer, blok ve parry ile durur.
 
+const ENEMY_LAYER := 16 ## Düşman Hurtbox'larının katmanı
+
 @export var speed := 210.0
 @export var lifetime := 3.0
 
@@ -33,6 +35,16 @@ func _physics_process(delta: float) -> void:
 			queue_free()
 			return
 	position += _velocity * delta
+
+
+## Yel oku geri savurur: artık alp'in oku gibi düşmana değer.
+func turn_back(side: int) -> void:
+	if collision_mask & ENEMY_LAYER:
+		return
+	collision_mask = (collision_mask & 1) | ENEMY_LAYER
+	_velocity = Vector2(side * maxf(absf(_velocity.x), speed), minf(_velocity.y, 0.0) * 0.4)
+	rotation = _velocity.angle()
+	lifetime = maxf(lifetime, 1.5)
 
 
 func _hit_direction(hurtbox: Hurtbox) -> int:

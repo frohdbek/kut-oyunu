@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+is_spell = true
+damage = 10.0
+poise_damage = 200.0
+knockback = 120.0
+force = 2
+breaks_guard = true
+stamina_cost = 0.0
+can_be_parried = false
+radial = true
+slash_arc = false
+hit_sound = &"body_fall"
+hit_stop_frames = 5
+shake = 4.0
