@@ -27,4 +27,6 @@ func flag() -> String:
 
 func grant(player: Player) -> void:
 	player.put_spell(spell)
+	if not GameManager.knows_drum():
+		description = "Öğrendin, ama davulun yok. Davulsuz kam büyü yapamaz."
 

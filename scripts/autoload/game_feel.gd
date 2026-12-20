@@ -49,6 +49,7 @@ const GUARD_BREAK := preload("res://data/impacts/guard_break.tres")
 @export var kut_motes := Vector2i(4, 26) ## En az ve en çok
 
 var shake_offset := Vector2.ZERO
+var slow_hold := 1.0 ## 1'den küçükken dünya bu hızda kalır (büyü çemberi açıkken)
 var zoom_punch := 0.0 ## Kameranın eklediği yaklaşma oranı
 
 var _freeze_frames := 0
@@ -297,7 +298,15 @@ func effects_level() -> int:
 
 func _advance_slow_motion(delta: float) -> void:
 	_is_held = false
-	if _slow_left <= 0.0 or _freeze_frames > 0:
+	if _freeze_frames > 0:
+		return
+	if slow_hold < 1.0:
+		_slow_step += slow_hold
+		_is_held = _slow_step < 1.0
+		if not _is_held:
+			_slow_step -= 1.0
+		return
+	if _slow_left <= 0.0:
 		return
 	_slow_left -= delta
 	_slow_step += lerpf(1.0, _slow_rate, clampf(_slow_left / _slow_time * 1.6, 0.0, 1.0))

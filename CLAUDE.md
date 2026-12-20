@@ -103,15 +103,16 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - `AttackData.poison` (toplam can) ve `poison_time`; `Poison` düğümü yürütür. Can barı yeşile döner, yanında kalan saniye yazar. Kımız ve dinlenmek siler; `TalismanData.poison_resist` azaltır (Arbağ takısı). Örs Kurbağası ve Erlik'in kamçısı zehirler
 
 ### Kam yetenekleri
-- **Büyüler** (`data/spells/`, `SpellData`): Tin harcar; iki yuva (`GameManager.spell_slots`, `active_spell`). C (RT) seçili büyüyü yapar, V (sol ok) yuvalar arasında geçer; Aldaçı'nın halkasında büyü yapılmaz; Heybe'nin **Kam** sekmesinden takılır, çıkarılır. Yalnızca bedendeyken, yerde başlar (`Cast` durumu, alp davul çalar); etki `cast_moment` anında çıkar, Tin o an ödenir; önce vurulursa boşa gider. Tin yetmezse başlamaz (`Player.spell_refused`)
-- İlke: büyü hasar değil açıklık yaratır. Yeni büyü: `SpellData.Effect` ekle, `cast` içinde işle, `Player.spells` listesine koy, simgesini çiz. Öğrenilen yerde `SpellPickup` (`kam:<id>`)
-- **Davul** (35 Tin): Çevredeki düşmanların duruşunu kırar, kalkanı düşürür, uyuyanı uyandırır (`data/attacks/kam_davul.tres`, bosslara işlemez). Kurgan Yazısı'nda balbal dizisinin dibindeki kam mezarında
-- **Alazlama** (30 Tin): Kısa ateş halkası; ruhani yaratıkları (`EnemyStats.is_spirit`, klonlar dahil) dört kat yakar. Ata odasında, Sarı Albastı yenilince belirir (`Pickup.needs_flag`)
-- **Aba Töz** (40 Tin): Beş saniye gelen hasar %40 az, alp sendelenmez (`Boons.guard`). Kara Orman'ın kök geçidinde
-- **Kut Çekme** (25 Tin): Kutu koparılmış her yakın düşmandan 40 can çeker, bitiriciyi harcar; hedef yoksa Tin gitmez. Balbal Beyi'nin ödülü
-- **Yel Soluğu** (30 Tin): Öndeki düşmanları ve okları (`projectiles` grubu) savurur, yel düğümlerini ve Hollotuk'u dağıtır (`wind_things`). Yelbegen yenilince arenanın ardında
-- **Böri Çağrısı** (50 Tin): Asena'nın gölgesi (`WolfShadow`) ileri atılır, ilk düşmanı yere serer. Yayuçı'nın ödülü
-- HUD'da seçili büyünün adı ve bedeli (`SpellLabel`); alp'in `Cast` satırı `alp.gd` içinde (davul ve tokmak)
+- **Büyüler** (`data/spells/`, `SpellData`): Tin harcar; üç yuva (`GameManager.spell_slots`, `active_spell`). C (RT) seçili büyüyü yapar; V (sol ok) kısa basış sıradaki yuva, basılı tutunca **davul çemberi** (`SpellWheel`): dünya ağırlaşır (`GameFeel.slow_hold`), yön tuşuyla seçilen büyü tuş bırakılınca seçili yuvaya girer. Heybe'nin **Kam** sekmesinden de takılır. Aldaçı'nın halkasında büyü yapılmaz. Yalnızca bedendeyken, yerde başlar (`Cast` durumu); etki `cast_moment` anında çıkar, Tin o an ödenir, önce vurulursa boşa gider
+- **Davul kuralı:** Kam davulu (`kam:davul`) bulunmadan büyü yapılmaz (`GameManager.knows_drum`) ve yuvalar görünmez; önce bulunan büyü öğrenilir, bekler. Davul alınınca üç vuruşta üç yuva belirir. Bu kuraldan önceki kayıtlar muaftır (`is_drum_waived`)
+- **HUD:** Kemerin sağında üç küçük davul (`SpellSlots`): seçili olan büyük ve altın kenarlı, altında tuşu ve bedeli; Tin yetmezse söner, Aldaçı susturunca üstü çizilir
+- İlke: büyü hasar değil açıklık yaratır ve **her büyü kendine benzer**: kendi hareketi (`alp.gd` `Cast_<id>` satırı), sesi (`sounds`) ve dünyadaki etkisi (`scenes/objects/spells/`, `SpellEffect`'ten türer; çizimler `tools/environment/spell_props.gd`). Yeni büyü: `SpellData.Effect` ekle, `cast` içinde işle, `Player.spells` listesine koy, bu üçünü ve simgesini yap. Öğrenilen yerde `SpellPickup`
+- **Davul** (vuruş başına 12 Tin): C basılı tutulursa üç vuruş: ilki sarsar, ikincisi kalkanı düşürür (`Enemy.rattle`), üçüncüsü yere serer (`kam_davul`, `_2`, `_3`). Kurgan Yazısı'nda balbal dizisinin dibindeki kam mezarında
+- **Alazlama** (30 Tin): Dört saniye yanan ateş çemberi (`FireRing`): kenarından geçen yanar, ruhani yaratık (`EnemyStats.is_spirit`) giremez ve dört kat yanar. Ata odasında, Sarı Albastı yenilince
+- **Aba Töz** (40 Tin): Ardında ayı dikilir (`BearGuard`): 12 saniye ya da üç darbe boyunca hasar yarıya iner, alp sendelenmez, her darbede pençe vurana iner (`Boons.guard`). Kara Orman'ın kök geçidinde
+- **Kut Çekme** (25 Tin): C basılı tutuldukça kutu kopmuş düşmanlardan iplikle can akar (`KutThreads`, saniyede 18, en çok 2,6 sn); yürüyünce kopar. Canı %40'ın altındaki sıradan düşmandan da az akar. Bitiriciyi harcar. Balbal Beyi'nin ödülü
+- **Yel Soluğu** (30 Tin): Yerde yürüyen dar hortum (`Whirlwind`, 200 px): önüne çıkanı taşır, duvara çarpanı ezer, okları geri çevirir (`Projectile.turn_back`), yel düğümlerini ve Hollotuk'u dağıtır (`wind_things`). Boss ve mini boss taşınmaz. Yelbegen yenilince arenanın ardında
+- **Böri Çağrısı** (50 Tin): Asena'nın gölgesi (`WolfShadow`) altı saniye kalır, en yakın düşmana üç kez atılır; sonuncusu yere serer. Yayuçı'nın ödülü
 
 ### At
 - **Boz At** (`scenes/objects/horse/`): Oba bozkırında kutu koparılmış, başıboş otlar. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
@@ -484,7 +485,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Silah değiştir | F | Sağ ok |
 | Kemerdeki eşya | 1 / 2 / 3 / 4 | LB + yön tuşları |
 | Kam yeteneği (büyü) | C | RT |
-| Büyü değiştir | V | Sol ok |
+| Büyü değiştir (basılı tut: davul çemberi) | V | Sol ok |
 | Heybe (envanter) | I / Tab | Select |
 | Etkileşim / ata bin, in | E | Yukarı ok |
 | Atı çağır (bozkırda) | H | Aşağı ok |

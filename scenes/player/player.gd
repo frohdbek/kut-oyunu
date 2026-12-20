@@ -10,6 +10,8 @@ signal spells_changed
 signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 signal spell_refused(spell: SpellData) ## Tin yetmiyor
 signal spell_silenced(by: Node) ## Yakındaki biri (Aldaçı) büyüyü susturuyor
+signal spell_locked ## Davul bulunmadan büyü yapılmaz
+signal wheel_requested ## Büyü değiştirme tuşu basılı tutuldu
 signal arrows_changed(count: int)
 signal quick_used(slot: int, is_used: bool) ## Kemerin yuvası kullanıldı ya da kullanılamadı
 signal horse_call_refused(reason: String) ## At çağrılamadı: neden altyazıda
@@ -84,6 +86,7 @@ var _parry_left := 0.0
 var _parry_cooldown_left := 0.0
 var _roll_armed := false
 var _just_unpaused := false
+var _switch_held := -1.0 ## Büyü değiştirme tuşunun basılı süresi; -1 basılı değil
 var _roll_held := 0.0
 var _sprint_exhausted := false
 var _slow_left := 0.0 ## Üzüt değdikçe alp ağırlaşır
@@ -440,6 +443,9 @@ func try_cast() -> bool:
 	var chosen := spell
 	if chosen == null:
 		return false
+	if not GameManager.knows_drum():
+		spell_locked.emit()
+		return false
 	if tin.current < spell_cost(chosen):
 		spell_refused.emit(chosen)
 		return false
@@ -543,11 +549,14 @@ func slot_spell(slot: int) -> SpellData:
 	return null
 
 
-## Seçili yuvadaki büyü; o yuva boşsa öbürü.
+## Seçili yuvadaki büyü; o yuva boşsa sıradaki dolu yuvanınki.
 var spell: SpellData:
 	get:
-		var chosen := slot_spell(GameManager.active_spell)
-		return chosen if chosen != null else slot_spell(1 - GameManager.active_spell)
+		for i in GameManager.SPELL_SLOTS:
+			var chosen := slot_spell((GameManager.active_spell + i) % GameManager.SPELL_SLOTS)
+			if chosen != null:
+				return chosen
+		return null
 
 
 ## Büyüyü boş yuvaya takar. Yuvalar doluysa ya da zaten takılıysa false döner.
@@ -558,6 +567,16 @@ func put_spell(item: SpellData) -> bool:
 	GameManager.spell_slots[empty] = item.id
 	spells_changed.emit()
 	return true
+
+
+## Çemberden seçilen büyü: takılıysa yuvası seçilir, değilse seçili yuvaya girer.
+func choose_spell(item: SpellData) -> void:
+	var slot := GameManager.spell_slots.find(item.id)
+	if slot == -1:
+		slot = GameManager.spell_slots.find(spell.id) if spell != null else GameManager.active_spell
+		GameManager.spell_slots[slot] = item.id
+	GameManager.active_spell = slot
+	spells_changed.emit()
 
 
 func take_spell(item: SpellData) -> void:
@@ -781,6 +800,8 @@ func _read_belt() -> void:
 	for slot in QUICK.size():
 		if Input.is_action_just_pressed(QUICK[slot]) or (on_pad and Input.is_action_just_pressed(PAD_BELT[slot])):
 			_buffers.erase(PAD_BELT[slot])
+			if on_pad and PAD_BELT[slot] == &"switch_spell":
+				_switch_held = -1.0 # LB ile basılan yön tuşu kemerindir
 			use_quick(slot)
 
 
@@ -986,6 +1007,7 @@ func _fill_slots() -> void:
 func _release_input() -> void:
 	_buffers.clear()
 	_roll_held = 0.0
+	_switch_held = -1.0
 	_roll_armed = false
 	_sprint_exhausted = false
 
@@ -1023,14 +1045,20 @@ func _try_call_horse() -> void:
 	horse_call_refused.emit("At bu yola giremez.")
 
 
-## İki büyü yuvası arasında geçer; öbür yuva boşsa geçmez.
+## Sıradaki dolu büyü yuvasına geçer; başka dolu yuva yoksa geçmez.
 func _try_switch_spell() -> void:
 	if not consume(&"switch_spell"):
 		return
-	if slot_spell(1 - GameManager.active_spell) != null:
-		GameManager.active_spell = 1 - GameManager.active_spell
-		spells_changed.emit()
-		AudioManager.play(&"ui_tab")
+	if spell == null:
+		return
+	var from := GameManager.spell_slots.find(spell.id)
+	for i in range(1, GameManager.SPELL_SLOTS):
+		var slot := (from + i) % GameManager.SPELL_SLOTS
+		if slot_spell(slot) != null:
+			GameManager.active_spell = slot
+			spells_changed.emit()
+			AudioManager.play(&"ui_tab")
+			return
 
 
 func _fade_sight(color: Color, duration: float) -> void:
@@ -1111,7 +1139,7 @@ func _update_timers(delta: float) -> void:
 func _read_input(delta: float) -> void:
 	for action in _buffers:
 		_buffers[action] -= delta
-	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"switch_spell", &"call_horse", &"unity"]:
+	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"call_horse", &"unity"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack", &"switch_weapon"]:
@@ -1121,7 +1149,25 @@ func _read_input(delta: float) -> void:
 		_parry_left = stats.parry_window
 		_parry_cooldown_left = stats.parry_cooldown
 	_read_roll_button(delta)
+	_read_switch_button(delta)
 	_read_belt()
+
+
+## Kısa basış sıradaki büyü (tuş bırakılınca), basılı tutma büyü çemberi.
+func _read_switch_button(delta: float) -> void:
+	if Input.is_action_just_pressed(&"switch_spell"):
+		_switch_held = 0.0
+	if _switch_held < 0.0:
+		return
+	if Input.is_action_just_released(&"switch_spell"):
+		_switch_held = -1.0
+		_buffers[&"switch_spell"] = stats.input_buffer_time
+	elif Input.is_action_pressed(&"switch_spell"):
+		_switch_held += delta
+		if _switch_held >= stats.wheel_hold_time:
+			_switch_held = -1.0
+			if state_machine.current.name != &"Spirit" and GameManager.knows_drum() and not owned_spells().is_empty():
+				wheel_requested.emit()
 
 
 ## Kısa basış takla (tuş bırakılınca), basılı tutma koşma.

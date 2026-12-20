@@ -7,7 +7,7 @@ extends CanvasLayer
 enum Tab { WEAPONS, ARMORS, TALISMANS, GOODS, SPELLS }
 
 const TAB_NAMES: Array[String] = ["Silahlar", "Zırhlar", "Takılar", "Eşyalar", "Kam"]
-const SLOT_MARKS: Array[String] = ["I", "II"]
+const SLOT_MARKS: Array[String] = ["I", "II", "III"]
 const EQUIPPED := preload("res://assets/ui/frames/equipped.png")
 const ROW_HEIGHT := 26
 
@@ -204,7 +204,7 @@ func _toggle_spell(spell: SpellData) -> void:
 	if spell.id in GameManager.spell_slots:
 		_player.take_spell(spell)
 	elif not _player.put_spell(spell):
-		_show_hint("İki büyü yuvası dolu; önce birini çıkar")
+		_show_hint("Üç büyü yuvası dolu; önce birini çıkar")
 		return
 	AudioManager.play(&"equip")
 
@@ -348,6 +348,8 @@ func _status(item: ItemData) -> String:
 		return "Giyili" if item == _player.armor else "Heybede"
 	if item is SpellData:
 		var at := GameManager.spell_slots.find(item.id)
+		if not GameManager.knows_drum():
+			return "Öğrenildi  ·  davulun yok"
 		return "Takılı  ·  %s. yuva" % SLOT_MARKS[at] if at != -1 else "Öğrenildi"
 	if item is TalismanData:
 		var worn := GameManager.talisman_slots.find(item.id)

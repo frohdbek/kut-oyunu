@@ -458,10 +458,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Tin büyünün kaynağı:** Tın nefes ve can demektir (İnan, s. 176). Büyülerin Tin harcaması [YORUM].
 - **Davul:** Kam davulu kamın bineği ve silahıdır; onunla göğe çıkar, kötü ruhu kovar; ardıçla tütsülenir (İnan, s. 93–96). Kopuz ve davul kötü ruhları kaçırır (Ögel TKTG9, s. 6, 12). Oyunda çevredeki düşmanın duruşunu kırar [YORUM].
 - **Kam mezarı (Kurgan Yazısı):** Kam ancak ölmüş akraba kamın izniyle davul sahibi olur, davul ilahi bir armağandır; davulun sapında ölmüş bir kamın resmi bulunur (Ögel TKTG8, s. 205). Davulun ata kamın mezarından alınması bu inanca dayanır [YORUM].
-- **Alazlama:** Yağlı paçavrayı yakıp çevrede dolaştırarak ateşle arıtma (İnan, s. 68); Albastı ateşten ve kırmızıdan korkar (İnan, s. 170–171). Ruhani yaratıklara fazla yakması [YORUM]. Ata odasında, Albastı yenilince.
-- **Aba Töz:** Ayı tözü "aba tös" (İnan, s. 45–46). Koruma etkisi [YORUM]. Kara Orman'ın kök geçidinde.
-- **Kut Çekme:** Kurbanın kutu yakalanıp ekmeğe katılır, halka dağıtılır (İnan, s. 104) [YORUM]. Balbal Beyi'nin ödülü (DT-11).
-- **Yel Soluğu:** Tın soluk ve rüzgâr demektir (İnan, s. 176); Yelbegen'in soluğu oyunda zaten var. Yelbegen yenilince arenanın ardında [YORUM].
+- **Alazlama:** Yağlı paçavrayı yakıp çevrede dolaştırarak ateşle arıtma (İnan, s. 68); Albastı ateşten ve kırmızıdan korkar (İnan, s. 170–171). Ruhani yaratıklara fazla yakması ve çembere sokmaması [YORUM]. Ata odasında, Albastı yenilince.
+- **Aba Töz:** Ayı tözü "aba tös" (İnan, s. 45–46). Koruma etkisi, ayının ardında dikilip pençe vurması [YORUM]. Kara Orman'ın kök geçidinde.
+- **Kut Çekme:** Kurbanın kutu yakalanıp ekmeğe katılır, halka dağıtılır (İnan, s. 104) [YORUM]. Kutun iplik gibi akması [UYDURMA]. Balbal Beyi'nin ödülü (DT-11).
+- **Yel Soluğu:** Tın soluk ve rüzgâr demektir (İnan, s. 176); Yelbegen'in soluğu oyunda zaten var. Yelbegen yenilince arenanın ardında. Yürüyen hortum [YORUM].
 - İki büyü yuvası, C/V tuşları, büyünün vurulunca boşa gitmesi: [UYDURMA].
 
 ### Oba'nın gizli odası
@@ -490,7 +490,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Kartal sureti (GN-02):** Hastalığın ya da kötünün ağaçtan yontulmuş kuş suretine geçirilmesi (İnan s. 119); yavrudaki düğümün surete taşınması [YORUM].
 - **Kam Elbisesi (GN-02):** Manyak, çıngıraklar, göğün dokuz kızı sayılan kuklalar, şeritler (İnan s. 91–92; Ögel TKTG8 s. 302); büyüyü ucuzlatması [YORUM].
 - **Altı Kanatlı Gürz (GN-02):** Bamsı Beyrek'in kervandan seçtiği boz aygır, ak kirişli yay ve altı kanatlı gürz (DK s. 38–39); daldaki yeri [UYDURMA].
-- **Böri Çağrısı (GN-02):** Kamın ana-hayvanı (İnan s. 81); dişi kurttan türeyiş (Esin s. 89–91). Asena'nın gölgesinin saldırması [YORUM].
+- **Böri Çağrısı (GN-02):** Kamın ana-hayvanı (İnan s. 81); dişi kurttan türeyiş (Esin s. 89–91). Asena'nın gölgesinin saldırması, alp'in uluyarak çağırması [YORUM].
 - **Yayuçı'nın üç cevabı (GN-02):** Doğacak çocukların ruhunun kuş biçiminde uçuşması (Ögel M1, s. 598; tinin kuş gibi gidişi s. 482); boyu kurdun emzirmesi (Esin s. 89–91); han ve borcu oyunun hikâyesi [UYDURMA].
 - **Tamu'nun genişlemesi (GN-01):** Kaynar kurşun, yalan yere and içenin ağzına dökülür (İnan s. 80–81); gölcük olması [YORUM]. Kıl köprü, kuzgunun uçmadığı sarı çöl ve günahlı kamların iskeletleri (İnan s. 107); köprünün zırh ağırlığıyla kopması, çölün karanlık geçit olması ve ocakların Alazlama ile yanması [YORUM]. Pay-Tengis (Ögel M1 s. 441); düşeni yutması ve batan taşlar [YORUM]. Erlik'in örsü, körüğü ve çekicinden doğan yaratıklar (Ögel M1 s. 462); tavandan inen çekiçler [UYDURMA]. Kam Çıngırağı: kam elbisesinin çıngırakları (İnan s. 91–92); etkisi [YORUM]. Tamu'dan Oba'ya çıkan han yolu [UYDURMA].
 - **Yer Ucu:** "Yerin bittiği yer" ve orada oturan Yer Kara Alp (Ögel, *Türk Mitolojisi* II, s. 265); dağı eritip ata mağarasından çıkış (Ergenekon; Ögel, *Türk Mitolojisi* I, s. 61–63; Esin, *Türk Kozmolojisine Giriş*, s. 169). Kara Kuş'un alp'i oraya bırakması [YORUM].

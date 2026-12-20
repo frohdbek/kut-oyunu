@@ -30,7 +30,9 @@ var weapon_slots: Array[String] = ["", ""] ## İki eldeki silahlar; F aralarınd
 var active_slot := 0 ## Kuşanılan yuva
 var armor_id := "" ## Giyilen zırh; boşsa ilk zırh
 var talisman_slots: Array[String] = ["", ""] ## Takılı takılar
-var spell_slots: Array[String] = ["", ""] ## Takılı kam yetenekleri
+const SPELL_SLOTS := 3
+var spell_slots: Array[String] = ["", "", ""] ## Takılı kam yetenekleri
+var is_drum_waived := false ## Davul kuralından önceki kayıt: öğrendiği büyüleri davulsuz da yapar
 var active_spell := 0 ## Seçili büyü yuvası
 ## Son dinlenilen ağaç. Boşsa oyuncu bölümün başlangıç noktasında doğar.
 var checkpoint_level := ""
@@ -201,6 +203,11 @@ func _saved_seen() -> Dictionary:
 	return saved
 
 
+## Büyü davulla yapılır: davul bulunmadan öğrenilen büyü bekler.
+func knows_drum() -> bool:
+	return is_drum_waived or has_flag(SPELL + "davul")
+
+
 func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
@@ -211,6 +218,7 @@ func to_dict() -> Dictionary:
 		"talisman_slots": talisman_slots.duplicate(),
 		"spell_slots": spell_slots.duplicate(),
 		"active_spell": active_spell,
+		"drum_waived": is_drum_waived,
 		"checkpoint_level": checkpoint_level,
 		"checkpoint_tree": checkpoint_tree,
 		"dropped_amount": dropped_amount,
@@ -243,11 +251,11 @@ func from_dict(data: Dictionary) -> void:
 	var saved_talismans: Array = data.get("talisman_slots", [])
 	for i in mini(saved_talismans.size(), 2):
 		talisman_slots[i] = str(saved_talismans[i])
-	spell_slots = ["", ""]
+	spell_slots = ["", "", ""]
 	var saved_spells: Array = data.get("spell_slots", [])
-	for i in mini(saved_spells.size(), 2):
+	for i in mini(saved_spells.size(), SPELL_SLOTS):
 		spell_slots[i] = str(saved_spells[i])
-	active_spell = clampi(int(data.get("active_spell", 0)), 0, 1)
+	active_spell = clampi(int(data.get("active_spell", 0)), 0, SPELL_SLOTS - 1)
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
 	if REMOVED_TREES.has(checkpoint_tree):
@@ -279,6 +287,7 @@ func from_dict(data: Dictionary) -> void:
 	goods_changed.emit()
 	for flag in data.get("flags", []):
 		set_flag(str(flag))
+	is_drum_waived = bool(data.get("drum_waived", flags.keys().any(func(flag: String) -> bool: return flag.begins_with(SPELL))))
 	if has_flag(WEAPON + "yay") and not goods.has("ok"):
 		goods["ok"] = 16 # Eski kayıt: ok ağaçta doluyordu, sadak boş kalmasın
 	dropped_position = Vector2(float(data.get("dropped_x", 0.0)), float(data.get("dropped_y", 0.0)))

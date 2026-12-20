@@ -650,7 +650,7 @@ Genelleştirilen mevcut nesneler: `SpiritSeal` (ruh), `RockPlug` (yuvarlanan), `
 
 ### B.6 Büyüler ve kam yetenekleri
 
-**Sistem:** Tin, bedenden ayrılmanın yanında kam yeteneklerinin de kaynağıdır (tın = nefes, İnan s. 176). Büyüler **iki yuvaya** takılır (`GameManager.spell_slots`), Heybe'de yeni **Kam** sekmesinden seçilir. **C** (gamepad RT) yuvadaki büyüyü yapar, **V** (gamepad sol ok) yuvalar arasında geçer. Büyü yalnızca bedendeyken, yerde ve dururken başlar; hazırlığı vardır (kesilebilir, souls bedeli). Tin bedeli büyü başına; Tin bedendeyken ve kılıçla vurdukça dolduğu için büyü dövüşün içinden beslenir. İlke: **büyü hasar değil açık yaratır** (araştırma ilke 9): sersemletir, iter, korur, kutu çeker. Hasar kılıçta kalır.
+**Sistem:** Tin, bedenden ayrılmanın yanında kam yeteneklerinin de kaynağıdır (tın = nefes, İnan s. 176). Büyüler **üç yuvaya** (OT-42; ilk tasarımda iki) takılır (`GameManager.spell_slots`), Heybe'de yeni **Kam** sekmesinden seçilir. **C** (gamepad RT) yuvadaki büyüyü yapar, **V** (gamepad sol ok) yuvalar arasında geçer. Büyü yalnızca bedendeyken, yerde ve dururken başlar; hazırlığı vardır (kesilebilir, souls bedeli). Tin bedeli büyü başına; Tin bedendeyken ve kılıçla vurdukça dolduğu için büyü dövüşün içinden beslenir. İlke: **büyü hasar değil açık yaratır** (araştırma ilke 9): sersemletir, iter, korur, kutu çeker. Hasar kılıçta kalır.
 
 | Büyü | Etki | Tin | Öğrenme | Dövüşte | Bulmacada | Kaynak |
 |---|---|---|---|---|---|---|

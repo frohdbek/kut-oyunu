@@ -34,6 +34,7 @@ func _run() -> void:
 	await _test_refused()
 	await _test_interrupted()
 	await _test_heybe()
+	await _test_wheel()
 	await _test_other_spells()
 	await _test_tokmak()
 	await _close()
@@ -45,18 +46,28 @@ func _run() -> void:
 
 
 func _test_unlearned() -> void:
-	_check("başta büyü yok", _player.spell == null and _game.spell_slots == ["", ""])
+	_check("başta büyü yok", _player.spell == null and _game.spell_slots == ["", "", ""])
 	await _tap(KEY_C)
 	await _frames(4)
 	_check("öğrenilmemiş büyü yapılmıyor", _player.state_machine.current.name != &"Cast")
-	_check("HUD büyü yokken adını göstermiyor", not _level.hud.spell_label.visible)
+	_check("büyü yokken yuvalar görünmüyor", not _level.hud.spell_slots.visible)
+	load("res://data/spells/alazlama.tres").grant(_player)
+	_check("davulsuz öğrenilen büyü yuvaları açmıyor", _player.spell != null and not _level.hud.spell_slots.visible)
+	var locked := [0]
+	_player.spell_locked.connect(func() -> void: locked[0] += 1)
+	await _tap(KEY_C)
+	await _frames(4)
+	_check("davulsuz büyü yapılmıyor, nedeni söyleniyor", locked[0] == 1 and _player.state_machine.current.name != &"Cast")
+	_game.flags.erase("kam:alazlama")
+	_player.take_spell(load("res://data/spells/alazlama.tres"))
 
 
 func _test_cast() -> void:
 	load(DAVUL).grant(_player)
 	_check("Davul öğrenilince boş yuvaya takılıyor", _game.spell_slots[0] == "davul" and _player.spell.id == "davul")
-	_check("HUD büyünün adını ve bedelini gösteriyor", _level.hud.spell_label.visible
-			and _level.hud.spell_label.text.contains("Davul"))
+	_check("davul bulununca yuvalar vuruş vuruş beliriyor", _level.hud.spell_slots.visible and _level.hud.spell_slots.is_revealing())
+	await _frames(100)
+	_check("açılış bitiyor, bedel görünüyor", not _level.hud.spell_slots.is_revealing() and _level.hud.spell_slots.cost_text() == "12")
 	var near: Node2D = _spawn(GOLGE, 50.0)
 	var far: Node2D = _spawn(GOLGE, 300.0)
 	await _frames(4)
@@ -113,7 +124,7 @@ func _test_heybe() -> void:
 	_check("Kam sekmesinde Davul var", heybe.items.size() == 1 and heybe.items[0].id == "davul"
 			and heybe._mark(heybe.items[0]) == "I")
 	heybe.use_selected()
-	_check("Heybe'den büyü çıkarılıyor", _game.spell_slots == ["", ""] and _player.spell == null)
+	_check("Heybe'den büyü çıkarılıyor", _game.spell_slots == ["", "", ""] and _player.spell == null)
 	heybe.use_selected()
 	_check("Heybe'den büyü takılıyor", _game.spell_slots[0] == "davul")
 	heybe.close()
@@ -122,11 +133,48 @@ func _test_heybe() -> void:
 	await _tap(KEY_V)
 	_check("öbür yuva boşken V büyüyü kaybettirmiyor", _player.spell != null)
 	_save.save_game()
-	_game.spell_slots.assign(["", ""])
+	_game.spell_slots.assign(["", "", ""])
 	_save.load_game()
 	_check("büyü yuvaları kayda geçiyor", _game.spell_slots[0] == "davul")
 	_game.from_dict({"kut": 0})
-	_check("eski kayıtta büyü yuvası boş", _game.spell_slots == ["", ""])
+	_check("eski kayıtta büyü yuvası boş", _game.spell_slots == ["", "", ""])
+
+
+## V kısa basış yuvalar arasında döner; basılı tutunca çember açılır, dünya yavaşlar, yönle seçilir.
+func _test_wheel() -> void:
+	_game.from_dict({"flags": ["kam:davul", "kam:alazlama", "kam:kut_cekme"], "spell_slots": ["davul", "alazlama"], "active_spell": 1})
+	_check("iki yuvalı eski kayıt yükleniyor", _game.spell_slots == ["davul", "alazlama", ""] and _player.spell.id == "alazlama")
+	_player.spells_changed.emit()
+	_game.spell_slots[2] = "kut_cekme"
+	for id: String in ["kut_cekme", "davul", "alazlama"]:
+		await _tap(KEY_V)
+		_check("V sıradakine geçiyor: " + id, _player.spell.id == id)
+	var wheel: Control = _level.hud.spell_wheel
+	var feel: Node = root.get_node("GameFeel")
+	_game.set_flag("kam:aba_toz")
+	_key(KEY_V, true)
+	await _frames(20)
+	_check("basılı V çemberi açıyor", wheel.visible and _player.input_locked and feel.slow_hold < 0.5)
+	var index := 0
+	for i in _player.spells.size():
+		index = i if _player.spells[i].id == "aba_toz" else index
+	wheel._point(wheel.direction(index))
+	_check("yön öğrenilmiş büyüyü seçiyor", wheel.picked.id == "aba_toz")
+	for i in _player.spells.size():
+		if _player.spells[i].id == "bori_cagrisi":
+			wheel._point(wheel.direction(i))
+	_check("öğrenilmemiş büyü seçilmiyor", wheel.picked.id != "bori_cagrisi")
+	wheel._point(wheel.direction(index))
+	_key(KEY_V, false)
+	await _frames(6)
+	_check("bırakınca seçili yuvaya giriyor", not wheel.visible and _game.spell_slots == ["davul", "aba_toz", "kut_cekme"] and _player.spell.id == "aba_toz")
+	_check("dünya hızına dönüyor", feel.slow_hold == 1.0 and not _player.input_locked)
+	_game.from_dict({"flags": ["kam:alazlama"], "spell_slots": ["alazlama", ""]})
+	_check("davulsuz eski kayıt büyüsünü yitirmiyor", _game.knows_drum())
+	_game.from_dict(JSON.parse_string(JSON.stringify(_game.to_dict())))
+	_check("bu hak kayda geçiyor", _game.knows_drum())
+	_game.from_dict({"flags": ["kam:davul"], "spell_slots": ["davul"]})
+	_player.spells_changed.emit()
 
 
 ## Büyüyü doğrudan yapar (girdi ve animasyon beklemeden) ve sonucunu döndürür.
@@ -355,10 +403,11 @@ func _test_wolf() -> void:
 func _test_tokmak() -> void:
 	var davul: Resource = load(DAVUL)
 	davul.grant(_player)
+	_equip("davul")
 	var full: float = _player.spell_cost(davul)
 	load("res://data/talismans/geyik_tokmak.tres").grant(_player)
 	_check("Tokmak büyü bedelini düşürüyor (%.0f → %.0f)" % [full, _player.spell_cost(davul)], is_equal_approx(_player.spell_cost(davul), full * 0.75))
-	_check("HUD indirimli bedeli gösteriyor (%s)" % _level.hud.spell_label.text, _level.hud.spell_label.text.ends_with(str(roundi(full * 0.75))))
+	_check("HUD indirimli bedeli gösteriyor (%s)" % _level.hud.spell_slots.cost_text(), _level.hud.spell_slots.cost_text() == str(roundi(full * 0.75)))
 
 
 ## Boss yenilmeden Alazlama ata odasında görünmez, yenilince belirir.

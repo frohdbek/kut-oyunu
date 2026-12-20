@@ -49,6 +49,9 @@ var _art := {
 	bar_stamina = _vital.bind(9, Palette.FOREST),
 	bar_tin = _vital.bind(9, Palette.SKY),
 	slot = _slot,
+	davul_yuva = _drum_slot.bind(22, false),
+	davul_yuva_secili = _drum_slot.bind(28, true),
+	davul_cember = _drum_wheel,
 	strip = _strip,
 	slider = _slider,
 	slider_fill = _slider_fill.bind(false),
@@ -337,6 +340,60 @@ func _slot() -> Image:
 			_dot(image, p.x, p.y, Palette.BONE[1])
 	for corner: Vector2i in [Vector2i(1, 1), Vector2i(17, 1), Vector2i(1, 17), Vector2i(17, 17)]:
 		_stamp(image, ["32", "21"], GOLD_KEYS, corner)
+	return image
+
+
+## Büyü yuvası: kemerin yuvasıyla aynı keçe ve dikişli deri, ama yuvarlak: küçük bir davul.
+func _drum_slot(across: int, is_chosen: bool) -> Image:
+	var image := _blank(across, across)
+	_felt(image, Rect2i(0, 0, across, across), [Color("05060f"), Color("0a0c1b"), Color("0f1226"), Color("161b36")], 0.85, 9)
+	var center := Vector2(across - 1, across - 1) * 0.5
+	var edge := across * 0.5
+	var rim: Array[Color] = Palette.GOLD if is_chosen else Palette.LEATHER
+	for y in across:
+		for x in across:
+			var d := Vector2(x, y).distance_to(center)
+			var lit := 3 if x + y < across else 1
+			if d > edge:
+				_dot(image, x, y, Color.TRANSPARENT)
+			elif d > edge - 1.0:
+				_dot(image, x, y, X)
+			elif d > edge - (3.0 if is_chosen else 2.0):
+				_dot(image, x, y, rim[lit])
+			elif is_chosen and d > edge - 4.0:
+				_dot(image, x, y, X)
+	for i in 12 if is_chosen else 10: # Derinin dikişi
+		var at := center + Vector2.from_angle(TAU * (i + 0.5) / (12 if is_chosen else 10)) * (edge - 1.6)
+		_dot(image, roundi(at.x), roundi(at.y), Palette.GOLD[0] if is_chosen else Palette.BONE[1])
+	return image
+
+
+## Büyü çemberi: kamın davulunun yüzü. Gerili deri, kızıl gök ve yer çizgisi, kasnakta perçin ve çıngırak.
+func _drum_wheel() -> Image:
+	var across := 158
+	var image := _blank(across, across)
+	var hide: Array[Color] = [Color("24171b"), Color("2f1f20"), Color("3a2826"), Color("48342d")]
+	_felt(image, Rect2i(0, 0, across, across), hide, 0.96, 21)
+	var center := Vector2(across - 1, across - 1) * 0.5
+	var edge := across * 0.5
+	for y in across:
+		for x in across:
+			var offset := Vector2(x, y) - center
+			var d := offset.length()
+			var lit := 3 if x + y < across * 0.8 else 2 if x + y < across * 1.2 else 1
+			if d > edge:
+				_dot(image, x, y, Color.TRANSPARENT)
+			elif d > edge - 1.0 or absf(d - (edge - 7.0)) < 0.7:
+				_dot(image, x, y, X)
+			elif d > edge - 7.0:
+				_dot(image, x, y, Palette.LEATHER[lit])
+			elif d > edge - 8.5:
+				_dot(image, x, y, Palette.GOLD[lit])
+			elif absf(d - 32.0) < 0.6 or (d < 32.0 and d > 29.0 and (int(rad_to_deg(offset.angle()) + 360.0) / 9) % 2 == 0):
+				_dot(image, x, y, Palette.CRIMSON[1])
+	for i in 24:
+		var at := center + Vector2.from_angle(TAU * i / 24.0) * (edge - 4.0)
+		_stamp(image, ["32", "21"], GOLD_KEYS, Vector2i(at.round()) - Vector2i.ONE)
 	return image
 
 

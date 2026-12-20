@@ -1,6 +1,6 @@
 # Büyüler: bugünkü durum ve öneri (OT-41, OT-42)
 
-Onay bekliyor; oyuna hiçbiri girmedi. Sayılar `data/spells/` ve `data/attacks/kam_*.tres` içinden.
+Onaylandı ve uygulandı (20 Aralık 2026). "Bugün" bölümü değişiklikten önceki hali anlatır; güncel hal `CLAUDE.md`, "Kam yetenekleri".
 
 ## Bugün
 

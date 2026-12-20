@@ -19,7 +19,7 @@ const CONTROLS := [
 	["Kemerdeki eşya", "1 / 2 / 3 / 4", "LB + yön tuşları"],
 	["Ruhunu ayır / kut birliği", "Q / O", "LT / Sol çubuğa bas"],
 	["Silah değiştir", "F", "Sağ ok"],
-	["Büyü / büyü değiştir", "C / V", "RT / Sol ok"],
+	["Büyü / değiştir (tut: çember)", "C / V", "RT / Sol ok"],
 	["Heybe / harita", "I / M", "Select / Sağ çubuk"],
 	["Etkileşim, ata bin", "E", "Yukarı ok"],
 	["Atı çağır (bozkırda)", "H", "Aşağı ok"],

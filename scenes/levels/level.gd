@@ -91,6 +91,7 @@ func _ready() -> void:
 	player.unity_refused.connect(_on_unity_refused)
 	player.spell_refused.connect(_on_spell_refused)
 	player.spell_silenced.connect(_on_spell_silenced)
+	player.spell_locked.connect(_on_spell_locked)
 	player.horse_call_refused.connect(func(reason: String) -> void: hud.show_subtitle(reason))
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.died.connect(_on_enemy_died)
@@ -401,6 +402,11 @@ func _on_unity_refused(reason: String) -> void:
 
 func _on_spell_refused(spell: SpellData) -> void:
 	hud.show_subtitle("%s için Tin yetmiyor." % spell.display_name)
+	AudioManager.play(&"ui_move")
+
+
+func _on_spell_locked() -> void:
+	hud.show_subtitle("Davulun yok: davulsuz kam büyü yapamaz.")
 	AudioManager.play(&"ui_move")
 
 

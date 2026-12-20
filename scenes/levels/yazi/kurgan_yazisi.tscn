@@ -328,7 +328,7 @@ flag = "yazi:kam_mezari"
 position = Vector2(2128, 320)
 spell = ExtResource("34_r800y")
 title = "KAM DAVULU"
-description = "C: Davul  ·  V: büyü değiştir  ·  I: Heybe, Kam"
+description = "C (RT): büyü yap  ·  V (sol ok): sıradaki büyü, basılı tut: davul çemberi"
 
 [node name="Uzut1" parent="." unique_id=281892252 instance=ExtResource("35_r800y")]
 position = Vector2(3184, 472)

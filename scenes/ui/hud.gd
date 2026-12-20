@@ -23,7 +23,8 @@ var _blindfold: TextureRect
 @onready var _tin_color := tin_bar.fill_color
 @onready var _health_color := health_bar.fill_color
 @onready var weapon_label: Label = $WeaponLabel
-@onready var spell_label: Label = $SpellLabel
+@onready var spell_slots: SpellSlots = $SpellSlots
+@onready var spell_wheel: SpellWheel = $SpellWheel
 @onready var kut_label: Label = $KutLabel
 @onready var title_label: Label = $TitleLabel
 @onready var subtitle_label: Label = $SubtitleLabel
@@ -47,10 +48,9 @@ func bind(player: Player) -> void:
 	player.arrows_changed.connect(_show_weapon.bind(player).unbind(1))
 	GameManager.goods_changed.connect(_show_weapon.bind(player))
 	_show_weapon(player)
-	player.spells_changed.connect(_show_spell.bind(player))
 	player.blinded.connect(_blind)
-	player.talismans_changed.connect(_show_spell.bind(player))
-	_show_spell(player)
+	spell_slots.bind(player)
+	spell_wheel.bind(player)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
 	_show_bar(player.tin.current, player.tin.max_tin, tin_bar)
@@ -159,14 +159,6 @@ func _show_weapon(player: Player) -> void:
 	weapon_label.text = player.weapon.display_name
 	if player.weapon.light_combo[0].projectile != null:
 		weapon_label.text += "   Ok %d" % player.arrows
-
-
-## Seçili kam yeteneği ve Tin bedeli; büyü öğrenilmeden görünmez.
-func _show_spell(player: Player) -> void:
-	var chosen := player.spell
-	spell_label.visible = chosen != null
-	if chosen != null:
-		spell_label.text = "%s  %d" % [chosen.display_name, roundi(player.spell_cost(chosen))]
 
 
 func _show_bar(current: float, maximum: float, bar: StatBar) -> void:

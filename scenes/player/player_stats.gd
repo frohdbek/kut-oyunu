@@ -12,6 +12,7 @@ extends Resource
 @export var sprint_speed := 155.0
 @export var sprint_stamina_per_second := 18.0
 @export var sprint_hold_time := 0.2 ## Takla tuşu bundan uzun tutulursa koşma sayılır, sn
+@export var wheel_hold_time := 0.24 ## Büyü değiştirme tuşu bu kadar basılı tutulunca çember açılır, sn
 
 @export_group("Zıplama")
 @export var jump_height := 56.0 ## px

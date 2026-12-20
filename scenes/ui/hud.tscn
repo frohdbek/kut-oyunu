@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/frames/bar_tin.png" id="bar_tin"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/slot.png" id="slot"]
 [ext_resource type="Script" path="res://scenes/ui/belt.gd" id="belt"]
+[ext_resource type="Script" path="res://scenes/ui/spell_slots.gd" id="spell_slots"]
+[ext_resource type="Script" path="res://scenes/ui/spell_wheel.gd" id="spell_wheel"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1")
@@ -118,15 +120,13 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.66, 0.69, 0.76, 1)
 theme_override_constants/outline_size = 3
 
-[node name="SpellLabel" type="Label" parent="."]
-visible = false
-offset_left = 8.0
-offset_top = 73.0
-offset_right = 140.0
-offset_bottom = 87.0
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.62, 0.78, 0.9, 1)
-theme_override_constants/outline_size = 3
+[node name="SpellSlots" type="Control" parent="."]
+offset_left = 118.0
+offset_top = 36.0
+offset_right = 196.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("spell_slots")
 
 [node name="KutLabel" type="Label" parent="."]
 anchors_preset = 1
@@ -238,3 +238,12 @@ mouse_filter = 2
 script = ExtResource("2")
 frame = ExtResource("bar_boss")
 frame_margins = Vector4i(13, 5, 13, 3)
+
+[node name="SpellWheel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("spell_wheel")
