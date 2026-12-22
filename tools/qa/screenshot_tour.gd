@@ -266,7 +266,7 @@ func _give_all() -> void:
 				_game.set_flag(item.flag)
 			if "max_carry" in item:
 				_game.add_goods(item.id, 9, item.max_carry)
-	for id in ["oba_bozkir", "kurgan_bati", "kurgan_agac", "ak_bati", "ak_dogu", "yer_ucu"]:
+	for id in ["kurgan_bati", "kurgan_agac", "ak_bati", "ak_dogu", "yer_ucu"]:
 		_game.set_flag("kazik:" + id)
 	_game.set_flag("at:boz_at")
 	_game.set_flag("kut_birligi")

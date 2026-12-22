@@ -115,13 +115,13 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 16. AT
 
-- [ ] **OT-52** At, yeni giriş bölümünde (OT-78) evcilleştirilsin. Yağmalanmış Oba'da ata binilemesin. (OT-08'in yerine geçer.)
-- [ ] **OT-53** Kurgan Yazısı'nın arka planında koşan atları kaldır. (OT-10'daki istisna artık geçerli değil.)
+- [x] **OT-52** At, yeni giriş bölümünde (OT-78) evcilleştirilsin. Yağmalanmış Oba'da ata binilemesin. (OT-08'in yerine geçer.)
+- [x] **OT-53** Kurgan Yazısı'nın arka planında koşan atları kaldır. (OT-10'daki istisna artık geçerli değil.)
 
 ## 17. YAĞMALANMIŞ OBA VE ALBASTI
 
-- [ ] **OT-54** Oba'daki hayalet düşmanların görünüşünü değiştir. Arenadakiler hariç en az 2 farklı hayalet türü olsun (görünüşü ve davranışı farklı).
-- [ ] **OT-55** Albastı'yı yendikten sonra yere düşen eşyanın (blok) görünüşünü iyileştir.
+- [x] **OT-54** Oba'daki hayalet düşmanların görünüşünü değiştir. Arenadakiler hariç en az 2 farklı hayalet türü olsun (görünüşü ve davranışı farklı).
+- [x] **OT-55** Albastı'yı yendikten sonra yere düşen eşyanın (blok) görünüşünü iyileştir.
 
 ## 18. KIRILABİLİR NESNELER VE ALIŞVERİŞ
 
@@ -232,5 +232,9 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-48:** Bekleme büyü bitince başlar: Davul 4, Yel Soluğu 8, Alazlama 10, Kut Çekme 12, Aba Töz 20, Böri Çağrısı 24 sn (`SpellData.cooldown`). Davul yuvasında saat yönünde açılan karanlık dilim ve kalan saniye; bitince yuva parlar, beklerken basılırsa kızıl çakar. Dinlenince sıfırlanır. Tin bedelleri değişmedi.
 - **OT-50:** Zehir, ağırlaşma, körlük, Aba Töz ve sarf eşyası etkileri kendi satırında (`StatusRow`): simge, azalan halka, saniye. Kemer, silah adı ve büyü yuvalarıyla çakışmaz.
 - **OT-51:** Üç öneri hazır, onay bekliyor (Google Fonts, OFL lisansı): A Grenze Gotisch + Grenze, B Cinzel + Alegreya, C Metamorphous + Almendra.
+- **OT-52:** Oba'da artık at, kazık ve ata binilen yer yok; bozkır ağacının yanında boş bir bağlama kazığı ve doğuya giden izler var. Boz At, giriş bölümü (OT-78) onaylanıp yapılana kadar Kurgan Yazısı'nın batı kazığının yanında, ruh düğümüyle bağlı. Eski kayıtta at bulunmuşsa bulunmuş kalır.
+- **OT-53:** Ufukta koşan at sürüsü Kurgan Yazısı'ndan kaldırıldı. (OT-10'daki uzak sürü kararının yerine geçti.)
+- **OT-54:** Üzüt'ün yanına iki hayalet: **Körmös** (dolanır, düz çizgide dalar; yalnızca dalarken kılıç ya da parry dağıtır) ve **Sıgıtçı** (yerinden kıpırdamaz, ağıdı halka halka yayılıp yaralar, soluğu keser, ağırlaştırır; kılıç hazırlıkta sesini keser). Ruh ve büyü hepsine işler. Oba tünelinde ve Mezar Yolu'nda.
+- **OT-55:** Çalınan Can yerde artık simge değil: Albastı'nın kopuk avucunda atan iki dilimli can, içinde kor, kan damlar. Heybe simgesi de yenilendi.
 
 ## Ertelenenler

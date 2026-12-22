@@ -111,7 +111,7 @@ func _test_view() -> void:
 
 func _test_road() -> void:
 	_game.set_flag("at:boz_at")
-	for id in ["kurgan_bati", "kurgan_agac", "oba_bozkir"]:
+	for id in ["kurgan_bati", "kurgan_agac", "ak_bati"]:
 		_game.set_flag("kazik:" + id)
 	_game.set_checkpoint(KURGAN, "kurgan_yazisi")
 	var post: Node2D = _level.get_node("PostTree")
@@ -119,7 +119,7 @@ func _test_road() -> void:
 	await _frames(10)
 	_map.open()
 	await _frames(3)
-	_check("bağlı kazıklar, ağaç ve kendi yeri işaretli", _marks("post").size() == 3 and _marks("tree").size() == 2 and _marks("alp").size() == 1)
+	_check("bağlı kazıklar, ağaç ve kendi yeri işaretli %s" % [[_marks("post").size(), _marks("tree").size()]], _marks("post").size() == 3 and _marks("tree").size() == 1 and _marks("alp").size() == 1)
 	_map.chosen.connect(func(id: String) -> void: _chosen = id)
 	_map.chosen.disconnect(_level.travel_to)
 	_press(KEY_ENTER)
@@ -129,22 +129,22 @@ func _test_road() -> void:
 	_level._on_travel_requested(post)
 	await _frames(3)
 	var names: Array = _map.stops().map(func(mark: Dictionary) -> String: return mark.post)
-	_check("yolda yalnızca gidilecek kazıklar seçiliyor, batıdan doğuya %s" % [names], names == ["oba_bozkir", "kurgan_bati"])
-	_check("en yakın kazıktan başlanıyor", _map.canvas.selected == 1)
-	_press(KEY_A)
+	_check("yolda yalnızca gidilecek kazıklar seçiliyor, batıdan doğuya %s" % [names], names == ["kurgan_bati", "ak_bati"])
+	_check("en yakın kazıktan başlanıyor", _map.canvas.selected == 0)
+	_press(KEY_D)
 	await _frames(2)
-	_check("A bir batıdaki kazığa geçiyor", _map.canvas.selected == 0 and _map.title_label.text == "Oba Bozkırı")
-	_stick(1.0)
-	_stick(0.9)
+	_check("D bir doğudaki kazığa geçiyor", _map.canvas.selected == 1 and _map.title_label.text == "Ak Yazı: Dağın ardı")
+	_stick(-1.0)
+	_stick(-0.9)
 	await _frames(2)
-	_check("çubuk bir itişte bir adım", _map.canvas.selected == 1)
+	_check("çubuk bir itişte bir adım", _map.canvas.selected == 0)
 	_stick(0.0)
-	_pad(JOY_BUTTON_DPAD_LEFT)
+	_pad(JOY_BUTTON_DPAD_RIGHT)
 	await _frames(2)
-	_check("yön tuşu da geziyor", _map.canvas.selected == 0)
+	_check("yön tuşu da geziyor", _map.canvas.selected == 1)
 	_pad(JOY_BUTTON_A)
 	await _frames(2)
-	_check("A seçilen kazığa yolluyor", _chosen == "oba_bozkir" and not _map.visible)
+	_check("A seçilen kazığa yolluyor", _chosen == "ak_bati" and not _map.visible)
 	paused = false
 
 
@@ -160,7 +160,7 @@ func _test_saves() -> void:
 	_game.from_dict(old)
 	var world: Resource = load(DATA)
 	_check("eski kayıtta bağlı kazıkların çevresi açık",
-			not load(MAP_SCRIPT).seen_chunks(world.region_of(OBA)).is_empty())
+			not load(MAP_SCRIPT).seen_chunks(world.region_of(KURGAN)).is_empty())
 
 
 func _marks(kind: String) -> Array:

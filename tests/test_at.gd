@@ -3,7 +3,8 @@ extends SceneTree
 ## inme, bölge dışına çıkınca inme, vurulunca düşme, dinlenince ve kayıtta kazığa dönme.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_at.gd
 
-const LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const LEVEL := "res://scenes/levels/yazi/kurgan_yazisi.tscn"
+const MIDDLE := Vector2(2790, 240)
 const BLADE := "res://data/attacks/kara_golge_1.tres"
 
 var _failures := 0
@@ -25,9 +26,6 @@ func _run() -> void:
 	_save.delete_save()
 	_save.load_game()
 	await _open_level()
-	for name in ["KaraKurt1", "KaraKurt2", "KaraKurt3"]:
-		_level.get_node(name).queue_free()
-	# Dörtnal obanın içine dek uzanır; oradaki gölgeler sınanan inişi bölmesin
 	call_group(&"enemies", &"set_physics_process", false)
 	_test_drawings()
 	await _test_wild()
@@ -71,7 +69,23 @@ func _test_wild() -> void:
 	_check("düğüm çözülünce at kutuna kavuşuyor", _game.has_flag("at:boz_at") and _horse.take.enabled
 			and _horse.sprite.animation == &"Rear")
 	await _until(func() -> bool: return _horse.sprite.animation == &"Idle", 120)
-	_check("şahlandıktan sonra kazığında bekliyor", _horse.mode == _horse.Mode.WAITING)
+	_check("şahlandıktan sonra bekliyor", _horse.mode == _horse.Mode.WAITING)
+	# Sınanan dörtnal batıya uzundur: at bozkırın ortasına alınır
+	_lay_floor()
+	_horse.home = MIDDLE
+	_horse.global_position = MIDDLE
+
+
+## Tümseklerin üstüne düz zemin: dörtnalın ölçüleri araziye bağlı kalmasın.
+func _lay_floor() -> void:
+	var body := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	var box := RectangleShape2D.new()
+	box.size = Vector2(3400, 16)
+	shape.shape = box
+	body.add_child(shape)
+	body.position = Vector2(MIDDLE.x - 900.0, MIDDLE.y + 8.0)
+	_level.add_child(body)
 
 
 func _test_mount() -> void:
@@ -155,28 +169,16 @@ func _mount_again() -> void:
 func _test_zone() -> void:
 	await _mount_again()
 	var zone: Node2D = _horse.zone
-	var outside := Vector2(zone.global_position.x - zone.size.x * 0.5 - 30.0, 320.0)
+	var outside := Vector2(2900, 480) # Yeraltındaki mezar odası
 	_player.global_position = outside
 	await _frames(5)
 	_check("ata binilen yerin dışında alp iniyor", _player.horse == null and _state() != &"Ride")
-	_check("ata binilen yer bozkırı kapsıyor", zone.contains(_horse.home) and zone.contains(Vector2(2208, 320)))
+	_check("ata binilen yer bozkırı kapsıyor", zone.contains(_horse.home) and zone.contains(Vector2(2208, 300)) and zone.contains(Vector2(560, 316)))
 	_check("bozkırın dışında bırakılan at kayboluyor", _horse.mode == _horse.Mode.ABSENT)
-	# OT-09: mağara girişindeki kuyu atlıyı taşımıyor
-	_player.respawn(Vector2(2500, 316))
-	await _frames(10)
-	await _call()
-	_check("kaybolan at ıslıkla geri geliyor", _horse.mode == _horse.Mode.WAITING and _horse.visible)
-	_player.mount_horse(_horse)
-	await _frames(10)
-	Input.action_press(&"move_right")
-	await _until(func() -> bool: return _player.global_position.y > 400.0 or _player.global_position.x > 2860.0, 400)
-	Input.action_release(&"move_right")
-	_check("at kuyunun üstünden yürümüyor, düşüyor %s" % (_player.global_position / 16.0), _player.global_position.y > 400.0)
-	await _frames(60)
-	_check("kuyunun dibinde yaya", _player.horse == null)
 	_player.respawn(_horse.home)
 	await _frames(10)
 	await _call()
+	_check("kaybolan at ıslıkla geri geliyor", _horse.mode == _horse.Mode.WAITING and _horse.visible)
 
 
 func _call() -> void:
@@ -229,7 +231,7 @@ func _test_call() -> void:
 	await _tap(KEY_E)
 	await _frames(5)
 	_check("inince at yanında kalıyor", _horse.mode == _horse.Mode.WAITING)
-	var outside := Vector2(zone.global_position.x - zone.size.x * 0.5 - 60.0, 320.0)
+	var outside := Vector2(2900, 480)
 	_player.respawn(outside)
 	await _frames(10)
 	await _tap(KEY_H)

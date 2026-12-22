@@ -146,9 +146,17 @@ script = ExtResource("12_2t6k1")
 size = Vector2(5952, 224)
 
 [node name="BozAt" parent="." unique_id=621002073 node_paths=PackedStringArray("zone") instance=ExtResource("13_al4f8")]
-position = Vector2(224, 320)
+position = Vector2(560, 320)
 zone = NodePath("../HorseZone")
-needs_seal = false
+
+[node name="SpiritSealHorse" parent="." unique_id=472685937 node_paths=PackedStringArray("bound") instance=ExtResource("29_b6xhs")]
+position = Vector2(556, 282)
+seal_id = "boz_at"
+bound = NodePath("../BozAt")
+
+[node name="SpiritEchoAt" parent="." unique_id=1693027418 instance=ExtResource("23_hgsx4")]
+position = Vector2(486, 320)
+line = "Ata basınca kaçılmaz. Kaçan delirir, dönen kam olur."
 
 [node name="Birds1" type="Node2D" parent="." unique_id=626632988]
 position = Vector2(1300, 320)

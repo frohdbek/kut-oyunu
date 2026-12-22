@@ -5,7 +5,6 @@ extends Sprite2D
 
 ## Bütün kazıklar: kimlik → [ad, bölüm]. Yol menüsü bu sırayla dizer.
 const POSTS := {
-	"oba_bozkir": ["Oba Bozkırı", "res://scenes/levels/oba/yagmalanmis_oba.tscn"],
 	"kurgan_bati": ["Kurgan Yazısı: Oba yolu", "res://scenes/levels/yazi/kurgan_yazisi.tscn"],
 	"kurgan_agac": ["Kurgan Yazısı: Balbal dizisi", "res://scenes/levels/yazi/kurgan_yazisi.tscn"],
 	"ak_bati": ["Ak Yazı: Dağın ardı", "res://scenes/levels/yazi/ak_yazi.tscn"],

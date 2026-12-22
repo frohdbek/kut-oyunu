@@ -29,6 +29,10 @@ func _ready() -> void:
 	visual.modulate.a = dormant_alpha
 	if hold_time > 0.0:
 		visual.modulate = Color(timed_tint, dormant_alpha)
+	if bound is Horse and (bound as Horse).is_free(): # Eski kayıt: at Oba'dayken çözülmüş olabilir
+		is_untied = true
+		hide()
+		return
 	if GameManager.has_flag(_flag()):
 		is_untied = true
 		hide()

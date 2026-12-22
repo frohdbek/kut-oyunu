@@ -25,7 +25,7 @@ const PEAKS := {
 	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0,
 	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
-	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0,
+	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0, sigit = -9.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
 	unity_on = -8.0, unity_off = -13.0, kut_stretch = -8.0, kut_snap = -4.0, erlik_roar = -7.0, erlik_whip = -8.0,
 	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
@@ -713,6 +713,14 @@ func albasti_death() -> Synth:
 	s.noise(0.6, 2.4, 500.0, 4200.0, 1.5, 0.15, 0.8, 0.6)
 	s.drum(0.0, 0.3, 42.0, 0.6)
 	s.reverb(0.6, 2.4)
+	return s
+
+
+## Sıgıtçının ağıdı: yükselip kırılan kadın sesi, ardında ikinci bir ses.
+func sigit() -> Synth:
+	var s := Synth.new(1.7)
+	s.voice(0.0, 1.4, [430.0, 640.0, 700.0, 660.0, 590.0, 610.0, 470.0, 380.0], [[[820.0, 980.0, 700.0], 5.0, 1.0], [[2100.0, 1700.0], 7.0, 0.5]], 0.8, 0.08, 0.6, 0.12, 0.25)
+	s.voice(0.12, 1.4, [322.0, 480.0, 520.0, 500.0, 440.0, 350.0, 280.0], [[[640.0, 760.0, 520.0], 5.0, 0.8]], 0.4, 0.15, 0.7, 0.1, 0.4)
 	return s
 
 

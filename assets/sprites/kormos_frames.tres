@@ -1,0 +1,310 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kormos.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Idle_4"]
+atlas = ExtResource("sheet")
+region = Rect2(640, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Idle_5"]
+atlas = ExtResource("sheet")
+region = Rect2(800, 0, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 96, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 96, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 96, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_3"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 96, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_4"]
+atlas = ExtResource("sheet")
+region = Rect2(640, 96, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_5"]
+atlas = ExtResource("sheet")
+region = Rect2(800, 96, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_move_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 192, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_move_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 192, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_move_2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 192, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_move_3"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 192, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_move_4"]
+atlas = ExtResource("sheet")
+region = Rect2(640, 192, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Chase_move_5"]
+atlas = ExtResource("sheet")
+region = Rect2(800, 192, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_windup_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 288, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_windup_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 288, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_windup_2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 288, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_active_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 384, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_active_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 384, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_active_2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 384, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_active_3"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 384, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_recovery_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 480, 160, 96)
+
+[sub_resource type="AtlasTexture" id="kormos_dalis_recovery_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 480, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Hurt_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 576, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Hurt_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 576, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Stunned_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 672, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Stunned_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 672, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Stunned_2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 672, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Stunned_3"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 672, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Dead_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 768, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Dead_1"]
+atlas = ExtResource("sheet")
+region = Rect2(160, 768, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Dead_2"]
+atlas = ExtResource("sheet")
+region = Rect2(320, 768, 160, 96)
+
+[sub_resource type="AtlasTexture" id="Dead_3"]
+atlas = ExtResource("sheet")
+region = Rect2(480, 768, 160, 96)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_5")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Chase_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_5")
+}],
+"loop": true,
+"name": &"Chase",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Chase_move_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Chase_move_5")
+}],
+"loop": true,
+"name": &"Chase_move",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_windup_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_windup_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_windup_2")
+}],
+"loop": false,
+"name": &"kormos_dalis_windup",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_active_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_active_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_active_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_active_3")
+}],
+"loop": true,
+"name": &"kormos_dalis_active",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_recovery_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("kormos_dalis_recovery_1")
+}],
+"loop": false,
+"name": &"kormos_dalis_recovery",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Hurt_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Hurt_1")
+}],
+"loop": false,
+"name": &"Hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Stunned_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Stunned_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Stunned_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Stunned_3")
+}],
+"loop": true,
+"name": &"Stunned",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Dead_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Dead_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Dead_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Dead_3")
+}],
+"loop": false,
+"name": &"Dead",
+"speed": 12.0
+}]

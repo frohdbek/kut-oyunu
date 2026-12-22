@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+is_spirit = true
+windup = 0.7
+active = 0.42
+recovery = 0.7
+damage = 20
+knockback = 130
+stamina_cost = 0.0
+block_stamina_cost = 22
+lunge_speed = 330
+size = Vector2(52, 24)
+offset = Vector2(22, -28)
+hit_stop_frames = 2
+shake = 2.0
+animation = "kormos_dalis"
+swing_sound = &"swing_heavy"
+glint_offset = Vector2(-4, -62)

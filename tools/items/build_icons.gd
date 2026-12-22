@@ -492,19 +492,19 @@ func _kartal_tuyu(canvas: Canvas) -> void:
 	canvas.dot(Vector2(-6, 8), Palette.OUTLINE)
 
 
-## Çalınan Can: avuç içi kadar, kızıl, damarlı; içinden ışık sızar, altından bir damla düşer.
+## Çalınan Can: iki dilimli, ortası kor; ak parmaklar altından kavramış.
 func _calinan_can(canvas: Canvas) -> void:
-	canvas.ellipse(Vector2(-2, -1), Vector2(6.5, 5.5), Palette.CRIMSON)
-	canvas.ellipse(Vector2(4, 0), Vector2(4.5, 4), Palette.CRIMSON)
-	canvas.line(Vector2(-6, -2), Vector2(5, 1), Palette.EMBER[1])
-	canvas.line(Vector2(-2, -4), Vector2(0, 2), Palette.EMBER[1])
-	canvas.dot(Vector2(-3, -3), Palette.EMBER[3])
-	canvas.dot(Vector2(-2, -3), Palette.GOLD[3])
-	canvas.dot(Vector2(-3, -2), Palette.EMBER[3])
-	canvas.line(Vector2(-1, -7), Vector2(1, -10), Palette.PALE[2])
-	canvas.line(Vector2(1, -10), Vector2(4, -9), Palette.PALE[3])
-	canvas.line(Vector2(0, 5), Vector2(0, 7), Palette.CRIMSON[2])
-	canvas.dot(Vector2(0, 10), Palette.CRIMSON[3])
+	canvas.line(Vector2(0, -5), Vector2(1, -10), Palette.BONE[2])
+	canvas.line(Vector2(1, -5), Vector2(2, -10), Palette.BONE[1])
+	canvas.merged([[Vector2(-3, -4), Vector2(-5, 3), 2.6, 4.2]], Palette.CRIMSON, Palette.CRIMSON[0])
+	canvas.merged([[Vector2(4, -4), Vector2(5, 2), 2.4, 3.6]], Palette.CRIMSON, Palette.CRIMSON[0])
+	canvas.line(Vector2(0, -4), Vector2(0, 4), Palette.EMBER[3])
+	canvas.dot(Vector2(0, -1), Palette.GOLD[3])
+	canvas.line(Vector2(-1, 0), Vector2(-6, 2), Palette.EMBER[2])
+	canvas.line(Vector2(1, 0), Vector2(6, -1), Palette.EMBER[2])
+	for x: float in [-6.0, -2.0, 2.0, 6.0]:
+		canvas.line(Vector2(x * 0.4, 9), Vector2(x, 5), Palette.PALE[2])
+		canvas.line(Vector2(x, 5), Vector2(x, 2), Palette.PALE[3])
 
 
 ## Demir Asa: ucu çatallı, halkalı uzun demir.

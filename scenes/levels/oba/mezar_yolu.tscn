@@ -41,6 +41,9 @@
 [ext_resource type="PackedScene" path="res://scenes/bosses/albasti/albasti_arena.tscn" id="34_qtbey"]
 [ext_resource type="PackedScene" path="res://scenes/objects/rest/ardicli_mezar.tscn" id="35_mqs4r"]
 [ext_resource type="Resource" path="res://data/items/calinan_can.tres" id="36_2jl8h"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/calinan_can_frames.tres" id="can_frames"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sigitci/sigitci.tscn" id="sigitci"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/kormos/kormos.tscn" id="kormos"]
 [ext_resource type="PackedScene" path="res://scenes/objects/thorn_wall.tscn" id="37_ajqw4"]
 
 [node name="MezarYolu" type="Node2D" unique_id=379125551]
@@ -168,10 +171,10 @@ start_facing = 1
 [node name="KaraGolge2" parent="." unique_id=1051353858 instance=ExtResource("18_i7nj1")]
 position = Vector2(968, 448)
 
-[node name="Uzut2" parent="." unique_id=488420462 instance=ExtResource("16_kjkfq")]
+[node name="Sigitci1" parent="." unique_id=488420462 instance=ExtResource("sigitci")]
 position = Vector2(888, 664)
 
-[node name="Uzut3" parent="." unique_id=65209379 instance=ExtResource("16_kjkfq")]
+[node name="Kormos1" parent="." unique_id=65209379 instance=ExtResource("kormos")]
 position = Vector2(1560, 488)
 
 [node name="Arcura1" parent="." unique_id=1927896693 instance=ExtResource("19_c81py")]
@@ -402,6 +405,7 @@ guide_lines = PackedStringArray("Sarısı kaçar, karası kaçmaz. Aşağıda du
 [node name="CalinanCan" parent="." unique_id=969893778 instance=ExtResource("20_21lk8")]
 position = Vector2(1128, 1024)
 goods = ExtResource("36_2jl8h")
+world_frames = ExtResource("can_frames")
 title = "ÇALINAN CAN"
 description = "Kök düğümünü ruhunla çöz.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"

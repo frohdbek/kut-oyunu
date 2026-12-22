@@ -22,7 +22,7 @@ const FLAG := "at:boz_at" ## Atın bulunduğu; bütün bölgelerdeki kazıklar b
 @export var graze_after := 7.0 ## Bekleyen at bu kadar sonra otlamaya başlar, sn
 @export var leave_time := 0.7 ## Bozkırın dışında bırakılan atın gözden kaybolma süresi, sn
 @export var call_speed := 230.0 ## Çağrılınca koşusu, px/sn
-@export var call_side := 30.0 ## Alp'in ne kadar yanında durur, px
+@export var call_side := 26.0 ## Alp'in ne kadar yanında durur, px
 @export var call_reach := 320.0 ## Daha uzaktaysa at ekranın hemen dışından koşarak gelir, px
 @export var wild_tint := Color(0.62, 0.66, 0.82, 0.8) ## Kutsuz atın soluk rengi
 @export var start_facing := -1
@@ -43,6 +43,7 @@ var _breath_left := 2.0
 func _ready() -> void:
 	add_to_group(&"horses")
 	process_priority = 100
+	process_physics_priority = 100 # Alp yürüdükten sonra: at bir kare geride kalmasın
 	# Karakterler gibi kenar ışığı alır ki gecede seçilsin.
 	var paint := ShaderMaterial.new()
 	paint.shader = SpriteVisual.SHADER

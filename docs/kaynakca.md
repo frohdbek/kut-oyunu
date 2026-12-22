@@ -566,3 +566,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
   - *Ak kayın* (Ak Yazı) ve *altın yapraklı bay kayın* (Bayterek): Kam duasında kayına "altın yapraklı", "sekiz gölgeli", "dokuz köklü" denir (İnan, s. 64). Öbür kayının ak yapraklı olması [YORUM].
   - *Demir kavak* (Yer Ucu): Altay masallarında göğün direği olan "temir terek" (Ögel M2, s. 474, 480); Yakutlarda yerin ortasından Kutup Yıldızı'na uzanan demir ağaç (Ögel M2, s. 172). Perçinler ve zincirler [UYDURMA].
 - **Ballı talkan (OT-35):** Yağda kavrulmuş una kimi Türkler "talkan" der; Harezmşah çevresinin kaynaklarında talkan bal ile karıştırılır (Ögel, *Türk Kültür Tarihine Giriş* IV, s. 403–404). Kervan azığı olması ve gücü o an yerine getirmesi [YORUM].
+
+### Oba'nın hayaletleri (OT-54)
+- **Körmös:** Altay'da ölülerin insanlara yaklaşan ruhları; aş verilirse yatışırlar (İnan, *Tarihte ve Bugün Şamanizm*, s. 18). Savaşta ölmüş, aşı verilmemiş bir yiğit olması, dalışı ve dalarken bedene bürünmesi [YORUM].
+- **Sıgıtçı:** Yuğda ağlayanlar; *yogçı* sözü Orhon yazıtlarında geçer (İnan, s. 192), yas tutanlar yüzlerini bıçakla keser (İnan, s. 177-178). Ağıdı dinmeyen bir ruh olması ve sesiyle yaralaması [UYDURMA].

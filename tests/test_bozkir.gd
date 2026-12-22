@@ -109,7 +109,7 @@ func _test_mounted_arrival() -> void:
 	await _open(KURGAN)
 	_check("at bulunmadan geçide yaya varılıyor", _player.horse == null)
 	var horse: Node2D = _level.get_node("BozAt")
-	_check("at bulunmadan geçitte at yok", not horse.visible)
+	_check("at bulunmadan bozkırda kutsuz otluyor (OT-52)", horse.visible and horse.mode == horse.Mode.WILD and not horse.take.enabled)
 	await _close()
 	_game.set_flag("at:boz_at")
 	_game.start_travel("oba_yazi", 100.0, 3, true)
@@ -120,7 +120,7 @@ func _test_mounted_arrival() -> void:
 	_check("varış yeri çıkışın yanında", _player.global_position.distance_to(exit.position + exit.arrival_offset) < 4.0)
 	_check("geçidin bütün yüzeyinde ata binilir", horse.zone.contains(Vector2(100, 310)) and horse.zone.contains(Vector2(5980, 310)))
 	await _close()
-	for path in [OBA, AK]:
+	for path in [AK]:
 		var level: Node = load(path).instantiate()
 		var zone: Node2D = level.get_node("HorseZone")
 		var exits: Array = level.get_children().filter(func(n: Node) -> bool: return n.name.begins_with("Exit") and n.get("target_level") in [KURGAN, MAGARA, OBA])
@@ -198,21 +198,17 @@ func _test_landmark() -> void:
 	await _close()
 
 
-## OT-10: ön planda Boz At'tan başka at yok; uzakta sırtın üstünden dörtnala geçen sürü var.
+## OT-52, OT-53: Boz At Kurgan Yazısı'nda, Oba'da ata binilmez; arka planda koşan at yok.
 func _test_herd() -> void:
 	await _open(KURGAN)
-	_check("ön planda başka at yok", get_nodes_in_group(&"horses").size() == 1 and not _level.has_node("Herd1"))
-	_check("yeni bozkıra girince at ortada yok", not _level.get_node("BozAt").visible)
-	var distant: Node2D = _level.get_node("Background/Near/DistantHerd")
-	_check("uzak sürü paralaks katmanında", distant.get_parent().get_class() == "Parallax2D" and distant.get_child_count() >= 6)
-	distant._time = 5.0
-	await _frames(2)
-	var runner: Node2D = distant.get_child(0)
-	_check("uzak sürü sırtın üstünde dörtnalda", runner.visible and runner.animation == &"Gallop"
-			and absf(runner.position.y - distant.ridge_at(runner.position.x)) < 4.0 and distant.ridge_at(100.0) > 150.0)
-	distant._time = 40.0
-	await _frames(2)
-	_check("geçtikten sonra bir süre görünmüyor", not runner.visible)
+	_check("bozkırda Boz At'tan başka at yok", get_nodes_in_group(&"horses").size() == 1 and not _level.get_node("Background/Near").has_node("DistantHerd"))
+	_check("bulunan at bozkırda bekliyor, düğümü yok", _level.get_node("BozAt").mode == 1 and not _level.get_node("SpiritSealHorse").visible)
+	await _close()
+	await _open(OBA)
+	_check("Oba'da at, kazık ve ata binilen yer yok", get_nodes_in_group(&"horses").is_empty() and get_nodes_in_group(&"hitching_posts").is_empty() and not _level.has_node("HorseZone"))
+	_player._buffers[&"call_horse"] = 0.2
+	await _frames(5)
+	_check("Oba'da at çağrılamıyor", _player.horse == null)
 	await _close()
 
 

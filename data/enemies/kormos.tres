@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Resource" path="res://data/items/ardic.tres" id="ardic"]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Resource" path="res://data/attacks/kormos_dalis.tres" id="claw"]
+
+[resource]
+script = ExtResource("1")
+blocks_body = false
+is_spirit = true
+display_name = "Körmös"
+max_health = 1.0
+kut_reward = 50
+poise = 1.0
+drops = Dictionary[Resource, float]({
+ExtResource("ardic"): 0.02
+})
+combo = Array[ExtResource("attack")]([ExtResource("claw")])
+attack_range = 40.0
+attack_cooldown = 2.2
+move_speed = 95
+detection_range = 170
+lose_range = 320
+vertical_range = 200.0
+death_duration = 0.6
+alert_sound = &"klon_vanish"
+death_sound = &"klon_vanish"
+blood_color = Color(0.4, 0.5, 0.85, 1)
