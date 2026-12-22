@@ -33,7 +33,7 @@ func _run() -> void:
 	var intro: Node = _arena.intro
 	_check("ilk girişte giriş sahnesi", is_instance_valid(intro) and intro.is_blocking())
 	if is_instance_valid(intro):
-		_check("Göktürk harfli ad ve Türkçe ad", intro.runes.texture != null and intro.title.text == "ALBASTI")
+		_check("Göktürk harfli ad ve Türkçe ad", intro.runes.texture != null and intro.title.text == "Albastı")
 	_check("giriş sürerken alp kilitli, boss bekliyor", _player.input_locked and boss.state_machine.current.name == &"Idle")
 	_check("giriş görüldü diye kayda geçiyor", game.has_flag(_arena.intro_flag()))
 	for code: Key in [KEY_ENTER, KEY_J, KEY_SPACE]:

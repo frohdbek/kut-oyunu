@@ -156,7 +156,7 @@ func _draw_wait(center: Vector2, radius: float, ratio: float, is_refused: bool) 
 
 
 ## Koyu çevreli küçük yazı; width verilirse ortalanır.
-static func write(on: CanvasItem, font: Font, at: Vector2, text: String, color: Color, width := -1.0, size := 8) -> void:
+static func write(on: CanvasItem, font: Font, at: Vector2, text: String, color: Color, width := -1.0, size := 9) -> void:
 	var side := HORIZONTAL_ALIGNMENT_LEFT if width < 0.0 else HORIZONTAL_ALIGNMENT_CENTER
 	on.draw_string_outline(font, at, text, side, width, size, 3, Color(0.03, 0.03, 0.07, color.a))
 	on.draw_string(font, at, text, side, width, size, color)

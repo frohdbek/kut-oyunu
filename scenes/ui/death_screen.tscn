@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/ui/death_screen.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="2"]
+[ext_resource type="FontVariation" path="res://assets/fonts/grenze/title.tres" id="title_font"]
+
 
 [node name="DeathScreen" type="CanvasLayer"]
 layer = 5
@@ -21,8 +23,9 @@ anchor_bottom = 1.0
 theme_override_colors/font_color = Color(0.7, 0.12, 0.14, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.02, 0.04, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 32
-text = "KUTUN SAVRULDU"
+theme_override_fonts/font = ExtResource("title_font")
+theme_override_font_sizes/font_size = 42
+text = "Kutun Savruldu"
 horizontal_alignment = 1
 vertical_alignment = 1
 

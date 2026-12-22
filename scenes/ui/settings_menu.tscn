@@ -183,7 +183,7 @@ script = ExtResource("4")
 [node name="Note" type="Label" parent="Center/Panel/Body/Pages/DisplayPage"]
 layout_mode = 2
 theme_type_variation = &"FadedLabel"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 text = "Düşük efektte ışıma, sis ve menü kıpırtıları kapanır."
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -217,5 +217,5 @@ text = "Bütün tuşları varsayılana döndür"
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HintLabel"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 horizontal_alignment = 1

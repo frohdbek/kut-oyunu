@@ -150,19 +150,19 @@ theme_override_constants/separation = 0
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 
 [node name="Status" type="Label" parent="Center/Panel/Body/Columns/Details/Header/Titles"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"FadedLabel"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 
 [node name="Stats" type="Label" parent="Center/Panel/Body/Columns/Details/Header/Titles"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatLabel"
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 theme_override_constants/line_spacing = 0
 
 [node name="Lore" type="PanelContainer" parent="Center/Panel/Body/Columns/Details"]
@@ -176,7 +176,7 @@ custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_vertical = 0
 theme_type_variation = &"LoreLabel"
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 autowrap_mode = 3
 
 [node name="BeltRow" type="HBoxContainer" parent="Center/Panel/Body/Columns/Details"]
@@ -187,7 +187,7 @@ theme_override_constants/separation = 6
 [node name="Title" type="Label" parent="Center/Panel/Body/Columns/Details/BeltRow"]
 layout_mode = 2
 theme_type_variation = &"StatLabel"
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 text = "Kemer"
 
 [node name="Belt" type="Control" parent="Center/Panel/Body/Columns/Details/BeltRow"]
@@ -198,5 +198,5 @@ script = ExtResource("belt")
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HintLabel"
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 horizontal_alignment = 1

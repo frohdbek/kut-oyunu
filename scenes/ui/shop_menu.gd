@@ -36,7 +36,7 @@ func open(merchant: Bezirgan) -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.pressed.connect(_buy.bind(item, button))
 		button.focus_entered.connect(_describe.bind(item))
-		button.add_theme_font_size_override(&"font_size", 9)
+		button.add_theme_font_size_override(&"font_size", 10)
 		button.add_theme_constant_override(&"icon_max_width", 18)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		goods_grid.add_child(button)

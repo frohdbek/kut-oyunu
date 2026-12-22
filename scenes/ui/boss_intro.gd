@@ -32,7 +32,7 @@ func play(boss: Node2D, player: Player, rune_texture: Texture2D, display_name: S
 	_left = duration if full else minf(duration, 1.4)
 	runes.texture = rune_texture
 	runes.visible = rune_texture != null
-	title.text = display_name.to_upper()
+	title.text = UI.title_case(display_name)
 	epithet.text = subtitle
 	epithet.visible = full and not subtitle.is_empty()
 	top_bar.visible = full

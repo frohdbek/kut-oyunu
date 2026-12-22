@@ -65,5 +65,5 @@ func _key(slot: int) -> String:
 
 func _write(font: Font, at: Vector2, text: String, side: HorizontalAlignment, color: Color) -> void:
 	var width := SLOT.get_width() - 1.0 if side == HORIZONTAL_ALIGNMENT_RIGHT else -1.0
-	draw_string_outline(font, at, text, side, width, 7, 3, Color(0.03, 0.03, 0.07))
-	draw_string(font, at, text, side, width, 7, color)
+	draw_string_outline(font, at, text, side, width, 8, 3, Color(0.03, 0.03, 0.07))
+	draw_string(font, at, text, side, width, 8, color)

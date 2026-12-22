@@ -126,7 +126,7 @@ func _test_death_screen() -> void:
 	_check("ölüm ekranı baştan gizli", not screen.visible)
 	player.die()
 	await _frames(60)
-	_check("ölünce KUTUN SAVRULDU", screen.visible and screen.message.text == "KUTUN SAVRULDU"
+	_check("ölünce KUTUN SAVRULDU", screen.visible and screen.message.text == "Kutun Savruldu"
 			and screen.message.modulate.a > 0.9 and player.is_dead())
 	await _tap(KEY_ESCAPE)
 	await _frames(240)

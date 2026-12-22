@@ -192,7 +192,7 @@ func _cell(text: String, variation: StringName) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.theme_type_variation = variation
-	label.add_theme_font_size_override(&"font_size", 8)
+	label.add_theme_font_size_override(&"font_size", 9)
 	return label
 
 

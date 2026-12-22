@@ -50,6 +50,16 @@ func _input(event: InputEvent) -> void:
 		device_changed.emit()
 
 
+## Gotik başlık yazısı bütünüyle büyük harfle okunmaz: "KARA ORMAN" → "Kara Orman". Türkçe I / İ korunur.
+func title_case(text: String) -> String:
+	var words := text.replace("İ", "i").replace("I", "ı").to_lower().split(" ")
+	for i in words.size():
+		if words[i] != "":
+			var first := words[i][0]
+			words[i] = ("İ" if first == "i" else "I" if first == "ı" else first.to_upper()) + words[i].substr(1)
+	return " ".join(words)
+
+
 ## "Enter seç    Esc geri" gibi bir satır. pairs: [[ipucu adı, söz], ...]
 func hint(pairs: Array) -> String:
 	var parts: Array[String] = []

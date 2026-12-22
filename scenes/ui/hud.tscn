@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/frames/yarmak.png" id="yarmak"]
 [ext_resource type="Script" path="res://scenes/ui/status_row.gd" id="status_row"]
 [ext_resource type="Script" path="res://scenes/ui/spell_wheel.gd" id="spell_wheel"]
+[ext_resource type="FontVariation" path="res://assets/fonts/grenze/title.tres" id="title_font"]
+
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1")
@@ -96,7 +98,7 @@ offset_left = 8.0
 offset_top = 48.0
 offset_right = 24.0
 offset_bottom = 62.0
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
 theme_override_constants/outline_size = 3
 text = "0"
@@ -108,7 +110,7 @@ offset_left = 8.0
 offset_top = 61.0
 offset_right = 108.0
 offset_bottom = 75.0
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.66, 0.69, 0.76, 1)
 theme_override_constants/outline_size = 3
 
@@ -137,7 +139,7 @@ offset_top = 4.0
 offset_right = -20.0
 offset_bottom = 20.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.96, 0.76, 0.36, 1)
 theme_override_constants/outline_size = 3
 text = "0"
@@ -167,7 +169,7 @@ offset_top = 17.0
 offset_right = -20.0
 offset_bottom = 33.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.86, 0.62, 0.4, 1)
 theme_override_constants/outline_size = 3
 text = "0"
@@ -192,7 +194,8 @@ visible = false
 anchor_right = 1.0
 offset_top = 64.0
 offset_bottom = 92.0
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("title_font")
+theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
 theme_override_constants/outline_size = 4
 horizontal_alignment = 1
@@ -220,7 +223,7 @@ offset_left = 40.0
 offset_top = -46.0
 offset_right = -40.0
 offset_bottom = -14.0
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.72, 0.87, 0.97, 1)
 theme_override_constants/outline_size = 4
 horizontal_alignment = 1
@@ -257,7 +260,7 @@ offset_left = 14.0
 offset_right = 306.0
 offset_bottom = 14.0
 theme_type_variation = &"HeaderLabel"
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 11
 theme_override_constants/outline_size = 3
 
 [node name="Bar" type="Control" parent="BossPanel"]

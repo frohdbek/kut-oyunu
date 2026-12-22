@@ -111,7 +111,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 ## 15. ARAYÜZ
 
 - [x] **OT-50** Zehirlenince çıkan gösterge büyü arayüzünün üstüne biniyor. Bütün durum göstergelerini (zehir, yanma vb.) çakışmayacak şekilde yeniden yerleştir.
-- [~] **OT-51** Fontları tamamen değiştir. Karanlık ve mitolojik havaya uysun, Türkçe karakterleri desteklesin. Önce 2–3 öneri gösterilecek.
+- [x] **OT-51** Fontları tamamen değiştir. Karanlık ve mitolojik havaya uysun, Türkçe karakterleri desteklesin. Önce 2–3 öneri gösterilecek.
 
 ## 16. AT
 
@@ -260,5 +260,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-77:** Zafer yazısından 4,5 saniye sonra zafer ekranı: yolculuğun dökümü, "Tamu'da Kal" ve "Ana Menüye Dön". **OT-33 ("şimdilik dokunma") bununla değişti;** üç son hâlâ sonraki aşamada.
 - **Denge:** Erlik'in canı 2700'den 2800'e çıktı (Kara Kuş güçlendiği için), form 2 ve 3'ün hasarı biraz düştü (0,95). Denetim oyuncusu savaşı 149 saniyede kazanıyor.
 - **OT-78:** Plan `docs/giris_bolumu.md` içinde, onay bekliyor. Uygulanmadı.
+- **OT-51 (onaylandı: A):** Başlıklar Grenze Gotisch, bütün öteki yazılar Grenze (`assets/fonts/grenze/`, OFL 1.1, lisansı pakete girer). Gotik yazı bütünüyle büyük harfle okunmadığı için başlıklar "Kara Orman" biçiminde yazılır (`UI.title_case`). Yazı boyları bir punto büyüdü.
 
 ## Ertelenenler

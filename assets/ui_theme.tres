@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="FontVariation" path="res://assets/fonts/grenze/body.tres" id="body"]
+[ext_resource type="FontVariation" path="res://assets/fonts/grenze/title.tres" id="title"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/panel.png" id="panel"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/inset.png" id="inset"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/strip.png" id="strip"]
@@ -136,7 +138,8 @@ texture_margin_right = 1.0
 texture_margin_bottom = 2.0
 
 [resource]
-default_font_size = 10
+default_font = ExtResource("body")
+default_font_size = 11
 Button/colors/font_color = Color(0.79, 0.74, 0.62, 1)
 Button/colors/font_hover_color = Color(0.79, 0.74, 0.62, 1)
 Button/colors/font_focus_color = Color(1, 0.88, 0.56, 1)
@@ -150,7 +153,7 @@ Button/styles/hover_pressed = SubResource("button_focus")
 Button/styles/disabled = SubResource("button_disabled")
 Button/styles/focus = SubResource("button_focus")
 KeyButton/base_type = &"Button"
-KeyButton/font_sizes/font_size = 8
+KeyButton/font_sizes/font_size = 9
 KeyButton/colors/font_color = Color(0.86, 0.82, 0.73, 1)
 KeyButton/colors/font_focus_color = Color(1, 0.88, 0.56, 1)
 KeyButton/styles/normal = SubResource("tab")
@@ -186,7 +189,8 @@ StripPanel/styles/panel = SubResource("strip")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(0.96, 0.76, 0.36, 1)
 TitleLabel/constants/outline_size = 4
-TitleLabel/font_sizes/font_size = 14
+TitleLabel/font_sizes/font_size = 19
+TitleLabel/fonts/font = ExtResource("title")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/colors/font_color = Color(0.96, 0.76, 0.36, 1)
 HintLabel/base_type = &"Label"

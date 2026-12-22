@@ -94,7 +94,7 @@ func is_blind() -> bool:
 
 ## Bölgeye girince ekran ortasında beliren bölge adı.
 func show_title(text: String) -> void:
-	_title_tween = _fade_text(title_label, text, title_hold, _title_tween)
+	_title_tween = _fade_text(title_label, UI.title_case(text), title_hold, _title_tween)
 
 
 ## Ekranın altında beliren söz (Asena).

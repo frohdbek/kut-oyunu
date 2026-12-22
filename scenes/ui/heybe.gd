@@ -239,7 +239,7 @@ func _refresh() -> void:
 		var empty := Label.new()
 		empty.text = "Heybenin bu gözü boş."
 		empty.theme_type_variation = &"FadedLabel"
-		empty.add_theme_font_size_override(&"font_size", 8)
+		empty.add_theme_font_size_override(&"font_size", 9)
 		rows.add_child(empty)
 	for i in items.size():
 		rows.add_child(_row(items[i], i == index))
@@ -264,7 +264,7 @@ func _row(item: ItemData, is_selected: bool) -> Control:
 	row.icon = item.icon
 	row.text = item.display_name
 	row.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	row.add_theme_font_size_override(&"font_size", 9)
+	row.add_theme_font_size_override(&"font_size", 10)
 	row.custom_minimum_size.y = ROW_HEIGHT
 	row.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for side: StringName in [&"normal", &"hover", &"disabled"]:
@@ -290,7 +290,7 @@ func _row(item: ItemData, is_selected: bool) -> Control:
 			var label := Label.new()
 			label.text = mark.trim_suffix(" *")
 			label.theme_type_variation = &"HeaderLabel" if _is_worn(item) else &"StatLabel"
-			label.add_theme_font_size_override(&"font_size", 8)
+			label.add_theme_font_size_override(&"font_size", 9)
 			tag.add_child(label)
 		row.add_child(tag)
 	return row
