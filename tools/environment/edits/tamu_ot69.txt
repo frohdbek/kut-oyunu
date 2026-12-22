@@ -1,0 +1,20 @@
+# OT-69 Oba'ya çıkan geçit kapandı; yerinde adakların odasına inen kuyu ve otağın önüne çıkan yol
+remove ExitToOba
+fill 0 77 2 83 #
+fill 3 84 8 91 .
+fill 3 84 8 91 w
+fill 2 92 40 101 .
+fill 2 92 40 101 w
+fill 3 87 5 87 =
+fill 6 90 8 90 =
+fill 3 93 5 93 =
+fill 6 96 8 96 =
+fill 3 99 5 99 =
+fill 41 97 97 101 .
+fill 41 97 97 101 w
+fill 94 99 97 99 =
+fill 19 100 25 101 S
+fill 28 97 33 97 =
+fill 54 101 60 101 S
+fill 70 100 76 101 S
+move KurutYol 200 1344

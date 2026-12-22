@@ -1,6 +1,7 @@
 class_name BlackWater
 extends Node2D
-## Pay-Tengis'in kara suyu: düşeni yutar, yaralar ve son bastığı kıyıya geri atar.
+## Pay-Tengis'in kara suyu: düşeni yutar, ağır yaralar ve geri püskürtür: beden sudan fırlayıp en yakın
+## batan taşa ya da kıyıya iner.
 ## Düğümün yeri suyun ortası, kıyı zemininin hizasıdır. Batan taşlar (`sinking_stone.tscn`) üstünde durur.
 
 const SURFACE := 7.0 ## Suyun yüzü kıyıdan bu kadar aşağıda, px
@@ -8,6 +9,7 @@ const SWALLOW := 22.0 ## Ayak bu kadar batınca yutar, px
 const SHORE_REACH := 320.0 ## Kıyı sayılan zeminin sudan en çok uzaklığı, px
 
 @export var size := Vector2(240, 100)
+@export var leap := 74.0 ## Püskürtünün iniş yerini aştığı yükseklik, px
 @export var attack: AttackData
 @export var deep := Color(0.02, 0.012, 0.022)
 @export var face := Color(0.16, 0.05, 0.07)
@@ -41,13 +43,40 @@ func _swallow(player: Player, x: float) -> void:
 	_ripples.append(Vector2(x, 0.0))
 	AudioManager.play_at(&"yutpa_gulp", player.global_position)
 	GameFeel.spawn_particles(get_parent(), to_global(Vector2(x, SURFACE)), 0, shine, 10)
-	player.velocity = Vector2.ZERO
-	player.global_position = _shore
-	player.camera.reset_smoothing()
 	var hit := HitInfo.new()
 	hit.attack = attack
 	hit.damage = attack.damage
-	player.hurtbox.receive(hit)
+	if player.hurtbox.receive(hit) == Hurtbox.Result.IGNORED:
+		player.health.take_damage(attack.damage) # Takla suyun içinde korumaz
+	if player.is_dead():
+		player.state_machine.transition_to(&"Dead")
+		return
+	GameFeel.shake(4.0)
+	GameFeel.spawn_particles(get_parent(), to_global(Vector2(x, SURFACE)), 0, shine, 18)
+	_hurl(player)
+
+
+## En yakın iniş yerine kavisli atış: tepe, inişin `leap` kadar üstünde.
+func _hurl(player: Player) -> void:
+	var from := player.global_position
+	var goal := _landing(from)
+	var rise := player.stats.rise_gravity()
+	var height := maxf(from.y - goal.y, 0.0) + leap
+	var up := sqrt(2.0 * rise * height)
+	var time := up / rise + sqrt(2.0 * (height - (from.y - goal.y)) / player.stats.fall_gravity())
+	player.fling(Vector2((goal.x - from.x) / time, -up), time + 0.1)
+
+
+## Suyun üstündeki ayakta taşlar ve son basılan kıyı içinde en yakını.
+func _landing(from: Vector2) -> Vector2:
+	var best := _shore
+	for node: Node in get_tree().get_nodes_in_group(&"traps"):
+		var stone := node as RottenPlank
+		if stone == null or stone.is_fallen or stone._tween != null:
+			continue
+		if absf(to_local(stone.global_position).x) < size.x * 0.5 and stone.global_position.distance_to(from) < best.distance_to(from):
+			best = stone.global_position
+	return best
 
 
 func _draw() -> void:

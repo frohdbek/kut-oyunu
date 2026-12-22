@@ -13,8 +13,7 @@ regions = Array[Dictionary]([{
 &"color": Color(0.34117648, 0.40784314, 0.627451, 1),
 &"exits": {
 "oba_mezar": Vector2(108.5, 55),
-"oba_yazi": Vector2(186, 20),
-"tamu_oba": Vector2(191.5, 41)
+"oba_yazi": Vector2(186, 20)
 },
 &"id": "yagmalanmis_oba",
 &"is_under": false,
@@ -210,7 +209,6 @@ regions = Array[Dictionary]([{
 },
 &"color": Color(0.7529412, 0.2509804, 0.21176471, 1),
 &"exits": {
-"tamu_oba": Vector2(1.5, 84),
 "yer_tamu": Vector2(1.5, 12)
 },
 &"id": "tamu",

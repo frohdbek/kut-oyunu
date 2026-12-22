@@ -152,8 +152,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 23. TAMU
 
-- [ ] **OT-68** Gölün üstündeki basamaklardan düşünce oyuncu zemine geri ışınlanmasın. Çok can kaybetsin ve yukarı doğru sıçrayarak basamaklara geri dönsün.
-- [ ] **OT-69** Tamu'dan Kurgan Yazısı'na açılan çıkışı kaldır. Bu çıkış Tamu'nun içinde başka bir odaya açılsın.
+- [x] **OT-68** Gölün üstündeki basamaklardan düşünce oyuncu zemine geri ışınlanmasın. Çok can kaybetsin ve yukarı doğru sıçrayarak basamaklara geri dönsün.
+- [x] **OT-69** Tamu'dan Kurgan Yazısı'na açılan çıkışı kaldır. Bu çıkış Tamu'nun içinde başka bir odaya açılsın.
 
 ## 24. ERLİK HAN
 
@@ -249,5 +249,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-65:** Leylek diye görülen yaratık Bayterek'in yaban kazıdır (gök kazı, kaz yolu inancı). Kaldırılmadı, baştan çizildi: S boyun, kat kat kanat telekleri, kara uçlar; uykuda gagasını sırtına gömer, uçarken bacaklarını geriye toplar. Sırt hizası ve yolculuk değişmedi.
 - **OT-66:** Savaş, alp yuvanın zeminine ayağını basınca başlar (`BossArena.needs_footing`); delikten tırmanırken başlamaz. Savaş sürerken delik kapalıdır (`Lid`), kimse yanlışlıkla aşağı düşmez.
 - **OT-67:** Yuvaya sekiz dal eklendi (dördü 3, dördü 6 karo yüksekte). Alp yerden 14 pikselden yüksekteyse (dalda ya da havada) vuruşunun %75'i işler; yerden uzanan vuruş eskisi gibi %15. Yavruların düğümünü çözmek yine en büyük açıklıktır. Denge için can 1900 → 2300.
+- **OT-68:** Kara su artık ışınlamaz: düşen 45 can yitirir (önce 28), sonra su bedeni havaya püskürtür; alp kavis çizip en yakın batan taşa ya da kıyıya iner. Taklanın dokunulmazlığı suda korumaz.
+- **OT-69:** Tamu'dan Kurgan Yazısı'na giden doğrudan bir geçit yoktu; kastedilenin ölüler yolunun ucundan Oba'nın kurgan tüneline çıkan geçit olduğunu varsaydım. O geçit iki yandan da kalktı. Yerinde bir kuyu var: **adakların odası**na iner (balballar, Kalkanlı Gölge, onuncu kara polad), oradan alçak bir geçitle otağın önündeki ocağa çıkılır. Oba'daki tünelin ucu kaya oldu.
 
 ## Ertelenenler

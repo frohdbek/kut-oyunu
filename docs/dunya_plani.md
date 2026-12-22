@@ -502,7 +502,6 @@ flowchart LR
     B4 ==>|"Kara Kuş taşır (boss sonrası)"| YU["Y3 Yer Ucu"]
     AY -.-|"kök yolu (Kara Kuş sonrası açılır)"| YU
     YU -->|yer_tamu| T["5 Tamu"]
-    T -.->|"tamu_oba (tek yön, kısayol)"| OBA
     KZ(("Kazık Yolu")) -.-|at| OBA
     KZ -.-|at| KY
     KZ -.-|at| AY

@@ -78,7 +78,7 @@ func _run() -> void:
 		top = mini(top, c.y)
 	_check("otağdan ocağa geri çıkılıyor (%d)" % top, up.has(start))
 	for place: Array in [["kıl köprülerin altı", Vector2i(110, 41)], ["demirhanenin doğusu", Vector2i(225, 57)], ["Pay-Tengis'in batı kıyısı", Vector2i(20, 61)],
-			["sarı çöl", Vector2i(200, 79)], ["Oba yolu", Vector2i(5, 83)]]:
+			["sarı çöl", Vector2i(200, 79)], ["adakların odası", Vector2i(30, 101)]]:
 		_check("%s: gidiliyor ve dönülüyor" % place[0], down.has(place[1]) and _reachable(place[1]).has(start))
 	level.queue_free()
 	save.delete_save()

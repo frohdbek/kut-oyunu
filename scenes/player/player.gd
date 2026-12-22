@@ -52,6 +52,7 @@ var is_invulnerable := false
 ## Heybe açıkken oyuncu tuşlara tepki vermez; oyun ise durmaz.
 var input_locked := false
 ## Kut bedenle bir: alp gök rengi yanar, ruhu ayrılmaz, Tin sürekli azalır (`unite`).
+var is_flung := false ## Fırlatıldı: yere değene kadar savrulur (`fling`)
 var is_united := false
 var roll_age := 0.0 ## Taklanın başından beri geçen süre
 var wind := 0.0 ## Bu karede esen yelin sürüklediği hız (Kara Kuş'un kasırgası); her karede yeniden verilir
@@ -974,6 +975,16 @@ func shove(direction: int, speed: float, duration: float) -> void:
 	stagger_duration = duration
 	state_machine.transition_to(&"Hurt")
 	velocity = Vector2(direction * speed, -speed * 0.35)
+
+
+## Bedeni verilen hızla fırlatır: yere değene ya da süre bitene kadar sürtünme de tuş da işlemez.
+func fling(speed: Vector2, duration: float) -> void:
+	if is_dead() or horse != null:
+		return
+	stagger_duration = duration
+	state_machine.transition_to(&"Hurt")
+	is_flung = true
+	velocity = speed
 
 
 ## Ara sahne sürerken ve hemen ardından yaralanmaz.

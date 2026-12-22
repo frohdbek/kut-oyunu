@@ -1,6 +1,6 @@
 extends SceneTree
 ## GN-01 testi: Tamu'nun yeni parçaları. Kıl köprü zırhın ağırlığına göre kopar, düğümü çözülünce kopmaz; çekiç, kurşun
-## ve kara su yaralar; üç ocak Alazlama ile yanınca kapı açılır; Oba kapısı önce yalnızca Tamu tarafından açılır.
+## ve kara su yaralar; üç ocak Alazlama ile yanınca kapı açılır; Oba'ya geçit yoktur (OT-69).
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_tamu_genis.gd
 
 const TAMU := "res://scenes/levels/tamu/tamu.tscn"
@@ -87,9 +87,19 @@ func _hazards() -> void:
 	await _frames(20)
 	var shore := _player.global_position
 	_player.global_position = Vector2(97 * 16, 62 * 16 + 4)
+	var full: float = _player.health.current
 	_check("kara su yaralıyor", await _hurt(60))
-	await _frames(20)
-	_check("ve son basılan kıyıya atıyor", _player.global_position.distance_to(shore) < 60.0 and not _player.is_dead())
+	_check("çok can alıyor (%.0f)" % (full - _player.health.current), full - _player.health.current >= 40.0)
+	var biggest := 0.0
+	var last := _player.global_position
+	for i in 240:
+		await physics_frame
+		biggest = maxf(biggest, _player.global_position.distance_to(last))
+		last = _player.global_position
+		if i > 20 and _player.is_on_floor():
+			break
+	_check("ışınlanmıyor, sudan sıçrıyor (en çok %.0f px/kare)" % biggest, biggest < 14.0)
+	_check("basamağa ya da kıyıya iniyor", _player.is_on_floor() and _player.global_position.y <= shore.y + 3.0 and not _player.is_dead())
 	var stone: Node2D = _level.get_node("BatanTas1")
 	_player.respawn(stone.global_position + Vector2(0, -2))
 	await _frames(25)
@@ -113,18 +123,14 @@ func _hearths() -> void:
 	_check("üç ocak yanınca kapı açık", gate.is_open)
 
 
+## OT-69: Oba'ya çıkan geçit kalktı; yolun ucundaki kuyu adakların odasına iner, oradan otağın önüne çıkılır.
 func _gate() -> void:
-	for step: Array in [[-30, false, "Oba'dan açılmıyor"], [30, true, "Tamu tarafından açılıyor"]]:
-		await _open(OBA)
-		var gate: Node2D = _level.get_node("TamuKapisi")
-		_player.respawn(gate.global_position + Vector2(step[0], -2))
-		await _frames(20)
-		gate.interactable.interacted.emit()
-		await _frames(80)
-		_check(step[2], gate.is_open == step[1])
-		await _close()
+	await _open(TAMU)
+	_check("Tamu'dan Oba'ya geçit yok", get_nodes_in_group(&"level_exits").all(func(e: Node) -> bool: return e.target_level != OBA))
+	_check("adakların odasında kara polad", _level.get_node("PoladAdak").position.y > 1500.0)
+	await _close()
 	await _open(OBA)
-	_check("kapı kayıtta açık, iki yana geçiliyor", _level.get_node("TamuKapisi").is_open)
+	_check("Oba'dan Tamu'ya geçit yok", get_nodes_in_group(&"level_exits").all(func(e: Node) -> bool: return e.target_level != TAMU))
 	await _close()
 
 
