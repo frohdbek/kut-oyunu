@@ -157,14 +157,14 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 24. ERLİK HAN
 
-- [ ] **OT-70** Erlik'in arenasını büyüt.
-- [ ] **OT-71** Hata: 3. formda açılan ruh yeteneği oyuncu ölünce açık kalıyor. Ölümde sıfırlansın.
-- [ ] **OT-72** Erlik'in görünüşünü görkemli ve korkutucu bir hale getir.
-- [ ] **OT-73** 2. formun efektlerini düzelt.
-- [ ] **OT-74** 3. forma geçerken karakter uzağa savrulsun.
-- [ ] **OT-75** 3. formda Erlik'in görünüşü değişsin: Üstündeki giysi yırtılsın.
-- [ ] **OT-76** Ruh çekme sahnesi daha görkemli olsun.
-- [ ] **OT-77** Erlik yenilince "alacağını aldı" yazıp oyun bitiyor. Sonlar yapılana kadar en azından bir zafer ekranı olsun.
+- [x] **OT-70** Erlik'in arenasını büyüt.
+- [x] **OT-71** Hata: 3. formda açılan ruh yeteneği oyuncu ölünce açık kalıyor. Ölümde sıfırlansın.
+- [x] **OT-72** Erlik'in görünüşünü görkemli ve korkutucu bir hale getir.
+- [x] **OT-73** 2. formun efektlerini düzelt.
+- [x] **OT-74** 3. forma geçerken karakter uzağa savrulsun.
+- [x] **OT-75** 3. formda Erlik'in görünüşü değişsin: Üstündeki giysi yırtılsın.
+- [x] **OT-76** Ruh çekme sahnesi daha görkemli olsun.
+- [x] **OT-77** Erlik yenilince "alacağını aldı" yazıp oyun bitiyor. Sonlar yapılana kadar en azından bir zafer ekranı olsun.
 
 ## 25. GİRİŞ BÖLÜMÜ (EĞİTİCİ + HİKÂYE)
 
@@ -251,5 +251,13 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-67:** Yuvaya sekiz dal eklendi (dördü 3, dördü 6 karo yüksekte). Alp yerden 14 pikselden yüksekteyse (dalda ya da havada) vuruşunun %75'i işler; yerden uzanan vuruş eskisi gibi %15. Yavruların düğümünü çözmek yine en büyük açıklıktır. Denge için can 1900 → 2300.
 - **OT-68:** Kara su artık ışınlamaz: düşen 45 can yitirir (önce 28), sonra su bedeni havaya püskürtür; alp kavis çizip en yakın batan taşa ya da kıyıya iner. Taklanın dokunulmazlığı suda korumaz.
 - **OT-69:** Tamu'dan Kurgan Yazısı'na giden doğrudan bir geçit yoktu; kastedilenin ölüler yolunun ucundan Oba'nın kurgan tüneline çıkan geçit olduğunu varsaydım. O geçit iki yandan da kalktı. Yerinde bir kuyu var: **adakların odası**na iner (balballar, Kalkanlı Gölge, onuncu kara polad), oradan alçak bir geçitle otağın önündeki ocağa çıkılır. Oba'daki tünelin ucu kaya oldu.
+- **OT-70:** Otağ 600 pikselden 960 piksele uzadı; direkler, taht, hanın zinciri ve mangallar (beşten yediye) yeni genişliğe yayıldı. Erlik'in atılış ve kamçı erişimi de büyüdü.
+- **OT-71:** Birlik artık yenilince ya da savaş yarım bırakılınca silinir, üçüncü formda yeniden açılır; Erlik ölünce kalıcı olur. **Eski kural değişti** (düzeltmeler 2, madde 21: "yetenek kayda geçsin" yalnızca zaferden sonra geçerli). Zaferi olmayan eski kayıttan da birlik düşer. Kut çekme sahnesini bir kez gören oyuncuda sahne kısa sürer.
+- **OT-72, OT-75:** Erlik 1,2 kat büyüdü: geyik boynuzları, demir taç, kurukafa omuzluk, pullu zırh, kızıl pelerin, göğsünde yanan ocak. Üçüncü formda omuzluklar kopar, zırh ve pelerin yırtılır, kaburgalarından kor görünür.
+- **OT-73:** Form 2'nin halkaları yerine gövdeyi önden ve arkadan saran gerçek zincir, ardında hanın soğuk mavi gölgesi. Ruh kutu sökünce zincir kopup saçılır.
+- **OT-74:** Kut geri fırlayınca alp uzağa savrulur; ardı duvarsa Erlik'in üstünden otağın öbür yanına uçar.
+- **OT-76:** Otağ kararır, Erlik'in ardında kızıl çark açılır, yerden ölülerin solukları avucuna akar, kut her davul vuruşunda biraz daha sökülür. Çarktaki işaretler süstür, yazı değildir `[UYDURMA]`.
+- **OT-77:** Zafer yazısından 4,5 saniye sonra zafer ekranı: yolculuğun dökümü, "Tamu'da Kal" ve "Ana Menüye Dön". **OT-33 ("şimdilik dokunma") bununla değişti;** üç son hâlâ sonraki aşamada.
+- **Denge:** Erlik'in canı 2700'den 2800'e çıktı (Kara Kuş güçlendiği için), form 2 ve 3'ün hasarı biraz düştü (0,95). Denetim oyuncusu savaşı 149 saniyede kazanıyor.
 
 ## Ertelenenler

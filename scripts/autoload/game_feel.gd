@@ -290,6 +290,12 @@ func ambient_gain() -> Vector3:
 	return Vector3(1.0 / maxf(light.r, 0.25), 1.0 / maxf(light.g, 0.25), 1.0 / maxf(light.b, 0.25))
 
 
+## Soğuk ışıyan rengi (kut, han) bölümün kızıl ya da mavi ışığından kurtarır; saydamlık değişmez.
+func unlit_color(color: Color) -> Color:
+	var gain := ambient_gain()
+	return Color(color.r * gain.x, color.g * gain.y, color.b * gain.z, color.a)
+
+
 ## 0 düşük, 1 orta, 2 yüksek. Görüntü ayarları yoksa yüksek sayılır.
 func effects_level() -> int:
 	var settings := get_node_or_null(^"/root/GraphicsSettings")

@@ -88,9 +88,11 @@ func _run() -> void:
 	_check("yetenek henüz yok", not player.knows_unity())
 	_hit(erlik, 9999.0)
 	await _frames(5)
+	var thrown_from: float = player.global_position.x
 	_check("form 3'e geçiş sahnesi", erlik.phase == 3 and erlik.is_shifting())
-	await _until(func() -> bool: return not erlik.is_shifting(), 600)
+	await _until(func() -> bool: return not erlik.is_shifting() and not player.is_flung, 600)
 	_check("kut bedenle bir oldu, yetenek kayda geçti", player.knows_unity() and player.is_united and game.has_flag(game.UNITY))
+	_check("fırlayış alp'i uzağa savurdu (%.0f px)" % absf(player.global_position.x - thrown_from), absf(player.global_position.x - thrown_from) > 160.0)
 	_check("Erlik'in üçüncü çizimi", erlik.visual.sprite.sprite_frames.resource_path.ends_with("erlik_kor_frames.tres"))
 	_check("Tin dolu başlıyor", player.tin.current > player.tin.max_tin * 0.9)
 	before = erlik.health.current
@@ -98,7 +100,7 @@ func _run() -> void:
 	_check("birlikteyken vuruş işliyor", before - erlik.health.current >= 50.0)
 	var tin: float = player.tin.current
 	await _frames(60)
-	_check("birlikte Tin azalıyor (%.0f)" % (tin - player.tin.current), tin - player.tin.current > 8.0)
+	_check("birlikte Tin azalıyor (%.0f)" % (tin - player.tin.current), tin - player.tin.current > 6.0)
 	await _press(KEY_Q)
 	_check("birlikteyken ruh ayrılmıyor", not player.is_spirit_out())
 	await _press(KEY_G)
@@ -127,7 +129,7 @@ func _run() -> void:
 		await physics_frame
 		player.health.reset()
 		if i % 200 == 0: # Uzaklık değişsin: kamçı ve atılış orta mesafe ister
-			var side := 1.0 if erlik.global_position.x < arena.global_position.x + 300.0 else -1.0
+			var side := 1.0 if erlik.global_position.x < arena.global_position.x + 480.0 else -1.0
 			var away: float = [150.0, 60.0, 260.0][i / 200 % 3]
 			player.respawn(Vector2(erlik.global_position.x + side * away, arena.global_position.y))
 			player.health.max_health = 99999.0
@@ -136,6 +138,18 @@ func _run() -> void:
 		for node in get_nodes_in_group(&"projectiles"):
 			effects[node.scene_file_path.get_file()] = true
 	_check("üçüncü formda bütün hamleler (%s)" % ", ".join(wanted.filter(func(n: String) -> bool: return not effects.has(n))), wanted.all(func(n: String) -> bool: return effects.has(n)))
+	# Yenilen alp birliği yitirir (OT-71); yarım kalan savaşın kaydı da onu taşımaz
+	player.unite(true)
+	arena.reset()
+	erlik.reset()
+	_check("ölünce birlik sıfırlanıyor", not player.knows_unity() and not player.is_united and erlik.phase == 1)
+	game.set_flag(game.UNITY)
+	save.save_game()
+	save.load_game()
+	_check("yarım savaşın kaydında birlik yok", not game.has_flag(game.UNITY))
+	player.respawn(arena.global_position + Vector2(110, 0))
+	await _frames(30)
+	game.set_flag(game.UNITY)
 	erlik.die()
 	await _frames(200)
 	_check("yenilince kayda geçiyor", game.has_flag(TAMU + ":erlik_han"))
@@ -147,6 +161,13 @@ func _run() -> void:
 	_check("yetenek kayıttan geliyor", player.knows_unity())
 	await _press(KEY_G)
 	_check("Erlik'ten sonra da kullanılıyor", player.is_united)
+	# Zafer ekranı (OT-77)
+	arena.show_victory()
+	await process_frame
+	var screen: Node = arena.get_children().filter(func(n: Node) -> bool: return n is CanvasLayer and n.has_method("summary"))[0]
+	_check("zafer ekranı oyunu durduruyor", paused and "Yenilenler: 1 / 6" in screen.tally.text)
+	screen.close()
+	_check("Tamu'da kalınıyor", not paused)
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))

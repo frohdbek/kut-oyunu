@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/victory_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/runes/erlik.png" id="3"]
+
+[node name="VictoryScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+script = ExtResource("1")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.04, 0.01, 0.02, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Runes" type="TextureRect" parent="Center/Panel/Rows"]
+modulate = Color(1, 0.72, 0.42, 1)
+layout_mode = 2
+texture = ExtResource("3")
+stretch_mode = 3
+
+[node name="Title" type="Label" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Erlik Han yenildi"
+horizontal_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="Center/Panel/Rows"]
+layout_mode = 2
+texture = ExtResource("2")
+stretch_mode = 1
+
+[node name="Story" type="Label" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_type_variation = &"LoreLabel"
+text = "Kutun bedeninde. Ama han adadığını adadı,
+kök hâlâ onun elinde. Borcu kim ödeyecek?"
+horizontal_alignment = 1
+
+[node name="Tally" type="Label" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Note" type="Label" parent="Center/Panel/Rows"]
+layout_mode = 2
+theme_type_variation = &"FadedLabel"
+theme_override_font_sizes/font_size = 8
+text = "Hikâyenin sonları henüz yazılmadı.
+Yolculuğun kaydedildi, dünyada gezmeyi sürdürebilirsin."
+horizontal_alignment = 1
+
+[node name="StayButton" type="Button" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tamu'da Kal"
+
+[node name="MenuButton" type="Button" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ana Menüye Dön"

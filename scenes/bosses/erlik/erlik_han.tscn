@@ -19,7 +19,7 @@
 [ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_shroud.gd" id="shroud"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(40, 106)
+size = Vector2(46, 124)
 
 [node name="ErlikHan" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -33,7 +33,7 @@ collision_mask = 1
 script = ExtResource("shadow_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -53)
+position = Vector2(0, -62)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -46,14 +46,14 @@ telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-150, -200)
+offset = Vector2(-176, -240)
 
 [node name="Shroud" type="Node2D" parent="." groups=["spirit_sight"]]
 z_index = 2
 script = ExtResource("shroud")
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -53)
+position = Vector2(0, -62)
 collision_layer = 16
 collision_mask = 0
 monitoring = false

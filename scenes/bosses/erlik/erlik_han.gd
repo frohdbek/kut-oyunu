@@ -67,6 +67,10 @@ func reset() -> void:
 	visual.size_scale = 1.0
 	_apply_form()
 	arena.get_node(^"HanChain").reset()
+	# Birlik bu savaşta kazanılır: yenilen alp onu da yitirir, üçüncü formda yeniden açılır.
+	GameManager.clear_flag(GameManager.UNITY)
+	if target != null and target.is_united:
+		target.unite(false)
 
 
 func die() -> void:
@@ -249,7 +253,7 @@ func summon_servants() -> void:
 	for i in boss_stats().servant_count:
 		var yek: Node2D = boss_stats().servant.instantiate()
 		yek.name = "ErlikYek%d" % (i + 1)
-		yek.position = Vector2(arena.clamp_x(arena.global_position.x + (60.0 if i == 0 else 540.0), 40.0), global_position.y)
+		yek.position = Vector2(arena.clamp_x(target.global_position.x + (-230.0 if i == 0 else 230.0), 40.0), global_position.y)
 		get_parent().add_child(yek)
 		_servants.append(yek)
 

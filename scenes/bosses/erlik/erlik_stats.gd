@@ -26,6 +26,9 @@ extends EnemyStats
 @export_group("Form 3: kutun bedenle birliği")
 @export var shift_three_time := 6.4 ## Form 3'e geçişin süresi, sn
 @export_range(0.0, 1.0) var snap_moment := 0.62 ## Gerilen kutun geri fırladığı an, geçişin oranı
+@export var snap_fling := Vector2(520, 260) ## Kut geri fırlayınca alp'in savrulduğu hız, px/sn
+@export var snap_fling_over := Vector2(460, 430) ## Ardı duvarsa: Erlik'in üstünden aşırı savruluş
+@export var snap_room := 200.0 ## Alp'in ardında bundan az yer varsa öbür yana savrulur, px
 @export var form_three_frames: SpriteFrames
 @export var form_three_scale := 1.12
 

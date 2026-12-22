@@ -14,6 +14,8 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/erlik.png" id="intro_runes"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/arena_brazier.tscn" id="brazier"]
+[ext_resource type="PackedScene" path="res://scenes/ui/victory_screen.tscn" id="victory"]
+
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -27,7 +29,8 @@ boss_id = "erlik_han"
 victory_text = "ERLİK HAN ALACAĞINI ALDI"
 intro_runes = ExtResource("intro_runes")
 intro_epithet = "Alacaklı"
-bounds = Rect2(0, -256, 600, 256)
+bounds = Rect2(0, -256, 960, 256)
+victory_scene = ExtResource("victory")
 music = ExtResource("music")
 rage_music = ExtResource("rage")
 
@@ -37,19 +40,25 @@ rage_music = ExtResource("rage")
 position = Vector2(60, 0)
 
 [node name="Brazier2" parent="Fires" instance=ExtResource("brazier")]
-position = Vector2(170, 0)
+position = Vector2(200, 0)
 
 [node name="Brazier3" parent="Fires" instance=ExtResource("brazier")]
-position = Vector2(300, 0)
+position = Vector2(340, 0)
 
 [node name="Brazier4" parent="Fires" instance=ExtResource("brazier")]
-position = Vector2(430, 0)
+position = Vector2(480, 0)
 
 [node name="Brazier5" parent="Fires" instance=ExtResource("brazier")]
-position = Vector2(570, 0)
+position = Vector2(620, 0)
+
+[node name="Brazier6" parent="Fires" instance=ExtResource("brazier")]
+position = Vector2(760, 0)
+
+[node name="Brazier7" parent="Fires" instance=ExtResource("brazier")]
+position = Vector2(920, 0)
 
 [node name="HanChain" type="Node2D" parent="." groups=["spirit_seals", "spirit_sight"]]
-position = Vector2(520, 0)
+position = Vector2(850, 0)
 script = ExtResource("5")
 
 
@@ -81,5 +90,5 @@ monitorable = false
 shape = SubResource("trigger")
 
 [node name="Boss" parent="." instance=ExtResource("4")]
-position = Vector2(400, 0)
+position = Vector2(600, 0)
 

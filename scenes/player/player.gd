@@ -188,7 +188,7 @@ func _physics_process(delta: float) -> void:
 ## Düşmanın bedeninden yürüyerek, koşarak ya da saldırarak geçilmez: yol gövdesinin kenarında biter.
 ## Takla geçer (Kalkanlı Gölge kendi kuralıyla savurur); at ezip geçer. Üstünden zıplanır, iç içe kalan dışarı yürür.
 func _stop_at_enemies() -> void:
-	if is_zero_approx(velocity.x) or horse != null or swallowed_by != null or state_machine.current.name == &"Roll":
+	if is_zero_approx(velocity.x) or horse != null or swallowed_by != null or is_flung or state_machine.current.name == &"Roll":
 		return
 	var step := velocity.x * get_physics_process_delta_time()
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):

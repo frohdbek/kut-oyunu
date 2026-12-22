@@ -13,6 +13,8 @@ const TALISMAN := "taki:" ## Bulunan takıların kayıt öneki
 const SPELL := "kam:" ## Öğrenilen kam yeteneklerinin kayıt öneki
 const POST := "kazik:" ## Bağlanan at kazıklarının kayıt öneki
 const UNITY := "kut_birligi" ## Kut ile bedenin birliği açıldı (Erlik'in üçüncü formu)
+const UNITY_SEEN := "kut_birligi_goruldu" ## Kut çekme sahnesi izlendi; sonrakiler kısa sürer
+const ERLIK := "res://scenes/levels/tamu/tamu.tscn:erlik_han"
 const SPIRIT_BLADE := "ruh_kilici" ## Kınsız kılıç ruha geçti (Tepegöz'ün ölümü)
 const VITALITY := &"vitality" ## Can
 const STRENGTH := &"strength" ## Güç
@@ -141,6 +143,10 @@ func set_flag(flag: String) -> void:
 ## Ruh kılıç taşıyor mu? Tepegöz'ü bu yetenekten önce yenmiş kayıtlarda da vardır.
 func has_spirit_blade() -> bool:
 	return has_flag(SPIRIT_BLADE) or has_flag(TALISMAN + "peri_yuzugu")
+
+
+func clear_flag(flag: String) -> void:
+	flags.erase(flag)
 
 
 func has_flag(flag: String) -> bool:
@@ -297,6 +303,9 @@ func from_dict(data: Dictionary) -> void:
 	goods_changed.emit()
 	for flag in data.get("flags", []):
 		set_flag(str(flag))
+	if has_flag(UNITY) and not has_flag(ERLIK):
+		set_flag(UNITY_SEEN)
+		clear_flag(UNITY) # Birlik ancak Erlik yenilince kalıcıdır; savaş yarım kalmış
 	is_drum_waived = bool(data.get("drum_waived", flags.keys().any(func(flag: String) -> bool: return flag.begins_with(SPELL))))
 	if has_flag(WEAPON + "yay") and not goods.has("ok"):
 		goods["ok"] = 16 # Eski kayıt: ok ağaçta doluyordu, sadak boş kalmasın

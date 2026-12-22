@@ -22,10 +22,10 @@ func enter() -> void:
 	boss.facing = 1 if boss.target.global_position.x > boss.global_position.x else -1
 	var own := boss.boss_stats()
 	_duration = own.shift_two_time if boss.phase == 2 else own.shift_three_time
-	if boss.phase == 3 and boss.target.knows_unity():
+	if boss.phase == 3 and GameManager.has_flag(GameManager.UNITY_SEEN):
 		_duration *= 0.6 # Daha önce görüldü
 	var partner: Vector2 = boss.arena.get_node(^"HanChain").global_position if boss.phase == 2 else boss.target.global_position
-	boss.arena.shift_focus = Vector2((partner.x - boss.global_position.x) * 0.5, -72.0)
+	boss.arena.shift_focus = Vector2(clampf((partner.x - boss.global_position.x) * 0.5, -150.0, 150.0), -84.0)
 	boss.arena.play_shift(_duration)
 	_is_shown = _is_cutscene_on()
 	AudioManager.play_at(&"erlik_roar", boss.global_position)
@@ -34,8 +34,8 @@ func enter() -> void:
 		boss.arena.get_node(^"HanChain").be_taken(boss, _duration * own.snap_moment)
 		return
 	var gap := boss.target.global_position.x - boss.global_position.x
-	if absf(gap) < 110.0:
-		boss.target.shove(1 if gap >= 0.0 else -1, 240.0, 0.4)
+	if absf(gap) < 130.0:
+		boss.target.shove(1 if gap >= 0.0 else -1, 260.0, 0.4)
 	boss.target.unite(false)
 	_pull = KutPull.new()
 	boss.arena.add_child(_pull)
@@ -90,6 +90,7 @@ func _snap_back() -> void:
 	if is_instance_valid(_pull):
 		_pull.release()
 	GameManager.set_flag(GameManager.UNITY)
+	GameManager.set_flag(GameManager.UNITY_SEEN)
 	AudioManager.play(&"kut_snap")
 	player.tin.reset()
 	player.health.reset() # Kut yaşam gücüdür: dönünce can da gelir
@@ -101,4 +102,12 @@ func _snap_back() -> void:
 	boss.visual.flash(0.3, Color(1.0, 0.5, 0.2))
 	boss.visual.held_pose = &""
 	boss.velocity.x = -boss.facing * 190.0
+	# Fırlayışın dalgası alp'i otağın öbür yanına savurur
+	var away := 1 if player.global_position.x > boss.global_position.x else -1
+	var speed := boss.boss_stats().snap_fling
+	var goal := player.global_position.x + away * boss.boss_stats().snap_room
+	if not is_equal_approx(boss.arena.clamp_x(goal, 0.0), goal): # Ardı duvar: Erlik'in üstünden öbür yana
+		away = -away
+		speed = boss.boss_stats().snap_fling_over
+	player.fling(Vector2(away * speed.x, -speed.y), 1.1)
 	GameFeel.burst(boss.arena, boss.hurtbox.global_position, Color(1.0, 0.45, 0.18))

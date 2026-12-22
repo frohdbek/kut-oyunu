@@ -15,7 +15,21 @@ var _taker: Node2D ## Hanın kutunu çeken Erlik
 var _taken_time := 0.0
 var _taken := 0.0 ## 0 yerinde, 1 Erlik'in üstünde
 
+var _ghost := AnimatedSprite2D.new() ## Diz çökmüş hanın soluk biçimi
+
 @onready var arena: BossArena = get_parent()
+
+
+func _ready() -> void:
+	var paint := ShaderMaterial.new()
+	paint.shader = preload("res://scenes/bosses/erlik/silhouette.gdshader")
+	_ghost.material = paint
+	_ghost.sprite_frames = preload("res://assets/sprites/kara_golge_frames.tres")
+	_ghost.centered = false
+	_ghost.offset = Vector2(-48, -76)
+	_ghost.flip_h = true
+	add_child(_ghost)
+	_ghost.play(&"Stunned")
 
 
 func _physics_process(delta: float) -> void:
@@ -29,6 +43,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _draw() -> void:
+	_ghost.visible = _taken < 1.0
 	if _taken >= 1.0:
 		return
 	var alpha := 1.0 if _is_seen or _taker != null else dormant_alpha
@@ -37,11 +52,15 @@ func _draw() -> void:
 		var slide := _taken * _taken * _taken
 		for i in 12: # Zinciri ardından sürüklenir
 			draw_arc(Vector2(0, -20).lerp(goal, slide * i / 12.0), 3.0, 0.0, TAU, 8, Color(color, 0.8), 1.0)
-		draw_set_transform(Vector2.ZERO.lerp(goal + Vector2(0, 20), slide) + Vector2(randf_range(-1, 1), 0) * _taken * 2.0)
-	# Diz çökmüş bir ruh: soluk baş ve gövde
-	var ghost := Color(0.7, 0.75, 0.9, 0.5 * alpha + 0.15)
-	draw_circle(Vector2(0, -30), 5.0, ghost)
-	draw_rect(Rect2(-6, -25, 12, 16), ghost)
+		var lift := goal + Vector2(0, 30)
+		_ghost.position = Vector2.ZERO.lerp(lift, slide) + Vector2(randf_range(-1, 1), 0) * _taken * 2.0
+		_ghost.scale = Vector2.ONE * lerpf(1.0, 1.9, slide) # Büyüyüp Erlik'i kaplar
+		_ghost.modulate = GameFeel.unlit_color(Color(0.1, 0.36, 1.0, 0.85))
+		draw_set_transform(_ghost.position)
+	else:
+		_ghost.position = Vector2.ZERO
+		_ghost.scale = Vector2.ONE
+		_ghost.modulate = GameFeel.unlit_color(Color(0.12, 0.34, 0.9, 0.5 * alpha + 0.18))
 	if _rebind_left > 0.0:
 		return
 	# Yerden yükselen zincir halkaları

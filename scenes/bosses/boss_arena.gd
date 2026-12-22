@@ -14,6 +14,8 @@ extends Node2D
 @export var kindle_every := 0.18 ## Savaş başlayınca arenadaki ateşler (`arena_fires`) kapıdan öteye sırayla tutuşur, sn
 @export var camera_lift := 0.0 ## Savaşta kamera bu kadar yukarı bakar (havada dövüşen boss)
 @export var needs_footing := false ## Savaş ancak alp arenanın zeminine basınca başlar
+@export var victory_scene: PackedScene ## Doluysa zafer yazısından sonra açılan ekran (Erlik Han)
+@export var victory_wait := 4.5 ## Zafer yazısı ile ekranın arası, sn
 @export_group("Giriş")
 @export var intro_runes: Texture2D ## Boss'un adı Göktürk harfleriyle (tools/ui/build_runes.gd)
 @export var intro_epithet := "" ## Adın altındaki kısa söz
@@ -146,6 +148,14 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	AudioManager.play(&"victory")
 	# Bölüm aynı sinyalde Kut ödülünü ekler; kayıt ondan sonra yazılsın.
 	SaveManager.save_game.call_deferred()
+	if victory_scene != null and not GameManager.skip_boss_intros:
+		get_tree().create_timer(victory_wait, false).timeout.connect(show_victory)
+
+
+func show_victory() -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if is_inside_tree() and not ScreenFade.is_busy and player != null and not player.is_dead():
+		add_child(victory_scene.instantiate())
 
 
 func _end_fight() -> void:
