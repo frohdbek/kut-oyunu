@@ -570,3 +570,8 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 ### Oba'nın hayaletleri (OT-54)
 - **Körmös:** Altay'da ölülerin insanlara yaklaşan ruhları; aş verilirse yatışırlar (İnan, *Tarihte ve Bugün Şamanizm*, s. 18). Savaşta ölmüş, aşı verilmemiş bir yiğit olması, dalışı ve dalarken bedene bürünmesi [YORUM].
 - **Sıgıtçı:** Yuğda ağlayanlar; *yogçı* sözü Orhon yazıtlarında geçer (İnan, s. 192), yas tutanlar yüzlerini bıçakla keser (İnan, s. 177-178). Ağıdı dinmeyen bir ruh olması ve sesiyle yaralaması [UYDURMA].
+
+### Kırılabilir nesneler ve tamgalı yarmak (OT-56, OT-57)
+- **Tamgalı yarmak:** Eski Türkçede para "yarmak"; elimizdeki kitaplarda sayfası bulunamadı. Boyun tamgasını taşıması, kaçanların gömmesi ve bezirganın yalnızca bunu alması [YORUM].
+- **Ölü aşı kabı:** Ölülere yemek verilmesi (İnan, s. 18). Oyundaki yeri ve biçimi [YORUM].
+- **Yayık, tekerlek, beşik, kovan, kayın kabuğu kova, koyun kafalı kazık, curuf, yel çalısı:** Gündelik eşya ve doğa; hikâyedeki yerleri [UYDURMA].

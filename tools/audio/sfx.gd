@@ -25,7 +25,7 @@ const PEAKS := {
 	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0,
 	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
-	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0, sigit = -9.0,
+	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0, yarmak = -16.0, sigit = -9.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
 	unity_on = -8.0, unity_off = -13.0, kut_stretch = -8.0, kut_snap = -4.0, erlik_roar = -7.0, erlik_whip = -8.0,
 	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
@@ -713,6 +713,14 @@ func albasti_death() -> Synth:
 	s.noise(0.6, 2.4, 500.0, 4200.0, 1.5, 0.15, 0.8, 0.6)
 	s.drum(0.0, 0.3, 42.0, 0.6)
 	s.reverb(0.6, 2.4)
+	return s
+
+
+## Bakır yarmak: iki kısa, ince çınlama.
+func yarmak() -> Synth:
+	var s := Synth.new(0.3)
+	for hit: Array in [[0.0, 2650.0, 0.6], [0.05, 3480.0, 0.45]]:
+		s.tone(hit[0], 0.22, hit[1], hit[1] * 0.995, hit[2], 0.002, 0.2)
 	return s
 
 

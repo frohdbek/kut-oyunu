@@ -32,7 +32,11 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_seal.tscn" id="33_2fvuq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
 [ext_resource type="PackedScene" path="res://scenes/objects/fallen_yay.tscn" id="34_28ua7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="34_vgypw"]
+[ext_resource type="Resource" path="res://data/breakables/yel_calisi.tres" id="35_5xc7e"]
 [ext_resource type="PackedScene" path="res://scenes/objects/horse/rider_bridge.tscn" id="36_a3c2l"]
+[ext_resource type="Resource" path="res://data/breakables/as_kabi.tres" id="36_e48t6"]
+[ext_resource type="Resource" path="res://data/breakables/tekerlek.tres" id="37_nlfcp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
@@ -241,6 +245,54 @@ mouth_height = 80.0
 
 [node name="KurganAgzi" parent="." unique_id=1245567176 instance=ExtResource("36_a3c2l")]
 position = Vector2(3056, 304)
+
+[node name="Kirik1" parent="." unique_id=744897257 instance=ExtResource("34_vgypw")]
+position = Vector2(328, 320)
+data = ExtResource("35_5xc7e")
+
+[node name="Kirik2" parent="." unique_id=2109672813 instance=ExtResource("34_vgypw")]
+position = Vector2(696, 320)
+data = ExtResource("36_e48t6")
+
+[node name="Kirik3" parent="." unique_id=755637402 instance=ExtResource("34_vgypw")]
+position = Vector2(1240, 320)
+data = ExtResource("37_nlfcp")
+
+[node name="Kirik4" parent="." unique_id=648385689 instance=ExtResource("34_vgypw")]
+position = Vector2(1608, 320)
+data = ExtResource("35_5xc7e")
+
+[node name="Kirik5" parent="." unique_id=330405756 instance=ExtResource("34_vgypw")]
+position = Vector2(2056, 304)
+data = ExtResource("36_e48t6")
+
+[node name="Kirik6" parent="." unique_id=1257517306 instance=ExtResource("34_vgypw")]
+position = Vector2(2456, 320)
+data = ExtResource("37_nlfcp")
+
+[node name="Kirik7" parent="." unique_id=1096974794 instance=ExtResource("34_vgypw")]
+position = Vector2(2824, 336)
+data = ExtResource("35_5xc7e")
+
+[node name="Kirik8" parent="." unique_id=155067567 instance=ExtResource("34_vgypw")]
+position = Vector2(3368, 320)
+data = ExtResource("36_e48t6")
+
+[node name="Kirik9" parent="." unique_id=1977564159 instance=ExtResource("34_vgypw")]
+position = Vector2(3736, 320)
+data = ExtResource("37_nlfcp")
+
+[node name="Kirik10" parent="." unique_id=1957366545 instance=ExtResource("34_vgypw")]
+position = Vector2(4104, 320)
+data = ExtResource("35_5xc7e")
+
+[node name="Kirik11" parent="." unique_id=1866065784 instance=ExtResource("34_vgypw")]
+position = Vector2(4472, 320)
+data = ExtResource("36_e48t6")
+
+[node name="Kirik12" parent="." unique_id=1396161614 instance=ExtResource("34_vgypw")]
+position = Vector2(4840, 288)
+data = ExtResource("37_nlfcp")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

@@ -49,6 +49,7 @@ var _art := {
 	bar_stamina = _vital.bind(9, Palette.FOREST),
 	bar_tin = _vital.bind(9, Palette.SKY),
 	slot = _slot,
+	yarmak = _tab_icon.bind(COIN),
 	durum_zehir = _tab_icon.bind(STATUS.zehir),
 	durum_agir = _tab_icon.bind(STATUS.agir),
 	durum_kor = _tab_icon.bind(STATUS.kor),
@@ -160,6 +161,8 @@ static func _corners(image: Image, rows: Array, colors: Dictionary, inset := 0) 
 	_stamp(image, rows, colors, Vector2i(right, bottom), true, true)
 
 
+## Tamgalı yarmak: ortası dört köşe delikli bakır, yanında boy tamgası
+const COIN := ["..xxxx..", ".xLLLkx.", "xLrLLrkx", "xLLxxLkx", "xLLxxkkx", "xLrLkrkx", ".xkkkkx.", "..xxxx.."]
 ## Alp'in geçici hallerinin simgeleri (StatusRow)
 const STATUS := {
 	zehir = ["...x...", "..xgx..", "..xgx..", ".xgGgx.", "xggGggx", "xgggggx", ".xgggx.", "..xxx.."],

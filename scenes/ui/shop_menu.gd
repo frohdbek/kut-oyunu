@@ -2,9 +2,9 @@ class_name ShopMenu
 extends CanvasLayer
 ## Bezirgan'ın alışveriş menüsü: her satır bir sarf eşyası, bedeli ve heybedeki sayısı. Açıkken oyun durur.
 
-const UNAFFORDABLE := Color(1, 1, 1, 0.45) ## Kut yetmeyen ya da heybeye sığmayan mal
+const UNAFFORDABLE := Color(1, 1, 1, 0.45) ## Yarmak yetmeyen ya da heybeye sığmayan mal
 
-@onready var rows: VBoxContainer = %Rows
+@onready var goods_grid: GridContainer = %Goods
 @onready var leave_button: Button = %LeaveButton
 @onready var kut_label: Label = %KutLabel
 @onready var info_label: Label = %InfoLabel
@@ -36,8 +36,10 @@ func open(merchant: Bezirgan) -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.pressed.connect(_buy.bind(item, button))
 		button.focus_entered.connect(_describe.bind(item))
-		rows.add_child(button)
-		rows.move_child(button, leave_button.get_index())
+		button.add_theme_font_size_override(&"font_size", 9)
+		button.add_theme_constant_override(&"icon_max_width", 18)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		goods_grid.add_child(button)
 		_buttons.append(button)
 	_refresh()
 	get_tree().paused = true
@@ -60,10 +62,10 @@ func _buy(item: ConsumableData, button: Button) -> void:
 	button.grab_focus()
 	if _merchant.buy(item):
 		AudioManager.play(&"kut_recover")
-		info_label.text = "%s alındı, %d Kut verdin." % [item.display_name, _merchant.price_of(item)]
+		info_label.text = "%s alındı, %d yarmak verdin." % [item.display_name, _merchant.price_of(item)]
 	else:
 		AudioManager.play(&"ui_back")
-		info_label.text = "Heyben dolu." if not item.can_drop() else "Kut'un yetmiyor: %d Kut ister." % _merchant.price_of(item)
+		info_label.text = "Heyben dolu." if not item.can_drop() else "Yarmağın yetmiyor: %d ister." % _merchant.price_of(item)
 	_refresh()
 
 
@@ -72,8 +74,8 @@ func _describe(item: ConsumableData) -> void:
 
 
 func _refresh() -> void:
-	kut_label.text = "Kut  %d" % GameManager.kut
+	kut_label.text = "Tamgalı yarmak  %d" % GameManager.goods_count(GameManager.COIN)
 	for i in _buttons.size():
 		var item: ConsumableData = _merchant.stock[i]
-		_buttons[i].text = "%s   %d Kut   (%d/%d)" % [item.display_name + (" ×%d" % item.bundle if item.bundle > 1 else ""), _merchant.price_of(item), item.count(), item.max_carry]
+		_buttons[i].text = "%s   %d yarmak   (%d/%d)" % [item.display_name + (" ×%d" % item.bundle if item.bundle > 1 else ""), _merchant.price_of(item), item.count(), item.max_carry]
 		_buttons[i].self_modulate = Color.WHITE if _merchant.can_afford(item) and item.can_drop() else UNAFFORDABLE

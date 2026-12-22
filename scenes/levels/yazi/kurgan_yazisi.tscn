@@ -1,5 +1,8 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://data/breakables/as_kabi.tres" id="kir_as_kabi"]
+[ext_resource type="Resource" path="res://data/breakables/kemik.tres" id="kir_kemik"]
+[ext_resource type="Resource" path="res://data/breakables/yel_calisi.tres" id="kir_yel_calisi"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_gd1ii"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/yazi_gece.wav" id="2_jghn2"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_stwyq"]
@@ -569,34 +572,39 @@ position = Vector2(5448, 496)
 
 [node name="KirikAlt1" parent="." unique_id=330243936 instance=ExtResource("56_sfo6q")]
 position = Vector2(2888, 624)
+data = ExtResource("kir_as_kabi")
 
 [node name="KirikAlt2" parent="." unique_id=1113834152 instance=ExtResource("56_sfo6q")]
 position = Vector2(3368, 624)
-data = ExtResource("57_1y7rs")
+data = ExtResource("kir_kemik")
 
 [node name="KirikAlt3" parent="." unique_id=1498333200 instance=ExtResource("56_sfo6q")]
 position = Vector2(3624, 688)
+data = ExtResource("kir_yel_calisi")
 
 [node name="KirikAlt4" parent="." unique_id=1157019374 instance=ExtResource("56_sfo6q")]
 position = Vector2(4200, 688)
-data = ExtResource("57_1y7rs")
+data = ExtResource("kir_as_kabi")
 
 [node name="KirikAlt5" parent="." unique_id=1314096797 instance=ExtResource("56_sfo6q")]
 position = Vector2(4696, 688)
+data = ExtResource("kir_kemik")
 
 [node name="KirikAlt6" parent="." unique_id=1316160429 instance=ExtResource("56_sfo6q")]
 position = Vector2(4824, 688)
-data = ExtResource("57_1y7rs")
+data = ExtResource("kir_yel_calisi")
 
 [node name="KirikAlt7" parent="." unique_id=954305959 instance=ExtResource("56_sfo6q")]
 position = Vector2(5016, 880)
+data = ExtResource("kir_as_kabi")
 
 [node name="KirikAlt8" parent="." unique_id=746752147 instance=ExtResource("56_sfo6q")]
 position = Vector2(5616, 496)
-data = ExtResource("57_1y7rs")
+data = ExtResource("kir_kemik")
 
 [node name="KirikAlt9" parent="." unique_id=373175351 instance=ExtResource("56_sfo6q")]
 position = Vector2(5944, 496)
+data = ExtResource("kir_yel_calisi")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1607534123]
 position = Vector2(144, 320)

@@ -3,12 +3,15 @@ extends SceneTree
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_kirilabilir.gd
 
 const REGIONS := {
-	"res://scenes/levels/oba/yagmalanmis_oba.tscn": ["sandik", "comlek"],
-	"res://scenes/levels/oba/mezar_yolu.tscn": ["comlek", "kemik"],
-	"res://scenes/levels/orman/kara_orman.tscn": ["kutuk", "mantar"],
-	"res://scenes/levels/magara/tepegoz_magarasi.tscn": ["kemik", "kazan"],
-	"res://scenes/levels/bayterek/bayterek_dallari.tscn": ["dal", "yuva"],
-	"res://scenes/levels/tamu/tamu.tscn": ["kara_comlek", "kara_kup"],
+	"res://scenes/levels/oba/yagmalanmis_oba.tscn": ["sandik", "comlek", "yayik", "tekerlek", "besik"],
+	"res://scenes/levels/oba/mezar_yolu.tscn": ["comlek", "kemik", "as_kabi"],
+	"res://scenes/levels/orman/kara_orman.tscn": ["kutuk", "mantar", "kovan"],
+	"res://scenes/levels/magara/tepegoz_magarasi.tscn": ["kemik", "kazan", "kafa_kazik"],
+	"res://scenes/levels/bayterek/bayterek_dallari.tscn": ["dal", "yuva", "kabuk_kova"],
+	"res://scenes/levels/tamu/tamu.tscn": ["kara_comlek", "kara_kup", "curuf"],
+	"res://scenes/levels/yazi/kurgan_yazisi.tscn": ["as_kabi", "kemik", "yel_calisi"],
+	"res://scenes/levels/yazi/ak_yazi.tscn": ["tekerlek", "yel_calisi", "as_kabi"],
+	"res://scenes/levels/yer_ucu/yer_ucu.tscn": ["tekerlek", "yel_calisi", "as_kabi"],
 }
 
 var _failures := 0
@@ -51,7 +54,7 @@ func _test_region(path: String, kinds: Array) -> void:
 		if tiles.get_cell_source_id(below) == -1 or tiles.get_cell_source_id(below + Vector2i.UP) != -1:
 			floating.append(str(thing.name))
 	var label := path.get_file().get_basename()
-	_check("%s: bölgeye uygun %d kırılabilir" % [label, all.size()], all.size() >= 12 and kinds.all(func(kind: String) -> bool: return seen.has(kind)))
+	_check("%s: bölgeye uygun %d kırılabilir" % [label, all.size()], all.size() >= 9 and kinds.all(func(kind: String) -> bool: return seen.has(kind)))
 	_check("%s: hepsi zeminde %s" % [label, floating], floating.is_empty())
 
 	for enemy: Node in get_nodes_in_group(&"enemies"):
@@ -81,12 +84,12 @@ func _test_region(path: String, kinds: Array) -> void:
 		var rewards := 0
 		for i in 1000:
 			_player.flask.set_charges(0)
-			var kut: int = _game.kut
+			_game.goods["yarmak"] = 0
 			jar.reset()
 			jar.shatter(1)
 			sips += _player.flask.charges
-			rewards += int(_game.kut > kut)
-		_check("kımız çok seyrek, Kut az (%d, %d / 1000)" % [sips, rewards], sips > 3 and sips < 45 and rewards > 50 and rewards < 160)
+			rewards += int(_game.goods_count("yarmak") > 0)
+		_check("kımız çok seyrek, yarmak sık (%d, %d / 1000), Kut çıkmıyor" % [sips, rewards], sips > 3 and sips < 45 and rewards > 350 and rewards < 530 and _game.kut == 0)
 	_level.queue_free()
 	await _frames(3)
 

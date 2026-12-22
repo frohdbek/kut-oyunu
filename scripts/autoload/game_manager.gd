@@ -43,6 +43,10 @@ var dropped_level := ""
 var dropped_position := Vector2.ZERO
 ## Dünyadaki kalıcı değişiklikler: açılan kapılar, ileride yenilen bosslar.
 var flags: Dictionary[String, bool] = {}
+## Tamgalı yarmak: boyun gömdüğü bakır para. Bezirgan yalnızca bunu alır; ölünce düşmez.
+const COIN := "yarmak"
+const COIN_LIMIT := 999
+
 var goods: Dictionary[String, int] = {} ## Sarf eşyalarının sayısı
 signal goods_changed ## Sayı ya da kemer değişti
 const QUICK_SLOTS := 4

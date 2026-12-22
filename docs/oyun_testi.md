@@ -125,8 +125,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 18. KIRILABİLİR NESNELER VE ALIŞVERİŞ
 
-- [ ] **OT-56** Bütün bölgelerdeki kırılabilir nesneleri gözden geçir ve her bölgenin kendi temasına göre çeşitlendir (Oba'dan başla).
-- [ ] **OT-57** Eşyalar Kut ile değil, kırılabilir nesnelerden düşen ayrı bir şeyle satın alınsın. Hikâyeyle bağlantılı olsun; ne olacağına Claude karar versin ve nedenini yazsın.
+- [x] **OT-56** Bütün bölgelerdeki kırılabilir nesneleri gözden geçir ve her bölgenin kendi temasına göre çeşitlendir (Oba'dan başla).
+- [x] **OT-57** Eşyalar Kut ile değil, kırılabilir nesnelerden düşen ayrı bir şeyle satın alınsın. Hikâyeyle bağlantılı olsun; ne olacağına Claude karar versin ve nedenini yazsın.
 
 ## 19. KURGAN YAZISI
 
@@ -236,5 +236,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-53:** Ufukta koşan at sürüsü Kurgan Yazısı'ndan kaldırıldı. (OT-10'daki uzak sürü kararının yerine geçti.)
 - **OT-54:** Üzüt'ün yanına iki hayalet: **Körmös** (dolanır, düz çizgide dalar; yalnızca dalarken kılıç ya da parry dağıtır) ve **Sıgıtçı** (yerinden kıpırdamaz, ağıdı halka halka yayılıp yaralar, soluğu keser, ağırlaştırır; kılıç hazırlıkta sesini keser). Ruh ve büyü hepsine işler. Oba tünelinde ve Mezar Yolu'nda.
 - **OT-55:** Çalınan Can yerde artık simge değil: Albastı'nın kopuk avucunda atan iki dilimli can, içinde kor, kan damlar. Heybe simgesi de yenilendi.
+- **OT-56:** Dokuz yeni kırılabilir nesne: Oba'nın yüzeyinde yayık, araba tekerleği, beşik ve sandık; yeraltında çömlek, ölü aşı kabı ve kemik; Kara Orman'da kovan kütüğü; mağarada kazığa geçirilmiş koyun kafası; Bayterek'te kayın kabuğu kova; Tamu'da curuf; bozkırlarda tekerlek, yel çalısı ve aş kabı. Ak Yazı ve Yer Ucu'nda ilk kez kırılabilir nesne var.
+- **OT-57:** Bezirganın parası artık **tamgalı yarmak**: boyun tamgası basılı bakır para. Neden: hanın suçundan kaçan boy parasını çömleğe, beşiğe, mezara gömdü; kırılan eşyadan çıkması hikâyeye oturuyor. Bezirgan "Kut satılmaz, hanın sattı" diyor, böylece Kut yalnızca güçlenmeye kalıyor. Kırılan nesnelerin yarıya yakınından 1-3 yarmak çıkar, Kut çıkmaz (OD2-16'daki "az miktarda Kut" kararının yerine geçti). Yarmak ölünce düşmez, sayısı HUD'da Kut'un altında. Demirci yine Kut ve kara polad ister.
+- **OT-57 (yan düzeltme):** Alışveriş menüsü ekrana sığmıyordu, açıklama ve Ayrıl düğmesi altta kalıyordu; mallar iki sütun oldu.
 
 ## Ertelenenler

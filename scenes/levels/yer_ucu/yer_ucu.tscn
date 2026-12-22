@@ -13,7 +13,11 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/horse/hitching_post.tscn" id="18_7qjtg"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="18_k4xrs"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/root_gate.tscn" id="20_gapo0"]
+[ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="20_so1it"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/tug.tscn" id="21_d1knc"]
+[ext_resource type="Resource" path="res://data/breakables/yel_calisi.tres" id="21_wyuyh"]
+[ext_resource type="Resource" path="res://data/breakables/as_kabi.tres" id="22_v12o2"]
+[ext_resource type="Resource" path="res://data/breakables/tekerlek.tres" id="23_qkpng"]
 [ext_resource type="PackedScene" path="res://scenes/objects/rest/demir_kavak.tscn" id="26_3rmbh"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
@@ -21,9 +25,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="56_c0alx"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
 [ext_resource type="PackedScene" path="res://scenes/objects/goods_pickup.tscn" id="ek1"]
 [ext_resource type="Resource" path="res://data/items/demir_asa.tres" id="ek2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/bozkir.wav" id="steppe_music"]
 
 [node name="YerUcu" type="Node2D" unique_id=514473676]
 script = ExtResource("1_874ew")
@@ -140,9 +144,57 @@ mouth_color = Color(0.16, 0.02, 0.02, 1)
 [node name="KokEsigi" parent="." unique_id=154533077 instance=ExtResource("20_gapo0")]
 position = Vector2(112, 320)
 
-[node name="DemirAsa" parent="." instance=ExtResource("ek1")]
+[node name="DemirAsa" parent="." unique_id=540893553 instance=ExtResource("ek1")]
 position = Vector2(3568, 288)
 goods = ExtResource("ek2")
+
+[node name="Kirik1" parent="." unique_id=2103151741 instance=ExtResource("20_so1it")]
+position = Vector2(232, 320)
+data = ExtResource("21_wyuyh")
+
+[node name="Kirik2" parent="." unique_id=772068057 instance=ExtResource("20_so1it")]
+position = Vector2(552, 320)
+data = ExtResource("22_v12o2")
+
+[node name="Kirik3" parent="." unique_id=831533957 instance=ExtResource("20_so1it")]
+position = Vector2(840, 320)
+data = ExtResource("23_qkpng")
+
+[node name="Kirik4" parent="." unique_id=1938625405 instance=ExtResource("20_so1it")]
+position = Vector2(1128, 288)
+data = ExtResource("21_wyuyh")
+
+[node name="Kirik5" parent="." unique_id=1772180492 instance=ExtResource("20_so1it")]
+position = Vector2(1416, 320)
+data = ExtResource("22_v12o2")
+
+[node name="Kirik6" parent="." unique_id=871697538 instance=ExtResource("20_so1it")]
+position = Vector2(1704, 320)
+data = ExtResource("23_qkpng")
+
+[node name="Kirik7" parent="." unique_id=1126408776 instance=ExtResource("20_so1it")]
+position = Vector2(2056, 304)
+data = ExtResource("21_wyuyh")
+
+[node name="Kirik8" parent="." unique_id=395155942 instance=ExtResource("20_so1it")]
+position = Vector2(2344, 320)
+data = ExtResource("22_v12o2")
+
+[node name="Kirik9" parent="." unique_id=66076564 instance=ExtResource("20_so1it")]
+position = Vector2(2632, 320)
+data = ExtResource("23_qkpng")
+
+[node name="Kirik10" parent="." unique_id=1285527955 instance=ExtResource("20_so1it")]
+position = Vector2(2968, 320)
+data = ExtResource("21_wyuyh")
+
+[node name="Kirik11" parent="." unique_id=12176444 instance=ExtResource("20_so1it")]
+position = Vector2(3256, 320)
+data = ExtResource("22_v12o2")
+
+[node name="Kirik12" parent="." unique_id=1219740137 instance=ExtResource("20_so1it")]
+position = Vector2(3672, 320)
+data = ExtResource("23_qkpng")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

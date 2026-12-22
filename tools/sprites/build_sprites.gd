@@ -145,6 +145,15 @@ var _props := {
 
 ## Aynı betiğin türleri: ad → [betik, `kind`].
 var _variants := {
+	kir_yayik = ["res://tools/environment/breakables.gd", "yayik"],
+	kir_tekerlek = ["res://tools/environment/breakables.gd", "tekerlek"],
+	kir_besik = ["res://tools/environment/breakables.gd", "besik"],
+	kir_as_kabi = ["res://tools/environment/breakables.gd", "as_kabi"],
+	kir_kovan = ["res://tools/environment/breakables.gd", "kovan"],
+	kir_kafa_kazik = ["res://tools/environment/breakables.gd", "kafa_kazik"],
+	kir_kabuk_kova = ["res://tools/environment/breakables.gd", "kabuk_kova"],
+	kir_curuf = ["res://tools/environment/breakables.gd", "curuf"],
+	kir_yel_calisi = ["res://tools/environment/breakables.gd", "yel_calisi"],
 	kir_sandik = ["res://tools/environment/breakables.gd", "sandik"],
 	kir_comlek = ["res://tools/environment/breakables.gd", "comlek"],
 	kir_kutuk = ["res://tools/environment/breakables.gd", "kutuk"],

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/consumable_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/yarmak.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+max_carry = 999
+usable = false
+id = "yarmak"
+display_name = "Tamgalı yarmak"
+description = "Üstünde boyun tamgası basılı bakır para. Han adağını verince boy dağıldı; giden, geri dönerim diye yarmağını çömleğe, beşiğe, mezara gömdü. Dönen olmadı.\n\nBezirgan Kut almaz, bunu alır. Kırılan eşyanın içinden çıkar, ölünce düşmez."
+icon = ExtResource("icon")

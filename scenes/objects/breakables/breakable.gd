@@ -1,7 +1,7 @@
 class_name Breakable
 extends Area2D
 ## Kırılabilir küçük nesne: her vuruş, takla ya da atla üstünden geçmek kırar. Yolu kesmez.
-## Çok seyrek bir yudum kımız ya da biraz Kut çıkar; dinlenince yerine gelir, kayda geçmez.
+## İçinden sık sık tamgalı yarmak, çok seyrek bir yudum kımız çıkar; dinlenince yerine gelir, kayda geçmez.
 
 @export var data: BreakableData
 
@@ -71,7 +71,10 @@ func _spill() -> void:
 		player.flask.set_charges(player.flask.charges + 1)
 		AudioManager.play_at(&"drink", global_position)
 		level.hud.show_subtitle("Kırıkların arasında bir yudum kımız kalmış.")
-	elif randf() < data.kut_chance:
-		var amount := randi_range(data.kut.x, data.kut.y)
-		GameManager.add_kut(amount)
-		GameFeel.release_kut(get_parent(), global_position + Vector2(0, -8), amount)
+	elif randf() < data.coin_chance:
+		var amount := randi_range(data.coins.x, data.coins.y)
+		GameManager.add_goods(GameManager.COIN, amount, GameManager.COIN_LIMIT)
+		var burst := YarmakBurst.new()
+		burst.position = position
+		get_parent().add_child(burst)
+		burst.setup(amount, player)

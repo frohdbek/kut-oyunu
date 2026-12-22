@@ -37,6 +37,7 @@ var _icons := {
 	kartal_tuyu = _kartal_tuyu,
 	yada_tasi = _yada_tasi,
 	demir_asa = _demir_asa,
+	yarmak = _yarmak,
 	calinan_can = _calinan_can,
 	arbag = _arbag,
 	kam_cingiragi = _kam_cingiragi,
@@ -474,6 +475,18 @@ func _kazan_kulpu(canvas: Canvas) -> void:
 
 
 ## Kara polad: koyu çelik külçe, ağzında közün yansıması.
+func _yarmak(canvas: Canvas) -> void:
+	var copper: Array[Color] = [Color("4a2412"), Color("85481f"), Color("bd7638"), Color("eebc78")]
+	for coin: Array in [[Vector2(4, 5), 6.0], [Vector2(-5, 3), 6.5], [Vector2(1, -3), 7.5]]:
+		canvas.ellipse(coin[0], Vector2(coin[1], coin[1] * 0.94), copper)
+		canvas.ellipse(coin[0], Vector2(coin[1] - 1.6, coin[1] * 0.94 - 1.6), [copper[1], copper[1], copper[2], copper[2]] as Array[Color])
+		for x in 3:
+			canvas.line(coin[0] + Vector2(x - 1, -1), coin[0] + Vector2(x - 1, 1), Palette.OUTLINE)
+	for side: float in [-1.0, 1.0]: # Koçboynuzu tamga
+		canvas.line(Vector2(1 + side * 3, -7), Vector2(1 + side * 4, -4), copper[0])
+		canvas.line(Vector2(1 + side * 3, 1), Vector2(1 + side * 4, -1), copper[0])
+
+
 func _kara_polad(canvas: Canvas) -> void:
 	canvas.cloth(PackedVector2Array([Vector2(-9, 5), Vector2(-6, -3), Vector2(8, -5), Vector2(10, 3)]), Palette.IRON, 2)
 	canvas.line(Vector2(-6, -3), Vector2(8, -5), Palette.STEEL[3])

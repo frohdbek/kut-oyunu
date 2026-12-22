@@ -11,5 +11,5 @@ extends Resource
 
 @export_group("İçinden çıkanlar")
 @export_range(0.0, 1.0) var flask_chance := 0.02 ## Bir yudum kımız
-@export_range(0.0, 1.0) var kut_chance := 0.1
-@export var kut := Vector2i(5, 15)
+@export_range(0.0, 1.0) var coin_chance := 0.45 ## Tamgalı yarmak
+@export var coins := Vector2i(1, 3)

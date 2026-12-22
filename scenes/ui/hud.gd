@@ -26,6 +26,7 @@ var _blindfold: TextureRect
 @onready var spell_slots: SpellSlots = $SpellSlots
 @onready var spell_wheel: SpellWheel = $SpellWheel
 @onready var kut_label: Label = $KutLabel
+@onready var coin_label: Label = $CoinLabel
 @onready var title_label: Label = $TitleLabel
 @onready var subtitle_label: Label = $SubtitleLabel
 @onready var boss_panel: Control = $BossPanel
@@ -48,6 +49,8 @@ func bind(player: Player) -> void:
 	player.arrows_changed.connect(_show_weapon.bind(player).unbind(1))
 	GameManager.goods_changed.connect(_show_weapon.bind(player))
 	_show_weapon(player)
+	GameManager.goods_changed.connect(_show_coins)
+	_show_coins()
 	player.blinded.connect(_blind)
 	spell_slots.bind(player)
 	status_row.bind(player)
@@ -150,6 +153,13 @@ func _show_poison(seconds: float) -> void:
 func _show_unity(active: bool) -> void:
 	tin_bar.fill_color = unity_color if active else _tin_color
 	tin_bar.set_tint(Color(1.5, 1.9, 2.4) if active else Color.WHITE)
+
+
+## Tamgalı yarmak: hiç bulunmamışken görünmez.
+func _show_coins() -> void:
+	var count := GameManager.goods_count(GameManager.COIN)
+	coin_label.visible = count > 0
+	coin_label.text = str(count)
 
 
 ## Tek silah varken adını göstermeye gerek yok.

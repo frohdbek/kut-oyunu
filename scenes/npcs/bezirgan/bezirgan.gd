@@ -1,6 +1,6 @@
 class_name Bezirgan
 extends Node2D
-## Bezirgan: kervandan kalmış tüccar. E ile alışveriş menüsü açılır; Kut karşılığı sarf eşyası satar.
+## Bezirgan: kervandan kalmış tüccar. E ile alışveriş menüsü açılır; tamgalı yarmak karşılığı sarf eşyası satar.
 ## İlk görüşte kısa bir söz söyler (`greeting`), her açılışta sıradaki sözü.
 
 @export var stock: Array[ConsumableData] = []
@@ -26,14 +26,14 @@ func price_of(item: ConsumableData) -> int:
 
 func can_afford(item: ConsumableData) -> bool:
 	var price := price_of(item)
-	return price > 0 and GameManager.kut >= price
+	return price > 0 and GameManager.goods_count(GameManager.COIN) >= price
 
 
-## Satın alma: Kut yeterse ve heybede yer varsa. Başarırsa true.
+## Satın alma: yarmak yeterse ve heybede yer varsa. Başarırsa true.
 func buy(item: ConsumableData) -> bool:
 	if not can_afford(item) or not item.can_drop():
 		return false
-	GameManager.add_kut(-price_of(item))
+	GameManager.add_goods(GameManager.COIN, -price_of(item), GameManager.COIN_LIMIT)
 	item.grant(null)
 	SaveManager.save_game()
 	return true

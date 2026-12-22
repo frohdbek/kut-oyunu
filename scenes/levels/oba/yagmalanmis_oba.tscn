@@ -1,5 +1,12 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://data/breakables/kemik.tres" id="kir_kemik"]
+[ext_resource type="Resource" path="res://data/breakables/as_kabi.tres" id="kir_as_kabi"]
+[ext_resource type="Resource" path="res://data/breakables/comlek.tres" id="kir_comlek"]
+[ext_resource type="Resource" path="res://data/breakables/yayik.tres" id="kir_yayik"]
+[ext_resource type="Resource" path="res://data/breakables/sandik.tres" id="kir_sandik"]
+[ext_resource type="Resource" path="res://data/breakables/tekerlek.tres" id="kir_tekerlek"]
+[ext_resource type="Resource" path="res://data/breakables/besik.tres" id="kir_besik"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_nuy0i"]
 [ext_resource type="PackedScene" path="res://scenes/levels/oba/oba_background.tscn" id="2_viome"]
 [ext_resource type="TileSet" path="res://assets/tiles/oba_tileset.tres" id="3_0g3sr"]
@@ -579,71 +586,91 @@ needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
 
 [node name="Kirik1" parent="." unique_id=1976343762 instance=ExtResource("ek1")]
 position = Vector2(184, 560)
+data = ExtResource("kir_comlek")
 
 [node name="Kirik2" parent="." unique_id=866883503 instance=ExtResource("ek1")]
 position = Vector2(248, 416)
+data = ExtResource("kir_yayik")
 
 [node name="Kirik3" parent="." unique_id=1143548276 instance=ExtResource("ek1")]
 position = Vector2(392, 560)
+data = ExtResource("kir_as_kabi")
 
 [node name="Kirik4" parent="." unique_id=931647642 instance=ExtResource("ek1")]
 position = Vector2(424, 800)
+data = ExtResource("kir_kemik")
 
 [node name="Kirik5" parent="." unique_id=1119495567 instance=ExtResource("ek1")]
 position = Vector2(600, 560)
+data = ExtResource("kir_comlek")
 
 [node name="Kirik6" parent="." unique_id=1529274641 instance=ExtResource("ek1")]
 position = Vector2(856, 560)
+data = ExtResource("kir_as_kabi")
 
 [node name="Kirik7" parent="." unique_id=1993162927 instance=ExtResource("ek1")]
 position = Vector2(952, 288)
+data = ExtResource("kir_tekerlek")
 
 [node name="Kirik8" parent="." unique_id=1769482939 instance=ExtResource("ek1")]
 position = Vector2(1016, 560)
+data = ExtResource("kir_kemik")
 
 [node name="Kirik9" parent="." unique_id=1008016952 instance=ExtResource("ek1")]
 position = Vector2(1144, 560)
+data = ExtResource("kir_comlek")
 
 [node name="Kirik10" parent="." unique_id=2049816548 instance=ExtResource("ek1")]
 position = Vector2(1288, 560)
+data = ExtResource("kir_as_kabi")
 
 [node name="Kirik11" parent="." unique_id=95453681 instance=ExtResource("ek1")]
 position = Vector2(1304, 320)
+data = ExtResource("kir_besik")
 
 [node name="Kirik12" parent="." unique_id=763842432 instance=ExtResource("ek1")]
 position = Vector2(1496, 320)
-data = ExtResource("ek3")
+data = ExtResource("kir_sandik")
 
 [node name="Kirik13" parent="." unique_id=334816744 instance=ExtResource("ek1")]
 position = Vector2(1688, 560)
+data = ExtResource("kir_kemik")
 
 [node name="Kirik14" parent="." unique_id=247204137 instance=ExtResource("ek1")]
 position = Vector2(1832, 320)
+data = ExtResource("kir_comlek")
 
 [node name="Kirik15" parent="." unique_id=1869007104 instance=ExtResource("ek1")]
 position = Vector2(1832, 560)
+data = ExtResource("kir_comlek")
 
 [node name="Kirik16" parent="." unique_id=1899658195 instance=ExtResource("ek1")]
 position = Vector2(2008, 560)
+data = ExtResource("kir_as_kabi")
 
 [node name="Kirik17" parent="." unique_id=694599475 instance=ExtResource("ek1")]
 position = Vector2(2136, 560)
+data = ExtResource("kir_kemik")
 
 [node name="Kirik18" parent="." unique_id=2062673783 instance=ExtResource("ek1")]
 position = Vector2(2168, 320)
-data = ExtResource("ek3")
+data = ExtResource("kir_yayik")
 
 [node name="Kirik19" parent="." unique_id=2108538413 instance=ExtResource("ek1")]
 position = Vector2(2200, 656)
+data = ExtResource("kir_comlek")
 
 [node name="Kirik20" parent="." unique_id=236079259 instance=ExtResource("ek1")]
 position = Vector2(2456, 656)
+data = ExtResource("kir_as_kabi")
 
 [node name="Kirik21" parent="." unique_id=947583794 instance=ExtResource("ek1")]
 position = Vector2(2536, 560)
+data = ExtResource("kir_kemik")
 
 [node name="Kirik22" parent="." unique_id=1590645824 instance=ExtResource("ek1")]
 position = Vector2(2776, 320)
+data = ExtResource("kir_tekerlek")
 
 [node name="TamuKapisi" parent="." unique_id=133077691 instance=ExtResource("10_n83u5")]
 position = Vector2(2760, 656)
