@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 signal died
 signal weapon_changed(weapon: WeaponData)
+signal borrowed_dropped ## Ödünç silah elden bırakıldı
 signal armor_changed(armor: ArmorData)
 signal talismans_changed
 signal spells_changed
@@ -77,6 +78,7 @@ var _base_stamina := 0.0
 var _base_tin := 0.0
 var _sight_tween: Tween
 var _ambient := Color.WHITE
+var borrowed: WeaponData ## Savaş içinde kapılan silah (kızgın şiş); yuvalara ve kayda girmez
 var _in_spirit_sight := false
 var _coyote_left := 0.0
 var _air_attack_used := false
@@ -701,6 +703,21 @@ func slot_weapon(slot: int) -> WeaponData:
 	return null
 
 
+## Yerden kapılan silahı eline alır; bırakınca yuvadakine döner.
+func borrow(item: WeaponData) -> void:
+	borrowed = item
+	_wield(item)
+	AudioManager.play_at(&"equip", global_position)
+
+
+func drop_borrowed() -> void:
+	if borrowed == null:
+		return
+	borrowed = null
+	_wield(slot_weapon(GameManager.active_slot))
+	borrowed_dropped.emit()
+
+
 ## Silahı kuşanılan yuvaya koyar. Öbür yuvadaysa yerlerini değiştirir.
 func equip(new_weapon: WeaponData) -> void:
 	var slots := GameManager.weapon_slots
@@ -708,6 +725,7 @@ func equip(new_weapon: WeaponData) -> void:
 	if slots[other] == new_weapon.id:
 		slots[other] = slots[GameManager.active_slot]
 	slots[GameManager.active_slot] = new_weapon.id
+	drop_borrowed()
 	_wield(new_weapon)
 
 
@@ -1049,6 +1067,9 @@ func _show_weapon() -> void:
 ## Silah yalnızca boştayken değişir; saldırı sırasında basılan tuş kısa süre bekler.
 func _try_switch_weapon() -> void:
 	if not can_interact() or not consume(&"switch_weapon"):
+		return
+	if borrowed != null:
+		drop_borrowed()
 		return
 	var other := slot_weapon(1 - GameManager.active_slot)
 	if other != null:

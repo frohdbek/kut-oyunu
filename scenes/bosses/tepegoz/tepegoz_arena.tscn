@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/bosses/tepegoz/tepegoz_arena.gd" id="1"]
+[ext_resource type="Resource" path="res://data/weapons/kizgin_sis.tres" id="spit_weapon"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/fog_gate_frames.tres" id="frames"]
 [ext_resource type="PackedScene" path="res://scenes/bosses/tepegoz/tepegoz.tscn" id="boss"]
@@ -31,6 +32,7 @@ size = Vector2(56, 40)
 
 [node name="TepegozArena" type="Node2D" groups=["boss_arenas"]]
 script = ExtResource("1")
+spit_weapon = ExtResource("spit_weapon")
 boss_id = "tepegoz"
 victory_text = "TEPEGÖZ YENİLDİ"
 intro_runes = ExtResource("intro_runes")
@@ -111,7 +113,7 @@ theme_override_constants/outline_size = 4
 text = "{light_attack}: Göze sapla"
 horizontal_alignment = 1
 
-[node name="Sword" type="Node2D" parent="."]
+[node name="Sword" type="Node2D" parent="." groups=["kinsiz_kilic"]]
 z_index = 2
 position = Vector2(760, -150)
 script = ExtResource("sword")
@@ -144,37 +146,13 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.75, 0.94, 1, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "{light_attack}: Başını kes"
+text = "{light_attack}: Ruhunla başını kes"
 horizontal_alignment = 1
 
 [node name="Knot" type="Node2D" parent="Sword" groups=["spirit_seals", "spirit_sight"]]
 z_index = 9
 position = Vector2(0, -34)
 script = ExtResource("knot")
-
-[node name="Take" type="Area2D" parent="Sword"]
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("interact")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/Take"]
-position = Vector2(0, 34)
-shape = SubResource("near")
-
-[node name="Prompt" type="Label" parent="Sword/Take"]
-visible = false
-z_index = 10
-offset_left = -60.0
-offset_top = -20.0
-offset_right = 60.0
-offset_bottom = -4.0
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
-theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
-theme_override_constants/outline_size = 4
-text = "{interact}: Kınsız kılıcı al"
-horizontal_alignment = 1
 
 [node name="Door" type="StaticBody2D" parent="."]
 position = Vector2(-8, 0)

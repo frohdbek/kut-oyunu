@@ -265,6 +265,8 @@ func reset() -> void:
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
+	if arena is TepegozArena and (arena as TepegozArena).try_stab():
+		return Hurtbox.Result.HIT
 	if is_intangible or _is_same_swing(hit):
 		return Hurtbox.Result.IGNORED if is_intangible else Hurtbox.Result.HIT
 	if not is_skin_open() or state() == &"Spent":
@@ -277,6 +279,8 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 
 
 func _receive_eye_hit(hit: HitInfo) -> Hurtbox.Result:
+	if arena is TepegozArena and (arena as TepegozArena).try_stab():
+		return Hurtbox.Result.HIT
 	if is_intangible or is_blind() or is_dead():
 		return Hurtbox.Result.IGNORED
 	if _is_same_swing(hit):

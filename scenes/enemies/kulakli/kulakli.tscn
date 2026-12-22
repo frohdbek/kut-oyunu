@@ -46,7 +46,7 @@ telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-64, -100)
+offset = Vector2(-76, -118)
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(0, -25)
@@ -77,9 +77,9 @@ script = ExtResource("health")
 [node name="HealthBar" type="Control" parent="."]
 visible = false
 offset_left = -16.0
-offset_top = -72.0
+offset_top = -84.0
 offset_right = 16.0
-offset_bottom = -68.0
+offset_bottom = -80.0
 mouse_filter = 2
 script = ExtResource("bar")
 

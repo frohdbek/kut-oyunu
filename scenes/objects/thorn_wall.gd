@@ -18,6 +18,7 @@ func _ready() -> void:
 	rect.size.y = height
 	shape.shape = rect
 	shape.position.y = -height * 0.5
+	add_to_group(&"cuttable")
 
 
 func open(instant := false) -> void:
@@ -31,3 +32,16 @@ func open(instant := false) -> void:
 	tween.tween_property(sprite, "position:y", wither_drop, wither_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	tween.tween_property(sprite, "modulate", Color(0.4, 0.35, 0.35, 0.0), wither_time)
 	tween.chain().tween_callback(hide)
+
+
+## Ruh kılıcı (Spirit.slash) bunu keser.
+func can_be_cut() -> bool:
+	return not is_open
+
+
+func cut_point(from: Vector2) -> Vector2:
+	return Geometry2D.get_closest_point_to_segment(from, global_position, global_position + Vector2(0, -90))
+
+
+func cut() -> void:
+	open()

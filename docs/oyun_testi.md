@@ -140,9 +140,9 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 21. TEPEGÖZ'ÜN MAĞARASI
 
-- [ ] **OT-62** Sağ alttaki mini boss ve mağaradaki diğer düşmanların görünüşünü sıfırdan tasarla.
-- [ ] **OT-63** Kızgın şiş: Gerçekçi değil. Oyuncu onu bir silah gibi eline alabilsin. Savaş bitince yere bıraksın.
-- [ ] **OT-64** Kınsız kılıç: Kılıcı ruh alsın. Son vuruşu ruh yapsın. Ondan sonra ruh kılıç özelliği kazansın: hem saldırabilsin hem çevreyle etkileşime girebilsin (kesme, kırma, kol çekme vb.).
+- [x] **OT-62** Sağ alttaki mini boss ve mağaradaki diğer düşmanların görünüşünü sıfırdan tasarla.
+- [x] **OT-63** Kızgın şiş: Gerçekçi değil. Oyuncu onu bir silah gibi eline alabilsin. Savaş bitince yere bıraksın.
+- [x] **OT-64** Kınsız kılıç: Kılıcı ruh alsın. Son vuruşu ruh yapsın. Ondan sonra ruh kılıç özelliği kazansın: hem saldırabilsin hem çevreyle etkileşime girebilsin (kesme, kırma, kol çekme vb.).
 
 ## 22. BAYTEREK'İN DALLARI VE KARA KUŞ
 
@@ -243,5 +243,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-59:** Devrik kayın Kara Orman'dan kalktı; Kurgan Yazısı'nın doğu ucuna kayadan bir geçit yapıldı, ağzını o tıkıyor. Yine yalnızca orman yanından itilir. Eski kayıtta açılmışsa açık kalır. (OD-21'deki yerin yerine geçti.)
 - **OT-60:** Kara Orman 24 karo uzadı: Ulu Arçura'nın açıklığı 17 karodan 41 karoya çıktı, toprak altından çıkışı da geniş alana yayıldı.
 - **OT-61:** 1. form: can 780'den 1100'e çıktı, deri daha az geçiriyor (yaklaşık 1,6 kat uzun); ısırık dizileri topuz savurmasıyla karışıyor, canı azalınca topuz iki kez iniyor, bekleme kısaldı. 2. form: can artışı 2 kattan 1,5 kata indi, yaralı deri vuruşun yarısını geçiriyor (yaklaşık dörtte bir daha hızlı), hız ve hasar çarpanı düştü. Yetenekler "her hamlenin bir karşılığı var" düşüncesiyle yeniden kuruldu: boyun yağmuru dört işareti birden gösterir ve son baş yere saplı kalır (oradan tam yaralanır); yeni **baş savurma**: kopan başını kapıp atar, kılıçla geri vurulursa dev diz çöker; yer yaran topuzu saplar, o sırada deri açılır; ay soluğundan sonra soluğu hemen yeniden koparılabilir. OT-21'in kuralı (kalkan tutmaz, yalnızca tam zamanında takla) aynen duruyor. (OD-14'teki "can iki katına" sayısı değişti.)
+- **OT-62:** Aşçıbaşı ilk kez kendi çizimini aldı: koca göbekli, ağzı dikişli, tek gözü kor, iki kazanlı dev; kazanı düştükçe çizimi de kazansız kalır. Kazancı koç kafatası maskeli, sırtında altı kızgın kazan taşıyan bir kambur; Kulaklı gözsüz, yarasa kulaklı, omurları dışarıda. Mağaradaki iki Kalkanlı Gölge koç kafatası miğferli ve kaburga kalkanlı. Hamleleri değişmedi. Dağ eteğinin kurt ve okçuları ortak düşman olduğu için aynı kaldı.
+- **OT-63:** Şiş kapılınca alp'in silahı olur: kendi çizimiyle (her zırhta) mızrak gibi dürter, savurur. Göze dürtülünce dev kör olur, şiş elde kalır; savaş bitince ya da F ile yere bırakılır. Dev görüyorken bırakılırsa ocağa döner. Yuvalara ve kayda girmez. (OT-23'teki "elde taşınır, tek tuşla saplanır" biçiminin yerine geçti.)
+- **OT-64:** Kılıç artık yere düşmez; zincirin düğümünü çözen ruh onu eline alır ve diz çökmüş devin başını o keser. Sonra **ruh kılıcı** kalıcı olur: ruh dışarıdayken K (ya da hedef yokken J) savurur, vuruş başına 6 Tin. Düşmanı yaralar, kılıcın içinden geçtiği ruhları dağıtır, kırılan duvarı ve nesneleri kırar, sallanan kütüğün ipini, sarkıtı ve dikeni keser, kolu uzaktan çeker. Tepegöz'ü eskiden yenmiş kayıtlarda da açıktır. (OT-24 ve öncesindeki "kılıcı beden alır, beden keser" biçiminin yerine geçti.)
 
 ## Ertelenenler

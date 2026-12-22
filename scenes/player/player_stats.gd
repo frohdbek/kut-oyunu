@@ -94,6 +94,7 @@ extends Resource
 @export var execute_tin := 30.0 ## Bitirici vuruşun kazandırdığı Tin
 @export var rip_hit_stop := 6
 @export var rip_shake := 2.0
+@export var blade_cost := 6.0 ## Ruh kılıcının bir vuruşunun Tin bedeli
 @export var body_hit_multiplier := 1.3 ## Ruhsuz bedenin aldığı hasar çarpanı
 @export var body_hit_tin := 30.0 ## Ruhsuz beden vurulunca giden Tin
 @export var tin_per_hit := 7.0 ## Kılıçla vurdukça dolan Tin

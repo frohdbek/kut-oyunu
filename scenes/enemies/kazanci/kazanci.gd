@@ -7,6 +7,8 @@ extends Enemy
 @export var melee_range := 40.0 ## Bundan yakındaysa kepçe, uzaktaysa çorba
 @export var pour_cooldown := 5.0 ## İki döküş arası en az, sn
 
+@export var pot_frames: Array[SpriteFrames] = [] ## Kazan sayısına göre çizim: 0, 1, 2
+
 var has_pot := true
 
 var _pour_left := 0.0
@@ -23,6 +25,7 @@ func reset() -> void:
 	super()
 	has_pot = true
 	_pour_left = 0.0
+	_show_pots(pot_frames.size() - 1)
 
 
 func current_combo() -> Array[AttackData]:
@@ -52,10 +55,16 @@ func rip_kut(duration: float) -> void:
 	super(duration)
 	if has_pot:
 		has_pot = false
+		_show_pots(0)
 		var spill: BoilingSpill = pour_attack.projectile.instantiate()
 		spill.position = position + Vector2(-8 * facing, 0)
 		get_parent().add_child(spill)
 		spill.launch(pour_attack, Vector2(facing, 0))
+
+
+func _show_pots(count: int) -> void:
+	if count >= 0 and count < pot_frames.size():
+		visual.set_frames(pot_frames[count])
 
 
 func _can_pour() -> bool:

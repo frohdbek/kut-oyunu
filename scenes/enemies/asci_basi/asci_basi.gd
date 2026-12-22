@@ -50,3 +50,4 @@ func rip_kut(duration: float) -> void:
 	super(duration)
 	pots = maxi(had - 1, 0)
 	has_pot = pots > 0
+	_show_pots(pots)

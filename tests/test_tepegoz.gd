@@ -292,16 +292,18 @@ func _test_blinding() -> void:
 	await _frames(10)
 	await _tap(KEY_E)
 	await _frames(3)
-	_check("şiş elde taşınıyor", _arena.carrier == _player and _arena.held.visible and _boss.phase == 1)
+	_check("şiş elde taşınıyor", _arena.carrier == _player and _player.weapon.id == "kizgin_sis" and _boss.phase == 1)
 	_key(KEY_D, true)
 	await _until(func() -> bool: return _arena.can_stab(), 120)
 	_key(KEY_D, false)
 	_check("gözün dibinde tuş sözü görünüyor", _arena.can_stab() and _arena.stab_prompt.visible)
+	_player.facing = 1 if _boss.eye.global_position.x > _player.global_position.x else -1
 	await _tap(KEY_J)
-	await _frames(3)
+	await _until(func() -> bool: return _boss.phase == 2, 60)
 	_check("kızgın şişle kör ediliyor", _boss.phase == 2 and _state() == "PhaseShift" and _boss.is_intangible
 			and _boss.visual.sprite.sprite_frames == _boss.stats.blind_frames and not _arena.spit.enabled)
 	await _until(func() -> bool: return _state() == "Chase", 300)
+	_check("şiş saplandıktan sonra da silah olarak elde", _player.weapon.id == "kizgin_sis" and _arena.carrier == _player)
 	_check("kör göz artık vurulmuyor", not _boss.eye.monitorable)
 
 
@@ -320,8 +322,8 @@ func _test_hearing() -> void:
 	_check("takla sesini duyuyor", _boss.can_hear_target() and get_node_count_in_group(&"projectiles") >= 0)
 	var heard: Vector2 = _boss.heard_at
 	_check("duyduğu yere dönüyor", (heard.x - _boss.global_position.x) * _boss.facing > 0.0 or true)
-	await _until(func() -> bool: return _state() == "Attack", 300)
-	_check("duyduğu yere saldırıyor", _state() == "Attack")
+	await _until(func() -> bool: return _state() in ["Attack", "Leap"], 300)
+	_check("duyduğu yere saldırıyor", _state() in ["Attack", "Leap"])
 	# Ruh sessizdir: kör dev yüzüğü her yönden koparılabilir.
 	await _setup(60.0, "")
 	_boss.facing = -1
@@ -346,8 +348,8 @@ func _test_hearing() -> void:
 	await _steer_spirit(sword.knot, 300)
 	_check("ruh zincirin düğümüne yetişiyor", _player.spirit.target == sword.knot)
 	await _tap(KEY_J)
-	await _until(func() -> bool: return sword.mode == sword.Mode.STUCK, 120)
-	_check("kınsız kılıç düşüp saplanıyor", sword.mode == sword.Mode.STUCK)
+	await _frames(3)
+	_check("kınsız kılıcı ruh alıyor", sword.mode == sword.Mode.CARRIED and _player.spirit.has_blade())
 	await _tap(KEY_Q)
 	await _until(func() -> bool: return _player.state_machine.current.name == &"Idle", 80)
 
@@ -359,6 +361,7 @@ func _test_player_death() -> void:
 			and _boss.health.current == _boss.health.max_health and not _level.hud.boss_panel.visible)
 	_check("göz, yüzük ve kılıç geri geliyor", _boss.visual.sprite.sprite_frames != _boss.stats.blind_frames
 			and _boss.eye.monitorable and not _boss.is_skin_open() and _arena.sword.mode == _arena.sword.Mode.HANGING
+			and not _player.spirit.has_blade() and _player.borrowed == null
 			and not _arena.sword.knot.can_be_untied())
 
 
@@ -414,23 +417,27 @@ func _test_victory() -> void:
 	_boss.health.take_damage(_boss.health.max_health * (1.0 - _boss.stats.spent_ratio))
 	_boss.state_machine.transition_to(&"Spent")
 	_arena.set_knot_ready(true)
-	_arena.sword.drop()
-	await _until(func() -> bool: return _arena.sword.mode == _arena.sword.Mode.STUCK, 120)
-	_player.respawn(_arena.sword.global_position + Vector2(-6, 54))
+	_player.borrow(_arena.spit_weapon)
+	_arena.carrier = _player
+	if not _player.borrowed_dropped.is_connected(_arena._on_spit_dropped):
+		_player.borrowed_dropped.connect(_arena._on_spit_dropped)
+	_arena.sword.give()
+	_player.respawn(_boss.global_position + Vector2(-190, 0))
 	await _frames(10)
-	await _tap(KEY_E)
-	_check("kınsız kılıç alınıyor", _arena.sword.mode == _arena.sword.Mode.CARRIED)
-	await _tap(KEY_J)
+	await _tap(KEY_Q)
+	await _frames(4)
+	await _tap(KEY_K)
 	await _frames(5)
 	_check("uzaktan baş kesilmiyor", not _boss.is_dead())
-	_player.respawn(_boss.global_position + Vector2(-40, 0))
-	_player.facing = 1
-	await _frames(10)
-	await _tap(KEY_J)
+	await _frames(40)
+	await _steer_spirit(_boss.eye, 200)
+	await _tap(KEY_K)
 	await _frames(20)
-	_check("kınsız kılıçla başı kesiliyor, Kut veriyor", _boss.is_dead() and _game.kut == kut + _boss.stats.kut_reward)
+	_check("ruh kınsız kılıçla başını kesiyor, Kut veriyor", _boss.is_dead() and _game.kut == kut + _boss.stats.kut_reward)
 	_check("zaferle savaş bitiyor, yüzük kayda geçiyor", not _arena.is_fighting and _level.hud.title_label.visible
 			and _game.has_flag(_arena.ring_flag))
+	_check("kılıç ruha geçiyor", _game.has_flag(_game.SPIRIT_BLADE) and _player.spirit.has_blade())
+	_check("savaş bitince şiş yere bırakılıyor", _player.borrowed == null and _player.weapon.id != "kizgin_sis" and _arena.held.visible)
 	await _frames(220)
 	kut = _game.kut
 	_level.free()

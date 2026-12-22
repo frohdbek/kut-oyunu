@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_6ywsp"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_kurt/kara_kurt.tscn" id="23_8lfek"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/abasi_okcu/abasi_okcu.tscn" id="24_p80yb"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kemik_kalkanli_frames.tres" id="kemik"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="26_ciyd1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="27_y7ikn"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
@@ -292,9 +293,11 @@ position = Vector2(1920, 528)
 
 [node name="KalkanliGolge1" parent="." unique_id=1916550721 instance=ExtResource("26_ciyd1")]
 position = Vector2(1488, 480)
+look = ExtResource("kemik")
 
 [node name="KalkanliGolge3" parent="." unique_id=169270138 instance=ExtResource("26_ciyd1")]
 position = Vector2(1952, 864)
+look = ExtResource("kemik")
 
 [node name="Puddle1" parent="." unique_id=164525665 instance=ExtResource("27_y7ikn")]
 position = Vector2(1712, 864)

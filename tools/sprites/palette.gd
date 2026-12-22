@@ -52,5 +52,10 @@ const BELLY: Array[Color] = [Color("3a241f"), Color("7d5a42"), Color("b08a62"), 
 const BRASS: Array[Color] = [Color("2c1c12"), Color("60431f"), Color("9a7130"), Color("d3a850")]
 const AMBER: Array[Color] = [Color("a3541a"), Color("ffb02e"), Color("fff0a0")]
 
+## Tepegöz'ün mağarasındakiler: gün görmemiş sarımtırak ten, çiğ et, kaynar yağ.
+const SALLOW: Array[Color] = [Color("2a2218"), Color("6b5a3c"), Color("a4905f"), Color("d6c48e")]
+const BLIND: Array[Color] = [Color("241f28"), Color("5a5058"), Color("8f8283"), Color("c9bcb2")]
+const BROTH: Array[Color] = [Color("5a1f0a"), Color("b84a12"), Color("f08a24"), Color("ffd676")]
+
 ## Asena'nın gök rengi kürkü.
 const SKY: Array[Color] = [Color("13233f"), Color("2f5482"), Color("6296c2"), Color("c4e6f5")]

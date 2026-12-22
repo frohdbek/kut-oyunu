@@ -33,6 +33,8 @@ func physics_update(delta: float) -> void:
 		spirit.fly(delta)
 		if player.consume(&"light_attack"):
 			_grasp()
+		if player.consume(&"heavy_attack"):
+			_slash()
 		# Altındaki zemin çöken beden düşerken ruh dışarıda kalmaz.
 		if player.consume(&"spirit") or player.consume(&"roll") or player.tin.is_empty() or not player.is_on_floor():
 			_is_returning = true
@@ -40,8 +42,11 @@ func physics_update(delta: float) -> void:
 
 
 func _grasp() -> void:
+	if player.spirit.carries_blade and _execute():
+		return
 	var target := player.spirit.grasp()
 	if target == null:
+		_slash()
 		return
 	if target is not Enemy:
 		target.untie()
@@ -53,6 +58,19 @@ func _grasp() -> void:
 	var direction := 1 if player.spirit.global_position.x > target.global_position.x else -1
 	GameFeel.spawn_particles(player.get_parent(), player.spirit.point_of(target), direction, player.spirit.target_color)
 	AudioManager.play_at(&"kut_rip", target.global_position)
+
+
+func _slash() -> void:
+	if player.spirit.carries_blade and _execute():
+		return
+	if player.spirit.slash():
+		player.tin.drain(player.stats.blade_cost)
+
+
+## Kınsız kılıçla diz çökmüş devin başını ruh keser.
+func _execute() -> bool:
+	var sword := get_tree().get_first_node_in_group(&"kinsiz_kilic") as KinsizKilic
+	return sword != null and sword.try_behead(player.spirit)
 
 
 ## Dışarıdan bir güç ruhu bedene geri savurur (Tepegöz'ün eli).

@@ -31,6 +31,8 @@ var _is_silent := false
 
 func _ready() -> void:
 	_place()
+	if not Engine.is_editor_hint():
+		add_to_group(&"cuttable")
 
 
 func _physics_process(delta: float) -> void:
@@ -98,3 +100,16 @@ func _place() -> void:
 		return
 	body.position = Vector2(0, length).rotated(-deg_to_rad(swing) * sin(_phase()))
 	queue_redraw()
+
+
+## Ruh kılıcı (Spirit.slash) bunu keser.
+func can_be_cut() -> bool:
+	return not is_released
+
+
+func cut_point(from: Vector2) -> Vector2:
+	return Geometry2D.get_closest_point_to_segment(from, global_position, body.global_position)
+
+
+func cut() -> void:
+	open()

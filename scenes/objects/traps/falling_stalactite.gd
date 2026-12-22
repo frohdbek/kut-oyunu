@@ -25,6 +25,7 @@ var _floor := 0.0
 
 func _ready() -> void:
 	sensor.body_entered.connect(_on_body_entered)
+	add_to_group(&"cuttable")
 
 
 func _physics_process(delta: float) -> void:
@@ -77,3 +78,17 @@ func _shatter() -> void:
 	GameFeel.spawn_dust(get_parent(), at, 1.1)
 	for side: int in [-1, 1]:
 		GameFeel.spawn_particles(get_parent(), at + Vector2(0, -4), side, debris_color, 6)
+
+
+## Ruh kılıcı (Spirit.slash) bunu keser.
+func can_be_cut() -> bool:
+	return state == State.HANGING
+
+
+func cut_point(from: Vector2) -> Vector2:
+	return Geometry2D.get_closest_point_to_segment(from, global_position, global_position + Vector2(0, TIP))
+
+
+func cut() -> void:
+	AudioManager.play_at(&"stone_crack", global_position)
+	_fall()

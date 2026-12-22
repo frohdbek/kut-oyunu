@@ -8,6 +8,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_elbise_frames.tres" id="comak"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_elbise_frames.tres" id="yay"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_gurz_elbise_frames.tres" id="gurz"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_sis_elbise_frames.tres" id="sis"]
 
 [resource]
 script = ExtResource("1")
@@ -15,6 +16,7 @@ defense = 0.05
 spell_cost_cut = 0.2
 spirit_drain_cut = 0.25
 frames = Dictionary[String, SpriteFrames]({
+"kizgin_sis": ExtResource("sis"),
 "kilic": ExtResource("kilic"),
 "balta": ExtResource("balta"),
 "mizrak": ExtResource("mizrak"),

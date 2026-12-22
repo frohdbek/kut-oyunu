@@ -146,7 +146,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Göz ruhu görür, kapar ve Tin'ini emer (Er Töştük'teki ruh isteyen devden [YORUM], Ögel M2, s. 69). Ruh yüzüğü koparabilir [UYDURMA].
   - Yarı yaralanınca gölcükte gözünü yıkar; ocaktaki kızgın şişle kör edilir (kızgın şiş: Ögel M2, s. 66; pınar: Ögel M2, s. 67, 69; gölcükte yıkanma [YORUM]).
   - Kör dev sese saldırır [YORUM]: kaynakta kör Tepegöz kapıda elleriyle yoklar, kahraman koç postuyla geçer (Ögel M2, s. 66).
-  - Zincire asılı kınsız kılıç düşer, başı onunla kesilir (DK, s. 109–110). Zincirin düğümünü ruhun çözmesi [UYDURMA].
+  - Zincire asılı kınsız kılıç düşer, başı onunla kesilir (DK, s. 109–110). Zincirin düğümünü ruhun çözmesi, kılıcı ruhun alıp başı onun kesmesi ve kılıcın kuta geçmesi (ruh kılıcı) [UYDURMA].
   - Ödül: peri anasının yüzüğü (DK, s. 105). Takılınca silah ve ok az yaralar: kaynaktaki "ok batmaz, kılıç kesmez"in yumuşatılmışı [YORUM]. Ruhu bedene kapatması [YORUM]: Tepegöz'de yüzüğü ruh koparır, takan alp de ruhunu salamaz.
 - **Uyum:** Güçlü uyum. Yüzük ve işlemeyen silahlar kaynakta aynen var.
 - **Not:** Göz-ruh ilişkisi [YORUM]. Er Töştük'teki ruh isteyen dev buna kaynak sağlıyor. Göz kör etme ve koç postu sahneleri bu DK baskısında eksik; Ögel M2, s. 66 kullanılır.
@@ -575,3 +575,5 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Tamgalı yarmak:** Eski Türkçede para "yarmak"; elimizdeki kitaplarda sayfası bulunamadı. Boyun tamgasını taşıması, kaçanların gömmesi ve bezirganın yalnızca bunu alması [YORUM].
 - **Ölü aşı kabı:** Ölülere yemek verilmesi (İnan, s. 18). Oyundaki yeri ve biçimi [YORUM].
 - **Yayık, tekerlek, beşik, kovan, kayın kabuğu kova, koyun kafalı kazık, curuf, yel çalısı:** Gündelik eşya ve doğa; hikâyedeki yerleri [UYDURMA].
+- **Mağaranın aşçıları ve bekçileri (OT-62):** Kazancı'nın koç kafatası maskesi, Aşçıbaşı'nın iki kazanı ve satır ağızlı kepçesi, Kulaklı'nın gözsüz yüzü ve yarasa kulağı, kemik kalkanlı gölge [UYDURMA]; dayandıkları varlıklar kendi maddelerinde.
+- **Kızgın şişin silah olması (OT-63):** Basat şişi ocakta kızdırıp gözüne basar (DK, s. 108); savaş boyunca silah gibi taşınması [YORUM].

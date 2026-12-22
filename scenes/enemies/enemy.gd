@@ -6,6 +6,7 @@ signal died(enemy: Enemy)
 
 @export var stats: EnemyStats
 @export_enum("Sol:-1", "Sağ:1") var start_facing := -1
+@export var look: SpriteFrames ## Doluysa sahnedeki çizimin yerine geçer (mağaranın Kalkanlı Gölgesi)
 @export var once_id := "" ## Boş değilse bir kez yenilir (mini boss): kayda geçer, bir daha doğmaz
 
 var facing := -1
@@ -35,6 +36,8 @@ func _ready() -> void:
 	health.max_health = stats.max_health
 	if health_bar != null:
 		health.changed.connect(health_bar.set_value)
+	if look != null:
+		visual.set_frames(look)
 	hurtbox.handler = _receive_hit
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)

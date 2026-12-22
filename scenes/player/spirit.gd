@@ -11,6 +11,8 @@ const CORD_STEP := 7.0
 @export var tether := 210.0 ## Bedenden en çok bu kadar uzaklaşır, px
 @export var reach := 42.0 ## Kut koparma ve mühür çözme mesafesi, px
 @export var rip_time := 0.32 ## Koparırken yerinde durma süresi, sn
+@export var blade_attack: AttackData ## Ruh kılıcının vuruşu
+@export var cut_reach := 40.0 ## Kılıç bu kadar yakındaki ipi, dikeni, sarkıtı keser, px
 @export var chest := Vector2(0, -24) ## Bağın bedendeki yeri
 @export var cord_color := Color(0.55, 0.85, 1.0, 0.75)
 @export var target_color := Color(0.8, 0.96, 1.0, 0.9)
@@ -18,22 +20,29 @@ const CORD_STEP := 7.0
 ## Şu an koparılabilecek düşman veya çözülebilecek mühür.
 var target: Node2D
 
+var carries_blade := false ## Kınsız kılıcı zincirinden aldı; Tepegöz ölünce kalıcı olur
+
 var _time := 0.0
+var _facing := 1
 var _rip_left := 0.0
 var _drag := Vector2.ZERO ## Bu karede ruhu çeken kuvvet (Kara Kız)
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var body: Player = owner
+@onready var hitbox: Hitbox = $BladeHit
+@onready var blade: AnimatedSprite2D = $Blade
 
 
 func _process(delta: float) -> void:
 	_time += delta
 	if visible:
 		queue_redraw()
+		_place_blade()
 
 
 func _draw() -> void:
 	_draw_cord()
+	_draw_slash()
 	if is_instance_valid(target):
 		var at := to_local(point_of(target))
 		var radius := 13.0 + sin(_time * 7.0) * 1.5
@@ -45,6 +54,7 @@ func _draw() -> void:
 func leave(facing: int) -> void:
 	global_position = home()
 	velocity = Vector2(facing * 60.0, -90.0)
+	_facing = facing
 	sprite.flip_h = facing < 0
 	_rip_left = 0.0
 	target = null
@@ -53,6 +63,7 @@ func leave(facing: int) -> void:
 
 func vanish() -> void:
 	target = null
+	hitbox.cancel()
 	hide()
 
 
@@ -68,6 +79,9 @@ func fly(delta: float) -> void:
 		if body.is_held(&"jump"):
 			wish.y = -1.0
 	wish = wish.limit_length(1.0)
+	hitbox.advance(delta)
+	if hitbox.phase != Hitbox.Phase.IDLE:
+		wish *= 0.45 # Savururken ağırlaşır
 	velocity = velocity.move_toward(wish * speed, acceleration * delta)
 	var own := velocity
 	velocity += _drag # Sürüklenme ruhun kendi hızına karışmaz, yalnızca bu karede taşır
@@ -77,6 +91,7 @@ func fly(delta: float) -> void:
 	velocity = own if not is_on_wall() else velocity
 	if not is_zero_approx(wish.x):
 		sprite.flip_h = wish.x < 0.0
+		_facing = 1 if wish.x > 0.0 else -1
 	if _rip_left <= 0.0:
 		sprite.play(&"Fly" if wish.length() > 0.2 else &"Idle")
 	target = _find_target()
@@ -94,6 +109,24 @@ func fly_home(delta: float) -> bool:
 	sprite.flip_h = home().x < global_position.x
 	global_position = global_position.move_toward(home(), return_speed * delta)
 	return global_position.is_equal_approx(home())
+
+
+func has_blade() -> bool:
+	return carries_blade or GameManager.has_spirit_blade()
+
+
+## Kılıcı savurur; Tin bedelini ruh durumu öder. Düşmanı yaralar, kırılanı kırar, asılı olanı keser.
+func slash() -> bool:
+	if not has_blade() or hitbox.phase != Hitbox.Phase.IDLE or _rip_left > 0.0:
+		return false
+	hitbox.power = body.hitbox.power
+	hitbox.boost = body.hitbox.boost
+	hitbox.start(blade_attack, _facing)
+	for node: Node2D in get_tree().get_nodes_in_group(&"cuttable"):
+		if node.can_be_cut() and node.cut_point(global_position).distance_to(global_position) <= cut_reach:
+			node.cut()
+			GameFeel.spawn_particles(body.get_parent(), global_position + Vector2(_facing * 14, 0), _facing, target_color, 8)
+	return true
 
 
 ## Hedef varsa ona uzanır ve onu döndürür.
@@ -143,6 +176,34 @@ func _find_target() -> Node2D:
 func _is_clear(to: Vector2) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(global_position, to, collision_mask)
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _place_blade() -> void:
+	blade.visible = has_blade()
+	if not blade.visible:
+		return
+	var angle := -0.7 + sin(_time * 3.0) * 0.06 # Omzunda taşır
+	match hitbox.phase:
+		Hitbox.Phase.WINDUP:
+			angle = lerpf(-0.7, -1.5, hitbox.progress())
+		Hitbox.Phase.ACTIVE:
+			angle = lerpf(-1.5, 2.2, ease(hitbox.progress(), 0.5))
+		Hitbox.Phase.RECOVERY:
+			angle = lerpf(2.2, -0.7, hitbox.progress())
+	blade.position = Vector2(_facing * 9.0, 0.0)
+	blade.rotation = (angle + PI) * _facing # Çizimde uç aşağıdadır
+
+
+func _draw_slash() -> void:
+	if hitbox.phase != Hitbox.Phase.ACTIVE and hitbox.phase != Hitbox.Phase.RECOVERY:
+		return
+	var fade := 1.0 if hitbox.phase == Hitbox.Phase.ACTIVE else 1.0 - hitbox.progress()
+	var points := PackedVector2Array()
+	for i in 15:
+		var turn := lerpf(-1.5, 2.2, i / 14.0)
+		points.append(Vector2(_facing * 9.0, 0.0) + Vector2(sin(turn) * _facing, -cos(turn)) * 32.0)
+	for i in 14:
+		draw_line(points[i], points[i + 1], Color(target_color, fade * (0.15 + 0.75 * i / 14.0)), 1.0 + 3.0 * sin(i / 14.0 * PI))
 
 
 func _draw_cord() -> void:

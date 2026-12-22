@@ -38,4 +38,4 @@ func can_be_untied() -> bool:
 func untie() -> void:
 	is_ready = false
 	AudioManager.play_at(&"seal_untie", global_position)
-	sword.drop()
+	sword.give()

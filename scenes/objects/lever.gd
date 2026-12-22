@@ -2,7 +2,7 @@ class_name Lever
 extends Node2D
 ## Kol: beden E ile çeker, bağladığını (`bound`, open(instant) bilen nesne) açar ve kayda geçer (`kol:<bölüm>:<id>`).
 ## `partner` verilmişse kol takılıdır: öbür yandaki ruh düğümü (SpiritSeal, bound = bu kol) çözülüyken çekilebilir.
-## Süreli düğüm geri bağlanınca kol yeniden takılır.
+## Süreli düğüm geri bağlanınca kol yeniden takılır. Kılıç taşıyan ruh kolu uzaktan çeker (Spirit.target).
 
 const FLAG := "kol:"
 
@@ -22,6 +22,7 @@ func _ready() -> void:
 	is_free = partner == null
 	UI.write(look.prompt, "{interact}: Kolu çek")
 	look.interacted.connect(pull)
+	add_to_group(&"spirit_seals")
 	if GameManager.has_flag(_flag()):
 		_set_pulled(true)
 
@@ -63,3 +64,12 @@ func _set_pulled(instant: bool) -> void:
 
 func _flag() -> String:
 	return "%s%s:%s" % [FLAG, owner.scene_file_path if owner != null else "", lever_id]
+
+
+## Ruh kılıcıyla kol çekilir (GameManager.has_spirit_blade).
+func can_be_untied() -> bool:
+	return GameManager.has_spirit_blade() and not is_pulled and is_free
+
+
+func untie() -> void:
+	pull()

@@ -8,6 +8,7 @@
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_kuyak_frames.tres" id="club"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_kuyak_frames.tres" id="bow"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_gurz_kuyak_frames.tres" id="gurz"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_sis_kuyak_frames.tres" id="sis"]
 
 [resource]
 script = ExtResource("1")
@@ -17,6 +18,7 @@ frames = Dictionary[String, SpriteFrames]({
 "balta": ExtResource("axe"),
 "comak": ExtResource("club"),
 "gurz": ExtResource("gurz"),
+"kizgin_sis": ExtResource("sis"),
 "kilic": ExtResource("sword"),
 "mizrak": ExtResource("spear"),
 "yay": ExtResource("bow")

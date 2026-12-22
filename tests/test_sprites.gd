@@ -55,7 +55,7 @@ func _run() -> void:
 				giant_attacks.append(attack)
 	for frames: SpriteFrames in [giant.get_node("Visual/Sprite").sprite_frames, giant.stats.wounded_frames]:
 		giant.get_node("Visual/Sprite").sprite_frames = frames
-		_check_coverage("yelbegen", giant, giant_attacks, ["Attack", "Pound", "Charge", "Crush"])
+		_check_coverage("yelbegen", giant, giant_attacks, ["Attack", "Pound", "Charge", "Crush", "HeadThrow"])
 	giant.free()
 
 	_level = load(LEVEL).instantiate()
