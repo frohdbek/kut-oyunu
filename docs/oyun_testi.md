@@ -168,7 +168,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 25. GİRİŞ BÖLÜMÜ (EĞİTİCİ + HİKÂYE)
 
-- [ ] **OT-78** Oyunun başına sıfırdan yeni bir giriş bölümü yap: mekaniklerin çoğunu öğretsin, hikâyeyi başlatsın, Yağmalanmış Oba'dan önce gelip oraya açılsın. Öğretilecekler (sırayla): yürüme, zıplama, platformdan inme · takla ve geri takla · hafif, ağır ve havadan saldırı · blok, parry, stun ve sonrası · stamina · kımız ve hızlı yuvalar · yay (yönler, gererek atış) · bedenden ayrılma · kutsal ağaç · ölüm ve Kut · atı evcilleştirme ve binme. Büyü öğretilmesin. Öğretim engelle olsun; ipuçları kısa, `UI.hint` ile ve tuş atamalarına göre (OT-46). Hikâye omurgayla uyumlu, kısa yer tutucu sahneler ve kolay değiştirilebilir. Süre 10–15 dakika. Mekanikler (OT-43 – OT-48) bittikten sonra. Önce `docs/giris_bolumu.md`'ye plan, **onay beklenir**, sonra uygulanır.
+- [~] **OT-78** Oyunun başına sıfırdan yeni bir giriş bölümü yap: mekaniklerin çoğunu öğretsin, hikâyeyi başlatsın, Yağmalanmış Oba'dan önce gelip oraya açılsın. Öğretilecekler (sırayla): yürüme, zıplama, platformdan inme · takla ve geri takla · hafif, ağır ve havadan saldırı · blok, parry, stun ve sonrası · stamina · kımız ve hızlı yuvalar · yay (yönler, gererek atış) · bedenden ayrılma · kutsal ağaç · ölüm ve Kut · atı evcilleştirme ve binme. Büyü öğretilmesin. Öğretim engelle olsun; ipuçları kısa, `UI.hint` ile ve tuş atamalarına göre (OT-46). Hikâye omurgayla uyumlu, kısa yer tutucu sahneler ve kolay değiştirilebilir. Süre 10–15 dakika. Mekanikler (OT-43 – OT-48) bittikten sonra. Önce `docs/giris_bolumu.md`'ye plan, **onay beklenir**, sonra uygulanır.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -259,5 +259,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-76:** Otağ kararır, Erlik'in ardında kızıl çark açılır, yerden ölülerin solukları avucuna akar, kut her davul vuruşunda biraz daha sökülür. Çarktaki işaretler süstür, yazı değildir `[UYDURMA]`.
 - **OT-77:** Zafer yazısından 4,5 saniye sonra zafer ekranı: yolculuğun dökümü, "Tamu'da Kal" ve "Ana Menüye Dön". **OT-33 ("şimdilik dokunma") bununla değişti;** üç son hâlâ sonraki aşamada.
 - **Denge:** Erlik'in canı 2700'den 2800'e çıktı (Kara Kuş güçlendiği için), form 2 ve 3'ün hasarı biraz düştü (0,95). Denetim oyuncusu savaşı 149 saniyede kazanıyor.
+- **OT-78:** Plan `docs/giris_bolumu.md` içinde, onay bekliyor. Uygulanmadı.
 
 ## Ertelenenler
