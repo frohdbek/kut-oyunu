@@ -47,6 +47,13 @@ func any_flying() -> bool:
 	return flocks.any(func(flock: Dictionary) -> bool: return flock.up)
 
 
+## Gürültü bütün bölükleri birden kaldırır.
+func scatter(player: Player) -> void:
+	for flock in flocks:
+		if not flock.up:
+			_take_off(flock, player)
+
+
 func _startles(player: Player, flock: Dictionary) -> bool:
 	var offset := player.global_position - (global_position + Vector2(flock.x, 0.0))
 	return absf(offset.x) < startle_reach and absf(offset.y) < 40.0 and absf(player.velocity.x) > startle_speed

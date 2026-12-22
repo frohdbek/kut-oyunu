@@ -102,6 +102,7 @@ var _props := {
 	campfire = "res://tools/environment/campfire.gd",
 	brazier = "res://tools/environment/brazier.gd",
 	palisade = "res://tools/environment/palisade.gd",
+	curuk_kazik = "res://tools/environment/curuk_kazik.gd",
 	balbal = "res://tools/environment/balbal.gd",
 	tug = "res://tools/environment/tug.gd",
 	shortcut_gate = "res://tools/environment/shortcut_gate.gd",

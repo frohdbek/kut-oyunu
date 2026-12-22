@@ -1,0 +1,377 @@
+extends SceneTree
+## Giriş bölümü (OT-78): Gözcü Sırtı baştan sona tuşlarla yürünür; her engel öğrettiği tuşla geçilir, sonu Oba'dır.
+## Yeni oyun, atlama ve eski kayıt bağlantıları da burada denetlenir.
+
+const Pilot := preload("res://tests/pilot.gd")
+const T := 16.0
+
+var _failures := 0
+var _level: Node
+var _p: Node2D
+var _pilot: RefCounted
+var _game: Node
+var _save: Node
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	await process_frame
+	_game = root.get_node("GameManager")
+	_save = root.get_node("SaveManager")
+	_save.save_path = "user://test_giris.json"
+	root.get_node("UI").settings_path = "user://test_giris.cfg"
+	_save.delete_save()
+	_test_starts()
+	_game.new_game()
+	change_scene_to_file(_game.START_LEVEL)
+	await _frames(20)
+	_bind()
+	await _test_watch_fire()
+	await _test_narrow_pass()
+	await _test_posts()
+	await _test_guard()
+	await _test_bow()
+	await _test_spirit()
+	await _test_tree_and_pit()
+	await _test_horse()
+	_save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _bind() -> void:
+	_level = current_scene
+	_p = _level.player
+	_pilot = Pilot.new(self, _p)
+
+
+func _test_starts() -> void:
+	_game.new_game()
+	_check("yeni oyun girişte başlıyor", _game.current_level() == _game.START_LEVEL)
+	_game.from_dict({"kut": 5, "flags": []})
+	_check("ağaçsız eski kayıt Oba'da kalıyor", _game.current_level() == _game.OBA)
+	_game.new_game()
+	_game.from_dict(JSON.parse_string(JSON.stringify(_game.to_dict())))
+	_check("yarım girişin kaydı girişte açılıyor", _game.current_level() == _game.START_LEVEL)
+	_game.leave_giris()
+	_check("atlayan Oba'da başlıyor, atı bulunmuş", _game.current_level() == _game.OBA and _game.has_flag("at:boz_at") and not _game.goods.has("ok"))
+
+
+func _test_watch_fire() -> void:
+	_check("ruh henüz bağlı, tulum boş", _p.is_kut_bound and _p.flask.charges == 0)
+	_check("balbal ve at yerinde", not _level.get_node("BozAt").is_free())
+	await _until(func() -> bool: return _level._shown == &"yuru", 700)
+	_check("yürümeyene ipucu çıkıyor", _level._shown == &"yuru" and not _level.tip_label.text.contains("{"))
+	_check("iskeleye çıkılıyor", await _pilot.walk(1, func() -> bool: return _x() > 29.0 and _p.is_on_floor(), 600))
+	Input.action_press(&"move_down")
+	await _press(&"jump", 4)
+	Input.action_release(&"move_down")
+	await _frames(40)
+	_check("tahtadan aşağı iniliyor", _p.global_position.y > 20.0 * T)
+
+
+func _test_narrow_pass() -> void:
+	await _pilot.walk(1, func() -> bool: return _x() > 39.6, 400)
+	var log_node: Node = _level.get_node("Kutuk")
+	var before: float = _p.health.current
+	await _until(func() -> bool: return log_node.body.position.x > 30.0, 400)
+	await _until(func() -> bool: return log_node.body.position.x < -6.0, 400) # Ortayı geçerken altından
+	Input.action_press(&"move_right")
+	await _press(&"roll", 3)
+	await _frames(40)
+	Input.action_release(&"move_right")
+	_check("kütüğün altından takla ile geçiliyor", _x() > 43.0 and _p.health.current == before)
+	before = _p.health.current
+	var rock: Node = _level.get_node("TikacKaya")
+	_check("çıkmaza varılıyor", await _pilot.walk(1, func() -> bool: return rock.state == 1, 500, false))
+	await _frames(12)
+	_check("geri takla ipucu hemen çıkıyor", _level._shown == &"geri_takla")
+	Input.action_press(&"move_left")
+	await _press(&"roll", 3)
+	await _frames(20)
+	Input.action_release(&"move_left")
+	await _frames(70)
+	_check("kaya geri taklayla boşa düşüyor", _p.health.current == before)
+	_check("kaya örgüyü yıkıyor", _level.get_node("CikmazOrgu").is_broken)
+	_check("manzarada kısa sahne başlıyor", await _pilot.walk(1, func() -> bool: return _level.is_scene_playing, 500))
+	_check("sahnede tuşlar kilitli", _p.input_locked)
+	await _until(func() -> bool: return not _level.is_scene_playing, 900)
+	_check("sahne bitiyor, kayın devrildi", not _p.input_locked and absf(_level.vadi.tree.rotation_degrees) > 80.0)
+
+
+func _test_posts() -> void:
+	var posts: Array = [_level.get_node("KazikHafif"), _level.get_node("KazikAgir"), _level.get_node("KazikHava")]
+	await _face_post(posts[0])
+	await _press(&"light_attack", 3)
+	await _frames(40)
+	_check("ince kazığı hafif vuruş kırıyor", posts[0].is_broken)
+	await _face_post(posts[1])
+	await _press(&"light_attack", 3)
+	await _frames(50)
+	_check("kuşaklı kazıktan hafif vuruş sekiyor", not posts[1].is_broken)
+	await _press(&"heavy_attack", 3)
+	await _frames(70)
+	_check("ağır vuruş kırıyor", posts[1].is_broken)
+	await _pilot.walk(1, func() -> bool: return _p.is_on_wall(), 300)
+	await _press(&"light_attack", 3)
+	await _frames(50)
+	_check("yüksekteki kazığa yerden erişilmiyor", not posts[2].is_broken)
+	await _press(&"jump", 14)
+	await _press(&"light_attack", 3)
+	await _frames(50)
+	_check("havadan vuruş kırıyor", posts[2].is_broken)
+	_check("balballar uyanıyor", await _pilot.walk(1, func() -> bool: return _level._risen.size() == 2, 500))
+	_check("ilk gölgeler yavaş vuruyor", _level._risen.all(func(e: Node) -> bool: return e.hitbox.tempo < 1.0))
+	# Ağaçtan önce ölüm: odanın başı, Kut düşmüyor
+	_game.add_kut(30)
+	var kut: int = _game.kut
+	_p.die()
+	await _until(func() -> bool: return not _p.is_dead(), 900)
+	await _frames(60)
+	_check("odanın başında uyanıyor, Kut yerinde (%.0f)" % _x(), absf(_x() - 73.0) < 3.0 and _game.kut == kut and _game.dropped_amount == 0)
+	await _pilot.walk(1, func() -> bool: return _level._risen.size() == 2, 900)
+	for enemy: Node in _level._risen.duplicate():
+		enemy.die()
+	await _frames(20)
+	_check("gölgeler Kut veriyor", _game.kut > kut)
+
+
+func _test_guard() -> void:
+	var guard: Node = _level.guard
+	_check("köprüye varılıyor", await _pilot.walk(1, func() -> bool: return _x() > 114.0, 700))
+	await _frames(50)
+	_check("kalkana karşı blok ipucu", _level._find_lesson() == &"blok")
+	_level._block_time = 1.0
+	_check("sonra savuşturma", _level._find_lesson() == &"savustur")
+	guard.rip_kut(3.0)
+	await _frames(2)
+	_check("sersemleyince vur ipucu", _level._find_lesson() == &"bitir")
+	guard.die()
+	await _frames(90)
+	_check("gölge ölünce kapı kalkıyor", _level.gate.is_open)
+	_p.health.take_damage(50.0)
+	_check("köprü ve kapı geçiliyor", await _pilot.walk(1, func() -> bool: return _x() > 146.8, 900))
+	await _frames(20)
+	_check("tulum doldu", _p.flask.charges == _p.flask.max_charges)
+	_check("yaralıya kımız ipucu", _level._find_lesson() == &"kimiz")
+	await _pilot.walk(1, func() -> bool: return _x() > 149.2, 200)
+	_check("keçe külü kemerde", _game.quick_slots.has("kece_kulu"))
+	_p.health.heal(500.0)
+
+
+func _test_bow() -> void:
+	await _pilot.walk(1, func() -> bool: return _x() > 154.6, 300)
+	await _frames(10)
+	_check("ödünç yay elde, heybede değil", _p.borrowed != null and not _game.has_flag("weapon:yay") and _p.arrows == 10)
+	var ropes: Array = _level.bridge.ropes
+	await _press(&"light_attack", 3)
+	await _frames(80)
+	_check("düz ok ilk ipi kesiyor", ropes[0].is_cut)
+	await _go(153.6)
+	Input.action_press(&"move_up")
+	Input.action_press(&"move_right")
+	await _press(&"light_attack", 3)
+	await _frames(26)
+	Input.action_release(&"move_right")
+	Input.action_release(&"move_up")
+	await _frames(70)
+	_check("çapraz ok ikinciyi kesiyor (%.1f)" % _x(), ropes[1].is_cut)
+	await _go(157.0)
+	Input.action_press(&"move_up")
+	await _press(&"heavy_attack", 4)
+	await _frames(90)
+	_check("gevşek ok kalın ipi kesmiyor", not ropes[2].is_cut)
+	await _press(&"heavy_attack", 105)
+	await _frames(90)
+	Input.action_release(&"move_up")
+	_check("gerilmiş ok kesiyor (%.1f)" % _x(), ropes[2].is_cut)
+	await _frames(60)
+	_check("köprü iniyor, ufuk yanıyor", _level.bridge.is_down and _level.vadi.burning > 0.1)
+	_check("köprüden geçiliyor", await _pilot.walk(1, func() -> bool: return _x() > 178.0, 700))
+	await _frames(5)
+	_check("kiriş kopuyor", _p.borrowed == null and _level.bow.is_spent)
+
+
+func _test_spirit() -> void:
+	_check("düşüş sahnesi başlıyor", await _pilot.walk(1, func() -> bool: return _level.is_scene_playing, 500))
+	await _until(func() -> bool: return not _level.is_scene_playing, 1200)
+	_check("sahne bitince ruh dışarıda ve oyuncuda", _p.is_spirit_out() and not _p.input_locked and not _p.is_kut_bound)
+	_check("ilk düğüm bedenden erişiliyor", await _untie("Dugum1", 0))
+	await _press(&"spirit", 3)
+	await _until(func() -> bool: return not _p.is_spirit_out(), 200)
+	await _frames(60)
+	_check("beden perdeyi geçiyor", await _pilot.walk(1, func() -> bool: return _x() > 203.5, 500))
+	var shade: Node = _level.get_node("KaraGolge3")
+	_p.tin.gain(100.0)
+	await _press(&"spirit", 3)
+	await _frames(20)
+	_check("gölgenin kutu perdenin ardından koparılıyor", await _fly_to(shade.global_position + Vector2(0, -24), func() -> bool: return _p.spirit.target == shade, 200))
+	await _press(&"light_attack", 3)
+	await _frames(4)
+	_check("bitirici ipucu", shade.is_ripped)
+	_check("ikinci düğüm", await _untie("Dugum2", 200))
+	await _press(&"spirit", 3)
+	await _until(func() -> bool: return not _p.is_spirit_out(), 200)
+	shade.die()
+
+
+func _test_tree_and_pit() -> void:
+	_check("ağaca varılıyor", await _pilot.walk(1, func() -> bool: return _x() > 223.0, 900, false))
+	_check("Kut ilk yükseltmeye yetiyor (%d)" % _game.kut, _game.kut >= _game.level_up_cost())
+	_level.rest(_level.get_node("YalnizAgac"))
+	await _frames(5)
+	_check("dinlenince kayıt burada", _game.checkpoint_tree == "giris_agac")
+	_level.rest_menu.close()
+	paused = false
+	await _frames(5)
+	_check("yol çöküyor, alp ölüyor", await _pilot.walk(1, func() -> bool: return _p.is_dead(), 900))
+	await _until(func() -> bool: return not _p.is_dead(), 900)
+	await _frames(60)
+	_check("ağaçta diriliyor (%.0f)" % _x(), absf(_x() - 223.0) < 3.0)
+	var dropped: int = _game.dropped_amount
+	_check("Kut çukurda kaldı, ipucu var", dropped > 0 and _level._find_lesson() == &"kut_geri")
+	_check("çukurun dibindeki Kut'a yürünüyor", await _pilot.walk(1, func() -> bool: return _game.dropped_amount == 0, 900))
+	_check("Kut geri alındı, ikinci çöküş yok", _game.kut >= dropped and not _p.is_dead())
+	_check("tünelden düzlüğe çıkılıyor", await _pilot.walk(1, func() -> bool: return _x() > 260.0, 700))
+
+
+func _test_horse() -> void:
+	var horse: Node = _level.get_node("BozAt")
+	var taming: Node = _level.taming
+	var at: float = horse.global_position.x
+	Input.action_press(&"roll")
+	Input.action_press(&"move_right")
+	await _until(func() -> bool: return horse.mode == 5, 300)
+	Input.action_release(&"roll")
+	Input.action_release(&"move_right")
+	_check("koşandan kaçıyor", horse.mode == 5 and taming.calms == 0)
+	await _until(func() -> bool: return horse.mode == 0, 400)
+	_check("uzaklaştı", horse.global_position.x > at + 60.0)
+	for i in 4:
+		if taming.step != 0:
+			break
+		var side := 1 if horse.global_position.x > _p.global_position.x else -1
+		var calms: int = taming.calms
+		await _pilot.walk(side, func() -> bool: return taming.calms > calms, 900)
+		await _until(func() -> bool: return horse.mode != 5, 400)
+	_check("yürüyene üç yaklaşmada izin veriyor", taming.step == 1)
+	_p.tin.gain(100.0)
+	await _frames(20)
+	await _press(&"spirit", 3)
+	await _frames(20)
+	await _fly_to(horse.global_position + Vector2(0, -34), func() -> bool: return _p.spirit.target != null, 200)
+	await _press(&"light_attack", 3)
+	await _frames(5)
+	await _press(&"spirit", 3)
+	await _until(func() -> bool: return not _p.is_spirit_out(), 200)
+	_check("atın düğümü çözüldü", horse.is_free() and taming.step == 2)
+	await _go(horse.global_position.x / T)
+	await _frames(90)
+	_pilot.tap(&"interact")
+	await _until(func() -> bool: return taming.step == 3, 60)
+	_check("ilk binişte şahlanıyor", taming.step == 3 and _p.input_locked)
+	await _until(func() -> bool: return taming.step != 3, 300)
+	_check("asılmayan düşüyor, canı gitmiyor", _p.horse == null and _p.health.current == _p.health.max_health)
+	await _frames(80)
+	await _go(horse.global_position.x / T)
+	await _frames(20)
+	_pilot.tap(&"interact")
+	for i in 3:
+		await _until(func() -> bool: return taming._count == i and taming._left > 0.0 and taming._left < 1.1, 200)
+		await _press(&"move_left" if taming.BUCK_SIDES[i] > 0 else &"move_right", 3)
+	await _frames(5)
+	_check("tersine asılan ata alışıyor", taming.step == 4 and _p.horse == horse and not _p.input_locked)
+	for enemy: Node in [_level.get_node("KaraGolge4"), _level.get_node("KaraGolge5")]:
+		enemy.die()
+	Input.action_press(&"move_right")
+	await _until(func() -> bool: return _x() > 317.5, 600)
+	await _press(&"jump", 20)
+	await _until(func() -> bool: return _x() > 330.0, 200)
+	_check("dörtnalda hendek atlanıyor", _p.horse == horse and _p.global_position.y < 34.0 * T)
+	await _until(func() -> bool: return taming.step == 5, 600)
+	_check("Oba'nın ateşinde at ürküyor, alp iniyor", _p.horse == null)
+	_game.goods["ok"] = 4
+	var oba: String = _game.OBA
+	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == oba, 1500)
+	Input.action_release(&"move_right")
+	await _frames(20)
+	_check("bölüm Oba'ya açılıyor", current_scene != null and current_scene.scene_file_path == oba)
+	_check("ödünç ok kalmadı, at bulundu, kayıt Oba'da", not _game.goods.has("ok") and _game.has_flag("at:boz_at") and _game.current_level() == oba)
+	_check("Yeni Oyun'da atlanabilir", root.get_node("UI").giris_seen)
+
+
+func _x() -> float:
+	return _p.global_position.x / T
+
+
+## Verilen sütuna yürür, sonra sağa döner.
+func _go(column: float) -> void:
+	var side := 1 if column > _x() else -1
+	await _pilot.walk(side, func() -> bool: return (_x() - column) * side >= -0.15, 500, false)
+	if side < 0:
+		Input.action_press(&"move_right")
+		await _frames(1)
+		Input.action_release(&"move_right")
+	await _frames(15)
+
+
+func _face_post(post: Node2D) -> void:
+	await _pilot.walk(1, func() -> bool: return _x() > post.global_position.x / T - 1.9, 500)
+	await _frames(12)
+
+
+func _untie(seal_name: String, _salt: int) -> bool:
+	var seal: Node2D = _level.get_node(seal_name)
+	_p.tin.gain(100.0)
+	await _fly_to(seal.global_position, func() -> bool: return _p.spirit.target == seal, 300)
+	await _press(&"light_attack", 3)
+	await _frames(3)
+	return seal.is_untied
+
+
+func _fly_to(goal: Vector2, done: Callable, limit: int) -> bool:
+	for i in limit:
+		if done.call():
+			break
+		var gap: Vector2 = goal - _p.spirit.global_position
+		_hold(&"move_right", gap.x > 6.0)
+		_hold(&"move_left", gap.x < -6.0)
+		_hold(&"move_down", gap.y > 6.0)
+		_hold(&"move_up", gap.y < -6.0)
+		await physics_frame
+	for action: StringName in [&"move_right", &"move_left", &"move_down", &"move_up"]:
+		Input.action_release(action)
+	return done.call()
+
+
+func _hold(action: StringName, pressed: bool) -> void:
+	if pressed:
+		Input.action_press(action)
+	else:
+		Input.action_release(action)
+
+
+func _press(action: StringName, frames: int) -> void:
+	Input.action_press(action)
+	await _frames(frames)
+	Input.action_release(action)
+
+
+func _until(done: Callable, limit: int) -> void:
+	for i in limit:
+		if done.call():
+			return
+		await physics_frame
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(label: String, passed: bool) -> void:
+	print("%s  %s" % ["OK  " if passed else "HATA", label])
+	_failures += int(not passed)

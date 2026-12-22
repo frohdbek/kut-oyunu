@@ -583,3 +583,8 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Kara suyun geri püskürtmesi (OT-68):** [UYDURMA].
 - **Erlik'in yeni görünüşü (OT-72, OT-75):** Kılıç, kamçı, sakal ve boynuz yukarıdaki kaynaktan (İnan, s. 40). Kurukafa omuzluk, pullu zırh, göğsündeki ocak ve yırtılan giysi [UYDURMA].
 - **Hanın zincirli kutu ve kut çekme çarkı (OT-73, OT-76):** Kutun bedenden sökülmesi yukarıda; zincir, çark ve üstündeki işaretler [UYDURMA], işaretler yazı değildir.
+
+### Giriş bölümü (OT-78)
+- Kesilen kutlu kayın, uyanan balballar, kutun bedenden kopması ve Asena yukarıdaki maddelerdedir; yeni bir inanç eklenmedi.
+- **Gözcü Sırtı:** Alp'in o gece gözcü olması, vadiden gelen balta sesleri, köprü ve kazıklar [UYDURMA].
+- **Atın alıştırılması:** Yürüyerek yaklaşma, üç şahlanma ve ateşten ürküp kaçma [UYDURMA].

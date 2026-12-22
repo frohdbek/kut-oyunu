@@ -30,6 +30,8 @@ func _run() -> void:
 	_save.save_path = "user://test_save.json"
 	_save.delete_save()
 	_save.load_game()
+	await process_frame # Kayıt yöneticisi açılırken oyunu kendisi de yükler
+	root.get_node("GameManager").leave_giris() # Giriş bölümü geride
 
 	await _test_exit_door()
 	await _test_travel()

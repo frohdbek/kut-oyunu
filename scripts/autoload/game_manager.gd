@@ -5,7 +5,10 @@ signal kut_changed(amount: int)
 signal flag_set(flag: String)
 
 const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
-const START_LEVEL := "res://scenes/levels/oba/yagmalanmis_oba.tscn"
+const START_LEVEL := "res://scenes/levels/giris/gozcu_sirti.tscn" ## Yeni oyunun başı: giriş bölümü
+const OBA := "res://scenes/levels/oba/yagmalanmis_oba.tscn" ## Girişin ardı; eski kayıtlar da burada başlar
+const GIRIS := "giris:basladi" ## Bu oyun giriş bölümüyle başladı
+const GIRIS_DONE := "giris:bitti" ## Giriş bölümü geçildi ya da atlandı
 const TIN_RELIC := "tin:" ## Alınan ata tılsımlarının kayıt öneki
 const WEAPON := "weapon:" ## Bulunan silahların kayıt öneki
 const ARMOR := "armor:" ## Bulunan zırhların kayıt öneki
@@ -72,6 +75,19 @@ var travel_speed := 0.0 ## Geçide giriş hızı; alp öbür yanda bu hızla, ay
 
 func new_game() -> void:
 	from_dict({})
+	set_flag(GIRIS)
+
+
+## Giriş bölümü biter: oyun Oba'nın başından sürer. Ödünç oklar ve geride kalan Kut orada kalır.
+func leave_giris() -> void:
+	set_flag(GIRIS)
+	set_flag(GIRIS_DONE)
+	set_flag(Horse.FLAG)
+	set_checkpoint(OBA, "")
+	dropped_amount = 0
+	if not has_flag(WEAPON + "yay"):
+		goods.erase("ok")
+		goods_changed.emit()
 
 
 func add_kut(amount: int) -> void:
@@ -115,7 +131,9 @@ func set_checkpoint(level: String, tree_id: String) -> void:
 
 ## Oyuna devam edilecek bölüm. Hiç dinlenilmediyse ilk bölge.
 func current_level() -> String:
-	return checkpoint_level if ResourceLoader.exists(checkpoint_level) else START_LEVEL
+	if ResourceLoader.exists(checkpoint_level):
+		return checkpoint_level
+	return START_LEVEL if has_flag(GIRIS) and not has_flag(GIRIS_DONE) else OBA
 
 
 func start_travel(exit_id: String, health: float, flasks: int, mounted := false) -> void:

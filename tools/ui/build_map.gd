@@ -14,8 +14,9 @@ const GAP := 9 ## Bölgelerin arası, px
 ## Batıdan doğuya bölgeler: [bölüm, ad, yüzey satırı (karo), yer çizgisinden aşağı kayma (px), renk dizisi].
 ## Altıncı değeri olan bölge yeraltı yoludur: komşularının altına, haritada o x'e konur ve sırayı ilerletmez
 const REGIONS := [
+	["res://scenes/levels/giris/gozcu_sirti.tscn", "Gözcü Sırtı", 33, 0, Palette.NAVY],
 	["res://scenes/levels/oba/yagmalanmis_oba.tscn", "Yağmalanmış Oba", 20, 0, Palette.NAVY],
-	["res://scenes/levels/oba/mezar_yolu.tscn", "Mezar Yolu", 14, 29, Palette.NAVY, 114],
+	["res://scenes/levels/oba/mezar_yolu.tscn", "Mezar Yolu", 14, 29, Palette.NAVY, 333],
 	["res://scenes/levels/yazi/kurgan_yazisi.tscn", "Kurgan Yazısı", 20, 0, Palette.SHADE],
 	["res://scenes/levels/orman/kara_orman.tscn", "Kara Orman", 24, 0, Palette.FOREST],
 	["res://scenes/levels/magara/tepegoz_magarasi.tscn", "Tepegöz'ün Mağarası", 24, 0, Palette.LEATHER],
@@ -26,7 +27,7 @@ const REGIONS := [
 ]
 
 const TREES := {
-	giris = "Oba'nın girişi", bozkir = "Bozkırın başı", orman_agzi = "Orman ağzı", orman_ici = "Orman içi",
+	giris_agac = "Yalnız ağaç", giris = "Oba'nın girişi", bozkir = "Bozkırın başı", orman_agzi = "Orman ağzı", orman_ici = "Orman içi",
 	mezar_dibi = "Mezarın dibi", agil = "Çobanın ağılı", magara_ici = "Mağaranın derini",
 	bayterek_besinci = "Göğün beşinci katı", bayterek_gunes = "Güneş dalı", tamu_ocak = "Erlik'in ocağı", tamu_otag = "Otağın önü", kurgan_yazisi = "Balbal dizisi",
 	ak_yazi = "Bayterek'in dibi", yer_ucu = "Kökün yanı",

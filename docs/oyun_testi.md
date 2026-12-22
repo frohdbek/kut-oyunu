@@ -168,7 +168,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 25. GİRİŞ BÖLÜMÜ (EĞİTİCİ + HİKÂYE)
 
-- [~] **OT-78** Oyunun başına sıfırdan yeni bir giriş bölümü yap: mekaniklerin çoğunu öğretsin, hikâyeyi başlatsın, Yağmalanmış Oba'dan önce gelip oraya açılsın. Öğretilecekler (sırayla): yürüme, zıplama, platformdan inme · takla ve geri takla · hafif, ağır ve havadan saldırı · blok, parry, stun ve sonrası · stamina · kımız ve hızlı yuvalar · yay (yönler, gererek atış) · bedenden ayrılma · kutsal ağaç · ölüm ve Kut · atı evcilleştirme ve binme. Büyü öğretilmesin. Öğretim engelle olsun; ipuçları kısa, `UI.hint` ile ve tuş atamalarına göre (OT-46). Hikâye omurgayla uyumlu, kısa yer tutucu sahneler ve kolay değiştirilebilir. Süre 10–15 dakika. Mekanikler (OT-43 – OT-48) bittikten sonra. Önce `docs/giris_bolumu.md`'ye plan, **onay beklenir**, sonra uygulanır.
+- [x] **OT-78** Oyunun başına sıfırdan yeni bir giriş bölümü yap: mekaniklerin çoğunu öğretsin, hikâyeyi başlatsın, Yağmalanmış Oba'dan önce gelip oraya açılsın. Öğretilecekler (sırayla): yürüme, zıplama, platformdan inme · takla ve geri takla · hafif, ağır ve havadan saldırı · blok, parry, stun ve sonrası · stamina · kımız ve hızlı yuvalar · yay (yönler, gererek atış) · bedenden ayrılma · kutsal ağaç · ölüm ve Kut · atı evcilleştirme ve binme. Büyü öğretilmesin. Öğretim engelle olsun; ipuçları kısa, `UI.hint` ile ve tuş atamalarına göre (OT-46). Hikâye omurgayla uyumlu, kısa yer tutucu sahneler ve kolay değiştirilebilir. Süre 10–15 dakika. Mekanikler (OT-43 – OT-48) bittikten sonra. Önce `docs/giris_bolumu.md`'ye plan, **onay beklenir**, sonra uygulanır.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -232,7 +232,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-48:** Bekleme büyü bitince başlar: Davul 4, Yel Soluğu 8, Alazlama 10, Kut Çekme 12, Aba Töz 20, Böri Çağrısı 24 sn (`SpellData.cooldown`). Davul yuvasında saat yönünde açılan karanlık dilim ve kalan saniye; bitince yuva parlar, beklerken basılırsa kızıl çakar. Dinlenince sıfırlanır. Tin bedelleri değişmedi.
 - **OT-50:** Zehir, ağırlaşma, körlük, Aba Töz ve sarf eşyası etkileri kendi satırında (`StatusRow`): simge, azalan halka, saniye. Kemer, silah adı ve büyü yuvalarıyla çakışmaz.
 - **OT-51:** Üç öneri hazır, onay bekliyor (Google Fonts, OFL lisansı): A Grenze Gotisch + Grenze, B Cinzel + Alegreya, C Metamorphous + Almendra.
-- **OT-52:** Oba'da artık at, kazık ve ata binilen yer yok; bozkır ağacının yanında boş bir bağlama kazığı ve doğuya giden izler var. Boz At, giriş bölümü (OT-78) onaylanıp yapılana kadar Kurgan Yazısı'nın batı kazığının yanında, ruh düğümüyle bağlı. Eski kayıtta at bulunmuşsa bulunmuş kalır.
+- **OT-52:** Oba'da artık at, kazık ve ata binilen yer yok; bozkır ağacının yanında boş bir bağlama kazığı ve doğuya giden izler var. Boz At, giriş bölümü (OT-78) alıştırılır, sonra Kurgan Yazısı'nın batı kazığının yanında bekler; düğümü yalnızca atı bulmamış eski kayıtta görünür. Eski kayıtta at bulunmuşsa bulunmuş kalır.
 - **OT-53:** Ufukta koşan at sürüsü Kurgan Yazısı'ndan kaldırıldı. (OT-10'daki uzak sürü kararının yerine geçti.)
 - **OT-54:** Üzüt'ün yanına iki hayalet: **Körmös** (dolanır, düz çizgide dalar; yalnızca dalarken kılıç ya da parry dağıtır) ve **Sıgıtçı** (yerinden kıpırdamaz, ağıdı halka halka yayılıp yaralar, soluğu keser, ağırlaştırır; kılıç hazırlıkta sesini keser). Ruh ve büyü hepsine işler. Oba tünelinde ve Mezar Yolu'nda.
 - **OT-55:** Çalınan Can yerde artık simge değil: Albastı'nın kopuk avucunda atan iki dilimli can, içinde kor, kan damlar. Heybe simgesi de yenilendi.
@@ -259,7 +259,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-76:** Otağ kararır, Erlik'in ardında kızıl çark açılır, yerden ölülerin solukları avucuna akar, kut her davul vuruşunda biraz daha sökülür. Çarktaki işaretler süstür, yazı değildir `[UYDURMA]`.
 - **OT-77:** Zafer yazısından 4,5 saniye sonra zafer ekranı: yolculuğun dökümü, "Tamu'da Kal" ve "Ana Menüye Dön". **OT-33 ("şimdilik dokunma") bununla değişti;** üç son hâlâ sonraki aşamada.
 - **Denge:** Erlik'in canı 2700'den 2800'e çıktı (Kara Kuş güçlendiği için), form 2 ve 3'ün hasarı biraz düştü (0,95). Denetim oyuncusu savaşı 149 saniyede kazanıyor.
-- **OT-78:** Plan `docs/giris_bolumu.md` içinde, onay bekliyor. Uygulanmadı.
+- **OT-78 (onaylandı, uygulandı):** Gözcü Sırtı. Zorunlu ölüm kaldı, yay ödünç, at burada alışıyor. Bütün sözler ve iki kısa sahne `giris_metni.gd` içinde, yer tutucu. Sallanan kütük ve düşen kaya burada az yaralar (16). Bitirene Yeni Oyun'da atlama sorulur; eski kayıtlar Oba'dan sürer.
 - **OT-51 (onaylandı: A):** Başlıklar Grenze Gotisch, bütün öteki yazılar Grenze (`assets/fonts/grenze/`, OFL 1.1, lisansı pakete girer). Gotik yazı bütünüyle büyük harfle okunmadığı için başlıklar "Kara Orman" biçiminde yazılır (`UI.title_case`). Yazı boyları bir punto büyüdü.
+
 
 ## Ertelenenler

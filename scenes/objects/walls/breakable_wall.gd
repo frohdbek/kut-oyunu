@@ -11,6 +11,8 @@ const FLAG := "duvar:"
 @export var stone := Color(0.36, 0.34, 0.38)
 @export var mortar := Color(0.16, 0.14, 0.18)
 
+@export var by_hand := true ## Kapalıysa silahla kırılmaz, yalnızca `open` yıkar
+
 var cracks := 0
 var is_broken := false
 
@@ -64,6 +66,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_broken:
 		return Hurtbox.Result.IGNORED
 	var strong := hit.attack.force != AttackData.Force.LIGHT or hit.attack.breaks_guard
+	strong = strong and by_hand
 	if not strong:
 		AudioManager.play_at(&"block_1", global_position + Vector2(0, -size.y * 0.5))
 		return Hurtbox.Result.BLOCKED
@@ -76,6 +79,14 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		AudioManager.play_at(&"stone_crack", global_position)
 		queue_redraw()
 	return Hurtbox.Result.GUARD_BROKEN
+
+
+## Başka bir şey (düşen kaya) yıkar.
+func open(instant := false) -> void:
+	if is_broken:
+		return
+	GameManager.set_flag(_flag())
+	_crumble(instant)
 
 
 func _crumble(instant: bool) -> void:

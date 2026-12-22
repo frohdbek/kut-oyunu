@@ -72,8 +72,11 @@ func _test_first_launch() -> void:
 	_check("açılış kareleri ilerliyor", current_scene.shot_index >= 1 and not current_scene.is_done)
 	await _tap(KEY_ESCAPE)
 	await _scene_ready()
-	_check("tek tuşla atlanıyor, ilk bölge açılıyor", current_scene.scene_file_path == OBA and not paused
+	_check("tek tuşla atlanıyor, ilk bölge açılıyor", current_scene.scene_file_path == root.get_node("GameManager").START_LEVEL and not paused
 			and root.get_node("UI").intro_seen)
+	root.get_node("GameManager").leave_giris()
+	change_scene_to_file(OBA)
+	await _scene_ready()
 
 
 func _test_pause() -> void:
@@ -193,8 +196,18 @@ func _test_new_game_confirm() -> void:
 	await _tap(KEY_S)
 	await _tap(KEY_ENTER)
 	await _scene_ready()
-	_check("onaylayınca sıfırdan başlıyor", current_scene.scene_file_path == OBA and _game.kut == 0
+	_check("onaylayınca sıfırdan başlıyor", current_scene.scene_file_path == _game.START_LEVEL and _game.kut == 0
 			and _game.checkpoint_tree.is_empty() and not _save.has_save())
+	# Girişi bitirmiş oyuncuya atlaması sorulur
+	root.get_node("UI").giris_seen = true
+	_fade.change_scene(MENU)
+	await _scene_ready()
+	current_scene.new_game_button.pressed.emit()
+	await _frames(5)
+	_check("giriş görüldüyse atlama soruluyor", current_scene.confirm_panel.visible and current_scene.confirm_button.text == "Girişi Atla")
+	current_scene.confirm_button.pressed.emit()
+	await _scene_ready()
+	_check("atlayan Oba'da başlıyor", current_scene.scene_file_path == OBA and _game.has_flag("at:boz_at"))
 
 
 func _scene_ready() -> void:

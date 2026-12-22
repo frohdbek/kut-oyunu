@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/curuk_kazik.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/curuk_kazik_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Light_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 40, 88)
+
+[sub_resource type="AtlasTexture" id="Heavy_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 88, 40, 88)
+
+[sub_resource type="AtlasTexture" id="Air_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 176, 40, 88)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Light_0")
+}],
+"loop": true,
+"name": &"Light",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Heavy_0")
+}],
+"loop": true,
+"name": &"Heavy",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Air_0")
+}],
+"loop": true,
+"name": &"Air",
+"speed": 1.0
+}]

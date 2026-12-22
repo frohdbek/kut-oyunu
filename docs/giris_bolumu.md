@@ -1,6 +1,6 @@
 # Giriş bölümü planı: Gözcü Sırtı (OT-78)
 
-> **Durum: onay bekliyor.** Hiçbir şeyi uygulanmadı. Süreler ve ölçüler tahmindir, oynanarak ayarlanır.
+> **Durum: uygulandı (2026-12-23).** Üç öneri onaylandı: 9. odadaki zorunlu ölüm kaldı, yay ödünç, at burada alışıyor. Süreler oynanarak ayarlanacak. Sözler ve sahneler `scenes/levels/giris/giris_metni.gd` içinde.
 
 ## Kısaca
 
@@ -81,7 +81,7 @@ Karolar, düşmanlar, ağaç, at ve ruh nesneleri hazırdır. Yeni çizim olarak
 - Kesilen kutlu kayın, balbal ruhları, kutun kopması ve Asena `docs/kaynakca.md` içinde vardır; yeni bir inanç eklenmez.
 - Gözcülük, balta seslerinin anlatımı, ata yaklaşma ve şahlanma oyunu `[UYDURMA]` olarak yazılacak.
 
-## Onayda karar verilecekler
+## Onayda karar verilenler (üçü de öneri gibi)
 
 1. **Zorunlu ölüm (9. oda):** Önerim kalsın. Oyuncunun suçu değildir, bir şey yitirmez ve Kut'u geri alma kuralı en açık böyle öğrenilir. Öteki seçenek yalnızca ipucuyla anlatmaktır.
 2. **Yay:** Önerim ödünç olması. Baştan verilirse Ak Yazı'daki ödül anlamını yitirir.

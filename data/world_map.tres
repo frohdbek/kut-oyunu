@@ -5,6 +5,23 @@
 [resource]
 script = ExtResource("1_3lc5h")
 regions = Array[Dictionary]([{
+&"boss": {},
+&"color": Color(0.34117648, 0.40784314, 0.627451, 1),
+&"exits": {},
+&"id": "gozcu_sirti",
+&"is_under": false,
+&"level": "res://scenes/levels/giris/gozcu_sirti.tscn",
+&"name": "Gözcü Sırtı",
+&"offset": Vector2(0, 49.5),
+&"posts": {},
+&"rect": Rect2i(0, 4, 420, 56),
+&"tree_names": {
+"giris_agac": "Yalnız ağaç"
+},
+&"trees": {
+"giris_agac": Vector2(223, 22)
+}
+}, {
 &"boss": {
 &"at": Vector2(36, 55),
 &"id": "sari_albasti",
@@ -19,7 +36,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/oba/yagmalanmis_oba.tscn",
 &"name": "Yağmalanmış Oba",
-&"offset": Vector2(0, 56),
+&"offset": Vector2(219, 56),
 &"posts": {},
 &"rect": Rect2i(0, 0, 194, 66),
 &"tree_names": {
@@ -45,7 +62,7 @@ regions = Array[Dictionary]([{
 &"is_under": true,
 &"level": "res://scenes/levels/oba/mezar_yolu.tscn",
 &"name": "Mezar Yolu",
-&"offset": Vector2(114, 88),
+&"offset": Vector2(333, 88),
 &"posts": {},
 &"rect": Rect2i(0, 0, 120, 75),
 &"tree_names": {
@@ -65,7 +82,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/yazi/kurgan_yazisi.tscn",
 &"name": "Kurgan Yazısı",
-&"offset": Vector2(106, 56),
+&"offset": Vector2(325, 56),
 &"posts": {
 "kurgan_agac": Vector2(156, 20),
 "kurgan_bati": Vector2(16, 20)
@@ -93,7 +110,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/orman/kara_orman.tscn",
 &"name": "Kara Orman",
-&"offset": Vector2(305, 54),
+&"offset": Vector2(524, 54),
 &"posts": {},
 &"rect": Rect2i(0, 0, 264, 58),
 &"tree_names": {
@@ -119,7 +136,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
 &"name": "Tepegöz'ün Mağarası",
-&"offset": Vector2(446, 54),
+&"offset": Vector2(665, 54),
 &"posts": {},
 &"rect": Rect2i(0, 0, 196, 78),
 &"tree_names": {
@@ -141,7 +158,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/yazi/ak_yazi.tscn",
 &"name": "Ak Yazı",
-&"offset": Vector2(553, 56),
+&"offset": Vector2(772, 56),
 &"posts": {
 "ak_bati": Vector2(18, 20),
 "ak_dogu": Vector2(331.5, 20)
@@ -168,7 +185,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/bayterek/bayterek_dallari.tscn",
 &"name": "Bayterek'in Dalları",
-&"offset": Vector2(752, 4),
+&"offset": Vector2(971, 4),
 &"posts": {},
 &"rect": Rect2i(0, 10, 110, 160),
 &"tree_names": {
@@ -190,7 +207,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/yer_ucu/yer_ucu.tscn",
 &"name": "Yer Ucu",
-&"offset": Vector2(816, 56),
+&"offset": Vector2(1035, 56),
 &"posts": {
 "yer_ucu": Vector2(31, 20)
 },
@@ -215,7 +232,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/tamu/tamu.tscn",
 &"name": "Tamu",
-&"offset": Vector2(955, 72),
+&"offset": Vector2(1174, 72),
 &"posts": {},
 &"rect": Rect2i(0, 0, 240, 110),
 &"tree_names": {

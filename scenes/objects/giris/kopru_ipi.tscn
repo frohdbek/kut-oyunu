@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/giris/kopru_ipi.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Resource" path="res://data/weapons/yay.tres" id="bow"]
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(18, 24)
+
+[node name="KopruIpi" type="Node2D"]
+z_index = -1
+script = ExtResource("1")
+bow = ExtResource("bow")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 4)
+shape = SubResource("hurt")

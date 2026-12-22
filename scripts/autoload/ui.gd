@@ -24,6 +24,7 @@ const KEYS := {
 
 var device := Device.KEYBOARD
 var settings_path := "user://settings.cfg"
+var giris_seen := false ## Giriş bölümü bir kez bitti: Yeni Oyun'da atlanabilir
 var intro_seen := false ## Açılış sahnesi bir kez görülünce bir daha gösterilmez
 
 const KEY_TEXT := &"key_texts" ## Yazısında {eylem} geçen etiketlerin grubu
@@ -118,9 +119,18 @@ func is_calm() -> bool:
 
 func mark_intro_seen() -> void:
 	intro_seen = true
+	_mark("intro_seen")
+
+
+func mark_giris_seen() -> void:
+	giris_seen = true
+	_mark("giris_seen")
+
+
+func _mark(key: String) -> void:
 	var file := ConfigFile.new()
 	file.load(settings_path) # Öbür bölümler korunur.
-	file.set_value(SECTION, "intro_seen", true)
+	file.set_value(SECTION, key, true)
 	var error := file.save(settings_path)
 	if error != OK:
 		push_error("Ayarlar yazılamadı: %s" % error_string(error))
@@ -128,7 +138,9 @@ func mark_intro_seen() -> void:
 
 func load_settings() -> void:
 	var file := ConfigFile.new()
-	intro_seen = file.load(settings_path) == OK and bool(file.get_value(SECTION, "intro_seen", false))
+	var is_read := file.load(settings_path) == OK
+	intro_seen = is_read and bool(file.get_value(SECTION, "intro_seen", false))
+	giris_seen = is_read and bool(file.get_value(SECTION, "giris_seen", false))
 
 
 # Fareyle üstüne gelinen düğme seçilir; böylece seçili öğe hep tektir ve hep bellidir.

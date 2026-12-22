@@ -1,9 +1,12 @@
 class_name MainMenu
 extends Node2D
 ## Açılış ekranı: logo ve menü. "Devam Et" yalnızca kayıt varken görünür.
-## Yeni oyun ilk kez başlarken önce açılış sahnesi oynar (UI.intro_seen).
+## Yeni oyun ilk kez başlarken önce açılış sahnesi oynar (UI.intro_seen). Giriş bölümünü bir kez bitirene atlaması sorulur.
 
 const INTRO := "res://scenes/ui/intro.tscn"
+
+const ERASE := ["Eski kaydın silinecek.", "Kut'un da, yolun da geri gelmez.", "Vazgeç", "Sil ve Baştan Başla"]
+const SKIP := ["Gözcü Sırtı'nı biliyorsun.", "Atlarsan Oba'nın önünde uyanırsın. Tulumun dolu, at seni tanır.", "Baştan Oyna", "Girişi Atla"]
 
 @export var music: AudioStream
 @export var ambience: AudioStream
@@ -19,10 +22,15 @@ const INTRO := "res://scenes/ui/intro.tscn"
 @onready var confirm_button: Button = %ConfirmButton
 @onready var cancel_button: Button = %CancelButton
 @onready var logo: Control = %Logo
+@onready var question: Label = %Question
+@onready var warning: Label = %Warning
 @onready var hint_label: Label = %Hint
 @onready var settings_menu: SettingsMenu = $SettingsMenu
 @onready var atmosphere: Atmosphere = $Background/Atmosphere
 @onready var tree: SacredTree = $Scenery/SacredTree
+
+
+var _asks_skip := false ## Açık soru: girişi atla
 
 
 func _ready() -> void:
@@ -36,8 +44,8 @@ func _ready() -> void:
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	settings_button.pressed.connect(_open_settings)
 	quit_button.pressed.connect(get_tree().quit)
-	confirm_button.pressed.connect(_start_new_game)
-	cancel_button.pressed.connect(_show_main)
+	confirm_button.pressed.connect(_on_confirmed)
+	cancel_button.pressed.connect(_on_cancelled)
 	settings_menu.closed.connect(_on_settings_closed)
 	continue_button.visible = SaveManager.has_save()
 	UI.device_changed.connect(_show_hint)
@@ -83,13 +91,44 @@ func _on_settings_closed() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	if not SaveManager.has_save():
-		_start_new_game()
-		return
+	if SaveManager.has_save():
+		_ask(ERASE, false)
+	else:
+		_ask_skip()
+
+
+func _ask(texts: Array, skip: bool) -> void:
+	_asks_skip = skip
+	question.text = texts[0]
+	warning.text = texts[1]
+	cancel_button.text = texts[2]
+	confirm_button.text = texts[3]
 	main_buttons.hide()
 	confirm_panel.show()
 	UI.pop_in(menu_box)
 	cancel_button.grab_focus()
+
+
+## Girişi daha önce bitirmeyen doğrudan başlar.
+func _ask_skip() -> void:
+	if UI.giris_seen:
+		_ask(SKIP, true)
+	else:
+		_start_new_game()
+
+
+func _on_confirmed() -> void:
+	if _asks_skip:
+		_start_new_game(true)
+	else:
+		_ask_skip()
+
+
+func _on_cancelled() -> void:
+	if _asks_skip:
+		_start_new_game()
+	else:
+		_show_main()
 
 
 func _continue_game() -> void:
@@ -97,7 +136,9 @@ func _continue_game() -> void:
 	ScreenFade.change_scene(GameManager.current_level())
 
 
-func _start_new_game() -> void:
+func _start_new_game(skips_giris := false) -> void:
 	SaveManager.delete_save()
 	GameManager.new_game()
+	if skips_giris:
+		GameManager.leave_giris()
 	ScreenFade.change_scene(GameManager.current_level() if UI.intro_seen else INTRO)

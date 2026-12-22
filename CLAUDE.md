@@ -119,7 +119,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Böri Çağrısı** (50 Tin): Asena'nın gölgesi (`WolfShadow`) altı saniye kalır, en yakın düşmana üç kez atılır; sonuncusu yere serer. Yayuçı'nın ödülü
 
 ### At
-- **Boz At** (`scenes/objects/horse/`): Kurgan Yazısı'nın batı kazığının yanında, kutu düğümle bağlı otlar (giriş bölümü onaylanınca orada bulunacak, `docs/giris_bolumu.md`). Oba'da at ve kazık yoktur, yalnızca boş bir kazık ve doğuya giden izler. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
+- **Boz At** (`scenes/objects/horse/`): Kurgan Yazısı'nın batı kazığının yanında, girişten sonra düğümsüz bekler. Oba'da at ve kazık yoktur, yalnızca boş bir kazık ve doğuya giden izler. Giriş bölümünde bulunur ve alışır; düğümü (`SpiritSeal` → `Horse.open`) yalnızca atı bulmamış eski kayıtlarda çözülür; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
 - Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at bırakıldığı yerde durur, bekler, sıkılınca otlar (dinlenince ve dirilince de). Bozkırın dışında (kuyunun dibinde) bırakılırsa kaybolur, ıslıkla gelir. Binilen yerler: Kurgan Yazısı, Ak Yazı ve Yer Ucu; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bozkırda (`needs_seal` kapalı `Horse`) at girişte görünmez, çağrılınca gelir
 - **Atlı bölge geçişi:** Bozkır çıkışına atlı giren alp öbür bölgede de atlı başlar (`GameManager.travel_mounted`); varış yeri o bölgenin `HorseZone` alanında olmalı. At alp'in altındadır
 - **Atı çağırma** (H / aşağı ok, `call_horse`): At bulunmuşsa ve alp `HorseZone` içindeyse ıslığa koşup gelir (`Horse.summon`, `Mode.CALLED`), yanında bekler. Bölge dışında gelmez (`Player.horse_call_refused`)
@@ -145,7 +145,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 
 ### Menüler ve Kayıt
 - **Ana menü:** Logo (Göktürk harfleriyle *kut*), Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Ayarlar, Çıkış
-- **Açılış sahnesi** (`scenes/ui/intro.tscn`): İlk Yeni Oyun'da, bölgeden önce beş kare ve beş kısa söz; Enter, Esc, Start ya da A tek basışta atlar. Görüldüğü `settings.cfg` içinde `[progress] intro_seen` olarak durur (kayda değil), bir daha gösterilmez. Kareler bölgelerin arka plan çizimlerinden kurulur; Düşük efektte kayma ve geçiş yoktur
+- **Açılış sahnesi** (`scenes/ui/intro.tscn`): İlk Yeni Oyun'da, giriş bölümünden önce iki kare ve iki kısa söz; Enter, Esc, Start ya da A tek basışta atlar. Görüldüğü `settings.cfg` içinde `[progress] intro_seen` olarak durur (kayda değil), bir daha gösterilmez. Kareler bölgelerin arka plan çizimlerinden kurulur; Düşük efektte kayma ve geçiş yoktur
 - **Harita** (`MapScreen`, `MapCanvas`, `WorldMap`; M, sağ çubuğa basış ya da duraklatmadan): Gezilen yerler 8 karoluk parçalarla açılır (`GameManager.seen`, kayda geçer). İşaretler: alp, kutsal ağaçlar, bağlı kazıklar, karşılaşılan bosslar, düşen Kut. Oyun durur. Bölge çizimleri ve `data/world_map.tres` karolardan üretilir: bölüm, ağaç, kazık ya da çıkış değişince `tools/ui/build_map.gd` ve `--import` çalıştır (`tests/test_harita.gd` denetler); yeni bölge oradaki `REGIONS` (altıncı değeri olan bölge komşularının altına çizilen yeraltı yoludur), yeni ağacın adı `TREES` listesine girer
 - **Etki satırı** (`StatusRow`): Zehir, ağırlaşma, körlük, Aba Töz ve sarf etkileri kendi satırında simge, azalan halka ve saniyeyle görünür
 - **Duraklatma:** Devam Et, Harita, Ayarlar, Kaydet ve Ana Menüye Dön. Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır
@@ -197,6 +197,15 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 **Gün ve gece:** Gerçek zamanlı döngü yoktur; ışık elle ayarlanır ve saldırı hazırlıkları her zaman okunmalıdır. Her bölgenin kendi saati vardır, yolculuk geceden güne, sonra yeraltının karanlığına gider: Oba gece, Kara Orman alacakaranlık ve pus, dağ eteği şafak, Bayterek'in dalları öğle, Tamu günsüz. Saati hikâye değiştirir: boss yenilince bölgenin ışığı kalıcı olarak döner (örneğin Albastı ölünce Oba'ya şafak söker). Bu, bölgenin `AtmosphereData` değerlerinin ikinci bir takımıyla yapılır (ileride)
 
 **Bölgeler arası geçiş:** Karşılıklı iki `LevelExit` (`scenes/objects/level_exit.tscn`) aynı `exit_id` değerini taşır. Can ve kımız geçişte olduğu gibi kalır. Geçişte ekran kararmaz: alp geçide `preload_reach` kadar yaklaşınca hedef bölüm arka planda yüklenir (`ScreenFade.preload_scene`), geçide girince son kare donar ve gidiş yönünde tozlu bir kenarla silinir (`ScreenFade.sweep_scene`, `sweep.gdshader`; Düşük efektte doğrudan kesilir). Alp öbür yanda aynı yöne, aynı hızla devam eder (`GameManager.travel_speed`). Kazık Yolu ve menüler kararmayla geçer (`change_scene`) Yeni bölgede dinlenmeden ölen oyuncu son dinlendiği bölgede dirilir, Kut'u öldüğü bölgede kalır. Boss'un ardındaki yol `BossArena` içindeki isteğe bağlı `ExitDoor` ile kapalıdır, zaferle açılır
+
+### Giriş bölümü: Gözcü Sırtı
+`scenes/levels/giris/gozcu_sirti.tscn` (420 × 60; plan `docs/giris_bolumu.md`). Yeni oyun burada başlar (`GameManager.START_LEVEL`), Oba'ya açılır, geri dönülmez. Haritasını `tools/environment/edits/giris_ot78.js` yazar; `tests/test_giris.gd` baştan sona tuşlarla oynar.
+- **Sözler ve kısa sahneler yalnızca `giris_metni.gd` içindedir** (yer tutucu): `LESSONS` ipucu ve bekleme süresi, `SCENES` adım listesi. İpucu engelin önünde takılınca çıkar, engel geçilince kaybolur (`GozcuSirti._find_lesson`). Büyü ve davuldan söz edilmez
+- **Odalar** (`COLUMN`, `ROOMS`): gözcü ateşi ve iskele → sallanan kütük, düşen kaya (`TikacKaya`, düşünce yolu açar) → *kesilen ağaç* sahnesi → üç çürük kazık (`CurukKazik`: hafif, ağır, havadan), uyanan iki balbal → köprüde Kalkanlı Gölge, ölünce kapı kalkar → ilk tulum (`TulumPickup`, ona kadar kımız boştur) ve keçe külü → ödünç yayla (`OduncYay`, `Player.borrow`) üç köprü ipi (`KopruIpi`, `AsmaKopru`), sonra kiriş kopar → *düşüş* sahnesi: kut kopar (`Player.is_kut_bound` o ana dek ruhu tutar) → iki perde → yalnız ağaç → çöken yol: ilk düşüş zorunlu ölümdür, Kut dipte kalır → yılkı düzü
+- **Atın alışması** (`AtAlistirma`): koşandan kaçar, yürüyene üçüncü yaklaşmada durur; ruh düğümü; ilk binişte üç kez şahlanır, tersine basılır. Oba'nın ateşinde ürküp doğuya kaçar, Kurgan Yazısı'nda bekler
+- Ağaca kadar ölen alp odanın başında uyanır, Kut düşmez. Yarım kalan giriş odasından sürer (`giris:oda:<n>`)
+- Bitirene Yeni Oyun'da "Girişi Atla" sorulur (`UI.giris_seen`); atlayan ve bitiren `GameManager.leave_giris()` ile Oba'dan sürer. Girişten önceki kayıtlar Oba'da kalır (`giris:basladi` bayrağı yoktur)
+- **Ufuk** (`UzakVadi`): devrilen kayın ve obanın ışıkları; saat alacakaranlıktan geceye, sonra kızıla döner (`moods`)
 
 ### Bölge 1 planı: Yağmalanmış Oba
 Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
@@ -617,7 +626,7 @@ res://
 - [ ] Binişi derinleştirme
 - [x] İkinci oyun testi düzeltmeleri (`docs/duzeltmeler2_ilerleme.md`): üç formlu Albastı ve Erlik, fırtınalı Kara Kuş, kut birliği, zehir, kırılabilir nesneler, görünür geçitler
 - [x] Üçüncü oyun testi notları (`docs/oyun_testi.md`): baştan çizilen at ve bosslar, Mezar Yolu'nun dibindeki Albastı, kemer, bölgelerin dinlenme yerleri (OT-13 karar bekliyor)
-- [ ] Oyun testi 3. tur (`docs/oyun_testi.md`, OT-43 – OT-78): giriş bölümü (OT-78, `docs/giris_bolumu.md`) onaylandı, yapılıyor
+- [ ] Oyun testi 3. tur (`docs/oyun_testi.md`, OT-43 – OT-78): OT-13 dışında bitti; giriş bölümünün sözleri yer tutucudur
 - [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
 - [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)

@@ -79,6 +79,7 @@ var _base_stamina := 0.0
 var _base_tin := 0.0
 var _sight_tween: Tween
 var _ambient := Color.WHITE
+var is_kut_bound := false ## Kutu henüz bedeninden kopmadı (Gözcü Sırtı): ruh çıkmaz
 var borrowed: WeaponData ## Savaş içinde kapılan silah (kızgın şiş); yuvalara ve kayda girmez
 var _in_spirit_sight := false
 var _coyote_left := 0.0
@@ -488,6 +489,8 @@ func try_cast() -> bool:
 
 func try_spirit() -> bool:
 	if not is_on_floor() or not consume(&"spirit"):
+		return false
+	if is_kut_bound:
 		return false
 	if is_united:
 		unity_refused.emit("Kutun bedeninle bir: ruh ayrılmaz.")

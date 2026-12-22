@@ -23,6 +23,7 @@ const PEAKS := {
 	arcura_alert = -9.0, arcura_windup = -14.0, arcura_death = -9.0,
 	kazanci_alert = -11.0, kazanci_windup = -16.0, kazanci_death = -10.0, broth_pour = -9.0, broth_sizzle = -17.0,
 	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0,
+	uzak_balta = -21.0, agac_devrilme = -8.0,
 	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0, yarmak = -16.0, sigit = -9.0,
@@ -163,6 +164,26 @@ func axe_ground() -> Synth:
 	s.drum(0.0, 0.9, 58.0, 0.12)
 	s.noise(0.0, 0.2, 1300.0, 300.0, 1.0, 0.8, 0.002, 0.05)
 	s.tone(0.0, 0.25, 620.0, 610.0, 0.12, 0.001, 0.06, METAL)
+	return s
+
+
+## Vadiden gelen balta: uzak, boğuk, ardında tepelerin yankısı.
+func uzak_balta() -> Synth:
+	var s := Synth.new(1.4)
+	for echo: Array in [[0.0, 1.0], [0.34, 0.32], [0.66, 0.14]]:
+		s.drum(echo[0], 0.7 * echo[1], 170.0, 0.07)
+		s.noise(echo[0], 0.12, 900.0, 300.0, 1.0, 0.5 * echo[1], 0.002, 0.04)
+	return s
+
+
+## Uzakta devrilen ulu ağaç: gıcırtı, sonra yere inişin gümbürtüsü.
+func agac_devrilme() -> Synth:
+	var s := Synth.new(4.2)
+	for i in 9:
+		s.noise(0.1 + i * 0.22 - i * i * 0.006, 0.16, 1500.0 - i * 90.0, 500.0, 2.0, 0.18 + i * 0.05, 0.005, 0.06)
+	s.drum(2.35, 1.0, 44.0, 0.7)
+	s.drum(2.5, 0.6, 36.0, 0.9)
+	s.noise(2.3, 1.6, 700.0, 90.0, 1.0, 0.7, 0.02, 0.5)
 	return s
 
 

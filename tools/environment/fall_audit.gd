@@ -4,6 +4,7 @@ extends SceneTree
 ## Dibi haritanın altına açılan ölümcül çukurlar sayılmaz.
 
 const LEVELS := [
+	"res://scenes/levels/giris/gozcu_sirti.tscn",
 	"res://scenes/levels/oba/mezar_yolu.tscn",
 	"res://scenes/levels/oba/yagmalanmis_oba.tscn", "res://scenes/levels/orman/kara_orman.tscn",
 	"res://scenes/levels/magara/tepegoz_magarasi.tscn", "res://scenes/levels/bayterek/bayterek_dallari.tscn",

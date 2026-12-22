@@ -7,7 +7,7 @@ extends Node2D
 
 signal freed
 
-enum Mode { WILD, WAITING, RIDDEN, ABSENT, CALLED }
+enum Mode { WILD, WAITING, RIDDEN, ABSENT, CALLED, LED }
 
 const STEP := 20.0 ## At ile alp arasında binmeye engel olmayan yükselti, px
 const GROUND_UP := 112.0
@@ -31,6 +31,10 @@ var mode := Mode.ABSENT
 var home := Vector2.ZERO
 var rider: Player
 var _caller: Player
+var is_bucking := false ## Binicisini atmaya çalışıyor: karesini `AtAlistirma` verir
+var _goal_x := 0.0 ## Kendi başına gittiği yer (lead)
+var _lead_speed := 0.0
+var _after_lead := Callable()
 var _hoof_left := 0.0
 var _waited := 0.0
 var _last_speed := 0.0
@@ -71,6 +75,8 @@ func _physics_process(delta: float) -> void:
 			_answer(delta)
 		Mode.WAITING:
 			_rest(delta)
+		Mode.LED:
+			_run_lead(delta)
 
 
 ## Düğüm çözülünce: at kutuna kavuşur, şahlanır ve kazığında beklemeye başlar.
@@ -115,6 +121,41 @@ func _come_closer() -> void:
 			at = _caller.global_position.x - side * call_reach
 		global_position = Vector2(clampf(at, left, left + zone.size.x), _caller.global_position.y)
 	global_position.y = _ground_at(global_position)
+
+
+## At kendi başına verilen yere gider (ürküp kaçma, çekilme); varınca `after` çağrılır.
+func lead(goal_x: float, speed: float, after: Callable) -> void:
+	mode = Mode.LED
+	take.enabled = false
+	_goal_x = goal_x
+	_lead_speed = speed
+	_after_lead = after
+
+
+func _run_lead(delta: float) -> void:
+	var gap := _goal_x - global_position.x
+	if absf(gap) < 2.0:
+		_after_lead.call()
+		return
+	var next := global_position + Vector2(signf(gap) * minf(_lead_speed * delta, absf(gap)), 0.0)
+	next.y = _ground_at(next)
+	global_position = next
+	_face(-1 if gap < 0.0 else 1)
+	_show(_gait(_lead_speed))
+	_gallop_sound(delta)
+
+
+## Kutsuz at olduğu yerde otlamaya döner.
+func settle_wild() -> void:
+	mode = Mode.WILD
+	sprite.play(&"Graze")
+
+
+## Bir daha gelmemek üzere gözden kaybolur (Gözcü Sırtı'nın sonu).
+func leave() -> void:
+	mode = Mode.ABSENT
+	zone = null
+	hide()
 
 
 func is_free() -> bool:
@@ -248,6 +289,8 @@ func _show(animation: StringName) -> void:
 func _follow_rider() -> void:
 	global_position = rider.global_position
 	_face(rider.facing)
+	if is_bucking:
+		return
 	var speed := absf(rider.velocity.x)
 	var animation := &"Idle"
 	if not rider.is_on_floor():

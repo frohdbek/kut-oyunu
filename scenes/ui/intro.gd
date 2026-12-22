@@ -1,6 +1,6 @@
 class_name Intro
 extends Node2D
-## Yeni oyunun başındaki kısa açılış: beş kare, her birinde tek satır. Bir tuşla atlanır,
+## Yeni oyunun başındaki kısa açılış: iki kare, her birinde tek satır. Bir tuşla atlanır,
 ## yalnızca ilk kez gösterilir (UI.intro_seen). Bitince ilk bölge açılır.
 ## Kareler bölgelerin arka plan çizimlerinden kurulur; yazılar hikâyeyi söylemez, sezdirir.
 
@@ -19,25 +19,6 @@ const SHOTS := [
 		tree_x = 150.0,
 		line = "Kökü çürüdü. Kutlar dallarından düştü.",
 		tint = Color(0.85, 0.7, 0.75),
-	},
-	{
-		layers = [["oba_sky", 0.0, 0, 1.0], ["oba_mountains", 0.3, 0, 1.0], ["oba_steppe", 0.6, 0, 1.0], ["oba_ridge", 1.0, 0, 1.0]],
-		line = "Bir oba yandı. Bir alp düştü, ölmedi.",
-		tint = Color(1, 0.78, 0.7),
-	},
-	{
-		layers = [["oba_sky", 0.0, 0, 1.0], ["oba_steppe", 0.4, 0, 1.0], ["oba_ridge", 0.7, 0, 1.0]],
-		line = "Kutu bedeninden kopmuştu.",
-		tint = Color(0.62, 0.72, 0.95),
-		alp = true,
-	},
-	{
-		layers = [["oba_sky", 0.0, 0, 1.0], ["oba_steppe", 0.4, 0, 1.0], ["oba_ridge", 0.7, 0, 1.0]],
-		line = "Kalk. Yol uzun, kök derinde.",
-		tint = Color(0.62, 0.72, 0.95),
-		alp = true,
-		asena = true,
-		speaker = true,
 	},
 ]
 

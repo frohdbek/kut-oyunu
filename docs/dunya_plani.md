@@ -10,6 +10,10 @@ Bu dosyanın iki işi var. **Bölüm A**, dünyanın bugünkü hâlinin döküm�
 
 ### A.1 Haritalar
 
+#### A.1.0 Gözcü Sırtı (giriş bölümü, OT-78)
+
+Oba'nın batısında, tek yönlü giriş bölümü (420 × 60). Odaları, öğrettikleri ve hikâyesi `docs/giris_bolumu.md` içinde; sonu Oba'nın başına açılır, dönüş yoktur.
+
 #### A.1.1 Yağmalanmış Oba (Bölge 1)
 
 | | |
