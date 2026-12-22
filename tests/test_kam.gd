@@ -34,6 +34,7 @@ func _run() -> void:
 	await _test_refused()
 	await _test_interrupted()
 	await _test_heybe()
+	await _test_waits()
 	await _test_wheel()
 	await _test_other_spells()
 	await _test_tokmak()
@@ -47,6 +48,7 @@ func _run() -> void:
 
 func _test_unlearned() -> void:
 	_check("başta büyü yok", _player.spell == null and _game.spell_slots == ["", "", ""])
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(4)
 	_check("öğrenilmemiş büyü yapılmıyor", _player.state_machine.current.name != &"Cast")
@@ -55,6 +57,7 @@ func _test_unlearned() -> void:
 	_check("davulsuz öğrenilen büyü yuvaları açmıyor", _player.spell != null and not _level.hud.spell_slots.visible)
 	var locked := [0]
 	_player.spell_locked.connect(func() -> void: locked[0] += 1)
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(4)
 	_check("davulsuz büyü yapılmıyor, nedeni söyleniyor", locked[0] == 1 and _player.state_machine.current.name != &"Cast")
@@ -73,6 +76,7 @@ func _test_cast() -> void:
 	await _frames(4)
 	_player.tin.reset()
 	var before: float = _player.tin.current
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(2)
 	_check("C ile büyüye başlanıyor", _player.state_machine.current.name == &"Cast")
@@ -87,6 +91,7 @@ func _test_cast() -> void:
 	shield.facing = -1
 	await _frames(4)
 	_player.tin.reset()
+	_player.spell_waits.clear()
 	_key(KEY_C, true)
 	await _until(func() -> bool: return shield.state_machine.current.name == &"Stunned", 90)
 	_key(KEY_C, false)
@@ -97,6 +102,7 @@ func _test_cast() -> void:
 
 func _test_refused() -> void:
 	_player.tin.drain(1000.0)
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(2)
 	_check("Tin yetmezse büyü başlamıyor", _player.state_machine.current.name != &"Cast")
@@ -105,6 +111,7 @@ func _test_refused() -> void:
 func _test_interrupted() -> void:
 	_player.tin.reset()
 	await _frames(2)
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(4)
 	var hit := HitInfo.new()
@@ -138,6 +145,27 @@ func _test_heybe() -> void:
 	_check("büyü yuvaları kayda geçiyor", _game.spell_slots[0] == "davul")
 	_game.from_dict({"kut": 0})
 	_check("eski kayıtta büyü yuvası boş", _game.spell_slots == ["", "", ""])
+
+
+## Bekleme: büyü bitince başlar, bitene kadar yeniden yapılmaz, dinlenince sıfırlanır.
+func _test_waits() -> void:
+	_equip("davul")
+	_player.restore()
+	_player.tin.reset()
+	await _frames(30)
+	await _tap(KEY_C)
+	await _frames(70)
+	var left: float = _player.spell_waits.get("davul", 0.0)
+	_check("büyüden sonra bekleme başlıyor (%.1f sn)" % left, left > 2.0)
+	var tin: float = _player.tin.current
+	await _tap(KEY_C)
+	await _frames(6)
+	_check("beklerken yapılmıyor, Tin gitmiyor", _player.state_machine.current.name != &"Cast" and _player.tin.current >= tin)
+	await _frames(ceili(left * 60.0))
+	_check("süre dolunca bekleme bitiyor", _player.spell_waits.is_empty())
+	_player.spell_waits["davul"] = 3.0
+	_player.restore()
+	_check("dinlenince bekleme siliniyor", _player.spell_waits.is_empty())
 
 
 ## V kısa basış yuvalar arasında döner; basılı tutunca çember açılır, dünya yavaşlar, yönle seçilir.
@@ -223,6 +251,7 @@ func _test_drum_hold() -> void:
 	var fell := [false]
 	foe.state_machine.state_changed.connect(func(state: StringName) -> void: fell[0] = fell[0] or state == &"Fallen")
 	var before: float = _player.tin.current
+	_player.spell_waits.clear()
 	_key(KEY_C, true)
 	await _frames(10)
 	_check("davulun kendi hareketi oynuyor", _player.visual.sprite.animation == &"Cast_davul")
@@ -236,6 +265,7 @@ func _test_drum_hold() -> void:
 	_player.tin.reset()
 	before = _player.tin.current
 	await _idle()
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _until(func() -> bool: return _player.state_machine.current.name != &"Cast", 150)
 	_check("kısa basış tek vuruş", before - _player.tin.current <= 12.5)
@@ -329,6 +359,7 @@ func _test_draw() -> void:
 	await _frames(2)
 	foe.rip_kut(5.0)
 	var before: float = _player.health.current
+	_player.spell_waits.clear()
 	_key(KEY_C, true)
 	await _frames(60)
 	_check("iplik var, can akıyor", _effect("KutThreads") != null and _player.health.current > before + 8.0)
@@ -342,6 +373,7 @@ func _test_draw() -> void:
 	_player.health.take_damage(_player.health.current - 30.0)
 	_equip("kut_cekme")
 	await _idle()
+	_player.spell_waits.clear()
 	_key(KEY_C, true)
 	await _frames(45)
 	_key(KEY_D, true)

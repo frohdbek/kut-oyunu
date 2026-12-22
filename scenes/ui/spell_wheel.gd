@@ -121,7 +121,7 @@ func _draw() -> void:
 			SpellSlots.write(self, font, at + Vector2(7, -6), str(slot + 1), Color(0.83, 0.66, 0.31))
 	if picked != null:
 		SpellSlots.write(self, font, center + Vector2(-60, 0), picked.display_name, Color(0.99, 0.94, 0.84), 120.0, 10)
-		SpellSlots.write(self, font, center + Vector2(-60, 11), "%d Tin" % roundi(_player.spell_cost(picked)), Color(0.62, 0.84, 1.0), 120.0)
-		var line := picked.description.get_slice("\n\n", picked.description.get_slice_count("\n\n") - 1)
+		SpellSlots.write(self, font, center + Vector2(-60, 11), "%d Tin  ·  %d sn" % [roundi(_player.spell_cost(picked)), roundi(picked.cooldown)], Color(0.62, 0.84, 1.0), 120.0)
+		var line := UI.fill(picked.description.get_slice("\n\n", picked.description.get_slice_count("\n\n") - 1))
 		draw_multiline_string_outline(font, Vector2(size.x * 0.5 - 150, size.y - 44), line, HORIZONTAL_ALIGNMENT_CENTER, 300, 8, 3, 3, Color(0.03, 0.03, 0.07))
 		draw_multiline_string(font, Vector2(size.x * 0.5 - 150, size.y - 44), line, HORIZONTAL_ALIGNMENT_CENTER, 300, 8, 3, Color(0.86, 0.83, 0.78))

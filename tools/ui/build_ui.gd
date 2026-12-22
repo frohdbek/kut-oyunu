@@ -49,6 +49,13 @@ var _art := {
 	bar_stamina = _vital.bind(9, Palette.FOREST),
 	bar_tin = _vital.bind(9, Palette.SKY),
 	slot = _slot,
+	durum_zehir = _tab_icon.bind(STATUS.zehir),
+	durum_agir = _tab_icon.bind(STATUS.agir),
+	durum_kor = _tab_icon.bind(STATUS.kor),
+	durum_ayi = _tab_icon.bind(STATUS.ayi),
+	durum_can = _tab_icon.bind(STATUS.can),
+	durum_soluk = _tab_icon.bind(STATUS.soluk),
+	durum_guc = _tab_icon.bind(STATUS.guc),
 	davul_yuva = _drum_slot.bind(22, false),
 	davul_yuva_secili = _drum_slot.bind(28, true),
 	davul_cember = _drum_wheel,
@@ -153,7 +160,18 @@ static func _corners(image: Image, rows: Array, colors: Dictionary, inset := 0) 
 	_stamp(image, rows, colors, Vector2i(right, bottom), true, true)
 
 
+## Alp'in geçici hallerinin simgeleri (StatusRow)
+const STATUS := {
+	zehir = ["...x...", "..xgx..", "..xgx..", ".xgGgx.", "xggGggx", "xgggggx", ".xgggx.", "..xxx.."],
+	agir = [".xxxxx.", ".xbBbx.", "..xbx..", ".xxbxx.", "xbbbbbx", "xbBBbbx", "xbbbbbx", ".xxxxx."],
+	kor = [".......", ".xxxxx.", "xbbbbbx", "xbrRrbx", "xbbbbbx", ".xxxxx.", "..R.R..", "..R...."],
+	ayi = [".xx.xx.", "xLlxlLx", "xlllllx", "xlxlxlx", "xllLllx", ".xlxlx.", "..xxx..", "......."],
+	can = [".xx.xx.", "xRRxRRx", "xRrrrRx", "xrrrrrx", ".xrrrx.", "..xrx..", "...x...", "......."],
+	soluk = [".......", "xSSSx..", "....Sx.", "xssssx.", ".......", "xSSSSx.", ".....Sx", "...xSx."],
+	guc = ["...x...", "..xBx..", "..xBx..", "..xbx..", "..xbx..", ".x222x.", "..xlx..", "...x..."],
+}
 const GOLD_KEYS := {
+	"g": Color("4f8f33"), "G": Color("a6e06a"),
 	"x": X, "0": Palette.GOLD[0], "1": Palette.GOLD[1], "2": Palette.GOLD[2], "3": Palette.GOLD[3],
 	"r": Palette.CRIMSON[2], "R": Palette.CRIMSON[3], "d": Palette.CRIMSON[1],
 	"b": Palette.BONE[2], "B": Palette.BONE[3], "s": Palette.SKY[2], "S": Palette.SKY[3],

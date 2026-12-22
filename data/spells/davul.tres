@@ -12,6 +12,7 @@ script = ExtResource("1")
 sounds = Array[StringName]([&"kam_davul", &"kam_davul_orta", &"kam_davul_kalin"])
 follow_attacks = Array[ExtResource("ad")]([ExtResource("a2"), ExtResource("a3")])
 cast_duration = 0.62
+cooldown = 4.0
 cast_moment = 0.3
 beats = 3
 effect = 0

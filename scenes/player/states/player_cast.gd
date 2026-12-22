@@ -12,18 +12,27 @@ var _ends := 0.0
 var _beat := 0
 var _is_replayed := false
 var _is_channeling := false
+var _is_paid := false
 var _spell: SpellData
 
 
 func enter() -> void:
 	_elapsed = 0.0
 	_beat = 0
+	_is_paid = false
 	_is_replayed = true
 	_is_channeling = false
 	_spell = player.spell
 	_next = _spell.cast_moment
 	_ends = _spell.cast_duration
 	player.visual.cast_pose = StringName("Cast_" + _spell.id)
+
+
+## Bekleme büyü bitince başlar; Tin'i ödenmeden kesilen büyü bekletmez.
+func exit() -> void:
+	if _is_paid:
+		player.spell_waits[_spell.id] = _spell.cooldown
+		player.spells_changed.emit()
 
 
 func physics_update(delta: float) -> void:
@@ -51,6 +60,7 @@ func _strike() -> void:
 		_beat = _max_beats()
 		return
 	player.tin.drain(player.spell_cost(_spell))
+	_is_paid = true
 	_beat += 1
 	_is_replayed = false
 	_next = _elapsed + _spell.beat_gap

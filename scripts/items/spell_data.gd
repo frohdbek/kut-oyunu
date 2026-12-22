@@ -20,6 +20,7 @@ enum Effect { DRUM, FIRE, GUARD, KUT_DRAW, WIND, WOLF }
 @export var tick_time := 0.6 ## Ateş çemberi aynı düşmanı bu aralıkla yakar, sn
 @export var speed := 0.0 ## Hortumun hızı, px/sn
 @export var cast_moment := 0.4 ## Etkinin çıktığı an, sn
+@export var cooldown := 8.0 ## Yeniden yapılana kadar bekleme, sn
 @export var cast_duration := 0.9 ## Bütün yapılış, sn
 @export var sounds: Array[StringName] = [&"kam_davul"] ## Davulda her vuruşun kendi sesi
 @export var ring_color := Color(0.95, 0.78, 0.45) ## Yuvanın ve çemberin rengi

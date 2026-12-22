@@ -330,7 +330,7 @@ func _is_worn(item: ItemData) -> bool:
 func _show_details(item: ItemData) -> void:
 	icon_rect.texture = item.icon if item != null else null
 	name_label.text = item.display_name if item != null else ""
-	description_label.text = item.description if item != null else ""
+	description_label.text = UI.fill(item.description) if item != null else ""
 	status_label.text = _status(item)
 	stats_label.text = _stats(item)
 	stats_label.visible = not stats_label.text.is_empty()
@@ -372,7 +372,7 @@ func _stats(item: ItemData) -> String:
 	if item is ConsumableData:
 		return _consumable_stats(item)
 	if item is SpellData:
-		return "Tin %d" % roundi(_player.spell_cost(item))
+		return "Tin %d     Bekleme %d sn" % [roundi(_player.spell_cost(item)), roundi(item.cooldown)]
 	if item is not WeaponData:
 		return ""
 	var weapon := item as WeaponData

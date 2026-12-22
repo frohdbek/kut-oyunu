@@ -30,13 +30,13 @@ func _run() -> void:
 	_check("sıçrayıp üstüne iniyor", _player.health.current < full)
 
 	_check("vuruşu zehirliyor", _player.poison.is_active())
-	_check("HUD zehri gösteriyor", _level.hud.poison_label.visible)
+	_check("HUD zehri gösteriyor", _level.hud.status_row.active().has("poison"))
 	_frog.set_physics_process(false)
 	var after_hit: float = _player.health.current
 	await _frames(400)
 	var lost: float = after_hit - _player.health.current
 	_check("zehir canı yavaş yavaş götürüyor (%.0f)" % lost, lost > 18.0 and lost < 34.0)
-	_check("zehir süresi dolunca geçiyor", not _player.poison.is_active() and not _level.hud.poison_label.visible)
+	_check("zehir süresi dolunca geçiyor", not _player.poison.is_active() and not _level.hud.status_row.active().has("poison"))
 
 	_player.poison.infect(30.0, 6.0)
 	_player.flask.charges = 2

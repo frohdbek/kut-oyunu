@@ -30,12 +30,14 @@ func _run() -> void:
 	load(DAVUL).grant(_player)
 
 	await _setup(100.0)
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(3)
 	_check("Aldaçı'nın yanında büyü susuyor", _player.state_machine.current.name != &"Cast" and _silenced == 1)
 	_check("altyazı nedenini söylüyor", _level.hud.subtitle_label.text.contains("Aldaçı"))
 
 	await _setup(400.0)
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(3)
 	_check("halkanın dışında büyü yapılıyor", _player.state_machine.current.name == &"Cast")
@@ -44,6 +46,7 @@ func _run() -> void:
 	await _setup(100.0)
 	_envoy.rip_kut(4.0)
 	await _frames(3)
+	_player.spell_waits.clear()
 	await _tap(KEY_C)
 	await _frames(3)
 	_check("kutu koparılınca halka sönüyor, büyü yapılıyor", _player.state_machine.current.name == &"Cast")

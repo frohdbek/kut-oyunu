@@ -8,6 +8,7 @@
 script = ExtResource("1")
 sounds = Array[StringName]([&"kam_ayi"])
 cast_duration = 0.85
+cooldown = 20.0
 cast_moment = 0.4
 beats = 3
 duration = 12.0

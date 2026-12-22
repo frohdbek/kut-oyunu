@@ -17,6 +17,7 @@ var _shown_slot := -1
 var _beats := GameManager.SPELL_SLOTS ## Açılışta çalınan vuruş: bu kadar yuva görünür
 var _beat_left := 0.0
 var _pop: Array[float] = [0.0, 0.0, 0.0]
+var _refused := 0.0
 var _is_silenced := false
 var _was_poor := false
 
@@ -31,6 +32,8 @@ func _ready() -> void:
 func bind(player: Player) -> void:
 	_player = player
 	player.spells_changed.connect(refresh)
+	player.spell_waiting.connect(_refuse.unbind(1))
+	player.spell_ready.connect(_announce)
 	player.talismans_changed.connect(refresh)
 	player.armor_changed.connect(refresh.unbind(1))
 	visible = _is_open()
@@ -48,6 +51,20 @@ func refresh() -> void:
 		_shown_slot = chosen_slot()
 		_name_left = NAME_TIME
 	queue_redraw()
+
+
+## Beklemesi süren büyüye basınca yuva kızıl çakar.
+func _refuse() -> void:
+	_refused = 0.3
+	AudioManager.play(&"ui_move")
+
+
+## Beklemesi biten yuva kısa bir an büyüyüp parlar.
+func _announce(id: String) -> void:
+	var slot := GameManager.spell_slots.find(id)
+	if slot != -1:
+		_pop[slot] = 0.6
+		queue_redraw()
 
 
 func is_revealing() -> bool:
@@ -70,7 +87,8 @@ func _is_open() -> bool:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	var is_dirty := _name_left > 0.0
+	var is_dirty := _name_left > 0.0 or _refused > 0.0 or not _player.spell_waits.is_empty()
+	_refused -= delta
 	_name_left -= delta
 	if is_revealing():
 		_beat_left -= delta
@@ -112,6 +130,10 @@ func _draw() -> void:
 		var icon := 18.0 if is_chosen else 14.0
 		draw_texture_rect(item.icon, Rect2(center - Vector2(icon, icon) * 0.5, Vector2(icon, icon)), false,
 				Color(0.42, 0.42, 0.55, 0.65) if poor or _is_silenced else Color.WHITE if is_chosen else Color(0.92, 0.92, 0.96))
+		var wait: float = _player.spell_waits.get(item.id, 0.0)
+		if wait > 0.0:
+			_draw_wait(center, plate.get_width() * 0.5 - 2.0, clampf(wait / item.cooldown, 0.0, 1.0), is_chosen and _refused > 0.0)
+			write(self, font, center + Vector2(-10, 3), str(ceili(wait)), Color(0.96, 0.9, 0.78), 20.0)
 		if _is_silenced:
 			draw_line(center + Vector2(-9, 9), center + Vector2(9, -9), Color(0.05, 0.02, 0.06), 4.0)
 			draw_line(center + Vector2(-9, 9), center + Vector2(9, -9), Color(0.78, 0.2, 0.22), 2.0)
@@ -121,6 +143,16 @@ func _draw() -> void:
 			if _name_left > 0.0 and not is_revealing():
 				write(self, font, Vector2(step * GameManager.SPELL_SLOTS + 6, 17), item.display_name,
 						Color(0.96, 0.9, 0.78, clampf(_name_left * 3.0, 0.0, 1.0)))
+
+
+## Bekleme: kalan süre kadar koyu dilim davulun yüzünü örter, saat yönünde açılır.
+func _draw_wait(center: Vector2, radius: float, ratio: float, is_refused: bool) -> void:
+	var points := PackedVector2Array([center])
+	var pieces := maxi(ceili(24 * ratio), 1)
+	for i in pieces + 1:
+		points.append(center + Vector2.from_angle(-PI * 0.5 - TAU * ratio * i / pieces) * radius)
+	if ratio > 0.01:
+		draw_colored_polygon(points, Color(0.5, 0.06, 0.08, 0.75) if is_refused else Color(0.02, 0.02, 0.06, 0.72))
 
 
 ## Koyu çevreli küçük yazı; width verilirse ortalanır.

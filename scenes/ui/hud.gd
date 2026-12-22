@@ -19,7 +19,7 @@ var _blindfold: TextureRect
 @onready var tin_bar: StatBar = $TinBar
 @onready var flask_label: Label = $FlaskLabel
 @onready var belt: Belt = $Belt
-@onready var poison_label: Label = $PoisonLabel
+@onready var status_row: StatusRow = $StatusRow
 @onready var _tin_color := tin_bar.fill_color
 @onready var _health_color := health_bar.fill_color
 @onready var weapon_label: Label = $WeaponLabel
@@ -50,6 +50,7 @@ func bind(player: Player) -> void:
 	_show_weapon(player)
 	player.blinded.connect(_blind)
 	spell_slots.bind(player)
+	status_row.bind(player)
 	spell_wheel.bind(player)
 	_show_bar(player.health.current, player.health.max_health, health_bar)
 	_show_bar(player.stamina.current, player.stamina.max_stamina, stamina_bar)
@@ -138,11 +139,9 @@ func _show_flask(charges: int) -> void:
 	flask_label.text = str(charges)
 
 
-## Zehir: can barı yeşile döner, yanında kalan saniye yazar.
+## Zehir: can barı yeşile döner, kalan süreyi StatusRow gösterir.
 func _show_poison(seconds: float) -> void:
 	var active := seconds > 0.0
-	poison_label.visible = active
-	poison_label.text = "Zehir  %d" % ceili(seconds)
 	health_bar.fill_color = poison_color if active else _health_color
 	health_bar.queue_redraw()
 

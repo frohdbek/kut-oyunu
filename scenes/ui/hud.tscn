@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/frames/slot.png" id="slot"]
 [ext_resource type="Script" path="res://scenes/ui/belt.gd" id="belt"]
 [ext_resource type="Script" path="res://scenes/ui/spell_slots.gd" id="spell_slots"]
+[ext_resource type="Script" path="res://scenes/ui/status_row.gd" id="status_row"]
 [ext_resource type="Script" path="res://scenes/ui/spell_wheel.gd" id="spell_wheel"]
 
 [node name="HUD" type="CanvasLayer"]
@@ -100,16 +101,6 @@ theme_override_constants/outline_size = 3
 text = "0"
 horizontal_alignment = 2
 
-[node name="PoisonLabel" type="Label" parent="."]
-visible = false
-offset_left = 118.0
-offset_top = 43.0
-offset_right = 199.0
-offset_bottom = 57.0
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.6, 0.86, 0.4, 1)
-theme_override_constants/outline_size = 3
-
 [node name="WeaponLabel" type="Label" parent="."]
 visible = false
 offset_left = 8.0
@@ -119,6 +110,14 @@ offset_bottom = 75.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.66, 0.69, 0.76, 1)
 theme_override_constants/outline_size = 3
+
+[node name="StatusRow" type="Control" parent="."]
+offset_left = 6.0
+offset_top = 76.0
+offset_right = 200.0
+offset_bottom = 94.0
+mouse_filter = 2
+script = ExtResource("status_row")
 
 [node name="SpellSlots" type="Control" parent="."]
 offset_left = 118.0

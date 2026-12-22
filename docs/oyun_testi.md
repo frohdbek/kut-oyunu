@@ -106,12 +106,12 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 14. BÜYÜLER
 
-- [ ] **OT-48** Büyülerin bekleme süresi (cooldown) olsun. Arayüzde görünsün.
+- [x] **OT-48** Büyülerin bekleme süresi (cooldown) olsun. Arayüzde görünsün.
 
 ## 15. ARAYÜZ
 
-- [ ] **OT-50** Zehirlenince çıkan gösterge büyü arayüzünün üstüne biniyor. Bütün durum göstergelerini (zehir, yanma vb.) çakışmayacak şekilde yeniden yerleştir.
-- [ ] **OT-51** Fontları tamamen değiştir. Karanlık ve mitolojik havaya uysun, Türkçe karakterleri desteklesin. Önce 2–3 öneri gösterilecek.
+- [x] **OT-50** Zehirlenince çıkan gösterge büyü arayüzünün üstüne biniyor. Bütün durum göstergelerini (zehir, yanma vb.) çakışmayacak şekilde yeniden yerleştir.
+- [~] **OT-51** Fontları tamamen değiştir. Karanlık ve mitolojik havaya uysun, Türkçe karakterleri desteklesin. Önce 2–3 öneri gösterilecek.
 
 ## 16. AT
 
@@ -229,5 +229,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-45:** İki anlamı da karşılandı. Kut birliği tuşu O'dan **G**'ye geçti ve erken basış yarım saniye bekler; Tin birlikte daha yavaş gider (saniyede 13 → 9). Sersemleyen düşmanın açık kaldığı süre uzadı: parry 1,6 → 2,2 sn, kut koparma 2,8 → 4 sn; bitirici biraz daha uzaktan da başlar. Gamepad'de birlik yine sol çubuğa basış (boş tuş yok), Ayarlar'dan değişir.
 - **OT-46:** Ayarlar > Kontroller. Çakışan tuş yer değiştirir, tek düğmeyle varsayılana dönülür, fare tuşları da atanır. Menülerin kendi tuşları (Enter, Esc, yönler, Q / E) sabit kaldı ki menüde kilitlenilmesin. Oyundaki bütün ipuçları atanan tuşu ve son kullanılan cihazı gösterir.
 - **OT-47:** Kayın saplı, kartal yelekli, demir temrenli ok; ardında incelen hava izi. Duvara ve toprağa saplanıp kalır. Abası Okçu'nun oku isli sap ve kor temrenle ayrı.
+- **OT-48:** Bekleme büyü bitince başlar: Davul 4, Yel Soluğu 8, Alazlama 10, Kut Çekme 12, Aba Töz 20, Böri Çağrısı 24 sn (`SpellData.cooldown`). Davul yuvasında saat yönünde açılan karanlık dilim ve kalan saniye; bitince yuva parlar, beklerken basılırsa kızıl çakar. Dinlenince sıfırlanır. Tin bedelleri değişmedi.
+- **OT-50:** Zehir, ağırlaşma, körlük, Aba Töz ve sarf eşyası etkileri kendi satırında (`StatusRow`): simge, azalan halka, saniye. Kemer, silah adı ve büyü yuvalarıyla çakışmaz.
+- **OT-51:** Üç öneri hazır, onay bekliyor (Google Fonts, OFL lisansı): A Grenze Gotisch + Grenze, B Cinzel + Alegreya, C Metamorphous + Almendra.
 
 ## Ertelenenler

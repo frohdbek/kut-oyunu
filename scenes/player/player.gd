@@ -10,6 +10,8 @@ signal spells_changed
 signal spirit_refused(talisman: TalismanData) ## Takı ruhu bedene kapatıyor
 signal spell_refused(spell: SpellData) ## Tin yetmiyor
 signal spell_silenced(by: Node) ## Yakındaki biri (Aldaçı) büyüyü susturuyor
+signal spell_waiting(spell: SpellData) ## Büyünün beklemesi bitmedi
+signal spell_ready(id: String) ## Bekleme bitti
 signal spell_locked ## Davul bulunmadan büyü yapılmaz
 signal wheel_requested ## Büyü değiştirme tuşu basılı tutuldu
 signal arrows_changed(count: int)
@@ -90,6 +92,7 @@ var _turned_ago := INF ## Son dönüşten beri geçen süre, sn
 var _switch_held := -1.0 ## Büyü değiştirme tuşunun basılı süresi; -1 basılı değil
 var _roll_held := 0.0
 var _sprint_exhausted := false
+var spell_waits := {} ## Büyü kimliği → yeniden yapılabilmesine kalan süre, sn
 var _slow_left := 0.0 ## Üzüt değdikçe alp ağırlaşır
 
 @onready var state_machine: StateMachine = $StateMachine
@@ -266,6 +269,10 @@ func apply_gravity(delta: float) -> void:
 ## Alp bu süre boyunca ağır yürür (üzüt değince).
 func slow(duration: float) -> void:
 	_slow_left = maxf(_slow_left, duration)
+
+
+func slow_left() -> float:
+	return _slow_left
 
 
 func is_slowed() -> bool:
@@ -462,6 +469,9 @@ func try_cast() -> bool:
 		return false
 	if not GameManager.knows_drum():
 		spell_locked.emit()
+		return false
+	if spell_waits.has(chosen.id):
+		spell_waiting.emit(chosen)
 		return false
 	if tin.current < spell_cost(chosen):
 		spell_refused.emit(chosen)
@@ -855,6 +865,7 @@ func restore() -> void:
 	flask.refill()
 	boons.clear()
 	poison.cure()
+	spell_waits.clear()
 	unite(false)
 	refresh_tin()
 	_ride_guard_used = 0
@@ -1149,6 +1160,11 @@ func _update_timers(delta: float) -> void:
 		_air_attack_used = false
 	_roll_cooldown_left -= delta
 	_hurt_protection_left -= delta
+	for id: String in spell_waits.keys():
+		spell_waits[id] -= delta
+		if spell_waits[id] <= 0.0:
+			spell_waits.erase(id)
+			spell_ready.emit(id)
 	_parry_left -= delta
 	_parry_cooldown_left -= delta
 

@@ -7,6 +7,7 @@
 script = ExtResource("1")
 sounds = Array[StringName]([&"kam_kut"])
 cast_duration = 0.65
+cooldown = 12.0
 cast_moment = 0.3
 heal_rate = 18.0
 duration = 2.6
