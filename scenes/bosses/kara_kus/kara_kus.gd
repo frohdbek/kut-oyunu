@@ -1,7 +1,8 @@
 class_name KaraKus
 extends Boss
 ## Kara Kuş: Bayterek'in tepesindeki gök kuşu. Kökü satan boyu suçlu görür, alp'i de boyuyla yargılar.
-## Havada tüyü kılıcı geçirmez (`air_ratio`); yuvadaki yavruların kara düğümünü ruh çözünce ana yavrusuna iner,
+## Yerden uzanan kılıç tüyünden sıyrılır (`air_ratio`); dallara çıkıp ya da zıplayıp onunla göz göze vuran
+## derisine yetişir (`level_ratio`). Yuvadaki yavruların kara düğümünü ruh çözünce ana yavrusuna iner,
 ## yerde diz çöker: deri açılır, ilk vuruş kritiktir. Alp'in tepesinde süzülür, dalar (parry edilir),
 ## dibe inince kanatla savurur, ara ara iki demir tüy atar (yalnızca kalkan tutar).
 ## Üç form (`form_steps`), vuruş bir formdan öbürüne taşmaz:
@@ -19,6 +20,8 @@ extends Boss
 @export var hover_offset := 92.0
 @export var dive_speed := 320.0
 @export var air_ratio := 0.15 ## Havadayken vuruşun geçen payı
+@export var level_ratio := 0.75 ## Alp havadayken ya da dalın üstündeyken geçen payı
+@export var level_height := 14.0 ## Alp'in ayağı yuvadan bu kadar yüksekteyse göz göze sayılır, px
 @export var freed_ratio := 0.3 ## Düğümü surete taşınan her yavru, havada geçen payı bu kadar artırır
 @export var kneel_time := 5.0 ## Yavrusuna inen ananın yerde kaldığı süre
 @export var kneel_limit := 0.13 ## Bir açıklıkta yitirebileceği can payı
@@ -213,7 +216,9 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_intangible or is_dead():
 		return Hurtbox.Result.IGNORED
 	if not is_grounded():
-		hit.damage *= minf(air_ratio + chicks_freed * freed_ratio, 1.0)
+		var share := level_ratio if _is_level_with(target) else air_ratio
+		hit.damage *= minf(share + chicks_freed * freed_ratio, 1.0)
+		hit.is_glancing = hit.is_glancing or share + chicks_freed * freed_ratio < 0.4
 	elif _kneel_from >= 0.0 and not _critical_ready:
 		hit.critical_multiplier = 1.0
 	_critical_ready = false
@@ -221,6 +226,10 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		var room := health.current - health.max_health * form_steps[phase - 1]
 		hit.damage = minf(hit.damage, maxf(room, 0.0) / (hit.critical_multiplier if state_machine.current.name == &"Stunned" else 1.0))
 	return super(hit)
+
+
+func _is_level_with(alp: Player) -> bool:
+	return alp != null and arena != null and alp.global_position.y < arena.global_position.y - level_height
 
 
 ## Diz çökmüş anayı vuruşlar uyandırmaz; açıklığı süre ya da `kneel_limit` bitirir.

@@ -23,7 +23,7 @@ one_way_collision = true
 sprite_frames = ExtResource("frames")
 animation = &"Sleep"
 centered = false
-offset = Vector2(-64, -48)
+offset = Vector2(-80, -66)
 
 [node name="Sensor" type="Area2D" parent="."]
 position = Vector2(0, -3)

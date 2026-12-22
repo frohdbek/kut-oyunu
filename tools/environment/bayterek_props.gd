@@ -7,6 +7,7 @@ const CLOUDY: Array[Color] = [Color("5d6984"), Color("8e9bb4"), Color("bcc7d8"),
 const STORM: Array[Color] = [Color("2b3145"), Color("454d66"), Color("68728c"), Color("98a3b8")]
 const GOOSE: Array[Color] = [Color("6b7184"), Color("a9aebb"), Color("d9dbe0"), Color("ffffff")]
 const GOOSE_FAR: Array[Color] = [Color("4c5266"), Color("6b7184"), Color("8f95a5"), Color("b6bac6")]
+const GOOSE_TIP: Array[Color] = [Color("14161f"), Color("23262f"), Color("3a3e4a"), Color("5b606e")]
 const SILVER: Array[Color] = [Color("41507e"), Color("7489b8"), Color("b4c6e6"), Color("f2f8ff")]
 const STAR: Array[Color] = [Color("232a52"), Color("3f4c84"), Color("7184c2"), Color("cfdcff")]
 const IRON: Array[Color] = [Color("10131f"), Color("252b3d"), Color("434c64"), Color("8490aa")]
@@ -16,7 +17,7 @@ const BARK: Array[Color] = [Color("4a4550"), Color("8d8890"), Color("c4c0bf"), C
 const ROTTEN: Array[Color] = [Color("17120f"), Color("33281f"), Color("54432f"), Color("7d6748")]
 const DOWN: Array[Color] = [Color("2b2632"), Color("4f4757"), Color("7d7281"), Color("b0a5ab")]
 const SIZES := { ## kare, ayak
-	kaz = [Vector2i(128, 88), Vector2(64, 48)], bulut_basamak = [Vector2i(72, 28), Vector2(36, 5)],
+	kaz = [Vector2i(160, 128), Vector2(80, 66)], bulut_basamak = [Vector2i(72, 28), Vector2(36, 5)],
 	yildiz_basamak = [Vector2i(52, 18), Vector2(26, 2)], ay_basamak = [Vector2i(56, 18), Vector2(28, 3)],
 	demir_kazik = [Vector2i(40, 300), Vector2(20, 150)], ay_bulutu = [Vector2i(140, 64), Vector2(70, 32)],
 	yaprak_tac = [Vector2i(120, 60), Vector2(60, 30)], yayuci = [Vector2i(96, 80), Vector2(48, 76)],
@@ -58,41 +59,99 @@ func draw(canvas: Canvas, p: Dictionary) -> void:
 	call("_" + kind, canvas, p)
 
 
-## Gök kazı: sırtı düz, kamı taşıyacak kadar geniş; uykuda başı kanadının altında.
+## Gök kazı (OT-65): iri bir yaban kazı. Damla gövde, kat kat kapanan kanat, S boyun, kara uçlu telekler.
+## Uykuda tüneyip başını sırtına gömer; uçarken boynu ileri uzanır, bacakları geriye toplanır. Basılan yer sırtıdır (y 0).
 func _kaz(canvas: Canvas, p: Dictionary) -> void:
 	var asleep: bool = p.get("asleep", 1.0) > 0.5
-	var beat := sin(p.wave * TAU)
-	if not asleep:
-		_goose_wing(canvas, Vector2(-4, 6), beat, GOOSE_FAR, -1.0)
-	canvas.cloth(PackedVector2Array([Vector2(-26, 3), Vector2(-42, 6), Vector2(-44, 10), Vector2(-24, 14)]), GOOSE, 1)
-	canvas.ellipse(Vector2(0, 11), Vector2(31, 11), GOOSE)
-	for x in range(-25, 26): # Düz sırt: basılacak yer
-		canvas.dot(Vector2(x, 0), GOOSE[3])
-		canvas.dot(Vector2(x, 1), GOOSE[2])
 	if asleep:
-		var rise := roundf(sin(p.wave * TAU) * 0.7)
-		canvas.capsule(Vector2(27, 8), Vector2(22, -4 + rise), 4.2, 3.6, GOOSE)
-		canvas.capsule(Vector2(22, -4 + rise), Vector2(10, 3), 3.6, 3.0, GOOSE)
-		canvas.line(Vector2(14, 0), Vector2(17, -1), GOOSE[0])
-		canvas.cloth(PackedVector2Array([Vector2(18, 4), Vector2(-6, 3), Vector2(-28, 10), Vector2(-10, 18), Vector2(12, 17)]), GOOSE, 3)
+		_goose_rest(canvas, p)
 	else:
-		canvas.capsule(Vector2(27, 7), Vector2(46, -3), 5.0, 3.2, GOOSE)
-		canvas.ellipse(Vector2(49, -5), Vector2(4.4, 3.8), GOOSE)
-		canvas.capsule(Vector2(52, -4), Vector2(59, -2), 1.9, 0.8, BEAK)
-		canvas.dot(Vector2(50, -6), Palette.OUTLINE)
-		_goose_wing(canvas, Vector2(0, 8), beat, GOOSE, 1.0)
-	for i in 9: # Göğüs tüyleri
-		canvas.line(Vector2(-18 + i * 4.5, 17), Vector2(-21 + i * 4.5, 19), GOOSE[1], true)
-	canvas.outline(Color("3a4058"))
+		_goose_fly(canvas, p)
+	canvas.outline(Color("2c3146"))
 
 
-func _goose_wing(canvas: Canvas, shoulder: Vector2, beat: float, ramp: Array[Color], side: float) -> void:
-	var tip := shoulder + Vector2(-27.0 + side * 3.0, (beat + side * 0.12) * -38.0 + 2.0)
-	var bend := shoulder + Vector2(-11, 2) + Vector2(0, beat * -17.0)
-	canvas.cloth(PackedVector2Array([shoulder + Vector2(13, 0), bend + Vector2(10, 0), tip, tip + Vector2(-7, 5), bend + Vector2(-12, 9), shoulder + Vector2(-8, 8)]), ramp, 3)
-	for i in 4:
-		var at := tip + Vector2(-4 + i * 4, 4 + i)
-		canvas.line(at, at + Vector2(-3, 4), ramp[1])
+func _goose_body(canvas: Canvas) -> void:
+	# Kuyruk telekleri: ak, ucu kara
+	for i in 5:
+		var tip := Vector2(-50 + i * 2.0, 1.0 + i * 3.0)
+		canvas.capsule(Vector2(-28, 5.0 + i * 1.6), tip, 3.0, 1.4, GOOSE)
+		canvas.capsule(tip, tip + Vector2(3, 0), 1.2, 1.4, GOOSE_TIP)
+	canvas.merged([[Vector2(-26, 8), Vector2(-8, 11), 6.0, 10.5], [Vector2(-8, 11), Vector2(14, 11), 10.5, 11.0],
+			[Vector2(14, 11), Vector2(26, 7), 11.0, 7.0]], GOOSE, GOOSE[0])
+	canvas.cloth(PackedVector2Array([Vector2(-27, 1), Vector2(-20, 0), Vector2(22, 0), Vector2(28, 3), Vector2(22, 6), Vector2(-24, 6)]), GOOSE)
+	# Karın altı gölgesi ve göğsün pul pul tüyleri
+	for row in 3:
+		for i in 7 - row:
+			var at := Vector2(4.0 + i * 3.6 - row * 1.4, 9.0 + row * 3.6)
+			canvas.line(at, at + Vector2(1.4, 1.2), GOOSE[1], true)
+			canvas.line(at + Vector2(1.4, 1.2), at + Vector2(2.8, 0), GOOSE[1], true)
+
+
+func _goose_head(canvas: Canvas, at: Vector2, side: float, closed: bool) -> void:
+	canvas.capsule(at + Vector2(-2.0 * side, 0), at + Vector2(1.5 * side, 0.4), 3.8, 3.4, GOOSE)
+	canvas.cloth(PackedVector2Array([at + Vector2(3.0 * side, -2.4), at + Vector2(7.0 * side, -0.8), at + Vector2(11.5 * side, 1.6),
+			at + Vector2(10.5 * side, 2.8), at + Vector2(3.0 * side, 3.2)]), BEAK)
+	canvas.line(at + Vector2(4.0 * side, 1.4), at + Vector2(10.5 * side, 2.0), BEAK[0], true)
+	canvas.dot(at + Vector2(4.6 * side, -1.6), GOOSE_TIP[0], true)
+	if closed:
+		canvas.line(at + Vector2(0, -0.6), at + Vector2(2.0 * side, -0.4), GOOSE[0], true)
+	else:
+		canvas.dot(at + Vector2(1.2 * side, -1.0), GOOSE_TIP[0])
+
+
+func _goose_rest(canvas: Canvas, p: Dictionary) -> void:
+	var breath := roundf(sin(p.wave * TAU) * 0.8)
+	for x: float in [-4.0, 8.0]: # Altına topladığı perdeli ayaklar
+		canvas.capsule(Vector2(x, 20), Vector2(x + 7, 22), 1.6, 1.8, BEAK)
+	_goose_body(canvas)
+	# Kapalı kanat: omuz örtüleri, sonra uzun telekler
+	canvas.cloth(PackedVector2Array([Vector2(17, 5), Vector2(8, 3), Vector2(-14, 4), Vector2(-40, 8), Vector2(-30, 13), Vector2(-6, 17 + breath), Vector2(12, 14)]), GOOSE_FAR)
+	for i in 5:
+		canvas.capsule(Vector2(4 - i * 4.0, 12.0 - i * 0.6), Vector2(-26 - i * 4.4, 13.0 - i * 1.4), 1.9, 1.0, GOOSE if i < 3 else GOOSE_TIP)
+	for row in 2:
+		for i in 6:
+			canvas.capsule(Vector2(12.0 - i * 4.0 - row * 2.0, 6.0 + row * 3.4), Vector2(9.0 - i * 4.0 - row * 2.0, 8.0 + row * 3.4), 2.2, 1.8, GOOSE)
+	# Boyun kıvrılıp geriye döner, gagası sırt tüylerinde
+	var arch := Vector2(33, -9 + breath)
+	canvas.merged([[Vector2(23, 8), Vector2(32, 2), 6.0, 4.4], [Vector2(32, 2), arch, 4.4, 3.6], [arch, Vector2(25, -11 + breath), 3.6, 3.4]], GOOSE, GOOSE[0])
+	_goose_head(canvas, Vector2(21, -8 + breath), -1.0, true)
+
+
+func _goose_fly(canvas: Canvas, p: Dictionary) -> void:
+	var beat := sin(p.wave * TAU)
+	_goose_wing(canvas, Vector2(6, 5), beat, GOOSE_FAR, 5.0)
+	for y: float in [16.0, 18.5]: # Geriye uzanan bacaklar
+		canvas.capsule(Vector2(-14, y), Vector2(-34, y + 1.0), 1.4, 1.1, BEAK)
+		canvas.capsule(Vector2(-34, y + 1.0), Vector2(-41, y + 0.5), 1.0, 2.0, BEAK)
+	_goose_body(canvas)
+	var bob := -beat * 1.4
+	canvas.merged([[Vector2(23, 8), Vector2(36, 4 + bob * 0.5), 6.5, 4.4], [Vector2(36, 4 + bob * 0.5), Vector2(51, -1 + bob), 4.4, 3.2]], GOOSE, GOOSE[0])
+	canvas.line(Vector2(30, 8), Vector2(46, 3 + bob), GOOSE[1], true)
+	_goose_head(canvas, Vector2(56, -2 + bob), 1.0, false)
+	_goose_wing(canvas, Vector2(2, 7), beat, GOOSE, 0.0)
+
+
+## Çırpan kanat: kol, bilek, el; üst örtüler ve kanat ucunda açılan kara telekler. beat 1 yukarı, -1 aşağı.
+func _goose_wing(canvas: Canvas, shoulder: Vector2, beat: float, ramp: Array[Color], ahead: float) -> void:
+	var lift := deg_to_rad(lerpf(38.0, -62.0, beat * 0.5 + 0.5)) # Kanat arkaya ve yana açılır
+	var fold := deg_to_rad(lerpf(26.0, -14.0, beat * 0.5 + 0.5))
+	var arm := Vector2(-cos(lift) * 0.55, sin(lift)).normalized()
+	var wrist := shoulder + Vector2(ahead, 0) + arm * 20.0
+	var hand := arm.rotated(-fold)
+	var tip := wrist + hand * 22.0
+	var trail := Vector2(-1, 0.25)
+	for i in 7: # El telekleri
+		var root := wrist.lerp(tip, i / 6.0)
+		var plume := (hand * (0.35 + i * 0.13) + trail * (1.0 - i * 0.1)).normalized()
+		canvas.capsule(root, root + plume * (15.0 - absf(i - 3.0) * 0.8), 2.2, 1.1, ramp)
+		canvas.capsule(root + plume * 10.0, root + plume * (16.0 - absf(i - 3.0) * 0.8), 1.7, 0.8, GOOSE_TIP)
+	for i in 7: # Kol telekleri
+		var root := shoulder.lerp(wrist, i / 6.0)
+		canvas.capsule(root, root + trail * (17.0 - i * 0.4), 2.4, 1.4, ramp)
+	canvas.merged([[shoulder, wrist, 4.6, 3.4], [wrist, tip, 3.4, 1.6]], ramp, ramp[0])
+	for i in 6: # Örtü tüyleri
+		var at := shoulder.lerp(tip, (i + 0.6) / 6.5) + trail * 4.0
+		canvas.line(at, at + trail * 4.0, ramp[1], true)
 
 
 func _puffs(canvas: Canvas, spots: Array, ramp: Array[Color]) -> void:

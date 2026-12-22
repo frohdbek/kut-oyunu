@@ -203,10 +203,15 @@ func _effigy() -> void:
 	await _frames(140)
 	var chick: Node2D = arena.get_node("Chick1")
 	var boss: Node2D = arena.get_node("Boss")
-	Input.action_press(&"spirit")
-	await _frames(4)
-	Input.action_release(&"spirit")
-	await _frames(40)
+	# Kuşun darbesi hazırlığı kesebilir: oyuncu gibi yeniden dener
+	for attempt in 6:
+		print("      ruh denemesi %d: %s" % [attempt + 1, _player.state_machine.current.name])
+		Input.action_press(&"spirit")
+		await _frames(4)
+		Input.action_release(&"spirit")
+		await _frames(40)
+		if _player.is_spirit_out():
+			break
 	if not _player.is_spirit_out():
 		_check("ruh çıktı", false)
 		return

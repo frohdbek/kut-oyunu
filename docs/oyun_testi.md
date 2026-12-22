@@ -146,9 +146,9 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 22. BAYTEREK'İN DALLARI VE KARA KUŞ
 
-- [ ] **OT-65** Leylek şu an bir bloktan ibaret. Ya gerçekçi bir leylek yap ya da kaldır.
-- [ ] **OT-66** Kara Kuş savaşı arenaya varılmadan başlıyor. Tetikleyiciyi arenaya taşı.
-- [ ] **OT-67** Kara Kuş'a sadece bloklayıp sersemletince vurulabiliyor. Arenaya birkaç basamak ve platform ekle, oyuncu havadayken de vurabilsin.
+- [x] **OT-65** Leylek şu an bir bloktan ibaret. Ya gerçekçi bir leylek yap ya da kaldır.
+- [x] **OT-66** Kara Kuş savaşı arenaya varılmadan başlıyor. Tetikleyiciyi arenaya taşı.
+- [x] **OT-67** Kara Kuş'a sadece bloklayıp sersemletince vurulabiliyor. Arenaya birkaç basamak ve platform ekle, oyuncu havadayken de vurabilsin.
 
 ## 23. TAMU
 
@@ -246,5 +246,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-62:** Aşçıbaşı ilk kez kendi çizimini aldı: koca göbekli, ağzı dikişli, tek gözü kor, iki kazanlı dev; kazanı düştükçe çizimi de kazansız kalır. Kazancı koç kafatası maskeli, sırtında altı kızgın kazan taşıyan bir kambur; Kulaklı gözsüz, yarasa kulaklı, omurları dışarıda. Mağaradaki iki Kalkanlı Gölge koç kafatası miğferli ve kaburga kalkanlı. Hamleleri değişmedi. Dağ eteğinin kurt ve okçuları ortak düşman olduğu için aynı kaldı.
 - **OT-63:** Şiş kapılınca alp'in silahı olur: kendi çizimiyle (her zırhta) mızrak gibi dürter, savurur. Göze dürtülünce dev kör olur, şiş elde kalır; savaş bitince ya da F ile yere bırakılır. Dev görüyorken bırakılırsa ocağa döner. Yuvalara ve kayda girmez. (OT-23'teki "elde taşınır, tek tuşla saplanır" biçiminin yerine geçti.)
 - **OT-64:** Kılıç artık yere düşmez; zincirin düğümünü çözen ruh onu eline alır ve diz çökmüş devin başını o keser. Sonra **ruh kılıcı** kalıcı olur: ruh dışarıdayken K (ya da hedef yokken J) savurur, vuruş başına 6 Tin. Düşmanı yaralar, kılıcın içinden geçtiği ruhları dağıtır, kırılan duvarı ve nesneleri kırar, sallanan kütüğün ipini, sarkıtı ve dikeni keser, kolu uzaktan çeker. Tepegöz'ü eskiden yenmiş kayıtlarda da açıktır. (OT-24 ve öncesindeki "kılıcı beden alır, beden keser" biçiminin yerine geçti.)
+- **OT-65:** Leylek diye görülen yaratık Bayterek'in yaban kazıdır (gök kazı, kaz yolu inancı). Kaldırılmadı, baştan çizildi: S boyun, kat kat kanat telekleri, kara uçlar; uykuda gagasını sırtına gömer, uçarken bacaklarını geriye toplar. Sırt hizası ve yolculuk değişmedi.
+- **OT-66:** Savaş, alp yuvanın zeminine ayağını basınca başlar (`BossArena.needs_footing`); delikten tırmanırken başlamaz. Savaş sürerken delik kapalıdır (`Lid`), kimse yanlışlıkla aşağı düşmez.
+- **OT-67:** Yuvaya sekiz dal eklendi (dördü 3, dördü 6 karo yüksekte). Alp yerden 14 pikselden yüksekteyse (dalda ya da havada) vuruşunun %75'i işler; yerden uzanan vuruş eskisi gibi %15. Yavruların düğümünü çözmek yine en büyük açıklıktır. Denge için can 1900 → 2300.
 
 ## Ertelenenler

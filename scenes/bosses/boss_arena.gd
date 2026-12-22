@@ -13,6 +13,7 @@ extends Node2D
 @export var rage_music: AudioStream ## Müziğe eşlik eden katman; boss set_rage() ile açar
 @export var kindle_every := 0.18 ## Savaş başlayınca arenadaki ateşler (`arena_fires`) kapıdan öteye sırayla tutuşur, sn
 @export var camera_lift := 0.0 ## Savaşta kamera bu kadar yukarı bakar (havada dövüşen boss)
+@export var needs_footing := false ## Savaş ancak alp arenanın zeminine basınca başlar
 @export_group("Giriş")
 @export var intro_runes: Texture2D ## Boss'un adı Göktürk harfleriyle (tools/ui/build_runes.gd)
 @export var intro_epithet := "" ## Adın altındaki kısa söz
@@ -31,6 +32,8 @@ var intro: BossIntro
 @onready var door_visual: CanvasItem = $Door/Visual
 ## Varsa boss yenilene kadar kapalı durur ve sonraki bölgenin yolunu açar.
 @onready var exit_door: StaticBody2D = get_node_or_null(^"ExitDoor")
+## Varsa savaşta tabandaki boşluğu kapatır (Kara Kuş'un yuvasına çıkılan delik).
+@onready var lid_shape: CollisionShape2D = get_node_or_null(^"Lid/CollisionShape2D")
 @onready var darkness: ArenaDarkness = get_node_or_null(^"Darkness")
 
 
@@ -40,6 +43,8 @@ func _ready() -> void:
 	trigger.body_entered.connect(_on_trigger_entered)
 	door_visual.modulate.a = 0.0
 	door_shape.disabled = true
+	if lid_shape != null:
+		lid_shape.disabled = true
 	if is_defeated():
 		_open_exit()
 		boss.queue_free()
@@ -101,6 +106,13 @@ func _on_trigger_entered(body: Node2D) -> void:
 	if not body is Player or body.is_dead() or is_fighting or is_defeated():
 		return
 	if not is_instance_valid(boss):
+		return
+	# Tabanın altından tırmanan ya da havadan geçen beden savaşı başlatmaz: önce arenaya basmalı.
+	while body.global_position.y > global_position.y + 2.0 or (needs_footing and not body.is_on_floor()):
+		await get_tree().physics_frame
+		if not is_inside_tree() or not is_instance_valid(body) or not trigger.overlaps_body(body):
+			return
+	if is_fighting or body.is_dead() or is_defeated() or not is_instance_valid(boss):
 		return
 	is_fighting = true
 	_lift_camera(true)
@@ -183,6 +195,8 @@ func _open_exit() -> void:
 
 func _set_door_closed(closed: bool) -> void:
 	door_shape.set_deferred("disabled", not closed)
+	if lid_shape != null:
+		lid_shape.set_deferred("disabled", not closed)
 	create_tween().tween_property(door_visual, "modulate:a", 1.0 if closed else 0.0, door_fade_time)
 
 

@@ -33,8 +33,15 @@ func _run() -> void:
 	_check("savaştan önce yavrunun düğümü çözülmez", not chick.can_be_untied())
 	player.health.max_health = 99999.0
 	player.health.reset()
+	# Delikten tırmanan, ayağı daha yuvaya basmamış alp savaşı başlatmaz
+	player.set_physics_process(false)
+	player.global_position = arena.global_position + Vector2(768, 30)
+	await _frames(12)
+	_check("yuvaya basmadan savaş başlamıyor", not arena.is_fighting)
+	player.set_physics_process(true)
 	player.respawn(arena.global_position + Vector2(760, 0))
 	await _frames(20)
+	_check("savaşta delik kapanıyor", not arena.lid_shape.disabled)
 	_check("savaş başlıyor", arena.is_fighting)
 	await _frames(120)
 	_check("kuş havada", not bird.is_grounded() and bird.global_position.y < arena.global_position.y - 40.0)
@@ -46,6 +53,16 @@ func _run() -> void:
 	bird.hurtbox.receive(hit)
 	var air_loss: float = before - bird.health.current
 	_check("havada kılıç az işliyor (%.0f)" % air_loss, air_loss > 0.0 and air_loss <= 30.0)
+	player.respawn(arena.global_position + Vector2(224, -48))
+	await _frames(8)
+	_check("dalın üstünde duruluyor", player.is_on_floor() and player.global_position.y < arena.global_position.y - 40.0)
+	before = bird.health.current
+	hit = HitInfo.new()
+	hit.attack = load("res://data/attacks/sword_heavy.tres")
+	hit.damage = 100.0
+	hit.direction = 1
+	bird.hurtbox.receive(hit)
+	_check("daldan vurunca kılıç işliyor (%.0f)" % (before - bird.health.current), before - bird.health.current >= 70.0)
 	_check("yavrunun düğümü çözülebilir", chick.can_be_untied())
 	chick.untie()
 	await _frames(90)

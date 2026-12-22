@@ -23,8 +23,11 @@
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
+[sub_resource type="RectangleShape2D" id="lid"]
+size = Vector2(128, 16)
+
 [sub_resource type="RectangleShape2D" id="trigger"]
-size = Vector2(240, 120)
+size = Vector2(420, 120)
 
 
 [node name="KaraKusArena" type="Node2D" groups=["boss_arenas"]]
@@ -35,6 +38,7 @@ intro_runes = ExtResource("intro_runes")
 intro_epithet = "Ağacın tepesindeki göz"
 bounds = Rect2(0, -256, 1440, 256)
 camera_lift = 68.0
+needs_footing = true
 music = ExtResource("music")
 rage_music = ExtResource("rage")
 
@@ -85,6 +89,13 @@ animation = &"Idle"
 centered = false
 offset = Vector2(-16, -84)
 script = ExtResource("prop")
+
+[node name="Lid" type="StaticBody2D" parent="."]
+position = Vector2(768, 8)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lid"]
+shape = SubResource("lid")
 
 [node name="ExitDoor" type="StaticBody2D" parent="."]
 position = Vector2(1448, 0)
