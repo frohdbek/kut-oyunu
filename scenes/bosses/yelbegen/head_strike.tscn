@@ -5,6 +5,11 @@
 [ext_resource type="Resource" path="res://data/attacks/yelbegen_strike.tres" id="attack"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kesik_bas_frames.tres" id="frames"]
 
+[ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
+
+[sub_resource type="RectangleShape2D" id="neck"]
+size = Vector2(34, 52)
+
 [sub_resource type="RectangleShape2D" id="area"]
 size = Vector2(34, 60)
 
@@ -24,3 +29,13 @@ repeat_delay = 5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]
 shape = SubResource("area")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -26)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("neck")

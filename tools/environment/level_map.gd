@@ -14,6 +14,7 @@ extends SceneTree
 ##   move <ad> x y               düğümü taşır (piksel)
 ##   set <ad> özellik=değer ...  düğümün özelliğini değiştirir
 ##   remove <ad>                 düğümü siler
+##   stretch x sayı              x sütununu çoğaltır: sağındaki her şey `sayı` karo kayar
 
 const FRONT := {"#": Vector2i(0, 0), "S": Vector2i(0, 3), "=": Vector2i(0, 6)}
 const BACK := {"w": Vector2i(0, 7), "r": Vector2i(0, 8), "|": Vector2i(0, 9)}
@@ -122,6 +123,8 @@ func _apply(level: Node, text: String) -> bool:
 				node.position = Vector2(float(parts[2]), float(parts[3]))
 			"set":
 				_set_props(level, level.get_node(parts[1]), parts.slice(2))
+			"stretch":
+				_stretch(level, int(parts[1]), int(parts[2]))
 			"remove":
 				var node := level.get_node(parts[1])
 				level.remove_child(node)
@@ -130,6 +133,28 @@ func _apply(level: Node, text: String) -> bool:
 				printerr("satır %d anlaşılmadı: %s" % [line_no, line])
 				return false
 	return true
+
+
+func _stretch(level: Node, column: int, count: int) -> void:
+	for layer: TileMapLayer in level.find_children("*", "TileMapLayer", false):
+		var moved := {}
+		var copied := {}
+		for cell in layer.get_used_cells():
+			var tile := [layer.get_cell_source_id(cell), layer.get_cell_atlas_coords(cell), layer.get_cell_alternative_tile(cell)]
+			if cell.x > column:
+				moved[cell] = tile
+			elif cell.x == column:
+				copied[cell] = tile
+		for cell: Vector2i in moved:
+			layer.erase_cell(cell)
+		for cell: Vector2i in moved:
+			layer.set_cell(cell + Vector2i(count, 0), moved[cell][0], moved[cell][1], moved[cell][2])
+		for cell: Vector2i in copied:
+			for i in range(1, count + 1):
+				layer.set_cell(cell + Vector2i(i, 0), copied[cell][0], copied[cell][1], copied[cell][2])
+	for child in level.get_children():
+		if child is Node2D and not child is TileMapLayer and child.position.x >= (column + 1) * 16.0:
+			child.position.x += count * 16.0
 
 
 func _put(tiles: TileMapLayer, back: TileMapLayer, cell: Vector2i, c: String) -> void:

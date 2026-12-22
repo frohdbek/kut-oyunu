@@ -1,14 +1,17 @@
 extends YelbegenState
-## Ay soluğu: karnındaki ayı kusar. Soğuk ışık önünden duvara kadar yürür, geri döner. Bitince ay göğe kaçar.
+## Ay soluğu: karnındaki ayı kusar. Soğuk ışık önünden duvara kadar yürür, geri döner. Bitince ay göğe kaçar,
+## dev soluk soluğa kalır ve soluğu hemen yeniden koparılabilir.
 
 const RAISE := 0.95
 
 var _elapsed := 0.0
 var _fire: MoonFire
+var _rest_left := 0.0
 
 
 func enter() -> void:
 	_elapsed = 0.0
+	_rest_left = 0.0
 	boss.velocity.x = 0.0
 	AudioManager.play_at(&"yelbegen_devour", boss.global_position)
 
@@ -37,6 +40,15 @@ func physics_update(delta: float) -> void:
 		AudioManager.play_at(&"yelbegen_roar", boss.global_position)
 		GameFeel.shake(4.0)
 		return
-	if not is_instance_valid(_fire):
+	if is_instance_valid(_fire):
+		return
+	if _rest_left <= 0.0:
+		_rest_left = boss.boss_stats().moon_rest
 		boss.release_moon()
+		boss.breath.restore()
+		boss.visual.play(&"Stunned")
+		AudioManager.play_at(&"yelbegen_kneel", boss.global_position)
+		return
+	_rest_left -= delta
+	if _rest_left <= 0.0:
 		machine.transition_to(&"Chase")

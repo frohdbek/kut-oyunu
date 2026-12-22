@@ -130,13 +130,13 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 19. KURGAN YAZISI
 
-- [ ] **OT-58** Siyah Tilki düşman olmasın. Ruhu serbest bırakılması gereken bir tutsak olsun.
-- [ ] **OT-59** Kökü dikili engel (devrik kayın) Kara Orman'ın girişinden kaldırılsın, Kurgan Yazısı'nın sonuna taşınsın.
+- [x] **OT-58** Siyah Tilki düşman olmasın. Ruhu serbest bırakılması gereken bir tutsak olsun.
+- [x] **OT-59** Kökü dikili engel (devrik kayın) Kara Orman'ın girişinden kaldırılsın, Kurgan Yazısı'nın sonuna taşınsın.
 
 ## 20. KARA ORMAN VE YELBEGEN
 
-- [ ] **OT-60** Yelbegen'in önündeki mini boss için daha fazla alan aç.
-- [ ] **OT-61** Yelbegen: İlk formu çok basit, ikinci formu çok zor. İlk formda can daha yavaş, ikincide biraz daha hızlı azalsın. İkinci formun yeteneklerini yeniden tasarla. (OT-20 ve OT-21 geçerli, geri alma.)
+- [x] **OT-60** Yelbegen'in önündeki mini boss için daha fazla alan aç.
+- [x] **OT-61** Yelbegen: İlk formu çok basit, ikinci formu çok zor. İlk formda can daha yavaş, ikincide biraz daha hızlı azalsın. İkinci formun yeteneklerini yeniden tasarla. (OT-20 ve OT-21 geçerli, geri alma.)
 
 ## 21. TEPEGÖZ'ÜN MAĞARASI
 
@@ -239,5 +239,9 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-56:** Dokuz yeni kırılabilir nesne: Oba'nın yüzeyinde yayık, araba tekerleği, beşik ve sandık; yeraltında çömlek, ölü aşı kabı ve kemik; Kara Orman'da kovan kütüğü; mağarada kazığa geçirilmiş koyun kafası; Bayterek'te kayın kabuğu kova; Tamu'da curuf; bozkırlarda tekerlek, yel çalısı ve aş kabı. Ak Yazı ve Yer Ucu'nda ilk kez kırılabilir nesne var.
 - **OT-57:** Bezirganın parası artık **tamgalı yarmak**: boyun tamgası basılı bakır para. Neden: hanın suçundan kaçan boy parasını çömleğe, beşiğe, mezara gömdü; kırılan eşyadan çıkması hikâyeye oturuyor. Bezirgan "Kut satılmaz, hanın sattı" diyor, böylece Kut yalnızca güçlenmeye kalıyor. Kırılan nesnelerin yarıya yakınından 1-3 yarmak çıkar, Kut çıkmaz (OD2-16'daki "az miktarda Kut" kararının yerine geçti). Yarmak ölünce düşmez, sayısı HUD'da Kut'un altında. Demirci yine Kut ve kara polad ister.
 - **OT-57 (yan düzeltme):** Alışveriş menüsü ekrana sığmıyordu, açıklama ve Ayrıl düğmesi altta kalıyordu; mallar iki sütun oldu.
+- **OT-58:** Siyah Tilki artık düşman değil: yeraltı hanının kızı, kara kürke dikilmiş tutsak. Bağı toprağa kazıklı; ruh çözünce doğuya koşup yol gösterir, iki kazıkta daha bağlanır. Üçüncü bağ çözülünce kürk düşer, Kut ve inin ağzı açılır. Kılıç ve atlı vuruş işlemez, kovalamaca kalktı. Eski kayıtta yakalanmışsa özgür sayılır. (DT-19'daki kovalamacanın ve OT-10'daki "tilki olduğu gibi kalır" kararının yerine geçti.)
+- **OT-59:** Devrik kayın Kara Orman'dan kalktı; Kurgan Yazısı'nın doğu ucuna kayadan bir geçit yapıldı, ağzını o tıkıyor. Yine yalnızca orman yanından itilir. Eski kayıtta açılmışsa açık kalır. (OD-21'deki yerin yerine geçti.)
+- **OT-60:** Kara Orman 24 karo uzadı: Ulu Arçura'nın açıklığı 17 karodan 41 karoya çıktı, toprak altından çıkışı da geniş alana yayıldı.
+- **OT-61:** 1. form: can 780'den 1100'e çıktı, deri daha az geçiriyor (yaklaşık 1,6 kat uzun); ısırık dizileri topuz savurmasıyla karışıyor, canı azalınca topuz iki kez iniyor, bekleme kısaldı. 2. form: can artışı 2 kattan 1,5 kata indi, yaralı deri vuruşun yarısını geçiriyor (yaklaşık dörtte bir daha hızlı), hız ve hasar çarpanı düştü. Yetenekler "her hamlenin bir karşılığı var" düşüncesiyle yeniden kuruldu: boyun yağmuru dört işareti birden gösterir ve son baş yere saplı kalır (oradan tam yaralanır); yeni **baş savurma**: kopan başını kapıp atar, kılıçla geri vurulursa dev diz çöker; yer yaran topuzu saplar, o sırada deri açılır; ay soluğundan sonra soluğu hemen yeniden koparılabilir. OT-21'in kuralı (kalkan tutmaz, yalnızca tam zamanında takla) aynen duruyor. (OD-14'teki "can iki katına" sayısı değişti.)
 
 ## Ertelenenler

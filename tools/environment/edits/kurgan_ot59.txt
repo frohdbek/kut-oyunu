@@ -1,0 +1,5 @@
+# OT-59: Kurgan Yazısı'nın doğu ucunda kaya geçit; ağzını kökü dikili devrik kayın tıkar, yalnızca orman yanından itilir.
+fill 362 9 369 14 #
+fill 363 8 368 8 #
+fill 362 15 369 19 w
+add YaziGate res://scenes/objects/devrik_kayin_gate.tscn 5848 320 gate_id="yazi_kapisi" open_height=10.0 old_flag="res://scenes/levels/orman/kara_orman.tscn:yazi_kapisi"

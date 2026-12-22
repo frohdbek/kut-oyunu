@@ -8,12 +8,19 @@ extends Node2D
 @export var stay_time := 0.34
 @export var skin: Array[Color] = [Color("1f0a0e"), Color("5e1b22"), Color("9a3428"), Color("d0613a")]
 
+var boss: Boss ## Verilirse baş yere saplı kalır ve vuruşu deve geçirir
 var root := Vector2.ZERO ## Boynun devdeki kökü, dünya koordinatı
 
 var _age := 0.0
 var _has_landed := false
 
 @onready var hazard: Hazard = $Hazard
+@onready var hurtbox: Hurtbox = $Hurtbox
+
+
+func _ready() -> void:
+	hurtbox.handler = _receive_hit
+	hurtbox.monitorable = false
 
 
 func _physics_process(delta: float) -> void:
@@ -25,6 +32,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _has_landed:
 		_has_landed = true
+		hurtbox.monitorable = boss != null
+		if boss != null: # Dev yorulup eğilir, boynu da onunla iner
+			root = boss.global_position + Vector2(boss.facing * 34.0, -78.0 * boss.visual.size_scale)
 		GameFeel.spawn_dust(get_parent(), global_position, 1.1)
 		GameFeel.shake(3.0)
 		AudioManager.play_at(&"yelbegen_bite", global_position)
@@ -32,6 +42,12 @@ func _physics_process(delta: float) -> void:
 		hazard.strike()
 	if _age >= warn_time + stay_time:
 		queue_free()
+
+
+func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
+	if not is_instance_valid(boss) or boss.is_dead():
+		return Hurtbox.Result.IGNORED
+	return boss.call(&"hit_neck", hit)
 
 
 func _draw() -> void:
@@ -46,8 +62,10 @@ func _draw() -> void:
 		var lift := ease(ready, 0.4)
 		_neck(from, from.lerp(Vector2(0, -230), lift), lift)
 		return
-	var back := clampf((_age - warn_time - stay_time * 0.5) / (stay_time * 0.5), 0.0, 1.0)
-	_neck(from, Vector2(0, -12).lerp(from * 0.6 + Vector2(0, -120), back), 1.0)
+	var pull := minf(stay_time * 0.5, 0.3)
+	var back := clampf((_age - warn_time - stay_time + pull) / pull, 0.0, 1.0)
+	var struggle := sin(_age * 26.0) * 2.0 if boss != null and back <= 0.0 else 0.0
+	_neck(from, Vector2(struggle, -12).lerp(from * 0.6 + Vector2(0, -120), back), 1.0)
 
 
 func _neck(from: Vector2, to: Vector2, bow: float) -> void:

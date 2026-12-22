@@ -19,7 +19,8 @@
 [resource]
 script = ExtResource("1")
 display_name = "Yelbegen"
-max_health = 780.0
+max_health = 1100.0
+hide_ratio = 0.3
 kut_reward = 900
 poise = 260.0
 poise_reset_time = 4.0
@@ -44,4 +45,5 @@ wounded_frames = ExtResource("wounded")
 alert_sound = &"yelbegen_roar"
 death_sound = &"yelbegen_death"
 blood_color = Color(0.66, 0.08, 0.07, 1)
+phase_one_combos = [[ExtResource("b1"), ExtResource("b2")], [ExtResource("b1"), ExtResource("b2"), ExtResource("sweep")], [ExtResource("sweep"), ExtResource("b1")]]
 phase_two_combos = [[ExtResource("b1"), ExtResource("b2"), ExtResource("sweep")], [ExtResource("sweep"), ExtResource("b1")], [ExtResource("b1"), ExtResource("sweep"), ExtResource("b2")]]

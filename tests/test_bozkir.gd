@@ -77,30 +77,39 @@ func _test_exits() -> void:
 			there.free()
 
 
-## Kurgan Yazısı'ndan gelen, Kara Orman'ın kapısını açamaz; ormandan açılınca kayıtta açık kalır.
+## Devrik kayın Kurgan Yazısı'nın doğu ucunda (OT-59): bozkırdan açılmaz, ormandan gelen iter, kayıtta açık kalır.
 func _test_orman_gate() -> void:
 	await _open(ORMAN)
+	_check("Kara Orman'ın girişinde engel yok (OT-59)", not _level.has_node("YaziGate"))
+	await _close()
+	await _open(KURGAN)
 	var gate: Node2D = _level.get_node("YaziGate")
-	var exit: Node2D = _level.get_node("ExitToYazi")
-	_player.respawn(exit.position + exit.arrival_offset)
-	_check("geçitten gelen kapının dışında kalıyor", _player.global_position.x < gate.global_position.x)
+	var exit: Node2D = _level.get_node("ExitToForest")
+	_check("ormandan gelen, engelin doğusunda kalıyor", exit.position.x + exit.arrival_offset.x > gate.position.x + 20.0)
 	_player.respawn(gate.position + Vector2(-26, 0))
 	await _frames(10)
-	_check("kapı geçit tarafından açılmıyor", not gate._is_on_opening_side())
+	_check("bozkır yanından açılmıyor", not gate._is_on_opening_side())
 	gate._on_interacted()
 	await _frames(5)
-	_check("geçit tarafında kapı kapalı kalıyor", not _game.has_flag(gate._flag()))
+	_check("bozkır yanında kapalı kalıyor", not _game.has_flag(gate._flag()))
+	_check("engel geçidi boydan boya kapatıyor", _level.tiles.get_cell_source_id(_level.tiles.local_to_map(gate.position + Vector2(0, -88))) != -1)
 	_player.respawn(gate.position + Vector2(30, 0))
 	await _frames(10)
-	_check("ormandan açılıyor", gate._is_on_opening_side())
-	_check("Yazı yanında kapı yerine devrik kayın (OD-21)", gate.scene_file_path.ends_with("devrik_kayin_gate.tscn") and gate.topple != 0.0)
+	_check("orman yanından açılıyor", gate._is_on_opening_side())
 	gate._on_interacted()
 	await _frames(120)
-	_check("açılan kapı kayda geçiyor", _game.has_flag(gate._flag()))
-	_check("ormandan itilen kayın devrilip yolu açıyor", gate.is_open and gate.visual.modulate.a < 0.05)
-	var steps: Array = [_level.tiles.local_to_map(Vector2(240, 336)), _level.tiles.local_to_map(Vector2(224, 288))]
-	_check("kayanın üstüne tahta basamaklarla çıkılıyor", steps.all(func(c: Vector2i) -> bool: return _level.tiles.get_cell_source_id(c) != -1))
+	_check("açılan yol kayda geçiyor", _game.has_flag(gate._flag()))
+	_check("itilen kayın devrilip yolu açıyor", gate.is_open and gate.visual.modulate.a < 0.05)
 	await _close()
+	_game.flags.erase(gate_flag())
+	_game.set_flag(ORMAN + ":yazi_kapisi")
+	await _open(KURGAN)
+	_check("eski kayıtta ormanda açılmışsa burada da açık", _level.get_node("YaziGate").is_open)
+	await _close()
+
+
+func gate_flag() -> String:
+	return KURGAN + ":yazi_kapisi"
 
 
 ## Atlı giren alp öbür bölgede atlı başlar; at yoksa yaya.
@@ -316,7 +325,7 @@ func _hit() -> void:
 func _test_story() -> void:
 	await _open(KURGAN)
 	_check("Kurgan Yazısı inişli çıkışlı (düz y 20 payı %75'in altında)", _flat_share(_level.tiles, 20) < 0.75)
-	_check("Kurgan Yazısı'nda yaya her yükseltiyi aşıyor", _max_rise(_level.tiles, 6, 185) <= 3 and [[192, 276], [281, 347], [351, 375]].all(func(part: Array) -> bool: return _max_rise(_level.tiles, part[0], part[1]) <= 3)) # Aralar çöken zemin: test_kurgan_zinciri
+	_check("Kurgan Yazısı'nda yaya her yükseltiyi aşıyor", _max_rise(_level.tiles, 6, 185) <= 3 and [[192, 276], [281, 347], [351, 361], [370, 375]].all(func(part: Array) -> bool: return _max_rise(_level.tiles, part[0], part[1]) <= 3)) # Aralar çöken zemin: test_kurgan_zinciri
 	var offerings := _level.get_children().filter(func(n: Node) -> bool: return n.scene_file_path.ends_with("offering.tscn"))
 	_check("Kurgan Yazısı'nda adaklar var (taş, ok, saçı)", offerings.size() >= 3)
 	var stele: Node = _level.get_node("Inscription")

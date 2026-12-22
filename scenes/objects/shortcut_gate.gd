@@ -13,6 +13,8 @@ extends StaticBody2D
 @export var open_sound := &"gate"
 @export_multiline var locked_lines: PackedStringArray ## Kapalı yandan E ile bakınca sırayla altyazıda beliren sözler
 
+@export var old_flag := "" ## Engel başka bölümden taşındıysa oradaki kayıt adı: eski kayıtta açılmışsa açık kalır
+
 var _next_line := 0
 
 var is_open := false
@@ -24,7 +26,7 @@ var is_open := false
 
 func _ready() -> void:
 	interactable.interacted.connect(_on_interacted)
-	if GameManager.has_flag(_flag()):
+	if GameManager.has_flag(_flag()) or (not old_flag.is_empty() and GameManager.has_flag(old_flag)):
 		_show_open()
 		_set_open()
 

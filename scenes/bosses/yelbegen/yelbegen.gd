@@ -2,14 +2,16 @@ class_name Yelbegen
 extends Boss
 ## Derisi kılıcı zor geçirir. Soluğu (YelbegenBreath) başlar arasında gezer; ruh onu koparınca diz çöker.
 ## Faz 2: üç başı düşer, canı tam dolar ve iki katına çıkar; büyür, derisi kızıla döner, yaralar açılır.
-## Kopan üç baş arenada diri kalır (SeveredHead). Topuz ve koşu yerine yeni hamleler: boyun yağmuru (Strike), yer yaran
-## (Crush) ve ayı yutunca ay soluğu (MoonBreath). Yutarken soluğu koparılırsa ay kurtulur.
+## Kopan üç baş arenada diri kalır (SeveredHead). Topuz ve koşu yerine yeni hamleler; her birinin bir karşılığı vardır (OT-61):
+## boyun yağmuru (Strike) son başı yere saplı bırakır, baş savurma (HeadThrow) geri vurulur, yer yaran (Crush) topuzu
+## saplar ve deriyi açar, ay soluğunun (MoonBreath) ardından soluğu yeniden koparılabilir.
 
 var phase := 1
 var is_dark := false
 
 var _combo := 0
 var _bleed_left := 0.0
+var _is_neck_hit := false
 var _devour_cooldown_left := 0.0
 var _dark_left := 0.0
 var _whole_frames: SpriteFrames
@@ -63,7 +65,10 @@ func can_spew() -> bool:
 func moves(is_close: bool) -> Dictionary[StringName, float]:
 	var data := boss_stats()
 	if phase == 2:
-		return data.phase_two_close if is_close else data.phase_two_far
+		var options: Dictionary[StringName, float] = (data.phase_two_close if is_close else data.phase_two_far).duplicate()
+		if nearest_head() == null:
+			options.erase(&"HeadThrow")
+		return options
 	return data.close_moves if is_close else data.far_moves
 
 
@@ -102,10 +107,10 @@ func lose_breath() -> void:
 	visual.flash()
 
 
-## Faz 2'de ısırık hep aynı bitmez: birleşik vuruşlar sırayla değişir.
+## Isırık hep aynı bitmez: birleşik vuruşlar sırayla değişir.
 func current_combo() -> Array[AttackData]:
-	var combos := boss_stats().phase_two_combos
-	if phase == 1 or combos.is_empty():
+	var combos := boss_stats().phase_one_combos if phase == 1 else boss_stats().phase_two_combos
+	if combos.is_empty():
 		return super()
 	var picked: Array[AttackData] = []
 	picked.assign(combos[_combo % combos.size()])
@@ -156,6 +161,42 @@ func _clear_heads() -> void:
 		head.queue_free()
 
 
+## Savrulabilecek en yakın baş: yerde ve susturulmamış.
+func nearest_head() -> SeveredHead:
+	var best: SeveredHead = null
+	for head: SeveredHead in get_tree().get_nodes_in_group(&"severed_heads"):
+		if head.can_be_lifted() and (best == null
+				or absf(head.global_position.x - global_position.x) < absf(best.global_position.x - global_position.x)):
+			best = head
+	return best
+
+
+## Geri vurulan kendi başı çarptı: diz çöker, sıradaki vuruş kritiktir.
+func struck_by_head() -> void:
+	if is_dead() or is_intangible or state() == &"Breathless":
+		return
+	stun_time = boss_stats().head_stun
+	release_moon()
+	state_machine.transition_to(&"Breathless")
+	is_ripped = true
+	visual.flash()
+	GameFeel.shake(6.0)
+	AudioManager.play_at(&"guard_break", global_position)
+
+
+## Yere saplı boyna inen vuruş: orada deri incedir.
+func hit_neck(hit: HitInfo) -> Hurtbox.Result:
+	_is_neck_hit = true
+	var result := _receive_hit(hit)
+	_is_neck_hit = false
+	return result
+
+
+## Topuzu yere saplıyken derisi gerilir, kılıcı tutmaz.
+func is_club_stuck() -> bool:
+	return state() == &"Crush" and hitbox.phase == Hitbox.Phase.RECOVERY
+
+
 ## Faz 2: dev büyür.
 func swell() -> void:
 	var tween := create_tween()
@@ -198,8 +239,8 @@ func die() -> void:
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	var is_open := state() in [&"Breathless", &"Stunned"]
-	if not is_open:
-		hit.damage *= boss_stats().hide_ratio
+	if not is_open and not _is_neck_hit and not is_club_stuck():
+		hit.damage *= boss_stats().hide_ratio if phase == 1 else boss_stats().phase_two_hide_ratio
 		hit.is_glancing = true
 	elif is_ripped:
 		# Diz çöktükten sonraki ilk vuruş kritiktir; bitirici vuruş da buna girer.

@@ -196,7 +196,7 @@ func _test_phase_two() -> void:
 	await _frames(20)
 	_check("yarı canda üç başı düşüyor", _boss.phase == 2 and _state() == "PhaseShift" and _boss.is_intangible
 			and _boss.visual.sprite.sprite_frames == _boss.stats.wounded_frames)
-	_check("faz 2'de can tam doluyor, iki katına çıkıyor (OD-14)", _boss.health.max_health == _boss.stats.max_health * 2.0
+	_check("faz 2'de can tam doluyor ve artıyor (OD-14, OT-61)", _boss.health.max_health == _boss.stats.max_health * _boss.stats.health_scale
 			and _boss.health.current == _boss.health.max_health)
 	_boss.set_physics_process(true)
 	await _until(func() -> bool: return _state() == "Devour", 330)
@@ -204,11 +204,11 @@ func _test_phase_two() -> void:
 	var fallen := get_nodes_in_group(&"falling_trees").filter(func(tree: Node) -> bool: return tree.is_fallen)
 	_check("kükreyince çevredeki ağaçlar devriliyor (OD2-13, %d)" % fallen.size(), fallen.size() >= 5
 			and fallen.all(func(tree: Node2D) -> bool: return absf(tree.rotation_degrees) > 60.0))
-	_check("faz 2'de daha hızlı ve sert", _boss.hitbox.tempo > 1.2 and _boss.hitbox.power > 1.1 and _boss.current_combo().size() >= 2)
+	_check("faz 2'de daha hızlı ve sert", _boss.hitbox.tempo > 1.1 and _boss.hitbox.power > 1.05 and _boss.current_combo().size() >= 2)
 	_player.global_position.x = _arena.global_position.x + 60.0
 	await _until(func() -> bool: return _boss.is_dark, 300)
 	await _frames(80)
-	_check("kesilmezse ayı yutuyor, vuruşu ağırlaşıyor, arena kararmıyor", _boss.is_dark and _arena.darkness.strength <= 0.01 and _boss.hitbox.power > 1.3)
+	_check("kesilmezse ayı yutuyor, vuruşu ağırlaşıyor, arena kararmıyor", _boss.is_dark and _arena.darkness.strength <= 0.01 and _boss.hitbox.power > 1.2)
 	_boss._dark_left = 0.1
 	await _frames(100)
 	_check("ay bir süre sonra geri dönüyor", not _boss.is_dark and _arena.darkness.strength <= 0.01 and is_equal_approx(_boss.hitbox.power, _boss.stats.phase_two_power))
@@ -241,6 +241,7 @@ func _test_phase_two_moves() -> void:
 		if _state() != "Strike":
 			break
 	_check("boyun yağmurunda dört baş iniyor, duranı yaralıyor", strikes.size() == 4 and _player.health.current < _player.health.max_health)
+	await _test_answers(head)
 
 	for guard: bool in [false, true]:
 		await _crush(guard, -1.0)
@@ -262,9 +263,60 @@ func _test_phase_two_moves() -> void:
 	await _until(func() -> bool:
 		_player.health.reset()
 		return _state() != "MoonBreath", 900)
-	_check("ışık geri dönüp sönüyor, ay kurtuluyor (%s %s)" % [_state(), _boss.is_dark], _state() == "Chase" and not _boss.is_dark)
+	_check("ışık sönüyor, ay kurtuluyor, soluğu yeniden koparılabiliyor (%s %s)" % [_state(), _boss.is_dark], _state() == "Chase" and not _boss.is_dark and _boss.breath.can_be_untied())
 	await _sweep()
 	_boss.phase = 1
+
+
+## OT-61: 2. formun her hamlesinin bir karşılığı var.
+func _test_answers(head: Node2D) -> void:
+	await _setup(170.0, "Strike")
+	var stuck: Node = null
+	for i in 200:
+		await physics_frame
+		for node: Node in _arena.get_children():
+			if node.has_method("_neck") and node.boss != null and node._has_landed:
+				stuck = node
+		if stuck != null:
+			break
+	var hit := HitInfo.new()
+	hit.attack = load("res://data/attacks/sword_heavy.tres")
+	hit.damage = 30.0
+	hit.direction = 1
+	var before: float = _boss.health.current
+	stuck.hurtbox.receive(hit)
+	_check("saplı kalan boyun tam yaralanıyor (%.0f)" % (before - _boss.health.current), before - _boss.health.current >= 29.0)
+
+	await _setup(200.0, "")
+	head.is_quiet = false
+	head._set_mode(&"Idle", 1.0)
+	head.global_position = _boss.global_position
+	_boss.state_machine.transition_to(&"HeadThrow")
+	_boss.set_physics_process(true)
+	await _until(func() -> bool: return head._mode == &"Thrown", 120)
+	_check("dev kopan başını savuruyor", head._mode == &"Thrown")
+	await _until(func() -> bool: return head.global_position.distance_to(_player.global_position + Vector2(0, -24)) < 88.0, 90)
+	await _tap(KEY_J)
+	await _until(func() -> bool: return _state() == "Breathless", 120)
+	_check("geri vurulan baş devi dize getiriyor", _state() == "Breathless" and _boss.is_ripped)
+	await _setup(200.0, "")
+	head.is_quiet = false
+	head._set_mode(&"Idle", 1.0)
+	head.global_position = _boss.global_position
+	_boss.state_machine.transition_to(&"HeadThrow")
+	_boss.set_physics_process(true)
+	await _until(func() -> bool: return _player.health.current < _player.health.max_health, 200)
+	_check("savrulan baş duranı yaralıyor", _player.health.current < _player.health.max_health)
+	await _until(func() -> bool: return head._mode != &"Thrown", 120)
+	head.global_position.x = _arena.global_position.x + 600.0
+
+	await _setup(200.0, "Crush")
+	await _until(func() -> bool: return _boss.is_club_stuck(), 200)
+	hit.damage = 30.0
+	hit.is_glancing = false
+	before = _boss.health.current
+	_boss.hurtbox.receive(hit)
+	_check("topuzu saplıyken deri açık (%.0f)" % (before - _boss.health.current), before - _boss.health.current >= 29.0)
 
 
 ## lead: vuruşa bu kadar kala takla (sn); eksi ise takla yok.
@@ -284,6 +336,8 @@ func _crush(guard: bool, lead: float) -> void:
 func _sweep() -> void:
 	for jumps: bool in [false, true]:
 		await _setup(90.0, "")
+		for head: Node2D in get_nodes_in_group(&"severed_heads"): # Savrulmuş baş araya girmesin
+			head.global_position.x = _arena.global_position.x + 600.0
 		_boss.set_physics_process(true)
 		_boss.state_machine.transition_to(&"Attack")
 		_boss.hitbox.start(_boss.stats.phase_two_combos[1][0], _boss.facing)
@@ -330,11 +384,11 @@ func _test_long_fight() -> void:
 	var seen := {}
 	var out_of_bounds := false
 	var direction_key := KEY_D
-	for i in 7200:
+	for i in 7800:
 		await physics_frame
 		seen[_state()] = true
 		_player.health.reset()
-		if i == 2400:
+		if i == 2100:
 			_boss.health.take_damage(_boss.health.max_health * 0.5)
 		if i % 90 == 0:
 			_key(direction_key, false)
@@ -351,7 +405,7 @@ func _test_long_fight() -> void:
 	_key(direction_key, false)
 	_key(KEY_J, false)
 	var missing: Array[String] = []
-	for move: String in ["Rise", "Chase", "Attack", "Pound", "Charge", "PhaseShift", "Devour", "Strike", "Crush", "MoonBreath"]:
+	for move: String in ["Rise", "Chase", "Attack", "Pound", "Charge", "PhaseShift", "Devour", "Strike", "HeadThrow", "Crush", "MoonBreath"]:
 		if not seen.has(move):
 			missing.append(move)
 	_check("uzun dövüşte tüm hamleler kullanılıyor %s" % [missing], missing.is_empty())

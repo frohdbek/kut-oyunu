@@ -120,7 +120,7 @@ func _den() -> void:
 	_check("in ağzı yakalanıştan önce yayayı da taşıyor", not den.is_open and _player.is_on_floor() and _player.global_position.y < 19 * 16 + 4)
 	_check("börk yakalanıştan önce görünmüyor", not _level.get_node("TilkiBorku").visible)
 	for i in 3:
-		fox.catch()
+		fox.untie()
 	await _frames(90)
 	_check("üçüncü yakalanışta in ağzı açılıyor", den.is_open and _game.has_flag("tilki:kurgan"))
 	await _until_low(27 * 16)

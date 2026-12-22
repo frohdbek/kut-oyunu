@@ -1,6 +1,5 @@
 extends SceneTree
-## Siyah Tilki testi: Kurgan Yazısı'nda bekler, yaklaşanı görünce sıradaki durağa kaçar; yaya vuruş işlemez,
-## atlı vuruş yakalar ve tilki ileride belirir; üç yakalanışta Kut verir, kayda geçer ve bir daha görünmez.
+## Siyah Tilki testi (OT-58): düşman değil tutsak; ruh üç kazıktaki bağını çözünce özgür kalır, kayda geçer.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_tilki.gd
 
 const KURGAN := "res://scenes/levels/yazi/kurgan_yazisi.tscn"
@@ -25,43 +24,70 @@ func _run() -> void:
 	await _open()
 	var tilki: Node = _level.get_node("SiyahTilki")
 	await _frames(30)
-	_check("tilki ilk durakta, yerde bekliyor", tilki.is_on_floor() and not tilki.is_fleeing and absf(tilki.global_position.x - tilki.stops[0]) < 2.0)
-	_player.respawn(tilki.global_position + Vector2(-150, -4))
-	await _frames(20)
-	_check("yaklaşanı görünce kaçıyor", tilki.is_fleeing and tilki.velocity.x > 100.0)
-	var hit := HitInfo.new()
-	hit.attack = load("res://data/attacks/sword_heavy.tres")
-	hit.damage = 30.0
-	hit.direction = 1
-	_check("yaya vuruş işlemiyor", tilki.hurtbox.receive(hit) == 0 and tilki.catches == 0)
-	await _frames(240)
-	_check("kovalayan geride kalınca bekliyor", tilki.is_fleeing and is_zero_approx(tilki.velocity.x))
-	for i in 30:
-		if not tilki.is_fleeing:
-			break
-		_player.respawn(Vector2(tilki.global_position.x - 300.0, _player.global_position.y))
-		await _frames(10)
-	_check("sıradaki durağa varıp duruyor (%.0f)" % tilki.global_position.x, not tilki.is_fleeing and absf(tilki.global_position.x - tilki.stops[1]) < 8.0)
-	var horse: Node = load("res://scenes/objects/horse/horse.tscn").instantiate()
-	_player.horse = horse # yalnızca atlı sayılması için
-	_check("atlı vuruş yakalıyor", tilki.hurtbox.receive(hit) == 1 and tilki.catches == 1)
-	var before: float = tilki.global_position.x
-	await _frames(90)
-	_check("yakalanan tilki ileride beliriyor", tilki.visible and tilki.global_position.x > before + 300.0)
+	_check("tilki ilk kazıkta, yerde, bağlı", tilki.is_on_floor() and tilki.is_bound and absf(tilki.global_position.x - tilki.stops[0]) < 2.0)
+	_check("düşman değil, vurulacak yeri yok (OT-58)", not tilki.is_in_group(&"enemies") and not tilki.has_node("Hurtbox"))
+	_player.respawn(tilki.global_position + Vector2(-60, -4))
+	await _frames(40)
+	_check("yaklaşınca kaçmıyor, sesleniyor", tilki.is_bound and is_zero_approx(tilki.velocity.x) and _level.hud.subtitle_label.text.contains("kılıcını indir"))
+	await _tap(KEY_Q)
+	await _until(func() -> bool: return _player.spirit.target == tilki.bond, 60)
+	_key(KEY_D, true)
+	await _until(func() -> bool: return _player.spirit.target == tilki.bond, 60)
+	_key(KEY_D, false)
+	await _tap(KEY_J)
+	await _frames(5)
+	_check("ruh bağı çözüyor", tilki.knots == 1 and not tilki.is_bound)
+	await _tap(KEY_Q)
+	await _frames(300)
+	_check("yol gösterirken geride kalanı bekliyor", not tilki.is_bound and is_zero_approx(tilki.velocity.x) and tilki.global_position.x > tilki.stops[0] + 200.0)
+	await _lead(tilki)
+	_check("ikinci kazıkta yeniden bağlanıyor (%.0f)" % tilki.global_position.x, tilki.is_bound and absf(tilki.global_position.x - tilki.stops[3]) < 10.0)
+	tilki.untie()
+	await _lead(tilki)
+	_check("üçüncü kazık son durakta", tilki.is_bound and absf(tilki.global_position.x - tilki.stops[6]) < 10.0)
 	var kut: int = _game.kut
-	tilki.catch()
-	tilki.catch()
-	_check("üçüncü yakalanışta Kut veriyor", _game.kut == kut + tilki.reward_kut and _game.has_flag("tilki:kurgan"))
-	_player.horse = null
-	horse.free()
+	tilki.untie()
+	_check("son bağ çözülünce özgür: Kut veriyor, in açılıyor", _game.kut == kut + tilki.reward_kut and _game.has_flag("tilki:kurgan") and tilki.is_free)
+	await _frames(130)
+	_check("ruhu göğe çıkıyor", not is_instance_valid(tilki))
 	_level.queue_free()
 	await _frames(2)
 	await _open()
-	_check("yakalanan tilki bir daha görünmüyor", not _level.has_node("SiyahTilki"))
+	_check("özgür kalan tilki bir daha görünmüyor", not _level.has_node("SiyahTilki"))
 	_level.queue_free()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## Tilkinin ardından gider: yeniden bağlanana kadar.
+func _lead(tilki: Node2D) -> void:
+	for i in 400:
+		if tilki.is_bound:
+			return
+		_player.respawn(Vector2(tilki.global_position.x - 120.0, 260.0))
+		await _frames(8)
+
+
+func _until(condition: Callable, limit: int) -> void:
+	for i in limit:
+		if condition.call():
+			return
+		await physics_frame
+
+
+func _key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _tap(code: Key) -> void:
+	_key(code, true)
+	await _frames(3)
+	_key(code, false)
 
 
 func _open() -> void:
