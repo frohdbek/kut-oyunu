@@ -37,6 +37,8 @@ func _run() -> void:
 			exit.monitoring = false
 		_player = _level.player
 		_horse = _level.get_node("BozAt")
+		if _level.has_node("YaziGate"): # Devrik kayın ormandan devrilmiş sayılır; kapalıyken atı da durdurur
+			_level.get_node("YaziGate").open(true)
 		var place := path.get_file().get_basename()
 		await _test_ride(place, STEPPES[path])
 		await _test_calls(place)
@@ -78,6 +80,8 @@ func _test_calls(place: String) -> void:
 	var last := int((zone.global_position.x + zone.size.x * 0.5) / 16.0) - 4
 	while x < last:
 		var y := int((zone.global_position.y - zone.size.y * 0.5) / 16.0) + 1
+		while tiles.get_cell_source_id(Vector2i(x, y)) != -1: # Geçidin üstündeki kaya
+			y += 1
 		while tiles.get_cell_source_id(Vector2i(x, y)) == -1:
 			y += 1
 		_player.respawn(Vector2(x * 16 + 8, y * 16))

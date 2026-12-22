@@ -8,6 +8,7 @@ const KNOWN := {
 	"res://scenes/levels/oba/mezar_yolu.tscn": [95, 96, 97, 50, 53, 78, 87], # Kök yarığı, çöken taban, kök köprünün boşluğu: en çok 14 karo, yaralamaz
 	"res://scenes/levels/magara/tepegoz_magarasi.tscn": [98, 101],
 	"res://scenes/levels/tamu/tamu.tscn": [64, 65, 66, 100, 117, 130, 147, 190], ## Kuyular ve kopan köprülerin altı: 12-13 karo, yaralamaz
+	"res://scenes/levels/yazi/kurgan_yazisi.tscn": [187, 188, 189], # Kapak taşının kuyusu: 13 karo, yaralamaz
 }
 
 var _failures := 0
