@@ -577,3 +577,9 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Yayık, tekerlek, beşik, kovan, kayın kabuğu kova, koyun kafalı kazık, curuf, yel çalısı:** Gündelik eşya ve doğa; hikâyedeki yerleri [UYDURMA].
 - **Mağaranın aşçıları ve bekçileri (OT-62):** Kazancı'nın koç kafatası maskesi, Aşçıbaşı'nın iki kazanı ve satır ağızlı kepçesi, Kulaklı'nın gözsüz yüzü ve yarasa kulağı, kemik kalkanlı gölge [UYDURMA]; dayandıkları varlıklar kendi maddelerinde.
 - **Kızgın şişin silah olması (OT-63):** Basat şişi ocakta kızdırıp gözüne basar (DK, s. 108); savaş boyunca silah gibi taşınması [YORUM].
+
+### Tamu ve Erlik (OT-68 – OT-77)
+- **Adakların odası (OT-69):** Hanın Erlik'e adadıklarının bekletildiği yer. Balbal ve kurban inançları yukarıda; odanın kendisi [YORUM].
+- **Kara suyun geri püskürtmesi (OT-68):** [UYDURMA].
+- **Erlik'in yeni görünüşü (OT-72, OT-75):** Kılıç, kamçı, sakal ve boynuz yukarıdaki kaynaktan (İnan, s. 40). Kurukafa omuzluk, pullu zırh, göğsündeki ocak ve yırtılan giysi [UYDURMA].
+- **Hanın zincirli kutu ve kut çekme çarkı (OT-73, OT-76):** Kutun bedenden sökülmesi yukarıda; zincir, çark ve üstündeki işaretler [UYDURMA], işaretler yazı değildir.

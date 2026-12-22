@@ -64,13 +64,14 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Platformdan inme:** Aşağı + zıpla (`Player.try_drop`); ayağın altı bütünüyle tek yönlü platformsa içinden iner, sağlam zeminde olağan zıplamadır
 - **Düşmanın bedeni yol keser** (`Player._stop_at_enemies`, `Enemy.blocks_body`): yürüyerek, koşarak ya da saldırarak içinden geçilmez, üstünden zıplanır, takla geçer. Ruhani ve uçan yaratıklarda `EnemyStats.blocks_body` kapalıdır. Boss da keser; hayalet Albastı kesmez
 - **Takla / kaçınma (dodge roll):** Kısa süreli dokunulmazlık (i-frame, ~0.25 sn)
+- **Geri takla:** Bakılan yönün tersine atılan takla arkaya gider, alp dönmez (`back_roll_window`)
 - Merdiven / sarmaşık tırmanma
 - **Düşme hasarı** (`Player._track_fall`, `PlayerStats` "Düşme" grubu): 14 karoya kadar yaralamaz, 30 karoda öldürür; atta düşüşün %60'ı sayılır ve yaralayan iniş attan düşürür. `Level.fall_scale` bölümün payıdır (Bayterek 0.5). Haritayı değiştirince `tools/environment/fall_audit.gd` ile yüksek inişlere bak; `tests/test_dusme.gd` denetler
 - Kenara tutunma (ileride)
 
 ### Dövüş
 - **Hafif saldırı** (üç vuruşluk kombo, üçüncüsü yere serer) ve **ağır saldırı** (şarj edilebilir)
-- **Duruma bağlı saldırılar:** Havada (yere basmadan bir kez, isabet oyuncuyu kaldırır), koşarken (atılarak) ve takladan çıkarken. Hepsi hafif saldırı tuşuyla; her silah kendi saldırılarını `WeaponData` içinde verir
+- **Duruma bağlı saldırılar:** Havada (yere basmadan bir kez, isabet oyuncuyu kaldırır), koşarken (atılarak) ve takladan çıkarken. Havadan vuruş %45 daha ağırdır (`PlayerStats.air_power`). Hepsi hafif saldırı tuşuyla; her silah kendi saldırılarını `WeaponData` içinde verir
 - **Bitirici vuruş:** Kutu koparılmış düşmanın yanında hafif saldırı. Oyuncu bu sırada yaralanmaz, vuruş kritiktir, Tin kazandırır
 - **Kalkan / savuşturma (parry):** Doğru zamanlamada düşmanı sersemletir, ardından kritik vuruş
 - **Dayanıklılık (stamina):** Saldırı, takla, koşma ve blok stamina harcar; kendiliğinden dolar
@@ -87,6 +88,8 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Ruh** uçar, bedene bir iple bağlıdır, duvardan geçemez ama **ruh perdesinden** geçer. Dünya gök rengine bürünür; ataların yankıları yalnızca o zaman görünür
 - **Tin:** Ruh dışarıdayken azalır; bedendeyken ve kılıçla vurdukça dolar. Bitince ruh döner
 - **Kut koparma:** Ruh yakındaki düşmanın kutunu koparır; düşman sersemler, kalkanı düşer, sıradaki vuruş kritiktir. Bosslara işlemez (`EnemyStats.can_be_ripped`)
+- **Ruh kılıcı** (`GameManager.SPIRIT_BLADE`): Tepegöz'ün başını kesen kınsız kılıç ruhun olur. Ruh dışarıdayken K (hedef yokken J) savurur, vuruş başına 6 Tin; kırılan duvarı, nesneleri, sarkıtı, kütük ipini, dikeni keser, kolu uzaktan çeker (`cuttable` grubu)
+- **Fırlatılma** (`Player.fling`, `is_flung`): kara su ve Erlik'in kut çekişi alp'i yere değene kadar savurur
 - **Bedeli:** Ruhsuz beden savunmasızdır, daha çok yaralanır ve vurulunca ruh geri çekilir
 - **Ruh mührü** (`SpiritSeal`) yalnızca ruhla çözülür, bağladığı nesneyi (`bound`) kalıcı açar: perde (`SpiritVeil`), kök köprü (`RootBridge`), sallanan kütük veya kaya tıkacı (`RockPlug`). Yeni nesne bağlamak için `open(instant)` yeter
 - **Süreli düğüm** (`hold_time`, altın rengi) bir süre sonra geri bağlanır (`close()`); beden o arada perdeyi geçerse kalıcı çözülür. Düğüm, perdenin dibindeki bedenin erişiminden (252 px) uzağa konur
@@ -95,7 +98,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - `spirit_sight` grubundakilere ruh çıkınca ve dönünce `show_spirit(active)` çağrılır. Bedenleri durdurup ruhu geçiren engeller (diken duvarı, dar yarık `rock_crack.tscn`) 6. fizik katmanındadır (`body_only`)
 
 ### Kut ile bedenin birliği
-- Erlik'in üçüncü formunda açılır (`GameManager.UNITY` bayrağı, kayda geçer), sonra her yerde kullanılır. **O** (sol çubuğa basış) açar, kapatır (`Player.unite`, `is_united`)
+- Erlik'in üçüncü formunda açılır (`GameManager.UNITY`). Ölünce ya da savaş yarım kalınca silinir (`ErlikHan.reset`, `GameManager.from_dict`), Erlik yenilince kalıcı olur ve her yerde kullanılır. **G** (sol çubuğa basış) açar, kapatır (`Player.unite`, `is_united`)
 - Dövüş aynıdır, yalnızca görünüş değişir: alp gök rengine bürünür (`PlayerVisual.unity` → `character.gdshader` içinde `kut`), Tamu'da ışığı artar
 - Tin sürekli azalır, bitince kendiliğinden kapanır; bu sırada vuruş Tin doldurmaz ve Q çalışmaz. Dinlenince ve yutulunca kapanır. Sayılar `PlayerStats` "Birlik" grubunda
 
@@ -105,6 +108,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 ### Kam yetenekleri
 - **Büyüler** (`data/spells/`, `SpellData`): Tin harcar; üç yuva (`GameManager.spell_slots`, `active_spell`). C (RT) seçili büyüyü yapar; V (sol ok) kısa basış sıradaki yuva, basılı tutunca **davul çemberi** (`SpellWheel`): dünya ağırlaşır (`GameFeel.slow_hold`), yön tuşuyla seçilen büyü tuş bırakılınca seçili yuvaya girer. Heybe'nin **Kam** sekmesinden de takılır. Aldaçı'nın halkasında büyü yapılmaz. Yalnızca bedendeyken, yerde başlar (`Cast` durumu); etki `cast_moment` anında çıkar, Tin o an ödenir, önce vurulursa boşa gider
 - **Davul kuralı:** Kam davulu (`kam:davul`) bulunmadan büyü yapılmaz (`GameManager.knows_drum`) ve yuvalar görünmez; önce bulunan büyü öğrenilir, bekler. Davul alınınca üç vuruşta üç yuva belirir. Bu kuraldan önceki kayıtlar muaftır (`is_drum_waived`)
+- **Bekleme** (`SpellData.cooldown`): Büyü bitince başlar (4–24 sn), yuvada saat yönünde açılan karanlık dilim ve kalan saniye; dinlenince sıfırlanır
 - **HUD:** Kemerin sağında üç küçük davul (`SpellSlots`): seçili olan büyük ve altın kenarlı, altında tuşu ve bedeli; Tin yetmezse söner, Aldaçı susturunca üstü çizilir
 - İlke: büyü hasar değil açıklık yaratır ve **her büyü kendine benzer**: kendi hareketi (`alp.gd` `Cast_<id>` satırı), sesi (`sounds`) ve dünyadaki etkisi (`scenes/objects/spells/`, `SpellEffect`'ten türer; çizimler `tools/environment/spell_props.gd`). Yeni büyü: `SpellData.Effect` ekle, `cast` içinde işle, `Player.spells` listesine koy, bu üçünü ve simgesini yap. Öğrenilen yerde `SpellPickup`
 - **Davul** (vuruş başına 12 Tin): C basılı tutulursa üç vuruş: ilki sarsar, ikincisi kalkanı düşürür (`Enemy.rattle`), üçüncüsü yere serer (`kam_davul`, `_2`, `_3`). Kurgan Yazısı'nda balbal dizisinin dibindeki kam mezarında
@@ -115,12 +119,12 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Böri Çağrısı** (50 Tin): Asena'nın gölgesi (`WolfShadow`) altı saniye kalır, en yakın düşmana üç kez atılır; sonuncusu yere serer. Yayuçı'nın ödülü
 
 ### At
-- **Boz At** (`scenes/objects/horse/`): Oba bozkırında kutu koparılmış, başıboş otlar. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
-- Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at bırakıldığı yerde durur, bekler, sıkılınca otlar (dinlenince ve dirilince de). Bozkırın dışında (kuyunun dibinde) bırakılırsa kaybolur, ıslıkla gelir. Binilen yerler: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bozkırda (`needs_seal` kapalı `Horse`) at girişte görünmez, çağrılınca gelir
+- **Boz At** (`scenes/objects/horse/`): Kurgan Yazısı'nın batı kazığının yanında, kutu düğümle bağlı otlar (giriş bölümü onaylanınca orada bulunacak, `docs/giris_bolumu.md`). Oba'da at ve kazık yoktur, yalnızca boş bir kazık ve doğuya giden izler. Ruh düğümünü (`SpiritSeal` → `Horse.open`) çözünce alp'i tanır; bulunduğu `at:boz_at` ile kayda geçer. Bağlama kazığının yanında bekler, E ile binilir, E ile inilir
+- Ata yalnızca açık yerlerde binilir (`HorseZone`, dikdörtgen). Alp dışına çıkınca kendiliğinden iner; at bırakıldığı yerde durur, bekler, sıkılınca otlar (dinlenince ve dirilince de). Bozkırın dışında (kuyunun dibinde) bırakılırsa kaybolur, ıslıkla gelir. Binilen yerler: Kurgan Yazısı, Ak Yazı ve Yer Ucu; dağ eteği kısa ve kuyulu olduğu için atsız. Başka bozkırda (`needs_seal` kapalı `Horse`) at girişte görünmez, çağrılınca gelir
 - **Atlı bölge geçişi:** Bozkır çıkışına atlı giren alp öbür bölgede de atlı başlar (`GameManager.travel_mounted`); varış yeri o bölgenin `HorseZone` alanında olmalı. At alp'in altındadır
 - **Atı çağırma** (H / aşağı ok, `call_horse`): At bulunmuşsa ve alp `HorseZone` içindeyse ıslığa koşup gelir (`Horse.summon`, `Mode.CALLED`), yanında bekler. Bölge dışında gelmez (`Player.horse_call_refused`)
 - **At sesleri:** Toynak hıza ve zemine göre (`hoof`, `hoof_walk`, `_stone` çeşitleri; `Player._hoof_sound`), kişneme (`horse_neigh`), burun (`horse_snort`), soluk (`horse_breath`), ıslık (`horse_whistle`)
-- **Kazık Yolu** (`HitchingPost`, `MapScreen.open_road`): Dokunulan kazık bağlanır (`kazik:<id>`). At bulunmuşsa ve başka bağlı kazık varsa E ile harita açılır, yalnızca bağlı kazıklar seçilir; alp seçilen kazığa atlı varır. Can ve kımız dolmaz, düşmanlar doğmaz ama bölüm yeniden yüklenir; yolculuk kaydeder. 480 px içinde uyanık düşman varsa yola çıkılmaz. Kutsal ağaçlar dinlenme ve diriliş yeri olarak kalır, her geçidin ağacının yanında bir kazık durur. Kazıklar `HitchingPost.POSTS` listesindedir: `oba_bozkir`, `kurgan_bati`, `kurgan_agac`, `ak_bati`, `ak_dogu`, `yer_ucu`
+- **Kazık Yolu** (`HitchingPost`, `MapScreen.open_road`): Dokunulan kazık bağlanır (`kazik:<id>`). At bulunmuşsa ve başka bağlı kazık varsa E ile harita açılır, yalnızca bağlı kazıklar seçilir; alp seçilen kazığa atlı varır. Can ve kımız dolmaz, düşmanlar doğmaz ama bölüm yeniden yüklenir; yolculuk kaydeder. 480 px içinde uyanık düşman varsa yola çıkılmaz. Kutsal ağaçlar dinlenme ve diriliş yeri olarak kalır, her geçidin ağacının yanında bir kazık durur. Kazıklar `HitchingPost.POSTS` listesindedir: `kurgan_bati`, `kurgan_agac`, `ak_bati`, `ak_dogu`, `yer_ucu`
 - **Atlı** (`Ride`): Dörtnal stamina harcamaz, at yavaş hızlanır ve dönerken önce yavaşlar, zıplanır. Hafif saldırı atlı vuruştur (`WeaponData.ride_attack`, `RideAttack`): hasar hızla artar (`ride_damage_min`–`max`), isabet yere serer. Takla, blok, kımız ve ruh yoktur. Sayılar `PlayerStats` "At" grubunda
 - **Bedeli:** Atlıyken vurulan alp attan düşer (`ride_fall_duration` sersem kalır), at şahlanır ama yanında kalır. Yele Bağı takılıysa ilk vuruş yalnızca yaralar (`TalismanData.ride_guard`), dinlenince yeniden tutar
 - Atın çizimi `at.gd`: Walk, Trot, Gallop hıza göre (`Horse._gait`), Halt dizgin çekilince, Jump kareleri dikey hıza göre, Rear, Graze; binen alp her alp sayfasının `Ride`, `Ride_move`, `ride_*` satırlarıdır, at ayrı çizilir ve dörtnalda karesi binenin karesini izler
@@ -143,8 +147,9 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - **Ana menü:** Logo (Göktürk harfleriyle *kut*), Devam Et (yalnızca kayıt varsa), Yeni Oyun (kayıt varsa önce sorar), Ayarlar, Çıkış
 - **Açılış sahnesi** (`scenes/ui/intro.tscn`): İlk Yeni Oyun'da, bölgeden önce beş kare ve beş kısa söz; Enter, Esc, Start ya da A tek basışta atlar. Görüldüğü `settings.cfg` içinde `[progress] intro_seen` olarak durur (kayda değil), bir daha gösterilmez. Kareler bölgelerin arka plan çizimlerinden kurulur; Düşük efektte kayma ve geçiş yoktur
 - **Harita** (`MapScreen`, `MapCanvas`, `WorldMap`; M, sağ çubuğa basış ya da duraklatmadan): Gezilen yerler 8 karoluk parçalarla açılır (`GameManager.seen`, kayda geçer). İşaretler: alp, kutsal ağaçlar, bağlı kazıklar, karşılaşılan bosslar, düşen Kut. Oyun durur. Bölge çizimleri ve `data/world_map.tres` karolardan üretilir: bölüm, ağaç, kazık ya da çıkış değişince `tools/ui/build_map.gd` ve `--import` çalıştır (`tests/test_harita.gd` denetler); yeni bölge oradaki `REGIONS` (altıncı değeri olan bölge komşularının altına çizilen yeraltı yoludur), yeni ağacın adı `TREES` listesine girer
+- **Etki satırı** (`StatusRow`): Zehir, ağırlaşma, körlük, Aba Töz ve sarf etkileri kendi satırında simge, azalan halka ve saniyeyle görünür
 - **Duraklatma:** Devam Et, Harita, Ayarlar, Kaydet ve Ana Menüye Dön. Ana menüye dönmek veya pencereyi kapatmak oyunu kaydeder; Kut korunur, oyuncu son ağaçta uyanır
-- **Ayarlar** (`scenes/ui/settings_menu.tscn`, ana menüden ve duraklatmadan açılır): Sekmeler Q / E (LB / RB) ile geçilir. Ses: Müzik, Bütün sesler, Ortam, Dünya. Görüntü: Efektler, Sarsıntı (`GraphicsSettings.shake` → `GameFeel.shake_strength`), Tam ekran. Kontroller: tuş tablosu (salt okunur). Her değişiklik anında `user://settings.cfg` dosyasına yazılır; eski dosyada olmayan değerler varsayılanda kalır
+- **Ayarlar** (`scenes/ui/settings_menu.tscn`, ana menüden ve duraklatmadan açılır): Sekmeler Q / E (LB / RB) ile geçilir. Ses: Müzik, Bütün sesler, Ortam, Dünya. Görüntü: Efektler, Sarsıntı (`GraphicsSettings.shake` → `GameFeel.shake_strength`), Tam ekran. Kontroller: bütün tuşlar klavye ve gamepad için ayrı atanır (`Keys`); çakışan tuş yer değiştirir, varsayılana dönülür. Menülerin kendi tuşları sabittir. Her değişiklik anında `user://settings.cfg` dosyasına yazılır; eski dosyada olmayan değerler varsayılanda kalır
 - **Heybe** (envanter, `scenes/ui/heybe.tscn`, bölüm kendisi ekler): I / Tab / Select ile açılır. Oyun durmaz ama alp tuşlara tepki vermez (`Player.input_locked`). Sekmeler simgelidir: Silahlar, Zırhlar, Takılar, Eşyalar; Q / E, LB / RB ya da A / D ile geçilir. Solda eşya satırları (simge, ad, yuva ya da sayı), kuşanılanın yanında altın toka rozeti; sağda büyük simge, durum (Elde, Giyili, Takılı), satır satır sayılar ve keçe kutuda açıklama. Her eşya `ItemData` türüdür (ad, açıklama, simge); kuşanılmayanlar `GoodsData` (`data/items/`), takılar `TalismanData`. Açıklamalar hikâyeyi de anlatır. Simgeler `tools/items/build_icons.gd` ile çizilir (`assets/ui/icons/`, 24×24)
 - **Zırh** (`data/armors/`, `ArmorData`): Tek yuva, tam takım; `Player.armors` listesinin ilki (yırtık kaftan, savunması 0) baştan giyilidir. `defense` gelen hasardan oran düşer. `weight` (hafif, orta, ağır) takla hızını ve stamina bedelini değiştirir; çarpanlar `PlayerStats` "Zırh" grubunda. Zırh alp'in çizimini de değiştirir: `ArmorData.frames` silah kimliğine göre sayfa verir (yoksa silahın kendi çizimi). Yeni zırh: `alp.gd` içindeki `armor` dalına çizim ekle, her silah için `alp_<silah>_<zırh>.gd` sayfası üret. Dünyaya `ArmorPickup` ile konur; bulunan ve giyilen zırh kayda geçer. Zırh yalnızca dururken değişir
   - Zırhlar: yırtık kaftan (hafif, başlangıç), keçe aba (hafif, `projectile_defense` ile oka karşı ayrıca korur; Abası Okçu'dan düşer), gölge zırhı (orta, `rip_cost_scale` ile kut koparma ucuzlar; Kalkanlı Gölge'den düşer), demir kuyak (ağır, mağaranın kemik odasında), kam elbisesi (hafif, az korur; `spell_cost_cut` ve `spirit_drain_cut` ile büyü ve ruh ucuzlar; takı ve zırh toplamı `Player.gear_total`; Bayterek, Yayuçı'nın kapısının ardı)
@@ -195,7 +200,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 
 ### Bölge 1 planı: Yağmalanmış Oba
 Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
-1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kesik kutlu kayın → kazıklı tepe (Kalkanlı Gölge) → bozkır (kurt sürüsü, kutsuz **Boz At** ve kazığı) → bozkır ağacı → sağ kuyunun üstünden (ortasında tahta basamak; atlı da düşer, zıplayarak geçer) Kurgan Yazısı'na
+1. **Yüzey (soldan sağa):** Giriş ağacı → yanmış oba ve gözcü kulesi (tepesinde **kutas**) → kesik kutlu kayın → kazıklı tepe (Kalkanlı Gölge) → bozkır (kurt sürüsü, boş bağlama kazığı ve at izleri) → bozkır ağacı → sağ kuyunun üstünden (ortasında tahta basamak; atlı da düşer, zıplayarak geçer) Kurgan Yazısı'na
 2. **Kurgan tüneli (sağdan sola):** Sağ kuyudan iniş → ölümcül çukurlar → taş oda → kısayol kapısı
 3. **Kısayol:** Kapı yalnızca tünel tarafından açılır, sol kuyudan giriş ağacına bağlar ve kayıtta açık kalır
 4. **Mezar odası:** Kapının hemen yanındaki kuyudan inilir; mini boss **Sarı Albastı**'nın arenası (`SariArena`)
@@ -213,7 +218,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 
 ### Bölge 2 planı: Kara Orman
 `scenes/levels/orman/kara_orman.tscn`:
-1. **Yüzey (soldan sağa):** Mağara ağzı (üstündeki kayaya tahta basamaklarla çıkılır; kayanın üstünde yolu **devrik kayın** tıkar, yalnızca ormandan itilip devrilir, ardı Kurgan Yazısı; `ShortcutGate.topple`) → orman ağzı ağacı → kapan ve kurtlar → kazıklı çukur (çürük tahtalar) → sallanan kütük, okçu kulesi, ikinci kütük → ilk kuyu
+1. **Yüzey (soldan sağa):** Mağara ağzı (üstündeki kayaya tahta basamaklarla çıkılır; üstünden Kurgan Yazısı'na geçilir) → orman ağzı ağacı → kapan ve kurtlar → kazıklı çukur (çürük tahtalar) → sallanan kütük, okçu kulesi, ikinci kütük → ilk kuyu
 2. **Kök tüneli:** Kazık çukuru → kütük → dipsiz çukur (üç çürük tahta) → ikinci kuyudan yüzeye
 3. **Kısayol:** Orman içi ağacının solundaki kapı yalnızca sağdan açılır, ormanın başına bağlar
 4. **Kök geçidi (isteğe bağlı, yalnızca ruhla):** İlk kuyunun solunda; dipsiz çukur ve kök köprü → düğümlü kütük → süreli düğümle açılan perde → Kalkanlı Gölge, Abası Okçu, ikinci ata tılsımı ve **muska**
@@ -248,13 +253,13 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Kıl köprüler katı:** Üç `HairBridge`; yalnızca hafif zırhla yürüyeni taşır; daha ağır zırh, koşmak, takla ve üstüne atlamak koparır (`holds`, `careful_speed`). Düğümü ruhla çözülen örülür, bir daha kopmaz. Altta kam iskeletlerinin yolu ve kırılan duvarın ardında kovuk; düşen iki uçtaki basamaklardan çıkar
 3. **Demirhane:** İkinci kuyunun dibi. Doğuda örs, körük ve **Temir Kan**; batıya giden yolda `ForgeHammer` ve `MoltenLead`
 4. **Pay-Tengis kıyısı:** `BlackWater` düşeni yutar, yaralar, son bastığı kıyıya atar; üstünde batan taşlar ve ada. Batı kıyısında **Yutpa** ve ata tılsımı
-5. **Ölülerin yolu:** Üçüncü kuyunun dibi, hanın Kara Gölgeleri. Batı ucu Oba'nın gizli odasına çıkar (`tamu_oba`; kapı yalnızca Tamu tarafından açılır, sonra iki yönlüdür). Doğusunda basamaklar → otağın önündeki ocak (`tamu_otag`) → **Erlik'in otağı**: taht, direkler, arena
+5. **Ölülerin yolu:** Üçüncü kuyunun dibi, hanın Kara Gölgeleri. Batı ucundaki kuyudan **adakların odasına** inilir (balballar, Kalkanlı Gölge, kara polad); alçak bir geçit otağın ocağına çıkar. Doğusunda basamaklar → otağın önündeki ocak (`tamu_otag`) → **Erlik'in otağı**: taht, direkler, arena
 6. **Kamların sarı çölü (isteğe bağlı):** Temir Kan'ın ardındaki kuyudan. `DarkZone` içinde üç `ColdHearth`; yalnızca Alazlama yakar, üçü yanınca kapı açılır, ardında **Kam Çıngırağı**. Ortadakinin yanında Aldaçı büyüyü susturur
 
 ### Bozkır geçitleri
-Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata binilir, ortalarında bir kutsal ağaç ve Asena, ağaçların yanında kazık durur. Boz At'tan başka at yalnızca ufukta koşar, toygarlar otların arasından havalanır, yaban kazları Kuş Yolu boyunca Bayterek'e uçar. Arka planları `steppe_backdrop.gd`, havaları `yazi_gece` ve `yazi_sabah`. Bozkıra açılan uçlarda (Oba'nın doğusu, Kurgan Yazısı'nın iki ucu) kenar duvarı yoktur, düzlük geçide kadar açık sürer; haritanın en üst karosu duvar olmayınca kameranın üst sınırı bölümün `sky_top` değeridir
-1. **Kurgan Yazısı** (`kurgan_yazisi.tscn`, yıldızlı gece, Kuş Yolu): Oba bozkırının doğusundan Kara Orman'ın batısına. Batı kazığı → eski kurgan tümsekleri → hanın zafer yazıtı ve balbal dizisi → kurgan ağacı ve kazığı → **gizli kurgan** → ıssız oba → Kara Orman kapısı (yalnızca ormandan açılır)
-   - **Siyah Tilki** (`scenes/npcs/tilki/`, `tools/sprites/tilki.gd`): Gece duraktan durağa (`stops`) kaçar, kovalayan geride kalınca bekler. Yaya kılıç işlemez; atlı vuruş yakalar, tilki kaybolup iki durak ileride belirir. Üç yakalanışta Kut verir, inini (`den`) açar, kayda geçer (`tilki:kurgan`)
+Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata binilir, ortalarında bir kutsal ağaç ve Asena, ağaçların yanında kazık durur. Boz At'tan başka at yoktur, toygarlar otların arasından havalanır, yaban kazları Kuş Yolu boyunca Bayterek'e uçar. Arka planları `steppe_backdrop.gd`, havaları `yazi_gece` ve `yazi_sabah`. Bozkıra açılan uçlarda (Oba'nın doğusu, Kurgan Yazısı'nın iki ucu) kenar duvarı yoktur, düzlük geçide kadar açık sürer; haritanın en üst karosu duvar olmayınca kameranın üst sınırı bölümün `sky_top` değeridir
+1. **Kurgan Yazısı** (`kurgan_yazisi.tscn`, yıldızlı gece, Kuş Yolu): Oba bozkırının doğusundan Kara Orman'ın batısına. Batı kazığı → eski kurgan tümsekleri → hanın zafer yazıtı ve balbal dizisi → kurgan ağacı ve kazığı → **gizli kurgan** → ıssız oba → kaya geçidi; ağzını **devrik kayın** tıkar, yalnızca orman yanından itilip devrilir (`YaziGate`, `ShortcutGate.topple`)
+   - **Siyah Tilki** (`scenes/npcs/tilki/`, `tools/sprites/tilki.gd`): Yeraltı hanının kara kürke dikilmiş kızı, tutsak. Bağı toprağa kazıklıdır; ruh çözünce doğuya koşup yol gösterir, iki kazıkta daha bağlanır. Üçüncü bağ çözülünce kürk düşer, Kut verir, inini (`den`) açar, kayda geçer (`tilki:kurgan`)
    - **Gizli kurgan:** Tümseğin tepesindeki kuyunun ağzında yuvarlak kaya durur (`KapakTasi`, `RockPlug`'dan türer); düz tepesi zeminle aynı hizadadır, atla üstünden geçilir. Düğümü yalnızca **Demir Asa** (Yer Ucu'nda, ata mağarasından önceki tümsekte) bulunmuşsa çözülür; yoksa söz belirir. Çözülünce kaya kuyudan düşer, yer sarsılır, mezar odasının zemini kırılır (`kirik_zemin`). Açıkken yalnızca yaya düşer, atlı üstünden geçer. Kuyudan mezar odasına inilir: Kalkanlı Gölge, dördüncü ata tılsımı ve **Yele Bağı**. Odadan yüzeye çıkan dromosun kapısı yalnızca içeriden açılır
    - **Kurganlar zinciri** (`tools/environment/edits/kurgan_gn03.js`, `tests/test_kurgan_zinciri.gd`): Mezar odasının batı kuyusundan iner → alt geçit ve yalnızca bu yandan açılan `ZincirKapisi` → at gömütü → çürük geçit → tilkinin çukuru → balballı oda, altında süreli düğümlü mahzen (ata tılsımı) → **Siyah Tilki'nin odası** (Kara Tilki Börkü; doğusunda kolla açılan göz, kara polad). İki üst girişi daha var: yayanın altında çöken hendek ve üçüncü yakalanışta açılan in; ikisinden de basamaklarla çıkılır
 2. **Ak Yazı** (`ak_yazi.tscn`, sabah sisi): Tepegöz'ün yatağının ardındaki mağara ağzından Bayterek'in dibine. Batı kazığı → hendek ve ardındaki sırt (yalnızca dörtnalda atlanır; ıssız oba ve **kırık tamga**) → balballar → kök ağacı ve kazığı → doğu kayasının ağzında kökle sarılı **kök kapısı**; ağızdan kayanın içine girilir, Bayterek'in Dalları'na açılır
@@ -270,7 +275,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 - `BreakableWall` (`scenes/objects/walls/`): Bedeni durdurur. Hafif vuruş seker; ağır, seren ya da kalkan yaran vuruş (balta) çatlatır, `strength` kez çatlayınca yıkılır, kayda geçer (`duvar:<bölüm>:<id>`)
 
 ### Kırılabilir nesneler
-- `Breakable` (`scenes/objects/breakables/`): her bölgenin kendi türleri (sandık, çömlek, çürük kütük, mantar, kemik yığını, kazan, kuru dal, yuva, kara çömlek, küp). Vuruş, takla ve at kırar, yolu kesmez. %2 kımız, %10 az Kut; Tin vermez. Dinlenince döner
+- `Breakable` (`scenes/objects/breakables/`): her bölgenin kendi türleri (sandık, çömlek, çürük kütük, mantar, kemik yığını, kazan, kuru dal, yuva, kara çömlek, küp). Vuruş, takla ve at kırar, yolu kesmez. %2 kımız, yarıya yakını 1–3 tamgalı yarmak; Kut ve Tin vermez. Dinlenince döner
 
 ### Atlı geçidi
 - `RiderBridge`: kuyu ağzının üstünde yalnızca atlıyı taşıyan görünmez geçit. `HorseZone` hendeklerin dibini de kapsamalı, yoksa alp attan iner
@@ -287,7 +292,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 | **Kazıklar** | Değdikçe yaralar |
 | **Kıl köprü** | Ağır zırhı, koşanı ve üstüne atlayanı taşımaz: sızlar, kopar, sonra yeniden gerilir. Düğümü çözülünce kopmaz |
 | **Batan taş** | Basınca 0,8 saniye taşır, sonra suya batar |
-| **Kara su** | Yutar, yaralar, son basılan kıyıya atar |
+| **Kara su** | Yaralar (45), sonra alp'i kavisle en yakın taşa ya da kıyıya püskürtür (`_hurl`); takla korumaz |
 | **Çöken zemin** (`FalseGround`) | Yayanın altında çöker, atlıyı taşır; alttan tırmanan da açar. `by_foot` kapalıysa yalnızca `open` çökertir |
 | **Kaynar kurşun** | İçinde duranı yakar; Tamu'nun yaratıklarına dokunmaz |
 | **Demirhane çekici** | Titreyip kıvılcım döker, sonra iner; ritmi okunarak geçilir |
@@ -312,6 +317,8 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Üzüt** (`scenes/enemies/uzut/`, ölünün serseri ruhu): Oba'nın kurgan tünelinde ve Kurgan Yazısı'nın gizli kurganında. Yere basmaz, duvardan geçer; bedene süzülür, pençesi yaralar (parry edilir), değince Tin emer ve alp'i ağırlaştırır (`Player.slow`, `PlayerStats.slow_scale`). Kılıç içinden geçer: ruh kutunu koparınca dağılır ve Tin verir, ya da büyü (`AttackData.is_spell`) dağıtır. Bedendeyken belli belirsiz, ruh çıkınca açık görünür. Kendi çizimi `tools/sprites/uzut.gd`: mezar keçesine sarılı kurukafa, göğsünde yeşil kor.
 
+**Körmös** ve **Sıgıtçı** (Oba tüneli, Mezar Yolu): Körmös dolanır, düz çizgide dalar; kılıç ve parry yalnızca dalarken işler. Sıgıtçı yerinden kıpırdamaz, ağıdı halka halka yayılır: yaralar, staminayı keser, ağırlaştırır; hazırlıkta vurulursa susar. Ruh ve büyü ikisini de dağıtır.
+
 **Azgın Ocak İyesi** (`scenes/enemies/ocak_iyesi/`, Oba'nın yanmış çadırları): Az beslenmiş ocağın ruhu; ak saçlı, alevden kaftanlı kadın (`tools/sprites/ocak_iyesi.gd`, Albastı iskeleti). Külde çömelir, yaklaşınca doğrulur (`Rise`). Yakındakine alev savurur, uzaktakinin önüne yanan kül döker (`ember_trail.tscn`); ikisi de parry edilmez. Kutu koparılınca söner. Ocağına saçı saçılırsa (`Offering`, `bound`) kalıcı yatışır ve yanında duranı ısıtır (yavaş can).
 
 **Bölge 5'te (Tamu):** **Yek** (`scenes/enemies/yek/`, `tools/sprites/yek.gd`): Erlik'e bağlı kötü ruh; Kara Gölge'nin iskeleti ve hamleleriyle boynuzlu, is kara, kızıl pelerinli; daha hızlı ve dayanıklı. **Örs Kurbağası** (`scenes/enemies/ors_kurbagasi/`, `tools/sprites/ors_kurbagasi.gd`): Erlik'in örsünden doğan kızgın demir kurbağa; çömelip karnı kızarınca sıçrayıp üstüne iner; vuruşu zehirler. Ölünce iz bırakmaz. **Kordoy** (`scenes/enemies/kordoy/`, `tools/sprites/kordoy.gd`, `Kuzgun`'dan türer): Erlik'in körüğünden doğan bataklık kuşu. Süzülüp dalar ama başa konmaz; her dalışın sonunda yere kokuşmuş bulut (`stink_cloud.tscn`) bırakır, bulut basanı yavaşça yaralar. **Aldaçı** (`scenes/enemies/aldaci/`, `tools/sprites/aldaci.gd`): Erlik'in elçisi, kara cübbeli, davullu asalı. Çevresindeki kirli halkanın (150 px) içinde büyü susar (`spell_silencers` grubu, `silences(at)`; `Player.spell_silenced`, altyazı nedenini söyler). Kutu koparılınca halka söner.
@@ -334,7 +341,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 
 **Kulaklı** (`scenes/enemies/kulakli/`, `tools/sprites/kulakli.gd`, Tepegöz'ün Mağarası): Yerin dibinin kulaklı devi; kemik tokmaklı, kül tenli. Dinlerken yürüyeni duymaz; koşan, takla atan, vuran, kımız içen ya da büyü yapan alp'i 300 px'ten duyar, sesin geldiği yerde halka belirir. Dibine gelen sessizi de sezer, ruh sessizdir. İki vuruşluk ağır tokmak kombosu, ikincisi yere serer.
 
-**Mini boss: Aşçıbaşı** (`scenes/enemies/asci_basi/`, derin geçidin doğusu): Kazancıların ulusu; iki kazan taşır. İki kazanla uzaktakinin önüne üç gölcüklük kaynar sel yayar (`flood_attack`), tek kazanla Kazancı gibi döker. Ruh her koparışta bir kazanı düşürür; kazansız kalınca kepçe kombosu üç vuruşa çıkar, sonuncusu yere serer (`rage_attack`). Ödülü **kazan kulpu** (hikâye eşyası).
+**Mini boss: Aşçıbaşı** (`scenes/enemies/asci_basi/`, derin geçidin doğusu): Kazancıların ulusu; iki kazan taşır. İki kazanla uzaktakinin önüne üç gölcüklük kaynar sel yayar (`flood_attack`), tek kazanla Kazancı gibi döker. Ruh her koparışta bir kazanı düşürür; kazansız kalınca kepçe kombosu üç vuruşa çıkar, sonuncusu yere serer (`rage_attack`). Ödülü **kazan kulpu** (hikâye eşyası). Mağaranın düşmanları kendi çizimini taşır (Aşçıbaşı `asci_basi.gd`, Kalkanlı Gölgeler koç kafatası miğferli); sahnede `Enemy.look` ile verilir.
 
 **Mini bosslar** `Enemy.once_id` ile bir kez yenilir: kayda `<bölüm>:<once_id>` geçer, bir daha doğmaz; ödülleri `Pickup.needs_flag` ile o an belirir.
 
@@ -359,7 +366,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Yedi yılan boyunlu dev; sökülmüş ağaç gövdesini topuz gibi taşır. Savaş başlayana kadar uyur
 - **Deri ve soluk:** Derisi kılıcın yalnızca üçte birini geçirir. Tek soluğu (`YelbegenBreath`) başların arasında gezer, bedendeyken belli belirsiz görünür. Ruh onu koparınca dev diz çöker (`Breathless`): deri yumuşar, ilk vuruş kritiktir, vuruşlar açıklığı kısaltmaz. Doğrulunca soluk bir süre koparılamaz
 - **Faz 1:** Başların ısırık kombosu (parry edilir), yere inen topuz ve iki yana yürüyen toprak dalgası (zıplanır), arenayı boydan boya koşu (takla ile içinden geçilir, duvarda sersemler)
-- **Faz 2 (%50 can):** Üç başı düşer, canı tam dolar ve iki katına çıkar (`health_scale`); dev büyür (`size_scale`, `CharacterVisual.size_scale`), derisi kızıla döner, kanlı yaraları açılır; geçiş ara sahnesinde kükrer, çamlar devrilir. Hamleleri baştan başkadır (Pound ve Charge yoktur):
+- **Faz 2 (%50 can):** Üç başı düşer, canı tam dolar ve 1,5 katına çıkar (`health_scale`); dev büyür (`size_scale`, `CharacterVisual.size_scale`), derisi kızıla döner, kanlı yaraları açılır; geçiş ara sahnesinde kükrer, çamlar devrilir. Hamleleri baştan başkadır (Pound ve Charge yoktur):
   - **Kopan başlar** (`SeveredHead`): arenada diri kalır, yaklaşanı ısırır; bir vuruş bir süre susturur
   - **Boyun yağmuru** (`Strike`, `HeadStrike`): kalan dört baş sırayla işaretli yerlere iner
   - **Yer yaran** (`Crush`, `CrushRing`): bütün arenayı yarar; kalkan tutsa da yaralar ve savurur, yalnızca halka daralınca atılan takla kurtarır (`AttackData.roll_window`)
@@ -373,15 +380,15 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Hamleler:** dönüşlü savurma (`swipe` + `back`, parry edilir), yumruk (`slam`), çiğneme (`stomp`: bacaklarının arasına gireni hemen, `underfoot`), sıçrayış (`Leap`: ineceği yer işaretli, inince göz yerde), yakalama (`grab` → `Eat`: avucunda ısırır; ruh yüzüğü koparınca el açılır, dev sersemler)
 - **Kaya:** Söktüğü kayayı oyuncunun durduğu yere atar (`ThrownRock`). Kaya yerde kalır, üstüne çıkılır; oradan zıplayınca ayaktaki göze erişilir. Arenada bir kaya olur
 - **Göz ruhu görür:** Gözün önüne gelen ruhu kapar (`Snatch`), Tin'ini emer, ruhu bedene savurur; hızla kaçan ruh kurtulur. Gözün gerisinden gelen ruh yüzüğü koparır (`TepegozRing`): deri birkaç saniye kılıca açılır
-- **Kör etme (%50 can):** Can tabanda durur, dev gölcüğe koşarken ocaktaki koyunu devirir: şişin ucu akkordur (`Reel`, `Wash`). Şiş E ile kapılır, elde taşınır, suya eğilen gözün dibinde hafif saldırı tuşuyla saplanır (`TepegozArena.carrier`, `can_stab`). Kaçırılırsa şiş ocağa döner; göze bir vuruş daha onu yine gölcüğe yollar
+- **Kör etme (%50 can):** Can tabanda durur, dev gölcüğe koşarken ocaktaki koyunu devirir: şişin ucu akkordur (`Reel`, `Wash`). Şiş E ile kapılır ve alp'in silahı olur (`Player.borrow`, her zırhta kendi çizimi): dürter, savurur. Suya eğilen göze dürtülünce dev kör olur, şiş elde kalır; savaş bitince ya da F ile bırakılır. Dev görüyorken bırakılırsa ocağa döner; göze bir vuruş daha onu yine gölcüğe yollar
 - **Faz 2:** Kör, sese döner ve oraya koşar ya da sıçrar; hamleleri hızlı ve ağırdır (`phase_two_tempo`, `phase_two_power`), savurması yumrukla biter. Koşmak, takla, saldırı ve kımız içmek ses çıkarır (yerde halka görünür); yürümek ve ruh sessizdir ama dibine geleni duyar. Kör dev ruhu görmez: yüzük her yönden koparılır, deri yalnızca yüzük kopukken kesilir
-- **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür: kılıç zincirinde titrer ve ışıldar. Ruh düğümünü çözer (`SwordKnot`), kılıç düşüp saplanır (`KinsizKilic`); E ile alınır, devin yanında hafif saldırı başını keser
+- **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür: kılıç zincirinde titrer ve ışıldar. Ruh zincirin düğümünü çözünce (`SwordKnot`) kılıcı kendi eline alır ve başı o keser; ruh kılıcı kalıcı olur
 - Yeni anlarda ekranın altında kısa söz belirir (`TepegozArena.HINTS`)
 - **Ödül:** Peri Yüzüğü (`taki:peri_yuzugu`), Heybe'den takılır
 
 ### Boss: Kara Kuş
-- Bayterek'in tepesindeki gök kuşu (`scenes/bosses/kara_kus/`, çizimi `tools/sprites/kara_kus.gd` → `kara_kus_firtina.gd`, `kara_kus_tutulma.gd`; kare 368×264, ayak (184, 240)). Yuvada oturur, arenaya girilince havalanır; savaşta kamera yukarı bakar (`BossArena.camera_lift`)
-- **Havada tüyü kılıcı geçirmez** (`air_ratio`, %15). Yuvanın iki ucunda kara düğümlü yavrular (`ChickKnot`): ruh düğümü çözünce ana yavrusuna iner, diz çöker (`descend`, `kneel_time`); yerde tam yaralanır ama bir açıklıkta canının en çok `kneel_limit` (%13) kadarını yitirir, sonra kanatla savurup kalkar. Düğüm bir süre sonra yeniden bağlanır; ruh onu o arada yuvadaki **kartal suretine** (`EagleEffigy`) taşırsa yavru o savaşta kurtulur ve ananın havadaki koruması azalır (`freed_ratio`)
+- Bayterek'in tepesindeki gök kuşu (savaş alp yuvaya ayağını basınca başlar, `BossArena.needs_footing`; delik savaşta kapanır, `Lid`; `scenes/bosses/kara_kus/`, çizimi `tools/sprites/kara_kus.gd` → `kara_kus_firtina.gd`, `kara_kus_tutulma.gd`; kare 368×264, ayak (184, 240)). Yuvada oturur, arenaya girilince havalanır; savaşta kamera yukarı bakar (`BossArena.camera_lift`)
+- **Havada tüyü kılıcı geçirmez** (yerden uzanan vuruş `air_ratio`, %15). Yuvadaki sekiz daldan ya da havadan, yerden 14 pikselden yüksekte vuran alp'in vuruşunun %75'i işler (`level_ratio`). Yuvanın iki ucunda kara düğümlü yavrular (`ChickKnot`): ruh düğümü çözünce ana yavrusuna iner, diz çöker (`descend`, `kneel_time`); yerde tam yaralanır ama bir açıklıkta canının en çok `kneel_limit` (%13) kadarını yitirir, sonra kanatla savurup kalkar. Düğüm bir süre sonra yeniden bağlanır; ruh onu o arada yuvadaki **kartal suretine** (`EagleEffigy`) taşırsa yavru o savaşta kurtulur ve ananın havadaki koruması azalır (`freed_ratio`)
 - Formlar canın %66 ve %33'ünde değişir (`form_steps`), vuruş taşmaz
 - **Form 1, ana:** Tepede süzülür, dalar (parry edilir); dibe inince kanatla savurur (`kara_kus_wing`, bloklanmaz, parry edilmez, yere serer); iki tüy atar
 - **Form 2, fırtına:** Tüylerine şimşek yürür, hava fırtınaya döner (`Level.set_storm`, `Storm`). Çift dalış, beş tüy, alp'i sürükleyen kasırga, işaretli tüy yağmuru
@@ -390,20 +397,20 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 
 ### Boss: Erlik Han
 - Yeraltının hanı, alacaklı (`scenes/bosses/erlik/`). Tamu'nun alt katının doğusundaki otağında (`ErlikArena`). Oyunun en zor ve en uzun savaşı; bütün sayılar `ErlikStats` (`data/enemies/erlik.tres`). Formlar canın %66 ve %33'ünde değişir, vuruş bir formdan öbürüne taşmaz
-- **Çizim** (`tools/sprites/erlik.gd`, 336×208, ayak (150, 200); form 3 `erlik_kor.gd`): İnan s. 40'taki tasvir. Yeşil demir kılıç, kara yılan kamçı, dizlere inen çatal sakal, kök gibi boynuzlar
+- **Çizim** (`tools/sprites/erlik.gd`, 400×248, ayak (176, 240)): İnan s. 40'taki tasvirden: yeşil demir kılıç, kara yılan kamçı, dizlere inen çatal sakal, geyik boynuzları; demir taç, kurukafa omuzluk, pullu zırh, göğsünde yanan ocak. Form 3 (`erlik_kor.gd`, `torn`): omuzluklar kopar, zırh ve pelerin yırtılır, kaburgalardan kor görünür
 - **Hamleler** (`ErlikMove`: vuruş dizisi, ağırlık, uzaklık aralığı, etki), her formun kendi listesi: kılıç kombosu (parry), yere inen kılıç (iki yana alev yürür, dibi güvenli, saplı kalınca uzun açıklık), zehirli kamçı, atılış, ölülerin elleri (`dead_hand`), form 3'te ocağın taşması (`erlik_flame`, aralar güvenli)
 - **Form 1:** Kılıç işler. Ruh hanın zincirini (`HanChain`) çözerse Erlik borcunu almaya diz çöker (`collect`), ilk vuruş kritiktir
-- **Form 2:** Hanın kutunu çekip üstüne giyer, iki Yek çağırır; kılıç seker (`erlik_shroud.gd`), yine Tin verir. Ruh kutu sökünce diz çöker ve `open_time` kadar kılıca açılır; döngü sürer
-- **Form 3:** Alp'in kutunu çeker (`KutPull`), bağ kopmaz, kut geri fırlar: birlik açılır, can ve Tin dolar. Artık yalnızca birlikteyken vuruş işler; oyuncu açıp vurur, kapatıp Tin toplar
-- **Otağın ateşleri:** Savaş başlayınca beş mangal kapıdan tahta doğru sırayla tutuşur (`Kindling`, `arena_brazier.tscn`, `arena_fires` grubu; `BossArena.kindle_every`); ölünce söner, zaferde yanık kalır
+- **Form 2:** Hanın kutunu çekip üstüne giyer, iki Yek çağırır; kılıç seker (`erlik_shroud.gd`), yine Tin verir. Ruh kutu sökünce diz çöker ve `open_time` kadar kılıca açılır; döngü sürer. Kabuk: gövdeyi önden ve arkadan saran zincir ve hanın soğuk mavi gölgesi (`silhouette.gdshader`); açılınca zincir kopar
+- **Form 3:** Alp'in kutunu çeker (`KutPull`), bağ kopmaz, kut geri fırlar: birlik açılır, can ve Tin dolar. Artık yalnızca birlikteyken vuruş işler; oyuncu açıp vurur, kapatıp Tin toplar. Fırlayış alp'i uzağa savurur (`snap_fling`), ardı duvarsa Erlik'in üstünden öbür yana (`snap_fling_over`)
+- **Otağın ateşleri:** Savaş başlayınca yedi mangal kapıdan tahta doğru sırayla tutuşur (`Kindling`, `arena_brazier.tscn`, `arena_fires` grubu; `BossArena.kindle_every`); ölünce söner, zaferde yanık kalır
 - `tests/test_erlik_savas.gd` savaşı tuşlarla oynar ve kazanılabildiğini denetler; sayı değişince çalıştır
-- Yenilince kayda geçer (`erlik_han`), zafer yazısı "ERLİK HAN ALACAĞINI ALDI". Üç son henüz yok
+- Yenilince kayda geçer (`erlik_han`), birkaç saniye sonra **zafer ekranı** açılır (`VictoryScreen`, `BossArena.victory_scene`): yolculuğun dökümü, Tamu'da Kal, Ana Menüye Dön. Üç son henüz yok
 
 ## 7. Karakterler
 
 - **Alp (oyuncu):** İsimsiz genç savaşçı. Kutu kopunca kanı çekilmiş: ak tenli, gözlerinin çevresi kızıl boyalı, uzun saçı dağınık; göğsü sargılı, kaftanı yırtık, sırtında eski pelerin. Her zırhın kendi başlığı vardır (kukuleta, yarım yüzlük, tulga, tüylü başlık; `alp.gd` `HEADS`). Kam soyundandır, ata ruhları onu seçmiştir
-- **Bezirgan** (`scenes/npcs/bezirgan/`): Kervandan kalmış tüccar; Kurgan Yazısı'nın ıssız obasında ve Ak Yazı'nın kervan konağında oturur. E ile alışveriş menüsü (`ShopMenu`, oyun durur): `stock` ve `prices` ile sarf eşyası satar, Kut düşer, heybe dolunca satmaz. Her açılışta sıradaki sözü (`lines`). Çizimi `tools/environment/bezirgan.gd`
-- **Tarkan Usta** (`scenes/npcs/tarkan/`, demirci): Tepegöz'ün Mağarası'nın ağılında, örsün başında. E ile örs menüsü (`SmithMenu`): sahip olunan silah Kut ve bir **kara polad** karşılığı +1…+5 güçlenir (her kademe %8 hasar, `PlayerStats.upgrade_damage`, `upgrade_costs`). Kademe kayda geçer (`GameManager.weapon_levels`), Heybe'de görünür. Kara polad (`usable = false` sarf) dokuz yerde: Temir Kan ve sarı çöl (Tamu), Balbal Beyi, Ulu Arçura, Aşçıbaşı ödülleri, gizli kurgan, tilkinin ini, Mezar Yolu'ndaki kamın oyuğu, dar yarığın ötesi
+- **Bezirgan** (`scenes/npcs/bezirgan/`): Kervandan kalmış tüccar; Kurgan Yazısı'nın ıssız obasında ve Ak Yazı'nın kervan konağında oturur. E ile alışveriş menüsü (`ShopMenu`, oyun durur): `stock` ve `prices` ile sarf eşyası satar, **tamgalı yarmak** düşer (Kut geçmez; yarmak kırılan nesnelerden çıkar, ölünce düşmez), heybe dolunca satmaz. Her açılışta sıradaki sözü (`lines`). Çizimi `tools/environment/bezirgan.gd`
+- **Tarkan Usta** (`scenes/npcs/tarkan/`, demirci): Tepegöz'ün Mağarası'nın ağılında, örsün başında. E ile örs menüsü (`SmithMenu`): sahip olunan silah Kut ve bir **kara polad** karşılığı +1…+5 güçlenir (her kademe %8 hasar, `PlayerStats.upgrade_damage`, `upgrade_costs`). Kademe kayda geçer (`GameManager.weapon_levels`), Heybe'de görünür. Kara polad (`usable = false` sarf) on yerde: adakların odası, Temir Kan ve sarı çöl (Tamu), Balbal Beyi, Ulu Arçura, Aşçıbaşı ödülleri, gizli kurgan, tilkinin ini, Mezar Yolu'ndaki kamın oyuğu, dar yarığın ötesi
 - **Yayuçı** (`scenes/npcs/yayuci/`): Beşinci göğün yaratıcı hatunu (İnan s. 106), soy ipliklerini dokur. E ile soru menüsü (`RiddleMenu`, `RiddleQuestion`); yanlış cevapta susar, dinlenince yeniden sorar
 - **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir. Oyuncu yaklaşınca belirir, uzaklaşınca kaybolur; her belirişinde ağacın `guide_lines` listesindeki sıradaki sözü söyler (ekranın altında). Boyun ata kurdu, alp'in ana-hayvanı; sırrı sonda açılır
 - **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar. Alp'in "ata" kamı olur: ruhların adlarını öğretir, sınavı tanır
@@ -439,7 +446,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Ortak gölgelendirici değerleri:** `rim_color`, `rim_strength`, `wind_strength` havadan gelir, yeraltında kısılır
 - **Yaşayan dünya** (`scenes/objects/world/`): Her bölümde bir `Air` düğümü (`LivingWorld`; `oba_air.tscn`, `orman_air.tscn`, `bozkir_air.tscn`) bulunur. Otlara rüzgârı verir, otu yürüyenlerden eğer, uçuşanları (`Swarm`) kameranın çevresinde tutar. `BackTiles` duvarı olan boşluk kapalı yer sayılır
 - **Rüzgâr:** Ortak esinti `wind.gdshaderinc` içinde. Yeni nesneye `wind_prop.gdshader` verilir (`frame`, `foot`, `stiff`, `bend`). `wind_tiles.gdshader` karo türünü `STRIPS` satır numarasından tanır; satırlar değişirse orası da değişmeli. `wind_wave` (havadan) otların üstünden geçen rüzgâr dalgasıdır; bozkırda açılır
-- **Bozkırda yaşam** (`scenes/objects/world/`): `GroundBirds` hızlı geçenden ürküp havalanır. `GooseFlock` arka planda Kuş Yolu boyunca V çizer. `DistantHerd` (Kurgan Yazısı) yakın paralaks katmanında sırtın üstünden dörtnala geçen uzak yılkıdır (`yilki`, `yilki_kara`: `at.gd`'den eyersiz), bozkırdaki tek başka atlar. Düşük efektte sürü ve kuşlar çizilmez
+- **Bozkırda yaşam** (`scenes/objects/world/`): `GroundBirds` hızlı geçenden ürküp havalanır. `GooseFlock` arka planda Kuş Yolu boyunca V çizer. Düşük efektte kuşlar çizilmez
 - **Ufuktaki Bayterek** (`Landmark`, `scenes/levels/landmark.tscn`): Arka plan sahnesine konur, kamerayı izler. `near_from` → `near_to` bölümün batısından doğusuna ağaca yakınlıktır; ağaç büyür, ayağı ufkun altına iner. Oba 0–0.1, Kurgan Yazısı 0.12–0.32, dağ eteği 0.35–0.45, Ak Yazı 0.55–1. Ormanda yoktur, yeraltında söner
 - **Hikâye noktaları:** `LoreSpot` (E ile okunan satırlar, ilk okunuşta `flag`), `GoodsPickup` (yerdeki `GoodsData`, heybenin Eşyalar sekmesine girer; başlığı boşsa eşyanın adı görünür)
 - **Su** (`Water`): Zeminin üst çizgisine konur, çarpışması yoktur. Gölet zeminin önünde durur ve altı dolu toprak olmalıdır; `is_puddle` yürünen yüzeydedir, yüksekliği 10–14 px. Yerleşimi `tests/test_dunya.gd` denetler
@@ -480,8 +487,9 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Blok / Parry | L | LB |
 | Şifa (kımız) | R | RB |
 | Ruhunu ayır / bedene dön | Q | LT |
-| Kut birliği (Erlik'ten sonra) | O | Sol çubuğa bas |
+| Kut birliği (Erlik'ten sonra) | G | Sol çubuğa bas |
 | Ruh: uç / kut kopar | W A S D / J | Sol çubuk / X |
+| Ruh kılıcı (Tepegöz'den sonra) | K | Y |
 | Silah değiştir | F | Sağ ok |
 | Kemerdeki eşya | 1 / 2 / 3 / 4 | LB + yön tuşları |
 | Kam yeteneği (büyü) | C | RT |
@@ -494,7 +502,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 | Menü: seç / ayarla / onayla / geri | W-S / A-D / Enter / Esc | Yön / Yön / A / B |
 | Menü sekmesi (Ayarlar, Heybe) | Q / E | LB / RB |
 
-Tüm tuşlar Godot **Input Map** üzerinden tanımlansın (sabit tuş kodu yok).
+Tüm tuşlar Godot **Input Map** üzerinden tanımlansın (sabit tuş kodu yok). Tablodakiler varsayılandır; oyuncu Ayarlar'dan değiştirir. Oyundaki metne tuş adı yazılmaz: `{eylem}` yazılır, `UI.fill` / `UI.write` atanan tuşu koyar.
 
 ## 11. Kod Mimarisi
 
@@ -608,6 +616,7 @@ res://
 - [ ] Binişi derinleştirme
 - [x] İkinci oyun testi düzeltmeleri (`docs/duzeltmeler2_ilerleme.md`): üç formlu Albastı ve Erlik, fırtınalı Kara Kuş, kut birliği, zehir, kırılabilir nesneler, görünür geçitler
 - [x] Üçüncü oyun testi notları (`docs/oyun_testi.md`): baştan çizilen at ve bosslar, Mezar Yolu'nun dibindeki Albastı, kemer, bölgelerin dinlenme yerleri (OT-13 karar bekliyor)
+- [ ] Oyun testi 3. tur (`docs/oyun_testi.md`, OT-43 – OT-78): yazı tipi (OT-51) ve giriş bölümü (OT-78, `docs/giris_bolumu.md`) onay bekliyor
 - [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
 - [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)

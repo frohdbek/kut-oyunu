@@ -20,7 +20,7 @@ Bu dosyanın iki işi var. **Bölüm A**, dünyanın bugünkü hâlinin döküm�
 | Boss | **Albastı** (`AlbastiArena`, konum (576, 880) px = karo (36, 55)). `bounds` varsayılan 560 × 224 px: **x 36–70, y 41–54, zemin y 55** (35 × 14 karo). Giriş sisi x 35.5, çıkış kapısı (`ExitDoor`) x 71.5; üç mangal |
 | Bağlantılar | `oba_mezar`: `ExitToMezar` karo (108, 55) → `mezar_yolu.tscn` `ExitToOba` (GN-04; `oba_orman` kalktı) · `oba_yazi`: `ExitToYazi` karo (186, 20) → `kurgan_yazisi.tscn` `ExitToOba` |
 | Dinlenme | `TreeEntrance` "giris" (34, 20), `TreeSteppe` "bozkir" (159, 20) |
-| At | `HorseZone` merkez (1990, 256) px, boy 2040 × 176 → **x 60–188**, y 10–21. Kazık `oba_bozkir` (153, 20); Boz At (151, 20), düğümü `boz_at` (150, 17) |
+| At | OT-52 ile kalktı: Oba'da at, kazık ve ata binilen yer yok; bozkır ağacının yanında boş kazık ve doğuya giden izler |
 
 Yüzey düz zemini **y 20**. İki tepe: x 46–60 (tepe y 18, kesik kayın) ve x 117–130 (tepe y 18, kazıklı tepe). Altta kurgan tüneli (tavan y 29, zemin y 35), en altta mezar odası.
 
@@ -474,7 +474,7 @@ Araştırma `docs/arastirma_dunya.md` (web) ve `docs/kaynak_notlari/` (kitaplar)
 | # | Bölge | Tür | Saat | Boss / mini boss | Değişiklik |
 |---|---|---|---|---|---|
 | 1 | Yağmalanmış Oba | savaş | gece | Albastı / **Balbal Beyi** | Korunur. Taş kütlenin içine gizli oda (B.2) |
-| Y1 | Kurgan Yazısı | bozkır | yıldızlı gece | **Siyah Tilki** (kovalamaca) | Arazi yeniden: sırtlar, hendekler, sapaklar (B.3) |
+| Y1 | Kurgan Yazısı | bozkır | yıldızlı gece | **Siyah Tilki** (kurtarılan tutsak, OT-58) | Arazi yeniden: sırtlar, hendekler, sapaklar (B.3) |
 | 2 | Kara Orman | savaş | alacakaranlık | Yelbegen / **Ulu Arçura** | Korunur, düşman karışımı bölgeselleşir |
 | 3 | Tepegöz'ün Mağarası | savaş | şafak / mağara | Tepegöz / **Aşçıbaşı** | Korunur, Kazancı ailesi büyür |
 | Y2 | Ak Yazı | bozkır | sabah sisi | — | Arazi yeniden; yaya yolu açılır |
@@ -543,7 +543,7 @@ flowchart LR
 - Ödül: Hanın balbal yazıtının ikinci yarısı (hikâye eşyası "Balbal Taşı Parçası") ve büyü **Davul** değil; **Kut Çekme** (B.6).
 - Sistem: mevcut `kara_golge` sahnesi ölçeklenir, yeni `EnemyStats`; balbal uyandırma için küçük bir betik.
 
-**Siyah Tilki** (Kurgan Yazısı, atlı kovalamaca)
+**Siyah Tilki** (Kurgan Yazısı; ilk tasarım atlı kovalamacaydı, OT-58 ile üç bağı ruhla çözülen tutsağa döndü)
 - Kaynak: ölülerin hanı Irle Han'ın kızı siyah tilki kılığına girip yiğitleri yeraltına çeker (Ögel M2 s. 263); Kazak arvak inancında bir bilgenin eş-ruhu kızıl tilkidir (İnan s. 82).
 - Davranış: Gece ufukta görünür, atlı alp'ten kaçar, tümseklerin arasında kaybolur. Üç kez yakalanırsa (atlı vuruş) gizli bir kurganın ağzını açar; yaya kovalanırsa alp'i dipsiz çukura çeker.
 - Sistem: `kurt.gd` iskeletinden `tilki.gd`; `Herd` kaçış mantığı.
