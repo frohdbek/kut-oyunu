@@ -8,7 +8,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 ## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
 const PEAKS := {
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
-	bow = -10.0, bow_draw = -15.0,
+	bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
 	hit_1 = -6.0, hit_2 = -6.0, hit_3 = -6.0, hit_heavy_1 = -4.0, hit_heavy_2 = -4.0, hit_axe_1 = -4.0, hit_axe_2 = -4.0,
 	critical = -6.0, kill = -8.0, boss_kill = -3.0, heartbeat = -19.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block_1 = -7.0, block_2 = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
@@ -59,6 +59,15 @@ func pot_break() -> Synth:
 		var pitch := 900.0 + fposmod(i * 0.61, 1.0) * 1700.0
 		s.tone(at, 0.09, pitch, pitch * 0.94, 0.34 - i * 0.03, 0.001, 0.02)
 		s.noise(at, 0.05, 3200.0, 2000.0, 1.6, 0.3 - i * 0.025, 0.001, 0.012)
+	return s
+
+
+## Saplanan ok: tok bir vuruş, ardından titreyen sap.
+func arrow_stick() -> Synth:
+	var s := Synth.new(0.3)
+	s.noise(0.0, 0.03, 2200.0, 700.0, 1.2, 0.9, 0.0006, 0.008)
+	s.tone(0.0, 0.08, 230.0, 120.0, 0.9, 0.001, 0.02)
+	s.tone(0.01, 0.24, 118.0, 112.0, 0.4, 0.002, 0.07)
 	return s
 
 

@@ -6,7 +6,7 @@ extends Node2D
 signal read(index: int)
 
 @export_multiline var lines: PackedStringArray
-@export var prompt_text := "E: Bak"
+@export var prompt_text := "{interact}: Bak"
 @export var flag := "" ## Doluysa ilk okunuşta kayda geçer (ileride NPC'ler okur)
 
 var _next := 0
@@ -16,7 +16,7 @@ var _next := 0
 
 func _ready() -> void:
 	add_to_group(&"lore_spots")
-	look.prompt.text = prompt_text
+	UI.write(look.prompt, prompt_text)
 	look.interacted.connect(_on_look)
 
 

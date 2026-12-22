@@ -553,20 +553,20 @@ mouth_height = 80.0
 position = Vector2(1150, 592)
 spell = ExtResource("33_32p1l")
 title = "ABA TÖZ"
-description = "Ayı tözü korur.  I: Heybe, Kam"
+description = "Ayı tözü korur.  {inventory}: Heybe, Kam"
 
 [node name="YelSolugu" parent="." unique_id=503917848 instance=ExtResource("32_5jajs")]
 position = Vector2(3700, 384)
 spell = ExtResource("34_ulkd3")
 title = "YEL SOLUĞU"
-description = "Devin son soluğu.  I: Heybe, Kam"
+description = "Devin son soluğu.  {inventory}: Heybe, Kam"
 needs_flag = "res://scenes/levels/orman/kara_orman.tscn:yelbegen"
 
 [node name="GeyikTokmak" parent="." unique_id=777301401 instance=ExtResource("talisman_pickup")]
 position = Vector2(1040, 592)
 talisman = ExtResource("36_32p1l")
 title = "GEYİK BOYNUZU TOKMAK"
-description = "Büyüler ucuzlar.  I: Heybe"
+description = "Büyüler ucuzlar.  {inventory}: Heybe"
 
 [node name="Arcura6" parent="." unique_id=2062866681 instance=ExtResource("20_ccq7l")]
 position = Vector2(1472, 320)
@@ -583,7 +583,7 @@ goods = ExtResource("38_cbo66")
 pickup_flag = "orman:ulu_ardic"
 amount = 3
 title = "ARDIÇ TÜTSÜSÜ"
-description = "Ulu kütüğün dibinde birikmiş ardıç.  I: Heybe"
+description = "Ulu kütüğün dibinde birikmiş ardıç.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/orman/kara_orman.tscn:ulu_arcura"
 
 [node name="PoladUlu" parent="." unique_id=2065893326 instance=ExtResource("37_n0r52")]
@@ -591,7 +591,7 @@ position = Vector2(2896, 384)
 goods = ExtResource("39_n0r52")
 pickup_flag = "polad:ulu"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/orman/kara_orman.tscn:ulu_arcura"
 
 [node name="PlantedAxe" parent="." unique_id=669708637 instance=ExtResource("40_cbo66")]
@@ -679,4 +679,4 @@ position = Vector2(144, 384)
 position = Vector2(1200, 592)
 talisman = ExtResource("talisman_muska")
 title = "MUSKA"
-description = "Boş beden korunur. I: Heybe"
+description = "Boş beden korunur. {inventory}: Heybe"

@@ -18,9 +18,9 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 ## 3. AT VE BOZKIR
 
 - [x] **OT-07** Atın animasyonları çok kötü. Baştan yap.
-- [x] **OT-08** [SOR] At yalnızca Oba'da kullanılacak şekilde tasarlansın. (Ancak OT-11 ve OT-12 atın bozkırlarda da olduğunu varsayıyor. Hangisinin geçerli olduğunu bana sor.) _(Karar: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; savaş bölgelerinde yok (bugünkü hâl))_
+- [x] **OT-08** [SOR] At yalnızca Oba'da kullanılacak şekilde tasarlansın. (Ancak OT-11 ve OT-12 atın bozkırlarda da olduğunu varsayıyor. Hangisinin geçerli olduğunu bana sor.) _(Karar: Oba bozkırı, Kurgan Yazısı, Ak Yazı ve Yer Ucu; savaş bölgelerinde yok (bugünkü hâl))_ **→ OT-52 ile değişti: Oba'da at yok.**
 - [x] **OT-09** Yağmalanmış Oba'da at, mağara girişindeki kuyudan aşağı düşmüyor, üstünden geçiyor. Düzelt.
-- [x] **OT-10** İlk bozkırdaki Kara Kurt kesilemesin, sadece dolaşsın (atmosfer için). Bozkırda arka planda dolaşan atlar dışında başka at olmasın. _(Siyah Tilki olduğu gibi kalır (karar); ilk bozkırda Kara Kurt yok)_
+- [x] **OT-10** İlk bozkırdaki Kara Kurt kesilemesin, sadece dolaşsın (atmosfer için). Bozkırda arka planda dolaşan atlar dışında başka at olmasın. _(Siyah Tilki olduğu gibi kalır (karar); ilk bozkırda Kara Kurt yok)_ **→ OT-53 ve OT-58 ile değişti: arka plandaki sürü kalkar, tilki düşman değildir.**
 - [x] **OT-11** Bozkırda attan inince at kaçıyor. Olduğu yerde dursun.
 - [x] **OT-12** Yeni bir bozkıra girildiğinde at girişte kendiliğinden belirmesin, oyuncu çağırsın.
 - [~] **OT-13** _(Öneri görselleri gönderildi, karar bekliyor)_ Oba'nın atmosferini Kingdom Two Crowns tarzına yaklaştır (deneme). Önce birkaç ekran görüntüsüyle öneri göster.
@@ -46,7 +46,7 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 - [x] **OT-22** Tepegöz'ün mağarasının atmosferi Kurgan Yazısı'yla aynı. Mağaraya kendine ait bir atmosfer ver.
 - [x] **OT-23** Tepegöz'ü baştan tasarla: - Yenmesi çok kolay. - Oyuncu bacaklarının arasına girince vuramıyor. - Görünüşü zayıf, korkutucu değil. - Kızgın şişi gözüne saplama mekaniğini oyuncu kendiliğinden öğrenemiyor. Fikir iyi ama grafikler ve mekanik kötü. - Kınsız kılıç mekaniği için de aynısı geçerli.
-- [x] **OT-24** [SOR] Menzilli bir silah olarak yay ekle: Bayterek'in Dalları'nın girişinde, hikâyesi olan bir yay. Oklar tüccardan alınsın. (Oyunda zaten bir yay ya da ok sistemi var mı kontrol et. Yay Tepegöz savaşı için gerekiyorsa, Bayterek Tepegöz'den sonra geldiği için yerini bana sor.) _(Karar: yay Ak Yazı'da kalır; hikâyesi ve tüccardan ok eklenir)_
+- [x] **OT-24** [SOR] Menzilli bir silah olarak yay ekle: Bayterek'in Dalları'nın girişinde, hikâyesi olan bir yay. Oklar tüccardan alınsın. (Oyunda zaten bir yay ya da ok sistemi var mı kontrol et. Yay Tepegöz savaşı için gerekiyorsa, Bayterek Tepegöz'den sonra geldiği için yerini bana sor.) _(Karar: yay Ak Yazı'da kalır; hikâyesi ve tüccardan ok eklenir)_ **→ OT-57 ile değişti: tüccar Kut almaz.**
 
 ## 8. BAYTEREK'İN DALLARI VE KARA KUŞ
 
@@ -61,12 +61,12 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - [x] **OT-30** Yer Ucu'nun sonundaki eşyanın adı yok (CL-04 ile aynı). _(= CL-04)_
 - [x] **OT-31** Tamu ve Bayterek'teki gri hayaletler, Albastı'nın hayaletleriyle aynı görünüyor. Kendi görünüşlerini ver. _(= CL-57 (Üzüt))_
 - [x] **OT-32** Tamu'daki timsah: - Görünüşünü düzgün ve korkutucu yap. - Hata: Oyuncuyu son canına kadar yediğinde oyuncu ölümsüz oluyor ve hiçbir düşman artık vurmuyor. Düzelt.
-- [x] **OT-33** Erlik Han yenilince "alacağını aldı" deyip oyun bitiyor. Şimdilik dokunma, sonlar sonraki aşamada yapılacak. Sadece kayıt altına al. _(= genisletme.md "üç son"; yalnızca kayıt)_
+- [x] **OT-33** Erlik Han yenilince "alacağını aldı" deyip oyun bitiyor. Şimdilik dokunma, sonlar sonraki aşamada yapılacak. Sadece kayıt altına al. _(= genisletme.md "üç son"; yalnızca kayıt)_ **→ OT-77: sonlara kadar zafer ekranı var.**
 
 ## 10. GENEL SİSTEMLER
 
 - [x] **OT-34** Her bölgenin kendine ait bir kutsal ağacı (dinlenme yeri) olsun, Tamu'daki Ocak gibi. _(İlgili: CL-17)_
-- [x] **OT-35** Stamina veren bir eşya ekle. Sadece tüccar satsın. _(Kurut stamina doluşunu hızlandırıyor ama düşmandan düşüyor; yeni eşya ayrı olacak)_
+- [x] **OT-35** Stamina veren bir eşya ekle. Sadece tüccar satsın. _(Kurut stamina doluşunu hızlandırıyor ama düşmandan düşüyor; yeni eşya ayrı olacak)_ **→ Fiyatı OT-57 ile değişti.**
 - [x] **OT-36** [SOR] Geyik boynuzu bir büyüden bahsediyor ama oyunda büyü kullanılamıyor. Büyü sistemi oyunda var mı, yoksa erişilemiyor mu kontrol et ve bana raporla. Fikir iyi, sonradan açılan bir yetenek olarak kalsın, ama şimdilik ekleme. _(Rapor: sistem var ve çalışıyor (altı büyü, C / V, Heybe Kam sekmesi); oyuncu dört büyü öğrenmiş ama kullanıldığını fark etmemiş. Karar: dokunma)_
 
 ## 11. HİKÂYEDEN ÖNCE DÜZELTMELER
@@ -88,6 +88,87 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 
 - [x] **OT-41** Bütün büyüler aynı görünüyor ve çalışıyor. Her birine kendi görsel efekti (renk, biçim, parçacık, ışık), davranışı (menzil, alan, süre, etki) ve sesi. Önce tablo ve öneriler, sonra onay beklenecek.
 - [x] **OT-42** Büyüler için ayrı arayüz: seçim ve hazır yuvalar; kemerle (OT-05) aynı görsel dil, tuşları çakışmasın; OT-36 ile (büyünün ne zaman ve nasıl açılacağı) birlikte düşünülsün.
+
+# 3. tur: 2026-12-22 (OT-43 – OT-78)
+
+Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listede OT-49 yoktur.
+
+## 12. HAREKET VE DÖVÜŞ
+
+- [x] **OT-43** Zıplayıp vurma daha fazla hasar versin.
+- [x] **OT-44** Geri takla: Karakter sağa bakarken sola takla atılırsa arkasını dönmesin, geriye doğru takla atsın (sola bakarken de tersi).
+- [x] **OT-45** Stun sonrası: Düşmanı sersemlettikten sonra gelen tuşa (O) basmak çok zor. Basma süresini uzat ve tuşu rahat bir yere al.
+- [x] **OT-46** Tuş atamaları: Ayarlar menüsünden bütün tuşlar klavye ve gamepad için ayrı ayrı yeniden atanabilsin. Kaydedilsin.
+
+## 13. YAY VE OK
+
+- [x] **OT-47** Ok daha gerçekçi görünsün ve arkasında bir iz efekti olsun.
+
+## 14. BÜYÜLER
+
+- [ ] **OT-48** Büyülerin bekleme süresi (cooldown) olsun. Arayüzde görünsün.
+
+## 15. ARAYÜZ
+
+- [ ] **OT-50** Zehirlenince çıkan gösterge büyü arayüzünün üstüne biniyor. Bütün durum göstergelerini (zehir, yanma vb.) çakışmayacak şekilde yeniden yerleştir.
+- [ ] **OT-51** Fontları tamamen değiştir. Karanlık ve mitolojik havaya uysun, Türkçe karakterleri desteklesin. Önce 2–3 öneri gösterilecek.
+
+## 16. AT
+
+- [ ] **OT-52** At, yeni giriş bölümünde (OT-78) evcilleştirilsin. Yağmalanmış Oba'da ata binilemesin. (OT-08'in yerine geçer.)
+- [ ] **OT-53** Kurgan Yazısı'nın arka planında koşan atları kaldır. (OT-10'daki istisna artık geçerli değil.)
+
+## 17. YAĞMALANMIŞ OBA VE ALBASTI
+
+- [ ] **OT-54** Oba'daki hayalet düşmanların görünüşünü değiştir. Arenadakiler hariç en az 2 farklı hayalet türü olsun (görünüşü ve davranışı farklı).
+- [ ] **OT-55** Albastı'yı yendikten sonra yere düşen eşyanın (blok) görünüşünü iyileştir.
+
+## 18. KIRILABİLİR NESNELER VE ALIŞVERİŞ
+
+- [ ] **OT-56** Bütün bölgelerdeki kırılabilir nesneleri gözden geçir ve her bölgenin kendi temasına göre çeşitlendir (Oba'dan başla).
+- [ ] **OT-57** Eşyalar Kut ile değil, kırılabilir nesnelerden düşen ayrı bir şeyle satın alınsın. Hikâyeyle bağlantılı olsun; ne olacağına Claude karar versin ve nedenini yazsın.
+
+## 19. KURGAN YAZISI
+
+- [ ] **OT-58** Siyah Tilki düşman olmasın. Ruhu serbest bırakılması gereken bir tutsak olsun.
+- [ ] **OT-59** Kökü dikili engel (devrik kayın) Kara Orman'ın girişinden kaldırılsın, Kurgan Yazısı'nın sonuna taşınsın.
+
+## 20. KARA ORMAN VE YELBEGEN
+
+- [ ] **OT-60** Yelbegen'in önündeki mini boss için daha fazla alan aç.
+- [ ] **OT-61** Yelbegen: İlk formu çok basit, ikinci formu çok zor. İlk formda can daha yavaş, ikincide biraz daha hızlı azalsın. İkinci formun yeteneklerini yeniden tasarla. (OT-20 ve OT-21 geçerli, geri alma.)
+
+## 21. TEPEGÖZ'ÜN MAĞARASI
+
+- [ ] **OT-62** Sağ alttaki mini boss ve mağaradaki diğer düşmanların görünüşünü sıfırdan tasarla.
+- [ ] **OT-63** Kızgın şiş: Gerçekçi değil. Oyuncu onu bir silah gibi eline alabilsin. Savaş bitince yere bıraksın.
+- [ ] **OT-64** Kınsız kılıç: Kılıcı ruh alsın. Son vuruşu ruh yapsın. Ondan sonra ruh kılıç özelliği kazansın: hem saldırabilsin hem çevreyle etkileşime girebilsin (kesme, kırma, kol çekme vb.).
+
+## 22. BAYTEREK'İN DALLARI VE KARA KUŞ
+
+- [ ] **OT-65** Leylek şu an bir bloktan ibaret. Ya gerçekçi bir leylek yap ya da kaldır.
+- [ ] **OT-66** Kara Kuş savaşı arenaya varılmadan başlıyor. Tetikleyiciyi arenaya taşı.
+- [ ] **OT-67** Kara Kuş'a sadece bloklayıp sersemletince vurulabiliyor. Arenaya birkaç basamak ve platform ekle, oyuncu havadayken de vurabilsin.
+
+## 23. TAMU
+
+- [ ] **OT-68** Gölün üstündeki basamaklardan düşünce oyuncu zemine geri ışınlanmasın. Çok can kaybetsin ve yukarı doğru sıçrayarak basamaklara geri dönsün.
+- [ ] **OT-69** Tamu'dan Kurgan Yazısı'na açılan çıkışı kaldır. Bu çıkış Tamu'nun içinde başka bir odaya açılsın.
+
+## 24. ERLİK HAN
+
+- [ ] **OT-70** Erlik'in arenasını büyüt.
+- [ ] **OT-71** Hata: 3. formda açılan ruh yeteneği oyuncu ölünce açık kalıyor. Ölümde sıfırlansın.
+- [ ] **OT-72** Erlik'in görünüşünü görkemli ve korkutucu bir hale getir.
+- [ ] **OT-73** 2. formun efektlerini düzelt.
+- [ ] **OT-74** 3. forma geçerken karakter uzağa savrulsun.
+- [ ] **OT-75** 3. formda Erlik'in görünüşü değişsin: Üstündeki giysi yırtılsın.
+- [ ] **OT-76** Ruh çekme sahnesi daha görkemli olsun.
+- [ ] **OT-77** Erlik yenilince "alacağını aldı" yazıp oyun bitiyor. Sonlar yapılana kadar en azından bir zafer ekranı olsun.
+
+## 25. GİRİŞ BÖLÜMÜ (EĞİTİCİ + HİKÂYE)
+
+- [ ] **OT-78** Oyunun başına sıfırdan yeni bir giriş bölümü yap: mekaniklerin çoğunu öğretsin, hikâyeyi başlatsın, Yağmalanmış Oba'dan önce gelip oraya açılsın. Öğretilecekler (sırayla): yürüme, zıplama, platformdan inme · takla ve geri takla · hafif, ağır ve havadan saldırı · blok, parry, stun ve sonrası · stamina · kımız ve hızlı yuvalar · yay (yönler, gererek atış) · bedenden ayrılma · kutsal ağaç · ölüm ve Kut · atı evcilleştirme ve binme. Büyü öğretilmesin. Öğretim engelle olsun; ipuçları kısa, `UI.hint` ile ve tuş atamalarına göre (OT-46). Hikâye omurgayla uyumlu, kısa yer tutucu sahneler ve kolay değiştirilebilir. Süre 10–15 dakika. Mekanikler (OT-43 – OT-48) bittikten sonra. Önce `docs/giris_bolumu.md`'ye plan, **onay beklenir**, sonra uygulanır.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -140,5 +221,13 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - **OT-40:** Karar: C (Kutu Kopmuş), teni beyaz, gözleri kızıl. Beş zırhın ve altı silahın bütün sayfaları yeniden üretildi; ruh da aynı siluette. Taslaklar: A Böri (kurt postu; yiğitler kurt kürkü giyerdi, Ögel M2 s. 117), B Kara Tulga (zincir yüzlü, tuğlu miğfer), C Kutu Kopmuş (başı açık, yüzü kızıl boyalı).
 - **OT-41, OT-42:** Öneri onaylandı ve uygulandı (`docs/buyu_onerisi.md`). Davulun ilk vuruşu kalkanın ardındakinin saldırısını da keser; yoksa üç vuruş bitmeden alp vuruluyordu. Kut Çekme'nin toplam canı eskisine yakın (kutu kopmuş düşman başına yaklaşık 45).
 - **OT-39:** Sebep: ilk iki köprü yalnızca ağır zırhta (demir kuyak) kopuyordu, öbür bütün zırhlarla hep taşıyordu. Artık üçü de yalnızca hafif zırhla yürüyeni taşır; orta ya da ağır zırh, koşan, takla atan ve üstüne atlayan koparır. Düğümü çözülen köprü herkesi taşır. Asena'nın sözü de değişti ("ağır geçeni de koşanı da taşımaz"). CL-19 kapandı.
+
+## Kararlar (3. tur)
+
+- **OT-43:** Havadan vuruş her silahta %45 daha ağır (`PlayerStats.air_power`).
+- **OT-44:** Bakılan yönün tersine atılan takla geri takladır. Tuşa basınca alp zaten döndüğü için son 0,24 saniyedeki dönüş de sayılır (`back_roll_window`).
+- **OT-45:** İki anlamı da karşılandı. Kut birliği tuşu O'dan **G**'ye geçti ve erken basış yarım saniye bekler; Tin birlikte daha yavaş gider (saniyede 13 → 9). Sersemleyen düşmanın açık kaldığı süre uzadı: parry 1,6 → 2,2 sn, kut koparma 2,8 → 4 sn; bitirici biraz daha uzaktan da başlar. Gamepad'de birlik yine sol çubuğa basış (boş tuş yok), Ayarlar'dan değişir.
+- **OT-46:** Ayarlar > Kontroller. Çakışan tuş yer değiştirir, tek düğmeyle varsayılana dönülür, fare tuşları da atanır. Menülerin kendi tuşları (Enter, Esc, yönler, Q / E) sabit kaldı ki menüde kilitlenilmesin. Oyundaki bütün ipuçları atanan tuşu ve son kullanılan cihazı gösterir.
+- **OT-47:** Kayın saplı, kartal yelekli, demir temrenli ok; ardında incelen hava izi. Duvara ve toprağa saplanıp kalır. Abası Okçu'nun oku isli sap ve kor temrenle ayrı.
 
 ## Ertelenenler

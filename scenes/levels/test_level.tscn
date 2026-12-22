@@ -27,10 +27,10 @@ offset_right = 360.0
 offset_bottom = 346.0
 theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.8666667, 0.827451, 0.7294118, 1)
-text = "A / D: Yürü     Space: Zıpla     Shift: Takla (basılı tut: Koş)
-J: Hafif saldırı     K: Ağır saldırı (basılı tut: Şarj)
-L: Blok (tam zamanında: Parry)
-R: Kımız iç     E: Dinlen (ağaçta)"
+text = "{move_left} / {move_right}: Yürü     {jump}: Zıpla     {roll}: Takla (basılı tut: Koş)
+{light_attack}: Hafif saldırı     {heavy_attack}: Ağır saldırı (basılı tut: Şarj)
+{block}: Blok (tam zamanında: Parry)
+{heal}: Kımız iç     {interact}: Dinlen (ağaçta)"
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=911240230]
 position = Vector2(80, 256)

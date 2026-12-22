@@ -36,6 +36,7 @@ func _run() -> void:
 	_check("kısa basış alçak zıplatıyor (%.1f px)" % short, short > 4.0 and short < full * 0.7)
 
 	await _test_roll()
+	await _test_back_roll()
 	await _test_sprint()
 
 	_player.position = Vector2(45.5 * 16.0, 250.0)
@@ -51,6 +52,36 @@ func _run() -> void:
 
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## Bakılanın tersine takla: alp yüzünü çevirmeden geriye gider.
+func _test_back_roll() -> void:
+	for side: int in [1, -1]:
+		_player.respawn(_level.get_node("SpawnPoint").position + Vector2(60, 0))
+		_player.facing = side
+		await _frames(20)
+		var start_x := _player.position.x
+		var back := KEY_A if side == 1 else KEY_D
+		_key(back, true)
+		_key(KEY_SHIFT, true)
+		await _frames(4)
+		_key(KEY_SHIFT, false)
+		await _frames(3)
+		_key(back, false)
+		await _frames(8)
+		_check("geri taklada yüz dönmüyor (%d)" % side, _state() == "Roll" and _player.facing == side)
+		await _frames(30)
+		_check("geri takla geriye götürüyor (%d px)" % roundi(_player.position.x - start_x), (_player.position.x - start_x) * side < -40.0)
+	# Koşarken yön değiştirip hemen atılan değil, çoktan dönmüş alp'in taklası ileri taklasıdır.
+	_key(KEY_A, true)
+	await _frames(30)
+	_key(KEY_SHIFT, true)
+	await _frames(4)
+	_key(KEY_SHIFT, false)
+	await _frames(6)
+	_check("çoktan dönmüşse ileri takla", _state() == "Roll" and _player.facing == -1)
+	_key(KEY_A, false)
+	await _frames(40)
 
 
 func _test_roll() -> void:

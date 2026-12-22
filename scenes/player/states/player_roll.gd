@@ -1,13 +1,16 @@
 extends PlayerState
-## Takla iptal edilemez; yönü başlangıçta kilitlenir.
+## Takla iptal edilemez; yönü başlangıçta kilitlenir. Geri taklada alp önündekine bakmayı sürdürür.
 
 var _elapsed := 0.0
+var _side := 1 ## Gidilen yön; bakılanın tersiyse geri takladır
 
 
 func enter() -> void:
 	_elapsed = 0.0
-	player.face_input()
-	player.velocity.x = player.facing * player.roll_speed()
+	_side = player.roll_side()
+	player.velocity.x = _side * player.roll_speed()
+	if _side != player.facing:
+		player.visual.play_reversed()
 
 
 func exit() -> void:
@@ -23,11 +26,11 @@ func physics_update(delta: float) -> void:
 		_elapsed >= stats.iframe_start
 		and _elapsed < stats.iframe_start + stats.iframe_duration
 	)
-	player.velocity.x = player.facing * player.roll_speed()
+	player.velocity.x = _side * player.roll_speed()
 	player.apply_gravity(delta)
 	if _elapsed < stats.roll_duration:
 		return
-	player.velocity.x = player.facing * stats.move_speed
+	player.velocity.x = _side * stats.move_speed
 	if player.try_execute():
 		machine.transition_to(&"Execute")
 	elif player.try_attack(&"light_attack", player.weapon.roll_attack):

@@ -205,7 +205,7 @@ position = Vector2(3328, 320)
 position = Vector2(3296, 432)
 talisman = ExtResource("29_lrww1")
 title = "BAKIR AYNA"
-description = "Ruhun ipi uzar.  I: Heybe"
+description = "Ruhun ipi uzar.  {inventory}: Heybe"
 
 [node name="Bezirgan" parent="." unique_id=1736447617 instance=ExtResource("30_lrww1")]
 position = Vector2(1136, 304)

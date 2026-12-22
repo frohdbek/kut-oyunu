@@ -113,7 +113,8 @@ func _test_finisher() -> void:
 func _test_air_attack() -> void:
 	await _setup(30.0, false)
 	var hp: float = _enemy.health.current
-	var damage: float = _player.weapon.air_attack.damage
+	var damage: float = _player.weapon.air_attack.damage * _player.stats.air_power
+	_check("havadan vuruş ilk yer vuruşundan ağır", damage > _player.weapon.light_combo[0].damage * 1.4)
 	_key(KEY_SPACE, true)
 	await _frames(22)
 	_key(KEY_SPACE, false)

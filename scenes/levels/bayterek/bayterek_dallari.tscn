@@ -140,7 +140,7 @@ position = Vector2(584, 528)
 position = Vector2(616, 640)
 goods = ExtResource("15_5e2f5")
 title = "KARTAL TÜYÜ"
-description = "Dibinde kara bir düğüm.  I: Heybe"
+description = "Dibinde kara bir düğüm.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/bayterek/bayterek_dallari.tscn:tugrul"
 
 [node name="KaraKusArena" parent="." unique_id=1961570455 instance=ExtResource("16_5e2f5")]
@@ -150,7 +150,7 @@ position = Vector2(32, 256)
 position = Vector2(1200, 256)
 goods = ExtResource("17_27oab")
 title = "YADA TAŞI"
-description = "Yağmur taşı.  I: Heybe"
+description = "Yağmur taşı.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/bayterek/bayterek_dallari.tscn:kara_kus"
 
 [node name="ExitToYerUcu" parent="." unique_id=2076935491 instance=ExtResource("8_n13we")]
@@ -450,7 +450,7 @@ position = Vector2(1576, 976)
 position = Vector2(488, 1264)
 spell = ExtResource("36_8f4bj")
 title = "BÖRİ ÇAĞRISI"
-description = "Soyunu bildin; o da seni.  I: Heybe, Kam"
+description = "Soyunu bildin; o da seni.  {inventory}: Heybe, Kam"
 needs_flag = "yayuci"
 
 [node name="KamElbisesi" parent="." unique_id=1812790832 instance=ExtResource("37_il08a")]
@@ -470,7 +470,7 @@ position = Vector2(248, 1792)
 goods = ExtResource("40_2uag6")
 pickup_flag = "polad:bayterek"
 title = "KARA POLAD"
-description = "Yelin sakladığı demir.  I: Heybe"
+description = "Yelin sakladığı demir.  {inventory}: Heybe"
 
 [node name="ArdicKertik" parent="." unique_id=725205306 instance=ExtResource("14_n0jrp")]
 position = Vector2(984, 2240)
@@ -478,7 +478,7 @@ goods = ExtResource("41_i80n3")
 pickup_flag = "sarf:bayterek_ardic"
 amount = 2
 title = "ARDIÇ TÜTSÜSÜ"
-description = "Kertiğe sıkıştırılmış.  I: Heybe"
+description = "Kertiğe sıkıştırılmış.  {inventory}: Heybe"
 
 [node name="MerhemBulut" parent="." unique_id=1496329895 instance=ExtResource("14_n0jrp")]
 position = Vector2(1528, 1600)
@@ -486,7 +486,7 @@ goods = ExtResource("42_wbb2f")
 pickup_flag = "sarf:bayterek_merhem"
 amount = 2
 title = "DAĞ ÇİÇEĞİ MERHEMİ"
-description = "Bulutun ıslattığı bez içinde.  I: Heybe"
+description = "Bulutun ıslattığı bez içinde.  {inventory}: Heybe"
 
 [node name="KurutKaz" parent="." unique_id=61656182 instance=ExtResource("14_n0jrp")]
 position = Vector2(248, 1456)
@@ -494,7 +494,7 @@ goods = ExtResource("43_32h46")
 pickup_flag = "sarf:bayterek_kurut"
 amount = 2
 title = "KURUT"
-description = "Kazın önüne bırakılmış.  I: Heybe"
+description = "Kazın önüne bırakılmış.  {inventory}: Heybe"
 
 [node name="KakEtAy" parent="." unique_id=24887534 instance=ExtResource("14_n0jrp")]
 position = Vector2(1656, 976)
@@ -502,7 +502,7 @@ goods = ExtResource("44_wnsg2")
 pickup_flag = "sarf:bayterek_kak_et"
 amount = 2
 title = "KAK ET"
-description = "Ay ışığında kurumuş.  I: Heybe"
+description = "Ay ışığında kurumuş.  {inventory}: Heybe"
 
 [node name="YankiKertik" parent="." unique_id=1097480759 instance=ExtResource("45_ic1q1")]
 position = Vector2(608, 2130)

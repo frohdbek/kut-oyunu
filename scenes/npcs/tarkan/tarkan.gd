@@ -14,7 +14,7 @@ var _line := 0
 
 
 func _ready() -> void:
-	look.prompt.text = "E: Örse yaklaş"
+	UI.write(look.prompt, "{interact}: Örse yaklaş")
 	look.interacted.connect(_on_look)
 
 

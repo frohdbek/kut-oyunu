@@ -17,7 +17,7 @@ var is_silent := false
 
 
 func _ready() -> void:
-	look.prompt.text = "E: Konuş"
+	UI.write(look.prompt, "{interact}: Konuş")
 	look.interacted.connect(_on_look)
 	menu.finished.connect(_on_finished)
 

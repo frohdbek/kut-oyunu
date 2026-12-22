@@ -330,13 +330,13 @@ goods = ExtResource("33_imm6n")
 pickup_flag = "sarf:dag_merhem_1"
 amount = 2
 title = "DAĞ ÇİÇEĞİ MERHEMİ"
-description = "Çobanın bıraktığı çömlek. Heybeye girdi.  I: Heybe"
+description = "Çobanın bıraktığı çömlek. Heybeye girdi.  {inventory}: Heybe"
 
 [node name="DokuzDugum" parent="." unique_id=1024087647 instance=ExtResource("34_6qvu3")]
 position = Vector2(320, 992)
 talisman = ExtResource("35_dl5rd")
 title = "DOKUZ DÜĞÜMLÜ BÖRK"
-description = "Düğümler uzun tutar.  I: Heybe"
+description = "Düğümler uzun tutar.  {inventory}: Heybe"
 
 [node name="Kazanci3" parent="." unique_id=1446122094 instance=ExtResource("kazanci")]
 position = Vector2(2720, 672)
@@ -351,7 +351,7 @@ position = Vector2(2848, 864)
 position = Vector2(2880, 864)
 goods = ExtResource("37_pf734")
 title = "KAZAN KULPU"
-description = "Dokuz kulptan biri.  I: Heybe"
+description = "Dokuz kulptan biri.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/magara/tepegoz_magarasi.tscn:asci_basi"
 
 [node name="TarkanUsta" parent="." unique_id=1626057782 instance=ExtResource("38_ntyd0")]
@@ -362,7 +362,7 @@ position = Vector2(2912, 864)
 goods = ExtResource("39_77g02")
 pickup_flag = "polad:asci"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/magara/tepegoz_magarasi.tscn:asci_basi"
 
 [node name="PoladYarik" parent="." unique_id=1028726301 instance=ExtResource("32_kls46")]
@@ -370,7 +370,7 @@ position = Vector2(352, 992)
 goods = ExtResource("39_77g02")
 pickup_flag = "polad:yarik"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 
 [node name="PlantedComak" parent="." unique_id=927106771 instance=ExtResource("40_77g02")]
 position = Vector2(500, 384)

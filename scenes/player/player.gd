@@ -29,7 +29,7 @@ const STATE_SOUNDS: Dictionary[StringName, StringName] = {
 	&"Spirit": &"spirit_leave",
 }
 ## Gamepad'de kemer: blok basılıyken yön tuşları. Eylemlerin kendi işi o sırada yapılmaz.
-const PAD_BELT: Array[StringName] = [&"interact", &"switch_weapon", &"call_horse", &"switch_spell"]
+const PAD_BELT: Array[StringName] = [&"dpad_up", &"dpad_right", &"dpad_down", &"dpad_left"]
 const QUICK: Array[StringName] = [&"quick_1", &"quick_2", &"quick_3", &"quick_4"]
 const STEP_ANIMATIONS: Array[StringName] = [&"Run", &"Sprint", &"Ride_move"]
 
@@ -86,6 +86,7 @@ var _parry_left := 0.0
 var _parry_cooldown_left := 0.0
 var _roll_armed := false
 var _just_unpaused := false
+var _turned_ago := INF ## Son dönüşten beri geçen süre, sn
 var _switch_held := -1.0 ## Büyü değiştirme tuşunun basılı süresi; -1 basılı değil
 var _roll_held := 0.0
 var _sprint_exhausted := false
@@ -151,6 +152,7 @@ func _notification(what: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	_slow_left = maxf(_slow_left - delta, 0.0)
+	_turned_ago += delta
 	# Menüyü kapatan basış (gamepad B) aynı karede oyuna da geçmesin.
 	if not _just_unpaused and not input_locked:
 		_read_input(delta)
@@ -297,7 +299,22 @@ func apply_friction(delta: float) -> void:
 func face_input() -> void:
 	var direction := move_input()
 	if not is_zero_approx(direction):
-		facing = 1 if direction > 0.0 else -1
+		var side := 1 if direction > 0.0 else -1
+		if side != facing:
+			_turned_ago = 0.0
+		facing = side
+
+
+## Taklanın yönü. Baktığı yönün tersine (ya da tuşa basınca daha yeni dönmüşken) atılan takla geri takladır:
+## alp yüzünü önündekinden çevirmez.
+func roll_side() -> int:
+	var direction := move_input()
+	if is_zero_approx(direction):
+		return facing
+	var side := 1 if direction > 0.0 else -1
+	if side == facing and _turned_ago <= stats.back_roll_window:
+		facing = -side
+	return side
 
 
 # try_* işlevleri: istek varsa ve izin varsa isteği tüketip true döner.
@@ -799,9 +816,9 @@ func _read_belt() -> void:
 	var on_pad := UI.device == UI.Device.PAD and Input.is_action_pressed(&"block")
 	for slot in QUICK.size():
 		if Input.is_action_just_pressed(QUICK[slot]) or (on_pad and Input.is_action_just_pressed(PAD_BELT[slot])):
-			_buffers.erase(PAD_BELT[slot])
-			if on_pad and PAD_BELT[slot] == &"switch_spell":
-				_switch_held = -1.0 # LB ile basılan yön tuşu kemerindir
+			if on_pad: # Blokla basılan yön tuşu kemerindir; o tuşun kendi eylemi düşer
+				_buffers.clear()
+				_switch_held = -1.0
 			use_quick(slot)
 
 
@@ -1141,7 +1158,7 @@ func _read_input(delta: float) -> void:
 		_buffers[action] -= delta
 	for action: StringName in [&"jump", &"heal", &"spirit", &"interact", &"spell", &"call_horse", &"unity"]:
 		if Input.is_action_just_pressed(action):
-			_buffers[action] = stats.input_buffer_time
+			_buffers[action] = stats.unity_buffer_time if action == &"unity" else stats.input_buffer_time
 	for action: StringName in [&"light_attack", &"heavy_attack", &"switch_weapon"]:
 		if Input.is_action_just_pressed(action):
 			_buffers[action] = stats.attack_buffer_time

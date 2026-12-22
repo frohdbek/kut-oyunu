@@ -19,6 +19,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	GameManager.goods_changed.connect(queue_redraw)
 	UI.device_changed.connect(queue_redraw)
+	Keys.changed.connect(queue_redraw)
 
 
 ## Kullanılan yuva altın, kullanılamayan kızıl çakar.
@@ -47,11 +48,19 @@ func _draw() -> void:
 			draw_texture_rect(item.icon, Rect2(at + pad, Vector2(icon_size, icon_size)), false,
 					Color.WHITE if count > 0 else Color(0.4, 0.4, 0.5, 0.5))
 			_write(font, at + Vector2(0.0, 19.0), str(count), HORIZONTAL_ALIGNMENT_RIGHT, Color(0.96, 0.9, 0.78))
-		var key: String = PAD_KEYS[slot] if UI.device == UI.Device.PAD else str(slot + 1)
+		var key := _key(slot)
 		_write(font, at + Vector2(2.0, 7.0), key, HORIZONTAL_ALIGNMENT_LEFT, Color(0.83, 0.66, 0.31))
 		if _flash[slot] > 0.0:
 			draw_rect(Rect2(at + Vector2.ONE, Vector2(SLOT.get_size()) - Vector2(2, 2)),
 					Color(_flash_color, 0.6 * _flash[slot] / flash_time))
+
+
+## Gamepad'de kemerin kendi tuşu atanmamışsa blokla basılan yön tuşunun oku.
+func _key(slot: int) -> String:
+	var action := "quick_%d" % (slot + 1)
+	if UI.device == UI.Device.PAD and Keys.events_of(action, Keys.Device.PAD).is_empty():
+		return PAD_KEYS[slot]
+	return UI.key(action).left(4)
 
 
 func _write(font: Font, at: Vector2, text: String, side: HorizontalAlignment, color: Color) -> void:

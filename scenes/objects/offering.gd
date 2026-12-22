@@ -7,7 +7,7 @@ extends Node2D
 enum Gift { TAS, OK, SACI, BEZ }
 
 const FLAG := "adak:"
-const PROMPTS := ["E: Taş koy", "E: Ok bırak", "E: Saçı saç", "E: Bez bağla"]
+const PROMPTS := ["{interact}: Taş koy", "{interact}: Ok bırak", "{interact}: Saçı saç", "{interact}: Bez bağla"]
 const EMPTY_FLASK := "Tulum boş."
 
 @export var offering_id := "" ## Bütün oyunda benzersiz olmalı; kayıtta kullanılır
@@ -27,7 +27,7 @@ var is_done := false
 
 func _ready() -> void:
 	add_to_group(&"offerings")
-	look.prompt.text = PROMPTS[gift]
+	UI.write(look.prompt, PROMPTS[gift])
 	look.interacted.connect(_on_offer)
 	sprite.visible = gift == Gift.TAS
 	if GameManager.has_flag(_flag()):

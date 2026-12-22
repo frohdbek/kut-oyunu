@@ -5,7 +5,7 @@
 
 [node name="TepegozResmi" instance=ExtResource("lore")]
 lines = PackedStringArray("Aşı boyası, parmakla sürülmüş. Üç resim, üç adam. Hiçbiri geri dönüp dördüncüyü çizmemiş.", "İlkinde ocaktaki şiş. İkincisinde suya eğilen göz.", "Sonuncusunda kılıç, zincirinden kendi inmiş.")
-prompt_text = "E: Duvardaki resme bak"
+prompt_text = "{interact}: Duvardaki resme bak"
 flag = "soz:tepegoz_resmi"
 
 [node name="Picture" type="Sprite2D" parent="." index="0"]

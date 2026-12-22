@@ -88,7 +88,7 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.72, 0.38, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "E: Kızgın şişi kap"
+text = "{interact}: Kızgın şişi kap"
 horizontal_alignment = 1
 
 [node name="Held" type="AnimatedSprite2D" parent="."]
@@ -108,7 +108,7 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.72, 0.38, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "J: Göze sapla"
+text = "{light_attack}: Göze sapla"
 horizontal_alignment = 1
 
 [node name="Sword" type="Node2D" parent="."]
@@ -144,7 +144,7 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.75, 0.94, 1, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "J: Başını kes"
+text = "{light_attack}: Başını kes"
 horizontal_alignment = 1
 
 [node name="Knot" type="Node2D" parent="Sword" groups=["spirit_seals", "spirit_sight"]]
@@ -173,7 +173,7 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "E: Kınsız kılıcı al"
+text = "{interact}: Kınsız kılıcı al"
 horizontal_alignment = 1
 
 [node name="Door" type="StaticBody2D" parent="."]

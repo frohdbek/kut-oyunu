@@ -20,7 +20,7 @@ var is_free := true
 
 func _ready() -> void:
 	is_free = partner == null
-	look.prompt.text = "E: Kolu çek"
+	UI.write(look.prompt, "{interact}: Kolu çek")
 	look.interacted.connect(pull)
 	if GameManager.has_flag(_flag()):
 		_set_pulled(true)

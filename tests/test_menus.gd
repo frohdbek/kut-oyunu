@@ -29,6 +29,7 @@ func _run() -> void:
 	await _scene_ready()
 	root.get_node("UI").intro_seen = false # Autoload kendi ayar dosyasını ilk karede okur; ondan sonra sıfırlanır
 	await _test_first_launch()
+	await _test_keys()
 	await _test_pause()
 	await _test_rest_menu()
 	await _test_death_screen()
@@ -203,6 +204,44 @@ func _scene_ready() -> void:
 			break
 		await physics_frame
 	await _frames(3)
+
+
+## Tuş atama: klavye ve gamepad ayrı, çakışan tuş yer değiştirir, dosyaya yazılır, yazılar değişir.
+func _test_keys() -> void:
+	var keys: Node = root.get_node("Keys")
+	var ui: Node = root.get_node("UI")
+	keys.settings_path = "user://test_keys.cfg"
+	keys.reset()
+	var menu: CanvasLayer = load("res://scenes/ui/settings_menu.tscn").instantiate()
+	root.add_child(menu)
+	menu.open()
+	menu.show_page(2)
+	await _frames(4)
+	var jump: Button
+	for button: Button in menu._key_buttons():
+		if button.get_meta(&"action") == "jump" and button.get_meta(&"device") == 0:
+			jump = button
+	_check("Kontroller'de her eylemin iki tuşu var", menu._key_buttons().size() == keys.ACTIONS.size() * 2 and jump.text == "Space")
+	jump.grab_focus()
+	await _tap(KEY_ENTER)
+	_check("Enter yeni tuşu bekletiyor", menu.is_waiting())
+	await _tap(KEY_J)
+	_check("yeni tuş atanıyor", not menu.is_waiting() and keys.label("jump") == "J" and jump.text == "J")
+	_check("çakışan eylem eski tuşu alıyor", keys.label("light_attack") == "Space")
+	_check("gamepad ataması ayrı kalıyor", keys.label("jump", 1) == "A" and keys.label("light_attack", 1) == "X")
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_RIGHT_STICK
+	keys.bind("unity", 1, pad)
+	_check("gamepad tuşu atanıyor", keys.label("unity", 1) == "Sağ çubuğa bas" and keys.label("map", 1) == "Sol çubuğa bas")
+	_check("yazıdaki tuş adı değişiyor", ui.fill("{light_attack}: Vur").ends_with(": Vur") and keys.fill("{light_attack}: Vur") == "Space: Vur")
+	keys.load_settings()
+	_check("atamalar dosyadan okunuyor", keys.label("jump") == "J" and keys.label("unity", 1) == "Sağ çubuğa bas")
+	await _tap(KEY_ENTER)
+	await _tap(KEY_ESCAPE)
+	_check("Esc vazgeçiyor, menü açık kalıyor", not menu.is_waiting() and menu.visible and keys.label("jump") == "J")
+	menu.reset_button.pressed.emit()
+	_check("varsayılana dönüyor", keys.label("jump") == "Space" and keys.label("map", 1) == "Sağ çubuğa bas")
+	menu.free()
 
 
 func _tap(code: Key) -> void:

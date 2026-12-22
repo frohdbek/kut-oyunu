@@ -31,6 +31,7 @@ extends Resource
 @export var roll_speed := 165.0
 @export var roll_duration := 0.45
 @export var roll_stamina_cost := 22.0
+@export var back_roll_window := 0.24 ## Dönüşten bu kadar sonra atılan takla geri takla sayılır, sn
 @export var roll_cooldown := 0.15
 @export var iframe_start := 0.04 ## Takla başladıktan kaç sn sonra dokunulmazlık başlar
 @export var iframe_duration := 0.25
@@ -77,6 +78,8 @@ extends Resource
 @export var parry_cooldown := 0.5 ## Tuşa art arda basarak parry yapılmasını engeller, sn
 @export var guard_break_duration := 0.9 ## Blokta stamina bitince sersemleme, sn
 @export var recoil_speed := 110.0 ## Vuruş kalkana çarpınca geri sekme hızı
+@export var air_power := 1.45 ## Havadan vuruşun hasar çarpanı
+@export var unity_buffer_time := 0.5 ## Birlik tuşu erken basılsa da bu kadar bekler, sn
 @export var air_hit_lift := 120.0 ## Havadaki vuruş isabet edince yukarı itme hızı
 @export var hurt_duration := 0.35
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
@@ -85,8 +88,8 @@ extends Resource
 @export_range(0.1, 1.0) var slow_scale := 0.55 ## Üzüt değerken yürüyüş hızı çarpanı
 @export var spirit_drain := 22.0 ## Ruh dışarıdayken saniyede giden Tin
 @export var rip_cost := 35.0 ## Kut koparmanın Tin bedeli
-@export var rip_stun := 2.8 ## Kutu koparılan düşmanın savunmasız kaldığı süre, sn
-@export var execute_range := 52.0 ## Kutsuz düşmana bitirici vuruş mesafesi, px
+@export var rip_stun := 4.0 ## Kutu koparılan düşmanın savunmasız kaldığı süre, sn
+@export var execute_range := 64.0 ## Kutsuz düşmana bitirici vuruş mesafesi, px
 @export var execute_height := 24.0
 @export var execute_tin := 30.0 ## Bitirici vuruşun kazandırdığı Tin
 @export var rip_hit_stop := 6
@@ -99,7 +102,7 @@ extends Resource
 @export var sight_fade := 0.25
 
 @export_group("Birlik")
-@export var unity_drain := 13.0 ## Kut bedenle birken saniyede giden Tin
+@export var unity_drain := 9.0 ## Kut bedenle birken saniyede giden Tin
 @export var unity_minimum := 20.0 ## Bundan az Tin varken birlik kurulmaz
 @export var unity_tin_per_hit := 0.0 ## Birlikteyken vuruşun doldurduğu Tin; Tin birlik dışında toplanır
 

@@ -26,6 +26,8 @@ var device := Device.KEYBOARD
 var settings_path := "user://settings.cfg"
 var intro_seen := false ## Açılış sahnesi bir kez görülünce bir daha gösterilmez
 
+const KEY_TEXT := &"key_texts" ## Yazısında {eylem} geçen etiketlerin grubu
+
 var _tweens: Dictionary[Control, Tween] = {}
 
 
@@ -33,6 +35,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
 	get_tree().node_added.connect(_on_node_added)
+	Keys.changed.connect(_refresh_keys)
+	device_changed.connect(_refresh_keys)
 
 
 func _input(event: InputEvent) -> void:
@@ -50,8 +54,31 @@ func _input(event: InputEvent) -> void:
 func hint(pairs: Array) -> String:
 	var parts: Array[String] = []
 	for pair: Array in pairs:
-		parts.append("%s  %s" % [KEYS[pair[0]][device], pair[1]])
+		parts.append("%s  %s" % [KEYS[pair[0]][device] if pair[0] in KEYS else key(pair[0]), pair[1]])
 	return "     ".join(parts)
+
+
+## Oyun eyleminin, son kullanılan cihazdaki tuşu.
+func key(action: String) -> String:
+	return Keys.label(action, device as Keys.Device)
+
+
+## Yazıdaki {eylem} yerlerine o anki cihazın tuşunu koyar.
+func fill(text: String) -> String:
+	return Keys.fill(text, device as Keys.Device)
+
+
+## Etiketin yazısı; {eylem} geçiyorsa tuş ya da cihaz değişince kendiliğinden yenilenir.
+func write(label: Label, text: String) -> void:
+	label.set_meta(KEY_TEXT, text)
+	if text.contains("{"):
+		label.add_to_group(KEY_TEXT)
+	label.text = fill(text)
+
+
+func _refresh_keys() -> void:
+	for label: Label in get_tree().get_nodes_in_group(KEY_TEXT):
+		label.text = fill(label.get_meta(KEY_TEXT))
 
 
 ## Paneli kısa bir kayma ve belirmeyle açar. Efekt düzeyi Düşük'teyse anında görünür.
@@ -96,6 +123,8 @@ func load_settings() -> void:
 
 # Fareyle üstüne gelinen düğme seçilir; böylece seçili öğe hep tektir ve hep bellidir.
 func _on_node_added(node: Node) -> void:
+	if node is Label and node.text.contains("{"):
+		write(node, node.text)
 	if node is BaseButton or node is Slider:
 		var control := node as Control
 		if not control.mouse_entered.is_connected(_hover.bind(control)):

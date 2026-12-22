@@ -71,7 +71,7 @@ func _test_belt() -> void:
 	ui.device = ui.Device.PAD
 	Input.action_press(&"block")
 	await _frames(6)
-	await _tap(&"switch_weapon")
+	await _tap(&"dpad_right")
 	Input.action_release(&"block")
 	_check("gamepad: LB basılıyken sağ ok ikinci yuvayı kullanıyor", _game.goods_count("merhem") == 0)
 	ui.device = ui.Device.KEYBOARD

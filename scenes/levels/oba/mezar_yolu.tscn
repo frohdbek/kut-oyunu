@@ -183,7 +183,7 @@ goods = ExtResource("21_d2m3g")
 pickup_flag = "sarf:mezar_kurut"
 amount = 2
 title = "KURUT"
-description = "Ölünün yol azığı.  I: Heybe"
+description = "Ölünün yol azığı.  {inventory}: Heybe"
 
 [node name="MerhemAna" parent="." unique_id=562777893 instance=ExtResource("20_21lk8")]
 position = Vector2(760, 672)
@@ -191,14 +191,14 @@ goods = ExtResource("22_fwl1b")
 pickup_flag = "sarf:mezar_merhem"
 amount = 2
 title = "DAĞ ÇİÇEĞİ MERHEMİ"
-description = "Beşiğin yanında duruyordu.  I: Heybe"
+description = "Beşiğin yanında duruyordu.  {inventory}: Heybe"
 
 [node name="PoladKam" parent="." unique_id=1161300200 instance=ExtResource("20_21lk8")]
 position = Vector2(1192, 304)
 goods = ExtResource("23_lf8xn")
 pickup_flag = "polad:mezar"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 
 [node name="YankiYol" parent="." unique_id=266899545 instance=ExtResource("24_06myf")]
 position = Vector2(192, 206)
@@ -403,7 +403,7 @@ guide_lines = PackedStringArray("Sarısı kaçar, karası kaçmaz. Aşağıda du
 position = Vector2(1128, 1024)
 goods = ExtResource("36_2jl8h")
 title = "ÇALINAN CAN"
-description = "Kök düğümünü ruhunla çöz.  I: Heybe"
+description = "Kök düğümünü ruhunla çöz.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
 
 [node name="KokDuvari" parent="." unique_id=1655990487 instance=ExtResource("37_ajqw4")]

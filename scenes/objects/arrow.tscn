@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/projectile.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/arrow.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/arrow_kara_lit.tres" id="2"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(10, 4)

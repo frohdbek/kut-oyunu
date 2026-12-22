@@ -6,7 +6,7 @@ extends StaticBody2D
 @export_enum("Sol:-1", "Kolla:0", "Sağ:1") var opens_from := 1 ## Oyuncu hangi taraftaysa açabilir; 0 ise yalnızca kol (open) açar
 @export var open_height := 60.0 ## Kapının yukarı kalkma mesafesi, px
 @export var open_time := 0.9
-@export var open_text := "E: Kapıyı aç"
+@export var open_text := "{interact}: Kapıyı aç"
 @export var locked_text := "Bu taraftan açılmıyor"
 @export var lever_text := "Bir kolla kalkıyor olmalı"
 @export var topple := 0.0 ## Derece; 0 değilse kapı kalkmaz, bu yöne devrilip kenardan düşer (devrik ağaç gibi engeller)
@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if interactable.player != null:
-		interactable.prompt.text = lever_text if opens_from == 0 else (open_text if _is_on_opening_side() else locked_text)
+		UI.write(interactable.prompt, lever_text if opens_from == 0 else (open_text if _is_on_opening_side() else locked_text))
 
 
 func _on_interacted() -> void:

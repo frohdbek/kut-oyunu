@@ -146,7 +146,7 @@ line = "Bana verileni aldım. Veren senin hanındı, alan ben."
 position = Vector2(520, 480)
 talisman = ExtResource("ek5")
 title = "ARBAĞ"
-description = "Zehir çok az işler.  I: Heybe"
+description = "Zehir çok az işler.  {inventory}: Heybe"
 
 [node name="Ocak" parent="." unique_id=121936638 instance=ExtResource("13_2vria")]
 position = Vector2(400, 192)
@@ -384,7 +384,7 @@ goods = ExtResource("35_ml2ji")
 pickup_flag = "sarf:tamu_merhem"
 amount = 2
 title = "DAĞ ÇİÇEĞİ MERHEMİ"
-description = "Bir kam buraya kadar taşımış.  I: Heybe"
+description = "Bir kam buraya kadar taşımış.  {inventory}: Heybe"
 
 [node name="ArdicKovuk" parent="." unique_id=1069397364 instance=ExtResource("34_tmmj5")]
 position = Vector2(1256, 672)
@@ -392,7 +392,7 @@ goods = ExtResource("36_thdr4")
 pickup_flag = "sarf:tamu_ardic"
 amount = 3
 title = "ARDIÇ TÜTSÜSÜ"
-description = "Yanmamış. Yakacak vakti olmamış.  I: Heybe"
+description = "Yanmamış. Yakacak vakti olmamış.  {inventory}: Heybe"
 
 [node name="KakEtAda" parent="." unique_id=23138961 instance=ExtResource("34_tmmj5")]
 position = Vector2(1296, 992)
@@ -400,7 +400,7 @@ goods = ExtResource("37_m25lr")
 pickup_flag = "sarf:tamu_kak_et"
 amount = 2
 title = "KAK ET"
-description = "Suyun ortasında, birinin azığı.  I: Heybe"
+description = "Suyun ortasında, birinin azığı.  {inventory}: Heybe"
 
 [node name="ArdicOrs" parent="." unique_id=460895452 instance=ExtResource("34_tmmj5")]
 position = Vector2(2328, 784)
@@ -408,7 +408,7 @@ goods = ExtResource("36_thdr4")
 pickup_flag = "sarf:tamu_ardic_2"
 amount = 2
 title = "ARDIÇ TÜTSÜSÜ"
-description = "Demirhanenin isinden uzakta.  I: Heybe"
+description = "Demirhanenin isinden uzakta.  {inventory}: Heybe"
 
 [node name="KurutYol" parent="." unique_id=121745493 instance=ExtResource("34_tmmj5")]
 position = Vector2(136, 1344)
@@ -416,14 +416,14 @@ goods = ExtResource("38_alcrm")
 pickup_flag = "sarf:tamu_kurut"
 amount = 3
 title = "KURUT"
-description = "Geldiğin yerin azığı.  I: Heybe"
+description = "Geldiğin yerin azığı.  {inventory}: Heybe"
 
 [node name="PoladTemir" parent="." unique_id=112931851 instance=ExtResource("34_tmmj5")]
 position = Vector2(3640, 928)
 goods = ExtResource("39_a0ssw")
 pickup_flag = "polad:temir_kan"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/tamu/tamu.tscn:temir_kan"
 
 [node name="PoladCol" parent="." unique_id=1217159514 instance=ExtResource("34_tmmj5")]
@@ -431,7 +431,7 @@ position = Vector2(3128, 1184)
 goods = ExtResource("39_a0ssw")
 pickup_flag = "polad:tamu_col"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 
 [node name="TilsimYutpa" parent="." unique_id=628529019 instance=ExtResource("40_h25g7")]
 position = Vector2(248, 992)
@@ -444,7 +444,7 @@ needs_flag = "res://scenes/levels/tamu/tamu.tscn:yutpa"
 position = Vector2(2728, 1280)
 talisman = ExtResource("41_yoxnw")
 title = "KAM ÇINGIRAĞI"
-description = "Ruhun yolda oyalanmaz.  I: Heybe"
+description = "Ruhun yolda oyalanmaz.  {inventory}: Heybe"
 
 [node name="YankiKam" parent="." unique_id=274186879 instance=ExtResource("22_6ywsp")]
 position = Vector2(1376, 658)

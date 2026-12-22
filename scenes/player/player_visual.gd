@@ -11,10 +11,12 @@ var unity := 0.0 ## 0 beden, 1 kut haline gelmiş
 var cast_pose := &"" ## Yapılan büyünün hareketi (`Cast_<id>`)
 var _shot_pose := "" ## Nişan yönünün saldırı animasyonu; düz atışta boş
 var _unity_tween: Tween
+var _is_reversed := false
 
 
 ## Her büyünün kendi hareketi vardır; çizimi olmayan sayfa ortak davul hareketini oynatır.
 func play(animation: StringName) -> void:
+	_is_reversed = false
 	super(cast_pose if animation == &"Cast" and sprite.sprite_frames.has_animation(cast_pose) else animation)
 
 
@@ -22,6 +24,17 @@ func play(animation: StringName) -> void:
 func replay_cast(from_frame: int) -> void:
 	play(&"Cast")
 	sprite.set_frame_and_progress(from_frame, 0.0)
+
+
+## Geri takla: aynı hareket sondan başa oynar.
+func play_reversed() -> void:
+	_is_reversed = true
+	sprite.play(&"Roll", -1.0, true)
+
+
+func set_motion(forward_speed: float) -> void:
+	if not _is_reversed:
+		super(forward_speed)
 
 
 func set_unity(active: bool) -> void:

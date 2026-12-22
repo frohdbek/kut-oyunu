@@ -25,6 +25,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hide()
 	UI.device_changed.connect(queue_redraw)
+	Keys.changed.connect(queue_redraw)
 
 
 func bind(player: Player) -> void:
@@ -115,7 +116,7 @@ func _draw() -> void:
 			draw_line(center + Vector2(-9, 9), center + Vector2(9, -9), Color(0.05, 0.02, 0.06), 4.0)
 			draw_line(center + Vector2(-9, 9), center + Vector2(9, -9), Color(0.78, 0.2, 0.22), 2.0)
 		if is_chosen:
-			write(self, font, center + Vector2(-16, 22), "RT" if UI.device == UI.Device.PAD else "C", Color(0.83, 0.66, 0.31))
+			write(self, font, center + Vector2(-16, 22), UI.key("spell"), Color(0.83, 0.66, 0.31))
 			write(self, font, center + Vector2(-6, 22), cost_text(), Color(0.95, 0.45, 0.4) if poor else Color(0.62, 0.84, 1.0), 20.0)
 			if _name_left > 0.0 and not is_revealing():
 				write(self, font, Vector2(step * GameManager.SPELL_SLOTS + 6, 17), item.display_name,

@@ -254,8 +254,8 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.72156864, 0.68235296, 0.59607846, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "A / D: Yürü     Space: Zıpla
-Shift: Takla (basılı tut: Koş)"
+text = "{move_left} / {move_right}: Yürü     {jump}: Zıpla
+{roll}: Takla (basılı tut: Koş)"
 
 [node name="Hint2" type="Label" parent="." unique_id=1378537199]
 offset_left = 600.0
@@ -267,8 +267,8 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.72156864, 0.68235296, 0.59607846, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "E: Etkileşim
-R: Kımız iç"
+text = "{interact}: Etkileşim
+{heal}: Kımız iç"
 
 [node name="Hint3" type="Label" parent="." unique_id=1743637041]
 offset_left = 688.0
@@ -280,8 +280,8 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.72156864, 0.68235296, 0.59607846, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "J: Hafif saldırı     K: Ağır saldırı (basılı tut: Şarj)
-L: Blok (tam zamanında: Parry)"
+text = "{light_attack}: Hafif saldırı     {heavy_attack}: Ağır saldırı (basılı tut: Şarj)
+{block}: Blok (tam zamanında: Parry)"
 
 [node name="Hint4" type="Label" parent="." unique_id=821484550]
 offset_left = 72.0
@@ -293,9 +293,9 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.72156864, 0.68235296, 0.59607846, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "Q: Ruhunu ayır / bedene dön
-W A S D: Uç
-J: Kut kopar, düğüm çöz, bitir"
+text = "{spirit}: Ruhunu ayır / bedene dön
+{move_up} {move_left} {move_down} {move_right}: Uç
+{light_attack}: Kut kopar, düğüm çöz, bitir"
 
 [node name="KaraGolge1" parent="." unique_id=1927648488 instance=ExtResource("12_l7wk4")]
 position = Vector2(864, 288)
@@ -484,7 +484,7 @@ goods = ExtResource("32_8cvb8")
 pickup_flag = "sarf:oba_kece_1"
 amount = 2
 title = "KEÇE KÜLÜ"
-description = "Yanmış çadırın keçesi. Heybeye girdi.  I: Heybe"
+description = "Yanmış çadırın keçesi. Heybeye girdi.  {inventory}: Heybe"
 
 [node name="KeceKulu2" parent="." unique_id=1890679434 instance=ExtResource("31_ey5vg")]
 position = Vector2(1760, 320)
@@ -492,13 +492,13 @@ goods = ExtResource("32_8cvb8")
 pickup_flag = "sarf:oba_kece_2"
 amount = 2
 title = "KEÇE KÜLÜ"
-description = "Yanmış çadırın keçesi. Heybeye girdi.  I: Heybe"
+description = "Yanmış çadırın keçesi. Heybeye girdi.  {inventory}: Heybe"
 
 [node name="Alazlama" parent="." unique_id=1090032777 instance=ExtResource("33_28sba")]
 position = Vector2(448, 416)
 spell = ExtResource("34_esg4b")
 title = "ALAZLAMA"
-description = "Ateşle arıtma.  I: Heybe, Kam"
+description = "Ateşle arıtma.  {inventory}: Heybe, Kam"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:sari_albasti"
 
 [node name="GizliDuvar" parent="." unique_id=1752130452 instance=ExtResource("35_s7lmr")]
@@ -512,7 +512,7 @@ position = Vector2(2320, 656)
 position = Vector2(2640, 656)
 talisman = ExtResource("37_nlgkv")
 title = "KIZIL ŞERİT"
-description = "Ruhani yaratıklar az yaralar.  I: Heybe"
+description = "Ruhani yaratıklar az yaralar.  {inventory}: Heybe"
 
 [node name="GizliOdaLore" parent="." unique_id=2073629748 instance=ExtResource("29_28sba")]
 position = Vector2(2560, 656)
@@ -539,14 +539,14 @@ call_at = PackedFloat32Array(0.66, 0.33)
 position = Vector2(2660, 656)
 spell = ExtResource("40_bqfv7")
 title = "KUT ÇEKME"
-description = "Kopan kut boşa gitmez.  I: Heybe, Kam"
+description = "Kopan kut boşa gitmez.  {inventory}: Heybe, Kam"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
 
 [node name="BalbalTasi" parent="." unique_id=1099693660 instance=ExtResource("31_ey5vg")]
 position = Vector2(2700, 656)
 goods = ExtResource("41_7nn3s")
 title = "BALBAL TAŞI PARÇASI"
-description = "Hanın gömülen satırı.  I: Heybe"
+description = "Hanın gömülen satırı.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
 
 [node name="Uzut1" parent="." unique_id=484264100 instance=ExtResource("42_x2su1")]
@@ -570,7 +570,7 @@ position = Vector2(2740, 656)
 goods = ExtResource("44_7nn3s")
 pickup_flag = "polad:balbal"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
 
 [node name="Kirik1" parent="." unique_id=1976343762 instance=ExtResource("ek1")]
@@ -705,7 +705,7 @@ position = Vector2(352, 320)
 position = Vector2(1480, 224)
 talisman = ExtResource("talisman_kutas")
 title = "KUTAS"
-description = "Yiğitlerin işareti. I: Heybe"
+description = "Yiğitlerin işareti. {inventory}: Heybe"
 
 [node name="HorseZone" type="Node2D" parent="." unique_id=1800172217]
 position = Vector2(1990, 256)

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/devrik_kayin_lit.tres" id="image"]
 
 [node name="DevrikKayin" instance=ExtResource("gate")]
-open_text = "E: Devrik kayını it"
+open_text = "{interact}: Devrik kayını it"
 locked_text = "Kökü dikili; ormandan itilir"
 topple = -88.0
 open_sound = &"log_fall"

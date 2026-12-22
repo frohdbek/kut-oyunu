@@ -101,7 +101,7 @@ func _run() -> void:
 	_check("birlikte Tin azalıyor (%.0f)" % (tin - player.tin.current), tin - player.tin.current > 8.0)
 	await _press(KEY_Q)
 	_check("birlikteyken ruh ayrılmıyor", not player.is_spirit_out())
-	await _press(KEY_O)
+	await _press(KEY_G)
 	_check("O birliği kapatıyor", not player.is_united)
 	before = erlik.health.current
 	_hit(erlik, 100.0)
@@ -111,11 +111,11 @@ func _run() -> void:
 	_check("birlik dışında Tin doluyor", player.tin.current > tin or is_equal_approx(player.tin.current, player.tin.max_tin))
 	player.tin.drain(999.0)
 	player.tin.gain(player.stats.unity_minimum + 4.0)
-	await _press(KEY_O)
+	await _press(KEY_G)
 	_check("O birliği kuruyor", player.is_united)
 	await _until(func() -> bool: return not player.is_united, 400)
 	_check("Tin bitince birlik kendiliğinden kapanıyor", not player.is_united and player.tin.current < 5.0)
-	await _press(KEY_O)
+	await _press(KEY_G)
 	_check("Tin yetmezken kurulmuyor", not player.is_united)
 
 	# Bütün hamleler
@@ -145,7 +145,7 @@ func _run() -> void:
 	_check("yeni oyunda yetenek yok", not player.knows_unity())
 	save.load_game()
 	_check("yetenek kayıttan geliyor", player.knows_unity())
-	await _press(KEY_O)
+	await _press(KEY_G)
 	_check("Erlik'ten sonra da kullanılıyor", player.is_united)
 	level.queue_free()
 	save.delete_save()

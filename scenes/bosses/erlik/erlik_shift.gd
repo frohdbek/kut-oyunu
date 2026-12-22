@@ -65,8 +65,7 @@ func physics_update(delta: float) -> void:
 		boss.summon_servants()
 	else:
 		boss.target.tin.reset()
-		var key: String = "O" if UI.device == UI.Device.KEYBOARD else "Sol çubuğa basış"
-		boss._say("Kutun bedeninle bir oldu. %s: birleş, ayrıl. Birken Tin akar." % key)
+		boss._say("Kutun bedeninle bir oldu. {unity}: birleş, ayrıl. Birken Tin akar.")
 	machine.transition_to(&"Chase")
 
 

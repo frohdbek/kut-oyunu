@@ -328,7 +328,7 @@ flag = "yazi:kam_mezari"
 position = Vector2(2128, 320)
 spell = ExtResource("34_r800y")
 title = "KAM DAVULU"
-description = "C (RT): büyü yap  ·  V (sol ok): sıradaki büyü, basılı tut: davul çemberi"
+description = "{spell}: büyü yap  ·  {switch_spell}: sıradaki büyü, basılı tut: davul çemberi"
 
 [node name="Uzut1" parent="." unique_id=281892252 instance=ExtResource("35_r800y")]
 position = Vector2(3184, 472)
@@ -345,7 +345,7 @@ position = Vector2(3248, 480)
 goods = ExtResource("39_s3ggk")
 pickup_flag = "polad:kurgan"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 
 [node name="DromosAgzi" parent="." unique_id=1221604482 instance=ExtResource("41_vxyg1")]
 position = Vector2(3616, 320)
@@ -448,7 +448,7 @@ goods = ExtResource("51_jghn2")
 pickup_flag = "sarf:kurgan_ardic"
 amount = 2
 title = "ARDIÇ TÜTSÜSÜ"
-description = "Atla birlikte konmuş.  I: Heybe"
+description = "Atla birlikte konmuş.  {inventory}: Heybe"
 
 [node name="KurutCukur" parent="." unique_id=933298345 instance=ExtResource("38_bmvbm")]
 position = Vector2(4536, 688)
@@ -456,7 +456,7 @@ goods = ExtResource("52_stwyq")
 pickup_flag = "sarf:kurgan_kurut"
 amount = 2
 title = "KURUT"
-description = "Düşenin azığı.  I: Heybe"
+description = "Düşenin azığı.  {inventory}: Heybe"
 
 [node name="TilsimMahzen" parent="." unique_id=628402436 instance=ExtResource("34_u6ca6")]
 position = Vector2(5160, 880)
@@ -469,13 +469,13 @@ position = Vector2(5896, 496)
 goods = ExtResource("39_s3ggk")
 pickup_flag = "polad:tilki"
 title = "KARA POLAD"
-description = "Demirci ister.  I: Heybe"
+description = "Demirci ister.  {inventory}: Heybe"
 
 [node name="TilkiBorku" parent="." unique_id=861902618 instance=ExtResource("39_brxjx")]
 position = Vector2(5352, 496)
 talisman = ExtResource("53_s2hbc")
 title = "KARA TİLKİ BÖRKÜ"
-description = "Seni geç fark ederler.  I: Heybe"
+description = "Seni geç fark ederler.  {inventory}: Heybe"
 needs_flag = "tilki:kurgan"
 
 [node name="YankiAt" parent="." unique_id=1500806646 instance=ExtResource("23_hgsx4")]

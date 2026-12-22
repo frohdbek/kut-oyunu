@@ -25,7 +25,7 @@ func _is_rolled_at() -> bool:
 	var away := target.global_position - global_position
 	# Önünde olacak ve ona doğru yuvarlanacak.
 	return away.x * facing >= 0.0 and absf(away.x) <= shove_reach and absf(away.y) < shove_height \
-			and target.facing == -facing
+			and signf(target.velocity.x) == -facing
 
 
 func _shove() -> void:

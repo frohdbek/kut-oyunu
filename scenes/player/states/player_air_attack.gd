@@ -8,6 +8,7 @@ var _is_plunging := false
 func enter() -> void:
 	_is_plunging = false
 	begin(player.weapon.air_attack)
+	player.hitbox.damage_multiplier = player.stats.air_power
 
 
 func physics_update(delta: float) -> void:

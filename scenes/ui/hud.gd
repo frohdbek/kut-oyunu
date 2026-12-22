@@ -119,7 +119,7 @@ func hide_boss() -> void:
 func _fade_text(label: Label, text: String, hold: float, running: Tween) -> Tween:
 	if running != null:
 		running.kill()
-	label.text = text
+	UI.write(label, text)
 	label.modulate.a = 0.0
 	label.show()
 	var tween := create_tween()
