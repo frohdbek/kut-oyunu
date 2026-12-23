@@ -2,6 +2,8 @@ extends "res://tools/environment/prop.gd"
 ## Balbal: öldürülen düşman için dikilen kaba, yontulmamış taş (İnan, s. 178, 230). `kind` biçimini seçer:
 ## "0", "1", "2" sıradan taşlar; "damgali" yüzünde boyun koçboynuzu damgası (kırık tamganın ucu); "bos" yüzü yeni düzlenmiş,
 ## dibi yeni kazılmış, adı yazılmamış taş.
+## Görünüşü değiştirmek için aşağıdaki sayılar yeter; sonra: build_sprites.gd -- balbal balbal_2 balbal_3 balbal_damgali balbal_bos
+## ve --import. Kare 28×44: yükseklik 40'ı, yarım genişlik 12'yi geçmemeli.
 
 ## Yükseklik, yarım genişlik, tepenin eğimi, yana yatma, gürültü tohumu
 const SHAPES := {
@@ -12,6 +14,9 @@ const SHAPES := {
 	"bos": [36, 8.4, -0.3, 0.0, 21.0],
 }
 
+## Boş taş: yeni düzlenmiş yüzün açık renkli payı (0 eski taş, 1 bütünü yeni) ve dibindeki toprak öbeği
+const BLANK_FRESH := 0.75
+const BLANK_SOIL := 9
 const SOIL: Array[Color] = [Color("1a1417"), Color("33272a"), Color("4c3a38"), Color("695147")]
 
 var kind := "0"
@@ -46,14 +51,14 @@ func draw(canvas: Canvas, _p: Dictionary) -> void:
 			if noise(x * 3.0 + y, salt + 6.0) > 0.86:
 				tone = maxi(tone - 1, 1)
 			if is_marked and across > 0.16 and across < 0.86 and y > 11 and y < height - 7:
-				tone = 3 if kind == "bos" and noise(x + y * 7.0, salt) > 0.25 else 2 # Düzlenmiş yüz
+				tone = 3 if kind == "bos" and noise(x + y * 7.0, salt) > 1.0 - BLANK_FRESH else 2 # Düzlenmiş yüz
 			canvas.dot(Vector2(x + lean, -y - 1), STONE[tone])
 	match kind:
 		"damgali":
 			_tamga(canvas, Vector2(0.5, -20))
 		"bos":
-			for i in 9: # Yeni kazılmış çukurun toprağı
-				var x := -11.0 + i * 2.6
+			for i in BLANK_SOIL: # Yeni kazılmış çukurun toprağı
+				var x := (i - (BLANK_SOIL - 1) * 0.5) * 2.6 - 0.6
 				canvas.ellipse(Vector2(x, -1.0 - noise(i, 3.0) * 1.6), Vector2(2.6, 1.8), SOIL)
 		_:
 			# Çatlak ve liken

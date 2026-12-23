@@ -3,7 +3,13 @@ extends "res://tools/environment/prop.gd"
 ## Yazının altına sonradan kazılan ad silinmiştir: taze kazınmış yerde boy damgasının yarım izi kalmıştır (MD-05).
 
 const Balbal := preload("res://tools/environment/balbal.gd")
+## Silinen yerin görünüşü. Değişince: build_sprites.gd -- stele, ardından --import
 const FRESH := Color("8b8c98") ## Yeni kazınmış taş
+const SCRAPED := Rect2i(-7, -23, 15, 14) ## Kazınan yer, ayağa göre
+const SCRAPE_COVER := 0.88 ## Ortasında kazıntının kapladığı pay
+const TAMGA_AT := Vector2(0, -16) ## Damga izinin yeri
+const TAMGA_LEFT := 0.0 ## Damganın bu x değerinin sağında kalan çizgileri silinmemiştir; -9 bütün damgayı gösterir
+const TEXT_ROWS := 7 ## Kazınan yerin üstündeki yazı satırı
 
 
 func _init() -> void:
@@ -26,7 +32,7 @@ func draw(canvas: Canvas, _p: Dictionary) -> void:
 	# Yazı: dört satır çentik; altı silinen adın yeri
 	for column in 4:
 		var x := 5.5 - column * 3.6
-		for row in 7:
+		for row in TEXT_ROWS:
 			var y := -52.0 + row * 4.0
 			var kind := int(noise(row * 4 + column, 9.0) * 4.0)
 			match kind:
@@ -42,15 +48,15 @@ func draw(canvas: Canvas, _p: Dictionary) -> void:
 					canvas.line(Vector2(x, y), Vector2(x, y + 3), STONE[0], true)
 					canvas.line(Vector2(x, y + 2), Vector2(x - 1.5, y + 3), STONE[0], true)
 	# Silinen ad: yosunsuz, açık renkli kazıntı; içinde damganın bir yanı silinmemiş
-	for y in range(-23, -9):
-		for x in range(-7, 8):
-			if noise(x * 2.0 + y * 5.0, 12.0) > (0.75 if absi(x) > 5 or y < -21 or y > -12 else 0.12):
+	for y in range(SCRAPED.position.y, SCRAPED.end.y):
+		for x in range(SCRAPED.position.x, SCRAPED.end.x):
+			if noise(x * 2.0 + y * 5.0, 12.0) > (0.75 if not SCRAPED.grow_individual(-2, -2, -2, -2).has_point(Vector2i(x, y)) else 1.0 - SCRAPE_COVER):
 				canvas.dot(Vector2(x, y), STONE[3] if noise(x + y * 3.0, 4.0) > 0.3 else FRESH, true)
 	for stroke: Array in Balbal.tamga_lines():
-		if stroke[0].x >= 0.0 and stroke[1].x >= 0.0:
-			canvas.line(Vector2(0, -16) + stroke[0], Vector2(0, -16) + stroke[1], STONE[0], true)
+		if stroke[0].x >= TAMGA_LEFT and stroke[1].x >= TAMGA_LEFT:
+			canvas.line(TAMGA_AT + stroke[0], TAMGA_AT + stroke[1], STONE[0], true)
 		else:
-			canvas.dot(Vector2(0, -16) + stroke[1], STONE[1], true)
+			canvas.dot(TAMGA_AT + stroke[1], STONE[1], true)
 	# Liken
 	for i in 18:
 		canvas.dot(Vector2(-8 + noise(i, 1.0) * 16.0, -7 - noise(i, 7.0) * 4.0 - (24.0 if i % 3 == 0 else 0.0)), LICHEN[1 + i % 2], true)
