@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoodsData" format=3]
+
+[ext_resource type="Script" path="res://scripts/items/goods_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/balbal_tasi_tam.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+flag = "tamu:balbal_yarisi"
+id = "balbal_tasi_tam"
+display_name = "Hanın kırık yazıtı"
+description = "İki yarısı birleşti. Biri ilk beyin yanına gömülmüştü, biri adakların arasında duruyordu.
+
+«Kökü adadım, kutu adadım. Karşılığında yer yüzünde düşmanım kalmadı.»
+
+Kimin kökü olduğu yazmıyor."
+icon = ExtResource("icon")

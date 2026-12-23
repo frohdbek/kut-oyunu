@@ -21,7 +21,7 @@ Bayterek'in kökü çürüyor. Katmanlar arasındaki sınır çözülmüş, kutl
 Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Asena**'nın rehberliğinde bozkırdan Bayterek'in dallarına çıkar, sonra köküne iner ve Erlik Han'la yüzleşir.
 
 ### Hikâyenin omurgası (oyuncu parça parça öğrenir)
-> Son hâli, üç son ve uygulama sırası: `docs/hikaye_son.md`. Ana çizgi **sayılan taşlar**: han insanları taş diye saydı, sonunda kendi halkını da. 6. sıra (MD-37) bitmeden sürüm çıkarılmaz.
+> Son hâli, üç son ve uygulama sırası: `docs/hikaye_son.md`. Ana çizgi **sayılan taşlar**: han insanları taş diye saydı, sonunda kendi halkını da. 
 - **Kam sınavı:** Alp'in kutu bir lanetle kopmadı. Kam soyundan gelir, ata kamların ruhu ona "bastı" (İnan). Kamlık öğrenilmez, seçer; kaçan delirir, dönen kam olur. Bedenden ayrılmak, alp'in farkında olmadan geçtiği kam sınavıdır. Ata yankıları onu seçen ruhlardır. Sınavın sonu kesik başla dünyayı seyretmektir: bedenini bırakıp katmanlar arasında yol bulmak
 - **Asıl sır:** Kökü Erlik bozmadı. Alp'in kendi boyunun **hanı** (adı anılmaz, "boyun hanı"), savaşları kazanmak için Erlik'e "kökü ve kutu" adadı, kimin olduğunu söylemedi. Vade gelince Erlik "ya sen, ya onlar" dedi; han boyunu verdi, boyun adını yazıttan sildi ve obanın kutlu kayınını **kendi eliyle kesti**. Ata ruhları adandı ama teslim olmadı, son tuttukları kişi alp'tir. Han suçunu gizlediği için kendisi de Erlik'in oldu. Erlik yalnızca kendisine verileni alıyor. Alp'in adı (**Kayın Alp**) yalnızca Kam sonunda söylenir. Alp ile han yalnızca aynı boydandır
 - **Bosslar bozulmanın sonuçlarıdır:**
@@ -47,6 +47,7 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | Kesik kutlu kayın kütüğü, "kim kesti, kime verdi?" | Oba yüzeyi, yankı | Var |
 | Balbal dizisi ve hanın zafer yazıtı: adak, silinen ad, damganın izi | Kurgan Yazısı | Var |
 | Dizinin sonunda yüzü boş taş | Kurgan Yazısı | Var |
+| Gömülen satırın iki yarısı: "Kökü adadım, kutu adadım" (`KirikYazit`, `GoodsData.completed`) | Oba'nın gizli odası ve Tamu, adakların odası | Var |
 | Boyun damgalı son taşlar: "Yine de saydım" | Tamu, adakların odası | Var |
 | Göçen obanın ocakta bıraktığı kırık tamga | Ak Yazı, eşya açıklaması | Var |
 | Kara düğümlü yavrular, suç kimde | Kara Kuş'un yuvası, yada taşı açıklaması | Var |

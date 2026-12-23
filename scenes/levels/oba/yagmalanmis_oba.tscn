@@ -550,7 +550,7 @@ needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
 position = Vector2(2700, 656)
 goods = ExtResource("41_7nn3s")
 title = "BALBAL TAŞI PARÇASI"
-description = "Hanın gömülen satırı.  {inventory}: Heybe"
+description = "Gömülen satırın yarısı.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/oba/yagmalanmis_oba.tscn:balbal_beyi"
 
 [node name="Uzut1" parent="." unique_id=484264100 instance=ExtResource("42_x2su1")]

@@ -54,6 +54,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal.tscn" id="49_kyiys"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal_damgali.tscn" id="damgali"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="lore"]
+[ext_resource type="PackedScene" path="res://scenes/objects/kirik_yazit.tscn" id="kirik_yazit"]
 [ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="ek1"]
 [ext_resource type="Resource" path="res://data/breakables/kara_kup.tres" id="ek2"]
 [ext_resource type="Resource" path="res://data/breakables/kara_comlek.tres" id="ek3"]
@@ -772,6 +773,9 @@ position = Vector2(520, 1632)
 position = Vector2(256, 1632)
 lines = PackedStringArray("Son taşlarda ad yok. Hepsinde aynı damga: koçboynuzu.", "Kenarına kazınmış: «Yenecek düşman kalmadı. Yine de saydım.»")
 flag = "tamu:boy_taslari"
+
+[node name="KirikYazit" parent="." instance=ExtResource("kirik_yazit")]
+position = Vector2(482, 1632)
 
 [node name="MangalAdak1" parent="." unique_id=1576777738 instance=ExtResource("10_hp02a")]
 position = Vector2(310, 1600)

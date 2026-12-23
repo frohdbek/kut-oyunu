@@ -32,6 +32,7 @@ var _icons := {
 	yele_bagi = _yele_bagi,
 	kirik_tamga = _kirik_tamga,
 	balbal_tasi = _balbal_tasi,
+	balbal_tasi_tam = _balbal_tasi_tam,
 	kazan_kulpu = _kazan_kulpu,
 	kara_polad = _kara_polad,
 	kartal_tuyu = _kartal_tuyu,
@@ -445,14 +446,28 @@ func _geyik_tokmak(canvas: Canvas) -> void:
 	canvas.line(Vector2(-8, 9), Vector2(-5, 6), Palette.CRIMSON[2])
 
 
-## Balbal taşı parçası: kırık yazıt, üstünde Göktürk harfi çentikleri.
+## Kırık yazıt: ikiye bölünmüş taş, üstünde Göktürk harfi çentikleri. Oba'daki parça soldadır.
 func _balbal_tasi(canvas: Canvas) -> void:
-	canvas.ellipse(Vector2(0, 1), Vector2(7, 9), Palette.ASH)
-	canvas.line(Vector2(-7, -3), Vector2(7, 2), Palette.ASH[0])
+	_stone_half(canvas, -1.0)
+
+
+func _balbal_tasi_tam(canvas: Canvas) -> void:
+	_stone_half(canvas, -1.0)
+	_stone_half(canvas, 1.0)
+
+
+func _stone_half(canvas: Canvas, side: float) -> void:
+	for y in range(-9, 10):
+		var crack: int = [0, 1, 1, -1, 0, 1][posmod(floori(y / 2.0), 6)]
+		var edge := 9 - maxi(absi(y) - 6, 0) * 2
+		for x in range(-edge, edge + 1):
+			var gap := (x - crack) * side
+			if gap >= (0.0 if side > 0.0 else 1.0):
+				canvas.dot(Vector2(x, y), Palette.ASH[3 if gap <= 1.0 else 2 if side > 0.0 else 1])
 	for i in 4:
-		var y := -5.0 + i * 3.5
-		canvas.line(Vector2(-3, y), Vector2(-1, y + 2), Palette.ASH[0])
-		canvas.line(Vector2(2, y), Vector2(3, y - 1), Palette.ASH[0])
+		var y := -6.0 + i * 3.6
+		canvas.line(Vector2(side * 5, y), Vector2(side * 5, y + 1), Palette.ASH[0])
+		canvas.dot(Vector2(side * 5 - 1, y + (i % 2)), Palette.ASH[0])
 
 
 ## Kazan kulpu: kopmuş demir halka, ucunda kazanın kırık dudağı.

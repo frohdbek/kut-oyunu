@@ -65,6 +65,10 @@ func _run() -> void:
 			await process_frame
 			await process_frame
 			seen += 1
+			if "completed" in heybe.items[i] and heybe.items[i].completed != null: # Tamamlanınca da sığmalı
+				heybe._show_details(heybe.items[i].completed)
+				await process_frame
+				await process_frame
 			var box: Rect2 = heybe.get_node("Center/Panel").get_global_rect()
 			if box.position.y < 0.0 or box.end.y > screen:
 				_check("%s Heybe'ye sığıyor (%.0f px)" % [heybe.items[i].display_name, box.size.y], false)

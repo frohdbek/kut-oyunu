@@ -138,7 +138,7 @@ MD-01, 02, 04, 05, 09, 17, 23, 33, 34, 35, 37, 40, 41, 43. Ayrıntı 4. bölümd
 | 3 ✓ | **MD-17** | Han yazıtının yeni metni | `scenes/levels/yazi/kurgan_yazisi.tscn` |
 | 4 ✓ | **MD-05** | Yazıtta silinen yerde damga izi; kırık tamganın metni ona bağlanır; "kayın" düzeltmeleri | `tools/environment/stele.gd`, `data/items/kirik_tamga.tres`, `scenes/levels/giris/giris_metni.gd`, `scenes/levels/oba/yagmalanmis_oba.tscn`, `scenes/levels/tamu/tamu.tscn` |
 | 5 ✓ | **MD-04** | Adak ve vade: Erlik'in otağ yankısı *"Adadı, bekledim. Günü geldi, sordum. Seçti."* (yazıtın satırı 3. sırada girer) | `scenes/levels/tamu/tamu.tscn` |
-| 6 | **MD-37** | Oba'da silik taş, Tamu'da öbür yarısı; bezirganın sırrı veren sözü Bayterek'ten sonraya | `data/items/balbal_tasi.tres`, `scenes/levels/tamu/tamu.tscn`, `scenes/ui/heybe.tscn` ve betiği, `scenes/npcs/bezirgan/` |
+| 6 ✓ | **MD-37** | Oba'da silik taş, Tamu'da öbür yarısı; bezirganın sırrı veren sözü Bayterek'ten sonraya | `data/items/balbal_tasi.tres`, `scenes/levels/tamu/tamu.tscn`, `scenes/ui/heybe.tscn` ve betiği, `scenes/npcs/bezirgan/` |
 | 7 | **MD-09** | "Kutun gitti, tının duruyor": Asena'nın ilk sözü | `scenes/levels/oba/yagmalanmis_oba.tscn` |
 | 8 | **MD-23** | Tepegöz ad sorar, alp susar | `scenes/bosses/tepegoz/tepegoz_arena.gd` |
 | 9 | **MD-02** | Kök, töz yani atalardır: adak yankısı | `scenes/levels/tamu/tamu.tscn` |
@@ -183,8 +183,8 @@ Beş tanık ve bir and gerekir. Her biri hanın sakladığı bir şeyi söyler.
 | 1 | Kesik kayın | Oba, yüzey | Kayın kesildi | `oba:kesik_kayin` (var) |
 | 2 | Hanın yazıtı | Kurgan Yazısı | Bir adak adandı, adı silindi | `yazi:han_yazit` (var) |
 | 3 | Kırık tamga | Ak Yazı, ıssız oba | Silinen ad bizim boyumuzun | `esya:kirik_tamga` (var) |
-| 4 | Yazıtın iki yarısı | Oba'nın gizli odası ve Tamu, adakların odası | Kök ve kut adandı | `esya:balbal_tasi` (var), `tamu:balbal_yarisi` (yeni) |
-| 5 | Damgalı taşlar | Tamu, adakların odası | Han kendi halkını da saydı | `tamu:boy_taslari` (yeni) |
+| 4 | Yazıtın iki yarısı | Oba'nın gizli odası ve Tamu, adakların odası | Kök ve kut adandı | `esya:balbal_tasi` (var), `tamu:balbal_yarisi` (var) |
+| 5 | Damgalı taşlar | Tamu, adakların odası | Han kendi halkını da saydı | `tamu:boy_taslari` (var) |
 | + | Kamlık andı | Ölü kam: Kurgan Yazısı, Kara Orman, Yer Ucu | Alp ödemeye hazır | `kam:and` (yeni) |
 
 And için üç karşılaşma sırayla gerekir. Kaçırılan karşılaşma yerinde bekler.

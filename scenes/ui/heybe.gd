@@ -219,7 +219,8 @@ func _tab_items() -> Array[ItemData]:
 		Tab.TALISMANS:
 			found.assign(_player.owned_talismans())
 		Tab.GOODS:
-			found.assign(goods.filter(func(item: ItemData) -> bool: return item.is_owned()))
+			found.assign(goods.filter(func(item: ItemData) -> bool: return item.is_owned())\
+					.map(func(item: ItemData) -> ItemData: return (item as GoodsData).shown() if item is GoodsData else item))
 		Tab.SPELLS:
 			found.assign(_player.owned_spells())
 	return found

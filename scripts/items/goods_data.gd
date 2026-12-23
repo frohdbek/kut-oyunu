@@ -6,6 +6,12 @@ enum Amount { NONE, FLAGS, FLASKS }
 
 @export var flag := "" ## Bulunduğunu gösteren kayıt adı; amount FLAGS ise önekidir
 @export var amount := Amount.NONE
+@export var completed: GoodsData ## Öbür yarısı bulununca heybede bunun yerine görünen eşya (kırık yazıt)
+
+
+## Heybede görünen hâli. Kayıttaki bayrağa bakar: yarıyı eskiden almış kayıtlarda da doğrudur.
+func shown() -> GoodsData:
+	return completed if completed != null and completed.is_owned() else self
 
 
 func save_flag() -> String:

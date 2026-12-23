@@ -22,7 +22,9 @@ z_index = -1
 script = ExtResource("1")
 stock = Array[ExtResource("consumable")]([ExtResource("ok"), ExtResource("kece_kulu"), ExtResource("kurut"), ExtResource("balli_talkan"), ExtResource("merhem"), ExtResource("kak_et"), ExtResource("ardic")])
 prices = PackedInt32Array(3, 4, 4, 5, 6, 7, 9)
-lines = PackedStringArray("Kut almam. Kut satılmaz. Hanın sattı, gördün ne oldu.", "Boyunun tamgasını taşıyan yarmak getir. Kaçarken çömleğe, sandığa gömdüler. Kır, bul.", "Han kervandan vergi alırdı. Şimdi alan yok, veren de yok.", "Bezirgana güvenme derler. Doğrudur. Ben de sana güvenmiyorum.", "Okun ucu demir, sapı kayın. Han bunlardan bin tane aldı, hangi boya yolladığını sormadım.")
+late_line = "Kut almam. Kut satılmaz. Hanın sattı, gördün ne oldu."
+late_flag = "res://scenes/levels/bayterek/bayterek_dallari.tscn:kara_kus"
+lines = PackedStringArray("Kut almam. Kut satılmaz.", "Boyunun tamgasını taşıyan yarmak getir. Kaçarken çömleğe, sandığa gömdüler. Kır, bul.", "Han kervandan vergi alırdı. Şimdi alan yok, veren de yok.", "Bezirgana güvenme derler. Doğrudur. Ben de sana güvenmiyorum.", "Okun ucu demir, sapı kayın. Han bunlardan bin tane aldı, hangi boya yolladığını sormadım.")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("frames")

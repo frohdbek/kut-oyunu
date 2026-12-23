@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="base"]
+[ext_resource type="Script" path="res://scenes/objects/kirik_yazit.gd" id="1"]
+[ext_resource type="Resource" path="res://data/items/balbal_tasi.tres" id="yarim"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kirik_yazit_lit.tres" id="half"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kirik_yazit_tam_lit.tres" id="whole"]
+
+[node name="KirikYazit" instance=ExtResource("base")]
+z_index = -2
+script = ExtResource("1")
+needs = ExtResource("yarim")
+joined_title = "KIRIK YAZIT BİRLEŞTİ"
+joined_lines = PackedStringArray("İki parça birbirine oturdu. Satır bütün.", "«Kökü adadım, kutu adadım. Karşılığında yer yüzünde düşmanım kalmadı.»")
+lines = PackedStringArray("Ortadan bölünmüş bir taş. Satırların yalnızca başı var: «Kök…, kut… Yer yüzünde…»", "Öbür yarısı burada değil.")
+flag = "tamu:balbal_yarisi"
+
+[node name="Yarim" type="Sprite2D" parent="."]
+texture = ExtResource("half")
+centered = false
+offset = Vector2(-17, -34)
+
+[node name="Tam" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("whole")
+centered = false
+offset = Vector2(-17, -34)
