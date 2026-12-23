@@ -104,7 +104,7 @@ var _props := {
 	brazier = "res://tools/environment/brazier.gd",
 	palisade = "res://tools/environment/palisade.gd",
 	curuk_kazik = "res://tools/environment/curuk_kazik.gd",
-	balbal = "res://tools/environment/balbal.gd",
+	tas_heykel = "res://tools/environment/tas_heykel.gd",
 	tug = "res://tools/environment/tug.gd",
 	shortcut_gate = "res://tools/environment/shortcut_gate.gd",
 	kut_pile = "res://tools/environment/kut_pile.gd",
@@ -157,6 +157,11 @@ var _props := {
 
 ## Aynı betiğin türleri: ad → [betik, `kind`].
 var _variants := {
+	balbal = ["res://tools/environment/balbal.gd", "0"],
+	balbal_2 = ["res://tools/environment/balbal.gd", "1"],
+	balbal_3 = ["res://tools/environment/balbal.gd", "2"],
+	balbal_damgali = ["res://tools/environment/balbal.gd", "damgali"],
+	balbal_bos = ["res://tools/environment/balbal.gd", "bos"],
 	kir_yayik = ["res://tools/environment/breakables.gd", "yayik"],
 	kir_tekerlek = ["res://tools/environment/breakables.gd", "tekerlek"],
 	kir_besik = ["res://tools/environment/breakables.gd", "besik"],

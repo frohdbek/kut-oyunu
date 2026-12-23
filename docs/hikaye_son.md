@@ -133,7 +133,7 @@ MD-01, 02, 04, 05, 09, 17, 23, 33, 34, 35, 37, 40, 41, 43. Ayrıntı 4. bölümd
 
 | Sıra | Madde | Ne yapılacak | Değişecek dosya / sahne |
 |---|---|---|---|
-| 1 | **MD-43** | Balbal kaba taş olur, kadehli heykel yalnızca kurgan başında kalır | `tools/environment/balbal.gd`, yeni `tools/environment/tas_heykel.gd`, yeni `scenes/objects/decor/tas_heykel.tscn`, `scenes/ui/main_menu.tscn` |
+| 1 ✓ | **MD-43** | Balbal kaba taş olur, kadehli heykel yalnızca kurgan başında kalır | `tools/environment/balbal.gd`, yeni `tools/environment/tas_heykel.gd`, yeni `scenes/objects/decor/tas_heykel.tscn`, `scenes/ui/main_menu.tscn` |
 | 2 | **MD-01** | Dizinin ucuna yüzü boş taş; Tamu'da boyun damgalı son taşlar ("Yine de saydım" burada) ve balbal yankısı | `scenes/levels/yazi/kurgan_yazisi.tscn`, `scenes/levels/tamu/tamu.tscn` |
 | 3 | **MD-17** | Han yazıtının yeni metni | `scenes/levels/yazi/kurgan_yazisi.tscn` |
 | 4 | **MD-05** | Yazıtta silinen yerde damga izi; kırık tamganın metni ona bağlanır; "kayın" düzeltmeleri | `tools/environment/stele.gd`, `data/items/kirik_tamga.tres`, `scenes/levels/giris/giris_metni.gd`, `scenes/levels/oba/yagmalanmis_oba.tscn`, `scenes/levels/tamu/tamu.tscn` |
@@ -219,7 +219,7 @@ Eksiği olan oyuncu cezalanmaz: kökün dibi açık kalır, geri dönüp arar. A
 2. `balbal.gd` yontulmamış, yosunlu, hafif eğik bir taş çizer. Kare (28×44) ve ayak noktası aynı kalır, sahnelerde yer ayarı gerekmez.
 3. Aynı betik üç tür verir: `balbal`, `balbal_damgali` (yüzünde koçboynuzu damga, kırık tamganın simgesiyle aynı biçim) ve `balbal_bos` (yüzü düzlenmiş, dibi yeni kazılmış). `tools/sprites/build_sprites.gd` listesine eklenirler.
 4. Bölümlerdeki bütün taşlar ve uyanan balballar `balbal.tscn` ile `sleeping_balbal.tscn` üzerinden kendiliğinden değişir.
-5. Kadehli heykel yeni `tas_heykel.tscn` olur. Oyunda tek yerde durur: Kurgan Yazısı'nda yazıtın solunda (1552, 304). Ok adağı (`KurganOk`) onun dibine taşınır; "bakan hanın kendisiydi" sözü ancak orada anlam kazanır.
+5. Kadehli heykel yeni `tas_heykel.tscn` olur. Oyunda tek yerde durur: Kurgan Yazısı'nda yazıtın solunda (1548, 304). Ok adağı (`KurganOk`) onun dibine taşınır; "bakan hanın kendisiydi" sözü ancak orada anlam kazanır.
 6. Ana menüdeki taş `tas_heykel.tscn` olur, menünün görünüşü değişmez.
 
 **Dikkat:** Ufuktaki balballar (`steppe_backdrop.gd`) zaten iki piksellik kaba taşlar, onlara dokunulmaz. Önceki listede yanlışlıkla yazmıştım.

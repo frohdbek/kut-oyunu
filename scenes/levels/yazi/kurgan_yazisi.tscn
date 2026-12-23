@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/stele.tscn" id="19_mcsbs"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="20_d3t4f"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal.tscn" id="22_fraxx"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decor/tas_heykel.tscn" id="heykel"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="23_hgsx4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/rest/oba_yigini.tscn" id="25_0s4i0"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/kapak_tasi.tscn" id="27_i1itk"]
@@ -181,6 +182,9 @@ position = Vector2(1600, 304)
 lines = PackedStringArray("Taşta yontulmuş harfler: «Gök buyurdu, ben han oldum. Düşmanımı yendim, başlarını balbal dizdim.»", "«Kurbanımı verdim, başını batıya çevirdim. İli aldım, töreyi ben koydum.»", "Yazının bir yeri kazınmış. Kurbanın adı okunmuyor.")
 flag = "yazi:han_yazit"
 
+[node name="HanHeykeli" parent="." instance=ExtResource("heykel")]
+position = Vector2(1548, 304)
+
 [node name="Balbal1" parent="." unique_id=186115881 instance=ExtResource("22_fraxx")]
 position = Vector2(1660, 304)
 scale = Vector2(-1, 1)
@@ -297,7 +301,7 @@ scale = Vector2(-1, 1)
 [node name="Air" parent="." unique_id=462932358 instance=ExtResource("44_k1vcf")]
 
 [node name="KurganOk" parent="." unique_id=1528518439 instance=ExtResource("31_0k82p")]
-position = Vector2(1992, 304)
+position = Vector2(1548, 304)
 offering_id = "kurgan_balbal_ok"
 gift = 1
 line = "Okluğundan bir ok. Balballar bakmaz; bakan hanın kendisiydi."

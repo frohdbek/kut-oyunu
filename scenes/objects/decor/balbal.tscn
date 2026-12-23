@@ -1,9 +1,14 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/objects/decor/balbal.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/balbal_lit.tres" id="image"]
+[ext_resource type="Texture2D" path="res://assets/sprites/balbal_2_lit.tres" id="image2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/balbal_3_lit.tres" id="image3"]
 
 [node name="Balbal" type="Node2D"]
 z_index = -2
+script = ExtResource("1")
+looks = Array[Texture2D]([ExtResource("image"), ExtResource("image2"), ExtResource("image3")])
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("image")
