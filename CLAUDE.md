@@ -449,6 +449,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Karolar:** `build_tiles.gd` karo resmini ve TileSet'i üretir. Toprak ve taş karosu komşularına göre seçilir: haritayı değiştirdikten sonra `godot --headless --path . -s res://tools/environment/paint_level.gd -- <bölüm.tscn>` çalıştır. Bölümde `Tiles`, `BackTiles`, `Weeds`, `Grass` katmanları olur; `Tiles/Shade` (`GroundShade`) toprağın içini karartır
 - **Duvar ve toprak kabartması:** `tools/environment/relief.gd` her temaya 512×512 dikişsiz `<tema>_relief.png` (duvar kabartısı, oyuklar, toprak tabakaları) ve oyukların ardındaki `<tema>_deep.png` çizer; `build_tiles.gd` üretir (sona tema adı eklenebilir). `GroundRelief.dress` bölüm açılırken `Tiles` ve `BackTiles` katmanlarına `ground_relief.gdshader` verir; oyuğun parlaklığı `GLOW`, kabartının gücü `STRENGTH`. Karo gölgelendiricilerinde satır aralığı 16 değil 18 pikseldir (`PITCH`; Godot karo resmini kenar payıyla yeniden dizer)
 - **Kare karşılaştırma:** `G=<godot> bash tools/kareler.sh <etiket> [kare]...` bölgelerden ve bosslardan sabit kareler alır (`build/grafik/<etiket>/`); çizim değişince önce ve sonra çalıştır
+- **Performans ölçümü:** `tools/olcum.gd` bölümlerde ve boss savaşlarında yükleme, kare süresi ve görüntü belleğini gerçek zamanda ölçer (çalıştırması dosyanın başında); başka iş koşmazken, tek başına çalıştır
 - **Derinlik katmanları** aynı boyama aracıyla kendiliğinden eklenir: `Tops` (ayakların gerisindeki üst yüzey), `Lips` (ayakların önü ve sarkan ot), `Bank` (yolun ardındaki sırt), `Tiles/Rocks` (toprağın yüzündeki kayalar). Çarpışma değişmez, ayak çizgisi yine karonun üst kenarıdır. Büyük dekor (`offset` ile) yüzeyin gerisinde durur
 - **Ön plan:** `front_layers.gd` → arka plan sahnesindeki `Front` ve yeraltı için `DeepFront` (`Foreground`). Yalnızca ekranın altında ve üst kenarında karaltı olur, dövüş alanını örtmez
 - **Normal map:** `tools/normal_map.gd` karoların ve sprite'ların kabartısını çizimden çıkarır (`<ad>_n.png`). Çok kareliler `<ad>_frames.tres` içinde, tek kareliler `<ad>_lit.tres` ile kullanılır; sahnede PNG yerine bunu bağla. Elle çizilmiş PNG'nin `_n.png` dosyası da yenilenmeli. Kendi parlayanlarda `is_lit = false`
@@ -636,4 +637,4 @@ res://
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)
 - [ ] Bölge 5: Tamu (Erlik Han): bölüm bitti (GN-01); üç son kaldı, `docs/dunya_ilerleme.md` Ertelenenler
 - [ ] Yaşayan NPC'ler
-- [ ] Üç son
+- [ ] Üç son (taslak `docs/uc_son.md`, onay bekliyor)
