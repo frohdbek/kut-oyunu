@@ -5,6 +5,9 @@ extends Boss
 ## Form 2: hanın kutunu üstüne giyer; kılıç işlemez. Ruh o kutu sökünce diz çöker, bir süre kılıca açılır.
 ## Form 3: alp'in kutunu çeker, bağ kopmaz: kut bedene geri fırlar, ikisi bir olur. Artık yalnızca kutu bedeniyle
 ## birken (Player.is_united) vuran alp yaralar; birlik Tin harcar, öbür vuruşlar Tin toplar.
+## Yenilince ölmez, diz çöker ve otağında kalır (erlik_yield.gd).
+
+@export var talk_reach := 130.0 ## Diz çökmüş Erlik'le konuşulan alanın eni, px
 
 var phase := 1
 var open_left := 0.0 ## Form 2'de kılıca açık kaldığı süre
@@ -18,7 +21,19 @@ var _pending: Array[Dictionary] = [] ## Yerden çıkacaklar: {left, x, hand}
 var _servants: Array[Node2D] = []
 
 @onready var shroud: Node2D = $Shroud
+@onready var talk: LoreSpot = $Soz ## Diz çökünce açılır
 @onready var _frames := visual.sprite.sprite_frames
+
+
+func _ready() -> void:
+	super()
+	var near := RectangleShape2D.new()
+	near.size = Vector2(talk_reach, 40.0)
+	(talk.look.get_node(^"CollisionShape2D") as CollisionShape2D).shape = near
+	talk.look.enabled = false
+	talk.look.body_entered.connect(func(_body: Node2D) -> void: # Kızıl gövdenin üstünde okunsun
+		talk.look.prompt.self_modulate = GameFeel.unlit_color(Color.WHITE))
+	talk.read.connect(func(index: int) -> void: _say(talk.lines[index]))
 
 
 func _physics_process(delta: float) -> void:
@@ -76,6 +91,27 @@ func reset() -> void:
 func die() -> void:
 	super()
 	_clear_field()
+	arena.get_node(^"HanChain").reset() # Hanın kutu zincirine döner
+
+
+func stays_beaten() -> bool:
+	return true
+
+
+## Bölüme yenildikten sonra dönülünce: aynı yerde diz çökmüş durur.
+func rest_beaten() -> void:
+	phase = 3
+	_apply_form()
+	health.current = 0.0
+	(state_machine.get_node(^"Dead") as Node).is_settled = true
+	state_machine.transition_to(&"Dead")
+	talk.look.enabled = true
+
+
+## Yenilince son sözü; sonra E ile yine konuşur.
+func speak_beaten() -> void:
+	_say(talk.lines[0])
+	talk.look.enabled = true
 
 
 # ---- Hamleler ----

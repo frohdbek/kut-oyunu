@@ -18,7 +18,9 @@ const BOSSES := 6 ## Sarı Albastı, Albastı, Yelbegen, Tepegöz, Kara Kuş, Er
 func _ready() -> void:
 	stay_button.pressed.connect(close)
 	menu_button.pressed.connect(_on_menu_pressed)
-	tally.text = "\n".join(summary())
+	var lines := summary()
+	for i in range(0, lines.size(), 2): # İki sütun: panel 270 piksele sığsın
+		tally.text += ("" if i == 0 else "\n") + "     ".join(lines.slice(i, i + 2))
 	get_tree().paused = true
 	AudioManager.play(&"ui_open")
 	dim.modulate.a = 0.0

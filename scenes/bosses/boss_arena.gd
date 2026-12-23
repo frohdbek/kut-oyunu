@@ -49,7 +49,10 @@ func _ready() -> void:
 		lid_shape.disabled = true
 	if is_defeated():
 		_open_exit()
-		boss.queue_free()
+		if boss.stays_beaten():
+			boss.rest_beaten()
+		else:
+			boss.queue_free()
 		_kindle.call_deferred(true, true)
 
 

@@ -26,11 +26,12 @@ size = Vector2(60, 120)
 [node name="ErlikArena" type="Node2D" groups=["boss_arenas"]]
 script = ExtResource("1")
 boss_id = "erlik_han"
-victory_text = "ERLİK HAN ALACAĞINI ALDI"
+victory_text = "ERLİK HAN DİZ ÇÖKTÜ"
 intro_runes = ExtResource("intro_runes")
 intro_epithet = "Alacaklı"
 bounds = Rect2(0, -256, 960, 256)
 victory_scene = ExtResource("victory")
+victory_wait = 7.0
 music = ExtResource("music")
 rage_music = ExtResource("rage")
 

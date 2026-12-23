@@ -420,6 +420,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Form 3:** Alp'in kutunu çeker (`KutPull`), bağ kopmaz, kut geri fırlar: birlik açılır, can ve Tin dolar. Artık yalnızca birlikteyken vuruş işler; oyuncu açıp vurur, kapatıp Tin toplar. Fırlayış alp'i uzağa savurur (`snap_fling`), ardı duvarsa Erlik'in üstünden öbür yana (`snap_fling_over`)
 - **Otağın ateşleri:** Savaş başlayınca yedi mangal kapıdan tahta doğru sırayla tutuşur (`Kindling`, `arena_brazier.tscn`, `arena_fires` grubu; `BossArena.kindle_every`); ölünce söner, zaferde yanık kalır
 - `tests/test_erlik_savas.gd` savaşı tuşlarla oynar ve kazanılabildiğini denetler; sayı değişince çalıştır
+- **Ölmez, diz çöker** (`erlik_yield.gd`): dağılmaz, otağında kalır (`Boss.stays_beaten`), "Beni yendin. Alacağımı yenemedin." der, E ile yine konuşur; hanın kutu zincirine döner
 - Yenilince kayda geçer (`erlik_han`), birkaç saniye sonra **zafer ekranı** açılır (`VictoryScreen`, `BossArena.victory_scene`): yolculuğun dökümü, Tamu'da Kal, Ana Menüye Dön. Üç son henüz yok
 
 ## 7. Karakterler
@@ -564,6 +565,7 @@ res://
 - Kayıt sistemi JSON ile `user://` klasörüne
 - Her çalışan özellikten sonra git commit at
 - Testler `tests/` klasöründe; değişiklikten sonra çalıştır: `godot --headless --fixed-fps 60 --path . -s res://tests/test_<ad>.gd`. `user://` gerçek kaydı da tutar: aynı anda iki oyun çalışacaksa her birine ayrı `APPDATA` ver
+- Yeni metin yazınca `tests/test_metin.gd` çalıştır: bütün sözler altyazıda en çok iki satır, Heybe açıklamaları ekranda kalmalı
 - **Tanıtım videosu** (`tools/trailer/`): `cek.sh <çekim>` oyunu gerçek bölümlerde oynatıp 1080p kaydeder (`cekim.gd`), `yazi.gd` yazıları üretir. `kurgu.js` sahneleri ve geçişleri dizer (`SHOTS`; kesmeler yarım saniyelik vuruşa oturur) ve `build/tanitim/KUT-tanitim-v3.mp4` yapar (ffmpeg gerekir). Müzik en son yazılır: `kurgu.js zaman` sahne yerlerini verir, `muzik.gd -- <davul|kopuz_sol|kopuz_sag|hava>` onlara göre üretir; `kurgu.js ses` yalnızca sesi yeniden karıştırır. Yalnızca oyunun kendi görüntüsü ve sesi kullanılır
 - **Paketleme (Windows):** `godot --headless --path . --export-pack Windows build/KUT/KUT.pck`, yanına Godot programının kopyası `KUT.exe` adıyla konur; ikisi aynı klasörde durmalı. `build/` git'e girmez. Yayın için dışa aktarma şablonları kurulup `--export-release Windows` kullanılmalı Her paketten sonra `tools/export_check.gd` projede ve pakette çalıştırılıp çıktılar karşılaştırılır: dışa aktarma bazı değerleri sessizce bozabilir. Yayından önce pakette gizli dosya kalmadığına bak: `all_resources` noktayla başlayan json dosyalarını da alır, `.mcp.json` (API anahtarı) bu yüzden `exclude_filter` içindedir
 - Yeni bosslar `Boss` sınıfından türesin ve bir `BossArena` sahnesine konsun (`scenes/bosses/`)

@@ -37,7 +37,7 @@ stretch_mode = 3
 [node name="Title" type="Label" parent="Center/Panel/Rows"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Erlik Han yenildi"
+text = "Erlik Han diz çöktü"
 horizontal_alignment = 1
 
 [node name="Divider" type="TextureRect" parent="Center/Panel/Rows"]
@@ -48,7 +48,7 @@ stretch_mode = 1
 [node name="Story" type="Label" parent="Center/Panel/Rows"]
 layout_mode = 2
 theme_type_variation = &"LoreLabel"
-text = "Kutun bedeninde. Ama han adadığını adadı,
+text = "Kutun bedeninde. Ama alacak silinmedi,
 kök hâlâ onun elinde. Borcu kim ödeyecek?"
 horizontal_alignment = 1
 

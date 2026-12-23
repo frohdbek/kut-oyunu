@@ -11,6 +11,15 @@ func wake() -> void:
 	state_machine.transition_to(&"Chase")
 
 
+## Yenilince dağılmayıp arenada kalan boss (Erlik). Kayıtta yenilmişse arena onu silmez, `rest_beaten` çağırır.
+func stays_beaten() -> bool:
+	return false
+
+
+func rest_beaten() -> void:
+	pass
+
+
 func reset() -> void:
 	if arena != null and arena.is_defeated():
 		return

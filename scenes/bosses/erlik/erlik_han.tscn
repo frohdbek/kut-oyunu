@@ -13,7 +13,8 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="attack"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
-[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
+[ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_yield.gd" id="dead"]
+[ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="lore"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
 [ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_shift.gd" id="shift"]
 [ext_resource type="Script" path="res://scenes/bosses/erlik/erlik_shroud.gd" id="shroud"]
@@ -104,3 +105,7 @@ script = ExtResource("shift")
 
 [node name="Dead" type="Node" parent="StateMachine"]
 script = ExtResource("dead")
+
+[node name="Soz" parent="." instance=ExtResource("lore")]
+prompt_text = "{interact}: Dinle"
+lines = PackedStringArray("«Beni yendin. Alacağımı yenemedin.»", "«Gök bana da hakan demişti. Halk istedim, vermedi. Sizinki kendi geldi.»")
