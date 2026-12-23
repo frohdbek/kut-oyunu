@@ -5,10 +5,15 @@ extends BossArena
 ## (`Player.borrow`): dürter, savurur. Suya eğilen devin gözüne dürtülünce onu kör eder, savaş bitince yere bırakılır.
 ## Dev diz çökünce zincirdeki kılıcı ruh alır ve başını o keser.
 
+## Diz çöken dev adını sorar, alp susar: saklamaz, bilmez (MD-23). Ardından gelen sözler ve gecikmeleri, sn.
+const ASKING: Array[Array] = [[&"name", 3.6], [&"silence", 2.0], [&"sword", 0.0]]
+
 ## Oyuncu o ana ilk kez varınca ekranın altında beliren sözler.
 const HINTS: Dictionary[StringName, String] = {
 	&"eat": "Avucunda kaldın. Yüzük burnunun dibinde: ruhun koparsın.",
 	&"spit": "Dev suya eğildi. Ocakta şiş akkor: kap, gözüne dürt.",
+	&"name": "«Adını de. Alp erden adını saklamak ayıptır.»",
+	&"silence": "…",
 	&"sword": "Ölmüyor. Zincirdeki kınsız kılıç titredi. Bedenin eli ona değmez, ruhunun eli değer.",
 	&"carried": "Kınsız kılıç ruhunun elinde. Devin boynuna in.",
 	&"blade": "Kılıç kınını buldu: kutunu. Ruhun artık keser: {heavy_attack}.",
@@ -79,6 +84,19 @@ func wash_x() -> float:
 
 func hint(id: StringName) -> void:
 	_hud().show_subtitle(HINTS[id])
+
+
+## Kılıç o sürede alınırsa ya da savaş biterse söz yarıda kalır.
+func ask_name() -> void:
+	for beat in ASKING:
+		var giant := boss as Tepegoz if is_instance_valid(boss) else null
+		if giant == null or not giant.can_be_beheaded() or sword.mode != KinsizKilic.Mode.HANGING:
+			return
+		hint(beat[0])
+		if beat[1] > 0.0:
+			await get_tree().create_timer(beat[1], false).timeout
+			if not is_inside_tree():
+				return
 
 
 func set_spit_ready(ready: bool) -> void:

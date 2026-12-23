@@ -340,6 +340,13 @@ func _test_hearing() -> void:
 	await _tap(KEY_J)
 	await _until(func() -> bool: return _state() == "Spent", 40)
 	_check("canı tükenince diz çöküyor, ölmüyor", _state() == "Spent" and not _boss.is_dead())
+	var said: Label = _level.hud.subtitle_label
+	await _frames(4)
+	_check("dev adını soruyor (MD-23)", "Adını de" in said.text)
+	await _until(func() -> bool: return said.text == "…", 260)
+	_check("alp susuyor", said.text == "…")
+	await _until(func() -> bool: return "kınsız kılıç" in said.text, 160)
+	_check("sonra kılıcın ipucu geliyor", "kınsız kılıç" in said.text)
 	var sword: Node2D = _arena.sword
 	_check("zincirin düğümü çözülebilir", sword.knot.can_be_untied())
 	_player.respawn(Vector2(sword.global_position.x - 40.0, _arena.global_position.y))

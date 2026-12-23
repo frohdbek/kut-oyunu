@@ -10,7 +10,7 @@ func enter() -> void:
 	AudioManager.play_at(&"tepegoz_kneel", boss.global_position)
 	if boss.arena is TepegozArena:
 		boss.arena.set_knot_ready(true)
-		boss.arena.hint(&"sword")
+		boss.arena.ask_name.call_deferred() # Durum değişimi bitsin
 
 
 func physics_update(delta: float) -> void:

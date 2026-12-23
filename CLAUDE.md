@@ -397,7 +397,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Göz ruhu görür:** Gözün önüne gelen ruhu kapar (`Snatch`), Tin'ini emer, ruhu bedene savurur; hızla kaçan ruh kurtulur. Gözün gerisinden gelen ruh yüzüğü koparır (`TepegozRing`): deri birkaç saniye kılıca açılır
 - **Kör etme (%50 can):** Can tabanda durur, dev gölcüğe koşarken ocaktaki koyunu devirir: şişin ucu akkordur (`Reel`, `Wash`). Şiş E ile kapılır ve alp'in silahı olur (`Player.borrow`, her zırhta kendi çizimi): dürter, savurur. Suya eğilen göze dürtülünce dev kör olur, şiş elde kalır; savaş bitince ya da F ile bırakılır. Dev görüyorken bırakılırsa ocağa döner; göze bir vuruş daha onu yine gölcüğe yollar
 - **Faz 2:** Kör, sese döner ve oraya koşar ya da sıçrar; hamleleri hızlı ve ağırdır (`phase_two_tempo`, `phase_two_power`), savurması yumrukla biter. Koşmak, takla, saldırı ve kımız içmek ses çıkarır (yerde halka görünür); yürümek ve ruh sessizdir ama dibine geleni duyar. Kör dev ruhu görmez: yüzük her yönden koparılır, deri yalnızca yüzük kopukken kesilir
-- **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür: kılıç zincirinde titrer ve ışıldar. Ruh zincirin düğümünü çözünce (`SwordKnot`) kılıcı kendi eline alır ve başı o keser; ruh kılıcı kalıcı olur
+- **Son:** Can %18'e inince diz çöker (`Spent`), artık yalnızca kınsız kılıçla ölür. Alp'in adını sorar, alp susar (`TepegozArena.ask_name`): saklamaz, bilmez. Kılıç zincirinde titrer ve ışıldar. Ruh zincirin düğümünü çözünce (`SwordKnot`) kılıcı kendi eline alır ve başı o keser; ruh kılıcı kalıcı olur
 - Yeni anlarda ekranın altında kısa söz belirir (`TepegozArena.HINTS`)
 - **Ödül:** Peri Yüzüğü (`taki:peri_yuzugu`), Heybe'den takılır
 
