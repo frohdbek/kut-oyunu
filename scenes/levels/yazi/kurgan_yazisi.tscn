@@ -180,7 +180,7 @@ position = Vector2(1600, 304)
 
 [node name="Inscription" parent="." unique_id=833217024 instance=ExtResource("20_d3t4f")]
 position = Vector2(1600, 304)
-lines = PackedStringArray("Taşta yontulmuş harfler: «Gök buyurdu, ben han oldum. Düşmanımı yendim, başlarını balbal dizdim.»", "«Kurbanımı verdim, başını batıya çevirdim. İli aldım, töreyi ben koydum.»", "Yazının bir yeri kazınmış. Kurbanın adı okunmuyor.")
+lines = PackedStringArray("Taşta yontulmuş harfler: «Gök basmadı, yer delinmedi. İli ben tuttum, töreyi ben koydum.»", "«Düşmanımı yendim, balbal dizdim. Adağımı adadım, günü gelince veririm.»", "Altına sonradan bir ad kazılmış, sonra silinmiş. Silinen yer taze. Bir damganın izi kalmış.")
 flag = "yazi:han_yazit"
 
 [node name="HanHeykeli" parent="." instance=ExtResource("heykel")]

@@ -340,9 +340,13 @@ func _test_story() -> void:
 	var stele: Node = _level.get_node("Inscription")
 	_player.respawn(stele.global_position)
 	await _frames(10)
-	stele._on_look()
-	await _frames(2)
-	_check("hanın yazıtı okunuyor ve kayda geçiyor", _game.has_flag("yazi:han_yazit") and "balbal" in _level.hud.subtitle_label.text)
+	var said: Array[String] = []
+	for i in 3:
+		stele._on_look()
+		await _frames(2)
+		said.append(_level.hud.subtitle_label.text)
+	_check("hanın yazıtı okunuyor ve kayda geçiyor", _game.has_flag("yazi:han_yazit") and "Gök basmadı" in said[0] and "balbal" in said[1])
+	_check("silinen adın yerinde damga izi, \"yine de saydım\" burada yok (MD-17)", "damganın izi" in said[2] and not "saydım" in "".join(said))
 	var balbals := _level.get_children().filter(func(n: Node) -> bool: return n.name.begins_with("Balbal"))
 	_check("yazıtın ardında balbal dizisi", balbals.size() >= 9)
 	await _read(_level.get_node("BosTasLore"))
