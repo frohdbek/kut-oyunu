@@ -67,7 +67,7 @@ func _test_wind(place: String) -> void:
 	var material: ShaderMaterial = _level.get_node("Grass").material
 	_check("%s: ot, püskül ve sırt aynı rüzgârda" % place, material != null and ["Weeds", "Lips", "Bank"].all(
 			func(layer: String) -> bool: return _level.get_node(layer).material == material))
-	_check("%s: çarpışan zemin kıpırdamaz" % place, _level.tiles.material == null)
+	_check("%s: çarpışan zemin kıpırdamaz" % place, _level.tiles.material == null or _level.tiles.material.shader != material.shader)
 
 
 func _test_air(place: String) -> void:

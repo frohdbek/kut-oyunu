@@ -21,10 +21,10 @@ layer = -10
 texture_filter = 2
 texture = ExtResource("sky")
 centered = false
-modulate = Color(1.9, 1.7, 1.6, 1)
+modulate = Color(1.2, 1.2, 1.25, 1)
 
 [node name="Far" type="Parallax2D" parent="."]
-modulate = Color(2.1, 1.8, 1.7, 1)
+modulate = Color(1.15, 1.15, 1.2, 1)
 z_index = -20
 scroll_scale = Vector2(0.08, 0)
 repeat_size = Vector2(640, 0)

@@ -4,6 +4,7 @@ shader_type canvas_item;
 #include "wind.gdshaderinc"
 
 const float TILE = 16.0;
+const float PITCH = 18.0; // Godot çalışırken karoları birer piksel payla dizer (use_texture_padding)
 const float SPREAD = 6.0;
 const int WALKERS = 6;
 const vec2 CORNERS[6] = {vec2(0.0, 0.0), vec2(0.0, 1.0), vec2(1.0, 1.0), vec2(1.0, 0.0), vec2(0.0, 0.0), vec2(1.0, 1.0)};
@@ -27,7 +28,7 @@ varying vec4 v_color;
 void vertex() {
 	vec2 corner = CORNERS[VERTEX_ID % 6];
 	v_cell = floor(UV / TEXTURE_PIXEL_SIZE - corner * TILE + 0.5);
-	vec2 tile = floor(v_cell / TILE + 0.5);
+	vec2 tile = floor(v_cell / PITCH);
 	int row = int(tile.y);
 	v_kind = 0;
 	if (row == 10) {

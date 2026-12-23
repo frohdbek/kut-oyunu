@@ -73,6 +73,7 @@ func _ready() -> void:
 		atmosphere = ATMOSPHERE.instantiate()
 		add_child(atmosphere)
 	atmosphere.set_ground(tiles, get_node_or_null(^"BackTiles"))
+	GroundRelief.dress(tiles, get_node_or_null(^"BackTiles"))
 	atmosphere.set_moon(moon_color)
 	hud.bind(player)
 	heybe = HEYBE.instantiate()

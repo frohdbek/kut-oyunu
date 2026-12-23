@@ -3,7 +3,9 @@ extends "res://tools/environment/backdrop.gd"
 ## Bulut kurşuni fırtına, kaz geçidi ak sis, Demir Kazık dönen yıldızlar, ay dalı gümüş gece, güneş dalı altın, yuva öğle.
 
 const STORM_SKY: Array[Color] = [Color("171b29"), Color("22283a"), Color("30384d"), Color("424c63"), Color("5a657c"), Color("7c8799")]
-const MIST_SKY: Array[Color] = [Color("8d9cb2"), Color("a3b0c1"), Color("b9c4d0"), Color("cfd7de"), Color("e2e6e8"), Color("f1f1ee")]
+const MIST_SKY: Array[Color] = [Color("3f5b80"), Color("56749a"), Color("7691b0"), Color("a0b1c1"), Color("d3c9b8"), Color("f6dfb4")]
+const PUFF_FAR: Array[Color] = [Color("5d7797"), Color("7a93ae"), Color("a3b4c4"), Color("e6d6bb")]
+const PUFF_MIST: Array[Color] = [Color("48637f"), Color("6f8aa5"), Color("a9bac8"), Color("f4e6cc")]
 const STAR_SKY: Array[Color] = [Color("04060f"), Color("070b1d"), Color("0c1230"), Color("131c47"), Color("1e2b60"), Color("30407c")]
 const MOON_SKY: Array[Color] = [Color("0a1020"), Color("111a30"), Color("1b2845"), Color("2b3c5f"), Color("43577c"), Color("6b7fa0")]
 const SUN_SKY: Array[Color] = [Color("b0622a"), Color("cd7f33"), Color("e39e46"), Color("f2bd64"), Color("fbd88c"), Color("fff0c0")]
@@ -56,10 +58,31 @@ static func _storm() -> Image:
 
 
 static func _mist() -> Image:
-	var image := _fill(MIST_SKY, func(x: int, y: int) -> float: return 2.2 + y / 110.0 + _billow(x * 0.7, y) * 0.8)
-	_cloud_sea(image, PUFF_WHITE, 206.0, 22.0, 2.0)
-	_cloud_sea(image, PUFF_WHITE, 244.0, 18.0, 5.0)
+	# Güneş sağ altta, sisin içinde yuvarlağı seçilmeden durur; yukarısı soğuk mavidir ki ak kaz ve alp öne çıksın
+	var sun := Vector2(372, 150)
+	var image := _fill(MIST_SKY, func(x: int, y: int) -> float:
+		return 0.5 + y / 105.0 + _billow(x * 0.7, y) * 0.55 + maxf(0.0, 1.0 - Vector2(x - sun.x, (y - sun.y) * 1.5).length() / 230.0) * 2.7)
+	for tower: Array in [[60, 150, 46], [128, 172, 34], [292, 168, 38], [430, 142, 52], [500, 170, 40]]:
+		_tower(image, PUFF_FAR, Vector2(tower[0], tower[1]), tower[2], sun)
+	_cloud_sea(image, PUFF_FAR, 198.0, 24.0, 2.0)
+	_cloud_sea(image, PUFF_MIST, 226.0, 22.0, 5.0)
+	_cloud_sea(image, PUFF_MIST, 252.0, 16.0, 9.0)
 	return image
+
+
+## Kule bulut: üst üste binen kümeler, güneşe bakan yanı ışıklı, dibi sise karışır.
+static func _tower(image: Image, ramp: Array[Color], at: Vector2, size: float, sun: Vector2) -> void:
+	for i in 26:
+		var t := i / 25.0
+		var center := at + Vector2((_noise(i, int(at.x), 91) - 0.5) * size * (0.8 + t * 1.5), (t - 0.55) * size * 1.7)
+		var radius := size * (0.2 + _noise(i, int(at.x), 93) * 0.2) * (0.7 + t * 0.5)
+		var toward := (sun - center).normalized()
+		for y in range(maxi(int(center.y - radius), 0), mini(int(center.y + radius) + 1, SCREEN.y)):
+			for x in range(maxi(int(center.x - radius), 0), mini(int(center.x + radius) + 1, SCREEN.x)):
+				var away := Vector2(x - center.x, y - center.y) / radius
+				if away.length() < 1.0:
+					var lit := 1.5 + away.dot(toward) * 1.2 - maxf(away.y, 0.0) * 0.6
+					image.set_pixel(x, y, image.get_pixel(x, y).lerp(_blend(ramp, clampf(lit, 0.0, 3.0)), 0.85 * (1.0 - t * 0.35)))
 
 
 ## Dönen gök: yıldızlar Demir Kazık'ın çevresinde kısa yaylar çizer.

@@ -1,9 +1,10 @@
 extends SceneTree
-## Her bölgenin karo resmini, normal map'ini ve TileSet'ini üretir.
+## Her bölgenin karo resmini, normal map'ini, TileSet'ini ve büyük kabartmasını üretir. Sona `-- magara` eklenirse yalnızca o bölge.
 ## Çalıştırma: godot --headless --path . -s res://tools/environment/build_tiles.gd (ardından --import)
 
 const Tiles := preload("res://tools/environment/ground_tiles.gd")
 const NormalMap := preload("res://tools/normal_map.gd")
+const Relief := preload("res://tools/environment/relief.gd")
 const IMAGE := "res://assets/tiles/%s_tiles.png"
 const NORMAL := "res://assets/tiles/%s_tiles_n.png"
 const TILE_SET := "res://assets/tiles/%s_tileset.tres"
@@ -13,7 +14,13 @@ const PLANK := Vector4(-8, -8, 8, -3)
 
 func _initialize() -> void:
 	quit.call_deferred()
+	var only := OS.get_cmdline_user_args()
 	for theme: String in Tiles.THEMES:
+		if not only.is_empty() and theme not in only:
+			continue
+		var reliefs := Relief.images(theme)
+		for id in reliefs:
+			reliefs[id].save_png("res://assets/tiles/%s_%s.png" % [theme, id])
 		var image := Tiles.atlas(theme)
 		image.save_png(IMAGE % theme)
 		var upward: Array[Rect2i] = []

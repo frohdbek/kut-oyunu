@@ -41,6 +41,12 @@ func _ready() -> void:
 	centered = false
 	position = Vector2(area.position * tiles.tile_set.tile_size)
 	scale = Vector2(tiles.tile_set.tile_size)
+	var relief := GroundRelief.texture_of(tiles, "relief")
+	if relief != null:
+		var paint := ShaderMaterial.new()
+		paint.shader = GroundRelief.SHADE
+		paint.set_shader_parameter(&"relief", relief)
+		material = paint
 
 
 # Tek yönlü tahta platformlar boşluk sayılır.
