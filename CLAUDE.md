@@ -49,6 +49,7 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | Balbal dizisi ve hanın zafer yazıtı: adak, silinen ad, damganın izi | Kurgan Yazısı | Var |
 | Dizinin sonunda yüzü boş taş | Kurgan Yazısı | Var |
 | Gömülen satırın iki yarısı: "Kökü adadım, kutu adadım" (`KirikYazit`, `GoodsData.completed`) | Oba'nın gizli odası ve Tamu, adakların odası | Var |
+| "Töz, kök demektir. Han ağacı değil, bizi adadı" | Tamu, adakların odası, ata yankısı | Var |
 | Boyun damgalı son taşlar: "Yine de saydım" | Tamu, adakların odası | Var |
 | Göçen obanın ocakta bıraktığı kırık tamga | Ak Yazı, eşya açıklaması | Var |
 | Kara düğümlü yavrular, suç kimde | Kara Kuş'un yuvası, yada taşı açıklaması | Var |

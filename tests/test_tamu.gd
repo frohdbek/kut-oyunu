@@ -111,6 +111,7 @@ func _run() -> void:
 	game.from_dict({})
 	save.load_game()
 	_check("birleşme kayıttan geliyor", "Kökü adadım" in lore.call())
+	_check("ataların yankısı: kök, tözdür (MD-02)", "Töz, kök" in level.get_node("YankiAdak").line)
 	_check("Erlik'in yankısı: adak ve gün (MD-04)", "Günü geldi" in level.get_node("OtagYanki").line)
 	level.queue_free()
 	save.delete_save()

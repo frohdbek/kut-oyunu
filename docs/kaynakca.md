@@ -552,6 +552,12 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 ### Sayılan taşlar (MD-43, 01, 17, 05)
 - **Kaba balbal:** Balbal, öldürülen düşman için dikilen taştır; insan biçimli heykellerin hiçbiri balbal değildir (İnan, s. 178, 230). Kadehli heykelin ölenin kendisini göstermesi [YORUM].
 - **Yüzü boş taş, boyun damgalı taşlar, "Yine de saydım":** [SERBEST]. Taşın saymak için dikilmesi: Ögel TKTG 6, s. 149.
+- **Töz, kök demektir (MD-02):** Töz ata ruhunun suretidir; sözcük lehçelerde "esas, menşe, kök" anlamına da gelir (İnan, s. 44–45). Adanan "kök"ün atalar olması [YORUM].
+- **Tın ve kut (MD-09):** Tın bedenden ayrılırsa kişi ölür, kut ayrılırsa ölmez (İnan, s. 176–177).
+- **Adını saklamak ayıptır (MD-23):** Kör Tepegöz Basat'a adını sorar (DK, s. 110). Alp'in susması [SERBEST].
+- **"Ya sen, ya onlar" (MD-33):** Deli Dumrul'dan canının yerine can istenmesi (DK, s. 75–82); hana uygulanması [SERBEST].
+- **Erlik hakan (MD-34):** Tanrı'nın Erlik'e onun da hakan olduğunu söylemesi, Erlik'in halk istemesi ve alamaması (İnan, s. 15). Diz çökmesi ve sözleri [SERBEST].
+- **Kırık yazıtın iki yarısı (MD-37):** Sözün taşa vurulması (Ögel TKTG 6, s. 293); taşın bölünmesi [SERBEST].
 - **Koçboynuzu boy damgası:** Biçimi [UYDURMA], belli bir boyun damgası değildir.
 
 ## Sonraki okumalar
