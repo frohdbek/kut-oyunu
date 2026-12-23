@@ -1,6 +1,8 @@
 # Üç son: taslak
 
-> **Durum: onay bekliyor (2026-12-23).** Hiçbir şey kodlanmadı. Çerçeve (Alp, Kam, Han) `.claude/commands/ihtisam.md` içinden gelir. Sözler örnektir.
+> **Bu taslağın hikâyesi [hikaye_son.md](hikaye_son.md) ile değişti (2026-12-23); çelişirse orası geçerlidir.** Alp sonu "kökü kes" değil **boş taşı dik**; Kam sonunda alp ölür, ata kam olur, bedeni taşa dönmez; tanıklar ve eksik gösterme orada Bölüm 6'dadır. Buradan yalnızca akış, oda ve iş dökümü kullanılır.
+>
+> **Durum:** Hiçbir şey kodlanmadı. Çerçeve (Alp, Kam, Han) `.claude/commands/ihtisam.md` içinden gelir. Sözler örnektir.
 
 ## Fikir
 

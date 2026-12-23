@@ -279,15 +279,9 @@ func _yele_bagi(canvas: Canvas) -> void:
 func _kirik_tamga(canvas: Canvas) -> void:
 	canvas.capsule(Vector2(-9, 9), Vector2(-1, 1), 1.3, 1.1, Palette.LEATHER)
 	canvas.line(Vector2(-10, 8), Vector2(-8, 10), Palette.LEATHER[0])
-	canvas.capsule(Vector2(-1, 1), Vector2(2, -2), 1.0, 1.0, Palette.IRON)
-	for side: float in [-1.0, 1.0]:
-		var points: Array[Vector2] = []
-		for i in 7:
-			var angle := lerpf(0.0, PI * 1.3, i / 6.0)
-			points.append(Vector2(3, -3) + Vector2(side * (sin(angle) * 4.5), -cos(angle) * 4.0 - 3.0).rotated(-0.7))
-		for i in points.size() - 1:
-			canvas.capsule(points[i], points[i + 1], 1.0, 1.0, Palette.IRON)
-	canvas.dot(Vector2(4, -6), Palette.EMBER[2])
+	for stroke: Array in preload("res://tools/environment/balbal.gd").tamga_lines(): # Balbaldaki ve yazıttaki damganın biçimi
+		var from: Vector2 = Vector2(3.5, -3.5) + (stroke[0] * 1.15).rotated(PI / 4)
+		canvas.capsule(from, Vector2(3.5, -3.5) + (stroke[1] * 1.15).rotated(PI / 4), 0.9, 0.9, Palette.IRON)
 
 
 ## Ok demeti: kirişle bağlı üç ok, telekleri aşağıda.

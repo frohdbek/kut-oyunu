@@ -467,7 +467,7 @@ position = Vector2(792, 288)
 
 [node name="CutBirchLore" parent="." unique_id=1850963311 instance=ExtResource("lore_at")]
 position = Vector2(792, 288)
-lines = PackedStringArray("Kesik bir kayın. Kütüğe bağlanan bezler solmuş.", "Balta tek seferde inmemiş. Kesen, ağaçtan korkarak kesmiş.")
+lines = PackedStringArray("Kesik bir kayın. Kütüğe bağlanan bezler solmuş.", "Balta tek seferde inmemiş. Kesen, kayından korkarak kesmiş.")
 flag = "oba:kesik_kayin"
 
 [node name="SpiritEchoBirch" parent="." unique_id=355657720 instance=ExtResource("22_gbiqn")]

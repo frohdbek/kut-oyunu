@@ -51,7 +51,7 @@ const SCENES := {
 		{at = 0.2, do = "silence_axe", look = Vector2(70, -46)},
 		{at = 1.8, do = "fell_tree"},
 		{at = 2.6, shake = 7.0, do = "scare_birds"},
-		{at = 2.2, do = "turn_night"},
+		{at = 2.2, do = "turn_night", line = "Obanın kayını devrildi."},
 		{at = 1.6, look = Vector2.ZERO},
 		{at = 0.8},
 	],

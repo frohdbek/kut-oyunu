@@ -136,7 +136,7 @@ MD-01, 02, 04, 05, 09, 17, 23, 33, 34, 35, 37, 40, 41, 43. Ayrıntı 4. bölümd
 | 1 ✓ | **MD-43** | Balbal kaba taş olur, kadehli heykel yalnızca kurgan başında kalır | `tools/environment/balbal.gd`, yeni `tools/environment/tas_heykel.gd`, yeni `scenes/objects/decor/tas_heykel.tscn`, `scenes/ui/main_menu.tscn` |
 | 2 ✓ | **MD-01** | Dizinin ucuna yüzü boş taş; Tamu'da boyun damgalı son taşlar ("Yine de saydım" burada) ve balbal yankısı | `scenes/levels/yazi/kurgan_yazisi.tscn`, `scenes/levels/tamu/tamu.tscn` |
 | 3 ✓ | **MD-17** | Han yazıtının yeni metni | `scenes/levels/yazi/kurgan_yazisi.tscn` |
-| 4 | **MD-05** | Yazıtta silinen yerde damga izi; kırık tamganın metni ona bağlanır; "kayın" düzeltmeleri | `tools/environment/stele.gd`, `data/items/kirik_tamga.tres`, `scenes/levels/giris/giris_metni.gd`, `scenes/levels/oba/yagmalanmis_oba.tscn`, `scenes/levels/tamu/tamu.tscn` |
+| 4 ✓ | **MD-05** | Yazıtta silinen yerde damga izi; kırık tamganın metni ona bağlanır; "kayın" düzeltmeleri | `tools/environment/stele.gd`, `data/items/kirik_tamga.tres`, `scenes/levels/giris/giris_metni.gd`, `scenes/levels/oba/yagmalanmis_oba.tscn`, `scenes/levels/tamu/tamu.tscn` |
 | 5 | **MD-04** | Adak ve vade: Erlik'in otağ yankısı *"Adadı, bekledim. Günü geldi, sordum. Seçti."* (yazıtın satırı 3. sırada girer) | `scenes/levels/tamu/tamu.tscn` |
 | 6 | **MD-37** | Oba'da silik taş, Tamu'da öbür yarısı; bezirganın sırrı veren sözü Bayterek'ten sonraya | `data/items/balbal_tasi.tres`, `scenes/levels/tamu/tamu.tscn`, `scenes/ui/heybe.tscn` ve betiği, `scenes/npcs/bezirgan/` |
 | 7 | **MD-09** | "Kutun gitti, tının duruyor": Asena'nın ilk sözü | `scenes/levels/oba/yagmalanmis_oba.tscn` |
@@ -242,7 +242,7 @@ Eksiği olan oyuncu cezalanmaz: kökün dibi açık kalır, geri dönüp arar. A
 
 ### Adım 4: MD-05, silinen ad ve "kayın"
 1. `tools/environment/stele.gd`: Yazının altında taze kazınmış bir alan ve içinde koçboynuzu damganın yarım izi.
-2. `data/items/kirik_tamga.tres` açıklamasının sonuna: *"Ucu koçboynuzu. Hanın yazıtında silinen yerde de bu iz var."*
+2. `data/items/kirik_tamga.tres` açıklamasına: *"Ucu koçboynuzu. Hanın yazıtında silinen yerde de bu iz var."* Simgesi de aynı damga biçiminde yeniden çizilir.
 3. **Kayın düzeltmeleri:**
 
 | Yer | Şimdi | Yeni |

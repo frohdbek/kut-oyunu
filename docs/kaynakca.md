@@ -326,7 +326,7 @@ Tasarım `CLAUDE.md` §2'de. Burada yalnızca dayanaklar var.
   - Tanrı Erlik'e "günahlarını benden gizleyenler senin halkın olsun" der. Aynı anlatıda dokuz dallı ağacın kökünden dokuz kişi, onlardan da dokuz ulus türer (İnan, s. 15).
   - Erlik hastalık gönderip kurban ister (İnan, s. 39). Ona kesilen kurbanın başı batıya çevrilir (İnan, s. 105).
   - Kam ayininde kayın ağaçlarına şerit bağlanır (İnan, s. 54).
-- **Oyunda:** Han zafer için boyunun kutunu Erlik'e adar, kurban olarak obanın kutlu kayınını kestirir ve bunu Tanrıdan gizler.
+- **Oyunda:** Han zafer için boyunun kutunu Erlik'e adar, vade gelince kendi yerine boyunu verir, obanın kutlu kayınını kendi eliyle keser ve bunu gizler [YORUM]. "Ya sen, ya onlar" sorusunun kaynağı Deli Dumrul'dan canının yerine can istenmesidir (DK, s. 75–82).
 - **Uyum:** Pazarlık ve gizlenen günah kaynağa dayanıyor. Boyların kökten türemesi, kökün satılmasına anlam veriyor.
 - **Not:** Kutlu ağacın kesilmesi ve hanın kendisi [UYDURMA]; kutlu ağaç kesme yasağı eldeki kitaplarda bulunamadı. "Kara Han" adı kullanılmamalı: Ögel'de yeraltı hükümdarının adıdır (Ögel M2, s. 435).
 
@@ -381,7 +381,7 @@ Tasarım `CLAUDE.md` §2'de. Burada yalnızca dayanaklar var.
 - **Kaynak:**
   - Altay kurbanında Ülgen'e sunulan kurbanın başı doğuya, Erlik'e sunulanınki batıya çevrilir (İnan, s. 105).
   - Mezara ölenin öldürdüğü kişi sayısınca taş dikilir (Esin, s. 167).
-- **Oyunda:** Kurgan Yazısı'nda balbal dizisinin başında bir yazıt: han düşmanlarını balbal dizdiğini ve "kurbanının başını batıya çevirdiğini" yazar, kurbanın adı kazınmıştır. Oyuncu kurbanın Erlik'e verildiğini buradan sezer. Yazıtın metni [UYDURMA], yönün anlamı kaynaktan.
+- **Oyunda:** Kurgan Yazısı'nda balbal dizisinin başında bir yazıt: han düşmanlarını balbal dizdiğini ve adağını adadığını yazar; altına sonradan kazılan ad silinmiştir, yerinde boy damgasının izi vardır. İlk satır, Göktürk yazıtındaki "üstte gök basmasa, altta yer delinmese" sözünün ters çevrilmişidir (Ögel M2, s. 257). Yazıtın metni [UYDURMA], yönün anlamı kaynaktan.
 
 **Kesik kutlu kayın**
 - **Kaynak:** Kam ayininde kayın ağaçlarına şerit bağlanır (İnan, s. 54).
@@ -548,6 +548,11 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Ocağın taşması, yürüyen alevler, kılıcı geçirmeyen han kutu:** `[UYDURMA]`, oyun için
 - **Erlik'in kutu çekmesi:** İnan s. 18: Altay yaratılış anlatısında Ülgen, Erlik'in ölmüşlerin canını almak isteyebileceğini söyler ve onlara bekçi koyar. Diri alp'in kutuna uzanması `[YORUM]`, bağın gerilip geri fırlaması `[UYDURMA]`
 - **Kut birliği (O):** `[YORUM]` Kam sınavının sonu (bkz. Kam sınavı): bedeninden kopan kut, kimsenin elinde kalmaz, bedenle yeniden bir olur. Kaynaklarda böyle bir dövüş hâli yoktur
+
+### Sayılan taşlar (MD-43, 01, 17, 05)
+- **Kaba balbal:** Balbal, öldürülen düşman için dikilen taştır; insan biçimli heykellerin hiçbiri balbal değildir (İnan, s. 178, 230). Kadehli heykelin ölenin kendisini göstermesi [YORUM].
+- **Yüzü boş taş, boyun damgalı taşlar, "Yine de saydım":** [SERBEST]. Taşın saymak için dikilmesi: Ögel TKTG 6, s. 149.
+- **Koçboynuzu boy damgası:** Biçimi [UYDURMA], belli bir boyun damgası değildir.
 
 ## Sonraki okumalar
 

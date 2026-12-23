@@ -21,10 +21,11 @@ Bayterek'in kökü çürüyor. Katmanlar arasındaki sınır çözülmüş, kutl
 Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Asena**'nın rehberliğinde bozkırdan Bayterek'in dallarına çıkar, sonra köküne iner ve Erlik Han'la yüzleşir.
 
 ### Hikâyenin omurgası (oyuncu parça parça öğrenir)
+> Son hâli, üç son ve uygulama sırası: `docs/hikaye_son.md`. Ana çizgi **sayılan taşlar**: han insanları taş diye saydı, sonunda kendi halkını da. 6. sıra (MD-37) bitmeden sürüm çıkarılmaz.
 - **Kam sınavı:** Alp'in kutu bir lanetle kopmadı. Kam soyundan gelir, ata kamların ruhu ona "bastı" (İnan). Kamlık öğrenilmez, seçer; kaçan delirir, dönen kam olur. Bedenden ayrılmak, alp'in farkında olmadan geçtiği kam sınavıdır. Ata yankıları onu seçen ruhlardır. Sınavın sonu kesik başla dünyayı seyretmektir: bedenini bırakıp katmanlar arasında yol bulmak
-- **Asıl sır:** Kökü Erlik bozmadı. Alp'in kendi boyunun **hanı** (adı anılmaz, "boyun hanı"), savaşları kazanmak için Erlik'e kurban adadı. Kurban olarak obanın kutlu kayınını kestirdi ve boyunun kutunu, yani türedikleri kökü, Erlik'e verdi. Suçunu Tanrıdan gizledi. Erlik yalnızca kendisine verileni alıyor. Alp ile han yalnızca aynı boydandır
+- **Asıl sır:** Kökü Erlik bozmadı. Alp'in kendi boyunun **hanı** (adı anılmaz, "boyun hanı"), savaşları kazanmak için Erlik'e "kökü ve kutu" adadı, kimin olduğunu söylemedi. Vade gelince Erlik "ya sen, ya onlar" dedi; han boyunu verdi, boyun adını yazıttan sildi ve obanın kutlu kayınını **kendi eliyle kesti**. Ata ruhları adandı ama teslim olmadı, son tuttukları kişi alp'tir. Han suçunu gizlediği için kendisi de Erlik'in oldu. Erlik yalnızca kendisine verileni alıyor. Alp'in adı (**Kayın Alp**) yalnızca Kam sonunda söylenir. Alp ile han yalnızca aynı boydandır
 - **Bosslar bozulmanın sonuçlarıdır:**
-  - **Albastı:** Kutu taşıyan ve çocuğu koruyan Umay, kurbanla kesilen ağaçtan elini çekti. Al karısı o boşlukta serbest kaldı
+  - **Albastı:** Kutu taşıyan ve çocuğu koruyan Umay, kurbanla kesilen kayından elini çekti. Al karısı o boşlukta serbest kaldı
   - **Yelbegen:** Gök düzeni çözüldü. Ülgen ayın yaralarını artık saramıyor, yedi baş ayı yiyor
   - **Tepegöz:** Ondan eskidir. Bir çobanın suçu Oğuz'a dev doğurdu (Dede Korkut). Han'ın suçuna tutulan aynadır; bozulma onu yeniden uyandırdı
   - **Kara Kuş:** Ağacın tepesindeki gök kuşu. Kökü satan boyu suçlu görür, alp'i de boyuyla yargılar. Yavrularındaki kara düğümü ruh çözünce suçun alp'te olmadığını anlar (Bölge 4)
@@ -44,7 +45,9 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | Ülgen ayın yarasını saramıyor | Orman içi ağacı, Asena | Var |
 | Bir çobanın suçu dev doğurdu, bir hanın suçu ne doğurur? | Mağara ağacı, Asena | Var |
 | Kesik kutlu kayın kütüğü, "kim kesti, kime verdi?" | Oba yüzeyi, yankı | Var |
-| Balbal dizisi ve hanın zafer yazıtı: kurbanın başı batıya | Kurgan Yazısı | Var |
+| Balbal dizisi ve hanın zafer yazıtı: adak, silinen ad, damganın izi | Kurgan Yazısı | Var |
+| Dizinin sonunda yüzü boş taş | Kurgan Yazısı | Var |
+| Boyun damgalı son taşlar: "Yine de saydım" | Tamu, adakların odası | Var |
 | Göçen obanın ocakta bıraktığı kırık tamga | Ak Yazı, eşya açıklaması | Var |
 | Kara düğümlü yavrular, suç kimde | Kara Kuş'un yuvası, yada taşı açıklaması | Var |
 | Hanın ruhu, Erlik'in "bana verileni aldım" sözü | Tamu otağı: zincirli han ruhu, yankı | Var |
