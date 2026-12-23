@@ -37,6 +37,7 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 
 | Parça | Nerede | Durum |
 |---|---|---|
+| "Kutun gitti, tının duruyor. Soluğu olan ölmez" | Oba giriş ağacı, Asena'nın ilk sözü | Var |
 | "Seni çağıran düşman değil, ataların" | Oba giriş ağacı, Asena | Var |
 | Kaçan delirir, dönen kam olur | Oba bozkırı, Boz At'ın düğümünün yanında yankı | Var |
 | Ata tılsımı: kam soyunun kutu | Eşya açıklaması | Var |

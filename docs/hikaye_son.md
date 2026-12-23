@@ -139,7 +139,7 @@ MD-01, 02, 04, 05, 09, 17, 23, 33, 34, 35, 37, 40, 41, 43. Ayrıntı 4. bölümd
 | 4 ✓ | **MD-05** | Yazıtta silinen yerde damga izi; kırık tamganın metni ona bağlanır; "kayın" düzeltmeleri | `tools/environment/stele.gd`, `data/items/kirik_tamga.tres`, `scenes/levels/giris/giris_metni.gd`, `scenes/levels/oba/yagmalanmis_oba.tscn`, `scenes/levels/tamu/tamu.tscn` |
 | 5 ✓ | **MD-04** | Adak ve vade: Erlik'in otağ yankısı *"Adadı, bekledim. Günü geldi, sordum. Seçti."* (yazıtın satırı 3. sırada girer) | `scenes/levels/tamu/tamu.tscn` |
 | 6 ✓ | **MD-37** | Oba'da silik taş, Tamu'da öbür yarısı; bezirganın sırrı veren sözü Bayterek'ten sonraya | `data/items/balbal_tasi.tres`, `scenes/levels/tamu/tamu.tscn`, `scenes/ui/heybe.tscn` ve betiği, `scenes/npcs/bezirgan/` |
-| 7 | **MD-09** | "Kutun gitti, tının duruyor": Asena'nın ilk sözü | `scenes/levels/oba/yagmalanmis_oba.tscn` |
+| 7 ✓ | **MD-09** | "Kutun gitti, tının duruyor": Asena'nın ilk sözü | `scenes/levels/oba/yagmalanmis_oba.tscn` |
 | 8 | **MD-23** | Tepegöz ad sorar, alp susar | `scenes/bosses/tepegoz/tepegoz_arena.gd` |
 | 9 | **MD-02** | Kök, töz yani atalardır: adak yankısı | `scenes/levels/tamu/tamu.tscn` |
 | 10 | **MD-33** | Hanın seçimi: *"«Ya sen, ya onlar» dedi. Ne dediğimi sorma."* Suçunu ancak Kam sonunda söyler ("Ben verdim"). Eski "anama gittim, babama gittim" metninin yerine geçer | `scenes/bosses/erlik/han_chain.gd`, `scenes/bosses/erlik/erlik_arena.tscn` |
