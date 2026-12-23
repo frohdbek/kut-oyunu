@@ -22,6 +22,9 @@ func _run() -> void:
 	save.load_game()
 	var level: Node = load("res://scenes/levels/yer_ucu/yer_ucu.tscn").instantiate()
 	root.add_child(level)
+	for node in level.get_children(): # Komşu bölümü arka planda yüklemesin: aşağıda hepsi art arda yükleniyor
+		if "preload_reach" in node:
+			node.set_physics_process(false)
 	await _frames(5)
 	_label = level.hud.subtitle_label
 	level.hud.show_subtitle("…")

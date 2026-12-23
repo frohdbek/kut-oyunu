@@ -60,6 +60,7 @@ position = Vector2(920, 0)
 [node name="HanChain" type="Node2D" parent="." groups=["spirit_seals", "spirit_sight"]]
 position = Vector2(850, 0)
 script = ExtResource("5")
+line = "«Ya sen, ya onlar» dedi. Ne dediğimi sorma."
 
 
 [node name="Door" type="StaticBody2D" parent="."]

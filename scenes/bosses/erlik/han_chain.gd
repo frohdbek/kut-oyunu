@@ -4,6 +4,8 @@ extends Node2D
 ## (SpiritSeal gibi davranır): Erlik borcunu almaya döner, diz çöker. Zincir bir süre sonra yeniden bağlanır.
 ## Erlik ikinci forma geçerken hanın kutunu çekip üstüne giyer (`be_taken`); zincir boş kalır.
 
+@export_multiline var line := "" ## Ruh yaklaşınca söylediği. Suçunu saklar: ne dediğini söylemez (MD-33)
+@export var hear_range := 60.0
 @export var rebind_time := 10.0
 @export var dormant_alpha := 0.25
 @export var color := Color(0.95, 0.35, 0.2)
@@ -11,6 +13,7 @@ extends Node2D
 var _rebind_left := 0.0
 var _time := 0.0
 var _is_seen := false
+var _has_spoken := false ## Savaş boyunca bir kez; savaştan sonra ruhun her çıkışında
 var _taker: Node2D ## Hanın kutunu çeken Erlik
 var _taken_time := 0.0
 var _taken := 0.0 ## 0 yerinde, 1 Erlik'in üstünde
@@ -40,6 +43,16 @@ func _physics_process(delta: float) -> void:
 	if _taker != null and _taken < 1.0:
 		_taken = minf(_taken + delta / _taken_time, 1.0)
 	queue_redraw()
+	_try_speak()
+
+
+func _try_speak() -> void:
+	if not _is_seen or _has_spoken or _taker != null or line.is_empty():
+		return
+	var player: Player = get_tree().get_first_node_in_group(&"player")
+	if player.spirit.global_position.distance_to(global_position + player.spirit.chest) <= hear_range:
+		_has_spoken = true
+		(arena.owner as Level).hud.show_subtitle(line)
 
 
 func _draw() -> void:
@@ -71,6 +84,8 @@ func _draw() -> void:
 
 func show_spirit(active: bool) -> void:
 	_is_seen = active
+	if active and not arena.is_fighting:
+		_has_spoken = false
 
 
 func can_be_untied() -> bool:
@@ -101,3 +116,4 @@ func reset() -> void:
 	_taker = null
 	_taken = 0.0
 	_rebind_left = 0.0
+	_has_spoken = false
