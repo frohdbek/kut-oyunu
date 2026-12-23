@@ -134,7 +134,7 @@ MD-01, 02, 04, 05, 09, 17, 23, 33, 34, 35, 37, 40, 41, 43. Ayrıntı 4. bölümd
 | Sıra | Madde | Ne yapılacak | Değişecek dosya / sahne |
 |---|---|---|---|
 | 1 ✓ | **MD-43** | Balbal kaba taş olur, kadehli heykel yalnızca kurgan başında kalır | `tools/environment/balbal.gd`, yeni `tools/environment/tas_heykel.gd`, yeni `scenes/objects/decor/tas_heykel.tscn`, `scenes/ui/main_menu.tscn` |
-| 2 | **MD-01** | Dizinin ucuna yüzü boş taş; Tamu'da boyun damgalı son taşlar ("Yine de saydım" burada) ve balbal yankısı | `scenes/levels/yazi/kurgan_yazisi.tscn`, `scenes/levels/tamu/tamu.tscn` |
+| 2 ✓ | **MD-01** | Dizinin ucuna yüzü boş taş; Tamu'da boyun damgalı son taşlar ("Yine de saydım" burada) ve balbal yankısı | `scenes/levels/yazi/kurgan_yazisi.tscn`, `scenes/levels/tamu/tamu.tscn` |
 | 3 | **MD-17** | Han yazıtının yeni metni | `scenes/levels/yazi/kurgan_yazisi.tscn` |
 | 4 | **MD-05** | Yazıtta silinen yerde damga izi; kırık tamganın metni ona bağlanır; "kayın" düzeltmeleri | `tools/environment/stele.gd`, `data/items/kirik_tamga.tres`, `scenes/levels/giris/giris_metni.gd`, `scenes/levels/oba/yagmalanmis_oba.tscn`, `scenes/levels/tamu/tamu.tscn` |
 | 5 | **MD-04** | Adak ve vade: Erlik'in otağ yankısı *"Adadı, bekledim. Günü geldi, sordum. Seçti."* (yazıtın satırı 3. sırada girer) | `scenes/levels/tamu/tamu.tscn` |
@@ -226,7 +226,7 @@ Eksiği olan oyuncu cezalanmaz: kökün dibi açık kalır, geri dönüp arar. A
 **Test:** `test_sprites`, `test_environment`, `test_balbal`, `test_giris`, `test_adak`
 
 ### Adım 2: MD-01, sayılan taşlar
-1. **Boş taş:** `kurgan_yazisi.tscn`, dizinin doğu ucu (2024, 304). Yer burada düz ve kam mezarından ayrı. Söz: *"Dizinin sonunda yontulmamış bir taş. Çukuru kazılmış, yüzü boş."* Bayrak `yazi:bos_tas`.
+1. **Boş taş:** `kurgan_yazisi.tscn`, dizinin doğu ucu (2012, 304). Yer burada düz ve kam mezarından ayrı. Söz: *"Dizinin sonunda yontulmamış bir taş. Çukuru kazılmış, yüzü boş."* Bayrak `yazi:bos_tas`.
 2. **Damgalı taşlar:** `tamu.tscn`, adakların odasındaki dört taş (`BalbalAdak1`–`4`) damgalı çizime geçer. İlk ikisinin arasına (256, 1632) okunan söz konur, bayrağı `tamu:boy_taslari`:
    - *"Son taşlarda ad yok. Hepsinde aynı damga: koçboynuzu."*
    - *"Kenarına kazınmış: «Yenecek düşman kalmadı. Yine de saydım.»"*

@@ -322,6 +322,15 @@ func _hit() -> void:
 
 
 ## Hikâye parçaları: hanın yazıtı, kesik kayın, kök kapısı, kırık tamga.
+## Alp yanına gider, E'nin yaptığı gibi bakar.
+func _read(spot: Node) -> void:
+	_player.respawn(spot.global_position)
+	await _frames(10)
+	_check("%s: alp yerde ve yanında" % spot.name, _player.is_on_floor() and spot.look.player == _player)
+	spot.look.interacted.emit()
+	await _frames(2)
+
+
 func _test_story() -> void:
 	await _open(KURGAN)
 	_check("Kurgan Yazısı inişli çıkışlı (düz y 20 payı %75'in altında)", _flat_share(_level.tiles, 20) < 0.75)
@@ -336,6 +345,8 @@ func _test_story() -> void:
 	_check("hanın yazıtı okunuyor ve kayda geçiyor", _game.has_flag("yazi:han_yazit") and "balbal" in _level.hud.subtitle_label.text)
 	var balbals := _level.get_children().filter(func(n: Node) -> bool: return n.name.begins_with("Balbal"))
 	_check("yazıtın ardında balbal dizisi", balbals.size() >= 9)
+	await _read(_level.get_node("BosTasLore"))
+	_check("dizinin sonundaki boş taş okunuyor (MD-01)", _game.has_flag("yazi:bos_tas") and "yüzü boş" in _level.hud.subtitle_label.text)
 	await _close()
 	var oba: Node = load(OBA).instantiate()
 	_check("Oba'da kesik kayın ve yankısı var", oba.has_node("CutBirch") and oba.has_node("CutBirchLore")

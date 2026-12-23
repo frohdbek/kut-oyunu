@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="20_d3t4f"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal.tscn" id="22_fraxx"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/tas_heykel.tscn" id="heykel"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal_bos.tscn" id="bos_tas"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="23_hgsx4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/rest/oba_yigini.tscn" id="25_0s4i0"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/kapak_tasi.tscn" id="27_i1itk"]
@@ -220,6 +221,14 @@ scale = Vector2(-1, 1)
 [node name="Balbal9" parent="." unique_id=1143708596 instance=ExtResource("22_fraxx")]
 position = Vector2(1964, 304)
 scale = Vector2(-1, 1)
+
+[node name="BosTas" parent="." instance=ExtResource("bos_tas")]
+position = Vector2(2012, 304)
+
+[node name="BosTasLore" parent="." instance=ExtResource("20_d3t4f")]
+position = Vector2(2012, 304)
+lines = PackedStringArray("Dizinin sonunda bir taş daha. Çukuru kazılmış, yüzü boş.")
+flag = "yazi:bos_tas"
 
 [node name="SpiritEcho1" parent="." unique_id=498170069 instance=ExtResource("23_hgsx4")]
 position = Vector2(1830, 284)

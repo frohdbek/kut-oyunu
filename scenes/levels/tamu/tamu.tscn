@@ -52,6 +52,8 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/kam_iskeleti.tscn" id="46_trri7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/bone_pile.tscn" id="47_shqyd"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal.tscn" id="49_kyiys"]
+[ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal_damgali.tscn" id="damgali"]
+[ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="lore"]
 [ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="ek1"]
 [ext_resource type="Resource" path="res://data/breakables/kara_kup.tres" id="ek2"]
 [ext_resource type="Resource" path="res://data/breakables/kara_comlek.tres" id="ek3"]
@@ -453,7 +455,7 @@ line = "Su değil bu. Gizlenen her suç buraya damlar."
 
 [node name="YankiBalbal" parent="." unique_id=1953339453 instance=ExtResource("22_6ywsp")]
 position = Vector2(1056, 1330)
-line = "Bizi dikip saydılar. Saydıkları her taş, hanın bir zaferi."
+line = "Bizi dikip saydılar. Düşmanı bitti, sayısı bitmedi."
 
 [node name="YankiObaYolu" parent="." unique_id=883653744 instance=ExtResource("22_6ywsp")]
 position = Vector2(224, 1330)
@@ -754,17 +756,22 @@ description = "Demirci ister.  {inventory}: Heybe"
 position = Vector2(480, 1618)
 line = "Verilenler burada durur. Geri isteyen olmadı."
 
-[node name="BalbalAdak1" parent="." unique_id=1606067380 instance=ExtResource("49_kyiys")]
+[node name="BalbalAdak1" parent="." unique_id=1606067380 instance=ExtResource("damgali")]
 position = Vector2(232, 1632)
 
-[node name="BalbalAdak2" parent="." unique_id=319166768 instance=ExtResource("49_kyiys")]
+[node name="BalbalAdak2" parent="." unique_id=319166768 instance=ExtResource("damgali")]
 position = Vector2(280, 1632)
 
-[node name="BalbalAdak3" parent="." unique_id=1333760997 instance=ExtResource("49_kyiys")]
+[node name="BalbalAdak3" parent="." unique_id=1333760997 instance=ExtResource("damgali")]
 position = Vector2(440, 1632)
 
-[node name="BalbalAdak4" parent="." unique_id=912747545 instance=ExtResource("49_kyiys")]
+[node name="BalbalAdak4" parent="." unique_id=912747545 instance=ExtResource("damgali")]
 position = Vector2(520, 1632)
+
+[node name="DamgaliTaslar" parent="." instance=ExtResource("lore")]
+position = Vector2(256, 1632)
+lines = PackedStringArray("Son taşlarda ad yok. Hepsinde aynı damga: koçboynuzu.", "Kenarına kazınmış: «Yenecek düşman kalmadı. Yine de saydım.»")
+flag = "tamu:boy_taslari"
 
 [node name="MangalAdak1" parent="." unique_id=1576777738 instance=ExtResource("10_hp02a")]
 position = Vector2(310, 1600)

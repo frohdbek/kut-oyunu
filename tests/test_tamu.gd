@@ -80,6 +80,17 @@ func _run() -> void:
 	for place: Array in [["kıl köprülerin altı", Vector2i(110, 41)], ["demirhanenin doğusu", Vector2i(225, 57)], ["Pay-Tengis'in batı kıyısı", Vector2i(20, 61)],
 			["sarı çöl", Vector2i(200, 79)], ["adakların odası", Vector2i(30, 101)]]:
 		_check("%s: gidiliyor ve dönülüyor" % place[0], down.has(place[1]) and _reachable(place[1]).has(start))
+	# MD-01: hanın kendi boyundan saydıkları
+	for enemy in get_nodes_in_group(&"enemies"):
+		enemy.queue_free()
+	var spot: Node = level.get_node("DamgaliTaslar")
+	player.respawn(spot.global_position)
+	await _frames(12)
+	_check("alp damgalı taşların yanında", player.is_on_floor() and spot.look.player == player)
+	for i in 2:
+		spot.look.interacted.emit()
+		await _frames(2)
+	_check("damgalı taşlar okunuyor ve kayda geçiyor", "Yine de saydım" in level.hud.subtitle_label.text and root.get_node("GameManager").has_flag("tamu:boy_taslari"))
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
