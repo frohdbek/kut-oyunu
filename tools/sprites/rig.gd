@@ -19,6 +19,8 @@ var zoom := 1.0
 var is_lit := true ## Işık kabartısını göstersin mi? Kendi parlayan ruh, sis ve alevde kapalı
 ## Karanlıkta da parlayan renkler. Doluysa ayrı bir "<ad>_glow" sayfası üretilir.
 var glow_colors: Array[Color] = []
+## Rampa → doku adı (pixel_canvas "_textured"). Büyük gövdeler için; küçük karakterde kirlilik yapar.
+var surfaces: Array = []
 
 ## Pozda verilmeyen değerler. Açılar derece, eller omuza göre, ayaklar yere göredir.
 ## blade: 0 yukarı, 90 ileri, 180 aşağı.
@@ -43,12 +45,81 @@ func fall_angle() -> float:
 ## animations() ve vurulma pozundan türetilen serilme kareleri.
 func all_animations() -> Dictionary:
 	var result := animations()
-	if is_zero_approx(fall_angle()):
-		return result
-	var struck: Dictionary = result.Hurt.frames[0]
-	result.Fallen = {fps = 12.0, loop = false, frames = _turned(struck, [0.3, 0.65, 1.0])}
-	result.Fallen_up = {fps = 9.0, loop = false, frames = _turned(struck, [1.0, 0.6, 0.25])}
+	if not is_zero_approx(fall_angle()):
+		var struck: Dictionary = result.Hurt.frames[0]
+		result.Fallen = {fps = 12.0, loop = false, frames = _turned(struck, [0.3, 0.65, 1.0])}
+		result.Fallen_up = {fps = 9.0, loop = false, frames = _turned(struck, [1.0, 0.6, 0.25])}
+	if fills_between():
+		for id: String in result:
+			if id not in stepped():
+				result[id] = _filled(result[id])
 	return result
+
+
+## Pozların arasına kare türetilsin mi? Çevre nesnelerinde kapalıdır.
+func fills_between() -> bool:
+	return true
+
+
+## Karesi oyun koduyla seçilen, bu yüzden sayısı değişmeyen animasyonlar.
+func stepped() -> Array[String]:
+	return []
+
+
+## Her iki pozun arasına bir ara poz koyar, süre aynı kalır. Kumaş ve saç gövdenin hareketine gecikerek uyar.
+func _filled(animation: Dictionary) -> Dictionary:
+	var keys: Array = animation.frames
+	var frames := []
+	for i in keys.size():
+		frames.append(keys[i])
+		if i + 1 < keys.size():
+			frames.append(_between(keys[i], keys[i + 1]))
+		elif animation.loop and keys.size() > 1:
+			frames.append(_between(keys[i], keys[0]))
+	_drape(frames, animation.loop)
+	return {fps = animation.fps * frames.size() / keys.size(), loop = animation.loop, frames = frames}
+
+
+func _between(from: Dictionary, to: Dictionary) -> Dictionary:
+	var result := from.duplicate()
+	for key in from:
+		# Yalnızca birinde bulunan işaret (takla, yere oturma) ara poz kaldırmaz: önceki poz sürer.
+		if not to.has(key) or (from[key] is bool and key in ["grounded", "airborne"] and from[key] != to[key]):
+			return result
+	if to.size() != from.size():
+		return result
+	for key in from:
+		if from[key] is float and to[key] is float:
+			var step: float = to[key] - from[key]
+			if key == "spark" and step < 0.0: # Kare sayacı başa dönüyor
+				continue
+			if key in ["wave", "step"]: # Döngünün başına dönerken geri sarmaz
+				step = wrapf(step, -0.5, 0.5)
+			elif key in ["blade", "club"] and absf(step) > 180.0:
+				step = wrapf(step, -180.0, 180.0)
+			result[key] = from[key] + step * 0.5
+		elif from[key] is Vector2 and to[key] is Vector2:
+			result[key] = from[key].lerp(to[key], 0.5)
+	return result
+
+
+## Gövde ileri atılınca kumaş arkada kalır, durunca öne savrulup oturur.
+func _drape(frames: Array, loop: bool) -> void:
+	if frames.size() < 2 or not frames[0].has("sway") or not frames[0].has("hip"):
+		return
+	var swing := 0.0
+	var speed := 0.0
+	var waved := []
+	for lap in 2 if loop else 1: # Döngü ilk turda oturur, ikincisi yazılır.
+		waved.clear()
+		for i in frames.size():
+			var last: Dictionary = frames[i - 1] if i > 0 or loop else frames[0]
+			var push: float = shoulder(frames[i]).x - shoulder(last).x + (frames[i].hand.x - last.hand.x) * 0.12
+			speed = speed * 0.6 + push * 0.55 - swing * 0.35
+			swing = clampf(swing + speed, -3.5, 3.5)
+			waved.append(pose({sway = frames[i].sway + swing, flutter = i / float(frames.size())}, frames[i]))
+	for i in frames.size():
+		frames[i] = waved[i]
 
 
 func _turned(struck: Dictionary, amounts: Array) -> Array:
@@ -74,6 +145,8 @@ func draw_light(_canvas: Canvas, _pose: Dictionary) -> void:
 
 func render(pose: Dictionary) -> Image:
 	var canvas := Canvas.new(frame_size, foot, zoom)
+	for surface: Array in surfaces:
+		canvas.surfaces[surface[0][2]] = surface[1]
 	draw(canvas, pose)
 	if pose.has("spin"):
 		canvas.rotate(pose.get("pivot", Vector2(0, -12)), pose.spin)

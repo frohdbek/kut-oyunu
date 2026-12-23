@@ -83,7 +83,7 @@ func _back(canvas: Canvas, p: Dictionary) -> void:
 	var low: float = minf(p.hip.y + (15.0 if armor == "abasi" else 13.0), -4.0)
 	var points := PackedVector2Array([top + Vector2(3, -2), top + Vector2(-8, 1), p.hip + Vector2(-10 - sway * 0.6, -3)])
 	for i in 8:
-		points.append(Vector2(p.hip.x - 14.0 - sway + i * 2.2, low - (5.0 if i % 2 == 1 else 0.0) + (i * 7 % 3)))
+		points.append(Vector2(p.hip.x - 14.0 - sway + i * 2.2 + _hem_wave(p, i * 0.16), low - (5.0 if i % 2 == 1 else 0.0) + (i * 7 % 3)))
 	points.append(p.hip + Vector2(2, -2))
 	canvas.cloth(points, {"": Palette.COAL, "abasi": Palette.DUST, "golge": Palette.SHADE, "kuyak": Palette.WINE, "elbise": Palette.PELT}[armor], 4)
 	if armor == "abasi":
@@ -93,6 +93,11 @@ func _back(canvas: Canvas, p: Dictionary) -> void:
 		var lock := strand(top + Vector2(-3, -9 + k * 3), Vector2(-0.3 - k * 0.08 - flow * 0.12, 0.9 - flow * 0.1), 12.0, 5, sway * 0.1 + k * 0.3, 2.0, true)
 		for part: Array in chain_capsules(lock, 1.8, 0.5):
 			canvas.capsule(part[0], part[1], part[2], part[3], Palette.HAIR)
+
+
+## Kumaşın ucunda dolaşan dalga; kumaş ne kadar savruluyorsa o kadar büyür.
+func _hem_wave(p: Dictionary, along: float) -> float:
+	return sin((p.get("flutter", 0.0) - along) * TAU) * (0.5 + absf(p.sway) * 0.3)
 
 
 func _leg(canvas: Canvas, p: Dictionary, side: String) -> void:
@@ -120,7 +125,7 @@ func _kaftan(canvas: Canvas, p: Dictionary) -> void:
 	# Dizlerle birlikte açılan, ucu parçalanmış etek
 	var skirt := PackedVector2Array([waist + Vector2(-5.2, 0), waist + Vector2(5.6, 0)])
 	for i in 9:
-		skirt.append(Vector2(lerpf(front, back, i / 8.0), hem - (5.0 if i % 2 == 1 else 0.0) - (i * 5 % 3)))
+		skirt.append(Vector2(lerpf(front, back, i / 8.0) + _hem_wave(p, i * 0.2 + 0.4) * i / 8.0, hem - (5.0 if i % 2 == 1 else 0.0) - (i * 5 % 3)))
 	canvas.cloth(skirt, ramp, 4)
 	canvas.line(waist + Vector2(2.5, 0), Vector2(lerpf(hip.x + 2.0, front, 0.4), hem - 4), ramp[0], true)
 	if armor == "kuyak":

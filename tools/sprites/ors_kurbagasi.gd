@@ -55,6 +55,10 @@ func draw(canvas: Canvas, p: Dictionary) -> void:
 	canvas.outline()
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var breath := []
 	for i in 4:

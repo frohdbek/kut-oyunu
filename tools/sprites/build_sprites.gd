@@ -2,11 +2,12 @@ extends SceneTree
 ## Sprite sayfalarını, normal map'lerini (<ad>_n.png) ve SpriteFrames kaynaklarını üretir.
 ## Çalıştırma: godot --headless --path . -s res://tools/sprites/build_sprites.gd
 ## Yalnızca bazılarını üretmek için sona adlarını ekle: ... -- albasti tug
-## Sayfada her satır bir animasyondur; elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
+## Sayfada her animasyon bitişik bir şerittir; yerleri <ad>_frames.tres içindedir, elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
 
 const Objects := preload("res://tools/sprites/objects.gd")
 const NormalMap := preload("res://tools/normal_map.gd")
 const OUTPUT := "res://assets/sprites/"
+const EDGE := 4 ## Karenin yanlarında bırakılan boşluk: çevre çizgisi ve kenar ışığı komşu piksele bakar
 const LIT := "diffuse_texture = ExtResource(\"sheet\")\nnormal_texture = ExtResource(\"normal\")\n"
 
 var _characters := {
@@ -230,52 +231,108 @@ func _initialize() -> void:
 		objects[id].save_png(OUTPUT + id + ".png")
 
 
+## Kareleri çekirdeklere dağıtıp çizer, sayfaya dizer. Aynı poz bir kez çizilir.
 func _build(id: String, rig: RefCounted) -> void:
 	var animations: Dictionary = rig.all_animations()
-	var columns := 0
-	for animation: Dictionary in animations.values():
-		columns = maxi(columns, animation.frames.size())
 	var cell: Vector2i = rig.frame_size
-	var sheet := Image.create_empty(columns * cell.x, animations.size() * cell.y, false, Image.FORMAT_RGBA8)
-	var glow_sheet: Image = null if rig.glow_colors.is_empty() else sheet.duplicate()
-	var row := 0
+	var poses: Array[Dictionary] = []
 	for animation: Dictionary in animations.values():
-		for column: int in animation.frames.size():
-			var frame: Image = rig.render(animation.frames[column])
-			sheet.blit_rect(frame, Rect2i(Vector2i.ZERO, cell), Vector2i(column, row) * cell)
-			if glow_sheet != null:
-				glow_sheet.blit_rect(rig.render_glow(frame), Rect2i(Vector2i.ZERO, cell), Vector2i(column, row) * cell)
-		row += 1
-	sheet.save_png(OUTPUT + id + ".png")
-	if rig.is_lit:
-		NormalMap.build(sheet, cell, 1.6, 0.9).save_png(OUTPUT + id + "_n.png")
-	if sheet.get_size() != cell:
+		var order: Array[int] = [] # Karenin şeritteki yeri
+		var strip: Array[Dictionary] = []
+		for pose: Dictionary in animation.frames:
+			var at := strip.find(pose)
+			if at < 0:
+				at = strip.size()
+				strip.append(pose)
+			order.append(at)
+		animation.order = order
+		animation.first = poses.size()
+		animation.count = strip.size()
+		poses.append_array(strip)
+	var has_glow: bool = not rig.glow_colors.is_empty()
+	var layers := ["", "_n", "_glow"].filter(func(layer: String) -> bool: return layer == "" or (rig.is_lit if layer == "_n" else has_glow))
+	var drawn: Array[Dictionary] = []
+	drawn.resize(poses.size())
+	var draw := func(i: int) -> void:
+		var frame: Image = rig.render(poses[i])
+		var made := {"": frame, "area": frame.get_used_rect()}
+		if rig.is_lit:
+			made["_n"] = NormalMap.build(frame, cell, 1.6, 0.9)
+		if has_glow:
+			made["_glow"] = rig.render_glow(frame)
+			made.area = made.area.merge(made["_glow"].get_used_rect()) if made["_glow"].get_used_rect().has_area() else made.area
+		drawn[i] = made
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(draw, poses.size()))
+	var size := _arrange(animations, drawn, cell, rig.fills_between())
+	for layer: String in layers:
+		var sheet := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+		if layer == "_n":
+			sheet.fill(NormalMap.FLAT)
+		for animation: Dictionary in animations.values():
+			var area: Rect2i = animation.area
+			for i: int in animation.count:
+				sheet.blit_rect(drawn[animation.first + i][layer], Rect2i(area.position.x, 0, area.size.x, cell.y), animation.at + Vector2i(i * area.size.x, 0))
+		sheet.save_png(OUTPUT + id + layer + ".png")
+	if size != cell:
 		_write_frames(id, animations, cell, rig.is_lit)
 	elif rig.is_lit:
 		_write_texture(id) # Tek karelik nesneye SpriteFrames gerekmez.
-	if glow_sheet != null:
-		glow_sheet.save_png(OUTPUT + id + "_glow.png")
+	if has_glow:
 		_write_frames(id + "_glow", animations, cell, false)
-	print("%s: %d animasyon, %s px" % [id, animations.size(), sheet.get_size()])
+	print("%s: %d animasyon, %d kare, %s px" % [id, animations.size(), poses.size(), size])
+
+
+## Her animasyonun sayfadaki yeri (at) ve karesinin kullanılan dilimi (area). Karakterlerde şeritler boş yanlarından
+## kırpılıp yan yana dizilir; nesnelerde her satır bir animasyondur. Kare boyu (yükseklik) hiç kırpılmaz: character.gdshader ona bakar.
+func _arrange(animations: Dictionary, drawn: Array[Dictionary], cell: Vector2i, is_packed: bool) -> Vector2i:
+	var names := animations.keys()
+	var total := 0
+	var width := 0
+	for animation: Dictionary in animations.values():
+		animation.area = Rect2i(Vector2i.ZERO, cell)
+		if is_packed:
+			var used: Rect2i = drawn[animation.first].area
+			for i: int in animation.count:
+				used = used.merge(drawn[animation.first + i].area)
+			var left := maxi(used.position.x - EDGE, 0)
+			animation.area = Rect2i(left, 0, mini(used.end.x + EDGE, cell.x) - left, cell.y)
+		total += animation.count * animation.area.size.x
+		width = maxi(width, animation.count * animation.area.size.x)
+	if is_packed:
+		width = maxi(width, ceili(sqrt(total * float(cell.y))))
+		names.sort_custom(func(a: String, b: String) -> bool:
+			return animations[a].count * animations[a].area.size.x > animations[b].count * animations[b].area.size.x)
+	var rows: Array[int] = []
+	for id: String in names:
+		var animation: Dictionary = animations[id]
+		var long: int = animation.count * animation.area.size.x
+		var row := rows.find_custom(func(filled: int) -> bool: return is_packed and filled + long <= width)
+		if row < 0:
+			row = rows.size()
+			rows.append(0)
+		animation.at = Vector2i(rows[row], row * cell.y)
+		rows[row] += long
+	return Vector2i(width, rows.size() * cell.y)
 
 
 func _write_frames(id: String, animations: Dictionary, cell: Vector2i, is_lit: bool) -> void:
 	var regions := ""
 	var atlas := "SubResource(\"lit\")" if is_lit else "ExtResource(\"sheet\")"
 	var entries: Array[String] = []
-	var row := 0
 	for animation_name: String in animations:
 		var animation: Dictionary = animations[animation_name]
+		var area: Rect2i = animation.area
+		for column: int in animation.count:
+			regions += "[sub_resource type=\"AtlasTexture\" id=\"%s_%d\"]\natlas = %s\nregion = Rect2(%d, %d, %d, %d)\n" % [
+					animation_name, column, atlas, animation.at.x + column * area.size.x, animation.at.y, area.size.x, cell.y]
+			if area.size.x != cell.x:
+				regions += "margin = Rect2(%d, 0, %d, 0)\n" % [area.position.x, cell.x - area.size.x]
+			regions += "\n"
 		var frames: Array[String] = []
-		for column: int in animation.frames.size():
-			var region := "%s_%d" % [animation_name, column]
-			var at := Vector2i(column, row) * cell
-			regions += "[sub_resource type=\"AtlasTexture\" id=\"%s\"]\natlas = %s\nregion = Rect2(%d, %d, %d, %d)\n\n" % [
-					region, atlas, at.x, at.y, cell.x, cell.y]
-			frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"%s\")\n}" % region)
+		for column: int in animation.order:
+			frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"%s_%d\")\n}" % [animation_name, column])
 		entries.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %s\n}" % [
 				", ".join(frames), animation.loop, animation_name, animation.fps])
-		row += 1
 	var file := FileAccess.open(OUTPUT + id + "_frames.tres", FileAccess.WRITE)
 	file.store_string("[gd_resource type=\"SpriteFrames\" format=3]\n\n"
 			+ _sources(id, is_lit)

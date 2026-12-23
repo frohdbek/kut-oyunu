@@ -107,6 +107,10 @@ func _cycle(count: int, changes: Dictionary) -> Array:
 	return frames
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var reach := {near = Vector2(21, 2), far = Vector2(25, -4), hunch = 24.0, jaw = 0.4}
 	return {

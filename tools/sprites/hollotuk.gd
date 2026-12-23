@@ -45,6 +45,10 @@ func draw(canvas: Canvas, p: Dictionary) -> void:
 	canvas.ellipse(Vector2(0, -1), Vector2(9.0 * power + 3.0, 2.0), DUST)
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var spin := []
 	for i in 6:

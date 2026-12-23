@@ -18,6 +18,10 @@ func _init() -> void:
 	rest = {wave = 0.0}
 
 
+func fills_between() -> bool:
+	return false
+
+
 ## Tek kare veya dalganın bir tam turu.
 func animations() -> Dictionary:
 	return {Idle = {fps = 1.0, loop = true, frames = [pose({})]}}

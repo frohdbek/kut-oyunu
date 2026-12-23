@@ -9,51 +9,58 @@ normal_texture = ExtResource("normal")
 
 [sub_resource type="AtlasTexture" id="Idle_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 0, 64, 48)
+region = Rect2(0, 0, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Idle_1"]
 atlas = SubResource("lit")
-region = Rect2(64, 0, 64, 48)
+region = Rect2(41, 0, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Idle_2"]
 atlas = SubResource("lit")
-region = Rect2(128, 0, 64, 48)
-
-[sub_resource type="AtlasTexture" id="Idle_3"]
-atlas = SubResource("lit")
-region = Rect2(192, 0, 64, 48)
+region = Rect2(82, 0, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Open_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 48, 64, 48)
+region = Rect2(0, 48, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Open_1"]
 atlas = SubResource("lit")
-region = Rect2(64, 48, 64, 48)
+region = Rect2(41, 48, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Open_2"]
 atlas = SubResource("lit")
-region = Rect2(128, 48, 64, 48)
+region = Rect2(82, 48, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Bite_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 96, 64, 48)
+region = Rect2(0, 96, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Bite_1"]
 atlas = SubResource("lit")
-region = Rect2(64, 96, 64, 48)
+region = Rect2(41, 96, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Bite_2"]
 atlas = SubResource("lit")
-region = Rect2(128, 96, 64, 48)
+region = Rect2(82, 96, 41, 48)
+margin = Rect2(3, 0, 23, 0)
 
 [sub_resource type="AtlasTexture" id="Quiet_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 144, 64, 48)
+region = Rect2(0, 144, 42, 48)
+margin = Rect2(3, 0, 22, 0)
 
 [sub_resource type="AtlasTexture" id="Quiet_1"]
 atlas = SubResource("lit")
-region = Rect2(64, 144, 64, 48)
+region = Rect2(42, 144, 42, 48)
+margin = Rect2(3, 0, 22, 0)
 
 [resource]
 animations = [{
@@ -65,10 +72,10 @@ animations = [{
 "texture": SubResource("Idle_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("Idle_2")
+"texture": SubResource("Idle_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("Idle_3")
+"texture": SubResource("Idle_2")
 }],
 "loop": true,
 "name": &"Idle",

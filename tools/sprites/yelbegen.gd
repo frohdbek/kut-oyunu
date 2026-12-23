@@ -54,6 +54,7 @@ const BLOOD: Array[Color] = [Color("2a0408"), Color("7a0a12"), Color("c4141c"), 
 func _init() -> void:
 	frame_size = Vector2i(232, 184)
 	foot = Vector2(104, 178)
+	surfaces = [[hide, &"scales"], [hide_far, &"scales"], [Palette.HIDE_DEAD, &"scales"], [Palette.FUR, &"hair"], [Palette.BARK, &"bark"]]
 	# necks: boyunların ortak yönü (0 yukarı, 90 ileri), fan: yelpaze açıklığı, stretch: boy oranı.
 	rest = {
 		hip = Vector2(0, -45), lean = 12.0, near_foot = Vector2(-13, 0), far_foot = Vector2(14, 0), near_toe = 0.0, far_toe = 0.0,

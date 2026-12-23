@@ -87,6 +87,10 @@ func _cycle(count: int, changes: Dictionary) -> Array:
 	return frames
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var raised := {tilt = -34.0, arm = -80.0, blade = -150.0, jaw = 0.8}
 	return {

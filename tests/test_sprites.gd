@@ -107,7 +107,11 @@ func _image(texture: AtlasTexture) -> Image:
 		source = source.diffuse_texture
 	if not _sheets.has(source):
 		_sheets[source] = source.get_image()
-	return _sheets[source].get_region(texture.region)
+	# Kare yanlarından kırpılmıştır; boşluğu geri konur.
+	var region := Rect2i(texture.region)
+	var full := Image.create_empty(int(texture.get_width()), int(texture.get_height()), false, _sheets[source].get_format())
+	full.blit_rect(_sheets[source], region, Vector2i(texture.margin.position))
+	return full
 
 
 func _check_normal(source: CanvasTexture) -> void:

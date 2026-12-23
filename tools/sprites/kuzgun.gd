@@ -54,6 +54,10 @@ func _wing(canvas: Canvas, shoulder: Vector2, p: Dictionary, side: float, ramp: 
 		canvas.line(at, at + Vector2(-2, 2), ramp[0])
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var flaps := []
 	for i in 4:

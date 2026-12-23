@@ -56,7 +56,8 @@ func _draw() -> void:
 	var throb := 1.0 + sin(_time * 34.0) * 0.14
 	for ring: Array in [[15.0, Color(0.35, 0.6, 1.0, 0.16)], [9.0, Color(0.6, 0.82, 1.0, 0.38)], [4.0, Color(0.93, 0.98, 1.0, 0.95)]]:
 		var wide: float = ring[0] * throb
-		draw_colored_polygon(PackedVector2Array([from + Vector2(0, -wide * 0.3), from + Vector2(0, wide * 0.3), Vector2(wide, 0), Vector2(-wide, 0)]), ring[1])
+		# Ağız iki yanda da olabilir: köşe sırası ışını kendine dolamasın.
+		draw_colored_polygon(Geometry2D.convex_hull(PackedVector2Array([from + Vector2(0, -wide * 0.3), from + Vector2(0, wide * 0.3), Vector2(wide, 0), Vector2(-wide, 0)])).slice(1), ring[1])
 	for i in 6:
 		var turn := _time * 9.0 + i * 1.7
 		var tall := 10.0 + 14.0 * absf(sin(turn))

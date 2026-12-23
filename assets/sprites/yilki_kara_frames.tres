@@ -9,35 +9,83 @@ normal_texture = ExtResource("normal")
 
 [sub_resource type="AtlasTexture" id="Gallop_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 0, 96, 80)
+region = Rect2(0, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [sub_resource type="AtlasTexture" id="Gallop_1"]
 atlas = SubResource("lit")
-region = Rect2(96, 0, 96, 80)
+region = Rect2(89, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [sub_resource type="AtlasTexture" id="Gallop_2"]
 atlas = SubResource("lit")
-region = Rect2(192, 0, 96, 80)
+region = Rect2(178, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [sub_resource type="AtlasTexture" id="Gallop_3"]
 atlas = SubResource("lit")
-region = Rect2(288, 0, 96, 80)
+region = Rect2(267, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [sub_resource type="AtlasTexture" id="Gallop_4"]
 atlas = SubResource("lit")
-region = Rect2(384, 0, 96, 80)
+region = Rect2(356, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [sub_resource type="AtlasTexture" id="Gallop_5"]
 atlas = SubResource("lit")
-region = Rect2(480, 0, 96, 80)
+region = Rect2(445, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [sub_resource type="AtlasTexture" id="Gallop_6"]
 atlas = SubResource("lit")
-region = Rect2(576, 0, 96, 80)
+region = Rect2(534, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [sub_resource type="AtlasTexture" id="Gallop_7"]
 atlas = SubResource("lit")
-region = Rect2(672, 0, 96, 80)
+region = Rect2(623, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_8"]
+atlas = SubResource("lit")
+region = Rect2(712, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_9"]
+atlas = SubResource("lit")
+region = Rect2(801, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_10"]
+atlas = SubResource("lit")
+region = Rect2(890, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_11"]
+atlas = SubResource("lit")
+region = Rect2(979, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_12"]
+atlas = SubResource("lit")
+region = Rect2(1068, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_13"]
+atlas = SubResource("lit")
+region = Rect2(1157, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_14"]
+atlas = SubResource("lit")
+region = Rect2(1246, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
+
+[sub_resource type="AtlasTexture" id="Gallop_15"]
+atlas = SubResource("lit")
+region = Rect2(1335, 0, 89, 80)
+margin = Rect2(3, 0, 7, 0)
 
 [resource]
 animations = [{
@@ -65,8 +113,32 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("Gallop_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("Gallop_15")
 }],
 "loop": true,
 "name": &"Gallop",
-"speed": 14.0
+"speed": 28.0
 }]

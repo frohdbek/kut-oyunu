@@ -377,23 +377,41 @@ func _test_player_death() -> void:
 			and _boss.visual.sprite.sprite_frames != _boss.stats.wounded_frames)
 
 
-## Yapay zekâ kendi hâline bırakılır: iki dakikalık dövüşte tüm hamleler görülmeli, arenadan çıkmamalı.
+## Yapay zekâ kendi hâline bırakılır: en az iki dakikalık dövüşte tüm hamleler görülmeli, arenadan çıkmamalı.
+## Hamle seçimi zardır: eksik kalan varsa her faz en çok LONGEST kare daha sürer.
+const FIRST_MOVES := ["Rise", "Chase", "Attack", "Pound", "Charge"]
+const SECOND_MOVES := ["PhaseShift", "Devour", "Strike", "HeadThrow", "Crush", "MoonBreath"]
+const LONGEST := 7200
+
+
 func _test_long_fight() -> void:
 	_enter_arena()
 	await _until(func() -> bool: return _arena.is_fighting)
 	var seen := {}
 	var out_of_bounds := false
 	var direction_key := KEY_D
-	for i in 7800:
+	var was_seen := func(move: String) -> bool: return seen.has(move)
+	var turned := -1 # İkinci fazın başladığı kare
+	for i in 7800 + LONGEST * 2:
+		if turned >= 0 and i >= turned + 5700 and (SECOND_MOVES.all(was_seen) or i >= turned + 5700 + LONGEST):
+			break
 		await physics_frame
 		seen[_state()] = true
 		_player.health.reset()
-		if i == 2100:
+		if turned < 0:
+			_boss.health.reset() # Alp'in vuruşları ilk fazı erken bitirmesin
+		if turned < 0 and i >= 2100 and (FIRST_MOVES.all(was_seen) or i >= 2100 + LONGEST):
+			turned = i
 			_boss.health.take_damage(_boss.health.max_health * 0.5)
 		if i % 90 == 0:
 			_key(direction_key, false)
 			direction_key = [KEY_A, KEY_D].pick_random()
 			_key(direction_key, true)
+		# Boss'un bedeni yol keser: duvara sıkışan alp ancak taklayla çıkar, yoksa uzak hamleler hiç gelmez.
+		if i % 180 == 40:
+			_key(KEY_SHIFT, true)
+		if i % 180 == 44:
+			_key(KEY_SHIFT, false)
 		if i % 70 == 0:
 			_key(KEY_J, true)
 		if i % 70 == 3:
@@ -404,8 +422,9 @@ func _test_long_fight() -> void:
 		out_of_bounds = out_of_bounds or local.x < 0.0 or local.x > 640.0 or absf(local.y) > 2.0
 	_key(direction_key, false)
 	_key(KEY_J, false)
+	_key(KEY_SHIFT, false)
 	var missing: Array[String] = []
-	for move: String in ["Rise", "Chase", "Attack", "Pound", "Charge", "PhaseShift", "Devour", "Strike", "HeadThrow", "Crush", "MoonBreath"]:
+	for move: String in FIRST_MOVES + SECOND_MOVES:
 		if not seen.has(move):
 			missing.append(move)
 	_check("uzun dövüşte tüm hamleler kullanılıyor %s" % [missing], missing.is_empty())

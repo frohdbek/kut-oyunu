@@ -5,12 +5,15 @@ extends RefCounted
 const Palette := preload("res://tools/sprites/palette.gd")
 
 const LIGHT := Vector2(0.45, -0.89) ## Işık önden ve yukarıdan gelir
+const BRUISE := Color(0.92, 0.9, 1.04)
+const RAW := Color(1.12, 0.93, 0.86)
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 var size: Vector2i
 var origin: Vector2 ## Ayak noktasının kare içindeki yeri
 var zoom: float ## Çizim ölçeği; pikseller büyütülmez, şekiller küçük veya büyük çizilir
 var image: Image
+var surfaces: Dictionary[Color, StringName] = {} ## Rampanın orta tonu → doku ("flesh", "scales", "hair", "bark"); boşsa düz boyanır
 
 
 func _init(frame_size: Vector2i, foot: Vector2, scale := 1.0) -> void:
@@ -44,7 +47,11 @@ func merged(capsules: Array, ramp: Array[Color], edge: Color) -> void:
 			var distance := normal.length()
 			if distance <= 1.0 and distance < nearest.get(pixel, INF):
 				nearest[pixel] = distance
-				mask[pixel] = _tone(ramp, normal.dot(LIGHT))
+				if surfaces.has(ramp[2]):
+					var way := axis.normalized() if axis.length_squared() > 0.01 else Vector2.RIGHT
+					mask[pixel] = _textured(ramp, normal.dot(LIGHT), (center - a).dot(way), (center - a).dot(way.orthogonal()), axis.length(), part[2] * 7.0 + part[3])
+				else:
+					mask[pixel] = _tone(ramp, normal.dot(LIGHT))
 	paint(mask, edge)
 
 
@@ -54,7 +61,11 @@ func ellipse(center: Vector2, half_size: Vector2, ramp: Array[Color]) -> void:
 	var mask: Dictionary[Vector2i, Color] = {}
 	for pixel in _pixels_between(middle - radius - Vector2.ONE, middle + radius + Vector2.ONE):
 		var normal := (Vector2(pixel) + Vector2(0.5, 0.5) - middle) / radius
-		if normal.length() <= 1.0:
+		if normal.length() > 1.0:
+			continue
+		if surfaces.has(ramp[2]):
+			mask[pixel] = _textured(ramp, normal.dot(LIGHT), normal.y * radius.y, normal.x * radius.x, 0.0, half_size.x * 3.0)
+		else:
 			mask[pixel] = _tone(ramp, normal.dot(LIGHT))
 	paint(mask, ramp[0])
 
@@ -196,6 +207,61 @@ func _place(point: Vector2) -> Vector2:
 
 func _tone(ramp: Array[Color], light: float) -> Color:
 	return ramp[3 if light > 0.6 else 2 if light > -0.35 else 1]
+
+
+## Dokulu yüzey: ışığın üstüne kas, kırışık, pul, kıl ya da kabuk biner; tonlar arasında ara renk kullanılır.
+## along, across: uzvun ekseni boyunca ve ona dik uzaklık (px). Uzuvla birlikte döner.
+func _textured(ramp: Array[Color], light: float, along: float, across: float, length: float, salt: float) -> Color:
+	var value := 1.0 + (light + 0.75) * 1.05
+	match surfaces[ramp[2]]:
+		&"flesh":
+			# Kas kütleleri, boyuna lifler, eklemde enine kırışıklar, damar ve siğil
+			# Kütlelerin eğimi ışıklanır: her kasın üstü açık, altı koyudur.
+			var bulge := grain(along / 15.0, across / 9.0, salt)
+			value += light * 0.35 + (bulge - grain((along + 2.0) / 15.0, (across - 3.0) / 9.0, salt)) * 3.4
+			value += (grain(along / 4.0, across / 3.6, salt + 3.0) - 0.5) * 0.7
+			if length > 0.0:
+				value += (grain(along / 16.0, across / 2.4, salt + 5.0) - 0.5) * 0.55
+				var end := minf(along, length - along)
+				if sin(along * 1.5 + sin(across * 0.3) * 1.6) > 0.55:
+					value -= 0.8 * smoothstep(10.0, 2.0, absf(end)) * smoothstep(0.75, 0.2, light)
+			if absf(grain(along / 11.0, across / 5.0, salt + 7.0) - 0.5) < 0.022:
+				value -= 0.8
+			var wart := _hash(floorf(along / 3.0), floorf(across / 3.0), salt + 11.0)
+			if wart > 0.955:
+				value += 0.9 if fposmod(across, 3.0) > 1.5 else -0.7
+		&"scales":
+			# Kiremit gibi dizili pullar: her birinin dibi gölgeli, sırtı ışıklı
+			var row := floorf(along / 3.6)
+			var cell := Vector2(fposmod(along, 3.6) / 3.6, fposmod(across + (2.1 if posmod(int(row), 2) else 0.0), 4.2) / 4.2 - 0.5)
+			var edge := cell.x + cell.y * cell.y * 2.4
+			value += -1.05 if edge > 0.94 or absf(cell.y) > 0.44 else 0.5 - cell.x * 0.75
+			value += (grain(along / 10.0, across / 7.0, salt) - 0.5) * 1.1
+		&"hair":
+			value += (grain(along / 10.0, across / 1.3, salt) - 0.5) * 2.4
+		&"bark":
+			value += (grain(along / 12.0, across / 1.8, salt) - 0.5) * 1.9
+			if _hash(floorf(along / 5.0), floorf(across / 4.0), salt) > 0.93:
+				value -= 0.9
+	value = roundf(clampf(value, 0.5, 3.0) * 2.0) * 0.5
+	var color := ramp[int(value)].lerp(ramp[mini(int(value) + 1, 3)], value - floorf(value))
+	if surfaces[ramp[2]] == &"flesh":
+		# Çürük ve kan oturmuş lekeler: gri ten yer yer morarır, yer yer kızarır.
+		var patch := grain(along / 17.0, across / 14.0, salt + 17.0) + (grain(along / 3.0, across / 3.0, salt + 19.0) - 0.5) * 0.3
+		color = color * RAW.lerp(BRUISE, roundf(clampf(patch * 1.5 - 0.25, 0.0, 1.0) * 6.0) / 6.0)
+	return color
+
+
+## Yumuşak gürültü, 0–1.
+func grain(x: float, y: float, salt: float) -> float:
+	var cell := Vector2(floorf(x), floorf(y))
+	var blend := Vector2(smoothstep(0.0, 1.0, x - cell.x), smoothstep(0.0, 1.0, y - cell.y))
+	return lerpf(lerpf(_hash(cell.x, cell.y, salt), _hash(cell.x + 1.0, cell.y, salt), blend.x),
+			lerpf(_hash(cell.x, cell.y + 1.0, salt), _hash(cell.x + 1.0, cell.y + 1.0, salt), blend.x), blend.y)
+
+
+func _hash(x: float, y: float, salt: float) -> float:
+	return fposmod(sin(x * 127.1 + y * 269.5 + salt * 31.17) * 43758.5453, 1.0)
 
 
 func _has(pixel: Vector2i) -> bool:

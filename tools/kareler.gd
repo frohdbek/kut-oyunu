@@ -10,7 +10,8 @@ const MAGARA := "res://scenes/levels/magara/tepegoz_magarasi.tscn"
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
 const TAMU := "res://scenes/levels/tamu/tamu.tscn"
 
-## Ad → bölüm, yer, kamera kayması. Boss kareleri: bölüm, arena, alp'in arenadaki yeri, bekleme, kamera, can payı
+## Ad → bölüm, yer, kamera kayması. Boss kareleri: bölüm, arena, alp'in arenadaki yeri, bekleme, kamera,
+## can payı; yedinci değer varsa o kareden sonraki ilk saldırı hazırlığında, alp boss'un önündeyken çekilir
 const SHOTS := {
 	oba = [OBA, Vector2(900, 288), Vector2(40, -10)],
 	tunel = [OBA, Vector2(2300, 640), Vector2(30, -10)],
@@ -24,7 +25,9 @@ const SHOTS := {
 	otag = [TAMU, "ErlikArena", 200.0, 200, Vector2(40, -20), 0.0],
 	tepegoz = [MAGARA, "TepegozArena", 170.0, 230, Vector2(60, -34), 0.0],
 	yelbegen = [ORMAN, "YelbegenArena", 170.0, 200, Vector2(70, -14), 0.0],
-	yelbegen2 = [ORMAN, "YelbegenArena", 170.0, 700, Vector2(70, -14), 0.52],
+	yelbegen2 = [ORMAN, "YelbegenArena", 90.0, 1500, Vector2(70, -30), 0.52, 500],
+	yelbegen3 = [ORMAN, "YelbegenArena", 90.0, 900, Vector2(70, -30), 0.0, 180],
+	tepegoz2 = [MAGARA, "TepegozArena", 170.0, 900, Vector2(70, -50), 0.0, 180],
 }
 
 
@@ -71,7 +74,15 @@ func _take(shot: Array, path: String) -> void:
 		player.respawn(arena.global_position + Vector2(shot[2], 0))
 		player.camera_rest += shot[4]
 		player.camera.position = player.camera_rest
+		var ready_for := 0
 		for i in shot[3]:
+			if shot.size() > 6 and i >= shot[6]:
+				if i == shot[6]:
+					player.global_position.x = arena.boss.global_position.x - 110.0
+					player.facing = 1
+				ready_for = ready_for + 1 if arena.boss.hitbox.phase == 1 else 0 # Hitbox.Phase.WINDUP; sınıf adı burada yüklenemez
+				if ready_for >= 24:
+					break
 			player.health.current = player.health.max_health
 			if i == 90 and shot[5] > 0.0:
 				arena.boss.health.take_damage(arena.boss.health.max_health * shot[5])

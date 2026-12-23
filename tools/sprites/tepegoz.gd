@@ -26,6 +26,7 @@ func _init() -> void:
 	frame_size = Vector2i(360, 264)
 	foot = Vector2(156, 256)
 	zoom = 1.65
+	surfaces = [[[OGRE[0], OGRE[1], OGRE[1], OGRE[2]], &"flesh"], [OGRE, &"flesh"], [OGRE_FAR, &"flesh"], [FLEECE, &"hair"], [MANE, &"hair"], [ROCK, &"bark"]]
 	glow_colors = [Palette.AMBER[1], Palette.AMBER[2], Color("fff0b0")]
 	# head: başın gövdeye göre eğimi (derece, + öne eğer). eye: göz açıklığı. grip: elin tuttuğu (throw, eye).
 	# jaw: çenenin açıklığı. stake: göze saplı şiş (faz geçişi). prey: ağzına götürdüğü elde av.
@@ -257,6 +258,12 @@ func _arm(canvas: Canvas, p: Dictionary, side: String) -> void:
 	var elbow := joint(start, hand, ARM_UPPER, ARM_LOWER, -1.0)
 	canvas.merged([[start, elbow, 10.5, 7.0], [elbow, elbow.lerp(hand, 0.45), 8.0, 9.0], [elbow.lerp(hand, 0.45), hand, 9.0, 6.0]], skin, skin[0])
 	canvas.line(start + Vector2(3, 5), start.lerp(elbow, 0.8) + Vector2(3, 0), skin[1], true)
+	# Omuz başı ve pazı: kasın altına düşen gölge
+	var across := (elbow - start).normalized().orthogonal()
+	for i in 9:
+		var t := i / 8.0
+		canvas.dot(start.lerp(elbow, 0.42 + sin(t * PI) * 0.12) + across * lerpf(-8.0, 7.0, t), skin[0], true)
+		canvas.dot(start.lerp(elbow, 0.46 + sin(t * PI) * 0.12) + across * lerpf(-8.0, 7.0, t), skin[1], true)
 	# Siğil, damar ve eski kesikler
 	for i in 9:
 		var spot := start.lerp(elbow, noise(i, 1.0)) if i < 5 else elbow.lerp(hand, noise(i, 1.0) * 0.8)

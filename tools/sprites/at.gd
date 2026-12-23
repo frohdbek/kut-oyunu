@@ -177,6 +177,10 @@ func _tail(canvas: Canvas, p: Dictionary) -> void:
 	canvas.line(parts[1][0], parts[3][0], mane[2], true)
 
 
+func stepped() -> Array[String]:
+	return ["Jump"] # Kareyi dikey hız seçer (Horse._show)
+
+
 func animations() -> Dictionary:
 	var graze := pose({chest = Vector2(11, -22), neck = Vector2(13, 5), head_angle = 72.0, front_near = Vector2(8, 0), front_far = Vector2(16, 0)})
 	return {

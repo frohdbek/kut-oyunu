@@ -234,6 +234,10 @@ func _beat(count: int, extra: Dictionary) -> Array:
 	return frames
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var landed := []
 	for i in 4:

@@ -12,5 +12,6 @@ func _init() -> void:
 	dead_heads = [1, 4, 6]
 	hide = HIDE_RAGE
 	hide_far = HIDE_RAGE_FAR
+	surfaces.append_array([[hide, &"scales"], [hide_far, &"scales"]])
 	scars = 5
 	are_severed = true

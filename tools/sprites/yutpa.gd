@@ -151,6 +151,10 @@ func _neck_and_head(canvas: Canvas, body: Vector2, lunge: float, p: Dictionary) 
 			canvas.line(roof + upper * long * t - top * 8.0, roof + upper * long * t - top * 8.0 + Vector2(0, 6.0 + i * 3.0), BELLY[3], true)
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var breath := []
 	for i in 4:

@@ -92,6 +92,10 @@ func _cycle(count: int, changes: Dictionary) -> Array:
 	return frames
 
 
+func fills_between() -> bool:
+	return true
+
+
 func animations() -> Dictionary:
 	var claws := {near = Vector2(8, -12), far = Vector2(5, -11), lean = 14.0, jaw = 0.5}
 	var cry := {near = Vector2(-14, -12), far = Vector2(20, -14), lean = -8.0, jaw = 1.0, spread = 1.0}
