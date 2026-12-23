@@ -91,6 +91,7 @@ func _run() -> void:
 		spot.look.interacted.emit()
 		await _frames(2)
 	_check("damgalı taşlar okunuyor ve kayda geçiyor", "Yine de saydım" in level.hud.subtitle_label.text and root.get_node("GameManager").has_flag("tamu:boy_taslari"))
+	_check("Erlik'in yankısı: adak ve gün (MD-04)", "Günü geldi" in level.get_node("OtagYanki").line)
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))

@@ -50,7 +50,8 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | Boyun damgalı son taşlar: "Yine de saydım" | Tamu, adakların odası | Var |
 | Göçen obanın ocakta bıraktığı kırık tamga | Ak Yazı, eşya açıklaması | Var |
 | Kara düğümlü yavrular, suç kimde | Kara Kuş'un yuvası, yada taşı açıklaması | Var |
-| Hanın ruhu, Erlik'in "bana verileni aldım" sözü | Tamu otağı: zincirli han ruhu, yankı | Var |
+| Erlik: "Adadı, bekledim. Günü geldi, sordum. Seçti." | Tamu otağı, yankı | Var |
+| Hanın ruhu zincirde | Tamu otağı | Var |
 | "Ata" kam ve kam bakşı toy ayini | Yaşlı Kam | Aşama 7 |
 | Asena: "Seni buraya ilk ben getirmedim" | Bayterek'in kökü | Aşama 6, 8 |
 

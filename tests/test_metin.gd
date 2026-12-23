@@ -1,0 +1,101 @@
+extends SceneTree
+## Metin testi: bölümlerdeki yankılar, yazıtlar, Asena'nın ve bezirganın sözleri iki satırı aşmıyor;
+## Heybe'de hiçbir eşyanın açıklaması paneli ekrandan taşırmıyor.
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_metin.gd
+
+const LEVELS := "res://scenes/levels"
+const MAX_LINES := 2 ## Söz şeridi 32 pikseldir
+
+var _failures := 0
+var _label: Label
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	var game: Node = root.get_node("GameManager")
+	var save: Node = root.get_node("SaveManager")
+	save.save_path = "user://test_save.json"
+	save.delete_save()
+	save.load_game()
+	var level: Node = load("res://scenes/levels/yer_ucu/yer_ucu.tscn").instantiate()
+	root.add_child(level)
+	await _frames(5)
+	_label = level.hud.subtitle_label
+	level.hud.show_subtitle("…")
+	await _frames(3)
+
+	var count := 0
+	var texts := {}
+	for path in _scenes(LEVELS) + _scenes("res://scenes/npcs") + _scenes("res://scenes/bosses"):
+		var state: SceneState = (load(path) as PackedScene).get_state()
+		for node in state.get_node_count():
+			for i in state.get_node_property_count(node):
+				var value: Variant = state.get_node_property_value(node, i)
+				match state.get_node_property_name(node, i):
+					&"line", &"late_line", &"defeat_line", &"plea":
+						texts[str(value)] = path
+					&"lines", &"guide_lines", &"half_lines", &"joined_lines":
+						for text: String in value:
+							texts[text] = path
+	for text: String in texts:
+		count += 1
+		_fits(text, texts[text].get_file())
+	_check("bölümlerin sözleri ölçüldü (%d)" % count, count > 60)
+
+	# Heybe: her eşya, panel ekrana sığmalı
+	var heybe: Node = level.get_node("Heybe")
+	var player: Node = level.player
+	for item: Resource in heybe.goods + player.weapons + player.armors + player.talismans + player.spells:
+		if "flag" in item and not item.flag.is_empty():
+			game.set_flag(item.flag)
+		elif not item.save_flag().is_empty():
+			game.set_flag(item.save_flag())
+		if "max_carry" in item:
+			game.add_goods(item.id, 1, item.max_carry)
+	heybe.open()
+	var screen := root.get_visible_rect().size.y
+	var seen := 0
+	for tab in 5:
+		heybe.show_tab(tab)
+		for i in heybe.items.size():
+			heybe.select(i)
+			await process_frame
+			await process_frame
+			seen += 1
+			var box: Rect2 = heybe.get_node("Center/Panel").get_global_rect()
+			if box.position.y < 0.0 or box.end.y > screen:
+				_check("%s Heybe'ye sığıyor (%.0f px)" % [heybe.items[i].display_name, box.size.y], false)
+	_check("Heybe'nin bütün eşyaları ekrana sığıyor (%d)" % seen, seen > 40)
+	level.queue_free()
+	save.delete_save()
+	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
+	quit(_failures)
+
+
+func _fits(text: String, where: String) -> void:
+	_label.text = root.get_node("UI").fill(text)
+	if _label.get_line_count() > MAX_LINES:
+		_check("%s: iki satırı aşıyor: %s" % [where, text], false)
+
+
+func _scenes(folder: String) -> PackedStringArray:
+	var found := PackedStringArray()
+	for sub in ResourceLoader.list_directory(folder):
+		if sub.ends_with("/"):
+			found.append_array(_scenes(folder + "/" + sub.trim_suffix("/")))
+		elif sub.ends_with(".tscn"):
+			found.append(folder + "/" + sub)
+	return found
+
+
+func _frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+
+func _check(label: String, passed: bool) -> void:
+	print("%s  %s" % ["OK  " if passed else "HATA", label])
+	_failures += int(not passed)
