@@ -64,7 +64,7 @@ func _begin(attack: AttackData, color: Color, thickness: float, marks: int) -> v
 		thickness = 0.5
 		position.x = 2.0
 	var angles := attack.slash_angles * (PI / 180.0)
-	_half = radius + Vector2(2, 2)
+	_half = radius + Vector2(4, 4)
 	_material.set_shader_parameter(&"radius", radius)
 	_material.set_shader_parameter(&"angles", Vector2(angles.y, angles.x) if attack.slash_reverse else angles)
 	_material.set_shader_parameter(&"thrust", attack.slash_thrust)
