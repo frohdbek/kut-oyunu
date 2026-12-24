@@ -199,7 +199,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 | 4 | **Bayterek'in Dalları** | Gök katı, bulutlar, rüzgâr | **Kara Kuş** |
 | 5 | **Yeraltı (Tamu)** | Kızıl, karanlık, nehirler | **Erlik Han** (final) |
 
-**Bölge 1 (Albastı), Bölge 2 (Yelbegen), Bölge 3 (Tepegöz) ve Bölge 4 (Kara Kuş) bitti. Bölge 5 (Tamu) düşmanları, mini bossları ve Erlik Han'ı ile oynanır; üç son kaldı (`docs/dunya_ilerleme.md`).**
+**Bölge 1 (Albastı), Bölge 2 (Yelbegen), Bölge 3 (Tepegöz) ve Bölge 4 (Kara Kuş) bitti. Bölge 5 (Tamu) düşmanları, mini bossları ve Erlik Han'ı ile oynanır; oyun üç sonla biter (Üç son).**
 
 **Gün ve gece:** Gerçek zamanlı döngü yoktur; ışık elle ayarlanır ve saldırı hazırlıkları her zaman okunmalıdır. Her bölgenin kendi saati vardır, yolculuk geceden güne, sonra yeraltının karanlığına gider: Oba gece, Kara Orman alacakaranlık ve pus, dağ eteği şafak, Bayterek'in dalları öğle, Tamu günsüz. Saati hikâye değiştirir: boss yenilince bölgenin ışığı kalıcı olarak döner (örneğin Albastı ölünce Oba'ya şafak söker). Bu, bölgenin `AtmosphereData` değerlerinin ikinci bir takımıyla yapılır (ileride)
 
@@ -278,6 +278,9 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 - **Otomatik kayıt:** İnince kaydedilir ve oyun buradan sürer (`GameManager.resume_level`; başka bölüme geçince silinir). Son, kayda dokunmaz: gören oyuncu dönüp öbürlerini dener. Görülen sonlar `settings.cfg` içindedir (`UI.endings_seen`)
 - **Üç seçim** (`KokunDibi`), hepsi 3 saniye basılı tutulur, bırakınca geri alınır, başka yerde basılıp taşınan tuş sayılmaz. *Alp:* taşın yanında E. *Han:* birlik (G) açıkken tahtın önünde E. *Kam:* zincir çözülmüşken ruh dışarıda K, ip kesilir
 - **Altı düğüm:** Beş tanık ve and (`scripts/story/taniklar.gd`). Eksik olan kızıldır; ruh dokununca han o konudan kaçar. Altısı da tamsa zincir çözülür: "Ben verdim."
+
+### Üç son
+`SonSahnesi` (`scenes/ui/son_sahnesi.tscn`): Seçimin kapanışı; açılış gibi arka plan çizimlerinden kurulur. *Alp:* oba yeşerir, taşın altında düğüm yine atar. *Kam:* taşlar tek tek yatar, genç kayın büyür, son söz; söz silinince damgalı çocuk uzaktan davul duyar (o karede söz ve alp yoktur). *Han:* alp tahtta, boş taş altında, bozkurt gider, yeni taşlar çıkar. Ardından döküm: Kökün Dibine Dön, Ana Menüye Dön. Yalnızca daha önce görülen son atlanır. Görülenlerin damgası dökümde ve ana menüde durur (`SonDamgalari`). `tests/test_sonlar.gd` denetler
 
 ### Bozkır geçitleri
 Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata binilir, ortalarında bir kutsal ağaç ve Asena, ağaçların yanında kazık durur. Boz At'tan başka at yoktur, toygarlar otların arasından havalanır, yaban kazları Kuş Yolu boyunca Bayterek'e uçar. Arka planları `steppe_backdrop.gd`, havaları `yazi_gece` ve `yazi_sabah`. Bozkıra açılan uçlarda (Oba'nın doğusu, Kurgan Yazısı'nın iki ucu) kenar duvarı yoktur, düzlük geçide kadar açık sürer; haritanın en üst karosu duvar olmayınca kameranın üst sınırı bölümün `sky_top` değeridir
@@ -429,7 +432,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - `tests/test_erlik_savas.gd` savaşı tuşlarla oynar ve kazanılabildiğini denetler; sayı değişince çalıştır
 - Hanın sözü zaferden sonra yanından her geçişte yeniden duyulur; zinciri otağda değil kökün dibinde çözülür
 - **Ölmez, diz çöker** (`erlik_yield.gd`): dağılmaz, otağında kalır (`Boss.stays_beaten`), "Beni yendin. Alacağımı yenemedin." der, E ile yine konuşur; hanın kutu zincirine döner
-- Yenilince kayda geçer (`erlik_han`), birkaç saniye sonra **zafer ekranı** açılır (`VictoryScreen`, `BossArena.victory_scene`): yolculuğun dökümü, Tamu'da Kal, Ana Menüye Dön. Üç son henüz yok
+- Yenilince kayda geçer (`erlik_han`), birkaç saniye sonra **zafer ekranı** açılır (`VictoryScreen`, `BossArena.victory_scene`): yolculuğun dökümü, Tamu'da Kal, Ana Menüye Dön. Oyun kökün dibinde üç sonla biter
 
 ## 7. Karakterler
 
@@ -654,6 +657,6 @@ res://
 - [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
 - [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)
-- [ ] Bölge 5: Tamu (Erlik Han): bölüm bitti (GN-01); üç son kaldı, `docs/dunya_ilerleme.md` Ertelenenler
+- [ ] Bölge 5: Tamu (Erlik Han): bölüm, Erlik Han ve kökün dibi bitti
 - [ ] Yaşayan NPC'ler
-- [ ] Üç son (taslak `docs/uc_son.md`, onay bekliyor)
+- [x] Üç son (`docs/hikaye_son.md`, MD-40 ve MD-35)

@@ -596,6 +596,13 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Erlik'in yeni görünüşü (OT-72, OT-75):** Kılıç, kamçı, sakal ve boynuz yukarıdaki kaynaktan (İnan, s. 40). Kurukafa omuzluk, pullu zırh, göğsündeki ocak ve yırtılan giysi [UYDURMA].
 - **Hanın zincirli kutu ve kut çekme çarkı (OT-73, OT-76):** Kutun bedenden sökülmesi yukarıda; zincir, çark ve üstündeki işaretler [UYDURMA], işaretler yazı değildir.
 
+### Kökün dibi ve üç son (MD-40, MD-35)
+- **Kökün dibi:** İlk çıkılan ata mağarası (Asena maddesi); Bayterek'in köküyle aynı yer olması [YORUM]. Kara düğüm, altı düğümlü zincir ve boş taht [UYDURMA].
+- **Zincirin tanıklıkla çözülmesi:** "Günahını gizleyen senin halkındır" (İnan, s. 15). Suç söylenince Erlik'in hakkının düşmesi [YORUM].
+- **"Ya sen, ya onlar":** Azrail'in Deli Dumrul'dan can yerine can istemesi (DK, s. 75–82). Alp'in ölümü [SERBEST].
+- **Damgalı çocuk ve davul sesi:** Ölmüş kam atanın ruhunun torununa gelmesi (İnan, s. 76) yalnızca çağrıyı destekler; ata kam oluş ve çocuk [SERBEST].
+- **Taşların yatması, taş dikme ve tahta oturma sahneleri** [UYDURMA].
+
 ### Giriş bölümü (OT-78)
 - Kesilen kutlu kayın, uyanan balballar, kutun bedenden kopması ve Asena yukarıdaki maddelerdedir; yeni bir inanç eklenmedi.
 - **Gözcü Sırtı:** Alp'in o gece gözcü olması, vadiden gelen balta sesleri, köprü ve kazıklar [UYDURMA].

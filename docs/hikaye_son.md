@@ -146,7 +146,7 @@ MD-01, 02, 04, 05, 09, 17, 23, 33, 34, 35, 37, 40, 41, 43. Ayrıntı 4. bölümd
 | 11 ✓ | **MD-34** | Erlik ölmez, diz çöker; yeni zafer yazısı ve sözü | `scenes/bosses/erlik/erlik_han.gd`, `scenes/bosses/erlik/erlik_arena.tscn`, `scenes/ui/victory_screen.tscn` |
 | 12 ✓ | **MD-41** | Ölü kam: çizim, üç yer, and; Yer Ucu'nda "Biz gitmedik. Son tuttuğumuz sensin" | yeni `scenes/npcs/yasli_kam/`, yeni `tools/environment/yasli_kam.gd`, `scenes/levels/yazi/kurgan_yazisi.tscn`, `scenes/levels/orman/kara_orman.tscn`, `scenes/levels/yer_ucu/yer_ucu.tscn` |
 | 13 ✓ | **MD-40** | Kökün dibi odası, boş taş, Alp ve Han sonu | yeni `scenes/levels/tamu/kokun_dibi.tscn`, `scenes/levels/tamu/tamu.tscn`, `docs/uc_son.md` |
-| 14 | **MD-35** | Kam sonu: tanık düğümleri (Bölüm 6), boyun damgası, Kayın Alp adı, A kapanışı (Bölüm 5) | `scenes/levels/tamu/kokun_dibi.tscn`, yeni `scenes/ui/son_sahnesi.tscn`, `docs/uc_son.md` |
+| 14 ✓ | **MD-35** | Kam sonu: tanık düğümleri (Bölüm 6), boyun damgası, Kayın Alp adı, A kapanışı (Bölüm 5) | `scenes/levels/tamu/kokun_dibi.tscn`, yeni `scenes/ui/son_sahnesi.tscn`, `docs/uc_son.md` |
 
 **Yazıtın yeni metni** (3. sırada bir kerede girer):
 > «Gök basmadı, yer delinmedi. İli ben tuttum, töreyi ben koydum.»

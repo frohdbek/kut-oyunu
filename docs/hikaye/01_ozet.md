@@ -12,7 +12,7 @@ Alp önce Sarı Albastı'yı kaçırır, mezar yolunun dibinde asıl Albastı'y�
 
 Kara Orman'da ayı yiyen yedi başlı Yelbegen'i yener; Ülgen artık ayın yarasını saramıyordur. Dağda bir çobanın suçundan doğan Tepegöz'ü, devin duvarındaki kınsız kılıçla öldürür; kılıç ruhunun olur. Kurt sorar: "Bir hanın suçu ne doğurur?"
 
-Ak Yazı'da hanın boyları kurbana okla çağırdığını, bir beyin bu buyruğa uymayıp obasını kaçırdığını öğrenir. Bayterek'in içinden göğe tırmanır. Bir yankı açıkça söyler: "Kökü düşman kesmedi. Borcu olan kesti; kendi hanımız." Yayuçı ona soyunu ve suçu sorar. Tepede, yavruları boyun attığı düğümle bağlı Kara Kuş'la dövüşür, kuş "yatışır".
+Ak Yazı'da hanın boyları kurbana okla çağırdığını, bir beyin bu buyruğa uymayıp obasını kaçırdığını öğrenir. Bayterek'in içinden göğe tırmanır. Bir yankı açıkça söyler: "Kayını düşman kesmedi. Borcu olan kesti; kendi hanımız." Yayuçı ona soyunu ve suçu sorar. Tepede, yavruları boyun attığı düğümle bağlı Kara Kuş'la dövüşür, kuş "yatışır".
 
 Yer Ucu'nda kurt onu boyun ilk çıktığı mağaraya götürdüğünü söyler. Tamu'da kayını kesenin sesi suçunu hafifletir: "Ben yalnızca kayını kestim. Han baktı, sustu." Otağın önündeki yankı Erlik'in sözüdür: "Bana verileni aldım. Veren senin hanındı, alan ben."
 

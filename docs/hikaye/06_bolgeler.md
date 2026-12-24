@@ -828,7 +828,7 @@
 - Tür: yankı
 - Nerede: Kaz geçidi
 - Oyuncunun gördüğü metinler:
-  - Söz: "Kökü düşman kesmedi. Borcu olan kesti; kendi hanımız."
+  - Söz: "Kayını düşman kesmedi. Borcu olan kesti; kendi hanımız."
 - Hikâyedeki yeri: Suçun boyun kendi hanında olduğunu ilk kez yolun üstünde, açıkça söyler (3. cevap)
 - Bağlantıları: Boyun hanı, Yayuçı
 - Mitolojik kaynağı: [UYDURMA]

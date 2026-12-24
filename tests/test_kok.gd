@@ -165,6 +165,7 @@ func _test_cut() -> void:
 	_check("Erlik soruyor", _said() == _level.question_line)
 	_check("boyun damgası taşta", _level.get_node("Damga").visible)
 	await _frames(240)
+	_check("ipucu gelince ruh çıkabiliyor", _player.tin.can_leave())
 	_check("ipucu tuşu söylüyor: " + _said(), "basılı tut" in _said() and "{" not in _said())
 	await _until(func() -> bool: return not _player.is_spirit_out(), 300)
 	await _spirit(_player.global_position + Vector2(20, -50))

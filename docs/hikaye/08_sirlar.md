@@ -26,7 +26,7 @@
 | 20 | Ak Yazı | Hanın adağından kaçanlar | Kırık tamga: "Buradakiler hanın adağından sonra göçmüş" | Hayır | **ERKEN** (CL-42; tasarıda Bayterek) |
 | 21 | Ak Yazı | Han boyları kurbana çağırdı | "boyunu topla, batıya getir. Ok atılmamış." | Hayır | **ERKEN** (tasarıda Bayterek) |
 | 22 | Bayterek, bulut | Boyun kurttan türediği | "Boyumuzu mağarada bir kurt emzirdi." | Hayır | |
-| 23 | Bayterek, kaz | **Kökü kesen kendi hanı** | "Kökü düşman kesmedi. Borcu olan kesti; kendi hanımız." | Hayır, ruh gerekir | Tasarıdaki yerinde |
+| 23 | Bayterek, kaz | **Kökü kesen kendi hanı** | "Kayını düşman kesmedi. Borcu olan kesti; kendi hanımız." | Hayır, ruh gerekir | Tasarıdaki yerinde |
 | 24 | Bayterek, Yayuçı | Oyuncu suçu kendi söyler | "Borçlu olan, kendi hanın" | Hayır | |
 | 25 | Bayterek, Böri Çağrısı | Asena alp'in ana-hayvanıdır | "Seninki çoktan yanında yürüyor." | Hayır | |
 | 26 | Yuva | Kuş alp'i değil hanı bekliyor | "Kuş yukarıda bekliyor. Seni değil, hanını." | Hayır | |

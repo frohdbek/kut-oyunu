@@ -1,23 +1,112 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/son_sahnesi.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="divider"]
+[ext_resource type="Script" path="res://scenes/ui/son_damgalari.gd" id="marks"]
 
 [node name="SonSahnesi" type="Node2D"]
 script = ExtResource("1")
 
+[node name="Stage" type="Node2D" parent="."]
+
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="Fill" type="ColorRect" parent="UI"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.02, 0.02, 0.04, 1)
-
-[node name="Line" type="Label" parent="UI"]
+[node name="Black" type="ColorRect" parent="UI"]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.04, 0)
+
+[node name="LinePanel" type="PanelContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -38.0
+offset_right = -60.0
+offset_bottom = -12.0
+theme_type_variation = &"StripPanel"
+
+[node name="Line" type="Label" parent="UI/LinePanel"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"LoreLabel"
+theme_override_font_sizes/font_size = 13
+theme_override_constants/outline_size = 4
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 16.0
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 2
+
+[node name="Center" type="CenterContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="UI/Center"]
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="UI/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="UI/Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+horizontal_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="UI/Center/Panel/Rows"]
+layout_mode = 2
+texture = ExtResource("divider")
+stretch_mode = 1
+
+[node name="Quote" type="Label" parent="UI/Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LoreLabel"
+horizontal_alignment = 1
+
+[node name="Tally" type="Label" parent="UI/Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Damgalar" type="Control" parent="UI/Center/Panel/Rows"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+script = ExtResource("marks")
+
+[node name="Seen" type="Label" parent="UI/Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FadedLabel"
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="UI/Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Kökün Dibine Dön"
+
+[node name="MenuButton" type="Button" parent="UI/Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ana Menüye Dön"

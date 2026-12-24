@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/ui/son_damgalari.gd" id="marks"]
 [ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/logo.png" id="logo"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="divider"]
@@ -143,6 +144,17 @@ text = "Vazgeç"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Sil ve Baştan Başla"
+
+[node name="Damgalar" type="Control" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -112.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 34.0
+script = ExtResource("marks")
+hides_when_empty = true
 
 [node name="Hint" type="Label" parent="UI"]
 unique_name_in_owner = true

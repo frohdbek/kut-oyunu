@@ -2,7 +2,7 @@
 
 > **Bu taslağın hikâyesi [hikaye_son.md](hikaye_son.md) ile değişti (2026-12-23); çelişirse orası geçerlidir.** Alp sonu "kökü kes" değil **boş taşı dik**; Kam sonunda alp ölür, ata kam olur, bedeni taşa dönmez; tanıklar ve eksik gösterme orada Bölüm 6'dadır. Buradan yalnızca akış, oda ve iş dökümü kullanılır.
 >
-> **Durum:** Hiçbir şey kodlanmadı. Çerçeve (Alp, Kam, Han) `.claude/commands/ihtisam.md` içinden gelir. Sözler örnektir.
+> **Durum (2026-12-24):** Üç son da oyunda (MD-40, MD-35): `scenes/levels/kok/`, `scenes/ui/son_sahnesi.tscn`; testleri `tests/test_kok.gd`, `tests/test_sonlar.gd`. Aşağısı ilk taslaktır, uygulanan hâl değildir. Çerçeve (Alp, Kam, Han) `.claude/commands/ihtisam.md` içinden gelir. Sözler örnektir.
 
 ## Fikir
 

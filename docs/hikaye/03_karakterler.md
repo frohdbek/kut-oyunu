@@ -220,7 +220,7 @@
   - Geçince: "Soyunu bildin, suçu da bildin. Geç. Yukarıda bunu senden duymak istemeyecek."
   - Soru: "Doğmadan önce neredeydin?" — cevaplar: "Erlik'in ocağında, bir kor", "Bu dalların arasında, bir kuş", "Bozkırda, bir taşın altında"
   - Soru: "Boyunu kim emzirdi?" — cevaplar: "Mağaradaki kurt", "Yuvadaki kartal", "Sudaki ak kaz"
-  - Soru: "Kökünü kim kesti?" — cevaplar: "Alacaklı olan", "Gökten inen", "Borçlu olan, kendi hanın"
+  - Soru: "Kayını kim kesti?" — cevaplar: "Alacaklı olan", "Gökten inen", "Borçlu olan, kendi hanın"
   - "Yayuçı dokur. Kopan ipliği o da bağlayamaz."
 - Hikâyedeki yeri: Alp'e soyunu sorar: doğum, kurt, kökü kesen han. Oyunun hanın suçunu oyuncuya kendi ağzıyla söylettiği tek yerdir
 - Bağlantıları: Bayterek'in ilk üç yankısı, Böri Çağrısı, Kam Elbisesi

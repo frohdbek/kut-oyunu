@@ -23,7 +23,7 @@ right = 0
 
 [sub_resource type="Resource" id="q3"]
 script = ExtResource("q")
-text = "Kökünü kim kesti?"
+text = "Kayını kim kesti?"
 answers = PackedStringArray("Alacaklı olan", "Gökten inen", "Borçlu olan, kendi hanın")
 right = 2
 

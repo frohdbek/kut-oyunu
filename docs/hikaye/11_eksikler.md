@@ -76,7 +76,7 @@ Ayrıca metni ve hikâyesi olmayan dünya nesneleri: kırılabilir nesneler (san
 | # | Metin | Çeliştiği yer |
 |---|---|---|
 | 1 | Gözcü Sırtı'nda ağaç oyunun ilk gecesinde kesilir | Aynı geceden sonra varılan Oba'da "Kütüğe bağlanan bezler solmuş."; Tamgalı yarmak ve ıssız obalar boyun çok önce dağıldığını söyler. Kesilme ile adağın aynı olay mı, ayrı mı olduğu belli değil |
-| 2 | Kök **verildi**: "Kökü verdim, kutu verdim." | Kök **kesildi**: "Kökü düşman kesmedi. Borcu olan kesti"; kök **çürüdü**: "Kökü çürüdü."; kesilen ise **kayındır**: "Ben yalnızca kayını kestim." Kök, kayın ve Bayterek'in ilişkisi açıklanmaz |
+| 2 | Kök **verildi**: "Kökü verdim, kutu verdim." | Kök **kesildi**: "Kayını düşman kesmedi. Borcu olan kesti"; kök **çürüdü**: "Kökü çürüdü."; kesilen ise **kayındır**: "Ben yalnızca kayını kestim." Kök, kayın ve Bayterek'in ilişkisi açıklanmaz |
 | 3 | "Obanın kutunu çalan, eski mezarın dibinde uyuyor." (Albastı) | Kutu han vermiştir (Balbal taşı), Erlik almıştır (otağ yankısı) |
 | 4 | "Al karısı o boşlukta doğdu." | CLAUDE.md: "o boşlukta serbest kaldı" (CL-41). Sarı ve kara Albastı eski varlıklar gibi anlatılır |
 | 5 | Oyunda Erlik'in kökü bozduğuna dair söz yoktur; "Bana verileni aldım." | kaynakca.md: Erlik kökleri zehirlemiştir; CLAUDE.md: "Kökü Erlik bozmadı" |

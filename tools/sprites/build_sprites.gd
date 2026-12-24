@@ -96,6 +96,7 @@ var _characters := {
 }
 var _props := {
 	sacred_tree = "res://tools/environment/sacred_tree.gd",
+	ak_yurt = "res://tools/environment/ak_yurt.gd",
 	burnt_yurt = "res://tools/environment/burnt_yurt.gd",
 	arrow = "res://tools/environment/arrow.gd",
 	arrow_kara = "res://tools/environment/arrow_kara.gd",

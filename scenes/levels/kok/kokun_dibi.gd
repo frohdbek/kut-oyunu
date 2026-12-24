@@ -23,6 +23,7 @@ const ENDING := "res://scenes/ui/son_sahnesi.tscn"
 @export_multiline var silent_line := "Borcu veren daha konuşmadı."
 @export_multiline var question_line := "Ya sen, ya onlar."
 @export_multiline var cut_hint := "{heavy_attack} basılı tut: ruhunu bedenine bağlayan ipi kes"
+@export_multiline var leave_hint := "{spirit} ile ruhunu çıkar, {heavy_attack} basılı tut: ipi kes"
 @export_multiline var name_line := "Kayın Alp. Ben."
 
 var choice := &"" ## Şu an basılı tutulan son
@@ -175,7 +176,8 @@ func _on_han_freed() -> void:
 	GameFeel.shake(4.0)
 	await _wait(3.6)
 	if not is_chosen:
-		hud.show_subtitle(cut_hint)
+		player.tin.reset() # Zincir Tin'i tüketmiştir; ip kesilecekken ruh çıkabilsin
+		hud.show_subtitle(cut_hint if player.is_spirit_out() else leave_hint)
 
 
 func _choose(id: StringName) -> void:
