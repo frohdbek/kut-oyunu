@@ -9,6 +9,7 @@ extends Node2D
 @export var damage := 5.0
 @export var tick := 0.4
 @export var color := Color(1.0, 0.72, 0.25)
+@export var beam_gap := 46.0 ## Huzmelerin arası, px
 @export_multiline var first_words := "" ## İlk yanışta altyazı
 
 var heat := 0.0 ## 0 serin, 1 yanıyor
@@ -60,9 +61,25 @@ func is_exposed(at: Vector2) -> bool:
 func _draw() -> void:
 	if GameFeel.effects_level() == 0:
 		return
-	for i in int(size.x / 46.0): # Eğik ışık huzmeleri
-		var x := i * 46.0 + 8.0 * sin(i * 2.1)
-		var glow := 0.05 + 0.03 * sin(_time * 0.8 + i * 1.7)
-		var lit := Color(1.0, 0.86, 0.5, glow)
-		draw_polygon(PackedVector2Array([Vector2(x + 18, 0), Vector2(x + 38, 0), Vector2(x + 22, size.y), Vector2(x - 2, size.y)]),
-				PackedColorArray([Color(lit, 0.0), Color(lit, 0.0), lit, lit]) if i % 2 == 0 else PackedColorArray([lit, lit, Color(lit, 0.0), Color(lit, 0.0)]))
+	var camera := get_viewport().get_camera_2d()
+	var middle := camera.get_screen_center_position().x - global_position.x if camera != null else 0.0
+	var points := PackedVector2Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
+	for i in range(maxi(int((middle - 300.0) / beam_gap), 0), mini(int((middle + 300.0) / beam_gap), int(size.x / beam_gap))): # Görünen eğik huzmeler
+		var x := i * beam_gap + 8.0 * sin(i * 2.1)
+		var half := 12.0 + 7.0 * sin(i * 3.7)
+		var glow := 0.09 + 0.05 * sin(_time * 0.8 + i * 1.7)
+		var first := points.size()
+		for row in 4: # Yanları, tepesi ve dibi eriyen huzme
+			var t: float = [0.0, 0.35, 0.7, 1.0][row]
+			var center := Vector2(x + 28.0 - 24.0 * t, size.y * t)
+			for side in 3:
+				points.append(center + Vector2((side - 1) * half * lerpf(0.8, 1.25, t), 0))
+				colors.append(Color(1.0, 0.86, 0.5, glow if side == 1 and row in [1, 2] else 0.0))
+		for row in 3:
+			for side in 2:
+				var at := first + row * 3 + side
+				indices.append_array([at, at + 1, at + 3, at + 1, at + 4, at + 3])
+	if not indices.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), indices, points, colors)
