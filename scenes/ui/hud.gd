@@ -106,7 +106,7 @@ func hide_title() -> void:
 
 func show_subtitle(text: String) -> void:
 	# Boss'un can barı açıkken söz onun üstüne çıkar.
-	var rise := 34.0 if boss_panel.visible else 0.0
+	var rise := 12.0 if boss_panel.visible else 0.0
 	subtitle_label.offset_top = -46.0 - rise
 	subtitle_label.offset_bottom = -14.0 - rise
 	_subtitle_tween = _fade_text(subtitle_label, text, subtitle_hold, _subtitle_tween)

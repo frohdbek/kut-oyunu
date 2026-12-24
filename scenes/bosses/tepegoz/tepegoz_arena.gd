@@ -19,10 +19,6 @@ const HINTS: Dictionary[StringName, String] = {
 	&"blade": "Kılıç kınını buldu: kutunu. Ruhun artık keser: {heavy_attack}.",
 }
 
-## Devin dikildiği animasyonlar: kamera başını ve gözünü ekranda tutmak için biraz daha yükselir.
-const TALL: Array[StringName] = [&"slam_windup", &"throw_windup", &"Snatch", &"Airborne"]
-
-@export var tall_drop := 20.0 ## O anlarda zemin çizgisinin alçalması, px
 @export var spit_weapon: WeaponData ## Kapılan şişin silahı
 @export var ring_flag := "taki:peri_yuzugu" ## Yenilince kayda geçen ödül; Heybe'den takılır
 @export var wash_offset := 80.0 ## Dev gölcüğün bu kadar ötesinde durur, yüzü ocağa dönüktür, px
@@ -51,8 +47,6 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	var tepegoz := boss as Tepegoz if is_instance_valid(boss) else null
-	ground_drop = tall_drop if tepegoz != null and TALL.any(func(id: StringName) -> bool: return String(tepegoz.visual.sprite.animation).ends_with(id)) else 0.0
 	if carrier == null:
 		return
 	if carrier.is_dead():

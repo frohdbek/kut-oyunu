@@ -44,6 +44,7 @@ func _run() -> void:
 	await _frames(5)
 	_check("süresi dolunca savaş başlıyor", not _player.input_locked and boss.state_machine.current.name != &"Idle"
 			and _level.hud.boss_panel.visible)
+	_test_bar()
 	# Ölüp yeniden girince kısa bant
 	_player.die()
 	await _frames(30)
@@ -60,6 +61,20 @@ func _run() -> void:
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## Uzun bosslarda da zemin ile can barının arası açık kalır; ad ve bar aynı satırdadır.
+func _test_bar() -> void:
+	var hud: Node = _level.hud
+	var top: float = hud.boss_panel.get_global_rect().position.y
+	for path: String in ["res://scenes/bosses/erlik/erlik_arena.tscn", "res://scenes/bosses/tepegoz/tepegoz_arena.tscn"]:
+		var arena: Node = load(path).instantiate()
+		_check("%s: zemin barın %.0f px üstünde" % [arena.name, top - arena.ground_line], top - arena.ground_line >= 20.0)
+		arena.free()
+	_check("boss'un adı bara binmiyor", hud.boss_name.get_global_rect().end.x <= hud.boss_bar.get_global_rect().position.x)
+	for title: String in ["Sarı Albastı", "Erlik Han", "Yelbegen", "Kara Kuş", "Tepegöz"]:
+		var wide: float = hud.boss_name.get_theme_font(&"font").get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, hud.boss_name.get_theme_font_size(&"font_size")).x
+		_check("%s yerine sığıyor (%.0f)" % [title, wide], wide <= hud.boss_name.size.x)
 
 
 func _until(condition: Callable, limit := 400) -> void:

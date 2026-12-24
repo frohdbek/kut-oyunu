@@ -385,9 +385,9 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Karanlıkta gizliyken bile saldırı hazırlığında gözleri parlar; yere çakılacağı nokta kırmızı işaretlenir
 - Pençeler parry edilebilir, yere çakılma edilemez (takla veya blok)
 - Klonlar (`golge_klon.gd`) hayalettir: kılıç ve ok içinden geçer (klon dalgalanır), yalnızca ruh kutunu koparınca ya da büyüyle dağılır; bedendeyken yarı saydamdır. Bir kez saldırıp dağılırlar
-- Boss can barı ekranın altında, adıyla birlikte
+- Boss can barı ekranın en dibinde, adı solunda aynı satırda; ardında koyu geçiş
 - **Giriş sahnesi** (her boss, `BossIntro`, `scenes/ui/boss_intro.tscn`): Arenaya ilk girişte kara şeritler, kamera boss'a kayar, adı Göktürk harfleriyle (`BossArena.intro_runes`, `assets/ui/runes/`, üretim `tools/ui/build_runes.gd`) ve Türkçe, altında kısa söz (`intro_epithet`). Tuşla geçilmez. Görülen giriş kayda geçer (`giris:<arena>`); sonra yalnızca kısa ad bandı. Testler `GameManager.skip_boss_intros` ile atlar
-- **Uzun bosslarda kamera:** `BossArena.ground_line` savaşta zemini ekranın altına oturtur, `ground_drop` boss dikilince biraz daha indirir; `intro_height` girişte şeritleri inceltip başı sığdırır (Erlik, Tepegöz). Savaş başlayınca bölge adı silinir
+- **Uzun bosslarda kamera:** `BossArena.ground_line` savaşta zemini ekranın altına oturtur ama can barının en az 20 px üstünde tutar: zemindeki uyarı bara değmez; `intro_height` girişte üst şeridi inceltip başı sığdırır (Erlik). Savaş başlayınca bölge adı silinir
 - Savaş başlayınca arena kapısı kapanır; yenilen boss kayda geçer ve geri gelmez
 
 ### Boss: Yelbegen

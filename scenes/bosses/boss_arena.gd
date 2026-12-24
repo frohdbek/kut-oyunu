@@ -29,7 +29,6 @@ const SCREEN := Vector2(480, 270)
 const INTRO_SCENE := preload("res://scenes/ui/boss_intro.tscn")
 
 var is_fighting := false
-var ground_drop := 0.0 ## Boss uzanınca zemin çizgisi bu kadar daha alçalır, px
 var intro: BossIntro
 
 var _limit_rest := 0 ## Savaştan önceki kamera sınırı
@@ -78,7 +77,7 @@ func _process(delta: float) -> void:
 	if _limit_rest == 0:
 		_limit_rest = camera.limit_bottom
 		_limit = minf(camera.get_screen_center_position().y + SCREEN.y * 0.5, _limit_rest)
-	var goal := global_position.y + SCREEN.y - ground_line - ground_drop if is_fighting else float(_limit_rest)
+	var goal := global_position.y + SCREEN.y - ground_line if is_fighting else float(_limit_rest)
 	_limit = goal if UI.is_calm() else move_toward(_limit, goal, 150.0 * delta)
 	camera.limit_bottom = roundi(_limit)
 	if not is_fighting and _limit == goal:
