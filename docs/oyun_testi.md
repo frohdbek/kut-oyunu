@@ -170,6 +170,15 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 - [x] **OT-78** Oyunun başına sıfırdan yeni bir giriş bölümü yap: mekaniklerin çoğunu öğretsin, hikâyeyi başlatsın, Yağmalanmış Oba'dan önce gelip oraya açılsın. Öğretilecekler (sırayla): yürüme, zıplama, platformdan inme · takla ve geri takla · hafif, ağır ve havadan saldırı · blok, parry, stun ve sonrası · stamina · kımız ve hızlı yuvalar · yay (yönler, gererek atış) · bedenden ayrılma · kutsal ağaç · ölüm ve Kut · atı evcilleştirme ve binme. Büyü öğretilmesin. Öğretim engelle olsun; ipuçları kısa, `UI.hint` ile ve tuş atamalarına göre (OT-46). Hikâye omurgayla uyumlu, kısa yer tutucu sahneler ve kolay değiştirilebilir. Süre 10–15 dakika. Mekanikler (OT-43 – OT-48) bittikten sonra. Önce `docs/giris_bolumu.md`'ye plan, **onay beklenir**, sonra uygulanır.
 
+## 26. GÖRÜNÜŞ DÜZELTMELERİ (4. tur)
+
+- [ ] **OT-79** Tepegöz'ün başı ve gözü ekrandan taşmasın.
+- [ ] **OT-80** Erlik'in boynuzları kesilmesin, "Tamu" başlığı boss yazısıyla çakışmasın.
+- [ ] **OT-81** Bayterek'in güneş ve ay katlarındaki düz dikdörtgen gölgeler düzelsin.
+- [ ] **OT-82** Gözcü Sırtı'nın ikinci yarısında zemin yükselsin, son ~150 karoluk boşluk dolsun (düşmanla değil, bakılacak şeylerle).
+- [ ] **OT-83** Asma köprünün halatları gerçek çizim olsun.
+- [ ] **OT-84** Örs menüsü ekrana sığsın, "Ayrıl" görünsün.
+
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
 - Oyun şu an eşyaları ve yetenekleri denemeye yetecek kadar büyük değil
@@ -262,5 +271,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-78 (onaylandı, uygulandı):** Gözcü Sırtı. Zorunlu ölüm kaldı, yay ödünç, at burada alışıyor. Bütün sözler ve iki kısa sahne `giris_metni.gd` içinde, yer tutucu. Sallanan kütük ve düşen kaya burada az yaralar (16). Bitirene Yeni Oyun'da atlama sorulur; eski kayıtlar Oba'dan sürer.
 - **OT-51 (onaylandı: A):** Başlıklar Grenze Gotisch, bütün öteki yazılar Grenze (`assets/fonts/grenze/`, OFL 1.1, lisansı pakete girer). Gotik yazı bütünüyle büyük harfle okunmadığı için başlıklar "Kara Orman" biçiminde yazılır (`UI.title_case`). Yazı boyları bir punto büyüdü.
 
+
+## Kararlar (4. tur)
 
 ## Ertelenenler
