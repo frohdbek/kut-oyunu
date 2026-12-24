@@ -55,6 +55,14 @@ func _run() -> void:
 		row.pressed.emit()
 	_check("+5'ten ötesi yok", _game.weapon_level(weapon.id) == 5)
 	smith.menu.close()
+	for owned: Resource in _player.weapons:
+		_game.set_flag(owned.save_flag())
+	smith.menu.open(smith, _player)
+	await _frames(30)
+	var screen := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	_check("altı silahla menü ekrana sığıyor, Ayrıl görünüyor", smith.menu.buttons().size() == 6 \
+			and screen.encloses(smith.menu.get_node("Center/Panel").get_global_rect()) and screen.encloses(smith.menu.leave_button.get_global_rect()))
+	smith.menu.close()
 	_save.save_game()
 	_game.from_dict({})
 	_save.load_game()

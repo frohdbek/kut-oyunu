@@ -177,7 +177,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - [ ] **OT-81** Bayterek'in güneş ve ay katlarındaki düz dikdörtgen gölgeler düzelsin.
 - [ ] **OT-82** Gözcü Sırtı'nın ikinci yarısında zemin yükselsin, son ~150 karoluk boşluk dolsun (düşmanla değil, bakılacak şeylerle).
 - [ ] **OT-83** Asma köprünün halatları gerçek çizim olsun.
-- [ ] **OT-84** Örs menüsü ekrana sığsın, "Ayrıl" görünsün.
+- [x] **OT-84** Örs menüsü ekrana sığsın, "Ayrıl" görünsün.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -274,4 +274,5 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## Kararlar (4. tur)
 
+- **OT-84:** Silahlar iki sütun, satırlar kısa; altı silahla da menü ve "Ayrıl" ekranda. Test menünün ekrana sığdığını ölçer.
 ## Ertelenenler

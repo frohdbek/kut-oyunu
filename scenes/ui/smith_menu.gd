@@ -2,10 +2,12 @@ class_name SmithMenu
 extends CanvasLayer
 ## Demircinin örs menüsü: sahip olunan her silah bir satır; kademesi, bedeli. Açıkken oyun durur.
 
-@onready var rows: VBoxContainer = %Rows
+@onready var weapon_grid: GridContainer = %Weapons ## İki sütun: altı silahla da ekrana sığar
 @onready var leave_button: Button = %LeaveButton
 @onready var stock_label: Label = %StockLabel
 @onready var info_label: Label = %InfoLabel
+
+const PRICE := "Her kademe Kut ve bir kara polad ister."
 
 var _smith: TarkanUsta
 var _player: Player
@@ -29,6 +31,7 @@ func open(smith: TarkanUsta, player: Player) -> void:
 	_smith = smith
 	_player = player
 	for button in _buttons:
+		weapon_grid.remove_child(button)
 		button.queue_free()
 	_buttons.clear()
 	_weapons.clear()
@@ -36,12 +39,12 @@ func open(smith: TarkanUsta, player: Player) -> void:
 		var button := Button.new()
 		button.icon = weapon.icon
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(_upgrade.bind(weapon, button))
-		rows.add_child(button)
-		rows.move_child(button, leave_button.get_index())
+		weapon_grid.add_child(button)
 		_buttons.append(button)
 		_weapons.append(weapon)
-	info_label.text = ""
+	info_label.text = PRICE
 	_refresh()
 	get_tree().paused = true
 	show()
@@ -82,4 +85,4 @@ func _refresh() -> void:
 		var weapon := _weapons[i]
 		var level := GameManager.weapon_level(weapon.id)
 		var cost := _smith.cost_of(weapon, _player)
-		_buttons[i].text = "%s +%d   %s" % [weapon.display_name, level, "en üst kademe" if cost < 0 else "→ +%d: %d Kut, 1 polad" % [level + 1, cost]]
+		_buttons[i].text = "%s +%d  %s" % [weapon.display_name, level, "en üst" if cost < 0 else "→ +%d  %d Kut" % [level + 1, cost]]
