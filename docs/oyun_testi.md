@@ -172,7 +172,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 ## 26. GÖRÜNÜŞ DÜZELTMELERİ (4. tur)
 
-- [ ] **OT-79** Tepegöz'ün başı ve gözü ekrandan taşmasın.
+- [x] **OT-79** Tepegöz'ün başı ve gözü ekrandan taşmasın.
 - [x] **OT-80** Erlik'in boynuzları kesilmesin, "Tamu" başlığı boss yazısıyla çakışmasın.
 - [ ] **OT-81** Bayterek'in güneş ve ay katlarındaki düz dikdörtgen gölgeler düzelsin.
 - [ ] **OT-82** Gözcü Sırtı'nın ikinci yarısında zemin yükselsin, son ~150 karoluk boşluk dolsun (düşmanla değil, bakılacak şeylerle).
@@ -276,4 +276,5 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 
 - **OT-84:** Silahlar iki sütun, satırlar kısa; altı silahla da menü ve "Ayrıl" ekranda. Test menünün ekrana sığdığını ölçer.
 - **OT-80:** Uzun boss'ta giriş ve form sahnelerinin şeritleri incelir, kamera boynuzların üstüne bakar (`BossArena.intro_height`); savaşta zemin çizgisi ekranın altına oturur (`ground_line`). Savaş başlayınca bölge adı silinir, bu bütün bosslar için geçerli.
+- **OT-79:** Savaşta zemin ekranın altına oturur, dev dikildiği hamlelerde kamera biraz daha yükselir (`ground_drop`). Sıçrayışı 74 pikselden 34 piksele indi; süresi ve ineceği yer aynı.
 ## Ertelenenler

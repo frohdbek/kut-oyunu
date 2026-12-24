@@ -39,7 +39,7 @@ extends EnemyStats
 
 @export_group("Sıçrayış")
 @export var leap_time := 0.75 ## Havada kalma, sn
-@export var leap_height := 74.0
+@export var leap_height := 34.0 ## Alçak: havadayken de başı ve gözü ekranda kalır
 
 @export_group("Yeme")
 @export var bite_damage := 11.0
