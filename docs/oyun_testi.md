@@ -178,6 +178,10 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - [x] **OT-82** Gözcü Sırtı'nın ikinci yarısında zemin yükselsin, son ~150 karoluk boşluk dolsun (düşmanla değil, bakılacak şeylerle).
 - [x] **OT-83** Asma köprünün halatları gerçek çizim olsun.
 - [x] **OT-84** Örs menüsü ekrana sığsın, "Ayrıl" görünsün.
+- [x] **OT-85** Boss savaşında zemin ve kırmızı uyarı can barının altında kalmasın
+- [x] **OT-86** Boss girişinde alp'in arayüzü gizlensin, ad, runlar ve söz koyu zeminde okunsun
+- [x] **OT-87** Yanan oba geride dursun, tepenin ardından yükselsin
+- [x] **OT-88** Gözcü Sırtı'nın basamaklarında at durmasın
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -280,4 +284,9 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-81:** Dikdörtgenler `Shade` ve `SunZone` çizimindendi. Gölge artık tacın altında dar, yerde geniş, kenarı eriyen bir koyuluk; yerde benekli gölgesi var. Güneşin huzmeleri dört yandan eriyor, ay katına düz kenarla sarkmıyor. Gölgenin koruduğu alan aynı.
 - **OT-83:** Bükülü halat, düğüm, al bez, kopan saçaklı uç, kaya kazığı ve baltayla yarılmış tahtalar `tools/environment/kopru_props.gd` ile çizildi. Köprü eğilince ipin ucu da gider; kesilen ip kayadan sarkıp salınır. Okun değdiği yer ve kesilme kuralı aynı.
 - **OT-82:** Düz ova hendekten sonra basamak basamak sırta çıkıyor (dokuz karo), sonra Oba'nın kapısına iniyor. Boşluğu düşman doldurmaz, sayısı aynı kaldı: sazlı gölcük, devrik kağnı, yokuşta sıra taşlar, sırtta yalnız çam ve tuğ, ufukta yanan oba (yaklaştıkça açılır). Oba'nın girişine beşik, yayık, tekerlek kondu.
+- **OT-85:** Bar ekranın dibine indi, ad barın soluna geçti, ardına koyu geçiş kondu. Bütün bosslarda geçerli. Tepegöz'de zemin barın yaklaşık 25 px üstünde ve artık hiç inmiyor (`ground_drop` kalktı): gözün en yüksek duruşu yine ekrana sığıyor. Kamera uzaklaşmadı.
+- **OT-86:** Alt şerit yazıyı taşıyor: runlar ve ad yan yana, söz altta. HUD giriş ve form sahnesinde gizli. Görülen girişin kısa bandı da aynı şeritte. Erlik'te üst şerit 16 px.
+- **OT-87:** Oba solarak belirmiyor; karaltı bir tepenin (`YananTepe`) ardından, sırta çıkıldıkça yükseliyor. Alevler koyulaştı, önüne duman kondu. Alp ve düşman parlatılmadı.
+- **OT-88:** Ölçüm (`x`, karo): zamanında zıplayan at bir kez (361), geç zıplayan beş kez (302, 335, 347, 357, 361) yarımşar saniye duruyordu. Basamaklar ikiden bir karoya indi ve beşer karoya yayıldı; sırt dokuz yerine yedi karo yüksek. At tek karoluk basamağı tuşsuz aşıyor, bu bütün bozkırlarda geçerli. Şimdi iki durumda da duruş yok.
+
 ## Ertelenenler
