@@ -322,7 +322,9 @@ func _open(path: String) -> void:
 
 
 func _scene_ready() -> void:
-	await _until(func() -> bool: return not _fade.is_busy, 600)
+	var deadline := Time.get_ticks_msec() + 60000 # Yükleme gerçek saniyeyle sürer, kareyle değil
+	while _fade.is_busy and Time.get_ticks_msec() < deadline:
+		await physics_frame
 	await _frames(5)
 	_level = current_scene
 	_player = _level.player

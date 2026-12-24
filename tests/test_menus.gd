@@ -212,9 +212,8 @@ func _test_new_game_confirm() -> void:
 
 func _scene_ready() -> void:
 	await _frames(2)
-	for i in 300:
-		if not _fade.is_busy:
-			break
+	var deadline := Time.get_ticks_msec() + 60000 # Yükleme gerçek saniyeyle sürer, kareyle değil
+	while _fade.is_busy and Time.get_ticks_msec() < deadline:
 		await physics_frame
 	await _frames(3)
 
