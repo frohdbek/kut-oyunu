@@ -298,7 +298,8 @@ func _test_horse() -> void:
 	await _until(func() -> bool: return _x() > 330.0, 200)
 	_check("dörtnalda hendek atlanıyor", _p.horse == horse and _p.global_position.y < 33.0 * T)
 	await _test_trench()
-	_check("at üstünde sırta çıkılıyor", await _ride(func() -> bool: return _x() > 364.0 and _p.is_on_floor(), 700) and _p.horse == horse and _p.global_position.y < 24.5 * T)
+	var stalled := await _climb_ridge()
+	_check("at sırta tuşsuz ve durmadan çıkıyor (%d kare yavaşladı)" % stalled, _x() > 364.0 and stalled <= 5 and _p.horse == horse and _p.global_position.y < 26.5 * T)
 	_check("sırttan yanan oba görünüyor", _level.get_node("YananOba").visible and _level.get_node("YananOba").modulate.a > 0.95)
 	await _ride(func() -> bool: return taming.step == 5, 600)
 	_check("Oba'nın ateşinde at ürküyor, alp iniyor", _p.horse == null)
@@ -360,6 +361,17 @@ func _test_trench() -> void:
 	await _ride(func() -> bool: return _x() > 317.5, 400)
 	await _press(&"jump", 20)
 	await _until(func() -> bool: return _x() > 330.0, 200)
+
+
+## Hendekten sırta zıplama tuşu olmadan sürer; hızının yarısının altına indiği kare sayısını döndürür.
+func _climb_ridge() -> int:
+	var stalled := 0
+	for i in 500:
+		if _x() > 364.0 and _p.is_on_floor():
+			break
+		stalled += int(_x() > 334.0 and absf(_p.velocity.x) < 120.0)
+		await _frames(1)
+	return stalled
 
 
 ## Atı doğuya sürer; basamağa dayanınca zıplatır.

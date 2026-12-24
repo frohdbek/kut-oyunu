@@ -1,13 +1,16 @@
 # OT-82: bu dosyayı giris_ot82.js üretir; giris_ot78.txt uygulanmış bölümün üstüne uygulanır
 fill 303 32 319 33 #
 fill 328 32 335 33 #
-fill 336 30 347 33 #
-fill 348 28 357 33 #
-fill 358 26 361 33 #
-fill 362 24 370 33 #
-fill 371 26 373 33 #
+fill 336 31 340 33 #
+fill 341 30 346 33 #
+fill 347 29 351 33 #
+fill 352 28 356 33 #
+fill 357 27 361 33 #
+fill 362 26 370 33 #
+fill 371 27 373 33 #
 fill 374 28 376 33 #
-fill 377 30 419 33 #
+fill 377 29 380 33 #
+fill 381 30 419 33 #
 add OvaGolcugu res://scenes/objects/world/water.tscn 4704 528 size=Vector2(112,12) is_puddle=true
 add Saz1 res://scenes/objects/decor/reeds.tscn 4640 528 
 add Saz2 res://scenes/objects/decor/reeds.tscn 4776 528 
@@ -21,25 +24,25 @@ add GirisKirik2 res://scenes/objects/breakables/breakable.tscn 4912 512 data=Res
 add HendekAti res://scenes/objects/decor/at_iskeleti.tscn 5192 608 
 add Kagni1 res://scenes/objects/decor/kagni.tscn 5312 512 
 add GirisKirik3 res://scenes/objects/breakables/breakable.tscn 5360 512 data=Resource("res://data/breakables/sandik.tres")
-add SiraTas1 res://scenes/objects/decor/balbal.tscn 5408 480 
-add SiraTas2 res://scenes/objects/decor/balbal.tscn 5480 480 
-add SiraTas3 res://scenes/objects/decor/balbal.tscn 5552 480 
-add SiraTas4 res://scenes/objects/decor/balbal.tscn 5600 448 
-add SiraTas5 res://scenes/objects/decor/balbal.tscn 5664 448 
-move KaraGolge4 5472 480
-move KaraGolge5 5648 448
-add SirtTasi res://scenes/objects/decor/balbal.tscn 5752 416 
-add SirtCami res://scenes/objects/decor/dark_pine.tscn 5904 384 
-add SirtTugu res://scenes/objects/decor/tug.tscn 5816 384 
-add YananOba res://scenes/objects/giris/yanan_oba.tscn 5824 384 
+add SiraTas1 res://scenes/objects/decor/balbal.tscn 5408 496 
+add SiraTas2 res://scenes/objects/decor/balbal.tscn 5488 480 
+add SiraTas3 res://scenes/objects/decor/balbal.tscn 5584 464 
+add SiraTas4 res://scenes/objects/decor/balbal.tscn 5656 448 
+add SiraTas5 res://scenes/objects/decor/balbal.tscn 5722 432 
+move KaraGolge4 5520 480
+move KaraGolge5 5680 448
+add SirtTasi res://scenes/objects/decor/balbal.tscn 5776 432 
+add SirtCami res://scenes/objects/decor/dark_pine.tscn 5904 416 
+add SirtTugu res://scenes/objects/decor/tug.tscn 5832 416 
+add YananOba res://scenes/objects/giris/yanan_oba.tscn 5824 416 
 set UzakVadi near=@YananOba
-move ObaSuru 6072 480
-move ObaAtesi1 6144 480
-move YanikCadir1 6224 480
+move ObaSuru 6112 480
+move ObaAtesi1 6180.8 480
+move YanikCadir1 6240 480
 move ObaAtesi2 6312 480
 move YanikCadir2 6400 480
-add ObaTugu res://scenes/objects/decor/tug.tscn 6117 480 
-add GirisKirik4 res://scenes/objects/breakables/breakable.tscn 6176 480 data=Resource("res://data/breakables/besik.tres")
+add ObaTugu res://scenes/objects/decor/tug.tscn 6152 480 
+add GirisKirik4 res://scenes/objects/breakables/breakable.tscn 6208 480 data=Resource("res://data/breakables/besik.tres")
 add GirisKirik5 res://scenes/objects/breakables/breakable.tscn 6280 480 data=Resource("res://data/breakables/yayik.tres")
 add GirisKirik6 res://scenes/objects/breakables/breakable.tscn 6344 480 data=Resource("res://data/breakables/tekerlek.tres")
 add ObaSuru2 res://scenes/objects/decor/palisade.tscn 6512 480 

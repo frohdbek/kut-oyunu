@@ -62,6 +62,8 @@ extends Resource
 @export var ride_acceleration := 260.0 ## At yavaş hızlanır
 @export var ride_friction := 320.0 ## Tuş bırakılınca ya da dönerken yavaşlama
 @export var ride_jump_speed := 300.0
+@export var ride_step := 18.0 ## At bu boya kadar basamağı (bir karo) tuşsuz, hızını yitirmeden aşar, px
+@export var ride_carry_time := 0.7 ## Duvara dayanan at bu süre içinde zıplayıp aşarsa eski hızıyla sürer, sn
 @export var ride_damage_min := 0.7 ## Dururken atlı vuruşun hasar çarpanı
 @export var ride_damage_max := 1.6 ## Dörtnalda atlı vuruşun hasar çarpanı
 @export var ride_fall_duration := 0.9 ## Atlıyken vurulan alp bu kadar sersem kalır, sn

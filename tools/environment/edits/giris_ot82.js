@@ -5,8 +5,8 @@ const add = (name, scene, x, y, ...p) => o(`add ${name} res://scenes/${scene}.ts
 const deco = (name, scene, x, y, ...p) => add(name, "objects/decor/" + scene, x, y, ...p);
 const kir = (name, kind, x, y) => add(name, "objects/breakables/breakable", x, y, `data=Resource("res://data/breakables/${kind}.tres")`);
 
-// Zemin: [ilk sütun, son sütun, üst satır]. At iki karoluk basamağı atlar; inişler de ikişer karodur.
-const STEPS = [[303, 319, 32], [328, 335, 32], [336, 347, 30], [348, 357, 28], [358, 361, 26], [362, 370, 24], [371, 373, 26], [374, 376, 28], [377, 419, 30]];
+// Zemin: [ilk sütun, son sütun, üst satır]. Basamaklar tek karodur ve seyrektir: at hızını kesmeden, tuşsuz aşar (`ride_step`).
+const STEPS = [[303, 319, 32], [328, 335, 32], [336, 340, 31], [341, 346, 30], [347, 351, 29], [352, 356, 28], [357, 361, 27], [362, 370, 26], [371, 373, 27], [374, 376, 28], [377, 380, 29], [381, 419, 30]];
 STEPS.forEach(([a, b, y]) => fill(a, y, b, 33, "#"));
 const top = (x) => (STEPS.find(([a, b]) => x >= a && x <= b + 0.99) || [0, 0, 33])[2];
 const on = (fn) => (name, kind, x, ...p) => fn(name, kind, x, top(x), ...p);
@@ -23,14 +23,14 @@ o(`move Tug3 ${314 * 16} ${32 * 16}`); brk("GirisKirik2", "tekerlek", 307);
 deco("HendekAti", "at_iskeleti", 324.5, 38);
 // Yokuş: kaçanların arabası, sonra sıra sıra taşlar
 put("Kagni1", "kagni", 332); brk("GirisKirik3", "sandik", 335);
-[338, 342.5, 347, 350, 354].forEach((x, i) => put(`SiraTas${i + 1}`, "balbal", x));
-o(`move KaraGolge4 ${342 * 16} ${30 * 16}`); o(`move KaraGolge5 ${353 * 16} ${28 * 16}`);
+[338, 343, 349, 353.5, 357.6].forEach((x, i) => put(`SiraTas${i + 1}`, "balbal", x));
+o(`move KaraGolge4 ${345 * 16} ${30 * 16}`); o(`move KaraGolge5 ${355 * 16} ${28 * 16}`);
 // Sırt: yalnız çam, tuğ ve aşağıda yanan oba
-put("SirtTasi", "balbal", 359.5); put("SirtCami", "dark_pine", 369); put("SirtTugu", "tug", 363.5);
-add("YananOba", "objects/giris/yanan_oba", 364, 24); o("set UzakVadi near=@YananOba");
+put("SirtTasi", "balbal", 361); put("SirtCami", "dark_pine", 369); put("SirtTugu", "tug", 364.5);
+add("YananOba", "objects/giris/yanan_oba", 364, 26); o("set UzakVadi near=@YananOba");
 // Oba'nın kapısı
-o(`move ObaSuru ${379.5 * 16} ${30 * 16}`); o(`move ObaAtesi1 ${384 * 16} ${30 * 16}`); o(`move YanikCadir1 ${389 * 16} ${30 * 16}`); o(`move ObaAtesi2 ${394.5 * 16} ${30 * 16}`); o(`move YanikCadir2 ${400 * 16} ${30 * 16}`);
-put("ObaTugu", "tug", 382.3); brk("GirisKirik4", "besik", 386); brk("GirisKirik5", "yayik", 392.5); brk("GirisKirik6", "tekerlek", 396.5);
+o(`move ObaSuru ${382 * 16} ${30 * 16}`); o(`move ObaAtesi1 ${386.3 * 16} ${30 * 16}`); o(`move YanikCadir1 ${390 * 16} ${30 * 16}`); o(`move ObaAtesi2 ${394.5 * 16} ${30 * 16}`); o(`move YanikCadir2 ${400 * 16} ${30 * 16}`);
+put("ObaTugu", "tug", 384.5); brk("GirisKirik4", "besik", 388); brk("GirisKirik5", "yayik", 392.5); brk("GirisKirik6", "tekerlek", 396.5);
 put("ObaSuru2", "palisade", 407);
 add("Birds2", "objects/world/ground_birds", 0, 0);
 out.pop();
