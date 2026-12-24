@@ -8,8 +8,12 @@ const SWEEP_SHADER := preload("res://scenes/ui/sweep.gdshader")
 
 @export var duration := 0.35
 @export var sweep_duration := 0.45
+@export var load_timeout := 25.0 ## Arka plandaki yükleme bundan uzun sürerse bölüm baştan, doğrudan yüklenir, sn
+@export var exit_timeout := 15.0 ## Kapanışta süren yükleme bu kadar beklenir; bitmezse oyun zorla kapanır, sn
 
 var is_busy := false
+
+var _is_closed := false ## Kapanışta süren yüklemeler bitti
 
 var _black := ColorRect.new()
 var _shot := TextureRect.new()
@@ -36,10 +40,25 @@ func _ready() -> void:
 
 
 ## Oyun kapanırken arka planda süren yükleme yarıda kesilmesin diye bitmesi beklenir.
+## Yükleme takılırsa oyun kapanmadan asılı kalmaz: kayıt bu noktadan önce yazılmıştır, bekçi oyunu kapatır.
 func _exit_tree() -> void:
+	if _requested.is_empty():
+		return
+	var guard := Thread.new()
+	guard.start(_guard_exit.bind(Time.get_ticks_msec() + int(exit_timeout * 1000.0)))
 	for path: String in _requested:
 		ResourceLoader.load_threaded_get(path)
 	_requested.clear()
+	_is_closed = true
+	guard.wait_to_finish()
+
+
+func _guard_exit(deadline: int) -> void:
+	while not _is_closed:
+		if Time.get_ticks_msec() > deadline:
+			OS.kill(OS.get_process_id())
+			return
+		OS.delay_msec(20)
 
 
 func _input(_event: InputEvent) -> void:
@@ -102,7 +121,7 @@ func sweep_scene(path: String, direction: int) -> void:
 
 
 func _switch(path: String) -> void:
-	var packed := _take(path)
+	var packed: PackedScene = await _take(path)
 	var error := get_tree().change_scene_to_packed(packed) if packed != null else ERR_CANT_OPEN
 	if error == OK:
 		await get_tree().scene_changed
@@ -110,9 +129,16 @@ func _switch(path: String) -> void:
 		push_error("Sahne açılamadı: %s (%s)" % [path, error_string(error)])
 
 
-## Önceden istenmişse arka plandaki yüklemeyi alır (bitmediyse bekler), yoksa hemen yükler.
+## Önceden istenmişse arka plandaki yüklemeyi alır (bitmediyse `load_timeout` kadar bekler), yoksa hemen yükler.
 func _take(path: String) -> PackedScene:
 	if _requested.has(path):
+		var deadline := Time.get_ticks_msec() + int(load_timeout * 1000.0)
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			if Time.get_ticks_msec() >= deadline:
+				push_warning("Arka plan yüklemesi bitmedi, bölüm baştan yükleniyor: " + path)
+				# Takılan yüklemeye dokunmaz: parçaları da önbellekten değil diskten okur
+				return ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE_DEEP) as PackedScene
+			await get_tree().process_frame
 		_requested.erase(path)
 		var loaded := ResourceLoader.load_threaded_get(path)
 		if loaded is PackedScene:

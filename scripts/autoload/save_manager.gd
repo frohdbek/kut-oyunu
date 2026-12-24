@@ -26,8 +26,20 @@ func save_game() -> void:
 		push_error("Kayıt yazılamadı: %s" % error_string(error))
 
 
+## Windows'ta dosyayı değiştirmek eskisini silip yenisini adlandırmaktır. Oyun tam o arada ölürse kayıt
+## yalnızca geçici dosyadadır; bitmiş yazıldığı için oradan geri alınır.
+func _rescue() -> void:
+	var temp_path := save_path + ".tmp"
+	if has_save() or not FileAccess.file_exists(temp_path):
+		return
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(temp_path)) == OK and json.data is Dictionary and json.data.has("version"):
+		DirAccess.rename_absolute(temp_path, save_path)
+
+
 ## Kayıt yoksa veya okunamıyorsa yeni oyun başlatır ve false döner.
 func load_game() -> bool:
+	_rescue()
 	if has_save():
 		var json := JSON.new()
 		if json.parse(FileAccess.get_file_as_string(save_path)) == OK and json.data is Dictionary:
@@ -46,3 +58,5 @@ func has_save() -> bool:
 func delete_save() -> void:
 	if has_save():
 		DirAccess.remove_absolute(save_path)
+	if FileAccess.file_exists(save_path + ".tmp"): # Silinen oyun geri gelmesin
+		DirAccess.remove_absolute(save_path + ".tmp")
