@@ -32,6 +32,12 @@ func appear() -> void:
 	sprite.play(&"Appear")
 
 
+## Bir dahaki belirişinde sırayı bekletip bunu söyler.
+func say_next(line: String) -> void:
+	lines = PackedStringArray([line]) + lines.slice(_next_line)
+	_next_line = 0
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body is not Player:
 		return

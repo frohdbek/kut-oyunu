@@ -46,6 +46,15 @@ func _run() -> void:
 	for witness: Dictionary in load("res://scripts/story/taniklar.gd").LIST:
 		texts[witness.kam] = "taniklar.gd"
 		texts[witness.han] = "taniklar.gd"
+	var giris := load("res://scenes/levels/giris/giris_metni.gd") as GDScript
+	for name: StringName in giris.get_script_constant_map():
+		var value: Variant = giris.get_script_constant_map()[name]
+		if value is String:
+			texts[value] = "giris_metni.gd"
+	for lesson: Array in giris.LESSONS.values(): # Öğretici yazı tek satırdır, kutusu ekranın %90'ını aşmaz
+		var tip: String = root.get_node("UI").fill(lesson[1])
+		var width := _label.get_theme_font(&"font").get_string_size(tip, 0, -1, _label.get_theme_font_size(&"font_size")).x
+		_check("ipucu tek satır: %s" % tip, width < 432.0)
 	for text: String in texts:
 		count += 1
 		_fits(text, texts[text].get_file())

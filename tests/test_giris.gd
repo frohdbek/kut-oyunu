@@ -11,6 +11,8 @@ var _p: Node2D
 var _pilot: RefCounted
 var _game: Node
 var _save: Node
+var _told := {} ## Hikâye sözü → okunur kaldığı süre, sn
+var _covered := {} ## Hikâye sözünün üstüne binen öğretici yazılar
 
 
 func _initialize() -> void:
@@ -29,6 +31,7 @@ func _run() -> void:
 	change_scene_to_file(_game.START_LEVEL)
 	await _frames(20)
 	_bind()
+	physics_frame.connect(_watch_lines)
 	await _test_watch_fire()
 	await _test_narrow_pass()
 	await _test_posts()
@@ -37,6 +40,7 @@ func _run() -> void:
 	await _test_spirit()
 	await _test_tree_and_pit()
 	await _test_horse()
+	_test_lines()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
@@ -190,9 +194,8 @@ func _test_bow() -> void:
 	_check("gerilmiş ok kesiyor (%.1f)" % _x(), ropes[2].is_cut)
 	await _frames(60)
 	_check("köprü iniyor, ufuk yanıyor", _level.bridge.is_down and _level.vadi.burning > 0.1)
+	_check("son okla kiriş kopuyor", _p.borrowed == null and _level.bow.is_spent)
 	_check("köprüden geçiliyor", await _pilot.walk(1, func() -> bool: return _x() > 178.0, 700))
-	await _frames(5)
-	_check("kiriş kopuyor", _p.borrowed == null and _level.bow.is_spent)
 
 
 func _test_spirit() -> void:
@@ -232,6 +235,9 @@ func _test_tree_and_pit() -> void:
 	await _frames(60)
 	_check("ağaçta diriliyor (%.0f)" % _x(), absf(_x() - 223.0) < 3.0)
 	var dropped: int = _game.dropped_amount
+	await _until(func() -> bool: return _level.hud.subtitle_label.visible, 200)
+	_check("Asena ilk dirilişte konuşuyor", _level.hud.subtitle_label.text == GirisMetni.DONUS and _game.has_flag("giris:donus"))
+	await _until(func() -> bool: return not _level.hud.subtitle_label.visible, 500)
 	_check("Kut çukurda kaldı, ipucu var", dropped > 0 and _level._find_lesson() == &"kut_geri")
 	_check("çukurun dibindeki Kut'a yürünüyor", await _pilot.walk(1, func() -> bool: return _game.dropped_amount == 0, 900))
 	_check("Kut geri alındı, ikinci çöküş yok", _game.kut >= dropped and not _p.is_dead())
@@ -301,6 +307,29 @@ func _test_horse() -> void:
 	_check("bölüm Oba'ya açılıyor", current_scene != null and current_scene.scene_file_path == oba)
 	_check("ödünç ok kalmadı, at bulundu, kayıt Oba'da", not _game.goods.has("ok") and _game.has_flag("at:boz_at") and _game.current_level() == oba)
 	_check("Yeni Oyun'da atlanabilir", root.get_node("UI").giris_seen)
+
+
+## Her karede: hangi hikâye sözü okunuyor, öğretici yazı üstüne biniyor mu?
+func _watch_lines() -> void:
+	if not is_instance_valid(_level) or not _level.is_inside_tree():
+		return
+	for label: Label in [_level.asena_line, _level.hud.subtitle_label]:
+		if label.visible and label.modulate.a > 0.6:
+			_told[label.text] = _told.get(label.text, 0.0) + 1.0 / 60.0
+			if _level.tip_box.modulate.a > 0.6 and _level._shown not in _level.URGENT:
+				_covered[label.text] = _level._shown
+
+
+func _test_lines() -> void:
+	var lines: Array[String] = [GirisMetni.NOBET, GirisMetni.YAY, GirisMetni.KIRIS, GirisMetni.DONUS, GirisMetni.AT_URKTU, "Unutmayan ağaca dokun."]
+	for id: StringName in GirisMetni.SCENES:
+		for beat: Dictionary in GirisMetni.SCENES[id]:
+			if beat.has("line"):
+				lines.append(("— " if beat.has("speaker") else "") + beat.line)
+	for line in lines:
+		var time: float = _told.get(line, 0.0)
+		_check("%.1f sn okunuyor: %s" % [time, line], time >= maxf(2.3, line.length() / 18.0))
+	_check("öğretici yazı hikâye sözünün üstüne binmiyor %s" % _covered, _covered.is_empty())
 
 
 func _x() -> float:

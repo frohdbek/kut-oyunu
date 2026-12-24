@@ -207,8 +207,8 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 
 ### Giriş bölümü: Gözcü Sırtı
 `scenes/levels/giris/gozcu_sirti.tscn` (420 × 60; plan `docs/giris_bolumu.md`). Yeni oyun burada başlar (`GameManager.START_LEVEL`), Oba'ya açılır, geri dönülmez. Haritasını `tools/environment/edits/giris_ot78.js` yazar; `tests/test_giris.gd` baştan sona tuşlarla oynar.
-- **Sözler ve kısa sahneler yalnızca `giris_metni.gd` içindedir** (yer tutucu): `LESSONS` ipucu ve bekleme süresi, `SCENES` adım listesi. İpucu engelin önünde takılınca çıkar, engel geçilince kaybolur (`GozcuSirti._find_lesson`). Büyü ve davuldan söz edilmez
-- **Odalar** (`COLUMN`, `ROOMS`): gözcü ateşi ve iskele → sallanan kütük, düşen kaya (`TikacKaya`, düşünce yolu açar) → *kesilen ağaç* sahnesi → üç çürük kazık (`CurukKazik`: hafif, ağır, havadan), uyanan iki balbal → köprüde Kalkanlı Gölge, ölünce kapı kalkar → ilk tulum (`TulumPickup`, ona kadar kımız boştur) ve keçe külü → ödünç yayla (`OduncYay`, `Player.borrow`) üç köprü ipi (`KopruIpi`, `AsmaKopru`), sonra kiriş kopar → *düşüş* sahnesi: kut kopar (`Player.is_kut_bound` o ana dek ruhu tutar) → iki perde → yalnız ağaç → çöken yol: ilk düşüş zorunlu ölümdür, Kut dipte kalır → yılkı düzü
+- **Sözler ve kısa sahneler yalnızca `giris_metni.gd` içindedir** (`docs/giris_sozleri.md`): `LESSONS` ipucu ve bekleme süresi, `SCENES` adım listesi. Bölüm üç soru bırakır, cevaplamaz: kayını kim kesti, ben kimim, neden ölmedim. Hikâye sözü ekrandayken ipucu bekler; `tests/test_giris.gd` her sözün okunma süresini ölçer. İpucu engelin önünde takılınca çıkar, engel geçilince kaybolur (`GozcuSirti._find_lesson`). Büyü ve davuldan söz edilmez
+- **Odalar** (`COLUMN`, `ROOMS`): gözcü ateşi ve iskele → sallanan kütük, düşen kaya (`TikacKaya`, düşünce yolu açar) → *kesilen ağaç* sahnesi → üç çürük kazık (`CurukKazik`: hafif, ağır, havadan), uyanan iki balbal → köprüde Kalkanlı Gölge, ölünce kapı kalkar → ilk tulum (`TulumPickup`, ona kadar kımız boştur) ve keçe külü → ödünç yayla (`OduncYay`, `Player.borrow`) üç köprü ipi (`KopruIpi`, `AsmaKopru`), kiriş son okla kopar → *düşüş* sahnesi: kut kopar (`Player.is_kut_bound` o ana dek ruhu tutar) → iki perde → yalnız ağaç → çöken yol: ilk düşüş zorunlu ölümdür, Kut dipte kalır → yılkı düzü
 - **Atın alışması** (`AtAlistirma`): koşandan kaçar, yürüyene üçüncü yaklaşmada durur; ruh düğümü; ilk binişte üç kez şahlanır, tersine basılır. Oba'nın ateşinde ürküp doğuya kaçar, Kurgan Yazısı'nda bekler
 - Ağaca kadar ölen alp odanın başında uyanır, Kut düşmez. Yarım kalan giriş odasından sürer (`giris:oda:<n>`)
 - Bitirene Yeni Oyun'da "Girişi Atla" sorulur (`UI.giris_seen`); atlayan ve bitiren `GameManager.leave_giris()` ile Oba'dan sürer. Girişten önceki kayıtlar Oba'da kalır (`giris:basladi` bayrağı yoktur)
@@ -653,7 +653,7 @@ res://
 - [ ] Binişi derinleştirme
 - [x] İkinci oyun testi düzeltmeleri (`docs/duzeltmeler2_ilerleme.md`): üç formlu Albastı ve Erlik, fırtınalı Kara Kuş, kut birliği, zehir, kırılabilir nesneler, görünür geçitler
 - [x] Üçüncü oyun testi notları (`docs/oyun_testi.md`): baştan çizilen at ve bosslar, Mezar Yolu'nun dibindeki Albastı, kemer, bölgelerin dinlenme yerleri (OT-13 karar bekliyor)
-- [ ] Oyun testi 3. tur (`docs/oyun_testi.md`, OT-43 – OT-78): OT-13 dışında bitti; giriş bölümünün sözleri yer tutucudur
+- [ ] Oyun testi 3. tur (`docs/oyun_testi.md`, OT-43 – OT-84): OT-13 dışında bitti
 - [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
 - [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)

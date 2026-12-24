@@ -17,7 +17,7 @@ const SHOTS := [
 	{
 		layers = [["yazi_gece_sky", 0.0, 0, 1.0], ["bayterek", 0.3, 60, 0.75], ["yazi_gece_near", 0.8, 0, 1.0]],
 		tree_x = 150.0,
-		line = "Kökü çürüdü. Kutlar dallarından düştü.",
+		line = "Kökü çürüyor. Kutlar birer birer düşüyor.",
 		tint = Color(0.85, 0.7, 0.75),
 	},
 ]

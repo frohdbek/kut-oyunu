@@ -7,6 +7,9 @@ const TILE := 16.0
 const ROOM := "giris:oda:"
 const SCENE := "giris:sahne:"
 const COLLAPSED := "giris:coktu"
+const WATCH := "giris:nobet" ## İlk söz söylendi
+const RETURNED := "giris:donus" ## Asena ilk dirilişte konuştu
+const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
 const ASENA := preload("res://scenes/npcs/asena.tscn")
 const COLUMN := { ## Bölümün işaretli sütunları, karo
 	iskele = 21.0, dar_gecit = 36.0, kutuk = 45.5, manzara = 67.0, kazik = 73.0, balbal = 94.0, kopru = 112.0,
@@ -26,6 +29,7 @@ const PIT := Vector2(240, 33) ## Çöken yolun dibi: düşen Kut burada parlar
 @export var log_width := 34.0 ## İlk kütüğün vuran boyu: takla rahat yetişsin, px
 @export var trap_damage := 16.0
 @export var slow_tempo := 0.7 ## İlk gölgelerin saldırı hızı
+@export var read_speed := 16.0 ## Kısa sahnedeki sözün ekranda kalışı: saniyede okunan harf
 @export var kimiz_ratio := 0.65 ## Can bu orandan azalınca kımız ipucu çıkar
 
 var room := 0
@@ -71,6 +75,9 @@ func _ready() -> void:
 	var log_shape: CollisionShape2D = $Kutuk.hazard.get_child(0)
 	log_shape.shape = log_shape.shape.duplicate()
 	log_shape.shape.size.x = log_width
+	$YalnizAgac.asena.spoke.connect(func(line: String) -> void:
+		if line == GirisMetni.DONUS:
+			GameManager.set_flag(RETURNED))
 	_restore_progress()
 
 
@@ -106,6 +113,15 @@ func _physics_process(delta: float) -> void:
 	_run_events()
 	_watch_stamina(delta)
 	_show_lesson(_flash if _flash_left > 0.0 else &"" if hud.title_label.visible else _find_lesson(), delta)
+	if not GameManager.has_flag(WATCH) and not hud.title_label.visible:
+		GameManager.set_flag(WATCH)
+		if room == 0:
+			_say(GirisMetni.NOBET, false)
+
+
+## Hikâye sözü ekranda: öğretici yazı onun bitmesini bekler.
+func _is_telling() -> bool:
+	return asena_line.modulate.a > 0.01 or hud.subtitle_label.visible
 
 
 ## Saat değişir: ışık, hava ve göğün rengi.
@@ -150,18 +166,14 @@ func _run_events() -> void:
 		play_scene(&"kesilen_agac")
 	elif x > COLUMN.balbal and _risen.is_empty() and room == 2:
 		_wake_balbals()
-	elif x > COLUMN.kiris and player.borrowed == bow.bow and bridge.is_down:
-		bow.spend()
-		AudioManager.play_at(&"plank_crack", player.global_position)
-		hud.show_subtitle(GirisMetni.KIRIS)
-	elif x > COLUMN.dusus and not _has_seen(&"dusus") and player.is_on_floor():
+	elif x > COLUMN.dusus and not _is_telling() and not _has_seen(&"dusus") and player.is_on_floor():
 		play_scene(&"dusus")
 	elif not GameManager.has_flag(COLLAPSED) and player.global_position.y > 25.0 * TILE and absf(x - PIT.x) < 9.0 and player.is_on_floor():
 		_bury()
 	elif x > COLUMN.oba and taming.step != AtAlistirma.Step.GONE:
-		hud.show_subtitle(GirisMetni.AT_URKTU)
+		_say(GirisMetni.AT_URKTU, false)
 		taming.bolt((COLUMN.son + 30.0) * TILE)
-	elif x > COLUMN.son:
+	elif x > COLUMN.son and not _is_telling():
 		_finish()
 	if player.borrowed == bow.bow and player.arrows <= 0 and not bridge.is_down and get_tree().get_nodes_in_group(&"projectiles").is_empty():
 		player.arrows = 5
@@ -210,6 +222,8 @@ func restart() -> void:
 		balbal.reset()
 		balbal.seal.hide()
 	guard.hitbox.tempo = slow_tempo
+	if GameManager.has_flag(COLLAPSED) and not GameManager.has_flag(RETURNED):
+		$YalnizAgac.asena.say_next(GirisMetni.DONUS)
 
 
 func rest(tree: SacredTree) -> void:
@@ -226,6 +240,10 @@ func _empty_flask() -> void:
 func _on_bridge_lowered() -> void:
 	vadi.burn()
 	_set_mood(2, 5.0)
+	if player.borrowed == bow.bow: # Son ok yayı da götürür
+		bow.spend()
+		AudioManager.play_at(&"plank_crack", player.global_position)
+		_say(GirisMetni.KIRIS, false)
 
 
 ## Bölümün sonu: Oba'nın başına geçilir, dönüş yoktur.
@@ -331,7 +349,10 @@ func _show_lesson(id: StringName, delta: float) -> void:
 	if id != _lesson:
 		_lesson = id
 		_stuck = 0.0
-	_stuck += delta
+	if id in URGENT or not _is_telling():
+		_stuck += delta
+	elif _shown != &"":
+		_stuck = 0.0
 	var wanted := id if id != &"" and _stuck >= float(GirisMetni.LESSONS[id][0]) else &""
 	if wanted == _shown:
 		return
@@ -387,7 +408,7 @@ func _say(line: String, is_speech: bool) -> void:
 	asena_line.theme_type_variation = &"StatLabel" if is_speech else &"LoreLabel"
 	var tween := create_tween()
 	tween.tween_property(asena_line, "modulate:a", 1.0, 0.5)
-	tween.tween_interval(2.4)
+	tween.tween_interval(maxf(2.4, line.length() / read_speed))
 	tween.tween_property(asena_line, "modulate:a", 0.0, 0.5)
 
 
