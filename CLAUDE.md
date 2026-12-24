@@ -212,6 +212,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 - **Atın alışması** (`AtAlistirma`): koşandan kaçar, yürüyene üçüncü yaklaşmada durur; ruh düğümü; ilk binişte üç kez şahlanır, tersine basılır. Oba'nın ateşinde ürküp doğuya kaçar, Kurgan Yazısı'nda bekler
 - Ağaca kadar ölen alp odanın başında uyanır, Kut düşmez. Yarım kalan giriş odasından sürer (`giris:oda:<n>`)
 - Bitirene Yeni Oyun'da "Girişi Atla" sorulur (`UI.giris_seen`); atlayan ve bitiren `GameManager.leave_giris()` ile Oba'dan sürer. Girişten önceki kayıtlar Oba'da kalır (`giris:basladi` bayrağı yoktur)
+- **Doğu yarı** (`giris_ot82.js`): gölcüklü ova → hendek → sıra taşların arasından iki karoluk basamaklarla sırt (at üstünde zıplanır) → Oba'nın kapısı. Boşluğu düşman değil manzara doldurur: devrik kağnı, yalnız çam, ufukta yanan oba (`YananOba`, `UzakVadi.near`)
 - **Ufuk** (`UzakVadi`): devrilen kayın ve obanın ışıkları; saat alacakaranlıktan geceye, sonra kızıla döner (`moods`)
 
 ### Bölge 1 planı: Yağmalanmış Oba
@@ -386,6 +387,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - Klonlar (`golge_klon.gd`) hayalettir: kılıç ve ok içinden geçer (klon dalgalanır), yalnızca ruh kutunu koparınca ya da büyüyle dağılır; bedendeyken yarı saydamdır. Bir kez saldırıp dağılırlar
 - Boss can barı ekranın altında, adıyla birlikte
 - **Giriş sahnesi** (her boss, `BossIntro`, `scenes/ui/boss_intro.tscn`): Arenaya ilk girişte kara şeritler, kamera boss'a kayar, adı Göktürk harfleriyle (`BossArena.intro_runes`, `assets/ui/runes/`, üretim `tools/ui/build_runes.gd`) ve Türkçe, altında kısa söz (`intro_epithet`). Tuşla geçilmez. Görülen giriş kayda geçer (`giris:<arena>`); sonra yalnızca kısa ad bandı. Testler `GameManager.skip_boss_intros` ile atlar
+- **Uzun bosslarda kamera:** `BossArena.ground_line` savaşta zemini ekranın altına oturtur, `ground_drop` boss dikilince biraz daha indirir; `intro_height` girişte şeritleri inceltip başı sığdırır (Erlik, Tepegöz). Savaş başlayınca bölge adı silinir
 - Savaş başlayınca arena kapısı kapanır; yenilen boss kayda geçer ve geri gelmez
 
 ### Boss: Yelbegen
@@ -653,7 +655,7 @@ res://
 - [ ] Binişi derinleştirme
 - [x] İkinci oyun testi düzeltmeleri (`docs/duzeltmeler2_ilerleme.md`): üç formlu Albastı ve Erlik, fırtınalı Kara Kuş, kut birliği, zehir, kırılabilir nesneler, görünür geçitler
 - [x] Üçüncü oyun testi notları (`docs/oyun_testi.md`): baştan çizilen at ve bosslar, Mezar Yolu'nun dibindeki Albastı, kemer, bölgelerin dinlenme yerleri (OT-13 karar bekliyor)
-- [ ] Oyun testi 3. tur (`docs/oyun_testi.md`, OT-43 – OT-84): OT-13 dışında bitti
+- [ ] Oyun testi 3. ve 4. tur (`docs/oyun_testi.md`, OT-43 – OT-84): OT-13 dışında bitti
 - [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
 - [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)

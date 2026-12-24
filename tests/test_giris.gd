@@ -293,11 +293,14 @@ func _test_horse() -> void:
 	for enemy: Node in [_level.get_node("KaraGolge4"), _level.get_node("KaraGolge5")]:
 		enemy.die()
 	Input.action_press(&"move_right")
-	await _until(func() -> bool: return _x() > 317.5, 600)
+	await _ride(func() -> bool: return _x() > 317.5, 600)
 	await _press(&"jump", 20)
 	await _until(func() -> bool: return _x() > 330.0, 200)
-	_check("dörtnalda hendek atlanıyor", _p.horse == horse and _p.global_position.y < 34.0 * T)
-	await _until(func() -> bool: return taming.step == 5, 600)
+	_check("dörtnalda hendek atlanıyor", _p.horse == horse and _p.global_position.y < 33.0 * T)
+	await _test_trench()
+	_check("at üstünde sırta çıkılıyor", await _ride(func() -> bool: return _x() > 364.0 and _p.is_on_floor(), 700) and _p.horse == horse and _p.global_position.y < 24.5 * T)
+	_check("sırttan yanan oba görünüyor", _level.get_node("YananOba").visible and _level.get_node("YananOba").modulate.a > 0.95)
+	await _ride(func() -> bool: return taming.step == 5, 600)
 	_check("Oba'nın ateşinde at ürküyor, alp iniyor", _p.horse == null)
 	_game.goods["ok"] = 4
 	var oba: String = _game.OBA
@@ -337,6 +340,39 @@ func _x() -> float:
 
 
 ## Verilen sütuna yürür, sonra sağa döner.
+## Atlayamayan hendekten çıkabilmeli: at üstünde, dipteki basamaktan.
+func _test_trench() -> void:
+	Input.action_release(&"move_right")
+	await _until(func() -> bool: return absf(_p.velocity.x) < 1.0, 200)
+	_p.global_position = Vector2(325.0, 37.9) * T
+	await _frames(20)
+	Input.action_press(&"move_left")
+	for i in 900:
+		if _p.global_position.y < 32.5 * T and _p.is_on_floor():
+			break
+		if _p.is_on_floor() and (_p.is_on_wall() or _x() < 323.4):
+			await _press(&"jump", 20)
+		await _frames(1)
+	_check("hendeğe düşen atlı batıdan çıkabiliyor", _p.global_position.y < 32.5 * T and _p.horse != null)
+	await _until(func() -> bool: return _x() < 308.0, 300)
+	Input.action_release(&"move_left")
+	Input.action_press(&"move_right")
+	await _ride(func() -> bool: return _x() > 317.5, 400)
+	await _press(&"jump", 20)
+	await _until(func() -> bool: return _x() > 330.0, 200)
+
+
+## Atı doğuya sürer; basamağa dayanınca zıplatır.
+func _ride(done: Callable, limit: int) -> bool:
+	for i in limit:
+		if done.call():
+			return true
+		if _p.is_on_floor() and _p.is_on_wall():
+			await _press(&"jump", 12)
+		await _frames(1)
+	return false
+
+
 func _go(column: float) -> void:
 	var side := 1 if column > _x() else -1
 	await _pilot.walk(side, func() -> bool: return (_x() - column) * side >= -0.15, 500, false)

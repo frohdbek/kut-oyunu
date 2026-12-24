@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yanan_oba_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="Shader" path="res://scenes/objects/world/smoke.gdshader" id="smoke"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="smoke"]
+shader = ExtResource("smoke")
+
+[node name="YananOba" type="Node2D"]
+z_index = -19
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(0.85, 0.26, 0.1, 0.34)
+material = SubResource("add")
+position = Vector2(0, -26)
+scale = Vector2(3.4, 1.15)
+texture = ExtResource("light")
+
+[node name="Smoke1" type="MeshInstance2D" parent="."]
+material = SubResource("smoke")
+position = Vector2(-104, -40)
+script = ExtResource("swarm")
+count = 10
+bounds = Rect2(-60, -130, 190, 150)
+
+[node name="Smoke2" type="MeshInstance2D" parent="."]
+material = SubResource("smoke")
+position = Vector2(8, -50)
+script = ExtResource("swarm")
+count = 10
+bounds = Rect2(-60, -130, 190, 150)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+centered = false
+offset = Vector2(-192, -110)
+script = ExtResource("prop")

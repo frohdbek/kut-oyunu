@@ -175,7 +175,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - [x] **OT-79** Tepegöz'ün başı ve gözü ekrandan taşmasın.
 - [x] **OT-80** Erlik'in boynuzları kesilmesin, "Tamu" başlığı boss yazısıyla çakışmasın.
 - [x] **OT-81** Bayterek'in güneş ve ay katlarındaki düz dikdörtgen gölgeler düzelsin.
-- [ ] **OT-82** Gözcü Sırtı'nın ikinci yarısında zemin yükselsin, son ~150 karoluk boşluk dolsun (düşmanla değil, bakılacak şeylerle).
+- [x] **OT-82** Gözcü Sırtı'nın ikinci yarısında zemin yükselsin, son ~150 karoluk boşluk dolsun (düşmanla değil, bakılacak şeylerle).
 - [x] **OT-83** Asma köprünün halatları gerçek çizim olsun.
 - [x] **OT-84** Örs menüsü ekrana sığsın, "Ayrıl" görünsün.
 
@@ -279,4 +279,5 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-79:** Savaşta zemin ekranın altına oturur, dev dikildiği hamlelerde kamera biraz daha yükselir (`ground_drop`). Sıçrayışı 74 pikselden 34 piksele indi; süresi ve ineceği yer aynı.
 - **OT-81:** Dikdörtgenler `Shade` ve `SunZone` çizimindendi. Gölge artık tacın altında dar, yerde geniş, kenarı eriyen bir koyuluk; yerde benekli gölgesi var. Güneşin huzmeleri dört yandan eriyor, ay katına düz kenarla sarkmıyor. Gölgenin koruduğu alan aynı.
 - **OT-83:** Bükülü halat, düğüm, al bez, kopan saçaklı uç, kaya kazığı ve baltayla yarılmış tahtalar `tools/environment/kopru_props.gd` ile çizildi. Köprü eğilince ipin ucu da gider; kesilen ip kayadan sarkıp salınır. Okun değdiği yer ve kesilme kuralı aynı.
+- **OT-82:** Düz ova hendekten sonra basamak basamak sırta çıkıyor (dokuz karo), sonra Oba'nın kapısına iniyor. Boşluğu düşman doldurmaz, sayısı aynı kaldı: sazlı gölcük, devrik kağnı, yokuşta sıra taşlar, sırtta yalnız çam ve tuğ, ufukta yanan oba (yaklaştıkça açılır). Oba'nın girişine beşik, yayık, tekerlek kondu.
 ## Ertelenenler

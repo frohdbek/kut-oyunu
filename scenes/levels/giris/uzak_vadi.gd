@@ -1,7 +1,7 @@
 class_name UzakVadi
 extends Node2D
 ## Gözcü Sırtı'nın ufku: vadideki ulu kayın ve obanın ışıkları. Kamerayı uzak dağlar gibi ağır izler.
-## Kayın bir kez devrilir; oba tutuşunca ışıklar kızıla döner.
+## Kayın bir kez devrilir; oba tutuşunca ışıklar kızıla döner. Doğudaki sırta çıkarken yangın yakından açılır (`near`).
 
 @export var tree_anchor := 1560.0 ## Kayın bu x'e bakınca ekranın ortasındadır, px
 @export var tree_scroll := 0.14
@@ -11,6 +11,14 @@ extends Node2D
 @export var fall_time := 2.4
 @export var fire := Color(1.0, 0.36, 0.14)
 @export var lamp := Color(1.0, 0.78, 0.45)
+
+@export_group("Yakından")
+@export var near: Node2D ## Yanan oba; sırta yaklaşınca ışıkların yerini alır
+@export var near_anchor := 5830.0 ## Oba bu x'e bakınca ekranın ortasındadır, px
+@export var near_scroll := 0.16
+@export var near_horizon := 22.0 ## Ekran ortasından aşağıda oluşu: sırtın otları örtmesin, px
+@export var near_from := 4700.0 ## Belirmeye başladığı ve tam göründüğü x, px
+@export var near_to := 5300.0
 
 var burning := 0.0 ## 0 ocak ışıkları, 1 yangın
 
@@ -32,6 +40,12 @@ func _process(delta: float) -> void:
 	var center := camera.get_screen_center_position()
 	tree.global_position = center + Vector2((tree_anchor - center.x) * tree_scroll, horizon)
 	oba.global_position = center + Vector2((oba_anchor - center.x) * oba_scroll, horizon)
+	var share := smoothstep(near_from, near_to, center.x) if near != null else 0.0
+	oba.modulate.a = 1.0 - share
+	if near != null:
+		near.visible = share > 0.0
+		near.modulate.a = share
+		near.global_position = center + Vector2((near_anchor - center.x) * near_scroll, near_horizon)
 	for i in oba.get_child_count():
 		var light: Sprite2D = oba.get_child(i)
 		var flicker := 1.0 if UI.is_calm() else 0.86 + 0.14 * sin(_time * (5.0 + i) + i * 2.3)
