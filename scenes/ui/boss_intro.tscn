@@ -16,8 +16,8 @@ color = Color(0.03, 0.02, 0.03, 1)
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -34.0
-pivot_offset = Vector2(0, 34)
+offset_top = -42.0
+pivot_offset = Vector2(0, 42)
 mouse_filter = 2
 color = Color(0.03, 0.02, 0.03, 1)
 
@@ -25,8 +25,8 @@ color = Color(0.03, 0.02, 0.03, 1)
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -92.0
-offset_bottom = -38.0
+offset_top = -42.0
+offset_bottom = 0.0
 mouse_filter = 2
 
 [node name="Box" type="VBoxContainer" parent="Card"]
@@ -34,20 +34,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 alignment = 1
-theme_override_constants/separation = 1
+theme_override_constants/separation = -3
 
-[node name="Runes" type="TextureRect" parent="Card/Box"]
+[node name="Row" type="HBoxContainer" parent="Card/Box"]
 layout_mode = 2
-size_flags_horizontal = 4
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Runes" type="TextureRect" parent="Card/Box/Row"]
+layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 stretch_mode = 3
 
-[node name="Title" type="Label" parent="Card/Box"]
+[node name="Title" type="Label" parent="Card/Box/Row"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
 horizontal_alignment = 1
 
 [node name="Epithet" type="Label" parent="Card/Box"]
 layout_mode = 2
-theme_type_variation = &"FadedLabel"
+theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
+theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1

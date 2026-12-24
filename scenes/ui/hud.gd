@@ -121,6 +121,11 @@ func show_boss(display_name: String, health: HealthComponent) -> void:
 	boss_panel.show()
 
 
+## Boss girişi ve form sahnesi: barlar, kutular ve sayılar çekilir, yalnızca ad kalır.
+func set_cinematic(active: bool) -> void:
+	visible = not active
+
+
 func hide_boss() -> void:
 	boss_bar.set_tint(Color.WHITE)
 	boss_panel.hide()

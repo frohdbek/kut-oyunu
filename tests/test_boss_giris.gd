@@ -34,6 +34,12 @@ func _run() -> void:
 	_check("ilk girişte giriş sahnesi", is_instance_valid(intro) and intro.is_blocking())
 	if is_instance_valid(intro):
 		_check("Göktürk harfli ad ve Türkçe ad", intro.runes.texture != null and intro.title.text == "Albastı")
+	_check("girişte barlar ve kutular gizli", not _level.hud.visible)
+	await _frames(2)
+	var strip: Rect2 = intro.bottom_bar.get_global_rect()
+	for label: Control in [intro.runes, intro.title, intro.epithet]:
+		var spot := label.get_global_rect()
+		_check("%s kara şeridin içinde (%.0f–%.0f)" % [label.name, spot.position.y, spot.end.y], spot.position.y >= 270.0 - 43.0 and spot.end.y <= 271.0)
 	_check("giriş sürerken alp kilitli, boss bekliyor", _player.input_locked and boss.state_machine.current.name == &"Idle")
 	_check("giriş görüldü diye kayda geçiyor", game.has_flag(_arena.intro_flag()))
 	for code: Key in [KEY_ENTER, KEY_J, KEY_SPACE]:
@@ -43,7 +49,7 @@ func _run() -> void:
 	await _until(func() -> bool: return not _player.input_locked, 400)
 	await _frames(5)
 	_check("süresi dolunca savaş başlıyor", not _player.input_locked and boss.state_machine.current.name != &"Idle"
-			and _level.hud.boss_panel.visible)
+			and _level.hud.boss_panel.visible and _level.hud.visible)
 	_test_bar()
 	# Ölüp yeniden girince kısa bant
 	_player.die()
