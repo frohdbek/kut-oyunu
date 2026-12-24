@@ -55,6 +55,7 @@ var _chunk := -1 ## Alp'in bulunduğu harita parçası
 
 
 func _ready() -> void:
+	GameManager.resume_level = ""
 	var used := tiles.get_used_rect()
 	var tile_size := tiles.tile_set.tile_size
 	if sky_top >= 0 and sky_top < used.position.y:

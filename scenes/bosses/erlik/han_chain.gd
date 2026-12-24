@@ -1,11 +1,12 @@
 class_name HanChain
 extends Node2D
 ## Hanın ruhu: Erlik'in otağında zincire vurulmuş, Erlik'e verdiğinin rehini. Ruh görür ve zinciri çözer
-## (SpiritSeal gibi davranır): Erlik borcunu almaya döner, diz çöker. Zincir bir süre sonra yeniden bağlanır.
+## (SpiritSeal gibi davranır), yalnızca savaşta. Kalıcı çözüldüğü yer kökün dibidir (KokHan). Erlik borcunu almaya döner, diz çöker. Zincir bir süre sonra yeniden bağlanır.
 ## Erlik ikinci forma geçerken hanın kutunu çekip üstüne giyer (`be_taken`); zincir boş kalır.
 
 @export_multiline var line := "" ## Ruh yaklaşınca söylediği. Suçunu saklar: ne dediğini söylemez (MD-33)
 @export var hear_range := 60.0
+@export var forget_range := 170.0 ## Zaferden sonra bedenle de duyulur; bu kadar uzaklaşıp dönünce yineler
 @export var rebind_time := 10.0
 @export var dormant_alpha := 0.25
 @export var color := Color(0.95, 0.35, 0.2)
@@ -47,12 +48,24 @@ func _physics_process(delta: float) -> void:
 
 
 func _try_speak() -> void:
-	if not _is_seen or _has_spoken or _taker != null or line.is_empty():
-		return
 	var player: Player = get_tree().get_first_node_in_group(&"player")
+	if player == null or _taker != null or line.is_empty():
+		return
+	if arena.is_defeated(): # Savaşta kaçırılan söz burada kaybolmaz
+		var away := player.global_position.distance_to(global_position)
+		if away > forget_range:
+			_has_spoken = false
+		elif not _has_spoken and away <= hear_range:
+			_speak()
+	if not _is_seen or _has_spoken:
+		return
 	if player.spirit.global_position.distance_to(global_position + player.spirit.chest) <= hear_range:
-		_has_spoken = true
-		(arena.owner as Level).hud.show_subtitle(line)
+		_speak()
+
+
+func _speak() -> void:
+	_has_spoken = true
+	(arena.owner as Level).hud.show_subtitle(line)
 
 
 func _draw() -> void:

@@ -56,7 +56,7 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | Erlik: "Adadı, bekledim. Günü geldi, sordum. Seçti." | Tamu otağı, yankı | Var |
 | Hanın ruhu: "«Ya sen, ya onlar» dedi. Ne dediğimi sorma." | Tamu otağı, zincirli han; ruh yaklaşınca | Var |
 | Ölü kam: üç karşılaşma, "Biz gitmedik. Son tuttuğumuz sensin", kamlık andı | Kurgan Yazısı, Kara Orman'ın kök geçidi, Yer Ucu; yalnızca ruh görür | Var |
-| Asena: "Seni buraya ilk ben getirmedim" | Bayterek'in kökü | Aşama 6, 8 |
+| Asena: "Seni buraya ilk ben getirmedim. Atalarını buradan ben çıkarmıştım" | Kökün dibi | Var |
 
 **Kaynaklar:** Mitolojik unsurların kaynakları ve denetimi `docs/kaynakca.md` içindedir. Yeni bir unsur eklenince oraya kaynağı (yazar, kitap, sayfa) ya da `[YORUM]` / `[UYDURMA]` etiketiyle yazılır. Odak İslam öncesi Orta Asya, Göktürk, Uygur, Oğuz ve Altay-Sibirya inançlarıdır
 
@@ -272,6 +272,13 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 5. **Ölülerin yolu:** Üçüncü kuyunun dibi, hanın Kara Gölgeleri. Batı ucundaki kuyudan **adakların odasına** inilir (balballar, Kalkanlı Gölge, kara polad); alçak bir geçit otağın ocağına çıkar. Doğusunda basamaklar → otağın önündeki ocak (`tamu_otag`) → **Erlik'in otağı**: taht, direkler, arena
 6. **Kamların sarı çölü (isteğe bağlı):** Temir Kan'ın ardındaki kuyudan. `DarkZone` içinde üç `ColdHearth`; yalnızca Alazlama yakar, üçü yanınca kapı açılır, ardında **Kam Çıngırağı**. Ortadakinin yanında Aldaçı büyüyü susturur
 
+### Kökün dibi
+`scenes/levels/kok/kokun_dibi.tscn` (59 × 28, düşmansız). Otağda tahtın ardındaki yarıktan (`tamu_kok`) inilir; yarık Erlik yenilince açılır. Haritasını ve iskeletini `tools/environment/edits/kok_md40.js` yazar, `tests/test_kok.gd` gerçek tuşlarla dener.
+- **İçindekiler:** Asena (sırrını burada söyler), zincirli han (`KokHan`), boş taş, kara düğüm, boş taht. Ağaç yoktur
+- **Otomatik kayıt:** İnince kaydedilir ve oyun buradan sürer (`GameManager.resume_level`; başka bölüme geçince silinir). Son, kayda dokunmaz: gören oyuncu dönüp öbürlerini dener. Görülen sonlar `settings.cfg` içindedir (`UI.endings_seen`)
+- **Üç seçim** (`KokunDibi`), hepsi 3 saniye basılı tutulur, bırakınca geri alınır, başka yerde basılıp taşınan tuş sayılmaz. *Alp:* taşın yanında E. *Han:* birlik (G) açıkken tahtın önünde E. *Kam:* zincir çözülmüşken ruh dışarıda K, ip kesilir
+- **Altı düğüm:** Beş tanık ve and (`scripts/story/taniklar.gd`). Eksik olan kızıldır; ruh dokununca han o konudan kaçar. Altısı da tamsa zincir çözülür: "Ben verdim."
+
 ### Bozkır geçitleri
 Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata binilir, ortalarında bir kutsal ağaç ve Asena, ağaçların yanında kazık durur. Boz At'tan başka at yoktur, toygarlar otların arasından havalanır, yaban kazları Kuş Yolu boyunca Bayterek'e uçar. Arka planları `steppe_backdrop.gd`, havaları `yazi_gece` ve `yazi_sabah`. Bozkıra açılan uçlarda (Oba'nın doğusu, Kurgan Yazısı'nın iki ucu) kenar duvarı yoktur, düzlük geçide kadar açık sürer; haritanın en üst karosu duvar olmayınca kameranın üst sınırı bölümün `sky_top` değeridir
 1. **Kurgan Yazısı** (`kurgan_yazisi.tscn`, yıldızlı gece, Kuş Yolu): Oba bozkırının doğusundan Kara Orman'ın batısına. Batı kazığı → eski kurgan tümsekleri → hanın zafer yazıtı ve balbal dizisi → kurgan ağacı ve kazığı → **gizli kurgan** → ıssız oba → kaya geçidi; ağzını **devrik kayın** tıkar, yalnızca orman yanından itilip devrilir (`YaziGate`, `ShortcutGate.topple`)
@@ -420,6 +427,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Form 3:** Alp'in kutunu çeker (`KutPull`), bağ kopmaz, kut geri fırlar: birlik açılır, can ve Tin dolar. Artık yalnızca birlikteyken vuruş işler; oyuncu açıp vurur, kapatıp Tin toplar. Fırlayış alp'i uzağa savurur (`snap_fling`), ardı duvarsa Erlik'in üstünden öbür yana (`snap_fling_over`)
 - **Otağın ateşleri:** Savaş başlayınca yedi mangal kapıdan tahta doğru sırayla tutuşur (`Kindling`, `arena_brazier.tscn`, `arena_fires` grubu; `BossArena.kindle_every`); ölünce söner, zaferde yanık kalır
 - `tests/test_erlik_savas.gd` savaşı tuşlarla oynar ve kazanılabildiğini denetler; sayı değişince çalıştır
+- Hanın sözü zaferden sonra yanından her geçişte yeniden duyulur; zinciri otağda değil kökün dibinde çözülür
 - **Ölmez, diz çöker** (`erlik_yield.gd`): dağılmaz, otağında kalır (`Boss.stays_beaten`), "Beni yendin. Alacağımı yenemedin." der, E ile yine konuşur; hanın kutu zincirine döner
 - Yenilince kayda geçer (`erlik_han`), birkaç saniye sonra **zafer ekranı** açılır (`VictoryScreen`, `BossArena.victory_scene`): yolculuğun dökümü, Tamu'da Kal, Ana Menüye Dön. Üç son henüz yok
 

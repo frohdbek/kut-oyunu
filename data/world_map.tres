@@ -226,6 +226,7 @@ regions = Array[Dictionary]([{
 },
 &"color": Color(0.7529412, 0.2509804, 0.21176471, 1),
 &"exits": {
+"tamu_kok": Vector2(181.5, 102),
 "yer_tamu": Vector2(1.5, 12)
 },
 &"id": "tamu",
@@ -243,4 +244,19 @@ regions = Array[Dictionary]([{
 "tamu_ocak": Vector2(25, 12),
 "tamu_otag": Vector2(103.5, 102)
 }
+}, {
+&"boss": {},
+&"color": Color(0.7529412, 0.2509804, 0.21176471, 1),
+&"exits": {
+"tamu_kok": Vector2(1.5, 20)
+},
+&"id": "kokun_dibi",
+&"is_under": false,
+&"level": "res://scenes/levels/kok/kokun_dibi.tscn",
+&"name": "Kökün Dibi",
+&"offset": Vector2(1303, 113),
+&"posts": {},
+&"rect": Rect2i(0, 0, 59, 28),
+&"tree_names": {},
+&"trees": {}
 }])

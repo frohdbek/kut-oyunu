@@ -173,7 +173,7 @@ func _run() -> void:
 	for i in 2:
 		erlik.talk.look.interacted.emit()
 	_check("ikinci sözü", "hakan demişti" in level.hud.subtitle_label.text)
-	_check("hanın kutu zincirine döndü, artık çözülmüyor", chain._taker == null and not chain.can_be_untied())
+	_check("hanın kutu zincirine döndü, otağda çözülmüyor (kökün dibinde çözülür, test_kok)", chain._taker == null and not chain.can_be_untied())
 	call_group(&"enemies", &"reset")
 	await _frames(5)
 	_check("dinlenince savaş yeniden başlamıyor", erlik.is_dead() and erlik.state_machine.current.name == &"Dead")

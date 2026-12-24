@@ -1,0 +1,22 @@
+# MD-40: bu dosyayı kok_md40.js üretir
+fill 0 0 58 27 S
+fill 0 15 55 19 _
+fill 0 15 55 19 w
+fill 5 8 55 19 _
+fill 5 8 55 19 w
+fill 8 6 52 7 _
+fill 8 6 52 7 w
+fill 14 5 46 5 _
+fill 14 5 46 5 w
+fill 27 0 32 5 _
+fill 27 0 32 5 w
+fill 9 11 15 11 r
+fill 43 11 50 11 r
+add ExitToTamu res://scenes/objects/level_exit.tscn 24 320 target_level="res://scenes/levels/tamu/tamu.tscn" exit_id="tamu_kok" arrival_offset=Vector2(56,0) mouth_length=40.0 mouth_height=80.0
+move SpawnPoint 96 320
+move Player 96 320
+add Balbal1 res://scenes/objects/decor/balbal.tscn 120 320
+add Balbal2 res://scenes/objects/decor/balbal.tscn 232 320
+add Balbal3 res://scenes/objects/decor/balbal.tscn 664 320
+add Balbal4 res://scenes/objects/decor/balbal.tscn 712 320
+add Balbal5 res://scenes/objects/decor/balbal.tscn 856 320

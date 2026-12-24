@@ -24,6 +24,7 @@ const REGIONS := [
 	["res://scenes/levels/bayterek/bayterek_dallari.tscn", "Bayterek'in Dalları", 124, 0, Palette.BONE],
 	["res://scenes/levels/yer_ucu/yer_ucu.tscn", "Yer Ucu", 20, 0, Palette.ASH],
 	["res://scenes/levels/tamu/tamu.tscn", "Tamu", 12, 12, Palette.CRIMSON],
+	["res://scenes/levels/kok/kokun_dibi.tscn", "Kökün Dibi", 20, 57, Palette.CRIMSON],
 ]
 
 const TREES := {

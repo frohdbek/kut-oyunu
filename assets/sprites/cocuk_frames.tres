@@ -1,0 +1,56 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/cocuk.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cocuk_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = SubResource("lit")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Turn_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Turn_1"]
+atlas = SubResource("lit")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="Turn_2"]
+atlas = SubResource("lit")
+region = Rect2(96, 48, 48, 48)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Turn_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Turn_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Turn_2")
+}],
+"loop": false,
+"name": &"Turn",
+"speed": 5.0
+}]

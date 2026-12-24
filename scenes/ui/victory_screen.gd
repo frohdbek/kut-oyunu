@@ -1,6 +1,6 @@
 class_name VictoryScreen
 extends CanvasLayer
-## Erlik Han yenilince açılan zafer ekranı. Üç son yazılana kadar hikâyenin durduğu yer burasıdır:
+## Erlik Han yenilince açılan zafer ekranı. Hikâye burada bitmez: tahtın ardındaki yarık kökün dibine iner.
 ## oyuncu Tamu'da kalıp gezebilir ya da ana menüye döner. Oyun durur, kayıt alınmıştır.
 
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"

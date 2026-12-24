@@ -1,0 +1,4 @@
+# MD-40: bu dosyayı kok_md40.js üretir. Tahtın ardındaki yarık
+fill 172 97 184 101 _
+fill 172 97 184 101 w
+add ExitToKok res://scenes/objects/level_exit.tscn 2904 1632 target_level="res://scenes/levels/kok/kokun_dibi.tscn" exit_id="tamu_kok" arrival_offset=Vector2(-60,0) mouth_length=56.0 mouth_height=80.0 mouth_color=Color(0.05,0.03,0.05,1)

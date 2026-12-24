@@ -25,6 +25,7 @@ const KEYS := {
 var device := Device.KEYBOARD
 var settings_path := "user://settings.cfg"
 var giris_seen := false ## Giriş bölümü bir kez bitti: Yeni Oyun'da atlanabilir
+var endings_seen := PackedStringArray() ## Görülen sonlar ("alp", "kam", "han"); ana menüde damgaları durur
 var intro_seen := false ## Açılış sahnesi bir kez görülünce bir daha gösterilmez
 
 const KEY_TEXT := &"key_texts" ## Yazısında {eylem} geçen etiketlerin grubu
@@ -127,10 +128,16 @@ func mark_giris_seen() -> void:
 	_mark("giris_seen")
 
 
-func _mark(key: String) -> void:
+func mark_ending(id: String) -> void:
+	if id not in endings_seen:
+		endings_seen.append(id)
+	_mark("endings_seen", endings_seen)
+
+
+func _mark(key: String, value: Variant = true) -> void:
 	var file := ConfigFile.new()
 	file.load(settings_path) # Öbür bölümler korunur.
-	file.set_value(SECTION, key, true)
+	file.set_value(SECTION, key, value)
 	var error := file.save(settings_path)
 	if error != OK:
 		push_error("Ayarlar yazılamadı: %s" % error_string(error))
@@ -141,6 +148,7 @@ func load_settings() -> void:
 	var is_read := file.load(settings_path) == OK
 	intro_seen = is_read and bool(file.get_value(SECTION, "intro_seen", false))
 	giris_seen = is_read and bool(file.get_value(SECTION, "giris_seen", false))
+	endings_seen = file.get_value(SECTION, "endings_seen", PackedStringArray()) if is_read else PackedStringArray()
 
 
 # Fareyle üstüne gelinen düğme seçilir; böylece seçili öğe hep tektir ve hep bellidir.

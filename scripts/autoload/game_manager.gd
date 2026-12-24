@@ -38,6 +38,7 @@ var armor_id := "" ## Giyilen zırh; boşsa ilk zırh
 var talisman_slots: Array[String] = ["", ""] ## Takılı takılar
 const SPELL_SLOTS := 3
 var spell_slots: Array[String] = ["", "", ""] ## Takılı kam yetenekleri
+var resume_level := "" ## Doluysa oyun son ağaçtan değil bu bölümün başından sürer (kökün dibi); başka bölüme geçince silinir
 var is_drum_waived := false ## Davul kuralından önceki kayıt: öğrendiği büyüleri davulsuz da yapar
 var active_spell := 0 ## Seçili büyü yuvası
 ## Son dinlenilen ağaç. Boşsa oyuncu bölümün başlangıç noktasında doğar.
@@ -131,6 +132,8 @@ func set_checkpoint(level: String, tree_id: String) -> void:
 
 ## Oyuna devam edilecek bölüm. Hiç dinlenilmediyse ilk bölge.
 func current_level() -> String:
+	if not resume_level.is_empty() and ResourceLoader.exists(resume_level):
+		return resume_level
 	if ResourceLoader.exists(checkpoint_level):
 		return checkpoint_level
 	return START_LEVEL if has_flag(GIRIS) and not has_flag(GIRIS_DONE) else OBA
@@ -255,6 +258,7 @@ func to_dict() -> Dictionary:
 		"drum_waived": is_drum_waived,
 		"checkpoint_level": checkpoint_level,
 		"checkpoint_tree": checkpoint_tree,
+		"resume_level": resume_level,
 		"dropped_amount": dropped_amount,
 		"dropped_level": dropped_level,
 		"dropped_x": dropped_position.x,
@@ -292,6 +296,7 @@ func from_dict(data: Dictionary) -> void:
 	active_spell = clampi(int(data.get("active_spell", 0)), 0, SPELL_SLOTS - 1)
 	checkpoint_level = str(data.get("checkpoint_level", ""))
 	checkpoint_tree = str(data.get("checkpoint_tree", ""))
+	resume_level = str(data.get("resume_level", ""))
 	if REMOVED_TREES.has(checkpoint_tree):
 		checkpoint_level = REMOVED_TREES[checkpoint_tree][0]
 		checkpoint_tree = REMOVED_TREES[checkpoint_tree][1]

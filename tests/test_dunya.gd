@@ -17,6 +17,7 @@ const ALL_LEVELS := [
 	"res://scenes/levels/bayterek/bayterek_dallari.tscn",
 	"res://scenes/levels/yer_ucu/yer_ucu.tscn",
 	"res://scenes/levels/tamu/tamu.tscn",
+	"res://scenes/levels/kok/kokun_dibi.tscn",
 ]
 const SOLID: Array[StringName] = [&"earth", &"stone"]
 
@@ -204,6 +205,8 @@ func _test_passages() -> void:
 func _test_rest_places() -> void:
 	var owners := {}
 	for path: String in ALL_LEVELS:
+		if "kokun_dibi" in path: # Ağacı yoktur: inince kendiliğinden kaydedilir (MD-40)
+			continue
 		var level: Node = load(path).instantiate()
 		var looks := {}
 		for tree in level.find_children("*", "SacredTree", true, false):
