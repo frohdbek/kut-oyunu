@@ -8,14 +8,13 @@ signal lowered
 @export var lift := 104.0 ## Asılıyken yerinden ne kadar yukarıda, px
 @export var ropes: Array[KopruIpi]
 @export var drop_time := 0.7
-@export var plank := Color("4b3427")
-@export var edge := Color("6d4f36")
-@export var dark := Color("150e13")
+@export var deck: Texture2D ## tools/environment/kopru_props.gd, 192 px köprü için çizildi
 
 var is_down := false
 
 var _height := 0.0
 var _tilt := 0.0
+var _holds: Array[Vector2] = [] ## İplerin köprüye bağlandığı yerler, köprünün üstünde
 
 @onready var shape: CollisionShape2D = $CollisionShape2D
 
@@ -29,19 +28,12 @@ func _ready() -> void:
 	shape.disabled = true
 	for rope in ropes:
 		rope.cut.connect(_on_rope_cut)
+		_holds.append(rope.position + rope.hang - position + Vector2(0, lift))
 
 
 func _draw() -> void:
 	draw_set_transform(Vector2(0, -_height), _tilt)
-	var x := -width * 0.5
-	var i := 0
-	while x < width * 0.5:
-		draw_rect(Rect2(x, 0, 11, 7), dark)
-		draw_rect(Rect2(x, 0, 10, 6), plank.lightened(0.05 * (i % 3)))
-		draw_rect(Rect2(x, 0, 10, 1), edge)
-		x += 11.0
-		i += 1
-	draw_rect(Rect2(-width * 0.5, 7, width, 3), dark)
+	draw_texture(deck, Vector2(-104, -20))
 
 
 func cuts() -> int:
@@ -64,6 +56,9 @@ func open(instant := false) -> void:
 func _pose(value: Vector2) -> void:
 	_height = value.x
 	_tilt = value.y
+	for i in ropes.size(): # Eğilen köprü ipin ucunu da götürür
+		if not ropes[i].is_cut:
+			ropes[i].hang = position + Vector2(0, -_height) + _holds[i].rotated(_tilt) - ropes[i].position
 	queue_redraw()
 
 

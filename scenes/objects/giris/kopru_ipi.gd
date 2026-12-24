@@ -9,14 +9,20 @@ signal cut
 @export var hang := Vector2(0, 60) ## İpin öbür ucu (köprü), px
 @export var drawn_share := 0.7 ## Kalın ip için yayın şarjının en az bu payı gerekir
 @export var bow: WeaponData
-@export var rope := Color("5f4c38")
-@export var shade := Color("17100f")
-@export var flag := Color("a3322c")
+@export_group("Çizim") ## tools/environment/kopru_props.gd
+@export var strand: Texture2D
+@export var thick_strand: Texture2D
+@export var knot: SpriteFrames
+@export var thick_knot: SpriteFrames
+@export var frayed: Texture2D
+@export var peg: Texture2D
 
 var is_cut := false
 
 var _loose := 0.0 ## Kesilen ipin savruluşu, 0–1
 var _time := 0.0
+
+const PIECE := 24.0 ## Bir ip parçasının boyu, px
 
 @onready var hurtbox: Hurtbox = $Hurtbox
 
@@ -33,22 +39,47 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var width := 5.0 if is_thick else 3.0
+	var knot_frames := thick_knot if is_thick else knot
 	if is_cut:
-		_line(tie, tie + Vector2(sin(_time * 5.0) * 10.0 * (1.0 - _loose), minf(30.0, -tie.y * 0.5)), width)
-		return
-	_line(tie, Vector2.ZERO, width)
-	_line(Vector2.ZERO, hang, width)
-	var size := 6.0 if is_thick else 4.5
-	draw_circle(Vector2.ZERO, size + 1.0, shade)
-	draw_circle(Vector2.ZERO, size, rope)
-	var sway := sin(_time * 2.2) * 2.0
-	draw_colored_polygon(PackedVector2Array([Vector2(-3, 3), Vector2(3, 3), Vector2(5 + sway, 17), Vector2(sway, 13), Vector2(-4 + sway, 18)]), flag)
+		_draw_cut()
+	else:
+		_line(tie, Vector2.ZERO)
+		_line(Vector2.ZERO, hang)
+		var frame := int(_time * knot_frames.get_animation_speed(&"Idle")) % knot_frames.get_frame_count(&"Idle")
+		_stamp(knot_frames.get_frame_texture(&"Idle", frame), Vector2.ZERO, Vector2(16, 12))
+	_stamp(peg, tie, Vector2(10, 10))
 
 
-func _line(from: Vector2, to: Vector2, width: float) -> void:
-	draw_line(from, to, shade, width + 1.0)
-	draw_line(from, to, rope, width - 1.0)
+## Üst parça kayadan sarkıp salınır, ucu saçaklıdır; alt parça köprüye düşer.
+func _draw_cut() -> void:
+	var length := minf(36.0, tie.length() * 0.6)
+	var angle := sin(_time * 5.0) * 0.5 * (1.0 - _loose) + (tie.angle_to_point(Vector2.ZERO) - PI * 0.5) * (1.0 - smoothstep(0.0, 0.35, _loose))
+	var end := tie + Vector2(0, length).rotated(angle)
+	_line(tie, end)
+	_stamp(frayed, end, Vector2(8, 2), angle)
+	if _loose < 0.6:
+		var fall := Vector2(0, 260.0 * _loose * _loose)
+		draw_set_transform(Vector2.ZERO)
+		_line(Vector2.ZERO.lerp(hang, _loose) + fall, hang + fall * 0.4, 1.0 - _loose / 0.6)
+
+
+## Bükülü ip parçalarını uç uca dizer.
+func _line(from: Vector2, to: Vector2, alpha := 1.0) -> void:
+	var texture := thick_strand if is_thick else strand
+	var length := from.distance_to(to)
+	draw_set_transform(from, from.angle_to_point(to))
+	var done := 0.0
+	while done < length:
+		var part := minf(PIECE, length - done)
+		draw_texture_rect_region(texture, Rect2(done, -4, part, 8), Rect2(0, 0, part, 8), Color(1, 1, 1, alpha))
+		done += PIECE
+	draw_set_transform(Vector2.ZERO)
+
+
+func _stamp(texture: Texture2D, at: Vector2, foot: Vector2, angle := 0.0) -> void:
+	draw_set_transform(at, angle)
+	draw_texture(texture, -foot)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:

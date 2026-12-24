@@ -1,9 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/objects/giris/asma_kopru.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kopru_govde_lit.tres" id="deck"]
 
 [node name="AsmaKopru" type="StaticBody2D"]
 z_index = -2
 script = ExtResource("1")
+deck = ExtResource("deck")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

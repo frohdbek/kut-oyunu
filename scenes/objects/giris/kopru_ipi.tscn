@@ -3,6 +3,12 @@
 [ext_resource type="Script" path="res://scenes/objects/giris/kopru_ipi.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Resource" path="res://data/weapons/yay.tres" id="bow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kopru_halat_lit.tres" id="strand"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kopru_kalin_halat_lit.tres" id="thick_strand"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kopru_dugum_frames.tres" id="knot"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kopru_kalin_dugum_frames.tres" id="thick_knot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kopru_halat_ucu_lit.tres" id="frayed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kopru_aski_lit.tres" id="peg"]
 
 [sub_resource type="RectangleShape2D" id="hurt"]
 size = Vector2(18, 24)
@@ -11,6 +17,12 @@ size = Vector2(18, 24)
 z_index = -1
 script = ExtResource("1")
 bow = ExtResource("bow")
+strand = ExtResource("strand")
+thick_strand = ExtResource("thick_strand")
+knot = ExtResource("knot")
+thick_knot = ExtResource("thick_knot")
+frayed = ExtResource("frayed")
+peg = ExtResource("peg")
 
 [node name="Hurtbox" type="Area2D" parent="."]
 collision_layer = 16

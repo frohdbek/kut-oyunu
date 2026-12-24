@@ -176,7 +176,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - [x] **OT-80** Erlik'in boynuzları kesilmesin, "Tamu" başlığı boss yazısıyla çakışmasın.
 - [x] **OT-81** Bayterek'in güneş ve ay katlarındaki düz dikdörtgen gölgeler düzelsin.
 - [ ] **OT-82** Gözcü Sırtı'nın ikinci yarısında zemin yükselsin, son ~150 karoluk boşluk dolsun (düşmanla değil, bakılacak şeylerle).
-- [ ] **OT-83** Asma köprünün halatları gerçek çizim olsun.
+- [x] **OT-83** Asma köprünün halatları gerçek çizim olsun.
 - [x] **OT-84** Örs menüsü ekrana sığsın, "Ayrıl" görünsün.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
@@ -278,4 +278,5 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-80:** Uzun boss'ta giriş ve form sahnelerinin şeritleri incelir, kamera boynuzların üstüne bakar (`BossArena.intro_height`); savaşta zemin çizgisi ekranın altına oturur (`ground_line`). Savaş başlayınca bölge adı silinir, bu bütün bosslar için geçerli.
 - **OT-79:** Savaşta zemin ekranın altına oturur, dev dikildiği hamlelerde kamera biraz daha yükselir (`ground_drop`). Sıçrayışı 74 pikselden 34 piksele indi; süresi ve ineceği yer aynı.
 - **OT-81:** Dikdörtgenler `Shade` ve `SunZone` çizimindendi. Gölge artık tacın altında dar, yerde geniş, kenarı eriyen bir koyuluk; yerde benekli gölgesi var. Güneşin huzmeleri dört yandan eriyor, ay katına düz kenarla sarkmıyor. Gölgenin koruduğu alan aynı.
+- **OT-83:** Bükülü halat, düğüm, al bez, kopan saçaklı uç, kaya kazığı ve baltayla yarılmış tahtalar `tools/environment/kopru_props.gd` ile çizildi. Köprü eğilince ipin ucu da gider; kesilen ip kayadan sarkıp salınır. Okun değdiği yer ve kesilme kuralı aynı.
 ## Ertelenenler
