@@ -55,7 +55,7 @@ Oyuncu, kutu bedeninden kopmuş ama ölmeyen genç bir **alp**tir. Bozkurt **Ase
 | Kara düğümlü yavrular, suç kimde | Kara Kuş'un yuvası, yada taşı açıklaması | Var |
 | Erlik: "Adadı, bekledim. Günü geldi, sordum. Seçti." | Tamu otağı, yankı | Var |
 | Hanın ruhu: "«Ya sen, ya onlar» dedi. Ne dediğimi sorma." | Tamu otağı, zincirli han; ruh yaklaşınca | Var |
-| "Ata" kam ve kam bakşı toy ayini | Yaşlı Kam | Aşama 7 |
+| Ölü kam: üç karşılaşma, "Biz gitmedik. Son tuttuğumuz sensin", kamlık andı | Kurgan Yazısı, Kara Orman'ın kök geçidi, Yer Ucu; yalnızca ruh görür | Var |
 | Asena: "Seni buraya ilk ben getirmedim" | Bayterek'in kökü | Aşama 6, 8 |
 
 **Kaynaklar:** Mitolojik unsurların kaynakları ve denetimi `docs/kaynakca.md` içindedir. Yeni bir unsur eklenince oraya kaynağı (yazar, kitap, sayfa) ya da `[YORUM]` / `[UYDURMA]` etiketiyle yazılır. Odak İslam öncesi Orta Asya, Göktürk, Uygur, Oğuz ve Altay-Sibirya inançlarıdır
@@ -430,7 +430,7 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - **Tarkan Usta** (`scenes/npcs/tarkan/`, demirci): Tepegöz'ün Mağarası'nın ağılında, örsün başında. E ile örs menüsü (`SmithMenu`): sahip olunan silah Kut ve bir **kara polad** karşılığı +1…+5 güçlenir (her kademe %8 hasar, `PlayerStats.upgrade_damage`, `upgrade_costs`). Kademe kayda geçer (`GameManager.weapon_levels`), Heybe'de görünür. Kara polad (`usable = false` sarf) on yerde: adakların odası, Temir Kan ve sarı çöl (Tamu), Balbal Beyi, Ulu Arçura, Aşçıbaşı ödülleri, gizli kurgan, tilkinin ini, Mezar Yolu'ndaki kamın oyuğu, dar yarığın ötesi
 - **Yayuçı** (`scenes/npcs/yayuci/`): Beşinci göğün yaratıcı hatunu (İnan s. 106), soy ipliklerini dokur. E ile soru menüsü (`RiddleMenu`, `RiddleQuestion`); yanlış cevapta susar, dinlenince yeniden sorar
 - **Asena:** Gök renkli bozkurt; rehber, dinlenme ağaçlarında görünür, kısa bilgiler verir. Oyuncu yaklaşınca belirir, uzaklaşınca kaybolur; her belirişinde ağacın `guide_lines` listesindeki sıradaki sözü söyler (ekranın altında). Boyun ata kurdu, alp'in ana-hayvanı; sırrı sonda açılır
-- **Yaşlı Kam:** Gelişim ve hikâye NPC'si, davul çalar. Alp'in "ata" kamı olur: ruhların adlarını öğretir, sınavı tanır
+- **Ölü kam** (`scenes/npcs/yasli_kam/`, `YasliKam`): Kam davulunun sahibi; yalnızca ruh görür. Üç yerde sırayla konuşur (`meeting`), atlanan karşılaşma yerinde bekler. Yer Ucu'nda andı söyler, alp bedeniyle E ile yineler (`olu_kam:and`). Andtan sonra eksik tanıkları birer sözle sezdirir. Kam sonunun tanıkları ve sözleri `scripts/story/taniklar.gd` içindedir
 - **Umay Ana:** Gizli NPC, oyuncuya kutsama verir (ileride). Kesilen kayından elini çekmiştir
 - **Boyun hanı:** Adı anılmaz. Zafer için boyunun kutunu Erlik'e adadı. Yalnızca izleri, yazıtları ve Tamu'daki ruhu görülür
 - **Erlik Han:** Ana kötü ama alacaklı; oyun boyunca sadece sesi ve gölgesi görülür

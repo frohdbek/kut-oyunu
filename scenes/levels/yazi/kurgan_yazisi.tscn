@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/npcs/yasli_kam/yasli_kam.tscn" id="olu_kam"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_gd1ii"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/yazi_gece.wav" id="2_jghn2"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_stwyq"]
@@ -624,6 +625,12 @@ position = Vector2(5848, 320)
 gate_id = "yazi_kapisi"
 open_height = 10.0
 old_flag = "res://scenes/levels/orman/kara_orman.tscn:yazi_kapisi"
+
+[node name="OluKam" parent="." instance=ExtResource("olu_kam")]
+position = Vector2(2176, 320)
+lines = PackedStringArray("Davulum sende. Eli tanıdı, ses verdi. Ben seni o sesten buldum.", "Seni çağıran düşman değil. Atan çağırdı, ben yalnızca yolu bilirim.", "Ormanda köklerin altına in. Orada yine konuşuruz.")
+early_line = "Davulum mezarımın yanında. Al, vur. Eli tanırsa ses verir."
+late_line = "Köklerin altına in. Kara Orman'da, perdenin ardında."
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1607534123]
 position = Vector2(144, 320)

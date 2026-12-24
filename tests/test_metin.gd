@@ -38,11 +38,14 @@ func _run() -> void:
 			for i in state.get_node_property_count(node):
 				var value: Variant = state.get_node_property_value(node, i)
 				match state.get_node_property_name(node, i):
-					&"line", &"late_line", &"defeat_line", &"plea":
+					&"line", &"late_line", &"early_line", &"second_missing_line", &"defeat_line", &"plea":
 						texts[str(value)] = path
-					&"lines", &"guide_lines", &"half_lines", &"joined_lines":
+					&"lines", &"guide_lines", &"half_lines", &"joined_lines", &"oath_lines":
 						for text: String in value:
 							texts[text] = path
+	for witness: Dictionary in load("res://scripts/story/taniklar.gd").LIST:
+		texts[witness.kam] = "taniklar.gd"
+		texts[witness.han] = "taniklar.gd"
 	for text: String in texts:
 		count += 1
 		_fits(text, texts[text].get_file())

@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/npcs/yasli_kam/yasli_kam.tscn" id="olu_kam"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_874ew"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/yazi_sabah.wav" id="2_nhvc8"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_c73ae"]
@@ -195,6 +196,15 @@ data = ExtResource("22_v12o2")
 [node name="Kirik12" parent="." unique_id=1219740137 instance=ExtResource("20_so1it")]
 position = Vector2(3672, 320)
 data = ExtResource("23_qkpng")
+
+[node name="OluKam" parent="." instance=ExtResource("olu_kam")]
+position = Vector2(3960, 320)
+meeting = 3
+lines = PackedStringArray("Han bizi adadı. Biz gitmedik.", "Kök onun elinde, uçlarını biz tutuyoruz. Teker teker koptular.", "Son tuttuğumuz sensin.", "Şimdi ardımdan söyle.")
+early_line = "Davulumun başına dönmedin. Han'ın taşlarının ucunda, mezarımdayım."
+second_missing_line = "Ormanda, köklerin altında bekledim. Gelmedin."
+late_line = "Eksiğin kalmadı. İn. Adını da orada bulursun."
+oath_lines = PackedStringArray("Öksüzün anası olacağım.", "Yoksulun atası olacağım.", "Adını bildiğimi unutmayacağım.")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(176, 320)

@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="PackedScene" path="res://scenes/npcs/yasli_kam/yasli_kam.tscn" id="olu_kam"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_q42sa"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/orman.wav" id="2_51vo4"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_tx2ti"]
@@ -657,6 +658,13 @@ data = ExtResource("kir_kovan")
 [node name="Kirik16" parent="." unique_id=1557701037 instance=ExtResource("ek1")]
 position = Vector2(1838, 688)
 data = ExtResource("ek2")
+
+[node name="OluKam" parent="." instance=ExtResource("olu_kam")]
+position = Vector2(1090, 592)
+meeting = 2
+lines = PackedStringArray("Kaçanı gördüm. Kendi saçını yoldu, ateşe girdi. Sen dön.", "Kök dediğin ağacın dibi değildir. Kök, senden öncekilerdir.", "Yer bittiği yerde bir mağara var. Ağzında bekliyorum.")
+early_line = "Seni tanımıyorum. Önce mezarımın başına git, davulumun sesini duyayım."
+late_line = "Yerin bittiği yerde, mağaranın ağzındayım."
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=379085059]
 position = Vector2(144, 384)

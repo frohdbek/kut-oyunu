@@ -130,6 +130,7 @@ var _props := {
 	fallen_kuyak = "res://tools/environment/fallen_kuyak.gd",
 	hitching_post = "res://tools/environment/hitching_post.gd",
 	bezirgan = "res://tools/environment/bezirgan.gd",
+	yasli_kam = "res://tools/environment/yasli_kam.gd",
 	lever = "res://tools/environment/lever.gd",
 	tarkan = "res://tools/environment/tarkan.gd",
 	reeds = "res://tools/environment/reeds.gd",
