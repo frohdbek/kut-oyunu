@@ -1,11 +1,13 @@
 extends "res://tools/environment/prop.gd"
 ## Gözcü Sırtı'nın doğu yarısı; `kind` hangisi olduğunu seçer (build_sprites.gd, _variants).
-## kagni: kaçarken devrilmiş öküz arabası. yanan_oba: sırttan görünen yangın, uzaktan karaltı.
+## kagni: kaçarken devrilmiş öküz arabası. yanan_oba: sırttan görünen yangın, uzaktan karaltı. yanan_tepe: ardından yangının yükseldiği karaltı sırt.
 
 const FAR: Array[Color] = [Color("0d070d"), Color("170b13"), Color("241019"), Color("6e2a1a")]
+const HILL: Array[Color] = [Color("0e0a12"), Color("1b1119")]
 const PELT: Array[Color] = [Color("2a201f"), Color("53433a"), Color("85705b"), Color("b39c7c")]
 const SIZES := { ## kare, ayak
 	kagni = [Vector2i(120, 68), Vector2(60, 64)], yanan_oba = [Vector2i(384, 168), Vector2(192, 166)],
+	yanan_tepe = [Vector2i(760, 112), Vector2(380, 111)],
 }
 ## Çadırlar: x, yarı genişlik, yükseklik, yanma payı
 const YURTS: Array[Vector4] = [Vector4(-150, 15, 21, 0.6), Vector4(-108, 22, 31, 1.0), Vector4(-64, 16, 22, 0.3), Vector4(-12, 28, 40, 1.0),
@@ -30,6 +32,8 @@ func animations() -> Dictionary:
 func draw(canvas: Canvas, p: Dictionary) -> void:
 	if kind == "kagni":
 		_kagni(canvas)
+	elif kind == "yanan_tepe":
+		_yanan_tepe(canvas)
 	else:
 		_yanan_oba(canvas, p.wave)
 
@@ -65,6 +69,24 @@ func _wheel(canvas: Canvas, middle: Vector2, size: Vector2) -> void:
 	for x: float in [-0.34, 0.34]:
 		canvas.line(middle + Vector2(size.x * x, -size.y * 0.8), middle + Vector2(size.x * x, size.y * 0.8), TIMBER[0], true)
 	canvas.ellipse(middle, Vector2(3, 3.2), METAL)
+
+
+## Sırt çizgisi karenin üstünden 18 px aşağıdadır; altı ekranın dibine kadar doludur.
+func _yanan_tepe(canvas: Canvas) -> void:
+	canvas.origin = Vector2(380, 18)
+	for x in range(-380, 380):
+		var crest := int(sin(x * 0.016) * 4.0 + sin(x * 0.041 + 1.3) * 2.0 + noise(floorf(x / 4.0), 21.0) * 1.6)
+		for y in range(crest, 94):
+			canvas.dot(Vector2(x, y), HILL[1 if y == crest else 0])
+	for i in 34: # Sırtta çalı ve seyrek çam karaltısı
+		var x := -372.0 + i * 22.4 + noise(i, 3.0) * 12.0
+		var tall := 9.0 + noise(i, 9.0) * 5.0 if i % 5 == 2 else 2.0 + noise(i, 5.0) * 2.0
+		var base := sin(x * 0.016) * 4.0 + sin(x * 0.041 + 1.3) * 2.0 + 2.0
+		for y in int(tall) + 2:
+			var half := int((tall - y) * (0.3 if tall > 8.0 else 0.9)) + int(posmod(y, 3) == 0 and tall > 8.0)
+			for dx in range(-half, half + 1):
+				canvas.dot(Vector2(x + dx, base - y), HILL[0])
+	canvas.origin = foot
 
 
 func _yanan_oba(canvas: Canvas, wave: float) -> void:

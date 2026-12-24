@@ -17,8 +17,12 @@ extends Node2D
 @export var near_anchor := 5830.0 ## Oba bu x'e bakınca ekranın ortasındadır, px
 @export var near_scroll := 0.16
 @export var near_horizon := 22.0 ## Ekran ortasından aşağıda oluşu: sırtın otları örtmesin, px
-@export var near_from := 4700.0 ## Belirmeye başladığı ve tam göründüğü x, px
-@export var near_to := 5300.0
+@export var near_from := 4800.0 ## Öndeki tepenin ardından yükselmeye başladığı ve yerine oturduğu x, px
+@export var near_to := 5760.0
+@export var near_depth := 128.0 ## Başta tepenin bu kadar altındadır, px
+@export var near_hill: Node2D ## Obanın ardından yükseldiği karaltı tepe
+@export var hill_scroll := 0.09
+@export var hill_horizon := 58.0 ## Tepenin sırtı ekran ortasından bu kadar aşağıda, px
 
 var burning := 0.0 ## 0 ocak ışıkları, 1 yangın
 
@@ -41,11 +45,13 @@ func _process(delta: float) -> void:
 	tree.global_position = center + Vector2((tree_anchor - center.x) * tree_scroll, horizon)
 	oba.global_position = center + Vector2((oba_anchor - center.x) * oba_scroll, horizon)
 	var share := smoothstep(near_from, near_to, center.x) if near != null else 0.0
-	oba.modulate.a = 1.0 - share
+	oba.modulate.a = 1.0 - smoothstep(0.0, 0.5, share)
 	if near != null:
 		near.visible = share > 0.0
-		near.modulate.a = share
-		near.global_position = center + Vector2((near_anchor - center.x) * near_scroll, near_horizon)
+		near.global_position = center + Vector2((near_anchor - center.x) * near_scroll, near_horizon + (1.0 - share) * near_depth)
+		near_hill.visible = center.x > near_from - 300.0
+		near_hill.modulate.a = smoothstep(near_from - 300.0, near_from, center.x)
+		near_hill.global_position = center + Vector2((near_anchor - center.x) * hill_scroll, hill_horizon)
 	for i in oba.get_child_count():
 		var light: Sprite2D = oba.get_child(i)
 		var flicker := 1.0 if UI.is_calm() else 0.86 + 0.14 * sin(_time * (5.0 + i) + i * 2.3)

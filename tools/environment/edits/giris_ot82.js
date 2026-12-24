@@ -27,7 +27,7 @@ put("Kagni1", "kagni", 332); brk("GirisKirik3", "sandik", 335);
 o(`move KaraGolge4 ${345 * 16} ${30 * 16}`); o(`move KaraGolge5 ${355 * 16} ${28 * 16}`);
 // Sırt: yalnız çam, tuğ ve aşağıda yanan oba
 put("SirtTasi", "balbal", 361); put("SirtCami", "dark_pine", 369); put("SirtTugu", "tug", 364.5);
-add("YananOba", "objects/giris/yanan_oba", 364, 26); o("set UzakVadi near=@YananOba");
+add("YananOba", "objects/giris/yanan_oba", 364, 26); add("YananTepe", "objects/giris/yanan_tepe", 364, 26); o("set UzakVadi near=@YananOba near_hill=@YananTepe");
 // Oba'nın kapısı
 o(`move ObaSuru ${382 * 16} ${30 * 16}`); o(`move ObaAtesi1 ${386.3 * 16} ${30 * 16}`); o(`move YanikCadir1 ${390 * 16} ${30 * 16}`); o(`move ObaAtesi2 ${394.5 * 16} ${30 * 16}`); o(`move YanikCadir2 ${400 * 16} ${30 * 16}`);
 put("ObaTugu", "tug", 384.5); brk("GirisKirik4", "besik", 388); brk("GirisKirik5", "yayik", 392.5); brk("GirisKirik6", "tekerlek", 396.5);

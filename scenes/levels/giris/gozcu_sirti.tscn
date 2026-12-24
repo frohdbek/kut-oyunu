@@ -46,6 +46,7 @@
 [ext_resource type="Resource" path="res://data/breakables/sandik.tres" id="50_dxy37"]
 [ext_resource type="PackedScene" path="res://scenes/objects/giris/yanan_oba.tscn" id="51_ijpnn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
+[ext_resource type="PackedScene" path="res://scenes/objects/giris/yanan_tepe.tscn" id="52_xvadf"]
 [ext_resource type="Resource" path="res://data/breakables/besik.tres" id="53_07r5r"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
 [ext_resource type="Resource" path="res://data/breakables/yayik.tres" id="54_lbiia"]
@@ -142,10 +143,11 @@ span = 260.0
 
 [node name="Air" parent="." unique_id=934931886 instance=ExtResource("31_d6cpq")]
 
-[node name="UzakVadi" type="Node2D" parent="." unique_id=472820322 node_paths=PackedStringArray("near")]
+[node name="UzakVadi" type="Node2D" parent="." unique_id=472820322 node_paths=PackedStringArray("near", "near_hill")]
 z_index = -19
 script = ExtResource("vadi")
 near = NodePath("../YananOba")
+near_hill = NodePath("../YananTepe")
 
 [node name="Tree" type="Node2D" parent="UzakVadi" unique_id=1843488958]
 modulate = Color(0.34, 0.32, 0.5, 0.92)
@@ -461,6 +463,9 @@ position = Vector2(5904, 416)
 position = Vector2(5832, 416)
 
 [node name="YananOba" parent="." unique_id=2103744712 instance=ExtResource("51_ijpnn")]
+position = Vector2(5824, 416)
+
+[node name="YananTepe" parent="." unique_id=1449645556 instance=ExtResource("52_xvadf")]
 position = Vector2(5824, 416)
 
 [node name="ObaTugu" parent="." unique_id=194694757 instance=ExtResource("19_31khn")]

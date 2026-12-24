@@ -35,7 +35,8 @@ add SirtTasi res://scenes/objects/decor/balbal.tscn 5776 432
 add SirtCami res://scenes/objects/decor/dark_pine.tscn 5904 416 
 add SirtTugu res://scenes/objects/decor/tug.tscn 5832 416 
 add YananOba res://scenes/objects/giris/yanan_oba.tscn 5824 416 
-set UzakVadi near=@YananOba
+add YananTepe res://scenes/objects/giris/yanan_tepe.tscn 5824 416 
+set UzakVadi near=@YananOba near_hill=@YananTepe
 move ObaSuru 6112 480
 move ObaAtesi1 6180.8 480
 move YanikCadir1 6240 480

@@ -202,6 +202,7 @@ var _variants := {
 	erlik_tahti = ["res://tools/environment/tamu_props.gd", "taht"],
 	kagni = ["res://tools/environment/giris_props.gd", "kagni"],
 	yanan_oba = ["res://tools/environment/giris_props.gd", "yanan_oba"],
+	yanan_tepe = ["res://tools/environment/giris_props.gd", "yanan_tepe"],
 	kopru_halat = ["res://tools/environment/kopru_props.gd", "halat"],
 	kopru_kalin_halat = ["res://tools/environment/kopru_props.gd", "kalin_halat"],
 	kopru_dugum = ["res://tools/environment/kopru_props.gd", "dugum"],

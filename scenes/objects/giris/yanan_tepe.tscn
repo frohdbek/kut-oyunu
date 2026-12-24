@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/yanan_tepe_lit.tres" id="tex"]
+
+[node name="YananTepe" type="Sprite2D"]
+visible = false
+z_index = -7
+texture = ExtResource("tex")
+centered = false
+offset = Vector2(-380, -18)

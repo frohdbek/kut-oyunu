@@ -212,7 +212,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 - **Atın alışması** (`AtAlistirma`): koşandan kaçar, yürüyene üçüncü yaklaşmada durur; ruh düğümü; ilk binişte üç kez şahlanır, tersine basılır. Oba'nın ateşinde ürküp doğuya kaçar, Kurgan Yazısı'nda bekler
 - Ağaca kadar ölen alp odanın başında uyanır, Kut düşmez. Yarım kalan giriş odasından sürer (`giris:oda:<n>`)
 - Bitirene Yeni Oyun'da "Girişi Atla" sorulur (`UI.giris_seen`); atlayan ve bitiren `GameManager.leave_giris()` ile Oba'dan sürer. Girişten önceki kayıtlar Oba'da kalır (`giris:basladi` bayrağı yoktur)
-- **Doğu yarı** (`giris_ot82.js`): gölcüklü ova → hendek → sıra taşların arasından tek karoluk seyrek basamaklarla sırt (at tuşsuz aşar) → Oba'nın kapısı. Boşluğu düşman değil manzara doldurur: devrik kağnı, yalnız çam, ufukta yanan oba (`YananOba`, `UzakVadi.near`)
+- **Doğu yarı** (`giris_ot82.js`): gölcüklü ova → hendek → sıra taşların arasından tek karoluk seyrek basamaklarla sırt (at tuşsuz aşar) → Oba'nın kapısı. Boşluğu düşman değil manzara doldurur: devrik kağnı, yalnız çam, ufukta yanan oba (`YananOba`, `UzakVadi.near`; karaltı `YananTepe`'nin ardından yükselir)
 - **Ufuk** (`UzakVadi`): devrilen kayın ve obanın ışıkları; saat alacakaranlıktan geceye, sonra kızıla döner (`moods`)
 
 ### Bölge 1 planı: Yağmalanmış Oba

@@ -11,6 +11,7 @@ var _p: Node2D
 var _pilot: RefCounted
 var _game: Node
 var _save: Node
+var _oba_low := 0.0 ## Yanan obanın tepe çizgisinin altında kaldığı en büyük pay, px
 var _told := {} ## Hikâye sözü → okunur kaldığı süre, sn
 var _covered := {} ## Hikâye sözünün üstüne binen öğretici yazılar
 
@@ -300,7 +301,10 @@ func _test_horse() -> void:
 	await _test_trench()
 	var stalled := await _climb_ridge()
 	_check("at sırta tuşsuz ve durmadan çıkıyor (%d kare yavaşladı)" % stalled, _x() > 364.0 and stalled <= 5 and _p.horse == horse and _p.global_position.y < 26.5 * T)
-	_check("sırttan yanan oba görünüyor", _level.get_node("YananOba").visible and _level.get_node("YananOba").modulate.a > 0.95)
+	var near: Node2D = _level.get_node("YananOba")
+	var hill: Node2D = _level.get_node("YananTepe")
+	_check("yanan oba tepenin ardından yükselmiş", _oba_low > 0.0 and _oba_low - near.global_position.y + hill.global_position.y > 45.0)
+	_check("sırttan yanan oba görünüyor", near.visible and near.z_index < hill.z_index)
 	await _ride(func() -> bool: return taming.step == 5, 600)
 	_check("Oba'nın ateşinde at ürküyor, alp iniyor", _p.horse == null)
 	_game.goods["ok"] = 4
@@ -363,13 +367,15 @@ func _test_trench() -> void:
 	await _until(func() -> bool: return _x() > 330.0, 200)
 
 
-## Hendekten sırta zıplama tuşu olmadan sürer; hızının yarısının altına indiği kare sayısını döndürür.
+## Hendekten sırta zıplama tuşu olmadan sürer; hızının yarısının altına indiği kare sayısını döndürür. Obanın tepeye göre en alçak yerini de tutar.
 func _climb_ridge() -> int:
 	var stalled := 0
 	for i in 500:
 		if _x() > 364.0 and _p.is_on_floor():
 			break
 		stalled += int(_x() > 334.0 and absf(_p.velocity.x) < 120.0)
+		if _level.get_node("YananOba").visible:
+			_oba_low = maxf(_oba_low, _level.get_node("YananOba").global_position.y - _level.get_node("YananTepe").global_position.y)
 		await _frames(1)
 	return stalled
 

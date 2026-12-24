@@ -13,11 +13,17 @@ light_mode = 1
 [sub_resource type="ShaderMaterial" id="smoke"]
 shader = ExtResource("smoke")
 
+[sub_resource type="ShaderMaterial" id="veil"]
+shader = ExtResource("smoke")
+shader_parameter/tint = Color(0.17, 0.11, 0.15, 0.5)
+shader_parameter/rise = 70.0
+shader_parameter/lifetime = 13.0
+
 [node name="YananOba" type="Node2D"]
 z_index = -19
 
 [node name="Glow" type="Sprite2D" parent="."]
-modulate = Color(0.85, 0.26, 0.1, 0.34)
+modulate = Color(0.6, 0.17, 0.08, 0.26)
 material = SubResource("add")
 position = Vector2(0, -26)
 scale = Vector2(3.4, 1.15)
@@ -38,8 +44,65 @@ count = 10
 bounds = Rect2(-60, -130, 190, 150)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.62, 0.5, 0.58, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
 offset = Vector2(-192, -110)
 script = ExtResource("prop")
+
+[node name="Veil1" type="MeshInstance2D" parent="."]
+material = SubResource("veil")
+position = Vector2(-172, -6)
+scale = Vector2(1.5, 1)
+script = ExtResource("swarm")
+count = 8
+bounds = Rect2(-60, -120, 190, 150)
+
+[node name="Veil2" type="MeshInstance2D" parent="."]
+material = SubResource("veil")
+position = Vector2(-118, -13)
+scale = Vector2(1.5, 1)
+script = ExtResource("swarm")
+count = 9
+bounds = Rect2(-60, -120, 190, 150)
+
+[node name="Veil3" type="MeshInstance2D" parent="."]
+material = SubResource("veil")
+position = Vector2(-66, -20)
+scale = Vector2(1.5, 1)
+script = ExtResource("swarm")
+count = 10
+bounds = Rect2(-60, -120, 190, 150)
+
+[node name="Veil4" type="MeshInstance2D" parent="."]
+material = SubResource("veil")
+position = Vector2(-14, -6)
+scale = Vector2(1.5, 1)
+script = ExtResource("swarm")
+count = 8
+bounds = Rect2(-60, -120, 190, 150)
+
+[node name="Veil5" type="MeshInstance2D" parent="."]
+material = SubResource("veil")
+position = Vector2(38, -13)
+scale = Vector2(1.5, 1)
+script = ExtResource("swarm")
+count = 9
+bounds = Rect2(-60, -120, 190, 150)
+
+[node name="Veil6" type="MeshInstance2D" parent="."]
+material = SubResource("veil")
+position = Vector2(92, -20)
+scale = Vector2(1.5, 1)
+script = ExtResource("swarm")
+count = 10
+bounds = Rect2(-60, -120, 190, 150)
+
+[node name="Veil7" type="MeshInstance2D" parent="."]
+material = SubResource("veil")
+position = Vector2(142, -6)
+scale = Vector2(1.5, 1)
+script = ExtResource("swarm")
+count = 8
+bounds = Rect2(-60, -120, 190, 150)
