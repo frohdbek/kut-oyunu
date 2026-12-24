@@ -6,9 +6,10 @@ extends CanvasLayer
 
 signal finished
 
-const BAR_HEIGHT := 34.0
+const TALL_BAR := 22.0 ## Uzun boss'ta şeridin eni
 
 var focus := Vector2(0, -40) ## Kameranın baktığı yer, boss'un ayağına göre
+var boss_height := 0.0 ## Doluysa boss'un tepesi üst şeridin altına sığacak biçimde bakılır, px
 
 var _left := 0.0
 var _full := false
@@ -43,6 +44,12 @@ func play(boss: Node2D, player: Player, rune_texture: Texture2D, display_name: S
 	tween.tween_property(card, "modulate:a", 1.0, 0.0 if calm else 0.35)
 	if full:
 		player.input_locked = true
+		if boss_height > 0.0:
+			top_bar.offset_bottom = TALL_BAR
+			bottom_bar.offset_top = -TALL_BAR
+			bottom_bar.pivot_offset.y = TALL_BAR
+			focus.y = minf(focus.y, 135.0 - TALL_BAR - 6.0 - boss_height)
+			player.camera.drag_vertical_enabled = false
 		_camera_target = boss.global_position + focus - player.global_position
 		for bar: ColorRect in [top_bar, bottom_bar]:
 			bar.scale.y = 1.0 if calm else 0.0
@@ -76,6 +83,7 @@ func _finish() -> void:
 	_done = true
 	if _full and is_instance_valid(_player):
 		_player.input_locked = false
+		_player.camera.drag_vertical_enabled = true
 		var back := create_tween()
 		back.tween_property(_player.camera, "position", _player.camera_rest, 0.0 if UI.is_calm() else 0.35)
 	finished.emit()

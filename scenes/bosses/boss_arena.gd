@@ -13,20 +13,27 @@ extends Node2D
 @export var rage_music: AudioStream ## Müziğe eşlik eden katman; boss set_rage() ile açar
 @export var kindle_every := 0.18 ## Savaş başlayınca arenadaki ateşler (`arena_fires`) kapıdan öteye sırayla tutuşur, sn
 @export var camera_lift := 0.0 ## Savaşta kamera bu kadar yukarı bakar (havada dövüşen boss)
+@export var ground_line := 0.0 ## Uzun bosslarda zeminin ekrandaki en yüksek yeri, üstten px: kamera ondan aşağı inmez, baş kesilmez. 0 kapalı
 @export var needs_footing := false ## Savaş ancak alp arenanın zeminine basınca başlar
 @export var victory_scene: PackedScene ## Doluysa zafer yazısından sonra açılan ekran (Erlik Han)
 @export var victory_wait := 4.5 ## Zafer yazısı ile ekranın arası, sn
 @export_group("Giriş")
 @export var intro_runes: Texture2D ## Boss'un adı Göktürk harfleriyle (tools/ui/build_runes.gd)
 @export var intro_epithet := "" ## Adın altındaki kısa söz
+@export var intro_height := 0.0 ## Uzun boss: giriş ve form sahnelerinde şeritler incelir, bu boy şeridin altına sığar, px
 @export var intro_time := 3.2 ## İlk görüşte süre, sn; sonra kısa ad bandı
 
 @export var shift_focus := Vector2(0, -60) ## Form değişiminde kameranın baktığı yer, boss'un ayağına göre
 
+const SCREEN := Vector2(480, 270)
 const INTRO_SCENE := preload("res://scenes/ui/boss_intro.tscn")
 
 var is_fighting := false
+var ground_drop := 0.0 ## Boss uzanınca zemin çizgisi bu kadar daha alçalır, px
 var intro: BossIntro
+
+var _limit_rest := 0 ## Savaştan önceki kamera sınırı
+var _limit := 0.0
 
 @onready var boss: Boss = $Boss
 @onready var trigger: Area2D = $Trigger
@@ -58,6 +65,24 @@ func _ready() -> void:
 
 func is_defeated() -> bool:
 	return GameManager.has_flag(_flag())
+
+
+## Kamera kayarak zemin çizgisine oturur; savaş bitince bölümün sınırına döner.
+func _process(delta: float) -> void:
+	if ground_line <= 0.0 or (not is_fighting and _limit_rest == 0):
+		return
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null:
+		return
+	var camera := player.camera
+	if _limit_rest == 0:
+		_limit_rest = camera.limit_bottom
+		_limit = minf(camera.get_screen_center_position().y + SCREEN.y * 0.5, _limit_rest)
+	var goal := global_position.y + SCREEN.y - ground_line - ground_drop if is_fighting else float(_limit_rest)
+	_limit = goal if UI.is_calm() else move_toward(_limit, goal, 150.0 * delta)
+	camera.limit_bottom = roundi(_limit)
+	if not is_fighting and _limit == goal:
+		_limit_rest = 0
 
 
 ## Bölüm, oyuncu dirilince veya dinlenince çağırır. Boss kendini Enemy.reset() ile toparlar.
@@ -94,6 +119,7 @@ func play_shift(duration: float) -> void:
 	intro = INTRO_SCENE.instantiate()
 	add_child(intro)
 	intro.focus = shift_focus
+	intro.boss_height = intro_height
 	intro.play(boss, player, null, "", "", true, duration)
 
 
@@ -120,6 +146,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 	if is_fighting or body.is_dead() or is_defeated() or not is_instance_valid(boss):
 		return
 	is_fighting = true
+	_hud().hide_title() # Bölgenin adı boss'un adıyla üst üste binmesin
 	_lift_camera(true)
 	_set_door_closed(true)
 	_kindle(true)
@@ -130,6 +157,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 		GameManager.set_flag(intro_flag())
 		intro = INTRO_SCENE.instantiate()
 		add_child(intro)
+		intro.boss_height = intro_height
 		intro.play(boss, body, intro_runes, boss.stats.display_name, intro_epithet, not seen, intro_time)
 		if not seen:
 			boss.set_physics_process(false)

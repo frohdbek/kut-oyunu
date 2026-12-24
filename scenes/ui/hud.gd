@@ -98,6 +98,12 @@ func show_title(text: String) -> void:
 
 
 ## Ekranın altında beliren söz (Asena).
+func hide_title() -> void:
+	if _title_tween != null:
+		_title_tween.kill()
+	title_label.hide()
+
+
 func show_subtitle(text: String) -> void:
 	# Boss'un can barı açıkken söz onun üstüne çıkar.
 	var rise := 34.0 if boss_panel.visible else 0.0
