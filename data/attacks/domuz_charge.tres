@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stamina_cost = 0.0
+can_be_parried = false
+slash_arc = false
+windup = 0.95
+active = 6.0
+recovery = 1.5
+damage = 17.0
+knockback = 180.0
+force = 2
+hit_stop_frames = 4
+shake = 4.0
+size = Vector2(58, 34)
+offset = Vector2(10, -18)
+animation = "charge"
+windup_sound = &"domuz_stamp"
+swing_sound = &"domuz_squeal"
+hit_sound = &"hit_heavy"
+glint_offset = Vector2(52, -20)

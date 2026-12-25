@@ -88,6 +88,7 @@ var _fall_speed := 0.0 ## Son havada kalışın düşme hızı; inişin ağırl�
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
 var _footing_left := 0.0 ## Bu sürede savrulan alp dalın ucundan düşmez (`AttackData.spares_footing`)
+var ride_guard_bonus := 0 ## Bölümün verdiği pay (gün batımı): her binişte ilk vuruş yalnızca yaralar
 var _ride_guard_used := 0 ## Son dinlenmeden beri atlıyken düşmeden savuşturulan vuruşlar
 var _parry_left := 0.0
 var _parry_cooldown_left := 0.0
@@ -785,6 +786,8 @@ func mount_horse(new_horse: Horse, arriving := false) -> void:
 	velocity = Vector2.ZERO
 	_buffers.erase(&"interact")
 	horse.mount(self)
+	if ride_guard_bonus > 0:
+		_ride_guard_used = 0
 	state_machine.transition_to(&"Ride")
 	AudioManager.play_at(&"equip", global_position)
 
@@ -815,7 +818,7 @@ func _fall_from_horse(hit: HitInfo) -> Hurtbox.Result:
 
 ## Yele Bağı: atlıyken kaç vuruşta daha düşülmez. Dinlenince dolar.
 func ride_guard_left() -> int:
-	return maxi(int(talisman_total(&"ride_guard")) - _ride_guard_used, 0)
+	return maxi(int(talisman_total(&"ride_guard")) + ride_guard_bonus - _ride_guard_used, 0)
 
 
 ## Yele Bağı tutar: alp yaralanır ve sendeler ama eyerde kalır.

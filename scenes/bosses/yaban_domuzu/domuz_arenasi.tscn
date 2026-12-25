@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/yaban_domuzu/domuz_arenasi.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/yaban_domuzu/yaban_domuzu.tscn" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/domuz.wav" id="music"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/domuz_ofke.wav" id="rage"]
+[ext_resource type="Texture2D" path="res://assets/ui/runes/domuz.png" id="runes"]
+
+[sub_resource type="RectangleShape2D" id="door"]
+size = Vector2(16, 700)
+
+[sub_resource type="RectangleShape2D" id="trigger"]
+size = Vector2(80, 400)
+
+[node name="DomuzArenasi" type="Node2D" groups=["boss_arenas"]]
+script = ExtResource("1")
+boss_id = "yaban_domuzu"
+intro_runes = ExtResource("runes")
+intro_epithet = "Yılkı ondan kaçar"
+intro_time = 2.8
+music = ExtResource("music")
+rage_music = ExtResource("rage")
+bounds = Rect2(0, -224, 1600, 224)
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(1608, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+position = Vector2(0, -340)
+shape = SubResource("door")
+
+[node name="Visual" type="Node2D" parent="Door"]
+
+[node name="ExitDoor" type="StaticBody2D" parent="."]
+position = Vector2(-8, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
+position = Vector2(0, -340)
+shape = SubResource("door")
+
+[node name="Trigger" type="Area2D" parent="."]
+position = Vector2(1300, -200)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+shape = SubResource("trigger")
+
+[node name="Boss" parent="." instance=ExtResource("4")]
+position = Vector2(960, 0)

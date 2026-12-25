@@ -7,6 +7,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 
 ## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
 const PEAKS := {
+	domuz_alert = -7.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
 	hit_1 = -6.0, hit_2 = -6.0, hit_3 = -6.0, hit_heavy_1 = -4.0, hit_heavy_2 = -4.0, hit_axe_1 = -4.0, hit_axe_2 = -4.0,
@@ -1441,4 +1442,90 @@ func kam_uluma() -> Synth:
 	s.voice(0.0, 1.3, [130.0, 247.0, 262.0, 255.0, 196.0], [[[420.0, 700.0, 740.0, 500.0], 4.0, 1.0], [[1500.0], 5.0, 0.3]], 0.9, 0.25, 0.5, 0.01, 0.12)
 	s.voice(0.7, 1.7, [247.0, 440.0, 466.0, 455.0, 349.0], [[[520.0, 820.0, 860.0, 600.0], 4.0, 1.0]], 0.6, 0.35, 0.8, 0.004, 0.06)
 	s.reverb(0.8, 2.0)
+	return s
+
+
+# --- Yaban domuzu ve gün batımı
+
+func domuz_alert() -> Synth:
+	var s := Synth.new(1.7, false, 51)
+	s.voice(0.0, 1.2, [92.0, 120.0, 108.0, 74.0], [[[480.0, 620.0, 400.0], 3.0, 1.0], [[1250.0, 1500.0, 1000.0], 5.0, 0.5]], 1.0, 0.05, 0.8, 0.16, 0.5)
+	s.noise(0.05, 1.2, 420.0, 160.0, 0.8, 0.7, 0.04, 0.5)
+	s.drum(0.02, 0.6, 54.0, 0.3)
+	s.reverb(0.25, 1.3)
+	return s
+
+
+## Toynağın toprağı eşelemesi, üstünde kısa burun sesi.
+func domuz_stamp() -> Synth:
+	var s := Synth.new(0.9, false, 52)
+	for at: float in [0.06, 0.42]:
+		s.noise(at, 0.24, 700.0, 240.0, 0.9, 0.8, 0.02, 0.09)
+		s.drum(at + 0.12, 0.7, 62.0, 0.13)
+	s.voice(0.16, 0.34, [84.0, 104.0, 78.0], [[[420.0, 560.0], 3.0, 1.0]], 0.7, 0.02, 0.2, 0.2, 0.6)
+	return s
+
+
+func domuz_squeal() -> Synth:
+	var s := Synth.new(0.9, false, 53)
+	s.voice(0.0, 0.7, [210.0, 460.0, 520.0, 300.0], [[[900.0, 1700.0, 1300.0], 5.0, 1.0], [[2600.0, 3000.0], 6.0, 0.5]], 1.0, 0.03, 0.4, 0.08, 0.3)
+	s.noise(0.0, 0.4, 800.0, 300.0, 0.9, 0.35, 0.02, 0.2)
+	s.reverb(0.2, 0.9)
+	return s
+
+
+func domuz_dig() -> Synth:
+	var s := Synth.new(0.9, false, 54)
+	s.noise(0.0, 0.8, 260.0, 520.0, 0.8, 0.8, 0.3, 0.3)
+	s.voice(0.1, 0.6, [70.0, 88.0, 96.0], [[[380.0, 520.0], 3.0, 1.0]], 0.6, 0.1, 0.2, 0.2, 0.5)
+	return s
+
+
+func domuz_wave() -> Synth:
+	var s := Synth.new(0.9, false, 55)
+	s.drum(0.0, 1.0, 50.0, 0.26)
+	s.noise(0.0, 0.7, 520.0, 120.0, 0.8, 0.9, 0.004, 0.26)
+	for i in 7:
+		s.noise(0.05 + i * 0.06, 0.07, 1500.0 - i * 120.0, 600.0, 1.2, 0.25, 0.002, 0.03)
+	return s
+
+
+## Uzun, düşen bir böğürtü, ardından toprağa inen ağırlık; en sonda köz çıtırtısı.
+func domuz_death() -> Synth:
+	var s := Synth.new(3.2, false, 56)
+	s.voice(0.0, 1.7, [140.0, 170.0, 110.0, 62.0], [[[560.0, 700.0, 380.0], 3.0, 1.0], [[1400.0, 900.0], 5.0, 0.4]], 1.0, 0.04, 1.2, 0.14, 0.45)
+	s.drum(1.15, 1.0, 44.0, 0.4)
+	s.noise(1.15, 0.7, 300.0, 80.0, 0.8, 0.8, 0.01, 0.3)
+	for i in 12:
+		s.noise(1.7 + i * 0.11 + s.rng.randf() * 0.05, 0.03, 3800.0, 2200.0, 2.0, 0.12, 0.001, 0.012)
+	s.reverb(0.3, 1.6)
+	return s
+
+
+## Yaklaşan yılkı: üst üste binen toynaklar.
+func yilki_rumble() -> Synth:
+	var s := Synth.new(4.2, false, 57)
+	for i in 78:
+		var at := i * 0.05 + s.rng.randf() * 0.03
+		var near := sin(at / 4.2 * PI)
+		s.drum(at, 0.14 + 0.34 * near * s.rng.randf_range(0.5, 1.0), s.rng.randf_range(58.0, 92.0), 0.1)
+		s.noise(at, 0.06, 520.0, 200.0, 0.9, 0.12 * near, 0.003, 0.03)
+	s.voice(1.4, 0.8, [640.0, 880.0, 760.0, 500.0], [[[900.0, 1600.0, 2600.0], 6.0, 1.0]], 0.22, 0.05, 0.4, 0.03, 0.3)
+	s.reverb(0.2, 1.1)
+	return s
+
+
+func straw_burst() -> Synth:
+	var s := Synth.new(0.5, false, 58)
+	s.drum(0.0, 0.7, 96.0, 0.08)
+	s.noise(0.0, 0.3, 2600.0, 900.0, 0.9, 0.8, 0.002, 0.09)
+	return s
+
+
+## Sönmeyen korun üstündeki çiğ tıslaması.
+func kor_hiss() -> Synth:
+	var s := Synth.new(1.6, false, 59)
+	s.noise(0.0, 1.5, 5200.0, 3400.0, 1.6, 0.5, 0.1, 0.6)
+	for i in 6:
+		s.noise(0.1 + i * 0.21, 0.03, 3600.0, 2000.0, 2.0, 0.5, 0.001, 0.012)
 	return s

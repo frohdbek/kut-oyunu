@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DomuzStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/yaban_domuzu/domuz_stats.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/domuz_charge.tres" id="charge"]
+[ext_resource type="Resource" path="res://data/attacks/domuz_whip.tres" id="whip"]
+[ext_resource type="Resource" path="res://data/attacks/domuz_gore.tres" id="gore"]
+[ext_resource type="Resource" path="res://data/attacks/domuz_wave.tres" id="wave"]
+
+[resource]
+script = ExtResource("1")
+charge_attack = ExtResource("charge")
+whip_attack = ExtResource("whip")
+gore_attack = ExtResource("gore")
+wave_attack = ExtResource("wave")
+display_name = "Azılı Domuz"
+max_health = 600.0
+kut_reward = 0
+poise = 170.0
+poise_reset_time = 6.0
+blocks_body = false
+move_speed = 88.0
+vertical_range = 200.0
+hurt_duration = 0.6
+heavy_stagger = 1.0
+stun_duration = 1.6
+can_be_ripped = false
+alert_sound = &"domuz_alert"
+death_sound = &"domuz_death"
