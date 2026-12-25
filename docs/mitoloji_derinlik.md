@@ -1,6 +1,8 @@
 # Mitoloji derinliği: öneriler
 
-> **Durum: onay bekliyor (2026-12-23).** Oyunda hiçbir şey değiştirilmedi. Onaylanan maddenin kutusu `[x]` yapılır, sonra uygulanır.
+> **İşaretler (2026-12-25):** `[x]` oyunda ya da belgede yapıldı · `[>]` sonraki sürüme kaldı ([sonraki_surum.md](sonraki_surum.md)) · `[-]` bilerek elendi, yapılmayacak. MD-51, yazıtın yeni metniyle (MD-17) kendiliğinden çözüldü. Oyundaki sözlerin son hâli `hikaye_son.md` içindedir, buradaki metinler ilk öneridir.
+
+> **Durum: karara bağlandı (2026-12-23).** Onaylananlar uygulandı.
 > Buradaki metinler taslaktır. Bugünkü metinler `docs/hikaye_dokumu.md` içindedir.
 
 **Etiketler**
@@ -105,21 +107,21 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B1. Omurga
 
-- [ ] **MD-02 · Kök, "töz"dür**
+- [x] **MD-02 · Kök, "töz"dür**
   - **Nerede:** `scenes/levels/tamu/tamu.tscn` (`YankiAdak`); Yaşlı Kam'ın ikinci sözü
   - **Ne:** *"Eskiler ataya töz derdi. Töz, kök demektir. Han ağacı değil, bizi verdi."*
   - **Kaynak:** Eski Türkçe *töz* ongon, yani ata ve koruyucu ruh sureti karşılığıdır; sözcük lehçelerde "esas, menşe, kök" anlamına da gelir (İnan, s. 44–45)
   - **Kesinlik:** [KAYNAKTA AÇIK] sözcük; [YORUM] kökün ata ruhu sayılması
   - **Duygu:** İhanet · **Çözer:** 4. Verilen "kök" ata ruhudur, kesilen kayın onun yeryüzündeki yeridir, çürüyen Bayterek ikisinin sonucudur
 
-- [ ] **MD-03 · Dokuz daldan biri**
+- [>] **MD-03 · Dokuz daldan biri**
   - **Nerede:** `scenes/levels/bayterek/bayterek_dallari.tscn` (`YankiSoy` adıyla yeni yankı, gövdenin içi)
   - **Ne:** *"Dokuz dal vardı, her dalın dibinde bir boy. Bizim dalın yeri burası. Elini koy, hâlâ ıslak."* Gövdede kopmuş bir dalın izi görünür.
   - **Kaynak:** Tanrı dokuz dallı ağacın kökünde dokuz kişi türetir, dokuz ulus bunlardan gelir (İnan, s. 15; Radloff derlemesi)
   - **Kesinlik:** [KAYNAKTA AÇIK] ağaç ve dokuz ulus; [SERBEST] kopan dal
   - **Duygu:** Yas · **Çözer:** 4
 
-- [ ] **MD-04 · Adak eski, ödeme bu gece**
+- [x] **MD-04 · Adak eski, ödeme bu gece**
   - **Nerede:** `scenes/levels/yazi/kurgan_yazisi.tscn:181` (yazıt), `scenes/levels/tamu/tamu.tscn` (otak yankısı)
   - **Ne:** Han yıllar önce **adadı**, kayının kesildiği gece **vadesi doldu**. Otağ yankısı: *"Adadı, bekledim. Vade doldu, aldım."* Yazıtın sonuna: *"Adağımı adadım. Günü gelince veririm."*
   - **Kaynak:** Erlik kendisine kurban ister, verilmezse ölüm gönderir (İnan, s. 39). Ruhlara adanan hayvan kesilmeden salıverilir, buna *ıdık* denir (İnan, s. 98–99)
@@ -136,42 +138,42 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
   - **Duygu:** İhanet, sonra özlem · **Çözer:** 6 ve "neden ben"
   - **Karar (2026-12-23): (b).** Kazınan ad boyun adıdır. Alp'in kendi adı yalnızca Kam sonunda ortaya çıkar. Iduk fikri kullanılmaz.
 
-- [ ] **MD-06 · Taşın iki yarısı**
+- [-] **MD-06 · Taşın iki yarısı**
   - **Nerede:** `data/items/balbal_tasi.tres`, `scenes/levels/tamu/tamu.tscn` (adakların odası)
   - **Ne:** Metinler C1'de
   - **Kaynak:** Yazıtlarda "sözümü ebedî taşa vurdum" söyleyişi (Ögel TKTG 6, s. 293)
   - **Kesinlik:** [KAYNAKTA AÇIK] taş yazısı; [SERBEST] satırlar
   - **Duygu:** İhanet · **Çözer:** 1
 
-- [ ] **MD-07 · Umay gitmedi, inecek yeri kalmadı**
+- [>] **MD-07 · Umay gitmedi, inecek yeri kalmadı**
   - **Nerede:** `scenes/levels/orman/kara_orman.tscn:333`, `scenes/levels/oba/yagmalanmis_oba.tscn:470`
   - **Ne:** Kütüğün yanında ikinci, daha küçük bir kütük. Yazı: *"İki kayın yan yanaymış. Küçüğünü de kesmişler."* Asena: *"Umay yere iki kayınla indi. Birini kesen, ikisini kesti."*
   - **Kaynak:** İnsanlar Ülgen'den türediğinde iki kayının Umay'la birlikte gökten indiği inancı (İnan, s. 35; Katanov'un Sagay derlemesi)
   - **Kesinlik:** [KAYNAKTA AÇIK] iki kayın; [YORUM] kayınlar kesilince Umay'ın yerle bağının kopması
   - **Duygu:** Özlem. Koruyucu küsmemiş, yolu kesilmiştir · **Çözer:** 8
 
-- [ ] **MD-08 · Ölüler yılda bir gece gelir** (ses)
+- [>] **MD-08 · Ölüler yılda bir gece gelir** (ses)
   - **Nerede:** `scenes/levels/oba/yagmalanmis_oba.tscn`, ortam sesi; yeni `LoreSpot`
   - **Ne:** Yanmış çadırların arasında, yalnızca ruh dışarıdayken duyulan çok hafif bir uğultu: konuşma, kap sesi, bir çocuk. Bedene dönünce kesilir. Çadırda yazı: *"Sofra kurulmuş, el değmemiş. Dışarıda biri adını söyler gibi. Dönüp bakma, derlerdi."*
   - **Kaynak:** Ölülerin ruhları yılda bir gece yaşadıkları yere gelir; o sesi duyan ölür (Kaşgarlı, *tiki* maddesi, DLT III 230, aktaran İnan, s. 195)
   - **Kesinlik:** [KAYNAKTA AÇIK] inanç; [YORUM] obada duyulması
   - **Duygu:** Özlem · **Çözer:** 13. Bilen oyuncu sesi duyan alp'in neden ölmediğini düşünür
 
-- [ ] **MD-09 · Tın gitmedi, kut gitti**
+- [x] **MD-09 · Tın gitmedi, kut gitti**
   - **Nerede:** `scenes/levels/oba/yagmalanmis_oba.tscn:240` (Asena'nın ilk sözü)
   - **Ne:** *"Kutun gitti, tının duruyor. Soluğu olan ölmez, alp. Yalnızca eksilir."*
   - **Kaynak:** Tın bedenden ayrılırsa kişi ölür; kut ayrılırsa ölmez, kutsuz kalır (İnan, s. 176–177)
   - **Kesinlik:** [KAYNAKTA AÇIK]
   - **Duygu:** Yalnızlık · **Çözer:** 7
 
-- [ ] **MD-10 · Tuğ sallayan** (diriliş)
+- [>] **MD-10 · Tuğ sallayan** (diriliş)
   - **Nerede:** `scenes/ui/death_screen.tscn`, dinlenme yerleri; kısa ses
   - **Ne:** Diriliş anında uzaktan savrulan bir tuğ ve at kılı sesi. İlk zorunlu ölümden sonra Asena: *"Uzakta ölenin kutunu tuğ sallayıp çağırırlardı. Sana sallayacak kimse kalmadı. Ben uludum."*
   - **Kaynak:** Uzakta ölen alpın ruhu yak kuyruklu tuğ sallanarak çağrılır (Esin, s. 160)
   - **Kesinlik:** [KAYNAKTA AÇIK] âdet; [SERBEST] kurdun uluması
   - **Duygu:** Kimsesizlik · **Çözer:** 13
 
-- [ ] **MD-11 · Hanlar hanlara saldırdığında**
+- [-] **MD-11 · Hanlar hanlara saldırdığında**
   - **Nerede:** `scenes/npcs/bezirgan/bezirgan.tscn:25` (söz listesi)
   - **Ne:** *"At başı kadar altın getirdi biri, bir kap aş vermedim. O gün anladım çağın bittiğini."*
   - **Kaynak:** Kalgançı çak, yani son çağ anlatısı: hanlar hanlara saldırır, at başı kadar altına bir kap yemek verilmez, baba çocuğunu tanımaz, ağaçlar kökünden kopar, Ülgen uzaklaşıp Erlik yaklaşır (İnan, s. 24–25; Radloff ve Verbitski derlemeleri)
@@ -180,35 +182,35 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B2. Giriş ve Oba
 
-- [ ] **MD-12 · Kara giyecek kimse yok**
+- [>] **MD-12 · Kara giyecek kimse yok**
   - **Nerede:** `scenes/levels/oba/yagmalanmis_oba.tscn`, girişteki çadırlar; `LoreSpot`
   - **Ne:** *"Eşikte kesilmiş bir saç örgüsü. Yanında ikincisi, yarım kalmış. Yas tutan da gitmiş."*
   - **Kaynak:** Yasta saç ve kulak kesme, yüz çizme (İnan, s. 195–197; Orhun yazıtlarındaki yas da burada anlatılır); ak çıkarıp kara giyme (DK, s. 44–47; Ögel TKTG 6, s. 143)
   - **Kesinlik:** [KAYNAKTA AÇIK] âdet; [SERBEST] sahne
   - **Duygu:** Yas · **Çözer:** 13
 
-- [ ] **MD-13 · Ocağa borç**
+- [>] **MD-13 · Ocağa borç**
   - **Nerede:** `scenes/levels/oba/yagmalanmis_oba.tscn`, Azgın Ocak İyesi'nin saçısı
   - **Ne:** Saçıdan sonraki söz: *"Borcumuz ödensin, dedi biri. Ses senin sesindi."*
   - **Kaynak:** Altay ateş duasında kurban sunulurken borcun ödenmesi dilenir (İnan, s. 132)
   - **Kesinlik:** [KAYNAKTA AÇIK] dilek; [SERBEST] alp'in ağzından duyulması
   - **Duygu:** Borç. Oyunun ilk "borç" sözü bir düşmandan değil, evin ocağından gelir
 
-- [ ] **MD-14 · Albastı: geri konan can**
+- [>] **MD-14 · Albastı: geri konan can**
   - **Nerede:** `scenes/bosses/albasti/albasti_arena.tscn`, `data/items/calinan_can.tres`
   - **Ne:** Zafer yazısı "ALBASTI YENİLDİ" yerine **"ALBASTI CANI BIRAKTI"**. Ana yankısı (`mezar_yolu.tscn`, `YankiAna`) düğüm çözülünce bir kez daha konuşur: *"Üç kez saçı saçın demiştim. Bir kez saçan oldu. Yeter."*
   - **Kaynak:** Al karısının ciğeri alıp suya götürmesi, yakalanınca yerine koymaya zorlanması (İnan, s. 169–171). Umay'a üç kez saçı (İnan, s. 35)
   - **Kesinlik:** [KAYNAKTA AÇIK]; Umay ile Albastı arasındaki bağ [YORUM]
   - **Duygu:** Yas, teselli
 
-- [ ] **MD-15 · Sarı Albastı'nın sözü**
+- [>] **MD-15 · Sarı Albastı'nın sözü**
   - **Nerede:** `scenes/bosses/sari_albasti/` (`Plea`)
   - **Ne:** Yalvarışı ocaklıya söz veren al karısı gibi: *"Demiri çek. Obana bir daha uğramam, ant olsun."* Zafer yazısı **"SARI ALBASTI ANDINI BOZDU"**.
   - **Kaynak:** Sarı albastı hafif ve hileci, kara albastı ağırbaşlıdır; yakalanınca söz verir (İnan, s. 169–171)
   - **Kesinlik:** [KAYNAKTA AÇIK] huyu; [SERBEST] söz
   - **Duygu:** İhanet. "KAÇTI" yazısının çelişkisi de kapanır
 
-- [ ] **MD-16 · Düşman adları: aşı verilmeyenler**
+- [-] **MD-16 · Düşman adları: aşı verilmeyenler**
   - **Nerede:** `scenes/enemies/kormos/`, `scenes/enemies/sigitci/` yakınında birer `LoreSpot`
   - **Ne:** Körmös: *"Mezarın başındaki kap boş. Aşı verilmeyen, kapıya gelir."* Sıgıtçı: *"Yas için tutulmuş ağıtçılar. Ölüyü gömdüler, kimse onlara 'yeter' demedi."*
   - **Kaynak:** Körmöslere yemek verilmesi (İnan, s. 18). Yuğda ağlayanlar (İnan, s. 192, 195)
@@ -217,14 +219,14 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B3. Kurgan Yazısı
 
-- [ ] **MD-17 · Yazıtta ters Orhun**
+- [x] **MD-17 · Yazıtta ters Orhun**
   - **Nerede:** `scenes/levels/yazi/kurgan_yazisi.tscn:181`
   - **Ne:** Birinci satır *"Gök basmadı, yer delinmedi. İli ben tuttum, töreyi ben koydum."* İkinci satır *"Yenecek düşman kalmadı. Yine de saydım."* Kazınmış yer durur.
   - **Kaynak:** Göktürk yazıtında "üstte gök basmasa, altta yer delinmese Türk milletini kim yok edebilir" sorusu (Ögel M2, s. 257)
   - **Kesinlik:** [KAYNAKTA AÇIK] örnek alınan söz; [SERBEST] satırlar
   - **Duygu:** Kibir. Yazıtta soru milletin gücü içindir, han onu kendine çevirir. Bilen oyuncu cevabı da duyar: ili bozan gök değil, içeridendir
 
-- [ ] **MD-18 · Tilkinin babası**
+- [>] **MD-18 · Tilkinin babası**
   - **Nerede:** `scenes/npcs/tilki/siyah_tilki.tscn:17`, `scenes/levels/tamu/tamu.tscn` (otağ önü)
   - **Ne:** İlk bağ çözülünce: *"Babam ölülerin hanıdır. Sayar, sayar, benim de saydığını sanır."* Tamu'da otağın kapısında duvara asılı boş bir kara kürk: *"Kürk boş. Askısı doğuya bakıyor. Han kızını beklemiyor, sayıyor."*
   - **Kaynak:** Altay destanında ölülerin hanı İrle-Han'ın kızı siyah tilki donuna girip yiğitleri yer altına çeker (Ögel M2, s. 263)
@@ -233,21 +235,21 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B4. Kara Orman
 
-- [ ] **MD-19 · Yelbegen: ay hep yenir**
+- [>] **MD-19 · Yelbegen: ay hep yenir**
   - **Nerede:** `scenes/levels/bayterek/bayterek_dallari.tscn` (`YankiAy`), Yelbegen arenasının ardı
   - **Ne:** Zafer sonrası yazı: *"Dev öldü. Ay yine eksildi, ama bu gece yarası kapandı."* Ay yankısı: *"Ay hep yenir, hep sarılır. Korkulacak gece, sarılmadığı gecedir."*
   - **Kaynak:** Yelbegen'in ayı yemesi, Ülgen'in yarasını sarması (Ögel M2, s. 199, 561–565)
   - **Kesinlik:** [KAYNAKTA AÇIK]; ölümünden sonra ayın eksilmesi [YORUM]
   - **Duygu:** Teselli · **Çözer:** 9
 
-- [ ] **MD-20 · Baltayı saplayan**
+- [>] **MD-20 · Baltayı saplayan**
   - **Nerede:** `scenes/levels/orman/kara_orman.tscn`, baltanın kütüğü
   - **Ne:** *"Balta kayın kesmiş, sapında bez lifi var. Sahibi onu buraya saplayıp elini yıkamış."* Tamu'daki kesicinin yankısı (`tamu.tscn`, `YankiKam`) onu bilir: *"Baltayı ormana bıraktım. Elimi bırakamadım."*
   - **Kaynak:** Kutlu ağacın kesilmesinin yıkım sayılması: Dede Korkut dualarında "gölgeli koca ağacın kesilmesin" dileği (DK, s. 21, 35, 57); ağacın soy ve ev yerine geçmesi (Ögel M2, s. 447, 453)
   - **Kesinlik:** [KAYNAKTA AÇIK] ağaç; [SERBEST] balta
   - **Duygu:** Pişmanlık. Oyuncunun silahı suç aletidir
 
-- [ ] **MD-21 · Ormana masal anlatan**
+- [-] **MD-21 · Ormana masal anlatan**
   - **Nerede:** Ulu Arçura'nın arenasının önü, `scenes/levels/orman/kara_orman.tscn`; `LoreSpot`
   - **Ne:** *"Sönmüş bir avcı ateşi. Avcılar yanlarında masalcı getirirdi, orman dinlerdi. Han okçu getirdi."*
   - **Kaynak:** Orman ruhları temiz ve doğru sözlü avcıyı sever, masal dinlemekten hoşlanır; avcılar yanlarına usta bir hikâyeci alır, o da avdan pay alır (İnan, s. 63)
@@ -256,21 +258,21 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B5. Tepegöz'ün Mağarası
 
-- [ ] **MD-22 · Günde iki kişi**
+- [>] **MD-22 · Günde iki kişi**
   - **Nerede:** `scenes/levels/magara/tepegoz_magarasi.tscn` (kemik odası), `scenes/bosses/tepegoz/tepegoz_arena.tscn`
   - **Ne:** Duvarda çentik sırası: *"İki çentik, bir çizgi. İki çentik, bir çizgi. Bir yerde üç çentik var, yanına bir ana eli basılmış."*
   - **Kaynak:** Oğuz, Tepegöz'le günde iki adam ve beş yüz koyuna anlaşır; çok oğlu olan birini verir, sıra yeniden döner (DK, s. 105–106)
   - **Kesinlik:** [KAYNAKTA AÇIK] haraç; [SERBEST] duvar
   - **Duygu:** İhanet. "Azını ver, çoğu kurtulsun" hesabı hanın hesabının aynasıdır
 
-- [ ] **MD-23 · Adını sor**
+- [x] **MD-23 · Adını sor**
   - **Nerede:** `scenes/bosses/tepegoz/tepegoz_arena.gd` (`HINTS`, son an)
   - **Ne:** Dev diz çökünce konuşur: *"Adını de. Alp erden adını saklamak ayıptır."* Alp susar. Ekranda yalnızca *"…"* görünür.
   - **Kaynak:** Kör edilen Tepegöz Basat'a adını ve yurdunu sorar; adını saklamanın ayıp olduğunu söyler (DK, s. 110)
   - **Kesinlik:** [KAYNAKTA AÇIK] soru; [SERBEST] susuş
   - **Duygu:** Utanç · **Çözer:** 6. MD-05'in en güçlü hazırlığı: alp susmuyor, **bilmiyor**
 
-- [ ] **MD-24 · Kör devin ağıtı**
+- [-] **MD-24 · Kör devin ağıtı**
   - **Nerede:** Tepegöz'ün ölümünden sonra, tek yankı
   - **Ne:** *"Tek gözüm vardı, onu aldın. Bu acıyı sana bile dilemem."*
   - **Kaynak:** Tepegöz'ün gözünü yitirince kendi gözüne ağıt yakması, bu acıyı hiçbir yiğide dilememesi (DK, s. 110)
@@ -279,14 +281,14 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B6. Ak Yazı
 
-- [ ] **MD-25 · Balbalsız mezar**
+- [>] **MD-25 · Balbalsız mezar**
   - **Nerede:** `scenes/levels/yazi/ak_yazi.tscn:202`
   - **Ne:** İlk satır: *"Küçük bir kurgan. Önünde hiç taş yok. Kimseyi saymamış."*
   - **Kaynak:** Taş sayısının öldürülen sayısını göstermesi (İnan, s. 178; Ögel TKTG 6, s. 149)
   - **Kesinlik:** [KAYNAKTA AÇIK] âdet; [YORUM] yokluğunun anlamı
   - **Duygu:** Onur. Hanın bin taşına karşılık bir hiç
 
-- [ ] **MD-26 · Gittiğiniz yerde**
+- [>] **MD-26 · Gittiğiniz yerde**
   - **Nerede:** `scenes/levels/yazi/ak_yazi.tscn`, ıssız oba; ocağın taşı
   - **Ne:** *"Ocağın taşına kazınmış: «İlinizi bırakıp gittiniz. Gittiğiniz yerde kanınız su oldu.» Altına başka bir el yazmış: «Kalanın da.»"*
   - **Kaynak:** Kül Tegin yazıtında ilini bırakıp giden millete, vardığı yerde kanının su gibi aktığının söylenmesi (Ögel M2, s. 324)
@@ -295,21 +297,21 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B7. Bayterek'in Dalları
 
-- [ ] **MD-27 · Kartal andı**
+- [>] **MD-27 · Kartal andı**
   - **Nerede:** `data/items/kartal_tuyu.tres`; Kara Kuş arenasının girişi
   - **Ne:** Son cümle: *"Han da kartal adına and içmişti. Yalan yere içenin ocağı söner, derler."*
   - **Kaynak:** Yakutlarda en korkunç and kartal adına içilendir; yalan yere içenin ocağı söner, soyu kesilir (İnan, s. 118)
   - **Kesinlik:** [KAYNAKTA AÇIK] and; [SERBEST] hanın içmesi
   - **Duygu:** İhanet · **Çözer:** 11. Yanan oba yalnızca yağma değil, bozulan andın karşılığıdır
 
-- [ ] **MD-28 · Kara Kuş: yuvanın hesabı**
+- [-] **MD-28 · Kara Kuş: yuvanın hesabı**
   - **Nerede:** `scenes/bosses/kara_kus/kara_kus_arena.tscn` (`YankiYuva`, zafer)
   - **Ne:** Kurtulan yavru için: *"Ana seni tarttı. Boyun ağır geldi, elin hafif."* Yavru hiç kurtarılmadan yenilirse: *"Ana kalktı, gitti. Yuva bir taş daha saydı."*
   - **Kaynak:** Kara kuşun kartal oluşu (Ögel M2, s. 211). Hastalığın öldürülen kartaldan geldiği anlaşılınca kartal sureti yapılması (İnan, s. 119)
   - **Kesinlik:** [KAYNAKTA AÇIK] kartal ve suret; [SERBEST] tartı
   - **Duygu:** Suçluluk ya da bağışlanma
 
-- [ ] **MD-29 · Yayuçı ad sorar**
+- [>] **MD-29 · Yayuçı ad sorar**
   - **Nerede:** `scenes/npcs/yayuci/yayuci.tscn:34`
   - **Ne:** Üç sorudan sonra dördüncü, cevapsız soru: *"Adın?"* Cevap satırı boştur, geçilir. *"Boş bıraktın. İyi. Yalan söyleyeni geri gönderirim."*
   - **Kaynak:** Göğe çıkan kama Yayuçı'nın kim olduğunu, adını sorması (İnan, s. 106; Radloff ve Verbitski'nin aktardığı tören)
@@ -318,49 +320,49 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B8. Yer Ucu ve Tamu
 
-- [ ] **MD-30 · Yer altı, yerin bittiği yerde başlar**
+- [-] **MD-30 · Yer altı, yerin bittiği yerde başlar**
   - **Nerede:** `scenes/levels/yer_ucu/yer_ucu.tscn:128`
   - **Ne:** Kara Alp'in sözü yerine: *"Kara Alp yerin bittiği yerde otururdu, askeriyle. Yeri boş. Demek aşağı çağrılmış."*
   - **Kaynak:** Yer Kara Alp'in yerin bittiği yerde oturması, askerleriyle savaşa gelmesi; yer altının orada başlaması (Ögel M2, s. 265)
   - **Kesinlik:** [KAYNAKTA AÇIK] yeri; [SERBEST] gidişi
   - **Duygu:** Tekinsizlik
 
-- [ ] **MD-31 · Ant kadehi**
+- [>] **MD-31 · Ant kadehi**
   - **Nerede:** `scenes/levels/tamu/tamu.tscn`, otağın önü; yeni hikâye eşyası
   - **Ne:** *"İki kişilik bir ant ayağı. Bir yanında dudak izi, öbür yanında is. İçen sözünü içer, derlerdi."*
   - **Kaynak:** And içki içilerek yapılırdı; Kırgızlar bu kadehe *ant ayak* der (Ögel TKTG 4, s. 172)
   - **Kesinlik:** [KAYNAKTA AÇIK] kadeh; [SERBEST] hanla Erlik'in içmesi
   - **Duygu:** Borç, ihanet. Oyuncu anlaşmayı duymaz, iki ağzın izini görür
 
-- [ ] **MD-32 · Üç ayaklı taht**
+- [>] **MD-32 · Üç ayaklı taht**
   - **Nerede:** `scenes/levels/tamu/tamu.tscn`, Erlik'in tahtı; Han sonu
   - **Ne:** *"Taht üç ayaklı, ayakları birbirine bağlanmamış. Üstünde oturan kıpırdamaz. Kıpırdarsa düşer."* Han sonunda alp oturunca ayaklardan biri hafifçe kayar.
   - **Kaynak:** Kutadgu Bilig'de hakan, ayakları birbirine bağlanmamış üç ayaklı gümüş tahtta, elinde bıçakla oturur; üç ayaklı olan doğru durur, biri kayarsa oturan düşer (beyit 771, 786, 802–805; Ögel TKTG 3, s. 263–265)
   - **Kesinlik:** [KAYNAKTA AÇIK] taht; [SERBEST] Erlik'e verilmesi
   - **Duygu:** Adalet korkusu, kibir. Erlik zalim değil yargıçtır; tahtı alan alp o dengeyi bilmeden oturur
 
-- [ ] **MD-33 · Hanın ölümü: can yerine can**
+- [x] **MD-33 · Hanın ölümü: can yerine can**
   - **Nerede:** `scenes/bosses/erlik/`, zincirli hanın ruhu; ruhla yaklaşınca
   - **Ne:** *"Can yerine can dediler. Anama gittim, babama gittim. Kimse vermedi. Boyuma sormadım."*
   - **Kaynak:** Deli Dumrul'dan canının yerine can istenmesi; anası babası vermez, eşi vermeye razı olur (DK, s. 75–82)
   - **Kesinlik:** [KAYNAKTA AÇIK] motif; [SERBEST] hana uygulanması
   - **Duygu:** İhanet. Son cümle suçun kendisidir
 
-- [ ] **MD-34 · Erlik'in son sözü: "Sen de hakansın"**
+- [x] **MD-34 · Erlik'in son sözü: "Sen de hakansın"**
   - **Nerede:** `scenes/bosses/erlik/erlik_arena.tscn` (zafer yazısı), `docs/uc_son.md`
   - **Ne:** "ERLİK HAN ALACAĞINI ALDI" yerine **"ERLİK HAN DİZ ÇÖKTÜ"**. Sözü: *"Gök bana da hakan demişti. Halk istedim, vermedi. Sizinki kendi geldi."*
   - **Kaynak:** Tanrı'nın Erlik'e onun da hakan olduğunu söylemesi; Erlik'in halk istemesi ve alamaması; günahını Tanrıdan gizleyenlerin onun halkı olması (İnan, s. 15)
   - **Kesinlik:** [KAYNAKTA AÇIK] konuşma; [SERBEST] söz
   - **Duygu:** Kırgınlık · **Çözer:** 12
 
-- [ ] **MD-35 · Ödenmiş borcun sözü** (Kam sonu)
+- [x] **MD-35 · Ödenmiş borcun sözü** (Kam sonu)
   - **Nerede:** `docs/uc_son.md`, Kam sonunun son sözü
   - **Ne:** *"Ben ödedim. Kalan sizindir."* "Kaçan delirir, dönen kam olur" sözü bundan hemen önce, Yaşlı Kam'dan duyulur.
   - **Kaynak:** Oğuz Kağan'ın yurdunu oğullarına bölerken Gök Tanrı'ya borcunu ödediğini söylemesi (Oğuz Kağan Destanı, Ögel M1, s. 127)
   - **Kesinlik:** [KAYNAKTA AÇIK] Oğuz'un sözü; [SERBEST] alp'e uygulanması
   - **Duygu:** Huzur. Destanın ilk hanı borcunu öder, oyunun hanı ödemez, alp onun yerine öder
 
-- [ ] **MD-36 · Aldaçı ve susan davul**
+- [-] **MD-36 · Aldaçı ve susan davul**
   - **Nerede:** `scenes/enemies/aldaci/`, ilk karşılaşma altyazısı
   - **Ne:** *"Ölüm bu eve girdi. Davulun kirlendi, ses vermez."*
   - **Kaynak:** Aldaçı'nın girdiği ölü evinde davulun kirlenmesi, derisinin değiştirilmesi (İnan, s. 94)
@@ -369,28 +371,28 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### B9. *Türk Kültür Tarihine Giriş*'ten eklenenler
 
-- [ ] **MD-53 · Susan nevbet** (ses)
+- [>] **MD-53 · Susan nevbet** (ses)
   - **Nerede:** Tamu'da otağa giden yol; hanın ruhunun yanı
   - **Ne:** Yüzü yırtık büyük bir davul: *"Hanın kösü. Yas için susturulmuş, bir daha vurulmamış."* Kam sonunda han suçunu söyleyince bir kez, uzaktan vurur.
   - **Kaynak:** Yas işareti olarak nevbetin susturulması (Ögel TKTG 8, s. 118); Dede Korkut'ta kayıp oğul için davulların dövülmemesi (aynı eser, s. 117)
   - **Kesinlik:** [KAYNAKTA AÇIK] âdet, örnekleri İslam sonrası; [SERBEST] sahne
   - **Duygu:** Yas
 
-- [ ] **MD-54 · Gök vurur davulu**
+- [-] **MD-54 · Gök vurur davulu**
   - **Nerede:** `scenes/bosses/kara_kus/`, ikinci form
   - **Ne:** Fırtına başlarken gök gürlemesi üç davul vuruşu gibi gelir. Asena, Bayterek'te: *"Hakanın davulunu insan vurmaz, gök vurur derlerdi. Dinle, kime vuruyor."*
   - **Kaynak:** Kutadgu Bilig'de gök gürlemesinin hakanın nevbet davuluna, şimşeğin tuğ çekilişine benzetilmesi (beyit 86; Ögel TKTG 6, s. 7)
   - **Kesinlik:** [KAYNAKTA AÇIK] benzetme; [SERBEST] kuşa uygulanması
   - **Duygu:** Ürperti. Gök, hanı değil kuşu tanır
 
-- [ ] **MD-55 · Kuyruğu kesik at**
+- [>] **MD-55 · Kuyruğu kesik at**
   - **Nerede:** `scenes/levels/yazi/kurgan_yazisi.tscn`, at gömütü (`YankiAt`)
   - **Ne:** *"Kuyruğunu ben kestim, savaştan önce. Dönmeyeceğimi o da bildi."*
   - **Kaynak:** Savaşa ölmek üzere giren alpın atının kuyruğunu kesip onu önceden "dul" bırakması (Ögel TKTG 6, s. XXV; TKTG 8, önsöz). Ölünün atının kuyruğunun kesilmesi (İnan, s. 198)
   - **Kesinlik:** [KAYNAKTA AÇIK] âdet; [SERBEST] söz
   - **Duygu:** Yas, bağlılık
 
-- [ ] **MD-56 · Ata mağarasına sunu**
+- [>] **MD-56 · Ata mağarasına sunu**
   - **Nerede:** `scenes/levels/yer_ucu/yer_ucu.tscn`, ata mağarasının ağzı
   - **Ne:** *"Ağzında üst üste sunular. Her yıl gelirlermiş. En üstteki çok eski."*
   - **Kaynak:** Göktürklerin her yıl kağanın başkanlığında ata mağarasını ziyaret edip kurban sunması (Ögel TKTG 6, s. 13)
@@ -403,14 +405,14 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 ### C1. CL-05: Balbal taşı sırrı erken söylüyor
 
-- [ ] **MD-37 · Seçenek 1: silik satır, iki yarım taş (önerilen)**
+- [x] **MD-37 · Seçenek 1: silik satır, iki yarım taş (önerilen)**
   - **Oba'daki taş:** *"Öldürdüğü beylerin adları, sonra bir satır daha. Yarısı toprakta kalmış: «…ü verdim, …u verdim. Karşılığında…»"*
   - **Tamu'daki eşi** (adakların odası, eşyayı taşıyana): *"İki parça birbirine oturdu. «Kökü verdim, kutu verdim. Karşılığında yer yüzünde düşmanım kalmadı.»"* Heybe'deki açıklama tamamlanır.
   - **Kaynak:** Sözün ebedî taşa vurulması (Ögel TKTG 6, s. 293)
   - **Kesinlik:** [KAYNAKTA AÇIK] silinme; [SERBEST] metin
   - **Artı:** Bilmece olur, Bölge 1'den Bölge 5'e bir eşya taşınır. **Eksi:** Eşya açıklaması kayda göre değişmeli.
 
-- [ ] **MD-38 · Seçenek 2: fazla çentik**
+- [-] **MD-38 · Seçenek 2: fazla çentik**
   - Oba'daki taştan "verdim" satırı tümüyle çıkar: *"Taşta dokuz bey adı. Kenarında on çentik. Onuncunun adı yok."* Bütün cümle yalnızca Tamu'dadır.
   - **Kaynak:** Balbal taşına ad yazılması (İnan, s. 230); taş sayısının öldürüleni göstermesi (İnan, s. 178; Ögel TKTG 6, s. 149)
   - **Kesinlik:** [KAYNAKTA AÇIK] âdet; [SERBEST] çentik ve sayı
@@ -422,13 +424,13 @@ Bir maddede iki etiket varsa ilki dayanağın, ikincisi oyundaki kullanımın et
 
 Taslaktaki "üç saniye sürdür" kuralı bunu azaltır ama bitirmez: oyuncu her düğüme ağır vuruşla saldırmaya alışkındır. İki çözümde de **vuruş tek başına sonu başlatmaz.**
 
-- [ ] **MD-39 · Seçenek 1: demire and (önerilen)**
+- [-] **MD-39 · Seçenek 1: demire and (önerilen)**
   - Kara düğüme vuruş seker. Üçüncü sekişte Asena: *"Demir bilir. Önce ona söyle."* Oyuncu düğümün önünde E'yi basılı tutarsa alp diz çöker, kılıcı yere enine koyar ve and içer: *"Dönersem bu gök demir kızıl çıksın."* Düğüm ancak bundan sonra kesilir. Tuş bırakılırsa alp kılıcı alıp kalkar.
   - **Kaynak:** Kırgız, Yabaku ve Kıpçaklar and içerken kılıcı kınından çıkarıp önlerine enlemesine koyar; sözünden dönenin kanına o demir bulansın derler (Kaşgarlı, aktaran Ögel M1, s. 67; İnan, s. 84)
   - **Kesinlik:** [KAYNAKTA AÇIK] and; [SERBEST] sahne
   - **Duygu:** Kararlılık. Kendi borcunu demire bağlar: "Borç kesilmez. Bekler." sözü ağırlaşır
 
-- [ ] **MD-40 · Seçenek 2: boş taşı dik**
+- [x] **MD-40 · Seçenek 2: boş taşı dik**
   - Düğümün yanında MD-01'deki yüzü boş taş yatar. Alp sonu kesmekle değil, taşı kaldırıp düğümün üstüne dikmekle olur (E basılı, üç saniye). Vuruş hiçbir şey başlatmaz.
   - **Kaynak:** Balbal dikme (İnan, s. 178–179, 191, 230)
   - **Kesinlik:** [KAYNAKTA AÇIK] âdet; [SERBEST] kökün üstüne dikilmesi
@@ -437,7 +439,7 @@ Taslaktaki "üç saniye sürdür" kuralı bunu azaltır ama bitirmez: oyuncu her
 
 ### C3. Yaşlı Kam'ın yokluğu
 
-- [ ] **MD-41 · Seçenek 1: ölü kam (önerilen)**
+- [x] **MD-41 · Seçenek 1: ölü kam (önerilen)**
   - Yaşlı Kam ölüdür. Kam davulunun alındığı mezar **onundur**; alp onun davulunu çalmaktadır. Yalnızca ruh dışarıdayken görünür. Üç karşılaşma `docs/uc_son.md`'deki yerlerde kalır:
     1. Kurgan Yazısı: *"Davulum sende. Eli tanıdı, ses verdi. Ben seni o sesten buldum."*
     2. Kök geçidi: *"Kaçanı gördüm. Kendi saçını yolar, ateşe girer. Sen dön."*
@@ -446,7 +448,7 @@ Taslaktaki "üç saniye sürdür" kuralı bunu azaltır ama bitirmez: oyuncu her
   - **Kesinlik:** [KAYNAKTA AÇIK] çağrı, toy ve and; [YORUM] öğretenin ölü olması. Kaynakta öğreten yaşayan bir kamdır
   - **Artı:** Yankı düzeni kullanılır, yeni sistem az; "Seni çağıran ataların" sözü bir yüz kazanır. **Eksi:** Yaşayan NPC sayısı artmaz.
 
-- [ ] **MD-42 · Seçenek 2: susan kam**
+- [-] **MD-42 · Seçenek 2: susan kam**
   - Yaşlı Kam yaşar ama davulu yoktur ve susar. Adağın töreninde bulunmuş, kurbanın dizginini tutmuştur; suça tanıktır. İlk iki karşılaşmada yalnızca işaret eder. Alp dört delili bulunca konuşur: *"Dizgini ben tuttum. Han kesti sanırsın; ben tuttum."* Sonra toyu yapar.
   - **Kaynak:** Kurban töreninde halktan birinin hayvanın dizginini tutması, ona "baş tutkan kişi" denmesi (İnan, s. 104). Yaşlı kam ve toy (İnan, s. 76–77)
   - **Kesinlik:** [KAYNAKTA AÇIK] görev ve toy; [SERBEST] suç ortaklığı. Kaynakta dizgini tutan kam değildir
@@ -456,17 +458,17 @@ Taslaktaki "üç saniye sürdür" kuralı bunu azaltır ama bitirmez: oyuncu her
 
 ## Bölüm D. Mitolojiyle çelişen ya da karışan içerik
 
-- [ ] **MD-43 · Balbal heykel değildir**
+- [x] **MD-43 · Balbal heykel değildir**
   - **Şimdi:** Balbal çizimi elinde kadeh tutan, kemerli, bıyıklı taş savaşçı (`tools/environment/balbal.gd`).
   - **Kaynak:** Balballar öldürülen düşmanlar için dikilen taşlardır, heykellerin hiçbiri balbal değildir (İnan, s. 230; kitabın kendi sonradan düzeltmesi). Heykelin ölenin kendisini göstermesi [YORUM].
   - **Düzeltme:** Dizilere kaba, yontulmamış taş; kadehli heykel yalnızca kurganın başında, tek. Uyanan balballar kaba taştan kalkar. [KAYNAKTA AÇIK] **Bölümün en önemli maddesi**, çünkü ana çizgi balbala dayanıyor.
 
-- [ ] **MD-44 · Erlik "yalnızca verileni alır" değil**
+- [>] **MD-44 · Erlik "yalnızca verileni alır" değil**
   - **Şimdi:** `CLAUDE.md` Erlik'i yalnızca kendisine verileni alan bir alacaklı olarak anlatır.
   - **Kaynak:** Altay yaratılış anlatısında Erlik istediğini alamayınca hırsızca almaya karar verir, insanı aldatır (İnan, s. 16). Kurban verilmezse ölüm gönderir (İnan, s. 39).
   - **Düzeltme:** Alacaklı yorumu kalsın ama `docs/kaynakca.md` içinde [YORUM] yazılsın. Oyunda tek bir çatlak yeter; Erlik: *"Almayı da bilirim. Bunda gerek kalmadı."*
 
-- [ ] **MD-45 · "Erlik kökleri zehirledi" sözü**
+- [x] **MD-45 · "Erlik kökleri zehirledi" sözü**
   - **Şimdi:** `docs/kaynakca.md` kökü Erlik'in bozduğunu yazar, `CLAUDE.md` bozmadığını.
   - **Düzeltme:** Kaynakça maddesi hikâyenin bugünkü omurgasına göre düzeltilsin. Belge içi çelişkidir, oyunda görünmez.
 
@@ -475,28 +477,28 @@ Taslaktaki "üç saniye sürdür" kuralı bunu azaltır ama bitirmez: oyuncu her
   - **Sorun:** Cin ve şeytan İslami sözcüklerdir; *bitig* ise eskidir.
   - **Düzeltme:** *"Kamın dua yazıp keçeye sardığı bitig. Yek bedene girmesin diye."* Yek oyunda zaten var. Dayanağı Kutadgu Bilig'deki *"Bu aymış bitig tutsa yekler yırar"* dizesidir: söylenen bitigi tutandan yekler uzaklaşır (İnan, s. 73). [KAYNAKTA AÇIK]
 
-- [ ] **MD-47 · "Al karısı o boşlukta doğdu"** (CL-41)
+- [>] **MD-47 · "Al karısı o boşlukta doğdu"** (CL-41)
   - **Sorun:** Albastı eski bir ruhtur. Altay anlatısında *albıs* Erlik'in örsünden çıkar (İnan, s. 18).
   - **Düzeltme:** *"Al karısı o boşluktan girdi."* Tamu'daki örs yankısına da bağlanır: *"Her vuruşta bir yaratık. Al karısı ilklerdendi."* Albıs ile albastının aynı sayılması [YORUM]
 
-- [ ] **MD-48 · Asena adı**
+- [>] **MD-48 · Asena adı**
   - **Sorun:** Göktürk türeyiş anlatısında kurdun adı yoktur; A-şi-na türeyen ailenin adıdır (Ögel M1, s. 20–21; TKTG 6, s. 13). Taranan 15 kitapta kurda "Asena" dendiğini bulamadım.
   - **Düzeltme:** Ad belgede kalsın. Oyunda yalnızca Böri Çağrısı'nın açıklamasında geçiyor (`data/spells/bori_cagrisi.tres`); orada **"Bozkurdun gölgesi"** denebilir. O zaman oyuncu kurda hiç ad duymaz, "Adı ne?" sorusu bilerek açık kalır. [KAYNAKTA AÇIK, ikinci elden]
 
-- [ ] **MD-49 · Arçura İdil-Ural'dandır**
+- [>] **MD-49 · Arçura İdil-Ural'dandır**
   - **Sorun:** Klasördeki kitapların hiçbirinde "Arçura" adı geçmiyor. Kitaplarda orman ruhları için Yakutların dokuz orman tanrısı ve en büyükleri **Bay Bayanay** ile Şor avcılarının orman ruhları var (İnan, s. 63).
   - **Düzeltme:** İki yol: ad kalır, `docs/kaynakca.md` içinde [DOĞRULANMADI] olarak durur; ya da ad **"Orman İyesi"** olur, Ulu Arçura **"Bayanay"** diye anılır. [KAYNAKTA AÇIK] yeni adlar
 
-- [ ] **MD-50 · Kut ile can birbirine karışıyor**
+- [>] **MD-50 · Kut ile can birbirine karışıyor**
   - **Şimdi:** Kut hem ruh, hem hanlık bağışı, hem de harcanan para. Bezirgan "Kut satılmaz" derken Tarkan Usta Kut ister.
   - **Kaynak:** Ruh için tın, süne ve kut ayrı sözcüklerdir (İnan, s. 176–177).
   - **Düzeltme:** Mekanik değişmesin. Tarkan'ın sözü: *"Kutu bana verme. Ocağa ver, demir içsin."* Böylece satış değil, saçı olur. [YORUM]
 
-- [ ] **MD-51 · "Başlarını balbal dizdim"**
+- [x] **MD-51 · "Başlarını balbal dizdim"**
   - **Sorun:** Balbal, öldürülenin yerine dikilen taştır (İnan, s. 178, 230); kesik baş dizildiği anlatılmaz.
   - **Düzeltme:** *"Erlerini balbal kıldım."* MD-17 onaylanırsa kendiliğinden çözülür. [KAYNAKTA AÇIK]
 
-- [ ] **MD-52 · Demir Asa ile Çalınan Can bedende taşınıyor**
+- [>] **MD-52 · Demir Asa ile Çalınan Can bedende taşınıyor**
   - **Şimdi:** İki eşyanın metni de "beden taşıyamaz" der, ama beden Heybe'de taşır.
   - **Düzeltme:** Mitolojiyi değil metni düzeltmek yeter. Asa: *"Beden taşır, kaldıramaz. Kapağı ruh kaldırır."* Can: *"Beden onu saklar, yerine koyamaz."* [SERBEST]
 

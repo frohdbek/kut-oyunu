@@ -35,9 +35,9 @@ Kaynaklar: `docs/dunya_plani.md` Bölüm B, `docs/dunya_ilerleme.md` (Kararlar, 
 | DT-21, DT-21a Bayterek iskeleti | 4 kat, 10 × 56 karo, kertikler |
 | DT-21e Bayterek çevresi | Kendi göğü, bulut basamakları, kat kat ışık, rüzgâr |
 | DT-21g Kara Kuş | Alp'i Yer Ucu'na taşıması, yavru çizimi, müzik |
-| DT-22, DT-22a Yer Ucu | Kara Alp |
+| DT-22, DT-22a Yer Ucu | Kara Alp (sonraki sürüme kaldı) |
 | DT-22b Tamu iskeleti | Ocak, kopan köprü, demirhane, kıyı, kısayol |
-| DT-22c Erlik Han | Müzik, taht, üç son |
+| DT-22c Erlik Han | Müzik, taht, üç son (sonradan yapıldı) |
 
 "Ertelenenler" listesinde durup sonradan **yapılmış** olanlar (yeniden yapılmayacak): Yek, Erlik, Örs Kurbağası, Kordoy, Aldaçı, Yutpa ve Temir Kan; Kara Kuş'un fırtınası.
 

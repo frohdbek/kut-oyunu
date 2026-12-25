@@ -41,7 +41,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Yakutlara göre dünyanın ortasından Kutup yıldızına uzanan bir demir ağaç yerle göğü birleştirir (Ögel M2, s. 172).
   - Ruhlar ağacın dallarında küçük kuşlar gibi yaşar. Çocuk doğunca kam göğe çıkar ve dallardan bir ruh, yani kut getirir (Ögel M2, s. 179).
   - Hayat ağacı inançları Orta Asya'da çok eskidir (Ögel M1, s. 96, 101).
-- **Oyunda:** Evreni birbirine bağlayan ağaç. Erlik köklerini zehirlemiş.
+- **Oyunda:** Evreni birbirine bağlayan ağaç. Boyun hanı kökünü Erlik'e adadı, kök o yüzden çürüyor.
 - **Uyum:** Güçlü uyum. Kutun ağaçtan gelmesi, oyunun kutun bedenden kopması fikrine kaynak sağlıyor.
 - **Not:** Kökün boyun hanı yüzünden çürümesi [UYDURMA]; bkz. "2. Hikâye omurgası".
 - **Öneri:** Bölge 4'te kutların dallarda kuş biçiminde gösterilmesi [YORUM].

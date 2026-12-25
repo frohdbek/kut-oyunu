@@ -146,7 +146,7 @@ Bölüm 8'de **ERKEN** işaretli yedi satır: ataların çağırdığı, kam soy
 17. Tuğrul'un andını kim bozdu?
 18. Tilkinin babası Erlik mi? Öyleyse Tamu'da neden karşılığı yok?
 19. Kök kapısındaki yeni bezi kim bağladı?
-20. Kara Alp kim, nereye gitti?
+20. Kara Alp kim, nereye gitti? (Bilerek açık; `docs/sonraki_surum.md`)
 21. Asena beni ilk çıkılan mağaraya neden götürüyor?
 22. Asena, Yayuçı'nın sorusunun cevabını neden söylemiyor?
 23. Erlik kutumu neden çekti, kutum neden kopmayıp bedenime döndü?

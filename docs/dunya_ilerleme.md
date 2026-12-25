@@ -48,10 +48,10 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
   - [x] DT-21e Çevre: karo teması, kat kat gök ve ışık, bulut basamaklar, itici rüzgâr, hava
   - [x] DT-21f Tuğrul (mini boss)
   - [x] DT-21g Kara Kuş (boss). Alp'i taşıması yerine Yer Ucu'na inen görünür yol var (OD-24)
-- [~] DT-22 Yer Ucu ve Tamu (kalanı Ertelenenler'de)
-  - [~] DT-22a (eksik: Kara Alp) Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
+- [x] DT-22 Yer Ucu ve Tamu
+  - [x] DT-22a (Kara Alp sonraki sürüme kaldı, `docs/sonraki_surum.md`) Yer Ucu: bozkır, ağaç ve kazık, Kara Kuş'tan iniş
   - [x] DT-22b Tamu iskeleti, ocak, Yek, Yer Ucu'ndan iniş
-  - [~] DT-22c Erlik Han — eksik: üç son
+  - [x] DT-22c Erlik Han ve üç son (`docs/hikaye_son.md`, MD-40 ve MD-35)
 
 ## Kararlar
 
@@ -112,4 +112,4 @@ Sıra `docs/dunya_plani.md` B.8'den. Her madde: değişiklik → ilgili testler 
 
 - **Yapıldı (GN-01, `docs/genisletme.md`) — Tamu'nun kalanı (DT-22b):** Ocak dinlenme nesnesi, kıl köprü (zırh ağırlığıyla kopan), Yek'in kendi çizimi, Örs Kurbağası, Kordoy, Aldaçı, mini bosslar Yutpa ve Temir Kan, Pay-Tengis kıyısı, Tamu → Oba (OBA-18) tek yönlü kısayolu.
 
-- **Üç son (DT-22c):** Savaştan sonra hanın ruhunun yazgısına göre üç son, Asena'nın "Seni buraya ilk ben getirmedim" sahnesi.
+- **Yapıldı (MD-40, MD-35) — Üç son (DT-22c):** Savaştan sonra hanın ruhunun yazgısına göre üç son, Asena'nın "Seni buraya ilk ben getirmedim" sahnesi.

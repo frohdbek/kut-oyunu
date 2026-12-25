@@ -1,6 +1,6 @@
 # Oyun testi notları (OT)
 
-Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapılmadı · `[~]` yarım, eksiği yazılı · `[x]` bitti
+Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapılmadı · `[~]` yarım, eksiği yazılı · `[x]` bitti · `[-]` vazgeçildi
 
 
 ## 1. HAREKET VE DÖVÜŞ
@@ -23,7 +23,7 @@ Tarih: 2026-12-19. Kaynak: kullanıcının oyun testi. İşaretler: `[ ]` yapıl
 - [x] **OT-10** İlk bozkırdaki Kara Kurt kesilemesin, sadece dolaşsın (atmosfer için). Bozkırda arka planda dolaşan atlar dışında başka at olmasın. _(Siyah Tilki olduğu gibi kalır (karar); ilk bozkırda Kara Kurt yok)_ **→ OT-53 ve OT-58 ile değişti: arka plandaki sürü kalkar, tilki düşman değildir.**
 - [x] **OT-11** Bozkırda attan inince at kaçıyor. Olduğu yerde dursun.
 - [x] **OT-12** Yeni bir bozkıra girildiğinde at girişte kendiliğinden belirmesin, oyuncu çağırsın.
-- [~] **OT-13** _(Öneri görselleri gönderildi, karar bekliyor)_ Oba'nın atmosferini Kingdom Two Crowns tarzına yaklaştır (deneme). Önce birkaç ekran görüntüsüyle öneri göster.
+- [-] **OT-13** _(Vazgeçildi, 2026-12-25: gün batımı bölümü o havayı veriyor)_ Oba'nın atmosferini Kingdom Two Crowns tarzına yaklaştır (deneme). Önce birkaç ekran görüntüsüyle öneri göster.
 
 ## 4. OBA VE ALBASTI
 
@@ -204,7 +204,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-09:** Oba kuyusundaki görünmez atlı geçidi kalktı; at düşer ya da zıplayıp geçer. Dibinde kalan at kaybolur, ıslıkla gelir.
 - **OT-10:** Ön plandaki yılkılar kalktı, ufukta koşan sürü kaldı.
 - **OT-11:** Vurulup düşünce de at kaçmaz. Kazık Yolu'yla ve atlı geçişle varan alp atının üstündedir (OT-12 yalnızca yaya giriş içindir).
-- **OT-13:** Öneri: yüzeyin altında yansıtan nehir, çam karaltıları, alçak pus, ay huzmeleri; şafak çeşidi. Beğenilirse nehir şeridi yeraltında sönmeli, kuyularda açık kalmalı.
+- **OT-13 (vazgeçildi):** Öneri: yüzeyin altında yansıtan nehir, çam karaltıları, alçak pus, ay huzmeleri; şafak çeşidi. Beğenilirse nehir şeridi yeraltında sönmeli, kuyularda açık kalmalı.
 - **OT-14:** Ete kemiğe büründüğü süre kısaldı (5,5 sn) ve bir açıklıkta canının %13'ünü yitirince süre dolmadan hayalete döner; hangi hâlde olursa olsun.
 - **OT-15:** Can 660 → 900, saldırılar yaklaşık %25 ağır. Önünde artık Sarı Albastı ve Mezar Yolu'nun yaratıkları var. Alazlama Sarı Albastı'nın ödülü oldu: ruhani Albastı'ya karşı hazırlık.
 - **OT-16:** Sarı Albastı (İnan s. 169): kız ve teke kılığı. Teke postu kılıcı tutar, ruh koparır; duvara toslayınca da düşer. Canı azalınca yalvarır, sözü hiledir.

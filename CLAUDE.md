@@ -669,11 +669,12 @@ res://
 - [x] Arayüz: keçe ve koçboynuzu teması, başlangıç ekranı ve açılış sahnesi, sekmeli ayarlar, HUD ve boss barı, Heybe
 - [ ] Binişi derinleştirme
 - [x] İkinci oyun testi düzeltmeleri (`docs/duzeltmeler2_ilerleme.md`): üç formlu Albastı ve Erlik, fırtınalı Kara Kuş, kut birliği, zehir, kırılabilir nesneler, görünür geçitler
-- [x] Üçüncü oyun testi notları (`docs/oyun_testi.md`): baştan çizilen at ve bosslar, Mezar Yolu'nun dibindeki Albastı, kemer, bölgelerin dinlenme yerleri (OT-13 karar bekliyor)
-- [ ] Oyun testi 3. ve 4. tur (`docs/oyun_testi.md`, OT-43 – OT-84): OT-13 dışında bitti
+- [x] Üçüncü oyun testi notları (`docs/oyun_testi.md`): baştan çizilen at ve bosslar, Mezar Yolu'nun dibindeki Albastı, kemer, bölgelerin dinlenme yerleri (OT-13'ten vazgeçildi)
+- [x] Oyun testi 3. ve 4. tur (`docs/oyun_testi.md`, OT-43 – OT-84)
 - [x] Oyun testi düzeltmeleri (`docs/duzeltmeler_ilerleme.md`): boss girişleri, atı çağırma, bozkır müziği, düşme hasarı, harita
 - [ ] Büyük anlar: ölçek, dinamik müzik (boss girişleri var)
 - [x] Bölge 4: Bayterek'in Dalları (Kara Kuş)
-- [ ] Bölge 5: Tamu (Erlik Han): bölüm, Erlik Han ve kökün dibi bitti
+- [x] Bölge 5: Tamu (Erlik Han), kökün dibi
 - [ ] Yaşayan NPC'ler
 - [x] Üç son (`docs/hikaye_son.md`, MD-40 ve MD-35)
+- [ ] Sonraki sürüme kalanlar: Kara Alp ve yapılmayan MD maddeleri (`docs/sonraki_surum.md`)
