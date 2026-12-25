@@ -8,13 +8,14 @@ const ROOM := "giris:oda:"
 const SCENE := "giris:sahne:"
 const COLLAPSED := "giris:coktu"
 const WATCH := "giris:nobet" ## İlk söz söylendi
+const AWAKE := "giris:uyandi" ## Gün batımından gelen alp ateşin başında uyandı
 const RETURNED := "giris:donus" ## Asena ilk dirilişte konuştu
 const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
 const ASENA := preload("res://scenes/npcs/asena.tscn")
 const COLUMN := { ## Bölümün işaretli sütunları, karo
 	iskele = 21.0, dar_gecit = 36.0, kutuk = 45.5, manzara = 67.0, kazik = 73.0, balbal = 94.0, kopru = 112.0,
 	cadir = 141.0, yarik = 153.0, kiris = 176.0, dusus = 188.0, agac = 216.0, cukur = 233.0, duz = 256.0,
-	hendek = 318.0, golgeler = 338.0, oba = 377.0, son = 396.0,
+	golgeler = 300.0, oba = 339.0, son = 358.0,
 }
 ## Odaların başı: ağaca kadar ölen alp burada uyanır.
 const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(37, 21), Vector2(73, 22), Vector2(111, 22), Vector2(142, 22),
@@ -79,6 +80,34 @@ func _ready() -> void:
 		if line == GirisMetni.DONUS:
 			GameManager.set_flag(RETURNED))
 	_restore_progress()
+	_remember_dusk()
+
+
+## Akşam bağlanan at gece yoktur: kazıkta kopuk ip kalmıştır. Yarım kalmış eski girişlerde akşam hiç yaşanmadı.
+func _remember_dusk() -> void:
+	if not GameManager.has_flag(GameManager.SLEPT):
+		$KopukIp.queue_free()
+		$KopukIpSozu.queue_free()
+		return
+	$KopukIpSozu.lines = PackedStringArray(GirisMetni.KOPUK_IP)
+	taming.expect_rider()
+	if room == 0 and not GameManager.has_flag(AWAKE):
+		_wake_up()
+
+
+func _wake_up() -> void:
+	GameManager.set_flag(AWAKE)
+	player.input_locked = true
+	player.facing = 1
+	player.visual.set_facing(1)
+	player.set_physics_process(false)
+	player.visual.play(&"Spirit") # Oturduğu yerde uyuyakalmış
+	await get_tree().create_timer(1.1, false).timeout
+	AudioManager.play_at(&"horse_neigh", player.global_position + Vector2(230, 0)) # Doğuda, karanlıkta
+	await get_tree().create_timer(1.3, false).timeout
+	player.set_physics_process(true)
+	player.visual.play(player.state_machine.current.name)
+	player.input_locked = false
 
 
 ## Yarım kalan oyuna dönünce geride kalanlar açık durur.
@@ -97,7 +126,7 @@ func _restore_progress() -> void:
 	if GameManager.has_flag(COLLAPSED):
 		pit.by_foot = false
 		pit.open(true)
-	_set_mood(2 if x > COLUMN.kiris else 1 if _has_seen(&"kesilen_agac") else 0, 0.0)
+	_set_mood(2 if x > COLUMN.kiris else 1 if _has_seen(&"kesilen_agac") or GameManager.has_flag(GameManager.SLEPT) else 0, 0.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -116,7 +145,7 @@ func _physics_process(delta: float) -> void:
 	if not GameManager.has_flag(WATCH) and not hud.title_label.visible:
 		GameManager.set_flag(WATCH)
 		if room == 0:
-			_say(GirisMetni.NOBET, false)
+			_say(GirisMetni.UYANIS if GameManager.has_flag(GameManager.SLEPT) else GirisMetni.NOBET, false)
 
 
 ## Hikâye sözü ekranda: öğretici yazı onun bitmesini bekler.

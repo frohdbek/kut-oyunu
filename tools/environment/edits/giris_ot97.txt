@@ -1,0 +1,18 @@
+# OT-97: Gözcü Sırtı'nın koşusu kısalır: gölcük ve hendek (290–327) kesilir; dörtnal artık gün batımında öğrenilir. Ateşin yanına kopuk ip.
+# giris_ot82.txt uygulanmış bölümün üstüne bir kez uygulanır, ardından paint_level.gd
+remove Saz1
+remove Saz2
+remove OvaGolcugu
+remove Balbal4
+remove GirisKirik2
+remove Tug3
+remove HendekAti
+move HorseZone 3000 464
+cut 290 38
+move HorseZone 4808 464
+set HorseZone size=Vector2(1360,384)
+set AtAlistirma range_to=4600.0
+set UzakVadi near_anchor=5222.0 near_from=4330.0 near_to=5152.0
+add KopukIp res://scenes/objects/decor/kopuk_ip.tscn 206 320
+add KopukIpSozu res://scenes/objects/lore_spot.tscn 206 300
+remove Sur1

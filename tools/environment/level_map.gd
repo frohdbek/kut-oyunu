@@ -14,6 +14,7 @@ extends SceneTree
 ##   move <ad> x y               düğümü taşır (piksel)
 ##   set <ad> özellik=değer ...  düğümün özelliğini değiştirir
 ##   remove <ad>                 düğümü siler
+##   cut x sayı                  x'ten başlayan sütunları siler, sağdakiler sola kayar; aradaki nesneler önce `remove` ile kaldırılır
 ##   stretch x sayı              x sütununu çoğaltır: sağındaki her şey `sayı` karo kayar
 
 const FRONT := {"#": Vector2i(0, 0), "S": Vector2i(0, 3), "=": Vector2i(0, 6)}
@@ -125,6 +126,9 @@ func _apply(level: Node, text: String) -> bool:
 				_set_props(level, level.get_node(parts[1]), parts.slice(2))
 			"stretch":
 				_stretch(level, int(parts[1]), int(parts[2]))
+			"cut":
+				if not _cut(level, int(parts[1]), int(parts[2])):
+					return false
 			"remove":
 				var node := level.get_node(parts[1])
 				level.remove_child(node)
@@ -155,6 +159,28 @@ func _stretch(level: Node, column: int, count: int) -> void:
 	for child in level.get_children():
 		if child is Node2D and not child is TileMapLayer and child.position.x >= (column + 1) * 16.0:
 			child.position.x += count * 16.0
+
+
+func _cut(level: Node, column: int, count: int) -> bool:
+	var from := column * 16.0
+	var to := (column + count) * 16.0
+	for child in level.get_children():
+		if child is Node2D and not child is TileMapLayer and child.position.x >= from and child.position.x < to:
+			printerr("cut: %s kesilen sütunların içinde" % child.name)
+			return false
+	for layer: TileMapLayer in level.find_children("*", "TileMapLayer", false):
+		var moved := {}
+		for cell in layer.get_used_cells():
+			if cell.x >= column + count:
+				moved[cell] = [layer.get_cell_source_id(cell), layer.get_cell_atlas_coords(cell), layer.get_cell_alternative_tile(cell)]
+			if cell.x >= column:
+				layer.erase_cell(cell)
+		for cell: Vector2i in moved:
+			layer.set_cell(cell - Vector2i(count, 0), moved[cell][0], moved[cell][1], moved[cell][2])
+	for child in level.get_children():
+		if child is Node2D and not child is TileMapLayer and child.position.x >= to:
+			child.position.x -= count * 16.0
+	return true
 
 
 func _put(tiles: TileMapLayer, back: TileMapLayer, cell: Vector2i, c: String) -> void:
