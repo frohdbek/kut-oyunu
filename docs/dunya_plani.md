@@ -571,7 +571,7 @@ flowchart LR
 - **Tuğrul** (mini boss): Anka gibi korkunç kuş (Ögel M2 s. 131–132); Kara Kuş'un kanat bekçisi.
 
 **Tamu düşmanları**
-- **Yek (kara neme):** Erlik'e bağlı kötü ruhların genel adı (İnan s. 41). Tamu'nun temel düşmanı; Kara Gölge'nin kızıl, boynuzlu biçimi.
+- **Yek (kara neme):** Erlik'e bağlı kötü ruhların genel adı (İnan s. 41). Tamu'nun temel düşmanı; dört ayaklı, tavana ve duvara tutunan sürü yaratığı (OT-101).
 - **Örs Kurbağası:** Erlik örse vurdukça kurbağa, yılan, ayı, domuz çıkar (İnan s. 17–18; Ögel M1 s. 462). Sıçrayıp üstüne iner, ölünce kızgın demire döner (basanı yakar).
 - **Kordoy:** Erlik'in körüğünden doğan, bataklığı kokutan dişi kuş (Ögel M1 s. 462). Zehirli bulut bırakır.
 - **Aldaçı:** Erlik'in elçisi; yaklaştığı yerde davul kirlenir (İnan s. 94–95). Yakınındayken büyüler susar.

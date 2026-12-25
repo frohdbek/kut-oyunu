@@ -2,17 +2,23 @@
 
 [ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
-[ext_resource type="Resource" path="res://data/attacks/kara_golge_1.tres" id="3"]
-[ext_resource type="Resource" path="res://data/attacks/kara_golge_2.tres" id="4"]
+[ext_resource type="Resource" path="res://data/attacks/yek_pounce.tres" id="3"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Yek"
-max_health = 120.0
+max_health = 105.0
 kut_reward = 110
-move_speed = 52.0
-attack_cooldown = 0.55
-combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
-alert_sound = &"golge_alert"
-death_sound = &"golge_death"
+poise = 30.0
 blood_color = Color(0.7, 0.18, 0.08, 1)
+move_speed = 84.0
+detection_range = 120.0
+lose_range = 260.0
+pack_radius = 230.0
+attack_range = 92.0
+attack_cooldown = 0.9
+cooldown_variance = 0.6
+combo = Array[ExtResource("2")]([ExtResource("3")])
+alert_sound = &"yek_alert"
+death_sound = &"yek_death"
+hurt_duration = 0.35

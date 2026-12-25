@@ -58,7 +58,7 @@ func _run() -> void:
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
 		kinds[enemy.stats.display_name] = true
 		# Uçanlar (Kuzgun ailesi) yere basmaz
-		var grounded: bool = enemy.is_on_floor() or "dive_attack" in enemy or enemy.stats.display_name == "Üzüt" or enemy.is_in_group(&"bosses")
+		var grounded: bool = enemy.is_on_floor() or enemy.get("on_ceiling") == true or "dive_attack" in enemy or enemy.stats.display_name == "Üzüt" or enemy.is_in_group(&"bosses")
 		if not grounded or enemy.state_machine.current.name not in [&"Idle", &"Asleep", &"Landed"]:
 			misplaced.append(enemy.name)
 	_check("düşmanlar yerinde %s" % [misplaced], misplaced.is_empty())

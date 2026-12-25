@@ -40,6 +40,7 @@ const PEAKS := {
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
 	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
+	yek_alert = -11.0, yek_hiss = -12.0, yek_click = -16.0, yek_death = -9.0,
 	abirga_hiss = -11.0, abirga_death = -9.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -6.0, kam_davul_orta = -5.0, kam_davul_kalin = -3.0,
 	kam_alaz = -9.0, kam_yel = -7.0, kam_ayi = -6.0, kam_ayi_pence = -5.0, kam_kut = -10.0, kam_uluma = -7.0,
@@ -777,6 +778,38 @@ func pura_death() -> Synth:
 
 
 ## Sincabın çıtırtısı: hızlanan diş tıkırtısı.
+## Yek: tırnakların taşa seri tıkırtısı, boğazdan gelen kuru bir hırıltı.
+func yek_alert() -> Synth:
+	var s := Synth.new(0.9, false, 31)
+	for i in 11:
+		var at := 0.02 + i * 0.045 + (i % 3) * 0.012
+		s.noise(at, 0.03, 2600.0 - (i % 4) * 300.0, 900.0, 2.4, 0.7, 0.001, 0.014)
+	s.voice(0.28, 0.55, [96.0, 150.0, 70.0], [[[520.0, 900.0, 420.0], 4.0, 1.0], [[2200.0, 1500.0], 6.0, 0.5]], 0.9, 0.04, 0.3, 0.35, 0.9)
+	return s
+
+
+func yek_hiss() -> Synth:
+	var s := Synth.new(0.55, false, 32)
+	s.noise(0.0, 0.5, 1200.0, 3600.0, 1.4, 0.9, 0.22, 0.2)
+	s.voice(0.05, 0.42, [70.0, 118.0], [[[460.0, 980.0], 4.0, 1.0]], 0.6, 0.12, 0.12, 0.4, 0.9)
+	return s
+
+
+func yek_click() -> Synth:
+	var s := Synth.new(0.25, false, 33)
+	for i in 4:
+		s.noise(0.005 + i * 0.028, 0.03, 2400.0, 700.0, 2.2, 0.9, 0.001, 0.012)
+	return s
+
+
+func yek_death() -> Synth:
+	var s := Synth.new(1.0, false, 34)
+	s.voice(0.0, 0.55, [260.0, 340.0, 110.0], [[[900.0, 1500.0, 500.0], 4.0, 1.0], [[2700.0], 6.0, 0.5]], 1.0, 0.01, 0.35, 0.4, 0.8)
+	for i in 7:
+		s.noise(0.45 + i * 0.05 * (1.0 + i * 0.12), 0.03, 2200.0, 600.0, 2.0, 0.6 - i * 0.07, 0.001, 0.014)
+	return s
+
+
 func tiyin_chatter() -> Synth:
 	var s := Synth.new(0.7, false, 15)
 	for i in 9:

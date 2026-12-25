@@ -308,5 +308,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
   - Gözcü ateşinin ardındaki çit kalktı, kopuk ip önünde seçilmiyordu.
 - **OT-99:** Gün batımında zemin ekranın alt dörtte birine indi (üstten 203 px). Kamera artık zıplamayı izlemez, inişi izler; hendeklerin dibi görünür. Domuz dövüşünde zemin can barının 60 px kadar üstünde. Açılışta kamera biraz daha alçaktan başlar ki zemin baştan görünsün. Gözcü Sırtı ve öbür bölümler değişmedi.
 - **OT-100:** Obanın kayını artık Gözcü Sırtı'nda devrilen ağacın çizimi: dolgun taç, ak gövde, dallarında bezler. Rengi günle döner, gecesi Gözcü Sırtı'ndaki renktir. Eski çizim silindi.
+- **OT-101:** Yek baştan çizildi ve kendi davranışını aldı: alçak, silahsız, tavanda bekleyip düşer, sıçrar, duvardan geri atılır; sürüden aynı anda yalnızca biri hazırlanır. Canı 120 → 105, vuruşları 22/28 → 26/28. Erlik'in çağırdığı iki Yek de aynı yaratıktır.
 
 ## Ertelenenler
