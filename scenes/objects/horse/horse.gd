@@ -26,6 +26,7 @@ const FLAG := "at:boz_at" ## Atın bulunduğu; bütün bölgelerdeki kazıklar b
 @export var call_reach := 320.0 ## Daha uzaktaysa at ekranın hemen dışından koşarak gelir, px
 @export var wild_tint := Color(0.62, 0.66, 0.82, 0.8) ## Kutsuz atın soluk rengi
 @export var start_facing := -1
+@export var flag := FLAG ## Bulunduğunu tutan kayıt; gün batımında at henüz yalnızca o akşamın atıdır (`GunBatimi`)
 
 var mode := Mode.ABSENT
 var home := Vector2.ZERO
@@ -83,12 +84,17 @@ func _physics_process(delta: float) -> void:
 func open(instant := false) -> void:
 	if mode not in [Mode.WILD, Mode.ABSENT]:
 		return
-	GameManager.set_flag(FLAG)
-	_wait()
+	accept()
 	if not instant:
 		_rear()
 		AudioManager.play_at(&"seal_untie", global_position)
 		freed.emit()
+
+
+## Alp'i kabul eder: kayda geçer ve beklemeye başlar.
+func accept() -> void:
+	GameManager.set_flag(flag)
+	_wait()
 
 
 ## Islığa gelebilir mi: bulunmuş, boşta ve alp kendi bölgesinin içinde.
@@ -159,7 +165,7 @@ func leave() -> void:
 
 
 func is_free() -> bool:
-	return GameManager.has_flag(FLAG)
+	return GameManager.has_flag(flag)
 
 
 func mount(player: Player) -> void:

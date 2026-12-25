@@ -32,14 +32,31 @@ const LESSONS := {
 	kut_geri = [1.0, "Ölünce Kut düştüğün yerde kalır. Yeniden ölmeden git, al"],
 	at_yaklas = [1.0, "Ata yürüyerek yaklaş. Koşarsan kaçar"],
 	at_dugum = [1.0, "{spirit}: Ruhunu çıkar, atın düğümünü çöz"],
+	at_tanimaz = [0.3, "Boz At seni tanımadı. {spirit}: Ruhunu çıkar, düğümünü çöz"],
 	at_bin = [1.0, "{interact}: Ata bin"],
 	at_sol = [0.0, "{move_left}: Sola asıl!"],
 	at_sag = [0.0, "{move_right}: Sağa asıl!"],
-	at_dortnal = [0.5, "{move_right}: Dörtnal. {jump}: Hendeği atla"],
+	at_dortnal = [0.5, "{move_right}: Dörtnal"],
 	at_vur = [0.0, "{light_attack}: At üstünde vur. Hızlandıkça ağırlaşır"],
 }
 
+## Gün batımı bölümünün (GunBatimi) ipuçları ve sözleri.
+const SUNSET_LESSONS := {
+	yilki = [0.0, "Boz At yılkının içinde. Önce onu al"],
+	kos = [0.6, "{move_left} basılı: Güneşe doğru sür"],
+	atla = [0.0, "{jump}: Hendeğin üstünden atla"],
+	vur = [0.0, "{light_attack}: Geçerken vur. Hızlandıkça ağırlaşır"],
+	domuz = [0.0, "Üstüne sür, {light_attack}: Vur ve geç. Sonra dön"],
+	domuz_atla = [0.0, "{jump}: Üstünden atla"],
+	bin = [0.0, "{interact}: Ata bin. Domuz yayaya gelmez"],
+	bagla = [0.4, "{interact}: Attan in, atını bağla"],
+}
+const AKSAM := "Bu gece nöbet sende. Gün batmadan gözcü ateşine var." ## Açılışın sonu
+const DOMUZ_KENAR := "Boz At ona sırtını dönmüyor."
+const KOPUK_IP: Array[String] = ["İp koparılmış. Kesilmemiş."] ## Gözcü ateşindeki kazık, o gece
+
 const NOBET := "Bu gece nöbet senin. Aşağıda oba uyuyor." ## İlk uyanış, bölümün adı silinince
+const UYANIS := "Nöbette uyuyakaldın. Aşağıda oba uyuyor." ## Gün batımından gelenin ilk sözü
 const YAY := "Senden önceki nöbetçinin yayı. Kirişi çürümüş, çok dayanmaz."
 const KIRIS := "Kiriş koptu. Yayı burada bıraktın."
 const SADAK := "Sadağın dibinde birkaç ok kalmış."

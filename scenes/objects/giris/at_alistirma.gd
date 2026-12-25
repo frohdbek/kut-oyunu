@@ -1,6 +1,8 @@
 class_name AtAlistirma
 extends Node
-## Boz At'ın evcilleştirilmesi (Yılkı düzü): yürüyerek yaklaşma, ruh düğümü, ilk binişte şahlanma, Oba kapısında kaçış.
+## Boz At ile alp. Gün batımında (GunBatimi) at yürüyerek yaklaşılınca durur, ilk binişte şahlanır. O gece kutu bağlanır:
+## Gözcü Sırtı'nda alp'i tanımaz, ruh düğümünü çözünce tanır (`knows_rider`). Gün batımından önceki yarım kayıtlarda
+## yaklaşma, düğüm ve şahlanma Gözcü Sırtı'ndadır.
 
 enum Step { SHY, KNOT, FREE, BUCK, RIDE, GONE }
 
@@ -19,22 +21,36 @@ const BUCK_SIDES: Array[int] = [1, -1, 1] ## Atın alp'i attığı yanlar; tersi
 @export var buck_time := 1.5 ## Tersine asılmak için süre, sn
 @export var buck_grace := 0.25 ## Bu süre içinde basılan tuş sayılmaz
 @export var buck_rest := 0.45
+@export var with_knot := true ## Kapalıysa yatışan at düğümsüz kabul eder
+@export var tamed_flag := TAMED
+@export var buck_facing := 1
+
+var knows_rider := false ## Akşamdan alışkın: düğüm hemen görünür, çözülünce şahlanmaz
 
 var step := Step.SHY
 var calms := 0
 var lesson := &"" ## Bölümün göstereceği ipucu
 
 var _count := 0
+var _has_shied := false
 var _left := 0.0
 var _player: Player
 
 
 func _ready() -> void:
 	process_physics_priority = 110 # Attan sonra: şahlanma karesini bu verir
-	if GameManager.has_flag(TAMED):
+	if GameManager.has_flag(tamed_flag):
 		step = Step.RIDE
 	elif horse.is_free():
 		step = Step.FREE
+
+
+## Alp atı akşamdan tanıyor: yaklaşma oyunu yok, düğüm baştan bağlı.
+func expect_rider() -> void:
+	knows_rider = true
+	if step == Step.SHY:
+		_player = get_tree().get_first_node_in_group(&"player")
+		_tie_knot()
 
 
 func _physics_process(delta: float) -> void:
@@ -47,14 +63,20 @@ func _physics_process(delta: float) -> void:
 			_watch()
 		Step.KNOT:
 			if _is_near(260.0):
-				lesson = &"at_dugum"
+				lesson = &"at_tanimaz" if knows_rider and _has_shied else &"at_dugum" if not knows_rider else &""
+			if knows_rider and not _has_shied and _is_near(150.0) and not horse.is_free():
+				_shy()
 			if horse.is_free():
 				step = Step.FREE
 		Step.FREE:
 			if _is_near(200.0) and not _player.is_spirit_out():
 				lesson = &"at_bin"
 			if _player.horse == horse:
-				_start_buck()
+				if knows_rider:
+					GameManager.set_flag(tamed_flag)
+					step = Step.RIDE
+				else:
+					_start_buck()
 		Step.BUCK:
 			_buck(delta)
 
@@ -79,8 +101,11 @@ func _watch() -> void:
 	elif _is_near(calm_reach):
 		calms += 1
 		AudioManager.play_at(&"horse_snort", horse.global_position)
-		if calms >= approaches:
+		if calms >= approaches and with_knot:
 			_tie_knot()
+		elif calms >= approaches:
+			step = Step.FREE
+			horse.accept()
 		else:
 			_draw_away(1.0, 90.0)
 
@@ -91,6 +116,16 @@ func _draw_away(share: float, speed: float) -> void:
 	if goal > range_to or goal < range_from: # Düzlüğün ucu: alp'in öbür yanına geçer
 		goal = _player.global_position.x - side * step_away * share
 	horse.lead(goal, speed, horse.settle_wild)
+
+
+## Kutu bağlı at sahibini tanımaz: bir kez şahlanır, sonra yine başını eğer.
+func _shy() -> void:
+	_has_shied = true
+	AudioManager.play_at(&"horse_neigh", horse.global_position)
+	horse.sprite.play(&"Rear")
+	await horse.sprite.animation_finished
+	if horse.mode == Horse.Mode.WILD:
+		horse.sprite.play(&"Graze")
 
 
 func _tie_knot() -> void:
@@ -118,7 +153,7 @@ func _buck(delta: float) -> void:
 		_stop_buck(Step.FREE)
 		return
 	_player.velocity.x = 0.0
-	_player.facing = 1
+	_player.facing = buck_facing
 	if _left < 0.0: # İki şahlanma arasında kısa soluk
 		_left += delta
 		if _left >= 0.0:
@@ -145,7 +180,7 @@ func _buck(delta: float) -> void:
 		AudioManager.play_at(&"horse_snort", horse.global_position)
 		_left = -buck_rest
 		if _count >= BUCK_SIDES.size():
-			GameManager.set_flag(TAMED)
+			GameManager.set_flag(tamed_flag)
 			_stop_buck(Step.RIDE)
 	elif pull == side or _left <= 0.0:
 		_throw(side)
