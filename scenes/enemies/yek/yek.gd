@@ -28,6 +28,7 @@ func _physics_process(delta: float) -> void:
 	if not GameFeel.is_frozen():
 		climb_left -= delta
 		pounced_ago += delta
+	visual.is_alert = on_ceiling # Tepede bekleyen de kızıl karanlıkta seçilsin
 	super(delta)
 
 

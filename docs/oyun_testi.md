@@ -315,5 +315,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-105:** Kazancı artık kepçesini tokmak gibi indirmiyor: çanağını alp'in ardına takıp çeker, sonra yüzüne çorba savurur. Kazansız kalınca tos vurur. Kazan dökmesi aynı; kombonun toplamı yine 42.
 - **OT-106:** Aşçıbaşı'nın kazanları boyunduruğun iki ucuna asıldı, silueti Kazancı'dan ayrıldı. Göbek tosu, savrulan kazanlar ve kazansız kalınca doğrama yalnızca onun. Hasarları eskisine yakın (60; kazansız 84, eskiden 96, ama daha hızlı).
 - **OT-107:** Tamu'daki üç Kara Gölge kalktı. Yerlerine aynı noktalarda Örs Kurbağası (kıl köprülerin altı), Yek ve Kordoy (ölülerin yolu) kondu; düşman sayısı aynı.
+- **OT-108:** Yek Tamu'nun kızıl karanlığında seçilsin diye çiziminin dışına bir piksellik soğuk mavi kenar geldi (`SpriteVisual.outline`). Kendi rengi aynı. Tavandayken ve vuruşa hazırlanırken kenar tam parlar.
 
 ## Ertelenenler

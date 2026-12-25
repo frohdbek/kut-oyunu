@@ -33,6 +33,7 @@ extends Node2D
 
 var tint := Color.WHITE
 var visibility := 1.0 ## Karanlık arenada ışık dışında kalan karakter görünmez olur
+var is_alert := false ## Çizimin ince kenarı (SpriteVisual.outline) tam parlasın mı?
 var dissolve := 0.0 ## 0 bütün, 1 tamamen dağılmış
 
 var trail := HitTrail.new()

@@ -16,6 +16,10 @@ const PHASE_SUFFIXES: Dictionary[Hitbox.Phase, String] = {
 ## Döngüler rastgele kareden başlar ki yan yana düşmanlar aynı adımı atmasın.
 @export var random_phase := false
 
+## Çizimin dışındaki ince kenar; zeminle aynı renkteki yaratığı ayırır. Saydamsa çizilmez.
+@export var outline := Color(0.6, 0.8, 0.95, 0.0)
+@export_range(0.0, 1.0) var outline_alert := 0.95 ## Saldırıya hazırlanırken ya da `is_alert` iken kenarın saydamlığı
+
 ## Doluyken saldırı fazı yerine bu animasyon oynar (saldırının havadaki bölümü gibi).
 var held_pose := &""
 
@@ -96,7 +100,11 @@ func _update_paint() -> void:
 	_paint.set_shader_parameter(&"flash", flash_color)
 	_paint.set_shader_parameter(&"edge", edge)
 	_paint.set_shader_parameter(&"dissolve", dissolve)
-	if flash_color.a > 0.0 or edge.a > 0.0 or dissolve > 0.0:
+	var rim := outline
+	if rim.a > 0.0:
+		rim.a = lerpf(rim.a, outline_alert, 1.0 if is_alert else minf(_telegraph * 3.0, 1.0)) * visibility
+		_paint.set_shader_parameter(&"outline", rim)
+	if rim.a > 0.0 or flash_color.a > 0.0 or edge.a > 0.0 or dissolve > 0.0:
 		_paint.set_shader_parameter(&"gain", GameFeel.ambient_gain())
 
 

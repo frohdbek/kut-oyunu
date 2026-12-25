@@ -9,6 +9,7 @@ uniform vec4 body = vec4(1.0); // Çarpan renk (1'i aşabilir) ve saydamlık
 uniform vec4 flash = vec4(1.0, 1.0, 1.0, 0.0); // a: ne kadarı düz silüet
 uniform vec4 edge = vec4(1.0, 0.2, 0.1, 0.0); // Dört yandan parlayan çevre çizgisi
 uniform vec4 opening = vec4(1.0, 0.8, 0.25, 0.0); // Vurulmaya açık dev: iki koyu çizgi arasında kalın, atan kenar (KaraKusVisual)
+uniform vec4 outline = vec4(0.6, 0.8, 0.95, 0.0); // Çizimin hemen dışındaki ince soğuk kenar: zeminle aynı renkteki yaratık seçilsin (Yek)
 uniform vec4 frame = vec4(0.0); // Dört yandan kırpılan karede çizimin tam yeri ve boyu (px); boşsa kare kırpılmamıştır
 uniform float dissolve = 0.0;
 uniform vec3 dissolve_color = vec3(1.0, 0.45, 0.2);
@@ -72,6 +73,10 @@ void fragment() {
 		if (c.a < 0.1 && near > 0.5) {
 			c = vec4(kut_color * gain, kut * (0.35 + 0.3 * wave));
 		}
+	}
+	if (outline.a > 0.0 && c.a < 0.1) {
+		float near = max(max(up, ahead), max(SOLID(vec2(0.0, 1.0)), SOLID(vec2(-mirror, 0.0))));
+		c = near > 0.5 ? vec4(outline.rgb * gain, outline.a) : c;
 	}
 	if (edge.a > 0.0) {
 		float around = up * ahead * SOLID(vec2(0.0, 1.0)) * SOLID(vec2(-mirror, 0.0));
