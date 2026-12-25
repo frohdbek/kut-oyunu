@@ -295,6 +295,9 @@ func _build(id: String, rig: RefCounted) -> void:
 			made.area = made.area.merge(made["_glow"].get_used_rect()) if made["_glow"].get_used_rect().has_area() else made.area
 		drawn[i] = made
 	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(draw, poses.size()))
+	if rig.packs_tight():
+		_build_tight(id, animations, drawn, cell, layers)
+		return
 	var size := _arrange(animations, drawn, cell, rig.fills_between())
 	for layer: String in layers:
 		var sheet := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
@@ -312,6 +315,96 @@ func _build(id: String, rig: RefCounted) -> void:
 	if has_glow:
 		_write_frames(id + "_glow", animations, cell, false)
 	print("%s: %d animasyon, %d kare, %s px" % [id, animations.size(), poses.size(), size])
+
+
+## Büyük karelerin kayıpsız dizimi: her kare dört yanından kendi çizimine kırpılır, aynı olanlar (animasyonlar arasında da)
+## bir kez durur. Karenin tam yeri AtlasTexture.margin ile korunur; bunu kullanan görsel, gölgelendiriciye `frame` verir.
+func _build_tight(id: String, animations: Dictionary, drawn: Array[Dictionary], cell: Vector2i, layers: Array) -> void:
+	var places: Array[int] = [] # Çizimin tekler listesindeki yeri
+	var singles: Array[Dictionary] = []
+	var known := {}
+	for made: Dictionary in drawn:
+		var key := ""
+		for layer: String in layers:
+			key += str(hash(made[layer].get_data())) + "/"
+		var at: int = known.get(key, -1)
+		if at < 0 or not layers.all(func(layer: String) -> bool: return singles[at][layer].get_data() == made[layer].get_data()):
+			at = singles.size()
+			known[key] = at
+			made.crop = made.area.grow(EDGE).intersection(Rect2i(Vector2i.ZERO, cell))
+			singles.append(made)
+		places.append(at)
+	var size := Vector2i.ZERO
+	var spots: Array[Vector2i] = []
+	for width in range(1536, 4097, 128):
+		var tried: Array[Vector2i] = []
+		var height := _fit(singles, width, tried)
+		if height <= 4096 and (size == Vector2i.ZERO or width * height < size.x * size.y):
+			size = Vector2i(width, height)
+			spots = tried
+	for layer: String in layers:
+		var sheet := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+		if layer == "_n":
+			sheet.fill(NormalMap.FLAT)
+		for i in singles.size():
+			sheet.blit_rect(singles[i][layer], singles[i].crop, spots[i])
+		sheet.save_png(OUTPUT + id + layer + ".png")
+		if layer == "_n":
+			continue
+		var is_lit := layer == "" and "_n" in layers
+		var atlas := "SubResource(\"lit\")" if is_lit else "ExtResource(\"sheet\")"
+		var regions := ""
+		for i in singles.size():
+			var crop: Rect2i = singles[i].crop
+			regions += "[sub_resource type=\"AtlasTexture\" id=\"kare_%d\"]\natlas = %s\nregion = Rect2(%d, %d, %d, %d)\nmargin = Rect2(%d, %d, %d, %d)\n\n" % [
+					i, atlas, spots[i].x, spots[i].y, crop.size.x, crop.size.y, crop.position.x, crop.position.y, cell.x - crop.size.x, cell.y - crop.size.y]
+		var entries: Array[String] = []
+		for animation_name: String in animations:
+			var animation: Dictionary = animations[animation_name]
+			var frames: Array[String] = []
+			for column: int in animation.order:
+				frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"kare_%d\")\n}" % places[animation.first + column])
+			entries.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %s\n}" % [
+					", ".join(frames), animation.loop, animation_name, animation.fps])
+		_store_frames(id + layer, is_lit, regions, entries)
+	print("%s: %d animasyon, %d kare (%d tek), %s px" % [id, animations.size(), drawn.size(), singles.size(), size])
+
+
+## Dikdörtgenleri verilen enin içine, her birini en alçak durduğu yere koyar; yükseklik döner.
+func _fit(singles: Array[Dictionary], width: int, spots: Array[Vector2i]) -> int:
+	spots.resize(singles.size())
+	var order := range(singles.size())
+	order.sort_custom(func(a: int, b: int) -> bool:
+		var left: Vector2i = singles[a].crop.size
+		var right: Vector2i = singles[b].crop.size
+		return left.y > right.y or left.y == right.y and (left.x > right.x or left.x == right.x and a < b))
+	var line: Array[Vector3i] = [Vector3i(0, 0, width)] # Dolu alanın alt çizgisi: x, y, en
+	var total := 0
+	for i: int in order:
+		var size: Vector2i = singles[i].crop.size
+		var best := Vector2i(-1, 1 << 30)
+		for start in line.size():
+			if line[start].x + size.x > width:
+				break
+			var y := 0
+			for part in line:
+				if part.x < line[start].x + size.x and part.x + part.z > line[start].x:
+					y = maxi(y, part.y)
+			if y < best.y:
+				best = Vector2i(line[start].x, y)
+		spots[i] = best
+		total = maxi(total, best.y + size.y)
+		var next: Array[Vector3i] = []
+		for part in line:
+			if part.x < best.x:
+				next.append(Vector3i(part.x, part.y, mini(part.z, best.x - part.x)))
+		next.append(Vector3i(best.x, best.y + size.y, size.x))
+		for part in line:
+			var from := maxi(part.x, best.x + size.x)
+			if part.x + part.z > from:
+				next.append(Vector3i(from, part.y, part.x + part.z - from))
+		line = next
+	return total
 
 
 ## Her animasyonun sayfadaki yeri (at) ve karesinin kullanılan dilimi (area). Karakterlerde şeritler boş yanlarından
@@ -365,6 +458,10 @@ func _write_frames(id: String, animations: Dictionary, cell: Vector2i, is_lit: b
 			frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"%s_%d\")\n}" % [animation_name, column])
 		entries.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %s\n}" % [
 				", ".join(frames), animation.loop, animation_name, animation.fps])
+	_store_frames(id, is_lit, regions, entries)
+
+
+func _store_frames(id: String, is_lit: bool, regions: String, entries: Array[String]) -> void:
 	var file := FileAccess.open(OUTPUT + id + "_frames.tres", FileAccess.WRITE)
 	file.store_string("[gd_resource type=\"SpriteFrames\" format=3]\n\n"
 			+ _sources(id, is_lit)

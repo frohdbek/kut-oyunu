@@ -61,6 +61,11 @@ func fills_between() -> bool:
 	return true
 
 
+## Kareler dört yandan kırpılıp sıkı mı dizilsin (build_sprites.gd `_build_tight`)? Büyük bosslar içindir.
+func packs_tight() -> bool:
+	return false
+
+
 ## Karesi oyun koduyla seçilen, bu yüzden sayısı değişmeyen animasyonlar.
 func stepped() -> Array[String]:
 	return []

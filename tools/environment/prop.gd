@@ -22,6 +22,11 @@ func fills_between() -> bool:
 	return false
 
 
+## Kareler dört yandan kırpılıp sıkı mı dizilsin (build_sprites.gd `_build_tight`)? Büyük bosslar içindir.
+func packs_tight() -> bool:
+	return false
+
+
 ## Tek kare veya dalganın bir tam turu.
 func animations() -> Dictionary:
 	return {Idle = {fps = 1.0, loop = true, frames = [pose({})]}}

@@ -28,6 +28,13 @@ var _bridge := &"" ## Oynayan ara hareket; bitince durumun kendi animasyonu sür
 var _lead := ""
 
 
+func _ready() -> void:
+	super()
+	# Kareler dört yandan kırpılıdır; gölge ve dağılma tam kareye bakar
+	var size := sprite.sprite_frames.get_frame_texture(&"Idle", 0).get_size()
+	_paint.set_shader_parameter(&"frame", Vector4(sprite.offset.x, sprite.offset.y, size.x, size.y))
+
+
 func _process(delta: float) -> void:
 	super(delta)
 	# Kalkarken gelen savurmanın kızıl uyarısıyla üst üste binmez

@@ -9,6 +9,7 @@ uniform vec4 body = vec4(1.0); // Çarpan renk (1'i aşabilir) ve saydamlık
 uniform vec4 flash = vec4(1.0, 1.0, 1.0, 0.0); // a: ne kadarı düz silüet
 uniform vec4 edge = vec4(1.0, 0.2, 0.1, 0.0); // Dört yandan parlayan çevre çizgisi
 uniform vec4 opening = vec4(1.0, 0.8, 0.25, 0.0); // Vurulmaya açık dev: iki koyu çizgi arasında kalın, atan kenar (KaraKusVisual)
+uniform vec4 frame = vec4(0.0); // Dört yandan kırpılan karede çizimin tam yeri ve boyu (px); boşsa kare kırpılmamıştır
 uniform float dissolve = 0.0;
 uniform vec3 dissolve_color = vec3(1.0, 0.45, 0.2);
 uniform vec3 gain = vec3(1.0); // Karanlık bölümde parlayanlar sönmesin diye ortam ışığının tersi
@@ -18,6 +19,7 @@ uniform vec3 kut_color = vec3(0.55, 0.85, 1.0);
 uniform float foot_shade = 0.22; // Ayağa inen koyuluk: karakter yere otursun
 
 varying flat float mirror;
+varying vec2 place; // Tam karenin içindeki yer, px
 
 #define SOLID(shift) (texture(TEXTURE, UV + (shift) * TEXTURE_PIXEL_SIZE).a * inside(UV + (shift) * TEXTURE_PIXEL_SIZE, REGION_RECT))
 
@@ -40,11 +42,13 @@ float noise(vec2 p) {
 
 void vertex() {
 	mirror = MODEL_MATRIX[0][0] < 0.0 ? -1.0 : 1.0;
+	place = VERTEX - frame.xy;
 }
 
 void fragment() {
 	vec4 c = COLOR;
-	vec2 cell = (UV - REGION_RECT.xy) / REGION_RECT.zw;
+	vec2 whole = frame.z > 0.0 ? frame.zw : REGION_RECT.zw / TEXTURE_PIXEL_SIZE;
+	vec2 cell = frame.z > 0.0 ? place / whole : (UV - REGION_RECT.xy) / REGION_RECT.zw;
 	float up = SOLID(vec2(0.0, -1.0));
 	float ahead = SOLID(vec2(mirror, 0.0));
 
@@ -56,7 +60,7 @@ void fragment() {
 
 	if (kut > 0.0) {
 		float light = dot(c.rgb, vec3(0.35, 0.45, 0.2));
-		float row = floor(cell.y * REGION_RECT.w / TEXTURE_PIXEL_SIZE.y);
+		float row = floor(cell.y * whole.y);
 		float wave = 0.5 + 0.5 * sin(row * 0.42 + TIME * 6.0);
 		vec3 spirit = mix(kut_color * vec3(0.06, 0.12, 0.34), mix(kut_color, vec3(1.0), 0.3), smoothstep(0.03, 0.75, light));
 		spirit += kut_color * 0.16 * wave;
@@ -90,7 +94,7 @@ void fragment() {
 		}
 	}
 	if (dissolve > 0.0) {
-		vec2 texel = floor(cell * REGION_RECT.zw / TEXTURE_PIXEL_SIZE);
+		vec2 texel = floor(cell * whole);
 		float grain = smoothstep(0.15, 0.85, noise(texel / 7.0) * 0.75 + noise(texel / 3.0 + 17.0) * 0.25);
 		// Ayaktan başa doğru, parça parça çözülür.
 		float order = grain * 0.55 + clamp((0.95 - cell.y) / 0.62, 0.0, 1.0) * 0.45;
