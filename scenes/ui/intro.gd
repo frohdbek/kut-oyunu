@@ -122,7 +122,7 @@ func _build(shot: Dictionary) -> Node2D:
 			sprite.set_meta(&"base_x", x)
 		root.add_child(sprite)
 	if shot.get("alp", false):
-		root.add_child(_figure("res://assets/sprites/alp_frames.tres", &"Spirit", Vector2(250, 212), Vector2(48, 76)))
+		root.add_child(_figure("res://assets/sprites/alp_uzun_frames.tres", &"Spirit", Vector2(250, 212), Vector2(48, 76)))
 	if shot.get("asena", false):
 		var wolf := _figure("res://assets/sprites/asena_frames.tres", &"Appear", Vector2(300, 212), Vector2(48, 76), true)
 		wolf.modulate = Color(1.3, 1.4, 1.6)

@@ -79,7 +79,12 @@ var _base_stamina := 0.0
 var _base_tin := 0.0
 var _sight_tween: Tween
 var _ambient := Color.WHITE
-var is_kut_bound := false ## Kutu henüz bedeninden kopmadı (Gözcü Sırtı): ruh çıkmaz
+## Kutu henüz bedeninden kopmadı (Gözcü Sırtı): ruh çıkmaz, alp eski hâliyle görünür.
+var is_kut_bound := false:
+	set(value):
+		is_kut_bound = value
+		if is_node_ready():
+			_show_weapon()
 var borrowed: WeaponData ## Savaş içinde kapılan silah (kızgın şiş); yuvalara ve kayda girmez
 var _in_spirit_sight := false
 var _coyote_left := 0.0
@@ -1092,7 +1097,7 @@ func _release_input() -> void:
 
 
 func _show_weapon() -> void:
-	visual.set_frames(armor.frames_for(weapon))
+	visual.set_frames(armor.frames_for(weapon, is_kut_bound))
 	visual.slash_color = weapon.slash_color
 	visual.slash_thickness = weapon.slash_thickness
 

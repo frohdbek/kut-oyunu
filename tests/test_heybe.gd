@@ -95,7 +95,7 @@ func _test_weapons() -> void:
 	await _tap(KEY_ENTER)
 	_check("Enter kılıcı eldeki yuvaya alıyor, balta öbür yuvaya geçiyor", _player.weapon.id == "kilic"
 			and _game.weapon_slots == ["balta", "kilic"] and _game.active_slot == 1
-			and _player.visual.sprite.sprite_frames == _player.weapon.frames)
+			and _player.visual.sprite.sprite_frames == load("res://assets/sprites/alp_uzun_frames.tres"))
 	await _tap(KEY_I)
 	await _tap(KEY_F)
 	_check("F öbür yuvadaki baltaya geçiyor", _player.weapon.id == "balta" and _game.active_slot == 0)

@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/kaftan.png" id="icon"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_uzun_frames.tres" id="sword"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_uzun_once_frames.tres" id="sword_bound"]
 
 [resource]
 script = ExtResource("1")
 defense = 0.0
 weight = 0
+frames = Dictionary[String, SpriteFrames]({
+"kilic": ExtResource("sword")
+})
+bound_frames = Dictionary[String, SpriteFrames]({
+"kilic": ExtResource("sword_bound")
+})
 id = "kaftan"
 display_name = "Yırtık kaftan"
 description = "Obada dikilmiş, obayla yanmış. Yarısı etekte kaldı, yarısı yaraya sargı oldu.\n\nHafiftir; takla atan bedeni tutmaz."

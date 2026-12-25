@@ -1,13 +1,21 @@
-# Alp'in yeni görünüşü: üç taslak
+# Alp'in yeni görünüşü
 
-> **Durum: seçim bekliyor (2026-12-25).** Oyuna işlenmedi. Çizimler `tools/sprites/alp_taslak.gd` içindedir (`design` = a, b, c; `is_torn` = kut koptuktan sonra).
+> **Durum: A seçildi (2026-12-25), kılıç ve kaftanla oyunda.** Öteki silah ve zırhlar kullanıcının onayını bekliyor; o zamana dek eski alp'i gösterirler. Hareketler `build/onizleme/alp2/` klasöründe.
+> Üç taslağın çizimleri `tools/sprites/alp_taslak.gd` içindedir (`design` = a, b, c; `is_torn` = kut koptuktan sonra).
 > Görüntüler `build/onizleme/alp/` klasöründe.
 
 ## Ortak kararlar
 - **Boy:** 46 pikselden 51'e (B'nin topuzu 2 piksel daha). Bacak uzadı, baş küçüldü, omuz daraldı, sürekli kamburluk ve pelerin kalktı.
-- **Dövüş:** Çarpışma kutusu, vuruş alanları ve hareketlerin süresi aynı. Kılıcın ucu vuruş karelerinde eskisinden en çok 3 piksel uzakta.
+- **Dövüş:** Çarpışma kutusu, vuruş alanları ve hareketlerin süresi aynı. Kılıcın ucu vuruş karelerinde eskisinden en çok 3,4 piksel uzakta.
 - **Aynı kişi:** Yüz, kılıç, kalkan ve kaftanın kızılı iki hâlde ortak. Kopunca ten solar, saç çözülür, kaftan yırtılır, göğüs sarılır, damga silikleşir.
 - **Kızılın doğuşu:** Kut çekilirken gözlerinden kan gelir, alp eliyle siler, kızıl göz çevresine yayılır ve bir daha çıkmaz.
+
+## Seçilen: A
+- **Çizim:** `tools/sprites/alp_uzun_once.gd` (kopmadan önce) ve `alp_uzun.gd` (sonra). Ruh da bu bedenin açık saçlı karaltısıdır (`alp_ruh.gd`)
+- **Önce:** Kaftanın önü yırtmaçlıdır: adımda açılır, açık renk şalvar ve koyu çizme görünür. Kalın kemer beli daraltır, omuz taslaktan biraz geniştir
+- **Sonra:** Saçta ve omuzda ince soğuk ışık, kaftanın kızılı daha parlak; karanlıkta kaybolmaz. Örgünün ucundaki kızıl boncuk açık saçta da durur [SERBEST]
+- **Pelerin yoktur**
+- **Kopuş:** Göğsünü tutar, ayak uçlarına kalkar, kanı çekilir; kut kopunca kılıcına çöker, gözünden kan gelir, eliyle siler, kızıl yayılır, eline bakar
 
 ## Üç tasarım
 | | Siluet | Saç: önce → sonra | Giysi |

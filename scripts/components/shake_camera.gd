@@ -7,6 +7,10 @@ extends Camera2D
 @export var look_speed := 1.6 ## Öne kaymanın hızı; büyüdükçe çabuk yetişir
 @export var threat_range := 260.0 ## Arkadaki düşmanın tehdit sayıldığı uzaklık, px
 
+const CLOSE_ZOOM := 1.5
+const CLOSE_FRAME := Vector2(0, -30) ## Yakın çekimde ekranın ortası, alp'in ayağına göre
+
+var close_up := 0.0 ## Kısa sahnede alp'e yaklaşma payı, 0–1; kamera nerede olursa olsun alp'i ortalar
 var _look := 0.0
 
 @onready var _player: Player = owner
@@ -14,8 +18,11 @@ var _look := 0.0
 
 func _physics_process(delta: float) -> void:
 	_look = lerpf(_look, _wanted_look(), 1.0 - exp(-look_speed * delta))
+	var center := get_screen_center_position() - offset
 	offset = GameFeel.shake_offset + Vector2(_inside_limits(_look), 0)
-	zoom = Vector2.ONE * (1.0 + GameFeel.zoom_punch)
+	if close_up > 0.0:
+		offset = GameFeel.shake_offset + (_player.global_position + CLOSE_FRAME - center) * close_up
+	zoom = Vector2.ONE * (lerpf(1.0, CLOSE_ZOOM, close_up) + GameFeel.zoom_punch)
 
 
 func _wanted_look() -> float:

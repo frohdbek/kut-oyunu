@@ -64,7 +64,7 @@ const DONUS := "Toprak seni almadı. Biri seni bırakmıyor." ## Asena, yalnızc
 const AT_URKTU := "At ateşe yaklaşmadı. Doğuya kaçtı."
 
 ## Kısa sahneler: sırayla oynanan adımlar. `at` bir önceki adımdan sonra beklenen süre (sn); `do` bölümdeki işlev;
-## `look` kameranın alp'e göre baktığı yer (px); `line` söz, `speaker` varsa Asena söyler.
+## `look` kameranın alp'e göre baktığı yer (px); `close` kameranın alp'e yaklaşma payı; `line` söz, `speaker` varsa Asena söyler.
 const SCENES := {
 	kesilen_agac = [
 		{at = 0.2, do = "silence_axe", look = Vector2(70, -46)},
@@ -75,11 +75,12 @@ const SCENES := {
 		{at = 1.4},
 	],
 	dusus = [
-		{at = 0.3, do = "tear_kut", sound = "kut_rip", shake = 5.0},
+		{at = 0.3, do = "pull_kut", close = 1.0},
+		{at = 1.5, do = "tear_kut", sound = "kut_rip", shake = 5.0},
 		{at = 1.6, line = "Kutun koptu. Biri seni adınla çağırdı, adını duyamadın."},
 		{at = 4.4, do = "show_asena"},
 		{at = 1.6, line = "Kalk. Bedenin orada, sen buradasın.", speaker = true},
-		{at = 3.6, do = "hide_asena"},
+		{at = 3.6, do = "hide_asena", close = 0.0},
 		{at = 0.8},
 	],
 }

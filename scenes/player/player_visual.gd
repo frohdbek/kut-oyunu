@@ -20,6 +20,17 @@ func play(animation: StringName) -> void:
 	super(cast_pose if animation == &"Cast" and sprite.sprite_frames.has_animation(cast_pose) else animation)
 
 
+## Ruhun ilk çıkışı: beden savrulur, çöker, gözünün kanını siler; bitince olağan diz çöküşünde kalır.
+func play_rift() -> void:
+	if not sprite.sprite_frames.has_animation(&"Kopus"):
+		return
+	play(&"Kopus")
+	await sprite.animation_finished
+	if sprite.animation == &"Kopus":
+		play(&"Spirit")
+		sprite.frame = sprite.sprite_frames.get_frame_count(&"Spirit") - 1
+
+
 ## Davulun sonraki vuruşu: hareket baştan değil, tokmağın kalktığı kareden başlar.
 func replay_cast(from_frame: int) -> void:
 	play(&"Cast")

@@ -14,11 +14,15 @@ const WEIGHT_NAMES: Array[String] = ["Hafif", "Orta", "Ağır"]
 @export_range(0.0, 1.0) var spirit_drain_cut := 0.0 ## Ruh dışarıdayken Tin'in daha yavaş gitmesi, oran
 ## Silah kimliği → bu zırhla o silahı taşıyan alp çizimi. Silah listede yoksa silahın kendi çizimi kullanılır.
 @export var frames: Dictionary[String, SpriteFrames] = {}
+## Aynı liste, kut henüz bedendeyken (girişin başı). Silah burada yoksa `frames` geçerlidir.
+@export var bound_frames: Dictionary[String, SpriteFrames] = {}
 
 
 func save_flag() -> String:
 	return GameManager.ARMOR + id
 
 
-func frames_for(weapon: WeaponData) -> SpriteFrames:
+func frames_for(weapon: WeaponData, is_kut_bound := false) -> SpriteFrames:
+	if is_kut_bound and bound_frames.has(weapon.id):
+		return bound_frames[weapon.id]
 	return frames.get(weapon.id, weapon.frames)

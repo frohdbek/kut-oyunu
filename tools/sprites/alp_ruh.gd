@@ -1,4 +1,4 @@
-extends "res://tools/sprites/alp.gd"
+extends "res://tools/sprites/alp_uzun.gd"
 ## Alp'in bedeninden ayrılan kutu: aynı siluet, gök renginde; belden aşağısı dumana dönüşür.
 
 const FADE_START := -20.0 ## Bedenin dağılmaya başladığı yükseklik

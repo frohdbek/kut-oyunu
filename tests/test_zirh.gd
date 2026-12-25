@@ -39,7 +39,7 @@ func _run() -> void:
 func _test_start() -> void:
 	_check("yeni oyun kürk yakalı kaftanla başlıyor", _player.armor.id == "kaftan" and _game.armor_id == ""
 			and _player.owned_armors().size() == 1)
-	_check("kaftanda alp'in kendi çizimi", _player.visual.sprite.sprite_frames == _player.weapon.frames)
+	_check("kaftanda alp'in kendi çizimi", _player.visual.sprite.sprite_frames == load("res://assets/sprites/alp_uzun_frames.tres"))
 	var pickup: Node2D = _level.get_node("FallenKuyak")
 	var space := _level.get_world_2d().direct_space_state
 	var ray := PhysicsRayQueryParameters2D.create(pickup.global_position + Vector2(0, -8), pickup.global_position + Vector2(0, 8), 1)
@@ -82,7 +82,7 @@ func _test_heybe() -> void:
 	heybe.select(0)
 	await _tap(KEY_ENTER)
 	_check("Enter kaftanı giydiriyor", _player.armor.id == "kaftan" and _game.armor_id == "kaftan"
-			and _player.visual.sprite.sprite_frames == _player.weapon.frames)
+			and _player.visual.sprite.sprite_frames == load("res://assets/sprites/alp_uzun_frames.tres"))
 	await _tap(KEY_I)
 	await _tap(KEY_J)
 	await _tap(KEY_I)

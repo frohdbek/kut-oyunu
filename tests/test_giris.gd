@@ -74,6 +74,7 @@ func _test_watch_fire() -> void:
 	await _until(func() -> bool: return not _p.input_locked, 300)
 	_check("uyanınca denetim geliyor", not _p.input_locked and _p.is_physics_processing())
 	_check("ruh henüz bağlı, tulum boş", _p.is_kut_bound and _p.flask.charges == 0)
+	_check("alp kopuştan önceki hâliyle", _look() == "alp_uzun_once")
 	_check("balbal ve at yerinde", not _level.get_node("BozAt").is_free())
 	await _until(func() -> bool: return _level._shown == &"yuru", 700)
 	_check("yürümeyene ipucu çıkıyor", _level._shown == &"yuru" and not _level.tip_label.text.contains("{"))
@@ -206,9 +207,14 @@ func _test_bow() -> void:
 	_check("köprüden geçiliyor", await _pilot.walk(1, func() -> bool: return _x() > 178.0, 700))
 
 
+func _look() -> String:
+	return _p.visual.sprite.sprite_frames.resource_path.get_file().trim_suffix("_frames.tres")
+
+
 func _test_spirit() -> void:
 	_check("düşüş sahnesi başlıyor", await _pilot.walk(1, func() -> bool: return _level.is_scene_playing, 500))
 	await _until(func() -> bool: return not _level.is_scene_playing, 1200)
+	_check("kopunca görünüşü değişiyor, bedeni diz çökmüş", _look() == "alp_uzun" and _p.visual.sprite.animation == &"Spirit")
 	_check("sahne bitince ruh dışarıda ve oyuncuda", _p.is_spirit_out() and not _p.input_locked and not _p.is_kut_bound)
 	_check("ilk düğüm bedenden erişiliyor", await _untie("Dugum1", 0))
 	await _press(&"spirit", 3)

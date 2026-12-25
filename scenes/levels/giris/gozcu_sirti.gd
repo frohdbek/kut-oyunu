@@ -419,6 +419,9 @@ func play_scene(id: StringName) -> void:
 		if beat.has("look"):
 			create_tween().tween_property(player.camera, "position", player.camera_rest + beat.look, 0.0 if UI.is_calm() else 1.2) \
 					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		if beat.has("close"):
+			create_tween().tween_property(player.camera, "close_up", beat.close, 0.0 if UI.is_calm() else 1.1) \
+					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		if beat.has("line"):
 			_say(beat.line, beat.get("speaker", false))
 	_slide_bars(0.0)
@@ -459,13 +462,25 @@ func turn_night() -> void:
 	_set_mood(1, 2.5)
 
 
+## Kutu çekilmeye başlar: alp göğsünü tutar, ayak uçlarına kalkar, yüzünden kan çekilir.
+func pull_kut() -> void:
+	player.visual.play(&"Kopus")
+	AudioManager.play_at(&"kut_stretch", player.global_position)
+	var glow := create_tween()
+	glow.tween_interval(0.6)
+	glow.tween_callback(func() -> void: GameFeel.spawn_particles(self, player.spirit.home(), -player.facing, player.spirit.target_color, 10))
+	glow.tween_interval(0.4)
+	glow.tween_callback(func() -> void: GameFeel.spawn_particles(self, player.spirit.home(), player.facing, player.spirit.target_color, 14))
+
+
 ## Kut bedenden kopar: ruh ilk kez dışarı çıkar ve sahne bitince oyuncunun elinde kalır.
 func tear_kut() -> void:
 	player.is_kut_bound = false
 	hud.get_node(^"TinBar").visible = true
 	player.tin.gain(player.tin.max_tin)
 	player.state_machine.transition_to(&"Spirit")
-	create_tween().tween_property(player.spirit, "global_position", player.spirit.home() + Vector2(-22, -26), 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	player.visual.play_rift()
+	create_tween().tween_property(player.spirit, "global_position", player.spirit.home() + Vector2(-40, -34), 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	GameFeel.burst(self, player.spirit.home(), player.spirit.target_color)
 
 
