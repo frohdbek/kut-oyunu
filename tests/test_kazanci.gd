@@ -26,6 +26,7 @@ func _run() -> void:
 	_player = _level.get_node("Player")
 
 	await _test_melee()
+	await _test_pull()
 	await _test_pour()
 	await _test_pour_ignores_block()
 	await _test_pour_cooldown()
@@ -47,6 +48,33 @@ func _test_melee() -> void:
 	await _frames(60)
 	_check("kepçe yaralıyor", _player.health.current < _player.health.max_health)
 	_check("yakında çorba dökmüyor", _spills() == 0)
+
+
+## Kepçe alp'i aşçıya çeker, ardından çorba savrulur; kazansız kalan tos vurur (OT-105).
+func _test_pull() -> void:
+	await _setup(44.0)
+	var hp: float = _player.health.current
+	var from: float = _player.global_position.x
+	await _until(func() -> bool: return _player.health.current < hp, 200)
+	await _frames(14)
+	_check("kepçe alp'i kendine çekiyor (%.0f)" % (_player.global_position.x - from), _player.global_position.x > from + 4.0)
+	var seen := await _moves(200)
+	_check("ardından çorba savuruyor %s" % [seen], "ladle_splash" in seen)
+	await _setup(30.0)
+	_cook.rip_kut(0.05)
+	_player.is_invulnerable = true
+	seen = await _moves(500)
+	_player.is_invulnerable = false
+	_check("kazansız aşçı tos vuruyor %s" % [seen], "butt" in seen and "ladle_splash" not in seen)
+
+
+func _moves(frames: int) -> Array[String]:
+	var seen: Array[String] = []
+	for i in frames:
+		await physics_frame
+		if _cook.hitbox.phase == ACTIVE and _cook.hitbox.attack.animation not in seen:
+			seen.append(_cook.hitbox.attack.animation)
+	return seen
 
 
 func _test_pour() -> void:

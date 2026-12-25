@@ -40,6 +40,7 @@ const PEAKS := {
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
 	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
+	kazanci_hook = -11.0, kazanci_clank = -7.0, kazanci_splash = -9.0, asci_chain = -13.0, asci_whirl = -7.0, asci_chop = -8.0,
 	kulakli_draw = -14.0, kulakli_pound = -5.0, kulakli_click = -12.0,
 	temir_alert = -8.0, temir_groan = -13.0, temir_stomp = -5.0, temir_chain = -13.0, temir_throw = -9.0, temir_clang = -5.0, temir_death = -6.0,
 	aldaci_alert = -11.0, aldaci_point = -14.0, aldaci_send = -12.0, aldaci_gasp = -13.0, aldaci_scream = -6.0, aldaci_death = -10.0,
@@ -781,6 +782,56 @@ func pura_death() -> Synth:
 
 
 ## Sincabın çıtırtısı: hızlanan diş tıkırtısı.
+## Aşçılar: demir kepçe, kaynar çorba, savrulan kazan, tahtaya inen satır.
+func kazanci_hook() -> Synth:
+	var s := Synth.new(0.5, false, 71)
+	s.noise(0.0, 0.16, 500.0, 1700.0, 1.6, 1.0, 0.02, 0.07)
+	s.noise(0.2, 0.2, 1500.0, 420.0, 1.8, 0.8, 0.03, 0.09)
+	s.tone(0.0, 0.3, 610.0, 590.0, 0.2)
+	return s
+
+
+func kazanci_clank() -> Synth:
+	var s := Synth.new(0.6, false, 72)
+	_anvil(s, 0.0, 330.0, 0.8, 0.3)
+	s.drum(0.0, 0.8, 92.0, 0.16)
+	return s
+
+
+func kazanci_splash() -> Synth:
+	var s := Synth.new(0.9, false, 73)
+	s.noise(0.0, 0.3, 700.0, 2200.0, 1.0, 1.0, 0.03, 0.14)
+	s.noise(0.12, 0.7, 5200.0, 3000.0, 1.4, 0.5, 0.06, 0.3)
+	for i in 6:
+		s.tone(0.1 + i * 0.05, 0.05, 420.0 + (i * 5 % 4) * 120.0, 760.0, 0.3)
+	return s
+
+
+func asci_chain() -> Synth:
+	var s := Synth.new(0.7, false, 74)
+	for i in 8:
+		var at := i * 0.08
+		s.tone(at, 0.05, 900.0 + (i * 7 % 5) * 130.0, 840.0, 0.4)
+	s.noise(0.0, 0.65, 180.0, 300.0, 2.0, 0.8, 0.2, 0.2)
+	return s
+
+
+func asci_whirl() -> Synth:
+	var s := Synth.new(0.8, false, 75)
+	for turn in 2:
+		s.noise(turn * 0.21, 0.24, 260.0, 900.0, 1.2, 1.0, 0.07, 0.1)
+		_anvil(s, turn * 0.21 + 0.03, 175.0, 0.25, 0.3)
+	return s
+
+
+func asci_chop() -> Synth:
+	var s := Synth.new(0.45, false, 76)
+	s.noise(0.0, 0.08, 2400.0, 900.0, 1.3, 1.0, 0.004, 0.03)
+	s.drum(0.05, 1.0, 120.0, 0.12)
+	s.tone(0.05, 0.2, 1240.0, 1220.0, 0.2)
+	return s
+
+
 ## Kulaklı: yarasa gibi şaklayan dil, yere inen kemik.
 func kulakli_click() -> Synth:
 	var s := Synth.new(0.65, false, 61)

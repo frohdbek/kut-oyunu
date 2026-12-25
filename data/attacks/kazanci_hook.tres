@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stamina_cost = 0.0
+windup = 0.6
+active = 0.18
+recovery = 0.2
+damage = 18.0
+knockback = -150.0
+force = 1
+block_stamina_cost = 28.0
+lunge_speed = 20.0
+size = Vector2(56, 24)
+offset = Vector2(38, -24)
+animation = "ladle_hook"
+slash_arc = false
+hit_stop_frames = 4
+shake = 2.5
+windup_sound = &"kazanci_windup"
+swing_sound = &"kazanci_hook"
+hit_sound = &"kazanci_clank"
+glint_offset = Vector2(20, -30)

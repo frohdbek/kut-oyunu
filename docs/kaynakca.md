@@ -357,6 +357,8 @@ Tasarım `CLAUDE.md` §2'de. Burada yalnızca dayanaklar var.
 - **Kaynak:** Mezara, ölenin öldürdüğü kişi sayısınca taş dikilir. Bu ruhlar öbür dünyada ölüye hizmet eder (Esin, s. 167).
 - **Oyunda:** Kutu çalınmış gölgeler, hanın zaferlerinde öldürülenlerin ruhlarıdır [YORUM].
 
+**Kazancı'nın vuruşları (OT-105):** Kurban etini kazanda pişiren uzman, kazana başkası yaklaşamaz (İnan s. 105): yaklaşanı çorbasıyla kovar [YORUM]. Kepçeyle çekmesi ve koç başıyla tos vurması [SERBEST].
+
 **Kazancı (ek not)**
 - Altay kurbanında eti pişiren iki uzmana "kazancı" denir. Kazana onlardan başkası yaklaşamaz (İnan, s. 105). Tepegöz'ün aşçısının adına ikinci bir dayanak.
 

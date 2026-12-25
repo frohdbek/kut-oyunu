@@ -1,9 +1,12 @@
 class_name Kazanci
 extends Enemy
-## Tepegöz'ün aşçısı. Yakındakine kepçe sallar, uzaktakinin önüne kazandaki kaynar çorbayı döker.
-## Kutu koparılınca kazan elinden kayar: çorba ayağının dibine dökülür, bir daha dökemez.
+## Tepegöz'ün aşçısı. Yakındakini kepçenin çanağıyla kendine çeker, ardından kazana daldırıp yüzüne kaynar çorba savurur.
+## Uzaktakinin önüne kazanı döker.
+## Kutu koparılınca kazan elinden kayar: çorba ayağının dibine dökülür, bir daha dökemez; savuracak çorbası da kalmaz,
+## çektiğine koç başıyla tos vurur (`bare_combo`).
 
 @export var pour_attack: AttackData
+@export var bare_combo: Array[AttackData] = [] ## Kazansızken
 @export var melee_range := 40.0 ## Bundan yakındaysa kepçe, uzaktaysa çorba
 @export var pour_cooldown := 5.0 ## İki döküş arası en az, sn
 
@@ -41,6 +44,8 @@ func can_attack() -> bool:
 		_pour_left = pour_cooldown
 	else:
 		_combo = stats.combo
+		if not has_pot and not bare_combo.is_empty():
+			_combo = bare_combo
 	return true
 
 

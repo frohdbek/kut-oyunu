@@ -34,8 +34,8 @@ var limb := 1.0 ## Uzuv kalınlığı
 func _init() -> void:
 	super()
 	zoom = 1.25
-	frame_size = Vector2i(136, 112)
-	foot = Vector2(68, 106)
+	frame_size = Vector2i(184, 112)
+	foot = Vector2(92, 106)
 	head_rows = HEAD
 	head_colors = HEAD_COLORS
 	head_anchor = Vector2(7, 9)
@@ -77,7 +77,7 @@ func _arm(canvas: Canvas, p: Dictionary, key: String, offset: Vector2) -> void:
 	var ramp := Palette.SALLOW if key == "hand" else Palette.DUST
 	var armed: bool = key == "hand" and not p.get("no_blade", false)
 	if armed:
-		draw_weapon(canvas, points[2], p.blade)
+		draw_weapon(canvas, points[2] + blade_direction(p.blade) * p.get("slide", 0.0), p.blade)
 	canvas.capsule(points[0], points[1], 2.9 * limb, 1.9 * limb, ramp)
 	canvas.capsule(points[1], points[2], 2.1 * limb, 1.6 * limb, ramp)
 	var wrist := points[1].lerp(points[2], 0.7)
@@ -113,6 +113,9 @@ func finish(canvas: Canvas, p: Dictionary) -> void:
 	super(canvas, p)
 	if p.get("tilt", 0.0) > 0.5:
 		_pots(canvas, p)
+	var fan: float = p.get("fan", 0.0)
+	if fan > 0.0:
+		_fan(canvas, shoulder(p) + Vector2(8, 0), fan)
 	var spill: float = p.get("spill", 0.0)
 	if spill <= 0.0 or pots == 0:
 		return
@@ -127,6 +130,35 @@ func finish(canvas: Canvas, p: Dictionary) -> void:
 	if spill >= 1.0:
 		for i in 6:
 			canvas.dot(lip + Vector2(8.0 + i * 3.0, -2.0 - (i % 2) * 3.0), BROTH[3])
+
+
+## Savrulan çorba: çanaktan açılan, uçta damlalara dağılan yelpaze.
+func _fan(canvas: Canvas, from: Vector2, open: float) -> void:
+	var count := 13
+	var far := 14.0 + 22.0 * minf(open, 1.1)
+	var outer := PackedVector2Array()
+	var inner := PackedVector2Array()
+	for ray in count:
+		var t := ray / float(count - 1)
+		var direction := Vector2.RIGHT.rotated(deg_to_rad(lerpf(-48.0, 40.0, t)))
+		var wobble := sin(ray * 2.4) * 2.2
+		var sag := Vector2(0, open * open * 6.0)
+		var belly_out := sin(t * PI)
+		var edge := from + direction * (far + wobble * belly_out) + sag
+		outer.append(edge)
+		# İç kenar: geride kalan diller
+		inner.append(from + direction * (far - (4.0 + (9.0 if ray % 3 == 1 else 3.0) * (1.4 - open)) * belly_out - 1.0) + sag * 0.7)
+		if ray % 2 == 0 or open >= 1.0:
+			var drop := from + direction * (far + 4.0 + absf(wobble) * 1.5 - (7.0 if ray % 2 else 0.0)) + sag * 1.7
+			drop.y = minf(drop.y, -1.0)
+			canvas.capsule(drop, drop, 1.0, 0.9, BROTH)
+	if open >= 1.0:
+		return
+	inner.reverse()
+	outer.append_array(inner)
+	canvas.cloth(outer, BROTH, 2)
+	for i in range(2, count - 2, 2): # Parlayan kabarcıklar
+		canvas.dot(outer[i].lerp(from, 0.08), BROTH[3], true)
 
 
 ## Kaynar ağzın ve altındaki korun ışığı; buhar.
@@ -208,35 +240,50 @@ func animations() -> Dictionary:
 		Chase_move = {fps = 7.0, loop = true, frames = gait(
 				pose({hip = Vector2(-1, -17.0), hand = Vector2(4, 11), far_hand = Vector2(6, 10), sway = 2.0}, ready),
 				8, 8.0, 3.0, 0.6, 1.0, 2.0)},
-		# Kepçeyi tepeden indirir
-		ladle_1_windup = {fps = 8.0, loop = false, frames = [
-			pose({lean = 24.0, hand = Vector2(2, 2), blade = 40.0}, ready),
-			pose({hip = Vector2(-3, -17), lean = 12.0, hand = Vector2(-3, -9), blade = -20.0, sway = -1.0}, ready),
-			pose({hip = Vector2(-4, -17), lean = 6.0, hand = Vector2(-6, -11), blade = -60.0, sway = -2.0, glow = 1.0}, ready),
-			pose({hip = Vector2(-4, -16.5), lean = 4.0, hand = Vector2(-7, -10), blade = -72.0, sway = -2.0, glow = 1.0}, ready),
+		# Kepçeyi mızrak gibi uzatıp çanağını alp'in ardına takar, kendine çeker
+		ladle_hook_windup = {fps = 7.0, loop = false, frames = [
+			pose({hip = Vector2(-3, -15.5), lean = 28.0, head = -12.0, near_foot = Vector2(-13, 0), hand = Vector2(-4, 5), far_hand = Vector2(5, 7), blade = 96.0}, ready),
+			pose({hip = Vector2(-6, -14.5), lean = 22.0, head = -12.0, near_foot = Vector2(-15, 0), hand = Vector2(-9, 3), far_hand = Vector2(3, 6), blade = 92.0, slide = -4.0, sway = -2.0, glow = 1.0}, ready),
+			pose({hip = Vector2(-7, -14), lean = 20.0, head = -12.0, near_foot = Vector2(-16, 0), hand = Vector2(-10, 3), far_hand = Vector2(3, 6), blade = 92.0, slide = -5.0, sway = -2.0, glow = 1.0}, ready),
 		]},
-		ladle_1_active = {fps = 8.0, loop = false, frames = [
-			pose({hip = Vector2(3, -16), lean = 34.0, far_foot = Vector2(12, 0), hand = Vector2(11, -2), blade = 70.0, sway = 4.0, glow = 1.0}, ready),
-			pose({hip = Vector2(4, -15), lean = 44.0, head = -14.0, far_foot = Vector2(13, 0), hand = Vector2(11, 8), blade = 140.0, sway = 5.0, glow = 1.0}, ready),
+		ladle_hook_active = {fps = 14.0, loop = false, frames = [
+			pose({hip = Vector2(5, -14.5), lean = 50.0, head = -26.0, near_foot = Vector2(-12, 0), far_foot = Vector2(14, 0), hand = Vector2(13, 1), far_hand = Vector2(9, 3), blade = 88.0, slide = 10.0, sway = 4.0, glow = 1.0}, ready),
+			pose({hip = Vector2(5, -14.5), lean = 52.0, head = -28.0, near_foot = Vector2(-12, 0), far_foot = Vector2(14, 0), hand = Vector2(13, 3), far_hand = Vector2(9, 4), blade = 96.0, slide = 10.0, sway = 4.0, glow = 1.0}, ready),
+			pose({hip = Vector2(-1, -15), lean = 28.0, head = -14.0, near_foot = Vector2(-12, 0), far_foot = Vector2(11, 0), hand = Vector2(6, 5), far_hand = Vector2(8, 7), blade = 98.0, slide = 2.0, sway = -3.0, glow = 1.0}, ready),
 		]},
-		ladle_1_recovery = {fps = 7.0, loop = false, frames = [
-			pose({hip = Vector2(4, -15), lean = 46.0, head = -14.0, far_foot = Vector2(13, 0), hand = Vector2(8, 12), blade = 170.0, sway = 2.0}, ready),
-			pose({hip = Vector2(3, -15), lean = 42.0, head = -12.0, far_foot = Vector2(12, 0), hand = Vector2(4, 12), blade = 180.0}, ready),
+		ladle_hook_recovery = {fps = 8.0, loop = false, frames = [
+			pose({hip = Vector2(-5, -15), lean = 18.0, head = -8.0, near_foot = Vector2(-14, 0), hand = Vector2(-5, 7), far_hand = Vector2(5, 8), blade = 100.0, slide = -3.0, sway = -3.0}, ready),
+			ready,
 		]},
-		# Yerden yukarı savurur
-		ladle_2_windup = {fps = 8.0, loop = false, frames = [
-			pose({hip = Vector2(2, -15), lean = 40.0, head = -12.0, far_foot = Vector2(11, 0), hand = Vector2(-5, 11), blade = 215.0}, ready),
-			pose({hip = Vector2(0, -15), lean = 38.0, head = -10.0, far_foot = Vector2(10, 0), hand = Vector2(-10, 8), blade = 240.0, sway = -1.0, glow = 1.0}, ready),
-			pose({hip = Vector2(-1, -14.5), lean = 36.0, head = -10.0, far_foot = Vector2(10, 0), hand = Vector2(-11, 6), blade = 252.0, sway = -2.0, glow = 1.0}, ready),
+		# Kepçeyi sırtındaki kazana daldırır, kaynar çorbayı yelpaze gibi yüze savurur
+		ladle_splash_windup = {fps = 7.0, loop = false, frames = [
+			pose({lean = 26.0, head = 0.0, hand = Vector2(1, -8), blade = -30.0}, ready),
+			pose({hip = Vector2(-1, -15.5), lean = 36.0, head = -8.0, hand = Vector2(-1, -12), blade = -128.0, slide = -11.0, glow = 1.0}, ready),
+			pose({hip = Vector2(-1, -15), lean = 38.0, head = -10.0, hand = Vector2(-1, -12), blade = -134.0, slide = -9.0, glow = 1.0}, ready),
+			pose({hip = Vector2(-4, -17), lean = 10.0, head = 0.0, hand = Vector2(-5, -12), blade = -70.0, sway = -2.0, glow = 1.0}, ready),
 		]},
-		ladle_2_active = {fps = 8.0, loop = false, frames = [
-			pose({hip = Vector2(5, -16), lean = 30.0, far_foot = Vector2(14, 0), hand = Vector2(12, 5), blade = 100.0, sway = 5.0, glow = 1.0}, ready),
-			pose({hip = Vector2(6, -17), lean = 22.0, far_foot = Vector2(15, 0), hand = Vector2(10, -7), blade = 34.0, sway = 5.0, glow = 1.0}, ready),
+		ladle_splash_active = {fps = 14.0, loop = false, frames = [
+			pose({hip = Vector2(2, -16), lean = 28.0, head = -8.0, far_foot = Vector2(12, 0), hand = Vector2(9, -8), blade = 55.0, fan = 0.45, sway = 4.0, glow = 1.0}, ready),
+			pose({hip = Vector2(4, -15.5), lean = 38.0, head = -14.0, far_foot = Vector2(13, 0), hand = Vector2(12, 1), blade = 94.0, fan = 0.85, sway = 5.0, glow = 1.0}, ready),
 		]},
-		ladle_2_recovery = {fps = 7.0, loop = false, frames = [
-			pose({hip = Vector2(5, -16.5), lean = 26.0, far_foot = Vector2(14, 0), hand = Vector2(5, -8), blade = 0.0, sway = 2.0}, ready),
-			pose({hip = Vector2(3, -16), lean = 34.0, far_foot = Vector2(11, 0), hand = Vector2(8, 6), blade = 100.0}, ready),
-			pose({hip = Vector2(1, -16.5), lean = 32.0, far_foot = Vector2(8, 0), hand = Vector2(4, 10), blade = 112.0}, ready),
+		ladle_splash_recovery = {fps = 7.0, loop = false, frames = [
+			pose({hip = Vector2(4, -15.5), lean = 40.0, head = -14.0, far_foot = Vector2(13, 0), hand = Vector2(11, 5), blade = 108.0, fan = 1.3, sway = 2.0}, ready),
+			pose({hip = Vector2(3, -15.5), lean = 38.0, head = -12.0, far_foot = Vector2(12, 0), hand = Vector2(8, 9), blade = 116.0}, ready),
+			ready,
+		]},
+		# Kazansız kalınca koç gibi tos vurur
+		butt_windup = {fps = 7.0, loop = false, frames = [
+			pose({hip = Vector2(-2, -16), lean = 18.0, head = -10.0, hand = Vector2(-6, 9), far_hand = Vector2(-3, 10), blade = 230.0}, ready),
+			pose({hip = Vector2(-6, -15.5), lean = -8.0, head = -26.0, near_foot = Vector2(-13, 0), hand = Vector2(-9, 6), far_hand = Vector2(-7, 7), blade = 245.0, sway = -2.0, glow = 1.0}, ready),
+			pose({hip = Vector2(-7, -15), lean = -12.0, head = -30.0, near_foot = Vector2(-14, 0), hand = Vector2(-10, 5), far_hand = Vector2(-8, 6), blade = 250.0, sway = -2.0, glow = 1.0}, ready),
+		]},
+		butt_active = {fps = 12.0, loop = false, frames = [
+			pose({hip = Vector2(6, -14.5), lean = 72.0, head = 22.0, far_foot = Vector2(15, 0), near_foot = Vector2(-10, 0), hand = Vector2(-10, 1), far_hand = Vector2(-9, 3), blade = 262.0, sway = 5.0, glow = 1.0}, ready),
+		]},
+		butt_recovery = {fps = 7.0, loop = false, frames = [
+			pose({hip = Vector2(6, -14), lean = 74.0, head = 26.0, far_foot = Vector2(15, 0), hand = Vector2(-8, 5), far_hand = Vector2(-6, 6), blade = 240.0}, ready),
+			pose({hip = Vector2(3, -15), lean = 50.0, head = 6.0, far_foot = Vector2(12, 0), hand = Vector2(2, 11), blade = 160.0}, ready),
+			ready,
 		]},
 		# Kazanı omzunun üstünden öne devirir
 		pour_windup = {fps = 6.0, loop = false, frames = [

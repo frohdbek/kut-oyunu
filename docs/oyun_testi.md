@@ -312,5 +312,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-102:** Aldaçı'nın kulağı ve asası gitti; ince, uzun, süzülen bir örtü oldu. Vurmaz: uzaktan ölü yüzü yollar, dibine girene örtüsünü açar. Büyüyü susturan halkası aynı (150 px). Canı aynı, vuruşları 24 → 22 ve 24.
 - **OT-103:** Temir Kan kulaksız, iri ve köşeli bir demir bey oldu. Pul düzeni ve kızgın demir aynı, pullar artık çizimde de düşüyor. Omuz, ayak basma ve zincirli çokmar yalnızca onun. Canı ve pul payı aynı; vuruşları 34/38/44 → 34/32/32 ve 44.
 - **OT-104:** Kulaklı'nın görünüşü ve sesle avlanması aynı. İki vuruşu değişti: yakında tokmağıyla yeri döver, uzaktaki sese körlemesine atılır. Koşarken sesi gelen yere gider, alp'e değil. Hasarlar aynı (34, 30).
+- **OT-105:** Kazancı artık kepçesini tokmak gibi indirmiyor: çanağını alp'in ardına takıp çeker, sonra yüzüne çorba savurur. Kazansız kalınca tos vurur. Kazan dökmesi aynı; kombonun toplamı yine 42.
 
 ## Ertelenenler
