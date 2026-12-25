@@ -527,7 +527,7 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Yutpa (OD-11e):** Canlıyı diri diri yutan yeraltı canavarı (Ögel M1 s. 441); Er Yutpa'nın üst dudağı göğü, alt dudağı yeri kaplar (Ögel M2 s. 565–566). Ruhun içeriden kutunu koparması [YORUM].
 - **Yutpa'nın görünüşü (OT-32):** Timsaha benzer; koyu kestane renkli, kalın örgülü, uzun boyunlu, büyük ağızlı, dört kısa ayaklı, uzun çatal kuyruklu (Ögel M1 s. 440–441). Bakır göz aynı yerde Abra için geçer, sırt levhaları [YORUM].
 - **Üzüt'ün görünüşü (OT-31):** Üzüt ölü ruhudur, ona aş verilir (İnan, dizin ve Uygurca metin). Mezar keçesi, kurukafa ve göğsündeki kor [UYDURMA].
-- **Temir Kan (OD-11f):** Erlik'in oğullarından biri (İnan s. 40). Demirhanenin bekçisi olması, demir pulları ve örs çekici [YORUM].
+- **Temir Kan (OD-11f):** Erlik'in oğullarından biri (İnan s. 40). Biçimi "demir çokmarlı demir dev, demirden bir dağ gibi" sözünden (Ögel M2 s. 435); kara demirciler kötü ruhların temsilcisidir (Ögel M1). Demirhanenin bekçisi olması ve demir pulları [YORUM]; ocak göğsü, sivri tulgası, zinciri kolundan boşalan çokmarı [SERBEST] (OT-103).
 - **Erlik'in görünüşü (OD-11g):** Hakan olması (İnan s. 15, 39–40); taç, boynuz, kara bıyık ve sakal [YORUM], eldeki kitaplarda sayfası doğrulanmadı.
 - **Boss adlarının Göktürk yazısı (OD-13):** Harfler Unicode Old Turkic çizelgesinden; adların bu yazıyla yazılışı [YORUM] (yazıtlarda geçmezler).
 - **Yuvadan inen dal ve kök eşiği (OD-24), ak kayın karolar (OD-25):** Ağacın kayın olması ve kertikli çıkış kaynaklıdır (bkz. Bölge 4); eşiğin biçimi [UYDURMA].

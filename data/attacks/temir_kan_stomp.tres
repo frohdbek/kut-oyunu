@@ -4,21 +4,22 @@
 
 [resource]
 script = ExtResource("1")
-windup = 0.45
-active = 0.12
-recovery = 0.9
-damage = 38.0
+windup = 0.55
+active = 0.14
+recovery = 0.85
+damage = 32.0
 poise_damage = 40.0
-knockback = 190.0
+knockback = 170.0
 force = 2
+can_be_parried = false
+radial = true
 stamina_cost = 0.0
-lunge_speed = 90.0
-size = Vector2(48, 36)
-offset = Vector2(30, -22)
-animation = "kulakli_2"
+size = Vector2(108, 14)
+offset = Vector2(14, -7)
+animation = "stomp"
+slash_arc = false
 hit_stop_frames = 5
 shake = 5.0
-swing_sound = &"swing_heavy"
+swing_sound = &"temir_stomp"
 hit_sound = &"hit_heavy"
-glint_offset = Vector2(-26, -10)
-slash_angles = Vector2(-80, 120)
+glint_offset = Vector2(26, -24)

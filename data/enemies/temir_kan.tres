@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
-[ext_resource type="Resource" path="res://data/attacks/temir_kan_1.tres" id="3"]
-[ext_resource type="Resource" path="res://data/attacks/temir_kan_2.tres" id="4"]
+[ext_resource type="Resource" path="res://data/attacks/temir_kan_shove.tres" id="3"]
+[ext_resource type="Resource" path="res://data/attacks/temir_kan_stomp.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -16,10 +16,10 @@ move_speed = 38.0
 turn_delay = 0.45
 detection_range = 200.0
 lose_range = 320.0
-attack_range = 50.0
+attack_range = 62.0
 attack_cooldown = 1.0
 cooldown_variance = 0.4
 combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
-alert_sound = &"golge_alert"
-death_sound = &"golge_death"
+alert_sound = &"temir_alert"
+death_sound = &"temir_death"
 heavy_stagger = 0.5

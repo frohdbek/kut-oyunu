@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/temir_kan/cokmar.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+windup = 0.95
+active = 1.9
+recovery = 0.55
+damage = 32.0
+poise_damage = 40.0
+knockback = 170.0
+force = 1
+can_be_parried = false
+stamina_cost = 0.0
+block_stamina_cost = 26.0
+projectile = ExtResource("2")
+size = Vector2(1, 1)
+offset = Vector2(40, -20)
+animation = "throw"
+slash_arc = false
+hit_stop_frames = 5
+shake = 4.0
+windup_sound = &"temir_chain"
+swing_sound = &"temir_throw"
+hit_sound = &"temir_clang"
+glint_offset = Vector2(-30, -92)

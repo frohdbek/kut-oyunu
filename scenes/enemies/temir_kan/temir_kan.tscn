@@ -14,13 +14,28 @@
 [ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="bar"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_idle.gd" id="idle"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase"]
-[ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://scenes/enemies/temir_kan/temir_kan_attack.gd" id="attack"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
+[ext_resource type="Resource" path="res://data/attacks/temir_kan_throw.tres" id="throw"]
+[ext_resource type="Script" path="res://scripts/components/eye_glow.gd" id="glow_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temir_kan_glow_frames.tres" id="glow"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temir_kan_0_frames.tres" id="p0"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temir_kan_0_glow_frames.tres" id="g0"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temir_kan_1_frames.tres" id="p1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temir_kan_1_glow_frames.tres" id="g1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temir_kan_2_frames.tres" id="p2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temir_kan_2_glow_frames.tres" id="g2"]
+
+[sub_resource type="CanvasItemMaterial" id="unlit"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(30, 58)
+size = Vector2(38, 60)
+
+[sub_resource type="RectangleShape2D" id="target"]
+size = Vector2(46, 74)
 
 [node name="TemirKan" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -31,13 +46,17 @@ stats = ExtResource("stats")
 once_id = "temir_kan"
 slam_attack = ExtResource("slam")
 iron_attack = ExtResource("iron")
+throw_attack = ExtResource("throw")
+plate_frames = Array[SpriteFrames]([ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("frames")])
+plate_glows = Array[SpriteFrames]([ExtResource("g0"), ExtResource("g1"), ExtResource("g2"), ExtResource("glow")])
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
 script = ExtResource("shadow_script")
+half_width = 26.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -29)
+position = Vector2(0, -30)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -50,17 +69,25 @@ telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-68, -108)
+offset = Vector2(-94, -136)
+
+[node name="Glow" type="AnimatedSprite2D" parent="Visual"]
+material = SubResource("unlit")
+sprite_frames = ExtResource("glow")
+animation = &"Idle"
+centered = false
+offset = Vector2(-94, -136)
+script = ExtResource("glow_script")
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -29)
+position = Vector2(0, -37)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("hurtbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-shape = SubResource("body")
+shape = SubResource("target")
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 0
@@ -71,7 +98,7 @@ script = ExtResource("hitbox")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 
 [node name="FloorCheck" type="RayCast2D" parent="."]
-position = Vector2(14, -4)
+position = Vector2(24, -4)
 target_position = Vector2(0, 12)
 enabled = false
 
@@ -81,9 +108,9 @@ script = ExtResource("health")
 [node name="HealthBar" type="Control" parent="."]
 visible = false
 offset_left = -16.0
-offset_top = -82.0
+offset_top = -108.0
 offset_right = 16.0
-offset_bottom = -78.0
+offset_bottom = -104.0
 mouse_filter = 2
 script = ExtResource("bar")
 

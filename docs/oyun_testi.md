@@ -310,5 +310,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-100:** Obanın kayını artık Gözcü Sırtı'nda devrilen ağacın çizimi: dolgun taç, ak gövde, dallarında bezler. Rengi günle döner, gecesi Gözcü Sırtı'ndaki renktir. Eski çizim silindi.
 - **OT-101:** Yek baştan çizildi ve kendi davranışını aldı: alçak, silahsız, tavanda bekleyip düşer, sıçrar, duvardan geri atılır; sürüden aynı anda yalnızca biri hazırlanır. Canı 120 → 105, vuruşları 22/28 → 26/28. Erlik'in çağırdığı iki Yek de aynı yaratıktır.
 - **OT-102:** Aldaçı'nın kulağı ve asası gitti; ince, uzun, süzülen bir örtü oldu. Vurmaz: uzaktan ölü yüzü yollar, dibine girene örtüsünü açar. Büyüyü susturan halkası aynı (150 px). Canı aynı, vuruşları 24 → 22 ve 24.
+- **OT-103:** Temir Kan kulaksız, iri ve köşeli bir demir bey oldu. Pul düzeni ve kızgın demir aynı, pullar artık çizimde de düşüyor. Omuz, ayak basma ve zincirli çokmar yalnızca onun. Canı ve pul payı aynı; vuruşları 34/38/44 → 34/32/32 ve 44.
 
 ## Ertelenenler

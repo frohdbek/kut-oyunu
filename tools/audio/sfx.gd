@@ -40,6 +40,7 @@ const PEAKS := {
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
 	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
+	temir_alert = -8.0, temir_groan = -13.0, temir_stomp = -5.0, temir_chain = -13.0, temir_throw = -9.0, temir_clang = -5.0, temir_death = -6.0,
 	aldaci_alert = -11.0, aldaci_point = -14.0, aldaci_send = -12.0, aldaci_gasp = -13.0, aldaci_scream = -6.0, aldaci_death = -10.0,
 	yek_alert = -11.0, yek_hiss = -12.0, yek_click = -16.0, yek_death = -9.0,
 	abirga_hiss = -11.0, abirga_death = -9.0,
@@ -779,6 +780,72 @@ func pura_death() -> Synth:
 
 
 ## Sincabın çıtırtısı: hızlanan diş tıkırtısı.
+## Temir Kan: örse inen çekiç, sürtünen levha, zincir. İçinde konuşan bir ağız yoktur.
+func _anvil(s: Synth, at: float, pitch: float, level: float, ring: float) -> void:
+	for part: Array in METAL:
+		s.tone(at, ring * part[1], pitch * part[0], pitch * part[0] * 0.995, level * part[1])
+	s.noise(at, 0.05, 3200.0, 900.0, 1.2, level, 0.001, 0.02)
+
+
+func temir_alert() -> Synth:
+	var s := Synth.new(1.6, false, 51)
+	_anvil(s, 0.0, 196.0, 0.8, 0.9)
+	_anvil(s, 0.34, 147.0, 1.0, 1.1)
+	s.drum(0.34, 1.0, 44.0, 0.4)
+	s.noise(0.5, 0.9, 260.0, 120.0, 2.0, 0.5, 0.2, 0.5)
+	return s
+
+
+func temir_groan() -> Synth:
+	var s := Synth.new(0.7, false, 52)
+	for i in 5:
+		s.noise(i * 0.11, 0.13, 900.0 - i * 90.0, 420.0, 6.0, 0.8, 0.02, 0.06)
+	s.tone(0.0, 0.6, 78.0, 58.0, 0.6)
+	return s
+
+
+func temir_stomp() -> Synth:
+	var s := Synth.new(1.0, false, 53)
+	s.drum(0.0, 1.2, 36.0, 0.45)
+	_anvil(s, 0.0, 110.0, 0.5, 0.4)
+	s.noise(0.02, 0.5, 700.0, 160.0, 1.0, 0.7, 0.003, 0.22)
+	return s
+
+
+func temir_chain() -> Synth:
+	var s := Synth.new(0.95, false, 54)
+	for i in 14:
+		var at := i * 0.062 + (i % 3) * 0.008
+		s.tone(at, 0.05, 1500.0 + (i * 7 % 5) * 210.0, 1300.0, 0.45)
+		s.noise(at, 0.03, 4200.0, 2200.0, 2.0, 0.5, 0.001, 0.012)
+	for turn in 3: # Başının üstünde dönen ağırlık
+		s.noise(turn * 0.3, 0.28, 240.0, 520.0, 1.6, 0.7, 0.12, 0.1)
+	return s
+
+
+func temir_throw() -> Synth:
+	var s := Synth.new(0.7, false, 55)
+	s.noise(0.0, 0.4, 300.0, 1100.0, 1.2, 1.0, 0.04, 0.2)
+	for i in 9:
+		s.tone(0.03 + i * 0.045, 0.05, 1700.0 - i * 60.0, 1400.0, 0.4)
+	return s
+
+
+func temir_clang() -> Synth:
+	var s := Synth.new(0.9, false, 56)
+	_anvil(s, 0.0, 233.0, 1.0, 0.6)
+	s.drum(0.0, 0.9, 58.0, 0.2)
+	return s
+
+
+func temir_death() -> Synth:
+	var s := Synth.new(2.2, false, 57)
+	for i in 6: # Levhalar birer birer yere düşer
+		_anvil(s, [0.0, 0.22, 0.5, 0.66, 0.95, 1.3][i], [220.0, 165.0, 247.0, 139.0, 185.0, 98.0][i], 1.0 - i * 0.1, 0.5 + i * 0.1)
+	s.drum(1.3, 1.3, 34.0, 0.6)
+	return s
+
+
 ## Aldaçı: kirli, gevşemiş bir davula tek vuruş, ardında soluksuz bir ağız.
 func aldaci_alert() -> Synth:
 	var s := Synth.new(1.4, false, 41)
