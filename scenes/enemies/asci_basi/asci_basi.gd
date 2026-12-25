@@ -1,14 +1,14 @@
 class_name AsciBasi
 extends Kazanci
-## Aşçıbaşı: Tepegöz'ün başaşçısı, kazancıların ulusu. İki kazan taşır.
+## Aşçıbaşı: Tepegöz'ün başaşçısı, kazancıların ulusu. İki kazanı omzundaki boyunduruğun iki ucunda taşır.
+## Yakındakine göbeğiyle toslar, ardından boyunduruğu çevirir: kazanlar iki yanda savrulur (altından geçilmez, takla ya da kalkan).
 ## İki kazanı varken uzaktakine ikisini birden boşaltır: önüne üç gölcüklük kaynar sel yayılır (`flood_attack`).
 ## Tek kazanla Kazancı gibi döker. Ruh kutunu her kopardığında bir kazan elinden kayar; ikisi de gidince öfkelenir:
-## kepçe kombosu üç vuruşa çıkar, sonuncusu yere serer (`rage_attack`).
+## satır ağızlı kepçesiyle et doğrar gibi üç kez vurarak yürür, sonuncusu yere serer (`bare_combo`).
 
 @export var pot_count := 2
 @export var flood_attack: AttackData ## İki kazanı birden döküş
 @export var flood_offsets: Array[float] = [40.0, 80.0, 120.0] ## Selin gölcükleri, px
-@export var rage_attack: AttackData ## Kazansız kombonun üçüncü vuruşu
 
 var pots := 2
 
@@ -26,10 +26,6 @@ func can_attack() -> bool:
 		return false
 	if _combo.size() == 1 and _combo[0] == pour_attack and pots >= 2 and flood_attack != null:
 		_combo = [flood_attack]
-	elif pots == 0 and rage_attack != null and _combo == stats.combo:
-		var raging: Array[AttackData] = stats.combo.duplicate()
-		raging.append(rage_attack)
-		_combo = raging
 	return true
 
 

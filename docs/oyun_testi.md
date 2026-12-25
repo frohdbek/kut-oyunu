@@ -313,5 +313,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-103:** Temir Kan kulaksız, iri ve köşeli bir demir bey oldu. Pul düzeni ve kızgın demir aynı, pullar artık çizimde de düşüyor. Omuz, ayak basma ve zincirli çokmar yalnızca onun. Canı ve pul payı aynı; vuruşları 34/38/44 → 34/32/32 ve 44.
 - **OT-104:** Kulaklı'nın görünüşü ve sesle avlanması aynı. İki vuruşu değişti: yakında tokmağıyla yeri döver, uzaktaki sese körlemesine atılır. Koşarken sesi gelen yere gider, alp'e değil. Hasarlar aynı (34, 30).
 - **OT-105:** Kazancı artık kepçesini tokmak gibi indirmiyor: çanağını alp'in ardına takıp çeker, sonra yüzüne çorba savurur. Kazansız kalınca tos vurur. Kazan dökmesi aynı; kombonun toplamı yine 42.
+- **OT-106:** Aşçıbaşı'nın kazanları boyunduruğun iki ucuna asıldı, silueti Kazancı'dan ayrıldı. Göbek tosu, savrulan kazanlar ve kazansız kalınca doğrama yalnızca onun. Hasarları eskisine yakın (60; kazansız 84, eskiden 96, ama daha hızlı).
 
 ## Ertelenenler

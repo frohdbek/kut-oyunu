@@ -5,7 +5,10 @@
 [ext_resource type="Resource" path="res://data/enemies/asci_basi.tres" id="stats"]
 [ext_resource type="Resource" path="res://data/attacks/kazanci_pour.tres" id="pour"]
 [ext_resource type="Resource" path="res://data/attacks/asci_basi_flood.tres" id="flood"]
-[ext_resource type="Resource" path="res://data/attacks/asci_basi_ladle_3.tres" id="rage"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack_data"]
+[ext_resource type="Resource" path="res://data/attacks/asci_basi_chop_1.tres" id="chop1"]
+[ext_resource type="Resource" path="res://data/attacks/asci_basi_chop_2.tres" id="chop2"]
+[ext_resource type="Resource" path="res://data/attacks/asci_basi_chop_3.tres" id="chop3"]
 [ext_resource type="Script" path="res://scripts/components/sprite_visual.gd" id="visual"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/asci_basi_frames.tres" id="frames"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/asci_basi_bos_frames.tres" id="pots0"]
@@ -18,7 +21,7 @@
 [ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="bar"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_idle.gd" id="idle"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase"]
-[ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="attack"]
+[ext_resource type="Script" path="res://scenes/enemies/kazanci/kazanci_attack.gd" id="attack"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
@@ -36,7 +39,7 @@ stats = ExtResource("stats")
 pot_frames = Array[SpriteFrames]([ExtResource("pots0"), ExtResource("pots1"), ExtResource("pots2")])
 pour_attack = ExtResource("pour")
 flood_attack = ExtResource("flood")
-rage_attack = ExtResource("rage")
+bare_combo = Array[ExtResource("attack_data")]([ExtResource("chop1"), ExtResource("chop2"), ExtResource("chop3")])
 once_id = "asci_basi"
 pour_cooldown = 2.6
 
@@ -108,6 +111,7 @@ script = ExtResource("chase")
 
 [node name="Attack" type="Node" parent="StateMachine"]
 script = ExtResource("attack")
+body_gap = 32.0
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("hurt")

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Aşçıbaşı testi (OD-15): iki kazanla uzaktakinin önüne üç gölcüklük sel yayar; tek kazanla tek gölcük döker;
-## kazansız kalınca kepçe kombosu üç vuruşa çıkar, sonuncusu yere serer.
+## yakındakine göbeğiyle toslar ve boyunduruktaki kazanları savurur; kazansız kalınca üç kez doğrar, sonuncusu yere serer (OT-106).
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_asci_basi.gd
 
 const ARENA := Vector2(2450.0, 256.0)
@@ -53,8 +53,19 @@ func _run() -> void:
 	_check("tek kazanla tek gölcük", _spills() == 1)
 
 	await _setup(28.0)
+	_player.is_invulnerable = true
+	var moves: Array[String] = []
+	for i in 260:
+		await physics_frame
+		if _chief.hitbox.phase == ACTIVE and _chief.hitbox.attack.animation not in moves:
+			moves.append(_chief.hitbox.attack.animation)
+	_player.is_invulnerable = false
+	_check("yakında göbek ve savrulan kazanlar %s" % [moves], moves == ["belly", "whirl"])
+
+	await _setup(28.0)
 	_chief.pots = 0
 	_chief.has_pot = false
+	_chief.state_machine.transition_to(&"Chase")
 	_player.health.reset()
 	_player.is_invulnerable = true
 	var seen: Array[String] = []
@@ -64,7 +75,7 @@ func _run() -> void:
 			seen.append(_chief.hitbox.attack.resource_path)
 		if seen.size() >= 3:
 			break
-	_check("kazansız üç vuruşluk kombo (%d)" % seen.size(), seen.size() >= 3 and seen[2].ends_with("asci_basi_ladle_3.tres"))
+	_check("kazansız üç kez doğruyor (%d)" % seen.size(), seen.size() >= 3 and seen[2].ends_with("asci_basi_chop_3.tres"))
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
 

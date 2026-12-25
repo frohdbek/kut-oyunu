@@ -4,22 +4,23 @@
 
 [resource]
 script = ExtResource("1")
-windup = 0.6
-active = 0.1
-recovery = 0.25
-damage = 30.0
-knockback = 110.0
-force = 1
 stamina_cost = 0.0
+windup = 0.6
+active = 0.18
+recovery = 0.2
+damage = 28.0
+knockback = 120.0
+force = 1
 block_stamina_cost = 32.0
-lunge_speed = 60.0
-size = Vector2(40, 36)
-offset = Vector2(26, -22)
-animation = "ladle_1"
+lunge_speed = 170.0
+size = Vector2(38, 44)
+offset = Vector2(20, -28)
+animation = "belly"
+slash_arc = false
 hit_stop_frames = 4
-shake = 3.5
+shake = 4.0
 impact_shake = 2.0
 windup_sound = &"kazanci_windup"
 swing_sound = &"swing_heavy"
-glint_offset = Vector2(-48, -77)
-slash_angles = Vector2(-150, 50)
+hit_sound = &"hit_heavy"
+glint_offset = Vector2(12, -52)

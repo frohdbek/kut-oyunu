@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stamina_cost = 0.0
+windup = 0.7
+active = 0.42
+recovery = 0.75
+damage = 32.0
+knockback = 170.0
+force = 2
+can_be_parried = false
+radial = true
+block_stamina_cost = 36.0
+lunge_speed = 70.0
+size = Vector2(124, 26)
+offset = Vector2(0, -36)
+animation = "whirl"
+slash_arc = false
+hit_stop_frames = 5
+shake = 5.0
+windup_sound = &"asci_chain"
+swing_sound = &"asci_whirl"
+hit_sound = &"kazanci_clank"
+glint_offset = Vector2(26, -48)
