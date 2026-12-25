@@ -307,5 +307,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
   - 10. odadan hendek çıktı; atlama artık gün batımında öğrenilir. Eski yarım kayıtlar hendeği hiç görmez, Ak Yazı'da karşılaşır.
   - Gözcü ateşinin ardındaki çit kalktı, kopuk ip önünde seçilmiyordu.
 - **OT-99:** Gün batımında zemin ekranın alt dörtte birine indi (üstten 203 px). Kamera artık zıplamayı izlemez, inişi izler; hendeklerin dibi görünür. Domuz dövüşünde zemin can barının 60 px kadar üstünde. Açılışta kamera biraz daha alçaktan başlar ki zemin baştan görünsün. Gözcü Sırtı ve öbür bölümler değişmedi.
+- **OT-100:** Obanın kayını artık Gözcü Sırtı'nda devrilen ağacın çizimi: dolgun taç, ak gövde, dallarında bezler. Rengi günle döner, gecesi Gözcü Sırtı'ndaki renktir. Eski çizim silindi.
 
 ## Ertelenenler

@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://scenes/levels/floor_look.gd" id="bakis"]
 [ext_resource type="Script" path="res://scenes/levels/giris/gun_batimi.gd" id="bolum"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="canli"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/ak_kayin_frames.tres" id="kayin"]
 [ext_resource type="Script" path="res://scenes/levels/giris/bozkir_kamerasi.gd" id="kamera"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/gun_batimi_dortnal.wav" id="dortnal"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/yilki_frames.tres" id="doru"]
@@ -44,6 +45,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/gun_batimi.wav" id="ortam"]
 [ext_resource type="Script" path="res://scenes/levels/giris/bozkir_saati.gd" id="saat"]
 [ext_resource type="Script" path="res://scenes/objects/giris/yilki_surusu.gd" id="suru"]
+
+[sub_resource type="Gradient" id="kayinrengi"]
+offsets = PackedFloat32Array(0, 0.45, 0.7, 1)
+colors = PackedColorArray(1.12, 1, 0.8, 1, 1, 0.72, 0.6, 1, 0.55, 0.42, 0.55, 1, 0.34, 0.32, 0.5, 1)
 
 [sub_resource type="Gradient" id="uzak"]
 offsets = PackedFloat32Array(0, 0.45, 0.7, 1)
@@ -204,8 +209,19 @@ script = ExtResource("saat")
 far_tints = SubResource("uzak")
 near_tints = SubResource("yakin")
 oba_tints = SubResource("obarengi")
+kayin_tints = SubResource("kayinrengi")
 
 [node name="Oba" type="Node2D" parent="Saat" unique_id=114049469]
+
+[node name="Kayin" type="AnimatedSprite2D" parent="Saat/Oba"]
+texture_filter = 2
+position = Vector2(15, 2)
+scale = Vector2(0.62, 0.62)
+sprite_frames = ExtResource("kayin")
+animation = &"Idle"
+autoplay = "Idle"
+centered = false
+offset = Vector2(-76, -137)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Saat/Oba" unique_id=1788897912]
 sprite_frames = ExtResource("oba")

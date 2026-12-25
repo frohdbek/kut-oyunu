@@ -10,7 +10,6 @@ const SIZES := { ## kare, ayak
 }
 const FAR_FELT: Array[Color] = [Color("4e414b"), Color("75636a"), Color("a08a83"), Color("d3bc9e")]
 const FAR_GROUND: Array[Color] = [Color("43363f"), Color("5c4b50")]
-const FAR_LEAF: Array[Color] = [Color("4a4038"), Color("6d5b3f"), Color("977b45"), Color("c9a85c")]
 ## Sağlam obanın çadırları: x, yarı genişlik, yükseklik
 const YURTS: Array[Vector3] = [Vector3(-118, 11, 15), Vector3(-90, 14, 19), Vector3(-58, 11, 15), Vector3(-26, 17, 23), Vector3(54, 14, 19), Vector3(86, 17, 22), Vector3(120, 11, 15)]
 
@@ -80,7 +79,7 @@ func _peg(canvas: Canvas, is_snapped: bool) -> void:
 		canvas.ellipse(Vector2(-10 + i * 4.6, -0.4), Vector2(3.2, 1.6 + noise(i, 4.0)), [TIMBER[0], TIMBER[1], TIMBER[2], TIMBER[2]] as Array[Color])
 
 
-## Uzaktan sağlam oba: ak çadırlar, tepelerinden tüten duman, ortalarında ulu kayın. Işık batıdan, soldan gelir.
+## Uzaktan sağlam oba: ak çadırlar, tepelerinden tüten duman. Ortalarındaki ulu kayın ayrı çizimdir (`ak_kayin`): gece devrilen ağacın kendisi. Işık batıdan, soldan gelir.
 func _whole_camp(canvas: Canvas, wave: float) -> void:
 	for x in range(-160, 160):
 		var crest := int(pow(absf(x) / 160.0, 4.0) * 22.0 + noise(floorf(x / 5.0), 12.0) * 1.5)
@@ -88,17 +87,6 @@ func _whole_camp(canvas: Canvas, wave: float) -> void:
 			canvas.dot(Vector2(x, y), FAR_GROUND[1 if y < crest + 2 else 0])
 	for i in YURTS.size():
 		_smoke(canvas, Vector2(YURTS[i].x, -YURTS[i].z), fposmod(wave + i * 0.29, 1.0), i)
-	# Kayın: ak gövde, güneş vurmuş yapraklar
-	canvas.capsule(Vector2(14, 1), Vector2(15, -40), 2.2, 1.3, [Color("5d5055"), Color("9b8b86"), Color("cbb9a6"), Color("ead9bd")] as Array[Color])
-	for side: Array in [[-13, -46], [12, -50], [-8, -58], [7, -62]]:
-		canvas.capsule(Vector2(14.6, -28), Vector2(14.6 + side[0], side[1]), 1.1, 0.7, FAR_LEAF)
-	for i in 210:
-		var angle := noise(i, 1.0) * TAU
-		var reach := sqrt(noise(i, 2.0))
-		var at := Vector2(15 + cos(angle) * reach * 21.0, -53 + sin(angle) * reach * 21.0)
-		var tone := 3 if cos(angle) < -0.3 and sin(angle) < 0.3 else 2 if cos(angle) < 0.3 else 1
-		canvas.dot(at, FAR_LEAF[tone if i % 5 else 0])
-		canvas.dot(at + Vector2(1, 0), FAR_LEAF[maxi(tone - 1, 0)])
 	for yurt in YURTS:
 		_far_yurt(canvas, yurt)
 	for i in 34: # Ağıl çiti

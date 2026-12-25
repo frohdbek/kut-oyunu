@@ -9,9 +9,10 @@ extends Node2D
 @export var far_tints: Gradient
 @export var near_tints: Gradient
 @export var oba_tints: Gradient
-@export var oba_from := Vector2(62, 53) ## Obanın ekran ortasına göre yeri; başta ve sonda
+@export var kayin_tints: Gradient ## Ulu kayın, gece Gözcü Sırtı'nda devrilecek olan ağaçtır
+@export var oba_from := Vector2(62, 41) ## Obanın ekran ortasına göre yeri; başta ve sonda
 @export var oba_to := Vector2(150, 50)
-@export var oba_rise := 54.0 ## Son yokuşta alp geriye bakınca oba sırtın üstünden görünür, px
+@export var oba_rise := 40.0 ## Son yokuşta alp geriye bakınca oba sırtın üstünden görünür, px
 @export var oba_shrink := 0.55
 @export var hill_color := Color8(67, 54, 63) ## Obanın çizimindeki tepenin rengi
 @export var hill_from := 0.6 ## Oba bu uzaklıktan sonra bir tepenin üstünde durur; tepe sırtın ardına kadar iner
@@ -29,6 +30,7 @@ var _time := 0.0
 @onready var far: CanvasItem = level.get_node(^"Background/Far")
 @onready var near: CanvasItem = level.get_node(^"Background/Near")
 @onready var oba: Node2D = $Oba
+@onready var kayin: CanvasItem = $Oba/Kayin
 @onready var lamps: Node2D = $Oba/Lamps
 
 var _hill := Polygon2D.new()
@@ -63,6 +65,7 @@ func _process(delta: float) -> void:
 	($Oba/Sprite as CanvasItem).self_modulate = oba_tints.sample(hour)
 	_hill.visible = distance > hill_from
 	_hill.color = hill_color * oba_tints.sample(hour)
+	kayin.modulate = kayin_tints.sample(hour)
 	var lit := smoothstep(0.62, 0.86, hour)
 	for i in lamps.get_child_count():
 		var light: Sprite2D = lamps.get_child(i)

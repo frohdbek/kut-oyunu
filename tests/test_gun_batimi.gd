@@ -211,6 +211,7 @@ func _test_fire() -> void:
 	await _until(func() -> bool: return absf(_p.velocity.x) < 1.0, 200)
 	_took("son bozkır")
 	_check("son bozkırda zemin alt dörtte birde (%.0f)" % _ground_line(), absf(_ground_line() - 203.0) < 12.0)
+	_check("ufuktaki kayın gece devrilecek ağacın kendisi", _level.clock.kayin.sprite_frames == load("res://assets/sprites/ak_kayin_frames.tres"))
 	_check("yıldızlı gece, obanın ışıkları yanık", _level.clock.night.modulate.a > 0.95 and _level.clock.lamps.get_child(0).modulate.a > 0.4)
 	_check("ateşe varınca bağlama ipucu", _level._find_lesson() == &"bagla")
 	_pilot.tap(&"interact")
