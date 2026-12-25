@@ -208,6 +208,7 @@ Bölgeler birbirine bağlı (metroidvania benzeri kısayollar ve kapılar). Dün
 ### Girişin başı: Gün batımı
 `scenes/levels/giris/gun_batimi.tscn` (1600 × 39; plan `docs/giris_bolumu.md`). Yeni oyun burada başlar (`GameManager.START_LEVEL`), gözcü ateşinde uyuyunca Gözcü Sırtı'na (`GOZCU`) geçer. Oba sağlamdır, doğaüstü hiçbir şey gösterilmez ve söylenmez. Haritası `gun_batimi_ot93.js`; `tests/test_gun_batimi.gd` tuşlarla oynar, süreleri ölçer.
 - Batı soldur: bölüm **sağdan sola** akar, yerler obadan uzaklıkla ölçülür (`GunBatimi.AT`, karo). Saat (`BozkirSaati`) ilerledikçe altından kızıla, yıldızlara döner; haritada yeri yoktur
+- **Kamera** (`BozkirKamerasi`): zemin ekranın alt dörtte birindedir (`ground_line` 203, dövüşte `fight_line` 194); zıplayan alp'i izlemez, alçalan zemini izler
 - **Akış:** tuşla geçilen açılış (tek kamera, alp'e iner) → yılkının içindeki Boz At (düğümsüz) → 65 saniyelik dörtnal, en geç 10 saniyede bir yeni şey (`YilkiSurusu`, `TalimKazigi`) → domuz → son bozkır → at bağlanır, alp uyur
 - **Azılı Domuz** (`scenes/bosses/yaban_domuzu/`, mini boss, `tools/sprites/yaban_domuzu.gd`): at üstünde dövüşülür. Koşar, dibindekine döner, toprağı yarar; ikisi zıplanır. İlk vuruş düşürmez (`Player.ride_guard_bonus`), düşene at kendi gelir, yayaya saldırmaz. Ölen dövüşün başında uyanır. Derisindeki korlar (`KorDerisi`) dövüşte belirsizdir; ölünce, karanlıkta sönmedikleri görülür. **Kimse açıklamaz**
 - `giris:gb` bayrağı olmayan eski yarım girişler buraya uğramaz

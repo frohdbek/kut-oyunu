@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://scenes/levels/floor_look.gd" id="bakis"]
 [ext_resource type="Script" path="res://scenes/levels/giris/gun_batimi.gd" id="bolum"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="canli"]
+[ext_resource type="Script" path="res://scenes/levels/giris/bozkir_kamerasi.gd" id="kamera"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/gun_batimi_dortnal.wav" id="dortnal"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/yilki_frames.tres" id="doru"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="isik"]
@@ -256,6 +257,9 @@ material = SubResource("add")
 position = Vector2(120, -4)
 scale = Vector2(0.16, 0.13)
 texture = ExtResource("isik")
+
+[node name="Kamera" type="Node" parent="."]
+script = ExtResource("kamera")
 
 [node name="Yilki" type="Node2D" parent="." unique_id=673555329]
 position = Vector2(24128, 416)

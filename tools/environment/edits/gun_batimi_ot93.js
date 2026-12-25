@@ -67,7 +67,7 @@ res("Script", "scenes/levels/giris/gun_batimi.gd", "bolum"); res("PackedScene", 
 res("Script", "scenes/objects/giris/yilki_surusu.gd", "suru"); res("Script", "scenes/objects/giris/at_alistirma.gd", "alistirma"); res("Script", "scenes/levels/floor_look.gd", "bakis");
 ["gb_ikindi", "gb_kizil", "gb_aksam", "gece"].forEach((f, i) => res("Resource", `scenes/levels/giris/${f}.tres`, "l" + (i + 1)));
 res("AudioStream", "assets/audio/ambience/gun_batimi.wav", "ortam"); res("AudioStream", "assets/audio/music/gun_batimi.wav", "muzik"); res("AudioStream", "assets/audio/music/gun_batimi_dortnal.wav", "dortnal");
-res("SpriteFrames", "assets/sprites/sag_oba_frames.tres", "oba"); res("Script", "scenes/objects/animated_prop.gd", "canli"); res("Texture2D", "assets/sprites/light.png", "isik"); res("SpriteFrames", "assets/sprites/yilki_frames.tres", "doru"); res("SpriteFrames", "assets/sprites/yilki_kara_frames.tres", "kara");
+res("SpriteFrames", "assets/sprites/sag_oba_frames.tres", "oba"); res("Script", "scenes/objects/animated_prop.gd", "canli"); res("Script", "scenes/levels/giris/bozkir_kamerasi.gd", "kamera"); res("Texture2D", "assets/sprites/light.png", "isik"); res("SpriteFrames", "assets/sprites/yilki_frames.tres", "doru"); res("SpriteFrames", "assets/sprites/yilki_kara_frames.tres", "kara");
 const grad = (id, ...stops) => `[sub_resource type="Gradient" id="${id}"]\noffsets = PackedFloat32Array(${stops.map((s) => s[0]).join(", ")})\ncolors = PackedColorArray(${stops.map((s) => s.slice(1).join(", ") + ", 1").join(", ")})\n`;
 const subs = ['[sub_resource type="CanvasItemMaterial" id="add"]\nblend_mode = 1\nlight_mode = 1\n', '[sub_resource type="RectangleShape2D" id="duvar"]\nsize = Vector2(16, 700)\n',
 	grad("uzak", [0, 1.12, 1.0, 0.94], [0.45, 1.0, 0.66, 0.62], [0.7, 0.52, 0.38, 0.52], [1, 0.17, 0.2, 0.36]), grad("yakin", [0, 1.35, 1.1, 0.82], [0.45, 1.0, 0.66, 0.6], [0.7, 0.55, 0.42, 0.56], [1, 0.16, 0.18, 0.32]), grad("obarengi", [0, 1, 0.97, 0.92], [0.45, 0.92, 0.66, 0.6], [0.7, 0.46, 0.36, 0.48], [1, 0.16, 0.18, 0.3])];
@@ -75,6 +75,7 @@ const lamps = [-118, -90, -58, -26, 54, 86, 120].map((x, i) => `[node name="Ocak
 const extra = [
 	'[node name="Saat" type="Node2D" parent="."]\nz_index = -20\nscript = ExtResource("saat")\nfar_tints = SubResource("uzak")\nnear_tints = SubResource("yakin")\noba_tints = SubResource("obarengi")\n',
 	'[node name="Oba" type="Node2D" parent="Saat"]\n', '[node name="Sprite" type="AnimatedSprite2D" parent="Saat/Oba"]\nsprite_frames = ExtResource("oba")\nanimation = &"Idle"\ncentered = false\noffset = Vector2(-160, -118)\nscript = ExtResource("canli")\n', '[node name="Lamps" type="Node2D" parent="Saat/Oba"]\n', ...lamps,
+	'[node name="Kamera" type="Node" parent="."]\nscript = ExtResource("kamera")\n',
 	'[node name="Yilki" type="Node2D" parent="."]\nscript = ExtResource("suru")\nsheets = Array[SpriteFrames]([ExtResource("doru"), ExtResource("kara"), ExtResource("doru")])\n',
 	'[node name="Sinir" type="StaticBody2D" parent="."]\ncollision_mask = 0\n', '[node name="CollisionShape2D" type="CollisionShape2D" parent="Sinir"]\nposition = Vector2(0, -340)\nshape = SubResource("duvar")\n',
 ];

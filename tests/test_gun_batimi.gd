@@ -63,6 +63,8 @@ func _test_opening() -> void:
 	_check("açılışta tuşlar kilitli, kamera uzakta", _p.input_locked and _level.is_opening and _p.camera.position.x < -900.0)
 	await _until(func() -> bool: return not _level.is_opening, 60 * 60)
 	_check("denetim kamera daha varmadan geçiyor", not _p.input_locked and _p.camera.position.distance_to(_p.camera_rest) < 40.0)
+	await _frames(60)
+	_check("açılış biterken zemin alt dörtte birde (%.0f)" % _ground_line(), absf(_ground_line() - 203.0) < 3.0)
 	var time := _took("açılış")
 	_check("açılış 40–60 sn", time > 40.0 and time < 60.0)
 	_check("oba sağlam, ruh bağlı, tulum yok", _p.is_kut_bound and _p.flask.charges == 0)
@@ -122,6 +124,8 @@ func _test_gallop() -> void:
 		flat += int(absf(_p.velocity.x) < 100.0)
 		await _frames(1)
 	var time := _took("dörtnal")
+	await _frames(30)
+	_check("dörtnalda zemin alt dörtte birde (%.0f)" % _ground_line(), absf(_ground_line() - 203.0) < 12.0)
 	_check("dörtnal en az 60 sn", time >= 60.0)
 	_check("her 10 saniyede yeni bir şey (en uzun ara %.1f sn)" % gaps[0], gaps[0] <= 10.0)
 	_check("hendekler atlanıyor, at durmuyor (%d yavaş kare)" % flat, flat < 90 and _p.horse != null)
@@ -146,6 +150,7 @@ func _test_boar() -> void:
 	_hurt(12.0)
 	await _frames(4)
 	_check("ikincisi attan düşürür", _p.horse == null)
+	_check("dövüşte zemin can barının üstünde (%.0f)" % _ground_line(), _ground_line() > 170.0 and _ground_line() < 215.0)
 	var health: float = _p.health.current
 	await _frames(300)
 	_check("yaya kalana saldırmıyor", is_equal_approx(_p.health.current, health) and boar.state_machine.current.name == &"Chase")
@@ -205,6 +210,7 @@ func _test_fire() -> void:
 	Input.action_release(&"move_left")
 	await _until(func() -> bool: return absf(_p.velocity.x) < 1.0, 200)
 	_took("son bozkır")
+	_check("son bozkırda zemin alt dörtte birde (%.0f)" % _ground_line(), absf(_ground_line() - 203.0) < 12.0)
 	_check("yıldızlı gece, obanın ışıkları yanık", _level.clock.night.modulate.a > 0.95 and _level.clock.lamps.get_child(0).modulate.a > 0.4)
 	_check("ateşe varınca bağlama ipucu", _level._find_lesson() == &"bagla")
 	_pilot.tap(&"interact")
@@ -251,6 +257,11 @@ func _test_retry() -> void:
 	_game.set_flag(_level.scene_file_path + ":yaban_domuzu")
 	await _open()
 	_check("yenildikten sonra dönen: beden yerinde, kor yanıyor, yol açık", _level.arena.boss.embers.reveal == 1.0 and _level.arena.exit_door.get_child(0).disabled and _level.progress() > 1140.0)
+
+
+## Alp'in bastığı yerin ekrandaki yüksekliği, üstten px.
+func _ground_line() -> float:
+	return _p.global_position.y - _p.camera.get_screen_center_position().y + 135.0
 
 
 func _hurt(damage: float) -> void:

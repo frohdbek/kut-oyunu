@@ -22,7 +22,7 @@ const HOURS: Array[Vector2] = [Vector2(24, 0.0), Vector2(130, 0.08), Vector2(560
 @export var looks: Array[FloorLook] ## İkindi, kızıl, alacakaranlık, gece
 @export var look_hours: Array[float] = [0.0, 0.34, 0.68, 0.9]
 @export var opening_time := 42.0 ## Açılışta kameranın alp'e inişi, sn
-@export var opening_from := Vector2(-1780, -190) ## Kameranın başladığı yer, alp'e göre, px
+@export var opening_from := Vector2(-1780, -112) ## Kameranın başladığı yer, alp'e göre, px
 @export var hand_over := 0.8 ## Kamera varmadan bu kadar önce denetim oyuncuya geçer, sn
 @export var skip_after := 1.0 ## Açılış bu süreden sonra tuşla geçilir, sn
 @export var fall_shelter := 2.2 ## Attan düşen alp bu kadar süre yaralanmaz, sn
@@ -51,6 +51,7 @@ var _seen_moves := {}
 var _boar_hits := 0
 var _edge_told := -INF
 
+@onready var view: BozkirKamerasi = $Kamera
 @onready var clock: BozkirSaati = $Saat
 @onready var herd: YilkiSurusu = $Yilki
 @onready var horse: Horse = $BozAt
@@ -106,7 +107,7 @@ func restart() -> void:
 	else:
 		herd.graze(x_at(AT.suru))
 	$Sinir/CollisionShape2D.set_deferred(&"disabled", GameManager.has_flag(TAMED))
-	player.camera.reset_smoothing()
+	view.snap()
 	_set_hour(true)
 
 
@@ -264,6 +265,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventJoypadButton or event is InputEventAction or event is InputEventMouseButton:
 		get_viewport().set_input_as_handled()
 		skip_opening()
+
+
+## Kamera açılışın elinde mi?
+func is_framing() -> bool:
+	return _opening != null and _opening.is_running()
 
 
 func skip_opening() -> void:
