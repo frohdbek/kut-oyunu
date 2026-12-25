@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
-[ext_resource type="Resource" path="res://data/attacks/aldaci_1.tres" id="3"]
-[ext_resource type="Resource" path="res://data/attacks/aldaci_2.tres" id="4"]
+[ext_resource type="Resource" path="res://data/attacks/aldaci_point.tres" id="3"]
 
 [resource]
 script = ExtResource("1")
@@ -12,14 +11,16 @@ max_health = 110.0
 kut_reward = 120
 poise = 35.0
 blood_color = Color(0.3, 0.1, 0.25, 1)
-move_speed = 40.0
+move_speed = 46.0
+friction = 140.0
 turn_delay = 0.4
 detection_range = 170.0
 lose_range = 280.0
-attack_range = 46.0
-attack_cooldown = 1.2
+attack_range = 165.0
+needs_line_of_sight = true
+attack_cooldown = 1.5
 cooldown_variance = 0.5
-combo = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4")])
-alert_sound = &"golge_alert"
-death_sound = &"golge_death"
+combo = Array[ExtResource("2")]([ExtResource("3")])
+alert_sound = &"aldaci_alert"
+death_sound = &"aldaci_death"
 hurt_duration = 0.3

@@ -40,6 +40,7 @@ const PEAKS := {
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
 	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
+	aldaci_alert = -11.0, aldaci_point = -14.0, aldaci_send = -12.0, aldaci_gasp = -13.0, aldaci_scream = -6.0, aldaci_death = -10.0,
 	yek_alert = -11.0, yek_hiss = -12.0, yek_click = -16.0, yek_death = -9.0,
 	abirga_hiss = -11.0, abirga_death = -9.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -6.0, kam_davul_orta = -5.0, kam_davul_kalin = -3.0,
@@ -778,6 +779,50 @@ func pura_death() -> Synth:
 
 
 ## Sincabın çıtırtısı: hızlanan diş tıkırtısı.
+## Aldaçı: kirli, gevşemiş bir davula tek vuruş, ardında soluksuz bir ağız.
+func aldaci_alert() -> Synth:
+	var s := Synth.new(1.4, false, 41)
+	s.drum(0.0, 0.9, 41.0, 0.5)
+	s.rattle(0.02, 0.35, 0.3)
+	s.voice(0.2, 1.1, [104.0, 98.0, 110.0], [[[300.0, 260.0], 9.0, 1.0], [[1900.0, 1500.0], 9.0, 0.35]], 0.7, 0.35, 0.5, 0.05, 0.8)
+	return s
+
+
+func aldaci_point() -> Synth:
+	var s := Synth.new(0.8, false, 42)
+	s.voice(0.0, 0.75, [92.0, 124.0], [[[280.0, 640.0], 8.0, 1.0], [[2100.0], 8.0, 0.3]], 0.8, 0.3, 0.12, 0.06, 0.9)
+	return s
+
+
+func aldaci_send() -> Synth:
+	var s := Synth.new(0.9, false, 43)
+	s.noise(0.0, 0.8, 900.0, 300.0, 1.6, 0.8, 0.03, 0.4)
+	s.voice(0.0, 0.7, [230.0, 150.0], [[[820.0, 420.0], 7.0, 1.0]], 0.7, 0.02, 0.4, 0.14, 0.6)
+	return s
+
+
+func aldaci_gasp() -> Synth:
+	var s := Synth.new(0.7, false, 44)
+	s.noise(0.0, 0.66, 500.0, 2600.0, 2.0, 1.0, 0.45, 0.08)
+	return s
+
+
+func aldaci_scream() -> Synth:
+	var s := Synth.new(1.2, false, 45)
+	for i in 4: # Örtünün içindekiler birlikte bağırır
+		s.voice(i * 0.03, 0.8, [310.0 + i * 74.0, 390.0 + i * 61.0, 190.0 + i * 40.0], [[[900.0 + i * 160.0, 1300.0], 5.0, 1.0], [[2600.0], 6.0, 0.5]], 0.5, 0.01, 0.4, 0.2, 0.6)
+	s.drum(0.0, 0.8, 46.0, 0.4)
+	s.reverb(0.35, 1.2)
+	return s
+
+
+func aldaci_death() -> Synth:
+	var s := Synth.new(1.4, false, 46)
+	s.voice(0.0, 0.9, [170.0, 96.0], [[[600.0, 240.0], 8.0, 1.0]], 0.9, 0.02, 0.6, 0.08, 0.9)
+	s.noise(0.3, 0.9, 800.0, 200.0, 1.4, 0.5, 0.1, 0.5) # Boşalan örtü
+	return s
+
+
 ## Yek: tırnakların taşa seri tıkırtısı, boğazdan gelen kuru bir hırıltı.
 func yek_alert() -> Synth:
 	var s := Synth.new(0.9, false, 31)

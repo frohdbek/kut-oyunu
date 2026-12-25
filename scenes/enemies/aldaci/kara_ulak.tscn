@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/aldaci/kara_ulak.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kara_ulak_frames.tres" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="unlit"]
+light_mode = 1
+
+[sub_resource type="CircleShape2D" id="shape"]
+radius = 6.5
+
+[node name="KaraUlak" type="Area2D" groups=["projectiles"]]
+collision_layer = 0
+collision_mask = 9
+monitorable = false
+script = ExtResource("1")
+speed = 104.0
+lifetime = 3.4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("unlit")
+sprite_frames = ExtResource("2")
+animation = &"Idle"
+centered = false
+offset = Vector2(-40, -16)

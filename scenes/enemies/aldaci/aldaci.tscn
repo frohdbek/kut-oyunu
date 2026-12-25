@@ -11,15 +11,21 @@
 [ext_resource type="Script" path="res://scripts/state_machine/state_machine.gd" id="machine"]
 [ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="bar"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_idle.gd" id="idle"]
-[ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase"]
+[ext_resource type="Script" path="res://scenes/enemies/aldaci/aldaci_drift.gd" id="chase"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_attack.gd" id="attack"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_hurt.gd" id="hurt"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="stunned"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_fallen.gd" id="fallen"]
+[ext_resource type="Resource" path="res://data/attacks/aldaci_shroud.tres" id="shroud"]
+[ext_resource type="Script" path="res://scripts/components/eye_glow.gd" id="glow_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/aldaci_glow_frames.tres" id="glow"]
+
+[sub_resource type="CanvasItemMaterial" id="unlit"]
+light_mode = 1
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(22, 44)
+size = Vector2(18, 62)
 
 [node name="Aldaci" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -27,18 +33,18 @@ collision_mask = 33
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")
+shroud_attack = ExtResource("shroud")
 
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
 script = ExtResource("shadow_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -22)
+position = Vector2(0, -31)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("visual")
-slash_color = Color(0.85, 0.6, 0.3, 0.8)
 random_phase = true
 telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 
@@ -46,10 +52,18 @@ telegraph_tint = Color(1.7, 0.95, 0.95, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-64, -100)
+offset = Vector2(-68, -104)
+
+[node name="Glow" type="AnimatedSprite2D" parent="Visual"]
+material = SubResource("unlit")
+sprite_frames = ExtResource("glow")
+animation = &"Idle"
+centered = false
+offset = Vector2(-68, -104)
+script = ExtResource("glow_script")
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -22)
+position = Vector2(0, -31)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
@@ -77,9 +91,9 @@ script = ExtResource("health")
 [node name="HealthBar" type="Control" parent="."]
 visible = false
 offset_left = -16.0
-offset_top = -72.0
+offset_top = -96.0
 offset_right = 16.0
-offset_bottom = -68.0
+offset_bottom = -92.0
 mouse_filter = 2
 script = ExtResource("bar")
 

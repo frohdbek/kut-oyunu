@@ -51,14 +51,63 @@ func _run() -> void:
 	await _frames(3)
 	_check("kutu koparılınca halka sönüyor, büyü yapılıyor", _player.state_machine.current.name == &"Cast")
 
+	await _test_fight()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## OT-102: vurmaz, uzaktan yollar; dibine girene örtüsünü açar, araya mesafe koyar.
+func _test_fight() -> void:
+	await _setup(120.0)
+	_player.health.max_health = 9999.0
+	_player.health.reset()
+	_envoy.set_physics_process(true)
+	_envoy.target = _player
+	_envoy.state_machine.transition_to(&"Chase")
+	var face: Node2D = null
+	var wait := 0
+	for i in 400:
+		await physics_frame
+		wait += int(_envoy.hitbox.phase == 1)
+		var faces := get_nodes_in_group(&"projectiles").filter(func(node: Node) -> bool: return node.scene_file_path.ends_with("kara_ulak.tscn"))
+		if not faces.is_empty():
+			face = faces[0]
+			break
+	_check("uzaktan ölü yüzü yolluyor, önce uzun gösteriyor (%d kare)" % wait, face != null and wait >= 45)
+	var before: float = _player.health.current
+	await _until(func() -> bool: return _player.health.current < before, 200)
+	_check("yüz alp'i bulup yaralıyor ve ağırlaştırıyor (%.0f)" % (before - _player.health.current), _player.health.current < before and _player.is_slowed())
+
+	await _setup(120.0)
+	_envoy.set_physics_process(true)
+	_envoy.target = _player
+	_envoy.shoot(_envoy.stats.combo[0])
+	face = get_nodes_in_group(&"projectiles")[0]
+	face.turn_back(1)
+	before = _envoy.health.current
+	await _until(func() -> bool: return _envoy.health.current < before, 200)
+	_check("Yel Soluğu geri çevirince kendine dönüyor", _envoy.health.current < before)
+
+	await _setup(44.0)
+	var blinds := []
+	_player.blinded.connect(func(time: float) -> void: blinds.append(time))
+	_envoy.set_physics_process(true)
+	_envoy.target = _player
+	before = _player.health.current
+	await _until(func() -> bool: return _player.health.current < before, 200)
+	_check("dibine girene örtüsünü açıyor (%.0f), göz kararıyor" % (before - _player.health.current), _envoy.hitbox.attack.animation == "shroud" and blinds.size() == 1)
+	await _until(func() -> bool: return _envoy.state_machine.current.name == &"Chase", 200)
+	_player.respawn(_envoy.global_position + Vector2(-70, 0))
+	var from: float = _envoy.global_position.x
+	await _frames(50)
+	_check("sokulana sırtını dönmeden geri süzülüyor (%.0f px)" % (_envoy.global_position.x - from), _envoy.global_position.x - from > 12.0 and _envoy.facing == -1)
 
 
 func _setup(gap: float) -> void:
 	for code: Key in [KEY_A, KEY_D, KEY_J, KEY_L, KEY_SHIFT, KEY_C]:
 		_key(code, false)
 	_level.restart()
+	call_group(&"projectiles", &"queue_free")
 	call_group(&"enemies", &"set_physics_process", false)
 	await _frames(30)
 	_player.respawn(ARENA)
