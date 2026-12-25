@@ -1,5 +1,5 @@
 extends "res://tools/sprites/at.gd"
-## Yılkı: ufukta koşan, eyersiz doru at (DistantHerd). Boz At'ın iskeleti, rengi koyu.
+## Yılkı: eyersiz doru at. Ufukta koşar (DistantHerd), gün batımında otlar ve alp'in yanında koşar (YilkiSurusu). Boz At'ın iskeleti, rengi koyu.
 
 
 func _init() -> void:
@@ -11,4 +11,5 @@ func _init() -> void:
 
 
 func animations() -> Dictionary:
-	return {Gallop = super().Gallop}
+	var all := super()
+	return {Idle = all.Idle, Graze = all.Graze, Walk = all.Walk, Gallop = all.Gallop, Jump = all.Jump, Rear = all.Rear}

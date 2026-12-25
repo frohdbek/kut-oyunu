@@ -96,6 +96,7 @@ var _characters := {
 	tepegoz_kor = "res://tools/sprites/tepegoz_kor.gd",
 	yilki = "res://tools/sprites/yilki.gd",
 	yilki_kara = "res://tools/sprites/yilki_kara.gd",
+	yaban_domuzu = "res://tools/sprites/yaban_domuzu.gd",
 }
 var _props := {
 	sacred_tree = "res://tools/environment/sacred_tree.gd",
@@ -162,6 +163,10 @@ var _props := {
 
 ## Aynı betiğin türleri: ad → [betik, `kind`].
 var _variants := {
+	talim_kazigi = ["res://tools/environment/gun_batimi_props.gd", "talim"],
+	at_kazigi = ["res://tools/environment/gun_batimi_props.gd", "at_kazigi"],
+	sag_oba = ["res://tools/environment/gun_batimi_props.gd", "sag_oba"],
+	kopuk_ip = ["res://tools/environment/gun_batimi_props.gd", "kopuk_ip"],
 	balbal = ["res://tools/environment/balbal.gd", "0"],
 	balbal_2 = ["res://tools/environment/balbal.gd", "1"],
 	balbal_3 = ["res://tools/environment/balbal.gd", "2"],
