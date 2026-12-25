@@ -6,7 +6,7 @@ extends Node2D
 const INTRO := "res://scenes/ui/intro.tscn"
 
 const ERASE := ["Eski kaydın silinecek.", "Kut'un da, yolun da geri gelmez.", "Vazgeç", "Sil ve Baştan Başla"]
-const SKIP := ["Gözcü Sırtı'nı biliyorsun.", "Atlarsan Oba'nın önünde uyanırsın. Tulumun dolu, at seni tanır.", "Baştan Oyna", "Girişi Atla"]
+const SKIP := ["O akşamı ve geceyi biliyorsun.", "Atlarsan Oba'nın önünde uyanırsın. Tulumun dolu, at seni tanır.", "Baştan Oyna", "Girişi Atla"]
 
 @export var music: AudioStream
 @export var ambience: AudioStream

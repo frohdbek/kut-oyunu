@@ -3,7 +3,8 @@ extends RefCounted
 
 const Synth := preload("res://tools/audio/synth.gd")
 const PEAKS := {albasti = -12.0, albasti_ofke = -14.0, ana_menu = -10.0, yelbegen = -12.0, yelbegen_ofke = -14.0, tepegoz = -12.0, tepegoz_ofke = -15.0, bozkir = -16.0,
-		kara_kus = -12.0, kara_kus_ofke = -14.0, erlik = -12.0, erlik_ofke = -14.0}
+		kara_kus = -12.0, kara_kus_ofke = -14.0, erlik = -12.0, erlik_ofke = -14.0,
+		gun_batimi = -15.0, gun_batimi_dortnal = -14.0, domuz = -12.0, domuz_ofke = -14.0}
 
 const LOW_D := 73.42
 const BAR := 16 ## Bir ölçüdeki adım (on altılık) sayısı
@@ -38,6 +39,17 @@ const FORGE_STEP := 4200.0 / Synth.RATE
 const FORGE_A := ["d.....d.f...d...", "d.....d.g...f...", "d.....d.f...d...", "c.....a.g.f.d..."]
 const FORGE_B := ["D...D.c.a...g...", "a...a.g.f...d...", "D...F.D.c...a...", "g.a.g.f.d......."]
 const FORGE_C := ["d...............", "........f...d...", "d...............", "........c......."]
+## Gün batımı: ılık, açık kopuz; dörtnalda üstüne toynak davulu ve tiz ikinci kopuz biner.
+const SUNSET_BARS := 24
+const SUNSET_STEP := 3900.0 / Synth.RATE
+const SUNSET_A := ["d...a...g...f...", "g...a.......f...", "d...a...D...c...", "a.......g...d..."]
+const SUNSET_B := ["D...c...a...c...", "D...F...D...c...", "a...c...a...g...", "f...g...d......."]
+const SUNSET_C := ["D..D..F.D..c..a.", "a..c..D.c..a..g.", "D..F..G.F..D..c.", "a..g..f.g..d...."]
+## Yaban domuzu: kısa, burnundan soluyan bas; eşelenen toprak gibi kırık davul.
+const BOAR_BARS := 16
+const BOAR_STEP := 3780.0 / Synth.RATE
+const BOAR_A := ["d..dd...f..dd...", "d..dd...g.f.d...", "d..dd...f..dd...", "c.a.g.f.g...d..."]
+const BOAR_B := ["D..Dc...a..ag...", "a..ag...f.g.a...", "D..Dc...a..cD...", "c.a.g.f.d......."]
 const MENU := [
 	"d.....f...g.....", "a.....g...f.d...", "D.....c...a.....", "g...f.....d.....",
 	"d.....f...a.....", "c.....a...g.f...", "g.....f...d.....", "f.........d.....",
@@ -350,6 +362,65 @@ func bozkir() -> Synth:
 	s.voice(half, half, [LOW_D], [[[300.0, 340.0, 300.0], 4.0, 0.6], [melody, 24.0, 0.7]],
 			0.12, 3.0, 3.0, 0.004, 0.04)
 	s.reverb(0.55, 2.8)
+	return s
+
+
+func gun_batimi() -> Synth:
+	var length := BAR * SUNSET_STEP
+	var s := Synth.new(SUNSET_BARS * length, true, 61)
+	for bar in SUNSET_BARS:
+		var start := bar * length
+		_kopuz(s, start, (SUNSET_B if bar / 4 % 3 == 2 else SUNSET_A)[bar % 4], 0.5, 2.4, SUNSET_STEP)
+		s.pluck(start, LOW_D, 0.42, 3.6, 0.3, 0.998)
+		s.pluck(start + 8 * SUNSET_STEP, LOW_D * 1.5, 0.26, 2.6, 0.3, 0.998)
+	for half in 2: # Ilık hömey: uzaktan, ikinci sekizliklerde
+		s.voice((half * 12 + 6) * length, 6 * length, [LOW_D], [[[300.0, 340.0, 300.0], 4.0, 0.6], [[590.0, 660.0, 880.0, 660.0], 20.0, 0.6]], 0.13, 2.0, 2.0, 0.004, 0.04)
+	s.reverb(0.5, 2.6)
+	return s
+
+
+func gun_batimi_dortnal() -> Synth:
+	var length := BAR * SUNSET_STEP
+	var s := Synth.new(SUNSET_BARS * length, true, 62)
+	for bar in SUNSET_BARS:
+		var start := bar * length
+		_drums(s, start, "X.xxX.xxX.xxX.xx", 0.75, 62.0, 0.15, SUNSET_STEP)
+		if bar % 4 == 3:
+			_drums(s, start + 8 * SUNSET_STEP, "..x.x.xx", 0.7, 78.0, 0.1, SUNSET_STEP)
+		if bar % 12 >= 4:
+			_kopuz(s, start, (SUNSET_B if bar % 12 < 8 else SUNSET_C)[bar % 4], 0.42, 0.9, SUNSET_STEP)
+			for i in BAR:
+				if i % 4 != 1:
+					s.pluck(start + i * SUNSET_STEP, LOW_D * 2.0, 0.16, 0.25, 0.6, 0.985)
+	s.reverb(0.25, 1.6)
+	return s
+
+
+func domuz() -> Synth:
+	var length := BAR * BOAR_STEP
+	var s := Synth.new(BOAR_BARS * length, true, 63)
+	for bar in BOAR_BARS:
+		var start := bar * length
+		_drums(s, start, "X..xX...X..xX.x.", 1.0, 54.0, 0.2, BOAR_STEP)
+		_kopuz(s, start, (BOAR_B if bar / 4 % 2 else BOAR_A)[bar % 4], 0.5, 0.55, BOAR_STEP)
+		s.pluck(start, LOW_D, 0.6, 1.4, 0.4, 0.996)
+	for phrase in 4:
+		s.voice(phrase * 4 * length, 4 * length, [LOW_D, LOW_D * 0.97, LOW_D], [[[260.0, 340.0, 280.0], 3.0, 0.9]], 0.3, 0.4, 0.4, 0.02, 0.12)
+	s.squash(1.5)
+	s.reverb(0.18, 1.3)
+	return s
+
+
+func domuz_ofke() -> Synth:
+	var length := BAR * BOAR_STEP
+	var s := Synth.new(BOAR_BARS * length, true, 64)
+	for bar in BOAR_BARS:
+		var start := bar * length
+		_drums(s, start, "x.xxx.xxx.xxx.xx", 0.7, 92.0, 0.09, BOAR_STEP)
+		for i in BAR:
+			if i % 3 == 0:
+				s.pluck(start + i * BOAR_STEP, LOW_D * 2.0 * pow(2.0, (12.0 if bar % 4 < 2 else 10.0) / 12.0), 0.34, 0.3, 0.7, 0.988)
+	s.reverb(0.2, 1.2)
 	return s
 
 

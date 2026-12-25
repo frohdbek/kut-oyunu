@@ -1,0 +1,112 @@
+# OT-93: bu dosyayı gun_batimi_ot93.js üretir
+fill 1414 26 1599 39 #
+fill 1397 25 1413 39 #
+fill 1381 24 1396 39 #
+fill 1364 25 1380 39 #
+fill 1270 26 1363 39 #
+fill 1264 28 1269 39 #
+fill 1238 26 1263 39 #
+fill 1212 25 1237 39 #
+fill 1170 26 1211 39 #
+fill 1167 27 1169 39 #
+fill 1151 28 1166 39 #
+fill 1148 27 1150 39 #
+fill 1100 26 1147 39 #
+fill 1086 25 1099 39 #
+fill 1072 24 1085 39 #
+fill 1058 23 1071 39 #
+fill 1044 22 1057 39 #
+fill 1030 21 1043 39 #
+fill 960 20 1029 39 #
+fill 950 21 959 39 #
+fill 940 22 949 39 #
+fill 930 23 939 39 #
+fill 918 24 929 39 #
+fill 906 25 917 39 #
+fill 742 26 905 39 #
+fill 736 28 741 39 #
+fill 716 26 735 39 #
+fill 696 25 715 39 #
+fill 675 26 695 39 #
+fill 669 28 674 39 #
+fill 659 26 668 39 #
+fill 653 28 658 39 #
+fill 434 26 652 39 #
+fill 408 25 433 39 #
+fill 360 24 407 39 #
+fill 328 23 359 39 #
+fill 240 22 327 39 #
+fill 180 23 239 39 #
+fill 0 22 179 39 #
+fill 0 9 12 21 S
+fill 13 14 16 21 S
+fill 17 19 18 21 #
+add AkCadir1 res://scenes/objects/decor/ak_yurt.tscn 25456 416 
+add AgilTugu res://scenes/objects/decor/tug.tscn 25376 416 
+add AgilYayik res://scenes/objects/breakables/breakable.tscn 25320 416 data=Resource("res://data/breakables/yayik.tres")
+add AgilKova res://scenes/objects/breakables/breakable.tscn 25288 416 data=Resource("res://data/breakables/kabuk_kova.tres")
+add AkCadir2 res://scenes/objects/decor/ak_yurt.tscn 25072 416 
+add Golcuk1 res://scenes/objects/world/water.tscn 21616 416 size=Vector2(176,12) is_puddle=true deep=Color(0.16,0.1,0.12,1) tint=Color(1,0.8,0.62,1) shine=Color(1,0.72,0.42,1)
+add reeds1 res://scenes/objects/decor/reeds.tscn 21728 416 
+add reeds2 res://scenes/objects/decor/reeds.tscn 21504 416 
+add Dere res://scenes/objects/world/water.tscn 18544 448 size=Vector2(256,12) is_puddle=true deep=Color(0.16,0.1,0.12,1) tint=Color(1,0.8,0.62,1) shine=Color(1,0.72,0.42,1)
+add reeds3 res://scenes/objects/decor/reeds.tscn 18696 432 
+add reeds4 res://scenes/objects/decor/reeds.tscn 18640 448 
+add reeds5 res://scenes/objects/decor/reeds.tscn 18432 448 
+add reeds6 res://scenes/objects/decor/reeds.tscn 18384 432 
+add SirtCami1 res://scenes/objects/decor/dark_pine.tscn 15936 320 
+add SirtTugu res://scenes/objects/decor/tug.tscn 15648 320 
+add Golcuk2 res://scenes/objects/world/water.tscn 10048 416 size=Vector2(208,12) is_puddle=true deep=Color(0.16,0.1,0.12,1) tint=Color(1,0.8,0.62,1) shine=Color(1,0.72,0.42,1)
+add reeds7 res://scenes/objects/decor/reeds.tscn 10176 416 
+add reeds8 res://scenes/objects/decor/reeds.tscn 9904 416 
+add Golcuk3 res://scenes/objects/world/water.tscn 6176 384 size=Vector2(224,12) is_puddle=true deep=Color(0.16,0.1,0.12,1) tint=Color(1,0.8,0.62,1) shine=Color(1,0.72,0.42,1)
+add reeds9 res://scenes/objects/decor/reeds.tscn 6320 384 
+add reeds10 res://scenes/objects/decor/reeds.tscn 6032 384 
+add Golcuk4 res://scenes/objects/world/water.tscn 3136 368 size=Vector2(224,12) is_puddle=true deep=Color(0.16,0.1,0.12,1) tint=Color(1,0.8,0.62,1) shine=Color(1,0.72,0.42,1)
+add reeds11 res://scenes/objects/decor/reeds.tscn 3280 368 
+add reeds12 res://scenes/objects/decor/reeds.tscn 2992 368 
+add dark_pine13 res://scenes/objects/decor/dark_pine.tscn 20800 416 
+add dark_pine14 res://scenes/objects/decor/dark_pine.tscn 14560 400 
+add dark_pine15 res://scenes/objects/decor/dark_pine.tscn 7072 416 
+add dark_pine16 res://scenes/objects/decor/dark_pine.tscn 2496 352 
+add Cali1 res://scenes/objects/breakables/breakable.tscn 22944 416 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali2 res://scenes/objects/breakables/breakable.tscn 22048 400 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali3 res://scenes/objects/breakables/breakable.tscn 20608 416 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali4 res://scenes/objects/breakables/breakable.tscn 19168 416 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali5 res://scenes/objects/breakables/breakable.tscn 18080 416 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali6 res://scenes/objects/breakables/breakable.tscn 17280 384 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali7 res://scenes/objects/breakables/breakable.tscn 15136 352 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali8 res://scenes/objects/breakables/breakable.tscn 12192 416 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali9 res://scenes/objects/breakables/breakable.tscn 11200 400 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali10 res://scenes/objects/breakables/breakable.tscn 9728 416 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali11 res://scenes/objects/breakables/breakable.tscn 6784 400 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali12 res://scenes/objects/breakables/breakable.tscn 5504 368 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali13 res://scenes/objects/breakables/breakable.tscn 4608 352 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali14 res://scenes/objects/breakables/breakable.tscn 3392 368 data=Resource("res://data/breakables/yel_calisi.tres")
+add Cali15 res://scenes/objects/breakables/breakable.tscn 2080 352 data=Resource("res://data/breakables/yel_calisi.tres")
+add Talim1 res://scenes/objects/giris/talim_kazigi.tscn 14208 416 
+add Talim2 res://scenes/objects/giris/talim_kazigi.tscn 13824 416 
+add Talim3 res://scenes/objects/giris/talim_kazigi.tscn 13440 416 
+add Talim4 res://scenes/objects/giris/talim_kazigi.tscn 13056 416 
+add Talim5 res://scenes/objects/giris/talim_kazigi.tscn 12704 416 
+add GozcuAtesi res://scenes/objects/decor/campfire.tscn 456 352 
+add GozcuTugu res://scenes/objects/decor/tug.tscn 400 352 
+add AtKazigi res://scenes/objects/decor/at_kazigi.tscn 576 352 
+add Domuz res://scenes/bosses/yaban_domuzu/domuz_arenasi.tscn 7360 416
+move BozAt 24544 416
+move HorseZone 12800 320
+set HorseZone size=Vector2(25600,576)
+move Yilki 24128 416
+move Sinir 23504 416
+move Birds1 20800 416
+set Birds1 span=200.0 spots=2
+add Birds2 res://scenes/objects/world/bozkir_kuslari.tscn 17984 416
+set Birds2 span=340.0 spots=3
+add Birds3 res://scenes/objects/world/bozkir_kuslari.tscn 14400 416
+set Birds3 span=200.0 spots=2
+add Birds4 res://scenes/objects/world/bozkir_kuslari.tscn 9984 416
+set Birds4 span=260.0 spots=3
+add Birds5 res://scenes/objects/world/bozkir_kuslari.tscn 4320 352
+set Birds5 span=200.0 spots=2
+move SpawnPoint 25216 416
+move Player 25216 416

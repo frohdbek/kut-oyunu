@@ -2,7 +2,7 @@ extends RefCounted
 ## Döngülü ortam sesleri. Sessizliğe yakın: rüzgâr, ateş, uzak sesler.
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0, yazi_gece = -20.0, yazi_sabah = -20.0, dag = -20.0, magara = -19.0}
+const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0, yazi_gece = -20.0, yazi_sabah = -20.0, gun_batimi = -20.0, dag = -20.0, magara = -19.0}
 
 
 func build(id: String) -> Synth:
@@ -125,6 +125,22 @@ func yazi_sabah() -> Synth:
 	for at: float in [10.5, 11.1]:
 		s.voice(at, 0.45, [520.0, 600.0, 560.0], [[[700.0, 1300.0], 5.0, 1.0]], 0.035, 0.05, 0.15, 0.01, 0.1)
 	s.reverb(0.7, 3.2)
+	return s
+
+
+## Gün batımı bozkırı: ılık yel, otların hışırtısı, son toygarlar, uzakta yılkının kişnemesi ve obanın köpeği.
+func gun_batimi() -> Synth:
+	var s := Synth.new(36.0, true, 41)
+	_wind(s, 280.0, 150.0, 0.8, 0.9)
+	_wind(s, 2100.0, 900.0, 2.4, 0.22)
+	for at: float in [2.4, 9.1, 9.7, 19.6, 26.2]:
+		for i in s.rng.randi_range(3, 5):
+			var pitch := s.rng.randf_range(2900.0, 4300.0)
+			s.tone(at + i * 0.1, 0.07, pitch, pitch * 1.18, 0.011, 0.005, 0.05)
+	s.voice(14.0, 1.3, [720.0, 910.0, 830.0, 610.0, 430.0], [[[900.0, 1500.0, 2600.0], 6.0, 1.0]], 0.032, 0.2, 0.6, 0.02, 0.3)
+	for at: float in [30.4, 30.75, 31.5]:
+		s.voice(at, 0.16, [430.0, 520.0, 380.0], [[[800.0, 1200.0], 4.0, 1.0]], 0.022, 0.01, 0.09, 0.03, 0.3)
+	s.reverb(0.6, 3.0)
 	return s
 
 

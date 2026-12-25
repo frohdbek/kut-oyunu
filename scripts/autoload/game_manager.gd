@@ -5,7 +5,10 @@ signal kut_changed(amount: int)
 signal flag_set(flag: String)
 
 const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
-const START_LEVEL := "res://scenes/levels/giris/gozcu_sirti.tscn" ## Yeni oyunun başı: giriş bölümü
+const START_LEVEL := "res://scenes/levels/giris/gun_batimi.tscn" ## Yeni oyunun başı: nöbetten önceki gün batımı
+const GOZCU := "res://scenes/levels/giris/gozcu_sirti.tscn" ## O gece: girişin asıl bölümü
+const SUNSET := "giris:gb" ## Bu oyun gün batımıyla başladı; ondan önceki yarım girişler Gözcü Sırtı'ndan sürer
+const SLEPT := "giris:uyudu" ## Alp gözcü ateşinde uyudu: gün batımı bitti
 const OBA := "res://scenes/levels/oba/yagmalanmis_oba.tscn" ## Girişin ardı; eski kayıtlar da burada başlar
 const GIRIS := "giris:basladi" ## Bu oyun giriş bölümüyle başladı
 const GIRIS_DONE := "giris:bitti" ## Giriş bölümü geçildi ya da atlandı
@@ -77,6 +80,11 @@ var travel_speed := 0.0 ## Geçide giriş hızı; alp öbür yanda bu hızla, ay
 func new_game() -> void:
 	from_dict({})
 	set_flag(GIRIS)
+	set_flag(SUNSET)
+
+
+func is_in_giris() -> bool:
+	return has_flag(GIRIS) and not has_flag(GIRIS_DONE)
 
 
 ## Giriş bölümü biter: oyun Oba'nın başından sürer. Ödünç oklar ve geride kalan Kut orada kalır.
@@ -136,7 +144,9 @@ func current_level() -> String:
 		return resume_level
 	if ResourceLoader.exists(checkpoint_level):
 		return checkpoint_level
-	return START_LEVEL if has_flag(GIRIS) and not has_flag(GIRIS_DONE) else OBA
+	if not is_in_giris():
+		return OBA
+	return START_LEVEL if has_flag(SUNSET) and not has_flag(SLEPT) else GOZCU
 
 
 func start_travel(exit_id: String, health: float, flasks: int, mounted := false) -> void:

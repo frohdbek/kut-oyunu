@@ -67,7 +67,8 @@ func _spill() -> void:
 	if level == null:
 		return
 	var player := level.player
-	if randf() < data.flask_chance and player.flask.charges < player.flask.max_charges:
+	var has_flask := GameManager.has_flag(TulumPickup.FLAG) or not GameManager.is_in_giris()
+	if has_flask and randf() < data.flask_chance and player.flask.charges < player.flask.max_charges:
 		player.flask.set_charges(player.flask.charges + 1)
 		AudioManager.play_at(&"drink", global_position)
 		level.hud.show_subtitle("Kırıkların arasında bir yudum kımız kalmış.")

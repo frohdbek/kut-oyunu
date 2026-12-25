@@ -18,6 +18,15 @@ const MORNING_SKY: Array[Color] = [
 ]
 const MORNING_FAR: Array[Color] = [Color("6f7a8a"), Color("808a97"), Color("929aa3")]
 const MORNING_NEAR: Array[Color] = [Color("3c4450"), Color("4a525d"), Color("5a616a")]
+const DUSK_FAR: Array[Color] = [Color("8a7480"), Color("9a828a"), Color("ad9493")] ## Gün batımı: rengi saate göre sahnede koyulaşır (`BozkirSaati`)
+const DUSK_NEAR: Array[Color] = [Color("4a3d48"), Color("5a4a50"), Color("6e5a59")]
+const GOLD_SKY: Array[Color] = [
+	Color("55668f"), Color("7680a0"), Color("9f94a5"), Color("c9a29b"), Color("e3ab86"), Color("eeb678"), Color("f6cd92"),
+]
+const RED_SKY: Array[Color] = [
+	Color("25244a"), Color("3a2f5a"), Color("5c3a61"), Color("87465a"), Color("b8574a"), Color("dc7540"), Color("f0a04c"),
+]
+const DUSK_SUN: Array[Color] = [Color("f6a13f"), Color("fcc45a"), Color("ffe08c"), Color("fff3c4")]
 const SUN: Array[Color] = [Color("f0d49a"), Color("f7e3b4"), Color("fff3d6")]
 const TREE: Array[Color] = [Color("2a3040"), Color("3a4254"), Color("4d5669"), Color("68728a")]
 const CROWN: Array[Color] = [Color("26303a"), Color("34424a"), Color("47595e"), Color("66807f")]
@@ -28,6 +37,8 @@ static func images() -> Dictionary[String, Image]:
 	return {
 		yazi_gece_sky = _night_sky(), yazi_gece_far = _hills(NIGHT_FAR, 176.0, 5, true), yazi_gece_near = _near(NIGHT_NEAR, 196.0, 21),
 		yazi_sabah_sky = _morning_sky(), yazi_sabah_far = _hills(MORNING_FAR, 168.0, 7, false), yazi_sabah_near = _near(MORNING_NEAR, 192.0, 23),
+		gun_batimi_far = _hills(DUSK_FAR, 172.0, 3, false), gun_batimi_near = _meadow(DUSK_NEAR, 194.0),
+		gun_batimi_altin_sky = _dusk_sky(GOLD_SKY, 1.25, Color("fbe2a4"), Color("a98d92")), gun_batimi_kizil_sky = _dusk_sky(RED_SKY, 1.0, Color("f39a5a"), Color("6d3b5a")), gun_batimi_gunes = _low_sun(),
 		bayterek = _bayterek(),
 	}
 
@@ -149,6 +160,65 @@ static func _near(ramp: Array[Color], base: float, salt: int) -> Image:
 			var width := half if y < half * 0.45 else int(half * (1.0 - (y - half * 0.45) / (half * 0.65) * 0.8))
 			for dx in range(-width, width + 1):
 				image.set_pixel(posmod(yurt[0] + dx, WIDTH), ground - y, dark)
+	return image
+
+
+## Gün batımı: ışık batıdan, sol alttan yayılır; alttan aydınlanan ince bulut şeritleri. Güneş ayrı resimdir, alçalır.
+static func _dusk_sky(ramp: Array[Color], power: float, lit: Color, shaded: Color) -> Image:
+	var image := Image.create_empty(SCREEN.x, SCREEN.y, false, Image.FORMAT_RGBA8)
+	var glow := Vector2(120, 178)
+	for y in SCREEN.y:
+		for x in SCREEN.x:
+			var value := pow(clampf(y / 182.0, 0.0, 1.0), power) * (ramp.size() - 1.0) * 0.86
+			value += maxf(0.0, 1.0 - (Vector2(x, y) - glow).length() / 330.0) * 1.7 - 0.25
+			image.set_pixel(x, y, Backdrop._blend(ramp, value))
+	for strip: Array in [[-40, 34, 230, 4], [150, 52, 210, 3], [300, 30, 220, 5], [20, 74, 170, 3], [210, 88, 240, 4], [-20, 112, 190, 3], [330, 116, 170, 3], [120, 132, 200, 2]]:
+		for i in int(strip[2]):
+			var x: int = strip[0] + i
+			if x < 0 or x >= SCREEN.x:
+				continue
+			var body := sin(float(i) / strip[2] * PI)
+			var thick: float = body * strip[3] * (0.7 + 0.5 * sin(i * 0.11 + strip[1])) + sin(i * 0.37) * 0.8
+			for dy in range(-int(maxf(thick, 0.0)), int(maxf(thick * 0.6, 0.0)) + 1):
+				var at := Vector2i(x, strip[1] + dy)
+				var tone := lit if dy >= int(thick * 0.2) else shaded
+				image.set_pixelv(at, image.get_pixelv(at).lerp(tone, 0.55 * minf(body * 2.0, 1.0)))
+	return image
+
+
+static func _low_sun() -> Image:
+	var image := Image.create_empty(96, 96, false, Image.FORMAT_RGBA8)
+	for y in 96:
+		for x in 96:
+			var distance := Vector2(x + 0.5, y + 0.5).distance_to(Vector2(48, 48))
+			if distance < 19.0:
+				image.set_pixel(x, y, DUSK_SUN[3 if distance < 11.0 else 2 if distance < 16.0 else 1])
+			elif distance < 46.0:
+				image.set_pixel(x, y, Color(DUSK_SUN[0], pow(1.0 - (distance - 19.0) / 27.0, 2.0) * 0.5))
+	return image
+
+
+## Gün batımının yakın bozkırı: dalgalı otluk, seyrek ağaç kümeleri. Issız çadır da taş dizisi de yoktur.
+static func _meadow(ramp: Array[Color], base: float) -> Image:
+	var image := Image.create_empty(WIDTH, SCREEN.y, false, Image.FORMAT_RGBA8)
+	var shape := [[1, 5.0, 0.62], [3, 4.0, 0.1], [7, 1.6, 0.4]]
+	for x in WIDTH:
+		Backdrop._column(image, x, int(base + Backdrop._wave(x, shape)), ramp, 1.5, 40.0)
+	for tree: Array in [[70, 13], [79, 9], [262, 16], [430, 11], [441, 15], [450, 8], [590, 12]]:
+		var ground := int(base + Backdrop._wave(tree[0], shape))
+		var tall: int = tree[1]
+		for y in tall:
+			image.set_pixel(tree[0], ground - y, ramp[0])
+		for i in tall * 7:
+			var angle := _noise(i, tree[0], 3) * TAU
+			var reach: float = sqrt(_noise(i, 5, tree[0])) * tall * 0.42
+			var at := Vector2i(posmod(tree[0] + int(cos(angle) * reach * 1.25), WIDTH), ground - tall + int(sin(angle) * reach * 0.8))
+			image.set_pixelv(at, ramp[1] if cos(angle) > 0.5 and sin(angle) < 0.2 else ramp[0])
+	for i in 150: # Sırtın üstünde ot püskülleri
+		var x := int(_noise(i, 8, 1) * WIDTH)
+		var ground := int(base + Backdrop._wave(x, shape))
+		for y in 1 + int(_noise(i, 2, 7) * 2.5):
+			image.set_pixel(x, ground - y, ramp[1])
 	return image
 
 
