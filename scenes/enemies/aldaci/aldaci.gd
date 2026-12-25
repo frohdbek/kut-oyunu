@@ -21,7 +21,6 @@ var _combo: Array[AttackData] = []
 func _ready() -> void:
 	super()
 	add_to_group(&"spell_silencers")
-	hitbox.hit_resolved.connect(_on_hit_resolved)
 
 
 func _physics_process(delta: float) -> void:
@@ -65,6 +64,7 @@ func gap() -> float:
 
 
 func _on_hit_resolved(result: Hurtbox.Result) -> void:
+	super(result)
 	if hitbox.attack != shroud_attack or result != Hurtbox.Result.HIT:
 		return
 	target.blind(fear_blind)
