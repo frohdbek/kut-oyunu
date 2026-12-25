@@ -296,5 +296,15 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-90:** Abırga, Kara Tiyin, Pura; üçer tane; bölgede toplam 28 düşman ve Kara Kuş. Önce tek tek (Abırga gövdede, Kara Tiyin bulutta, Pura kaz dalının batısında), sonra eskilerle ya da birbirleriyle ikili. Kaynağı kesin olmayanlar `docs/kaynakca.md` içinde [SERBEST]. Dar dal için kural: üçü de yalnızca yere basan alp'e saldırır ve vuruşları alp'i dalın ucundan düşürmez (`spares_footing`). Eski düşmanların yeri değişmedi.
 - **OT-91:** Yalnızca Kara Kuş'ta; öbür düşmanlar ortak sarı boyayı taşır. Çökünce kendi renginde kalır, bir kez ışır, sonra iki koyu çizgi arasında 2 piksellik altın kenar atar (1,7 sn). Kızıl uyarı 1 piksel ve hızlıdır; ikisi hiç aynı anda yanmaz. Üçüncü formda kenar ak altındır, altın kanatta kaybolmaz. Çöküşteki nefes 1,3'ten 3,4'e çıktı.
 - **OT-92:** Kareler dört yandan kırpıldı, aynı kare bir kez duruyor (`packs_tight`). Üç formun görüntü belleği 329 → 168 MB, savaşın dokuları 1064 → 902 MB (GTX 1050 Ti). 1393 karede görünen piksel farkı yok. Arenaya girişte ve form geçişlerinde takılma önce de sonra da yok (33 ms üstü kare 0).
+- **OT-93 – OT-97:** Girişin başına gün batımı eklendi. Kararlar:
+  - Bölüm batıya, soldan sağa değil sağdan sola akar: güneşe karşı sürülür, gözcü ateşi obanın batısında kalır.
+  - Dünya haritasında yeri yoktur (orada harita boş açılır), tek yönlüdür, Kut ve yaralı kımız vermez; tulum bulunana kadar kırılanlardan da kımız çıkmaz.
+  - Son bozkırda oba, altındaki tepeyle birlikte ufukta yükselir; ışıkları gözcü ateşinden de görünür.
+  - Dörtnal 65 sn. Süre açılış ve son bozkırdan değil, bölümün geri kalanından kısıldı; toplam dört dakikanın altında.
+  - Domuzun canı 600, alp'in vuruşu dörtnalda 51: on üç isabet. Beceriksiz oynayan denetim oyuncusu bir iki denemede yener. Hiç atlamayan yenemez.
+  - Domuzda zafer yazısı yoktur, Kut vermez. Yalnız kendi müziği ve öfke katmanı, gün batımının da müziği ve dörtnal katmanı var.
+  - Domuz yıkılınca gün dört saniyede kararır, kamera ona döner: korların sönmediği karanlıkta görülsün diye.
+  - 10. odadan hendek çıktı; atlama artık gün batımında öğrenilir. Eski yarım kayıtlar hendeği hiç görmez, Ak Yazı'da karşılaşır.
+  - Gözcü ateşinin ardındaki çit kalktı, kopuk ip önünde seçilmiyordu.
 
 ## Ertelenenler

@@ -16,7 +16,9 @@ Daha çok zafer için Erlik'le and içti: *"Kökü adadım, kutu adadım."* Kimi
 Sonra adağın günü geldi. Erlik sordu: **"Ya sen, ya onlar."** Han boyunu verdi. Boyun adını yazıta kendi kazıdı, sonra utanıp sildi. Eline baltayı aldı ve boyun köküne bağlandığı kutlu kayını **kendi eliyle kesti**.
 
 ### Giriş: Gözcü Sırtı
-Oyun o gece başlar. Genç bir alp sırtta nöbettedir. Vadide obanın kayını devrilir, oba yanar. Alp yardıma koşarken düşer ve kutu bedeninden kopar.
+Oyun gün batarken başlar. Oba sağlamdır, ocakları tüter. Genç bir alp yılkıdan atını alır, nöbet yerine sürer. Yolda bozkırda görülmemiş irilikte bir yaban domuzu yılkıyı ürkütür. Alp onu yener; ölünce derisinin altındaki korlar sönmez. Bunun ne olduğunu kimse söylemez: Erlik'in örsünden çıkanlardandır, hanın adağı işlemeye başlamıştır.
+
+Alp gözcü ateşinde uyuyakalır. Uyandığında at ipini koparıp kaçmıştır. Vadide obanın kayını devrilir, oba yanar. Alp yardıma koşarken düşer ve kutu bedeninden kopar.
 
 O gece boydan herkesin kutu alınır, adları da yazıttaki adla birlikte silinir. Yalnızca alp'inki alınamaz: kam ataları onu tutmuştur. Kutu kopuktur ama soluğu durur. Neden sağ kaldığını, adını neden hatırlamadığını bilmez. Bir bozkurt yanına gelir ve yol gösterir.
 

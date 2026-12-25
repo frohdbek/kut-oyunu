@@ -98,7 +98,21 @@ Bunlar ekranda ayrı bir kutuda çıkar ve hikâye anlatmaz. Kural: önce tuş, 
 | Ata binince | {move_right}: Dörtnal. {jump}: Hendeği atla | aynı |
 | Yoldaki iki gölge | At üstünde {light_attack}: Hızlıyken vuruş ağırdır | {light_attack}: At üstünde vur. Hızlandıkça ağırlaşır |
 
-## 4. Uygularken
+## 4. Gün batımı (OT-93 – OT-97)
+Han, adak, kayının önemi ve alp'in adı burada da anılmaz. Korlar için söz yoktur.
+
+| Nerede | Söz |
+|---|---|
+| Açılışın sonu | Bu gece nöbet sende. Gün batmadan gözcü ateşine var. |
+| Domuzdan kaçmaya çalışınca | Boz At ona sırtını dönmüyor. |
+| Domuzun adının altında | Yılkı ondan kaçar |
+| Gece uyanınca (gün batımından gelen) | Nöbette uyuyakaldın. Aşağıda oba uyuyor. |
+| Kazıktaki kopuk ip | İp koparılmış. Kesilmemiş. |
+| 10. oda, at şahlanınca | Boz At seni tanımadı. {spirit}: Ruhunu çıkar, düğümünü çöz |
+
+Öğretici yazılar `GirisMetni.SUNSET_LESSONS` içindedir. 10. odadaki "{move_right}: Dörtnal" yazısından hendek çıktı.
+
+## 5. Uygularken
 - Sözlerin çoğu tek dosyada: `scenes/levels/giris/giris_metni.gd`. Açılış `scenes/ui/intro.gd` içinde.
 - İki yerde küçük kod gerekir: ateşin başındaki ilk söz ve dirilişten sonra Asena'nın ikinci sözü. İkincisi yalnızca ilk ölümden sonra duyulur.
 - Kiriş artık köprüyü indiren son okla birlikte kopar: söz, ardından gelen düşüş sahnesiyle yarıda kesilmesin.

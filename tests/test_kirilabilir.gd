@@ -79,6 +79,7 @@ func _test_region(path: String, kinds: Array) -> void:
 		await _frames(30)
 		_key(KEY_D, false)
 		_check("takla da kırıyor", jar.is_broken)
+		_game.set_flag("giris:tulum") # Tulum bulunmadan kımız çıkmaz
 		# Bin kırışta kımız ve Kut seyrek çıkar.
 		var sips := 0
 		var rewards := 0

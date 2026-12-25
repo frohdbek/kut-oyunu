@@ -613,3 +613,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Abırga:** Hayat ağacının altında bekçi bir yılan durur; Buryatlar ona "Abırğa" der, Er-Töştük'te adı "Acırğa"dır (Ögel, *Türk Mitolojisi* I, s. 541). Ağaca tırmanıp kuşun yavrularını yiyen ejderha (aynı yer, s. 546). Dala dolanıp kabuk gibi gizlenmesi, yukarıdan ısırması [YORUM]. Alp'e saldırması, ak kabuklu derisi [SERBEST].
 - **Kara Tiyin:** Sincap kılığına giren şeytanlar ağaçların kovuğuna saklanır, Tanrı o ağaçlara yıldırım düşürür (Ögel, *Türk Mitolojisi* I, s. 95; yıldırım ve kötü ruhlar için İnan, s. 30). "Tiyin" sincap demektir; "Kara Tiyin" adı, kor kozalak atması [SERBEST].
 - **Pura:** "Uzun boynuzlu koç", gökkuşağının üstünde görünür; gök gürlemesine "Puranın sesi" denir (Ögel, *Türk Mitolojisi* II, s. 230). Ayın ve güneşin yanındaki üç boynuzlu koç (aynı kitap, s. 164, dipnot 46; Anohin'den). Aynı ad, şamanın binip göğe çıktığı atın ruhudur (s. 230). Bulut postu, boynuzundaki şimşek [YORUM]. Alp'e düşman olması [SERBEST].
+
+### Gün batımı ve azılı domuz (OT-93 – OT-97)
+- **Domuz Erlik'in örsünden çıkar:** Erlik çekiç, körük ve örs alır; her vuruşta kurbağa, yılan, ayı, domuz, albıs çıkar (İnan, s. 17–18). "Bir vurdu domuz çıktı, domuzun en vahşisi" (Ögel M1, s. 462).
+- **Kötü ruh olarak yaban domuzu:** "Türklerde kötü ruhlu ve yırtıcı bir hayvan"; Altay dualarında "Gök kaban, sen cinlerin en yamanı", Manas'ta Kara-Kaban (Ögel M2, s. 541). Alnı kat kat kırışık derili oluşu da aynı duadandır; çizimde alın kırışıktır.
+- **Sönmeyen kor:** Tanrı, Erlik'i yer altına sürerken "Üzerinde sönmez ateş olsun" der (İnan, s. 17). Örsten çıkan domuzun derisinde bu ateşin kalması [YORUM]. Oyunda açıklanmaz.
+- **Ad:** Runlar *toŋuz* (domuz) yazar.
+- [SERBEST] Hamleleri, at sırtında dövüş, yılkıyı ürkütmesi, talim kazıkları, nöbette uyuyakalma, kopuk ip, kutu bağlanan atın sahibini tanımaması.

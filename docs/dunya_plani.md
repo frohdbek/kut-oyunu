@@ -10,9 +10,13 @@ Bu dosyanın iki işi var. **Bölüm A**, dünyanın bugünkü hâlinin döküm�
 
 ### A.1 Haritalar
 
+#### A.1.00 Gün batımı (OT-93)
+
+Gözcü Sırtı'ndan önceki akşam: obanın önünden batıya, gözcü ateşine (1600 × 39, sağdan sola). Haritada görünmez, dönüş yoktur. Parçaları `docs/giris_bolumu.md` içinde.
+
 #### A.1.0 Gözcü Sırtı (giriş bölümü, OT-78)
 
-Oba'nın batısında, tek yönlü giriş bölümü (420 × 60). Odaları, öğrettikleri ve hikâyesi `docs/giris_bolumu.md` içinde; sonu Oba'nın başına açılır, dönüş yoktur.
+Oba'nın batısında, tek yönlü giriş bölümü (382 × 60). Odaları, öğrettikleri ve hikâyesi `docs/giris_bolumu.md` içinde; sonu Oba'nın başına açılır, dönüş yoktur.
 
 #### A.1.1 Yağmalanmış Oba (Bölge 1)
 

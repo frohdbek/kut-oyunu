@@ -2,6 +2,28 @@
 
 > **Durum: uygulandı (2026-12-23).** Üç öneri onaylandı: 9. odadaki zorunlu ölüm kaldı, yay ödünç, at burada alışıyor. Süreler oynanarak ayarlanacak. Sözler ve sahneler `scenes/levels/giris/giris_metni.gd` içinde.
 
+## Gün batımı (OT-93 – OT-97): Gözcü Sırtı'ndan önceki bölüm
+
+> **Durum: uygulandı (2026-12-25).** Oyuncu obayı önce sağlam görür. Sahne `scenes/levels/giris/gun_batimi.tscn` (1600 × 39), betiği `gun_batimi.gd`, haritası `gun_batimi_ot93.js`. Uzaklıklar obadan batıya ölçülür (`GunBatimi.AT`). `tests/test_gun_batimi.gd` baştan sona tuşlarla oynar ve süreleri yazar.
+
+Bölüm **batıya, güneşe doğru** akar (sağdan sola): gözcü ateşi obanın batısındadır, o gece aynı yol doğuya dönülür. Geri dönen gün yoktur; ışık, gök ve güneş yalnızca ilerledikçe döner (`BozkirSaati`).
+
+| Parça | Süre | Ne olur |
+|---|---|---|
+| Açılış | 41 sn | İki kareden sonra söz yok: rüzgâr, uçan kazlar, dumanı tüten oba, otlayan yılkı. Kamera alp'e iner, varmadan denetim oyuncuya geçer. Bir saniyeden sonra her tuş geçer. Tek söz sonundadır |
+| Boz At | 15 sn | Yılkının içinde otlar. Yürüyerek yaklaşma ve şahlanma; ruh düğümü yok |
+| Dörtnal | 65 sn | Yılkı yanında koşar ve ayrılır, kuşlar, ilk hendek, dere, uzun yokuş ve sırtın manzarası, beş talim kazığı, yılkının dönüşü, üç hendek, gölcük, ürken yılkı. En uzun ara 10 saniyeyi geçmez |
+| Azılı domuz | 55–60 sn | Aşağıda |
+| Korlar | 9 sn | Domuz yıkılır, hava kararır, korlar sönmez. Kimse açıklamaz |
+| Son bozkır | 35 sn | Dövüş yok: yıldızlar, geride yanan ocaklar |
+| Ateş | 9 sn | Attan inilir, at bağlanır, alp oturur, uyur |
+
+**Domuz** (`scenes/bosses/yaban_domuzu/`): at sırtında, gidip gelerek dövüşülür. Koşar (üstünden atlanır), dibinde oyalanana dönüp savurur, dişiyle toprağı yarar (dalga atlanır). Yarı candan sonra iki kez koşar, toprağı iki yana yarar. İlk vuruş attan düşürmez. Düşene at kendi gelir, domuz o arada saldırmaz. Ölen dövüşün başında, at üstünde uyanır.
+
+**O gece:** Uyanışta uzaktan bir kişneme duyulur, kazıkta kopuk ip durur; atın kaçışı gösterilmez. 10. odada at alp'i tanımaz, düğümü baştan bağlıdır; ruh çözünce tanır, bir daha şahlanmaz. Gölcük ve hendek kesildi, koşu 38 karo kısaldı.
+
+**Kayıtlar:** Gün batımından önce başlanmış yarım girişler (`giris:gb` bayrağı olmayanlar) buraya uğramaz, atın eski evcilleştirmesi onlarda sürer. "Girişi Atla" iki bölümü de atlar.
+
 ## Kısaca
 
 - **Yer:** Yağmalanmış Oba'nın batısında, obayı gören bir sırt. Alp o gece gözcüdür.

@@ -51,7 +51,9 @@ func _run() -> void:
 		var value: Variant = giris.get_script_constant_map()[name]
 		if value is String:
 			texts[value] = "giris_metni.gd"
-	for lesson: Array in giris.LESSONS.values(): # Öğretici yazı tek satırdır, kutusu ekranın %90'ını aşmaz
+	for line: String in giris.KOPUK_IP:
+		texts[line] = "giris_metni.gd"
+	for lesson: Array in giris.LESSONS.values() + giris.SUNSET_LESSONS.values(): # Öğretici yazı tek satırdır, kutusu ekranın %90'ını aşmaz
 		var tip: String = root.get_node("UI").fill(lesson[1])
 		var width := _label.get_theme_font(&"font").get_string_size(tip, 0, -1, _label.get_theme_font_size(&"font_size")).x
 		_check("ipucu tek satır: %s" % tip, width < 432.0)
