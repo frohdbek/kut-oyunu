@@ -439,7 +439,7 @@ func animations() -> Dictionary:
 		TakeOff_ground = {fps = 18.0, loop = false, frames = _tween([[0.0, k.kneel], [0.25, pose({lift = 23.0, leg = Vector2(4, 11), airborne = false}, k.kneel)], [0.7, pose({lift = 40.0, tilt = -22.0, leg = Vector2(1, 18)}, k.wing_high)], [1.0, _flight(0.0)]], 7, 0.08)},
 		TakeOff = {fps = 18.0, loop = false, frames = _tween([[0.0, k.perch], [0.25, pose({lift = 23.0, leg = Vector2(4, 11)}, k.perch)], [0.7, pose({lift = 40.0, tilt = -22.0, leg = Vector2(1, 18)}, k.wing_high)], [1.0, _flight(0.0)]], 7, 0.08)},
 		Hurt = {fps = 14.0, loop = false, frames = _tween([[0.0, k.struck], [1.0, pose({lift = 34.0, e1 = 30.0}, k.kneel)]], 4)},
-		Stunned = {fps = 7.0, loop = true, frames = _breath(k.kneel, 8, 1.3)},
+		Stunned = {fps = 7.0, loop = true, frames = _breath(k.kneel, 12, 3.4)},
 		Dead = {fps = 10.0, loop = false, frames = _tween([[0.0, pose({dead = 1.0}, k.struck)], [0.35, pose({dead = 1.0, lift = 34.0}, k.flare)], [1.0, pose({dead = 1.0, lift = 14.0, neck = 46.0, tilt = 10.0, e1 = 4.0, e2 = -10.0, e3 = -6.0, leg = Vector2(9, 5), tail_fan = 0.7}, k.kneel)]], 9)},
 	}
 	var moments := {}

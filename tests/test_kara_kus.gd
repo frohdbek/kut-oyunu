@@ -67,6 +67,8 @@ func _run() -> void:
 	chick.untie()
 	await _frames(90)
 	_check("ana yere iniyor", bird.is_grounded() and bird.is_on_floor())
+	var paint: ShaderMaterial = bird.visual.sprite.material
+	_check("çökünce kendi renginde, altın kenarı atıyor", bird.visual.body_paint() == Color.WHITE and paint.get_shader_parameter(&"opening").a >= 0.5)
 	_check("düğüm yeniden bağlanana dek çözülmez", not chick.can_be_untied())
 	before = bird.health.current
 	hit = HitInfo.new()
@@ -78,6 +80,7 @@ func _run() -> void:
 	for i in 6:
 		_strike(bird, 60.0)
 		await _frames(2)
+	_check("kalkarken kızıl uyarı tek başına, altın kenar sönük", paint.get_shader_parameter(&"edge").a > 0.0 and paint.get_shader_parameter(&"opening").a == 0.0)
 	_check("bir açıklıkta canı tükenmiyor, savurup kalkıyor (%.0f)" % bird.health.current, not bird.is_grounded() and bird.phase == 1 and bird.health.current > bird.health.max_health * 0.66)
 	bird.health.current = bird.health.max_health * 0.67
 	_strike(bird, 5000.0)

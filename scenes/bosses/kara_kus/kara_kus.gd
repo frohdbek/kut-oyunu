@@ -168,6 +168,7 @@ func reset() -> void:
 	visual.size_scale = 1.0
 	visual.set_frames(_calm_frames)
 	visual.sprite.self_modulate = Color.WHITE
+	(visual as KaraKusVisual).is_golden = false
 	_quiet_sky()
 
 
@@ -176,6 +177,7 @@ func die() -> void:
 	show()
 	_settle()
 	visual.sprite.self_modulate = Color.WHITE
+	(visual as KaraKusVisual).is_golden = false
 	_quiet_sky()
 
 
@@ -197,7 +199,6 @@ func descend() -> void:
 	_settle()
 	_dives_left = 0
 	_kneel(kneel_time)
-	visual.flash()
 	AudioManager.play_at(stats.alert_sound, global_position)
 
 
@@ -561,6 +562,7 @@ func _shift(delta: float) -> void:
 			if storm != null:
 				storm.stop()
 			visual.sprite.self_modulate = eclipse_glow
+			(visual as KaraKusVisual).is_golden = true
 			if eclipse != null:
 				eclipse.start()
 		AudioManager.play_at(&"kara_kus_cry", global_position)

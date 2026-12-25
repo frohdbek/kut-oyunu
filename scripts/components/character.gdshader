@@ -8,6 +8,7 @@ global uniform float rim_strength;
 uniform vec4 body = vec4(1.0); // Çarpan renk (1'i aşabilir) ve saydamlık
 uniform vec4 flash = vec4(1.0, 1.0, 1.0, 0.0); // a: ne kadarı düz silüet
 uniform vec4 edge = vec4(1.0, 0.2, 0.1, 0.0); // Dört yandan parlayan çevre çizgisi
+uniform vec4 opening = vec4(1.0, 0.8, 0.25, 0.0); // Vurulmaya açık dev: iki koyu çizgi arasında kalın, atan kenar (KaraKusVisual)
 uniform float dissolve = 0.0;
 uniform vec3 dissolve_color = vec3(1.0, 0.45, 0.2);
 uniform vec3 gain = vec3(1.0); // Karanlık bölümde parlayanlar sönmesin diye ortam ışığının tersi
@@ -71,6 +72,22 @@ void fragment() {
 	if (edge.a > 0.0) {
 		float around = up * ahead * SOLID(vec2(0.0, 1.0)) * SOLID(vec2(-mirror, 0.0));
 		c.rgb = mix(c.rgb, edge.rgb * gain, (1.0 - around) * edge.a);
+	}
+	if (opening.a > 0.0) {
+		// Koyu çizgiler altını hem aydınlık gökten hem altın kanattan ayırır.
+		float one = up * ahead * SOLID(vec2(0.0, 1.0)) * SOLID(vec2(-mirror, 0.0));
+		float two = one * SOLID(vec2(0.0, 2.0)) * SOLID(vec2(0.0, -2.0)) * SOLID(vec2(2.0, 0.0)) * SOLID(vec2(-2.0, 0.0));
+		float three = two * SOLID(vec2(0.0, 3.0)) * SOLID(vec2(0.0, -3.0)) * SOLID(vec2(3.0, 0.0)) * SOLID(vec2(-3.0, 0.0));
+		three *= SOLID(vec2(0.0, 4.0)) * SOLID(vec2(0.0, -4.0)) * SOLID(vec2(4.0, 0.0)) * SOLID(vec2(-4.0, 0.0));
+		float near = max(max(up, ahead), max(SOLID(vec2(0.0, 1.0)), SOLID(vec2(-mirror, 0.0))));
+		vec3 dark = vec3(0.05, 0.02, 0.03);
+		float drawn = smoothstep(0.0, 0.5, opening.a); // Altın atarken koyu çizgiler durur
+		if (c.a < 0.1) {
+			c = near > 0.5 ? vec4(dark, drawn) : c;
+		} else {
+			c.rgb = mix(c.rgb, dark, (1.0 - three) * drawn);
+			c.rgb = mix(c.rgb, opening.rgb * gain, (1.0 - two) * opening.a);
+		}
 	}
 	if (dissolve > 0.0) {
 		vec2 texel = floor(cell * REGION_RECT.zw / TEXTURE_PIXEL_SIZE);

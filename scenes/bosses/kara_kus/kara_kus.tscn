@@ -49,6 +49,7 @@ shape = SubResource("body")
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("visual")
 dissolve_color = Color(0.25, 0.22, 0.35, 1)
+stunned_tint = Color(1, 1, 1, 1)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
 sprite_frames = ExtResource("frames")

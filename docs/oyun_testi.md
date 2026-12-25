@@ -184,6 +184,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - [x] **OT-88** Gözcü Sırtı'nın basamaklarında at durmasın
 - [x] **OT-89** Kara Kuş'un çizimi ve hareketi: üç eklemli kanat, katmanlı tüy, sıçramayan geçişler
 - [x] **OT-90** Bayterek'e üç yeni düşman: dalda yürüyen, uzaktan atan, dala tutunan pusucu
+- [x] **OT-91** Kara Kuş çökünce kahverengiye dönmesin: kendi renginde kalsın, altın kenarı atsın, nefesi görünsün
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -292,5 +293,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-88:** Ölçüm (`x`, karo): zamanında zıplayan at bir kez (361), geç zıplayan beş kez (302, 335, 347, 357, 361) yarımşar saniye duruyordu. Basamaklar ikiden bir karoya indi ve beşer karoya yayıldı; sırt dokuz yerine yedi karo yüksek. At tek karoluk basamağı tuşsuz aşıyor, bu bütün bozkırlarda geçerli. Şimdi iki durumda da duruş yok.
 - **OT-89:** Saldırıların süresi, hasarı ve vuruş alanı değişmedi. Hareketler arasına kısa köprüler kondu; hazırlık süresinin içinde oynar, süreyi uzatmaz. Çizim sayfası büyüdü (2616×2904 → 3510×3600).
 - **OT-90:** Abırga, Kara Tiyin, Pura; üçer tane; bölgede toplam 28 düşman ve Kara Kuş. Önce tek tek (Abırga gövdede, Kara Tiyin bulutta, Pura kaz dalının batısında), sonra eskilerle ya da birbirleriyle ikili. Kaynağı kesin olmayanlar `docs/kaynakca.md` içinde [SERBEST]. Dar dal için kural: üçü de yalnızca yere basan alp'e saldırır ve vuruşları alp'i dalın ucundan düşürmez (`spares_footing`). Eski düşmanların yeri değişmedi.
+- **OT-91:** Yalnızca Kara Kuş'ta; öbür düşmanlar ortak sarı boyayı taşır. Çökünce kendi renginde kalır, bir kez ışır, sonra iki koyu çizgi arasında 2 piksellik altın kenar atar (1,7 sn). Kızıl uyarı 1 piksel ve hızlıdır; ikisi hiç aynı anda yanmaz. Üçüncü formda kenar ak altındır, altın kanatta kaybolmaz. Çöküşteki nefes 1,3'ten 3,4'e çıktı.
 
 ## Ertelenenler
