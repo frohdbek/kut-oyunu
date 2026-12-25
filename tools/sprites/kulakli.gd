@@ -139,36 +139,34 @@ func animations() -> Dictionary:
 		Chase_move = {fps = 6.0, loop = true, frames = gait(
 				pose({hip = Vector2(-1, -17.5), hand = Vector2(5, 11), far_hand = Vector2(7, 10), sway = 2.0}, ready),
 				8, 9.0, 3.0, 0.7, 1.0, 2.0)},
-		# Tokmağı başının üstünden yere indirir
-		kulakli_1_windup = {fps = 7.0, loop = false, frames = [
-			pose({lean = 20.0, hand = Vector2(2, 2), blade = 40.0}, ready),
-			pose({hip = Vector2(-3, -18), lean = 8.0, head = 6.0, hand = Vector2(-4, -10), blade = -30.0, sway = -1.0}, ready),
-			pose({hip = Vector2(-4, -18.5), lean = 2.0, head = 8.0, hand = Vector2(-7, -13), blade = -70.0, sway = -2.0, glow = 1.0}, ready),
-			pose({hip = Vector2(-4, -18), lean = 0.0, head = 8.0, hand = Vector2(-8, -12), blade = -80.0, sway = -2.0, glow = 1.0}, ready),
+		# İki eliyle tokmağı başının üstüne dikip dosdoğru yere çakar; ardından kulağını yere verir
+		pound_windup = {fps = 7.0, loop = false, frames = [
+			pose({hip = Vector2(-1, -16), lean = 34.0, hand = Vector2(8, 4), far_hand = Vector2(9, 3), blade = 20.0}, ready),
+			pose({hip = Vector2(-2, -19), lean = 2.0, head = -12.0, hand = Vector2(2, -13), far_hand = Vector2(2, -13), blade = 0.0, near_foot = Vector2(-9, 0), far_foot = Vector2(9, 0), sway = -1.0}, ready),
+			pose({hip = Vector2(-2, -20), lean = -10.0, head = -18.0, hand = Vector2(3, -14), far_hand = Vector2(1, -14), blade = -8.0, near_foot = Vector2(-9, 0), far_foot = Vector2(9, 0), sway = -2.0, glow = 1.0}, ready),
+			pose({hip = Vector2(-2, -20.5), lean = -14.0, head = -20.0, hand = Vector2(3, -14), far_hand = Vector2(1, -14), blade = -12.0, near_foot = Vector2(-9, 0), far_foot = Vector2(9, 0), sway = -2.0, glow = 1.0}, ready),
 		]},
-		kulakli_1_active = {fps = 9.0, loop = false, frames = [
-			pose({hip = Vector2(3, -16), lean = 36.0, far_foot = Vector2(12, 0), hand = Vector2(12, -1), blade = 70.0, sway = 4.0, glow = 1.0}, ready),
-			pose({hip = Vector2(4, -14), lean = 50.0, head = -16.0, far_foot = Vector2(13, 0), hand = Vector2(12, 10), blade = 150.0, sway = 5.0, glow = 1.0}, ready),
+		pound_active = {fps = 9.0, loop = false, frames = [
+			pose({hip = Vector2(1, -11), lean = 66.0, head = -34.0, hand = Vector2(8, 9), far_hand = Vector2(8, 9), blade = 172.0, near_foot = Vector2(-13, 0), far_foot = Vector2(12, 0), sway = 5.0, glow = 1.0}, ready),
 		]},
-		kulakli_1_recovery = {fps = 5.0, loop = false, frames = [
-			pose({hip = Vector2(4, -14), lean = 52.0, head = -16.0, far_foot = Vector2(13, 0), hand = Vector2(11, 13), blade = 172.0, sway = 2.0}, ready),
-			pose({hip = Vector2(4, -14.5), lean = 50.0, head = -14.0, far_foot = Vector2(13, 0), hand = Vector2(10, 13), blade = 176.0}, ready),
-			pose({hip = Vector2(2, -15.5), lean = 40.0, head = -10.0, far_foot = Vector2(10, 0), hand = Vector2(6, 11), blade = 140.0}, ready),
+		pound_recovery = {fps = 5.0, loop = false, frames = [
+			pose({hip = Vector2(1, -11), lean = 68.0, head = -30.0, hand = Vector2(8, 9), far_hand = Vector2(8, 9), blade = 174.0, near_foot = Vector2(-13, 0), far_foot = Vector2(12, 0), sway = 2.0}, ready),
+			pose({hip = Vector2(0, -12), lean = 72.0, head = 20.0, hand = Vector2(8, 9), far_hand = Vector2(9, 9), blade = 172.0, near_foot = Vector2(-13, 0), far_foot = Vector2(12, 0), ear = 1.0}, ready),
+			pose({hip = Vector2(0, -13), lean = 64.0, head = 22.0, hand = Vector2(8, 9), far_hand = Vector2(9, 9), blade = 170.0, near_foot = Vector2(-13, 0), far_foot = Vector2(12, 0), ear = 1.0}, ready),
 		]},
-		# Yerden yana süpürür
-		kulakli_2_windup = {fps = 7.0, loop = false, frames = [
-			pose({hip = Vector2(1, -15), lean = 44.0, head = -12.0, far_foot = Vector2(10, 0), hand = Vector2(-6, 11), blade = 220.0}, ready),
-			pose({hip = Vector2(-1, -15), lean = 40.0, head = -10.0, far_foot = Vector2(10, 0), hand = Vector2(-11, 8), blade = 244.0, sway = -2.0, glow = 1.0}, ready),
-			pose({hip = Vector2(-2, -14.5), lean = 38.0, head = -10.0, far_foot = Vector2(10, 0), hand = Vector2(-12, 6), blade = 254.0, sway = -2.0, glow = 1.0}, ready),
+		# Kulaklarını sese diker, dört ayak üstüne çöker; başı önde, tokmağı ardında sürükleyerek körlemesine koşar
+		charge_windup = {fps = 7.0, loop = false, frames = [
+			pose({lean = 14.0, head = -22.0, hand = Vector2(-4, 12), far_hand = Vector2(10, 4), blade = 215.0}, ready),
+			pose({hip = Vector2(-4, -13), lean = 56.0, head = -30.0, hand = Vector2(-9, 8), far_hand = Vector2(8, 11), blade = 250.0, near_foot = Vector2(-13, 0), far_foot = Vector2(5, 0), glow = 1.0}, ready),
+			pose({hip = Vector2(-7, -12), lean = 62.0, head = -34.0, hand = Vector2(-11, 5), far_hand = Vector2(6, 12), blade = 262.0, near_foot = Vector2(-16, 0), far_foot = Vector2(2, 0), sway = -2.0, glow = 1.0}, ready),
+			pose({hip = Vector2(-8, -11.5), lean = 64.0, head = -34.0, hand = Vector2(-11, 5), far_hand = Vector2(5, 12), blade = 264.0, near_foot = Vector2(-16, 0), far_foot = Vector2(1, 0), sway = -2.0, glow = 1.0}, ready),
 		]},
-		kulakli_2_active = {fps = 9.0, loop = false, frames = [
-			pose({hip = Vector2(5, -16), lean = 30.0, far_foot = Vector2(14, 0), hand = Vector2(13, 5), blade = 100.0, sway = 5.0, glow = 1.0}, ready),
-			pose({hip = Vector2(6, -17), lean = 22.0, far_foot = Vector2(15, 0), hand = Vector2(11, -7), blade = 30.0, sway = 5.0, glow = 1.0}, ready),
-		]},
-		kulakli_2_recovery = {fps = 6.0, loop = false, frames = [
-			pose({hip = Vector2(5, -16.5), lean = 26.0, far_foot = Vector2(14, 0), hand = Vector2(6, -8), blade = 0.0, sway = 2.0}, ready),
-			pose({hip = Vector2(3, -16), lean = 32.0, far_foot = Vector2(11, 0), hand = Vector2(8, 6), blade = 100.0}, ready),
-			pose({hip = Vector2(1, -16.5), lean = 30.0, far_foot = Vector2(8, 0), hand = Vector2(5, 10), blade = 120.0}, ready),
+		charge_active = {fps = 13.0, loop = true, frames = gait(
+				pose({hip = Vector2(2, -14), lean = 68.0, head = -36.0, hand = Vector2(-12, 3), far_hand = Vector2(12, -2), blade = 262.0, sway = -3.0, glow = 1.0}, ready),
+				6, 13.0, 6.0, 0.5, 1.6, 2.0)},
+		charge_recovery = {fps = 6.0, loop = false, frames = [
+			pose({hip = Vector2(4, -14), lean = 48.0, head = -10.0, near_foot = Vector2(-10, 0), far_foot = Vector2(15, 0), hand = Vector2(-8, 9), far_hand = Vector2(10, 6), blade = 230.0, sway = 4.0}, ready),
+			pose({hip = Vector2(2, -16), lean = 36.0, head = 10.0, far_foot = Vector2(11, 0), hand = Vector2(2, 12), blade = 160.0, ear = 0.6}, ready), ready,
 		]},
 		Hurt = {fps = 8.0, loop = false, frames = [
 			pose({hip = Vector2(-3, -17), lean = -4.0, head = -16.0, hand = Vector2(7, 6), far_hand = Vector2(10, 2), blade = 95.0, sway = -4.0, glow = 1.0}),

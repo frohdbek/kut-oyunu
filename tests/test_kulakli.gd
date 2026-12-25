@@ -1,5 +1,6 @@
 extends SceneTree
 ## Kulaklı testi (OD-10): yürüyeni duymaz, koşanı ve takla atanı duyar, dibine gelince sezer; ruh sessizdir.
+## Uzaktaki sese körlemesine atılır, yakındakine yeri döver; sessizce çekileni ıskalar (OT-104).
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_kulakli.gd
 
 const ARENA := Vector2(2450.0, 256.0)
@@ -58,8 +59,54 @@ func _run() -> void:
 	_key(KEY_Q, false)
 	await _frames(20)
 
+	await _test_attacks()
+
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+func _test_attacks() -> void:
+	# Koşan alp'in sesine atılır; alp sessizce kenara çekilmişse boşa gider
+	await _setup(140.0)
+	_giant.target = _player
+	_giant.notice_target()
+	await _until(func() -> bool: return _giant.hitbox.phase == 2, 120)
+	_check("uzaktaki sese atılıyor", _giant.hitbox.attack.animation == "charge")
+	await _setup(140.0)
+	_giant.target = _player
+	_giant.notice_target()
+	_player.global_position.x -= 130.0
+	var before: float = _player.health.current
+	await _until(func() -> bool: return _giant.hitbox.phase == 2, 120)
+	await _until(func() -> bool: return _giant.hitbox.phase != 2, 120)
+	_check("sessizce çekilen alp'i ıskalıyor", _player.health.current == before)
+	_check("duyduğu yeri biraz geçip duruyor (%.0f)" % (_giant.global_position.x - ARENA.x), _giant.global_position.x < ARENA.x + 20.0 and _giant.global_position.x > ARENA.x - 90.0)
+
+	# Yakındakine yeri döver: yerdekini vurur, zıplayanı vurmaz
+	for jumps: bool in [false, true]:
+		await _setup(44.0)
+		_giant.target = _player
+		_giant.notice_target()
+		before = _player.health.current
+		await _until(func() -> bool: return _giant.hitbox.phase == 1 and _giant.hitbox._elapsed > 0.52, 120)
+		_check("yakındaki sese yeri dövüyor", _giant.hitbox.attack.animation == "pound")
+		if jumps:
+			_key(KEY_SPACE, true)
+		await _until(func() -> bool: return _giant.hitbox.phase == 3, 60)
+		_key(KEY_SPACE, false)
+		_check("dalga %s" % ("zıplayanın altından geçiyor" if jumps else "yerdekini vuruyor"), (_player.health.current < before) != jumps)
+
+	# Ses kesilince vazgeçer, yeniden dinler
+	await _setup(140.0)
+	_giant.target = _player
+	_giant.notice_target()
+	_player.global_position.x -= 260.0
+	await _until(func() -> bool: return _state() == "Idle", 420)
+	_check("ses kesilince yeniden dinlemeye duruyor", _state() == "Idle")
+
+	await _setup(44.0)
+	_giant.rip_kut(1.0)
+	_check("ruh kutunu koparıyor", _state() == "Stunned" and _giant.is_ripped)
 
 
 func _state() -> String:

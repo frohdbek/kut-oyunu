@@ -4,22 +4,23 @@
 
 [resource]
 script = ExtResource("1")
-windup = 0.7
-active = 0.12
-recovery = 0.55
+windup = 0.75
+active = 0.14
+recovery = 0.95
 damage = 34.0
 poise_damage = 40.0
 knockback = 150.0
-force = 1
+force = 2
+can_be_parried = false
+radial = true
 stamina_cost = 0.0
-lunge_speed = 50.0
-size = Vector2(44, 40)
-offset = Vector2(30, -26)
-animation = "kulakli_1"
+size = Vector2(120, 14)
+offset = Vector2(4, -7)
+animation = "pound"
+slash_arc = false
 hit_stop_frames = 5
-shake = 5.0
-windup_sound = &"golge_windup"
-swing_sound = &"swing_heavy"
+shake = 6.0
+windup_sound = &"kulakli_draw"
+swing_sound = &"kulakli_pound"
 hit_sound = &"hit_heavy"
-glint_offset = Vector2(-20, -64)
-slash_angles = Vector2(-150, 60)
+glint_offset = Vector2(4, -92)

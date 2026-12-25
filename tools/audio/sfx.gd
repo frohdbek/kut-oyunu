@@ -40,6 +40,7 @@ const PEAKS := {
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
 	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
+	kulakli_draw = -14.0, kulakli_pound = -5.0, kulakli_click = -12.0,
 	temir_alert = -8.0, temir_groan = -13.0, temir_stomp = -5.0, temir_chain = -13.0, temir_throw = -9.0, temir_clang = -5.0, temir_death = -6.0,
 	aldaci_alert = -11.0, aldaci_point = -14.0, aldaci_send = -12.0, aldaci_gasp = -13.0, aldaci_scream = -6.0, aldaci_death = -10.0,
 	yek_alert = -11.0, yek_hiss = -12.0, yek_click = -16.0, yek_death = -9.0,
@@ -780,6 +781,30 @@ func pura_death() -> Synth:
 
 
 ## Sincabın çıtırtısı: hızlanan diş tıkırtısı.
+## Kulaklı: yarasa gibi şaklayan dil, yere inen kemik.
+func kulakli_click() -> Synth:
+	var s := Synth.new(0.65, false, 61)
+	for i in 7:
+		var at := 0.02 + i * 0.075 - i * i * 0.004
+		s.tone(at, 0.025, 1500.0 + i * 90.0, 700.0, 0.8)
+		s.noise(at, 0.02, 3600.0, 1800.0, 3.0, 0.7, 0.001, 0.008)
+	return s
+
+
+func kulakli_draw() -> Synth:
+	var s := Synth.new(0.7, false, 62)
+	s.voice(0.0, 0.66, [58.0, 92.0], [[[260.0, 520.0], 4.0, 1.0], [[1200.0], 6.0, 0.3]], 1.0, 0.25, 0.1, 0.3, 0.8)
+	return s
+
+
+func kulakli_pound() -> Synth:
+	var s := Synth.new(1.0, false, 63)
+	s.drum(0.0, 1.2, 40.0, 0.4)
+	s.noise(0.0, 0.06, 1900.0, 700.0, 1.4, 0.8, 0.001, 0.02)
+	s.noise(0.03, 0.8, 420.0, 130.0, 1.2, 0.8, 0.01, 0.35)
+	return s
+
+
 ## Temir Kan: örse inen çekiç, sürtünen levha, zincir. İçinde konuşan bir ağız yoktur.
 func _anvil(s: Synth, at: float, pitch: float, level: float, ring: float) -> void:
 	for part: Array in METAL:
