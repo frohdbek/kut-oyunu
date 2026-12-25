@@ -279,7 +279,7 @@ Bölüm bir halkadır (`scenes/levels/oba/yagmalanmis_oba.tscn`):
 2. **Kıl köprüler katı:** Üç `HairBridge`; yalnızca hafif zırhla yürüyeni taşır; daha ağır zırh, koşmak, takla ve üstüne atlamak koparır (`holds`, `careful_speed`). Düğümü ruhla çözülen örülür, bir daha kopmaz. Altta kam iskeletlerinin yolu ve kırılan duvarın ardında kovuk; düşen iki uçtaki basamaklardan çıkar
 3. **Demirhane:** İkinci kuyunun dibi. Doğuda örs, körük ve **Temir Kan**; batıya giden yolda `ForgeHammer` ve `MoltenLead`
 4. **Pay-Tengis kıyısı:** `BlackWater` düşeni yutar, yaralar, son bastığı kıyıya atar; üstünde batan taşlar ve ada. Batı kıyısında **Yutpa** ve ata tılsımı
-5. **Ölülerin yolu:** Üçüncü kuyunun dibi, hanın Kara Gölgeleri. Batı ucundaki kuyudan **adakların odasına** inilir (balballar, Kalkanlı Gölge, kara polad); alçak bir geçit otağın ocağına çıkar. Doğusunda basamaklar → otağın önündeki ocak (`tamu_otag`) → **Erlik'in otağı**: taht, direkler, arena
+5. **Ölülerin yolu:** Üçüncü kuyunun dibi; Yek, Kordoy, Kalkanlı Gölge. Batı ucundaki kuyudan **adakların odasına** inilir (balballar, Kalkanlı Gölge, kara polad); alçak bir geçit otağın ocağına çıkar. Doğusunda basamaklar → otağın önündeki ocak (`tamu_otag`) → **Erlik'in otağı**: taht, direkler, arena
 6. **Kamların sarı çölü (isteğe bağlı):** Temir Kan'ın ardındaki kuyudan. `DarkZone` içinde üç `ColdHearth`; yalnızca Alazlama yakar, üçü yanınca kapı açılır, ardında **Kam Çıngırağı**. Ortadakinin yanında Aldaçı büyüyü susturur
 
 ### Kökün dibi
@@ -347,7 +347,7 @@ Bölgeleri bağlayan uzun, savaşsız düzlükler (`scenes/levels/yazi/`). Ata b
 | **Abası Okçu** (boynuzlu kukuleta, tek göz) | Uzaktan ok atar, yaklaşınca geri kaçar |
 | **Kalkanlı Gölge** (yüz maskeli miğfer, mızrak) | Önden saldırıya bağışık, arkadan vurulmalı veya parry. Önünden takla atanı kalkanıyla geri savurur; üstünden zıplanır |
 
-**Bölgelere dağılım:** Kara Gölgeler hanın zaferlerinin balbal ruhlarıdır, kurgan ve oba çevresinde kalır; ormanda yerlerini Arçura alır. Mağaranın içinde Kara Gölge kalmadı, yalnızca iki Kalkanlı Gölge var; yerlerini Kazancı ve Kulaklı aldı.
+**Bölgelere dağılım:** Kara Gölgeler hanın zaferlerinin balbal ruhlarıdır, kurgan ve oba çevresinde kalır; ormanda yerlerini Arçura, Tamu'da oranın kendi yaratıkları alır. Mağaranın içinde Kara Gölge kalmadı, yalnızca iki Kalkanlı Gölge var; yerlerini Kazancı ve Kulaklı aldı.
 
 **Bölge 2'de ayrıca:** **Arçura** (orman ruhu): kütük kılığında bekler, yaklaşınca doğrulur (`Rise` durumu), yavaş ama uzun kollu ve ağır vurur. Gerçek kütüklerin arasına konur.
 

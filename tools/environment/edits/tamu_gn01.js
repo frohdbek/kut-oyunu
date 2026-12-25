@@ -82,7 +82,7 @@ foe("ors_kurbagasi", [[50, 11], [58, 12], [182, 58], [167, 58], [207, 58]]);
 foe("kordoy", [[124, 26], [155, 26], [95, 57], [70, 57]]);
 foe("aldaci", [[174, 30], [206, 80]]);
 foe("uzut", [[122, 42], [142, 42], [215, 80], [196, 80]]);
-foe("kara_golge", [[42, 30], [62, 84], [69, 84]]);
+foe("kara_golge", [[42, 30], [62, 84], [69, 84]]); // Yerlerini OT-107 değiştirdi (tamu_ot107.txt)
 foe("kalkanli_golge", [[24, 84]]);
 add("TemirKan", "enemies/temir_kan/temir_kan", 223, 58); add("Yutpa", "enemies/yutpa/yutpa", 28, 62);
 

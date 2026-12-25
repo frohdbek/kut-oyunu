@@ -527,7 +527,7 @@ flowchart LR
 | Kara Orman | Kara Kurt, Abası Okçu | Arçura, **Ulu Arçura** (mini boss) | Kara Gölge ormandan çekilir (2 → 0), yerine Arçura |
 | Mağara | Abası Okçu (yamaçta) | Kazancı, **Aşçıbaşı** (mini boss) | Kalkanlı ve Kara Gölge mağaranın içinden azalır, yerine Kazancı |
 | Bayterek | — | **Kuzgun**, **Kara Kız**, **Hollotuk**, mini boss **Tuğrul** | ortaklar yok |
-| Tamu | Kara Gölge (hanın balbalları burada da) | **Yek**, **Örs Kurbağası**, **Kordoy**, **Aldaçı**; mini boss **Yutpa**, **Temir Kan** | |
+| Tamu | Kalkanlı Gölge | **Yek**, **Örs Kurbağası**, **Kordoy**, **Aldaçı**; mini boss **Yutpa**, **Temir Kan** | |
 
 **Üzüt** (serseri ölü ruhu) — Oba tüneli, Kurgan Yazısı gizli kurganları
 - Kaynak: Altaylılar ölülerin serseri ruhuna üzüt der (İnan s. 177); ölmüş kamların ruhları da ruhlar arasına karışır (İnan s. 39).

@@ -31,7 +31,6 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="29_aax0l"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="29_cs3kq"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/kara_golge/kara_golge.tscn" id="30_3xaaw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="30_yoy7e"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="31_fcc40"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="31_grcdc"]
@@ -355,15 +354,6 @@ position = Vector2(3448, 1280)
 
 [node name="Uzut4" parent="." unique_id=834742215 instance=ExtResource("29_cs3kq")]
 position = Vector2(3144, 1280)
-
-[node name="KaraGolge1" parent="." unique_id=1490313210 instance=ExtResource("30_3xaaw")]
-position = Vector2(680, 480)
-
-[node name="KaraGolge2" parent="." unique_id=266077108 instance=ExtResource("30_3xaaw")]
-position = Vector2(1000, 1344)
-
-[node name="KaraGolge3" parent="." unique_id=212780296 instance=ExtResource("30_3xaaw")]
-position = Vector2(1112, 1344)
 
 [node name="KalkanliGolge1" parent="." unique_id=1017316714 instance=ExtResource("31_grcdc")]
 position = Vector2(392, 1344)
@@ -822,6 +812,15 @@ arrival_offset = Vector2(-60, 0)
 mouth_length = 56.0
 mouth_height = 80.0
 mouth_color = Color(0.05, 0.03, 0.05, 1)
+
+[node name="OrsKurbagasi6" parent="." unique_id=1292987322 instance=ExtResource("14_yg64v")]
+position = Vector2(680, 480)
+
+[node name="Yek8" parent="." unique_id=1103449233 instance=ExtResource("12_xa3dk")]
+position = Vector2(1000, 1344)
+
+[node name="Kordoy5" parent="." unique_id=780494956 instance=ExtResource("15_0l2ix")]
+position = Vector2(1112, 1280)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(120, 192)

@@ -314,5 +314,6 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-104:** Kulaklı'nın görünüşü ve sesle avlanması aynı. İki vuruşu değişti: yakında tokmağıyla yeri döver, uzaktaki sese körlemesine atılır. Koşarken sesi gelen yere gider, alp'e değil. Hasarlar aynı (34, 30).
 - **OT-105:** Kazancı artık kepçesini tokmak gibi indirmiyor: çanağını alp'in ardına takıp çeker, sonra yüzüne çorba savurur. Kazansız kalınca tos vurur. Kazan dökmesi aynı; kombonun toplamı yine 42.
 - **OT-106:** Aşçıbaşı'nın kazanları boyunduruğun iki ucuna asıldı, silueti Kazancı'dan ayrıldı. Göbek tosu, savrulan kazanlar ve kazansız kalınca doğrama yalnızca onun. Hasarları eskisine yakın (60; kazansız 84, eskiden 96, ama daha hızlı).
+- **OT-107:** Tamu'daki üç Kara Gölge kalktı. Yerlerine aynı noktalarda Örs Kurbağası (kıl köprülerin altı), Yek ve Kordoy (ölülerin yolu) kondu; düşman sayısı aynı.
 
 ## Ertelenenler

@@ -1,0 +1,7 @@
+# OT-107: Tamu'da Kara Gölge kalmaz; yerlerini Tamu'nun kendi yaratıkları alır. Karo değişmez.
+remove KaraGolge1
+remove KaraGolge2
+remove KaraGolge3
+add OrsKurbagasi6 res://scenes/enemies/ors_kurbagasi/ors_kurbagasi.tscn 680 480
+add Yek8 res://scenes/enemies/yek/yek.tscn 1000 1344
+add Kordoy5 res://scenes/enemies/kordoy/kordoy.tscn 1112 1280
