@@ -607,3 +607,9 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - Kesilen kutlu kayın, uyanan balballar, kutun bedenden kopması ve Asena yukarıdaki maddelerdedir; yeni bir inanç eklenmedi.
 - **Gözcü Sırtı:** Alp'in o gece gözcü olması, vadiden gelen balta sesleri, köprü ve kazıklar [UYDURMA].
 - **Atın alıştırılması:** Yürüyerek yaklaşma, üç şahlanma ve ateşten ürküp kaçma [UYDURMA].
+
+### Bayterek'in üç yeni düşmanı (OT-90)
+
+- **Abırga:** Hayat ağacının altında bekçi bir yılan durur; Buryatlar ona "Abırğa" der, Er-Töştük'te adı "Acırğa"dır (Ögel, *Türk Mitolojisi* I, s. 541). Ağaca tırmanıp kuşun yavrularını yiyen ejderha (aynı yer, s. 546). Dala dolanıp kabuk gibi gizlenmesi, yukarıdan ısırması [YORUM]. Alp'e saldırması, ak kabuklu derisi [SERBEST].
+- **Kara Tiyin:** Sincap kılığına giren şeytanlar ağaçların kovuğuna saklanır, Tanrı o ağaçlara yıldırım düşürür (Ögel, *Türk Mitolojisi* I, s. 95; yıldırım ve kötü ruhlar için İnan, s. 30). "Tiyin" sincap demektir; "Kara Tiyin" adı, kor kozalak atması [SERBEST].
+- **Pura:** "Uzun boynuzlu koç", gökkuşağının üstünde görünür; gök gürlemesine "Puranın sesi" denir (Ögel, *Türk Mitolojisi* II, s. 230). Ayın ve güneşin yanındaki üç boynuzlu koç (aynı kitap, s. 164, dipnot 46; Anohin'den). Aynı ad, şamanın binip göğe çıktığı atın ruhudur (s. 230). Bulut postu, boynuzundaki şimşek [YORUM]. Alp'e düşman olması [SERBEST].

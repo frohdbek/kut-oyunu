@@ -38,6 +38,8 @@ const PEAKS := {
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
+	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
+	abirga_hiss = -11.0, abirga_death = -9.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -6.0, kam_davul_orta = -5.0, kam_davul_kalin = -3.0,
 	kam_alaz = -9.0, kam_yel = -7.0, kam_ayi = -6.0, kam_ayi_pence = -5.0, kam_kut = -10.0, kam_uluma = -7.0,
 }
@@ -742,6 +744,74 @@ func yarmak() -> Synth:
 	var s := Synth.new(0.3)
 	for hit: Array in [[0.0, 2650.0, 0.6], [0.05, 3480.0, 0.45]]:
 		s.tone(hit[0], 0.22, hit[1], hit[1] * 0.995, hit[2], 0.002, 0.2)
+	return s
+
+
+## Puranın sesi: koç melemesiyle gök gürlemesi arası.
+func pura_alert() -> Synth:
+	var s := Synth.new(1.5, false, 12)
+	s.voice(0.0, 0.7, [150.0, 172.0, 160.0, 118.0], [[[620.0, 760.0, 520.0], 4.0, 1.0], [[1500.0, 1300.0], 6.0, 0.5]], 0.9, 0.04, 0.7, 0.1, 0.22)
+	for i in 4:
+		s.noise(0.1 + i * 0.17, 0.6, 190.0 - i * 14.0, 70.0, 0.9, 0.9 - i * 0.15, 0.03, 0.26)
+	s.reverb(0.3, 1.2)
+	return s
+
+
+## Toynağın dala iki vuruşu, arasında çatırdayan kıvılcım.
+func pura_stamp() -> Synth:
+	var s := Synth.new(0.9, false, 13)
+	for at: float in [0.18, 0.5]:
+		s.drum(at, 0.9, 74.0, 0.14)
+		s.noise(at, 0.16, 900.0, 300.0, 1.2, 0.5, 0.002, 0.06)
+		s.noise(at + 0.02, 0.2, 5200.0, 3000.0, 3.0, 0.22, 0.002, 0.08)
+	return s
+
+
+func pura_death() -> Synth:
+	var s := Synth.new(1.6, false, 14)
+	s.voice(0.0, 0.9, [165.0, 140.0, 104.0, 78.0], [[[600.0, 480.0, 360.0], 4.0, 1.0]], 0.9, 0.04, 0.8, 0.12, 0.35)
+	s.noise(0.3, 1.0, 160.0, 60.0, 0.9, 0.7, 0.05, 0.4)
+	s.drum(0.55, 0.7, 58.0, 0.24)
+	return s
+
+
+## Sincabın çıtırtısı: hızlanan diş tıkırtısı.
+func tiyin_chatter() -> Synth:
+	var s := Synth.new(0.7, false, 15)
+	for i in 9:
+		s.tone(0.02 + i * 0.062, 0.04, 2100.0 + (i % 3) * 260.0, 1300.0, 0.7)
+		s.noise(0.02 + i * 0.062, 0.03, 4200.0, 2600.0, 2.0, 0.5, 0.001, 0.015)
+	return s
+
+
+func tiyin_death() -> Synth:
+	var s := Synth.new(0.8, false, 16)
+	s.tone(0.0, 0.4, 2300.0, 620.0, 0.7)
+	s.noise(0.1, 0.5, 2600.0, 500.0, 1.2, 0.6, 0.02, 0.2)
+	return s
+
+
+func cone_burst() -> Synth:
+	var s := Synth.new(0.5, false, 17)
+	s.noise(0.0, 0.14, 1700.0, 500.0, 1.0, 1.0, 0.001, 0.05)
+	for i in 5:
+		s.noise(0.05 + i * 0.05, 0.05, 4600.0, 3000.0, 3.0, 0.4, 0.001, 0.02)
+	return s
+
+
+## Yılanın tıslaması: kuru kabuk hışırtısıyla başlar, yükselir.
+func abirga_hiss() -> Synth:
+	var s := Synth.new(1.1, false, 18)
+	s.noise(0.0, 0.3, 1500.0, 2200.0, 1.4, 0.4, 0.05, 0.12)
+	s.noise(0.15, 0.85, 3800.0, 6200.0, 1.8, 0.9, 0.25, 0.3)
+	return s
+
+
+func abirga_death() -> Synth:
+	var s := Synth.new(1.4, false, 19)
+	s.noise(0.0, 1.0, 5600.0, 1200.0, 1.6, 0.9, 0.03, 0.45)
+	s.voice(0.0, 0.8, [120.0, 96.0, 70.0], [[[420.0, 300.0], 4.0, 0.8]], 0.5, 0.05, 0.9, 0.05, 0.3)
+	s.drum(0.8, 0.6, 60.0, 0.2)
 	return s
 
 

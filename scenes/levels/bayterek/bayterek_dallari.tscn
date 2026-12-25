@@ -49,7 +49,10 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/yaprak_tac.tscn" id="46_tuh32"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
 [ext_resource type="PackedScene" path="res://scenes/objects/bayterek/window_light.tscn" id="50_pugmn"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/abirga/abirga.tscn" id="52_ocbt0"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/tiyin/tiyin.tscn" id="53_t8abh"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pura/pura.tscn" id="54_chadl"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="56_c0alx"]
 [ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="ek1"]
@@ -746,6 +749,33 @@ size = Vector2(84, 92)
 [node name="GolgeYol4" parent="." unique_id=1156226042 instance=ExtResource("25_wh7n6")]
 position = Vector2(848, 544)
 size = Vector2(64, 78)
+
+[node name="Abirga1" parent="." unique_id=1567883160 instance=ExtResource("52_ocbt0")]
+position = Vector2(952, 2064)
+
+[node name="Abirga2" parent="." unique_id=113297269 instance=ExtResource("52_ocbt0")]
+position = Vector2(280, 928)
+
+[node name="Abirga3" parent="." unique_id=1872405412 instance=ExtResource("52_ocbt0")]
+position = Vector2(1368, 816)
+
+[node name="Tiyin1" parent="." unique_id=997044911 instance=ExtResource("53_t8abh")]
+position = Vector2(1256, 1792)
+
+[node name="Tiyin2" parent="." unique_id=208160089 instance=ExtResource("53_t8abh")]
+position = Vector2(1656, 1456)
+
+[node name="Tiyin3" parent="." unique_id=1820952692 instance=ExtResource("53_t8abh")]
+position = Vector2(1256, 1600)
+
+[node name="Pura1" parent="." unique_id=386560037 instance=ExtResource("54_chadl")]
+position = Vector2(328, 1456)
+
+[node name="Pura2" parent="." unique_id=462260772 instance=ExtResource("54_chadl")]
+position = Vector2(1544, 1456)
+
+[node name="Pura3" parent="." unique_id=1130259381 instance=ExtResource("54_chadl")]
+position = Vector2(712, 1024)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 2624)

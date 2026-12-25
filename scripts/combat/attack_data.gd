@@ -24,6 +24,7 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 @export var poison_time := 6.0
 @export var is_spell := false ## Kam büyüsünün vuruşu; kılıcın geçtiği üzüt yalnızca buna dağılır
 @export var is_spirit := false ## Ruhani bir yaratığın vuruşu (Albastı, klonlar); Kızıl Şerit buna karşı korur
+@export var spares_footing := false ## Yerdeki alp'i savurur ama bastığı dalın ucundan düşürmez
 @export var breaks_guard := false ## Kalkanı yarar: hasar vermez ama kalkanlı düşman sersemler
 @export var radial := false ## Yönü saldırandan değil hedefin konumundan alır (yere çakılma gibi)
 @export var lunge_speed := 50.0 ## Vuruş sırasında ileri atılma hızı

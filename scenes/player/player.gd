@@ -87,6 +87,7 @@ var _air_attack_used := false
 var _fall_speed := 0.0 ## Son havada kalışın düşme hızı; inişin ağırlığı
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
+var _footing_left := 0.0 ## Bu sürede savrulan alp dalın ucundan düşmez (`AttackData.spares_footing`)
 var _ride_guard_used := 0 ## Son dinlenmeden beri atlıyken düşmeden savuşturulan vuruşlar
 var _parry_left := 0.0
 var _parry_cooldown_left := 0.0
@@ -217,6 +218,7 @@ func _move() -> void:
 	var push := wind
 	wind = 0.0
 	_stop_at_enemies()
+	_hold_footing(get_physics_process_delta_time())
 	if push == 0.0 or horse != null or swallowed_by != null or is_spirit_out() or is_dead():
 		move_and_slide()
 		return
@@ -959,10 +961,23 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	visual.take_hit(hit)
 	AudioManager.play_at(&"hurt", global_position)
 	velocity.x = hit.direction * hit.attack.knockback
+	_footing_left = 0.6 if hit.attack.spares_footing else 0.0
 	_hurt_protection_left = stats.hurt_protection
 	stagger_duration = stats.hurt_duration
 	state_machine.transition_to(&"Dead" if is_dead() else &"Hurt")
 	return Hurtbox.Result.HIT
+
+
+## Dar dalda savrulan alp ucuna gelince durur; havadaysa olağan düşer.
+func _hold_footing(delta: float) -> void:
+	if _footing_left <= 0.0 or not is_on_floor() or is_zero_approx(velocity.x):
+		return
+	if state_machine.current.name not in [&"Hurt", &"Block"]:
+		return
+	var from := global_position + Vector2(signf(velocity.x) * 5.0 + velocity.x * delta, -4)
+	if get_world_2d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 12), collision_mask)).is_empty():
+		velocity.x = 0.0
 
 
 ## Taklanın dokunulmazlığı çok hızlı vuruşa geç mi kaldı?
@@ -1001,6 +1016,7 @@ func _block_hit(hit: HitInfo) -> Hurtbox.Result:
 		return Hurtbox.Result.PARRIED
 	stamina.drain(hit.attack.block_stamina_cost)
 	velocity.x = hit.direction * hit.attack.knockback
+	_footing_left = 0.6 if hit.attack.spares_footing else 0.0
 	if stamina.is_empty():
 		stagger_duration = stats.guard_break_duration
 		AudioManager.play_at(&"guard_break", global_position)
@@ -1195,6 +1211,7 @@ func _update_timers(delta: float) -> void:
 		_air_attack_used = false
 	_roll_cooldown_left -= delta
 	_hurt_protection_left -= delta
+	_footing_left -= delta
 	for id: String in spell_waits.keys():
 		spell_waits[id] -= delta
 		if spell_waits[id] <= 0.0:

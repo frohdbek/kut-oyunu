@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/tiyin_throw.tres" id="3"]
+[ext_resource type="Resource" path="res://data/items/ardic.tres" id="item"]
+
+[resource]
+script = ExtResource("1")
+drops = Dictionary[Resource, float]({
+ExtResource("item"): 0.02
+})
+combo = Array[ExtResource("2")]([ExtResource("3")])
+display_name = "Kara Tiyin"
+max_health = 38.0
+kut_reward = 65
+poise = 10.0
+blocks_body = false
+detection_range = 168.0
+lose_range = 220.0
+vertical_range = 30.0
+attack_range = 168.0
+attack_cooldown = 1.6
+cooldown_variance = 0.6
+needs_line_of_sight = true
+alert_sound = &"tiyin_chatter"
+death_sound = &"tiyin_death"
+death_duration = 0.8
+blood_color = Color(0.9, 0.4, 0.1, 1)

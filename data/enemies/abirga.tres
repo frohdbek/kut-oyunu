@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/abirga_bite.tres" id="3"]
+[ext_resource type="Resource" path="res://data/items/merhem.tres" id="item"]
+
+[resource]
+script = ExtResource("1")
+drops = Dictionary[Resource, float]({
+ExtResource("item"): 0.02
+})
+combo = Array[ExtResource("2")]([ExtResource("3")])
+display_name = "Abırga"
+max_health = 70.0
+kut_reward = 85
+poise = 32.0
+blocks_body = false
+detection_range = 104.0
+lose_range = 104.0
+vertical_range = 180.0
+attack_range = 104.0
+attack_cooldown = 1.1
+cooldown_variance = 0.4
+needs_line_of_sight = true
+alert_sound = &"abirga_hiss"
+death_sound = &"abirga_death"
+death_duration = 1.0
+blood_color = Color(0.5, 0.75, 0.25, 1)

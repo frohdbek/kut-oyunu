@@ -182,6 +182,8 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - [x] **OT-86** Boss girişinde alp'in arayüzü gizlensin, ad, runlar ve söz koyu zeminde okunsun
 - [x] **OT-87** Yanan oba geride dursun, tepenin ardından yükselsin
 - [x] **OT-88** Gözcü Sırtı'nın basamaklarında at durmasın
+- [x] **OT-89** Kara Kuş'un çizimi ve hareketi: üç eklemli kanat, katmanlı tüy, sıçramayan geçişler
+- [x] **OT-90** Bayterek'e üç yeni düşman: dalda yürüyen, uzaktan atan, dala tutunan pusucu
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -288,5 +290,7 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-86:** Alt şerit yazıyı taşıyor: runlar ve ad yan yana, söz altta. HUD giriş ve form sahnesinde gizli. Görülen girişin kısa bandı da aynı şeritte. Erlik'te üst şerit 16 px.
 - **OT-87:** Oba solarak belirmiyor; karaltı bir tepenin (`YananTepe`) ardından, sırta çıkıldıkça yükseliyor. Alevler koyulaştı, önüne duman kondu. Alp ve düşman parlatılmadı.
 - **OT-88:** Ölçüm (`x`, karo): zamanında zıplayan at bir kez (361), geç zıplayan beş kez (302, 335, 347, 357, 361) yarımşar saniye duruyordu. Basamaklar ikiden bir karoya indi ve beşer karoya yayıldı; sırt dokuz yerine yedi karo yüksek. At tek karoluk basamağı tuşsuz aşıyor, bu bütün bozkırlarda geçerli. Şimdi iki durumda da duruş yok.
+- **OT-89:** Saldırıların süresi, hasarı ve vuruş alanı değişmedi. Hareketler arasına kısa köprüler kondu; hazırlık süresinin içinde oynar, süreyi uzatmaz. Çizim sayfası büyüdü (2616×2904 → 3510×3600).
+- **OT-90:** Abırga, Kara Tiyin, Pura; üçer tane; bölgede toplam 28 düşman ve Kara Kuş. Önce tek tek (Abırga gövdede, Kara Tiyin bulutta, Pura kaz dalının batısında), sonra eskilerle ya da birbirleriyle ikili. Kaynağı kesin olmayanlar `docs/kaynakca.md` içinde [SERBEST]. Dar dal için kural: üçü de yalnızca yere basan alp'e saldırır ve vuruşları alp'i dalın ucundan düşürmez (`spares_footing`). Eski düşmanların yeri değişmedi.
 
 ## Ertelenenler
