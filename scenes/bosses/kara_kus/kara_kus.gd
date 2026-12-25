@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 	if state == &"Idle" or not (arena != null and arena.is_fighting) and state != &"Dead":
 		# Yuvasında oturur; savaş BossArena ile başlar
 		velocity = Vector2.ZERO
-		visual.sprite.play(&"Landed")
+		(visual as KaraKusVisual).hold(&"Landed")
 		return
 	if phase <= form_steps.size() and state != &"Dead" and mode != Mode.SHIFT and health.current <= health.max_health * form_steps[phase - 1] + 0.5:
 		_begin_shift()
@@ -145,8 +145,8 @@ func _physics_process(delta: float) -> void:
 	visual.set_facing(facing)
 	visual.set_motion(velocity.length())
 	visual.show_attack(hitbox)
-	if visual.held_pose != &"" and hitbox.phase == Hitbox.Phase.IDLE and visual.sprite.animation != visual.held_pose:
-		visual.sprite.play(visual.held_pose)
+	if visual.held_pose != &"" and hitbox.phase == Hitbox.Phase.IDLE:
+		(visual as KaraKusVisual).hold(visual.held_pose)
 
 
 func reset() -> void:
