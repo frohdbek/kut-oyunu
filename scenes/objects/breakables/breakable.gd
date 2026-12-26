@@ -4,6 +4,7 @@ extends Area2D
 ## İçinden sık sık tamgalı yarmak, çok seyrek bir yudum kımız çıkar; dinlenince yerine gelir, kayda geçmez.
 
 @export var data: BreakableData
+@export var sure_coins := 0 ## Sıfırdan büyükse içinden hep bu kadar yarmak çıkar (girişte öğretmek için)
 
 var is_broken := false
 
@@ -68,12 +69,12 @@ func _spill() -> void:
 		return
 	var player := level.player
 	var has_flask := GameManager.has_flag(TulumPickup.FLAG) or not GameManager.is_in_giris()
-	if has_flask and randf() < data.flask_chance and player.flask.charges < player.flask.max_charges:
+	if sure_coins <= 0 and has_flask and randf() < data.flask_chance and player.flask.charges < player.flask.max_charges:
 		player.flask.set_charges(player.flask.charges + 1)
 		AudioManager.play_at(&"drink", global_position)
 		level.hud.show_subtitle("Kırıkların arasında bir yudum kımız kalmış.")
-	elif randf() < data.coin_chance:
-		var amount := randi_range(data.coins.x, data.coins.y)
+	elif sure_coins > 0 or randf() < data.coin_chance:
+		var amount := sure_coins if sure_coins > 0 else randi_range(data.coins.x, data.coins.y)
 		GameManager.add_goods(GameManager.COIN, amount, GameManager.COIN_LIMIT)
 		var burst := YarmakBurst.new()
 		burst.position = position
