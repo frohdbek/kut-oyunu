@@ -99,6 +99,7 @@ var _fall_speed := 0.0 ## Son havada kalışın düşme hızı; inişin ağırl�
 var _roll_cooldown_left := 0.0
 var _hurt_protection_left := 0.0
 var _footing_left := 0.0 ## Bu sürede savrulan alp dalın ucundan düşmez (`AttackData.spares_footing`)
+var ride_pace := 1.0 ## Atın gitmek istediği hızın payı: ürken at ağırlaşır
 var ride_guard_bonus := 0 ## Bölümün verdiği pay (gün batımı): her binişte ilk vuruş yalnızca yaralar
 var _ride_guard_used := 0 ## Son dinlenmeden beri atlıyken düşmeden savuşturulan vuruşlar
 var _parry_left := 0.0
@@ -1240,7 +1241,10 @@ func _play_step() -> void:
 	var sprite := visual.sprite
 	if sprite.animation not in STEP_ANIMATIONS or not is_on_floor():
 		return
-	if sprite.frame % (sprite.sprite_frames.get_frame_count(sprite.animation) / 2) == 0:
+	var beat := sprite.sprite_frames.get_frame_count(sprite.animation) / 2
+	if horse != null and absf(velocity.x) >= stats.ride_speed * 0.5:
+		beat *= 2 # Dörtnalın sesi üç vuruşluk bir adımdır, sonra at havadadır
+	if sprite.frame % beat == 0:
 		AudioManager.play_at(_hoof_sound() if horse != null else step_sound, global_position)
 
 

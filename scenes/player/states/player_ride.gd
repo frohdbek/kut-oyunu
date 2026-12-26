@@ -64,7 +64,7 @@ static func _hop_step(rider: Player) -> void:
 ## Atın hızı tuşa göre yavaşça değişir; alp atın gittiği yöne bakar.
 static func steer(rider: Player, delta: float) -> void:
 	var stats := rider.stats
-	var target := rider.move_input() * stats.ride_speed
+	var target := rider.move_input() * stats.ride_speed * rider.ride_pace
 	var turning := not is_zero_approx(target) and signf(target) != signf(rider.velocity.x)
 	var rate := stats.ride_friction if is_zero_approx(target) or turning else stats.ride_acceleration
 	rider.velocity.x = move_toward(rider.velocity.x, target, rate * delta)
