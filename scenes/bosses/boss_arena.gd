@@ -221,7 +221,10 @@ func _say_farewell() -> void:
 	if player == null or player.is_dead() or not is_inside_tree():
 		return
 	player.shelter(farewell.total() + 0.6)
+	var before := intro
 	intro = _new_intro()
+	if is_instance_valid(before): # Son vuruşun sahnesi sürüyorsa (Tepegöz'ün başı) kesintisiz bağlanır
+		intro.take_over(before)
 	add_child(intro)
 	farewell.open(place)
 	intro.focus = farewell.focus

@@ -13,6 +13,8 @@ var boss_height := 0.0 ## Doluysa boss'un tepesi üst şeridin altına sığacak
 
 var holds := false ## Alp savrulsa da kamera baktığı yerde kalır (Yelbegen'in inişi)
 
+var _follows := false ## Bir önceki sahnenin şeritleri hiç kalkmadan sürer
+
 var _anchor := Vector2.ZERO
 var _slide: Tween
 
@@ -29,6 +31,13 @@ var _camera_target := Vector2.ZERO
 @onready var runes: TextureRect = $Card/Box/Row/Runes
 @onready var title: Label = $Card/Box/Row/Title
 @onready var epithet: Label = $Card/Box/Epithet
+
+
+## Ardı ardına iki sahne: eski sahne sessizce çekilir, şeritler yerinde kalır, arayüz arada görünmez.
+func take_over(old: BossIntro) -> void:
+	_follows = old.is_blocking()
+	old._done = true
+	old.queue_free()
 
 
 ## full: ilk görüş (kamera, şeritler, kilit); değilse kısa ad bandı.
@@ -62,7 +71,7 @@ func play(boss: Node2D, player: Player, rune_texture: Texture2D, display_name: S
 		tween.tween_property(player.camera, "position", _camera_target, 0.0 if calm else 0.8) \
 				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	for bar: ColorRect in [top_bar, bottom_bar]:
-		bar.scale.y = 1.0 if calm else 0.0
+		bar.scale.y = 1.0 if calm or _follows else 0.0
 		tween.tween_property(bar, "scale:y", 1.0, 0.0 if calm else 0.3)
 	if not display_name.is_empty():
 		AudioManager.play(&"intro_drum")

@@ -211,6 +211,7 @@ func _sever(spirit: Spirit, boss: Tepegoz) -> void:
 	var side := 1 if spirit.global_position.x >= neck.x else -1
 	spirit.pose = Spirit.Pose.RAISED
 	spirit.face(-side)
+	_open_last_scene(neck)
 	var glide := create_tween()
 	glide.tween_property(spirit, "global_position", neck + Vector2(side * 40.0, -20.0), 0.3) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
@@ -232,6 +233,20 @@ func _sever(spirit: Spirit, boss: Tepegoz) -> void:
 	spirit.pose = Spirit.Pose.NONE
 	_player.spirit.carries_blade = false # Artık bayrakla kalıcı
 	_keep_player(false)
+
+
+## Kılıcın kalkışından vedaya kadar tek sahnedir: arayüz ve yazılar arada geri gelmez.
+func _open_last_scene(neck: Vector2) -> void:
+	var arena := get_parent() as TepegozArena
+	if GameManager.skip_boss_intros or arena == null:
+		return
+	var scene: BossIntro = (load(INTRO_SCENE) as PackedScene).instantiate()
+	arena.add_child(scene)
+	arena.intro = scene
+	scene.focus = Vector2(neck.x - global_position.x, arena.global_position.y - 74.0 - global_position.y)
+	scene.holds = true
+	var gap := arena.farewell.wait + 0.5 if arena.farewell != null else 1.6
+	scene.play(self, _player, null, "", "", true, raise_time + 0.07 + gap)
 
 
 ## Biçilen yolun ışığı: ince, uzun, bir anda sönen çizgi.

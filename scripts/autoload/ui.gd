@@ -29,6 +29,7 @@ var endings_seen := PackedStringArray() ## Görülen sonlar ("alp", "kam", "han"
 var intro_seen := false ## Açılış sahnesi bir kez görülünce bir daha gösterilmez
 
 const KEY_TEXT := &"key_texts" ## Yazısında {eylem} geçen etiketlerin grubu
+const WORLD_TEXT := 1 << 1 ## Dünyaya yazılan etiketlerin görünürlük katmanı: ara sahnede hepsi birden gizlenir
 
 var _tweens: Dictionary[Control, Tween] = {}
 
@@ -152,7 +153,14 @@ func load_settings() -> void:
 
 
 # Fareyle üstüne gelinen düğme seçilir; böylece seçili öğe hep tektir ve hep bellidir.
+## Ara sahne oynuyor mu? Dünyadaki öğretici yazılar ve "E: Bak" gibi ipuçları o sırada çizilmez.
+func show_world_text(shown: bool) -> void:
+	get_tree().root.set_canvas_cull_mask_bit(1, shown)
+
+
 func _on_node_added(node: Node) -> void:
+	if node is Label and node.get_canvas_layer_node() == null:
+		node.visibility_layer = WORLD_TEXT
 	if node is Label and node.text.contains("{"):
 		write(node, node.text)
 	if node is BaseButton or node is Slider:

@@ -9,6 +9,8 @@ extends CanvasLayer
 @export var title_hold := 1.8
 @export var subtitle_hold := 4.0
 
+static var _in_scene: HUD ## Ara sahneyi son açan arayüz
+
 var _title_tween: Tween
 var _subtitle_tween: Tween
 var _blind_tween: Tween
@@ -122,8 +124,18 @@ func show_boss(display_name: String, health: HealthComponent) -> void:
 
 
 ## Boss girişi ve form sahnesi: barlar, kutular ve sayılar çekilir, yalnızca ad kalır.
+## Dünyadaki yazılar da gizlenir. Sahne bitmeden bölüm değişirse yazılar geri gelir; yeni bölüm kendi sahnesini açmışsa ona karışmaz.
 func set_cinematic(active: bool) -> void:
 	visible = not active
+	if active:
+		_in_scene = self
+	UI.show_world_text(not active)
+
+
+func _exit_tree() -> void:
+	if _in_scene == self:
+		_in_scene = null
+		UI.show_world_text(true)
 
 
 func hide_boss() -> void:
