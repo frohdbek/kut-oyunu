@@ -8,15 +8,22 @@ const REACH := 11.0 ## Tutamaktan kol ucuna
 
 ## direction: okun gideceği yön; yay ona dik durur, kollar geriye kıvrılır. pull: kirişin çekilme payı.
 ## held verilirse kiriş o ele çekilir ve üstüne ok takılır.
-static func draw(canvas: Canvas, hand: Vector2, direction: Vector2, pull := 3.0, held := Vector2.INF) -> void:
+## cracked: üst kol çatlamış, iple sarılıp tutturulmuştur (Kırık Yay).
+static func draw(canvas: Canvas, hand: Vector2, direction: Vector2, pull := 3.0, held := Vector2.INF, cracked := false) -> void:
 	var side := direction.rotated(PI * 0.5)
 	var tips: Array[Vector2] = []
 	for sign: float in [-1.0, 1.0]:
 		var last := hand
+		var bent := cracked and sign < 0.0
 		for i in range(1, 12):
 			var t := i / 11.0
 			var at := hand + side * sign * t * REACH - direction * (t * t * 4.0) + direction * (pow(t, 6.0) * 2.0)
+			if bent and t > 0.5: # Çatlaktan öteye geri katlanır
+				at -= direction * (t - 0.5) * 5.0
 			canvas.line(last, at, Palette.BONE[1] if t > 0.3 else Palette.LEATHER[2])
+			if bent and i in [5, 6]: # Yarık ve kıymığı
+				canvas.dot(at, Palette.CRIMSON[1])
+				canvas.line(at + direction, at + direction * 3.0 + side * sign * 2.0, Palette.BONE[3])
 			last = at
 		tips.append(last)
 		canvas.dot(last, Palette.BONE[3])

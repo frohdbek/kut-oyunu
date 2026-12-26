@@ -3,6 +3,8 @@ extends "res://tools/sprites/alp_mizrak.gd"
 ## yay öndeki elde, öbür el kirişi göğse çeker. Nişan yönlerinin (PlayerVisual.set_aim) ayrı satırları vardır.
 
 const Bow := preload("res://tools/sprites/bow.gd")
+var is_cracked := false ## Ödünç alınan Kırık Yay (alp_yay_once.gd)
+
 const AIMS := {up = 90.0, rise = 45.0, fall = -45.0} ## Yön adı → yataydan açı
 
 
@@ -16,7 +18,7 @@ func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	var drawn: Dictionary = canvas.get_meta(&"pose", {})
 	if drawn.get("nock", false):
 		held = _joint_of(drawn, "far") + drawn.far_hand
-	Bow.draw(canvas, hand, blade_direction(angle), 3.0, held)
+	Bow.draw(canvas, hand, blade_direction(angle), 3.0, held, is_cracked)
 
 
 func finish(canvas: Canvas, p: Dictionary) -> void:
