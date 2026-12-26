@@ -175,7 +175,15 @@ func mount(player: Player) -> void:
 		AudioManager.play_at(&"horse_snort", global_position)
 	mode = Mode.RIDDEN
 	take.enabled = false
-	z_index = player.z_index - 1
+	_draw_under_rider()
+
+
+## At ile binicisi tek katmandır: at çizim sırasında alp'in hemen gerisine girer, araya hiçbir şey giremez.
+func _draw_under_rider() -> void:
+	z_index = rider.z_index
+	if rider.get_parent() == get_parent():
+		var at := rider.get_index()
+		get_parent().move_child.call_deferred(self, at - 1 if get_index() < at else at)
 
 
 ## Alp inince ya da düşünce at olduğu yerde kalır. Bozkırın dışında (kuyunun dibinde) kalırsa kaybolur, ıslıkla gelir.
@@ -185,7 +193,6 @@ func dismount() -> void:
 	rider = null
 	if not is_inside_tree():
 		return
-	z_index = 0
 	if zone != null and not zone.contains(global_position):
 		mode = Mode.ABSENT
 		take.enabled = false
