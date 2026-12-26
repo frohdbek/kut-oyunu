@@ -1,0 +1,17 @@
+# OT-116: yatağın doğusundaki yol dağın altından sürer, tavanı açılır ve gün ışığına çıkar
+fill 158 65 166 77 S
+fill 157 68 166 71 _
+fill 157 68 166 71 w
+fill 167 67 175 71 _
+fill 167 67 175 71 w
+fill 174 66 195 71 _
+fill 174 66 195 71 w
+add Yarik res://scenes/objects/ucurum.tscn 2528 976 size=Vector2(144,64)
+move ExitToYazi 3016 1152
+set ExitToYazi mouth_length=120.0 mouth_height=96.0 mouth_fade=210.0
+add KemikYol1 res://scenes/objects/decor/bone_pile.tscn 2560 1152
+add KemikYol2 res://scenes/objects/decor/bone_pile.tscn 2696 1152 scale=Vector2(-1,1)
+add PostYol res://scenes/objects/decor/asili_post.tscn 2760 1072
+add KokYol1 res://scenes/objects/decor/sarkan_kok.tscn 2800 1056
+add KokYol2 res://scenes/objects/decor/sarkan_kok.tscn 2872 1056 scale=Vector2(-1,1)
+add SuYol res://scenes/objects/world/water.tscn 2830 1152 size=Vector2(72,11) is_puddle=true

@@ -17,6 +17,7 @@ extends Area2D
 @export var mouth_color := Color.BLACK ## Yolun karıştığı renk: karanlık, gün ışığı ya da Tamu kızılı
 @export var mouth_fade := 72.0 ## Rengin çıkıştan önce koyulaşmaya başladığı uzaklık, px
 
+const BANDS := 6 ## Koyulaşmanın kaç parçada çizildiği
 const MOUTH_Z := 5 ## Alp ağzın içinde kaybolur: karakterlerin önünde
 
 var _player: Player
@@ -38,7 +39,11 @@ func _draw() -> void:
 		return
 	var way := heading()
 	var clear := Color(mouth_color, 0.0)
-	_draw_band(-mouth_fade * way, 0.0, clear, mouth_color)
+	for i in BANDS: # Renk düz değil kavisle koyulaşır: ağız uzaktan leke gibi durmaz
+		var from := float(i) / BANDS
+		var to := float(i + 1) / BANDS
+		_draw_band((from - 1.0) * mouth_fade * way, (to - 1.0) * mouth_fade * way,
+				clear.lerp(mouth_color, from * from), clear.lerp(mouth_color, to * to))
 	_draw_band(0.0, mouth_length * way, mouth_color, mouth_color)
 
 
