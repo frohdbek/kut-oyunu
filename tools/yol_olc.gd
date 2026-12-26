@@ -7,6 +7,7 @@ extends SceneTree
 ##   {"in": yön, "sira": y}  basamaklı kuyudan in · {"kir": ad}  duvarı ağır vuruşla yık · {"arena": ad}  savaş başlayana dek
 ##   {"tasi": [can, kandil]}  canı ruhla kandile taşır · {"besik": ad}  sallanan beşiğe atlar · {"yuksel": [dip, durak]}  yükselen ışığa biner
 ##   {"dus": [x, y]}  basamaktan x sütununa bırakır, y sırasına düşer
+##   {"sal": ad}  yaklaşan sala atlar · {"saldan": [x, y]}  su onu kaldırınca iner · {"suru": ad}  sürünün içinde sayılır · {"sepet": ad}  biner, çıkar
 ##   {"dinlen": ad}  ağaçta dinlenir: can ve kımız dolar
 ##   {"bekle": sn} · {"yer": ad}  bundan sonraki süre bu yere yazılır
 
@@ -143,6 +144,14 @@ func _do(stop: Variant) -> void:
 			await _carry(level.get_node(stop.tasi[0]), level.get_node(stop.tasi[1]), stop.get("ara", []))
 		elif stop.has("besik"):
 			await _board(level.get_node(stop.besik))
+		elif stop.has("sal"):
+			await _float_on(level.get_node(stop.sal))
+		elif stop.has("saldan"):
+			await _float_off(stop.saldan)
+		elif stop.has("suru"):
+			await _join(level.get_node(stop.suru))
+		elif stop.has("sepet"):
+			await _hoist(level.get_node(stop.sepet))
 		elif stop.has("yuksel"):
 			await _ride_up(stop.yuksel)
 		elif stop.has("kol"):
@@ -315,6 +324,78 @@ func _board(cradle: Node2D) -> void:
 			break
 	_release()
 	await _wait(6)
+
+
+## Sal erişilecek yükseklikte ve yakındayken üstüne atlar.
+func _float_on(raft: Node2D) -> void:
+	for attempt in 6:
+		for i in 1800:
+			var away: Vector2 = raft.global_position - player.global_position
+			if player.is_on_floor() and absf(away.x) < 100.0 and away.y > -40.0 and away.y < 124.0 and not (raft.water.is_low and raft.drift != 0.0):
+				break
+			await _step()
+		for i in 100:
+			var away: Vector2 = raft.global_position - player.global_position
+			_hold(&"move_right", away.x > 5.0)
+			_hold(&"move_left", away.x < -5.0)
+			_hold(&"jump", i < 16)
+			await _step()
+			if i > 10 and player.is_on_floor():
+				break
+		_release()
+		await _wait(6)
+		if raft.is_ridden():
+			for i in 30: # Salın ortasına yürür
+				var aside: float = raft.global_position.x - player.global_position.x
+				_hold(&"move_right", aside > 5.0)
+				_hold(&"move_left", aside < -5.0)
+				await _step()
+			_release()
+			return
+		tries += 1
+	stuck = "sala binilmedi: %s, alp %s" % [raft.name, _cell()]
+
+
+## Su salı durağın hizasına getirince iner; su çekiliyorsa kabarmasını bekler.
+func _float_off(goal: Array) -> void:
+	var water: Node2D = get_first_node_in_group(&"pinar")
+	for attempt in 5:
+		for i in 1500:
+			var away: Vector2 = _at(goal) - player.global_position
+			if away.y > -40.0 and absf(away.x) < 112.0 and player.is_on_floor() and (water._stage == 3 or water._stage == 0 and water._clock < 1.4 or water.is_free):
+				break
+			await _step()
+		if await _hop(goal, false):
+			return
+		tries += 1
+	stuck = "saldan inilmedi: %s, alp %s" % [goal, _cell()]
+
+
+## Sürünün ortasındaki koyuna uyar: sürü yürürse yürür, el inince yanında durur.
+func _join(fold: Node2D) -> void:
+	var begin := frames
+	while fold.phase != 7 and frames - begin < 7200:
+		if player.is_dead():
+			await _revive()
+		var away: float = fold.sheep[2].global_position.x - player.global_position.x
+		_hold(&"move_right", away > 9.0)
+		_hold(&"move_left", away < -9.0)
+		await _step()
+	_release()
+	puzzle_frames += frames - begin
+	if fold.phase != 7:
+		stuck = "sayım bitmedi: bölme %d, alp %s" % [fold.pen, _cell()]
+
+
+func _hoist(basket: Node2D) -> void:
+	var top: float = basket._home.y + basket.travel.y
+	await _reach([(basket.global_position.x - 8.0) / 16.0, basket.global_position.y / 16.0])
+	for i in 900:
+		if player.global_position.y < top + 3.0:
+			await _wait(10)
+			return
+		await _step()
+	stuck = "sepet çıkmadı, alp %s" % _cell()
 
 
 ## Ruh canı alır, kandile koyar, döner.

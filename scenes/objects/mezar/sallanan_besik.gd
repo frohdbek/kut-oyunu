@@ -32,7 +32,11 @@ func _physics_process(delta: float) -> void:
 		return
 	if _hall == null:
 		_hall = get_tree().get_first_node_in_group(&"ninni")
-	_time += delta * (_hall.tempo if _hall != null else 0.0)
+	var tempo: float = _hall.tempo if _hall != null else 0.0
+	var half := floori(_time * 2.0 / period + 0.5)
+	_time += delta * tempo
+	if is_solid and tempo > 0.3 and floori(_time * 2.0 / period + 0.5) != half: # Ucunda gıcırdar
+		AudioManager.play_at(&"besik_gicir", global_position)
 	_place()
 
 

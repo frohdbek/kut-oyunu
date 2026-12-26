@@ -1,0 +1,86 @@
+# OT-139: bu dosyayı magara_ot139b.js üretir
+fill 0 78 195 118 S
+remove SuruTahta
+remove SuruDiken
+fill 56 68 60 78 _
+fill 56 68 60 78 w
+fill 56 70 57 70 =
+fill 59 73 60 73 =
+fill 56 76 57 76 =
+add SuruKapak res://scenes/objects/traps/false_ground.tscn 936 1088 columns=5 by_foot=false one_way=false
+set SuruKolu bound=@SuruKapak
+set SuruKapisi opens_from=1
+move Kulakli6 856 1264
+move SuruKemik3 1488 1088
+fill 48 74 55 78 _
+fill 48 74 55 78 w
+fill 17 73 47 98 _
+fill 17 73 47 98 w
+fill 6 74 16 78 _
+fill 6 74 16 78 w
+fill 36 85 38 98 S
+fill 17 85 21 98 S
+fill 28 73 29 75 S
+fill 46 84 47 84 =
+fill 46 82 47 82 =
+fill 24 80 25 80 r
+fill 33 78 34 78 r
+fill 42 80 43 80 r
+fill 43 90 44 90 r
+fill 25 92 26 92 r
+fill 33 93 34 93 r
+add Kepenek res://scenes/objects/magara/kepenek.tscn 456 1274 
+add PinarSuyu res://scenes/objects/magara/pinar_suyu.tscn 512 1370 size=Vector2(496,210) cloak=@Kepenek
+add Sal1 res://scenes/objects/magara/sal.tscn 696 1472 water=@PinarSuyu
+add Sal2 res://scenes/objects/magara/sal.tscn 541 1472 water=@PinarSuyu drift=-148.0 ferry=Vector2(-138,72)
+add Sal3 res://scenes/objects/magara/sal.tscn 315 1355 water=@PinarSuyu is_beached=true
+add PinarDugumu1 res://scenes/objects/magara/pinar_dugumu.tscn 507 1402 seal_id="pinar_1" bound=@PinarSuyu
+add PinarDugumu3 res://scenes/objects/magara/pinar_dugumu.tscn 712 1446 seal_id="pinar_3" bound=@PinarSuyu
+add PinarDugumu4 res://scenes/objects/magara/pinar_dugumu.tscn 386 1462 seal_id="pinar_4" bound=@PinarSuyu
+add PinarDugumu2 res://scenes/objects/magara/pinar_dugumu.tscn 408 1290 seal_id="pinar_2" bound=@PinarSuyu
+add PinarBak res://scenes/objects/lore_spot.tscn 808 1264 lines=PackedStringArray("Suyun\sağzına\sçoban\skepeneği\sgerilmiş.\sAltında\sbiri\ssoluk\salıyor\sgibi.",\s"Keçenin\skıvrımında\stül\skalmış.\sDokuması\sinsan\sişi\sdeğil.") flag="magara:pinar"
+add YankiPinar res://scenes/objects/spirit/spirit_echo.tscn 238 1248 line="Çoban\skepeneğini\sattı,\speriyi\stuttu.\sSuç\sbu\ssuda\sbaşladı."
+add PinarMangal1 res://scenes/objects/decor/brazier.tscn 834 1264 
+add PinarMangal2 res://scenes/objects/decor/brazier.tscn 216 1264 
+add PinarMantar0 res://scenes/objects/decor/glow_mushrooms.tscn 782 1264 
+add PinarMantar1 res://scenes/objects/decor/glow_mushrooms.tscn 888 1264 
+add PinarMantar2 res://scenes/objects/decor/glow_mushrooms.tscn 261 1264 
+add PinarMantar3 res://scenes/objects/decor/glow_mushrooms.tscn 606 1360 
+add PinarKok0 res://scenes/objects/decor/sarkan_kok.tscn 664 1168 
+add PinarKok1 res://scenes/objects/decor/sarkan_kok.tscn 536 1168 
+add PinarKok2 res://scenes/objects/decor/sarkan_kok.tscn 376 1168 
+add PinarKok3 res://scenes/objects/decor/sarkan_kok.tscn 312 1168 
+fill 6 79 11 109 _
+fill 6 79 11 109 w
+fill 6 86 8 86 =
+fill 9 93 11 93 =
+fill 6 100 8 100 =
+fill 6 103 36 109 _
+fill 6 103 36 109 w
+add OcakAtes res://scenes/objects/decor/campfire.tscn 290 1760 
+add AgacOcak res://scenes/objects/rest/kutlu_pinar.tscn 376 1760 tree_id="magara_ocak" guide_lines=PackedStringArray("Dev\suyurken\sde\ssayar.\sSayan\sgöz\sdeğil,\sel.","Çoban\sburada\sısınırdı.\sSuçunu\sda\sburada\ssakladı.","Yatağa\ssepetle\sçıkılır.\sİçine\sgiren\ssayılmıştır.")
+add YunYigini1 res://scenes/objects/magara/yun_yigini.tscn 226 1760 
+add YunYigini2 res://scenes/objects/magara/yun_yigini.tscn 446 1760 
+add SuruResmi res://scenes/objects/magara/suru_resmi.tscn 526 1738 
+add ResimBak res://scenes/objects/lore_spot.tscn 526 1760 lines=PackedStringArray("Beş\skoyun,\süstlerinde\sbir\sel.\sBirinin\sayakları\sinsan\sayağı.",\s"Çizen\ssağ\sçıkmış.\sNasıl\sçıktığını\sda\sçizmiş.") flag="magara:resim"
+fill 37 101 85 109 _
+fill 37 101 85 109 w
+add AgilKapisi1 res://scenes/objects/magara/agil_kapisi.tscn 808 1760 
+add AgilKapisi2 res://scenes/objects/magara/agil_kapisi.tscn 1016 1760 
+add AgilKapisi3 res://scenes/objects/magara/agil_kapisi.tscn 1224 1760 
+add SayimAgili res://scenes/objects/magara/sayim_agili.tscn 592 1760 size=Vector2(784,144) gates=[@AgilKapisi1,@AgilKapisi2,@AgilKapisi3] agil_id="sayim" arena=@TepegozArena
+add AgilMangal1 res://scenes/objects/decor/brazier.tscn 696 1760 
+add AgilMangal2 res://scenes/objects/decor/brazier.tscn 920 1760 
+add AgilMangal3 res://scenes/objects/decor/brazier.tscn 1128 1760 
+add AgilMangal4 res://scenes/objects/decor/brazier.tscn 1320 1760 
+add AgilPost1 res://scenes/objects/decor/asili_post.tscn 760 1616 
+add AgilPost2 res://scenes/objects/decor/asili_post.tscn 968 1616 
+add AgilPost3 res://scenes/objects/decor/asili_post.tscn 1176 1616 
+add AgilKemik1 res://scenes/objects/decor/bone_pile.tscn 632 1760 
+add AgilKemik2 res://scenes/objects/decor/bone_pile.tscn 862 1760 
+add AgilKemik3 res://scenes/objects/decor/bone_pile.tscn 1070 1760 
+add AgilKemik4 res://scenes/objects/decor/bone_pile.tscn 1278 1760 
+add SayimBak res://scenes/objects/lore_spot.tscn 1352 1760 lines=PackedStringArray("Eli\syüne\sdeğdi\smi\ssaydı\sdemektir.\sKimi\ssaydığına\sbakmaz.",\s"Han\sda\staşları\sböyle\ssayardı:\sdokunur,\sadını\ssormazdı.") flag="magara:sayim"
+fill 86 68 89 110 _
+fill 86 68 89 110 w
+add DevSepeti res://scenes/objects/magara/dev_sepeti.tscn 1408 1760 travel=Vector2(0,-672) arena=@TepegozArena

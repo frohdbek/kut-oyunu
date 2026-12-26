@@ -142,14 +142,16 @@ regions = Array[Dictionary]([{
 &"name": "Tepegöz'ün Mağarası",
 &"offset": Vector2(713, 54),
 &"posts": {},
-&"rect": Rect2i(0, 0, 196, 78),
+&"rect": Rect2i(0, 0, 196, 119),
 &"tree_names": {
 "agil": "Çobanın ağılı",
-"magara_ici": "Mağaranın derini"
+"magara_ici": "Mağaranın derini",
+"magara_ocak": "Çobanın ocağı"
 },
 &"trees": {
 "agil": Vector2(16, 24),
-"magara_ici": Vector2(110, 54)
+"magara_ici": Vector2(110, 54),
+"magara_ocak": Vector2(23.5, 110)
 }
 }, {
 &"boss": {},

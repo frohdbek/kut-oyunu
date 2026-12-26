@@ -154,6 +154,15 @@ var _props := {
 
 ## Aynı betiğin türleri: ad → [betik, `kind`].
 var _variants := {
+	sal = ["res://tools/environment/magara_props.gd", "sal"],
+	kepenek = ["res://tools/environment/magara_props.gd", "kepenek"],
+	agil_kapisi = ["res://tools/environment/magara_props.gd", "agil_kapisi"],
+	dev_sepeti = ["res://tools/environment/magara_props.gd", "dev_sepeti"],
+	suru_resmi = ["res://tools/environment/magara_props.gd", "suru_resmi"],
+	yun_yigini = ["res://tools/environment/magara_props.gd", "yun_yigini"],
+	koyun = ["res://tools/environment/magara_props.gd", "koyun"],
+	dev_eli = ["res://tools/environment/magara_props.gd", "dev_eli"],
+	dev_kolu = ["res://tools/environment/magara_props.gd", "dev_kolu"],
 	gol_dali = ["res://tools/environment/orman_props.gd", "gol_dali"],
 	kabuk_ev = ["res://tools/environment/orman_props.gd", "kabuk_ev"],
 	centik_diregi = ["res://tools/environment/orman_props.gd", "centik_diregi"],

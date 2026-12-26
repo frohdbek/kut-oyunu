@@ -89,6 +89,10 @@ func _test_names() -> void:
 			if "AudioManager.play" in line or "sound" in line or "	play(" in line or ("STATE_SOUNDS" not in line and path.ends_with("player.gd") and line.begins_with("	&\"")):
 				for found in literal.search_all(line):
 					used[found.get_string(1)] = true
+	var placed := RegEx.create_from_string("_sound = &\"([a-z_]+)\"|sfx/([a-z_]+)\\.wav") # Sahnede verilen ses
+	for path in _scenes("res://scenes/"):
+		for found in placed.search_all(FileAccess.get_file_as_string(path)):
+			used[found.get_string(1) + found.get_string(2)] = true
 	var missing: Array[String] = []
 	for id in used:
 		if _audio._load_variants(id).is_empty():
@@ -262,13 +266,17 @@ func _in_order(expected: Array[StringName]) -> bool:
 	return next == expected.size()
 
 
-func _scripts(folder: String) -> Array[String]:
+func _scenes(folder: String) -> Array[String]:
+	return _scripts(folder, ".tscn")
+
+
+func _scripts(folder: String, kind := ".gd") -> Array[String]:
 	var paths: Array[String] = []
 	for file in DirAccess.get_files_at(folder):
-		if file.ends_with(".gd"):
+		if file.ends_with(kind):
 			paths.append(folder + file)
 	for child in DirAccess.get_directories_at(folder):
-		paths.append_array(_scripts(folder + child + "/"))
+		paths.append_array(_scripts(folder + child + "/", kind))
 	return paths
 
 

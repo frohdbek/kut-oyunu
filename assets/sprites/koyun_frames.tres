@@ -1,0 +1,113 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/koyun.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/koyun_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = SubResource("lit")
+region = Rect2(56, 0, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = SubResource("lit")
+region = Rect2(112, 0, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = SubResource("lit")
+region = Rect2(168, 0, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_4"]
+atlas = SubResource("lit")
+region = Rect2(224, 0, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Walk_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 44, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Walk_1"]
+atlas = SubResource("lit")
+region = Rect2(56, 44, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Walk_2"]
+atlas = SubResource("lit")
+region = Rect2(112, 44, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Walk_3"]
+atlas = SubResource("lit")
+region = Rect2(168, 44, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Walk_4"]
+atlas = SubResource("lit")
+region = Rect2(224, 44, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Walk_5"]
+atlas = SubResource("lit")
+region = Rect2(280, 44, 56, 44)
+
+[sub_resource type="AtlasTexture" id="Duck_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 88, 56, 44)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_4")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Walk_5")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Duck_0")
+}],
+"loop": true,
+"name": &"Duck",
+"speed": 1.0
+}]

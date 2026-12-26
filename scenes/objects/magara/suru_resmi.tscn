@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/suru_resmi.png" id="image"]
+
+[node name="suru_resmi" type="Sprite2D"]
+z_index = -4
+texture = ExtResource("image")
+centered = false
+offset = Vector2(-88, -60)

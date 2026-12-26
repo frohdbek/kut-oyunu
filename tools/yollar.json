@@ -496,7 +496,6 @@
       "yer": "Sürü galerisi"
      },
      [55, 68],
-     "SuruTahta",
      [62, 68],
      [78, 68],
      [75, 65],
@@ -504,10 +503,75 @@
      {
       "kol": "SuruKolu"
      },
-     [75, 65],
-     [79, 68],
-     [88, 68],
-     [94, 68],
+     {
+      "in": -1,
+      "sira": 79
+     },
+     {
+      "yer": "Peri pınarı"
+     },
+     [48, 79],
+     {
+      "dugum": "PinarDugumu3",
+      "ara": []
+     },
+     {
+      "sal": "Sal1"
+     },
+     {
+      "saldan": [37, 85]
+     },
+     {
+      "dugum": "PinarDugumu1",
+      "ara": []
+     },
+     {
+      "sal": "Sal2"
+     },
+     {
+      "saldan": [20.4, 84.7]
+     },
+     {
+      "dugum": "PinarDugumu4",
+      "ara": []
+     },
+     {
+      "sal": "Sal3"
+     },
+     {
+      "dugum": "PinarDugumu2",
+      "ara": []
+     },
+     {
+      "saldan": [15, 79]
+     },
+     [13, 79],
+     {
+      "in": -1,
+      "sira": 110
+     },
+     {
+      "yer": "Çobanın ocağı"
+     },
+     [17, 110],
+     {
+      "dinlen": "AgacOcak"
+     },
+     [32, 110],
+     {
+      "yer": "Sayım ağılı"
+     },
+     {
+      "suru": "SayimAgili"
+     },
+     [84, 110],
+     {
+      "sepet": "DevSepeti"
+     },
+     {
+      "yer": "Yatağın ağzı"
+     },
+     [91, 68],
      {
       "kol": "KapakKolu"
      },
@@ -801,6 +865,130 @@
      },
      {
       "arena": "YelbegenArena"
+     }
+    ]
+   }
+  ]
+ },
+ "magara_pinar": {
+  "gelisim": {
+   "vitality": 5,
+   "strength": 4,
+   "endurance": 4
+  },
+  "bayrak": [
+   "res://scenes/levels/orman/kara_orman.tscn:yelbegen"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
+    "basla": [52, 79],
+    "duraklar": [
+     {
+      "yer": "Peri pınarı"
+     },
+     [48, 79],
+     {
+      "dugum": "PinarDugumu3",
+      "ara": []
+     },
+     {
+      "sal": "Sal1"
+     },
+     {
+      "saldan": [37, 85]
+     },
+     {
+      "dugum": "PinarDugumu1",
+      "ara": []
+     },
+     {
+      "sal": "Sal2"
+     },
+     {
+      "saldan": [20.4, 84.7]
+     },
+     {
+      "dugum": "PinarDugumu4",
+      "ara": []
+     },
+     {
+      "sal": "Sal3"
+     },
+     {
+      "dugum": "PinarDugumu2",
+      "ara": []
+     },
+     {
+      "saldan": [15, 79]
+     },
+     [13, 79],
+     {
+      "in": -1,
+      "sira": 110
+     },
+     {
+      "yer": "Çobanın ocağı"
+     },
+     [17, 110],
+     {
+      "dinlen": "AgacOcak"
+     },
+     [32, 110],
+     {
+      "yer": "Sayım ağılı"
+     },
+     {
+      "suru": "SayimAgili"
+     },
+     [84, 110],
+     {
+      "sepet": "DevSepeti"
+     },
+     {
+      "yer": "Yatağın ağzı"
+     },
+     [91, 68],
+     {
+      "kol": "KapakKolu"
+     }
+    ]
+   }
+  ]
+ },
+ "magara_acik": {
+  "gelisim": {
+   "vitality": 5,
+   "strength": 4,
+   "endurance": 4
+  },
+  "bayrak": [
+   "res://scenes/levels/orman/kara_orman.tscn:yelbegen",
+   "res://scenes/levels/magara/tepegoz_magarasi.tscn:pinar_1",
+   "res://scenes/levels/magara/tepegoz_magarasi.tscn:pinar_2",
+   "res://scenes/levels/magara/tepegoz_magarasi.tscn:pinar_3",
+   "res://scenes/levels/magara/tepegoz_magarasi.tscn:pinar_4"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
+    "basla": [52, 79],
+    "duraklar": [
+     {
+      "yer": "Açık pınar"
+     },
+     [48, 79],
+     {
+      "sal": "Sal1"
+     },
+     {
+      "sal": "Sal2"
+     },
+     {
+      "sal": "Sal3"
+     },
+     {
+      "saldan": [15, 79]
      }
     ]
    }
