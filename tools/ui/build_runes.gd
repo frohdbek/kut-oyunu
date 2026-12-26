@@ -11,7 +11,7 @@ const COLOR := Color("c9a24a")
 const SHADE := Color("3a1a12")
 
 ## Yazımlar: soldan sağa okunuş sırasıyla (mantıksal sıra); ekranda sağdan sola dizilir.
-## a 10C00, ı/i 10C03, o/u 10C06, ö/ü 10C07, b¹ 10C09, b² 10C0B, g² 10C0F, y² 10C18, z 10C14, n² 10C24,
+## y¹ 10C16, ıç 10C32, a 10C00, ı/i 10C03, o/u 10C06, ö/ü 10C07, b¹ 10C09, b² 10C0B, g² 10C0F, y² 10C18, z 10C14, n² 10C24,
 ## l¹ 10C1E, l² 10C20, p 10C2F, k² 10C1A, q 10C34, oq 10C38, r¹ 10C3A, r² 10C3C, s¹ 10C3D, ş 10C41, t¹ 10C43, t² 10C45
 const WORDS := {
 	albasti = [0x10C00, 0x10C1E, 0x10C09, 0x10C3D, 0x10C43, 0x10C03],
@@ -20,6 +20,7 @@ const WORDS := {
 	tepegoz = [0x10C45, 0x10C2F, 0x10C0F, 0x10C07, 0x10C14],
 	kara_kus = [0x10C34, 0x10C3A, 0x10C00, -1, 0x10C38, 0x10C06, 0x10C41],
 	domuz = [0x10C43, 0x10C06, 0x10C2D, 0x10C06, 0x10C14], ## toŋuz
+	yayuci = [0x10C16, 0x10C00, 0x10C16, 0x10C06, 0x10C32, 0x10C03], ## yayuçı
 	erlik = [0x10C00, 0x10C3C, 0x10C20, 0x10C03, 0x10C1A],
 }
 

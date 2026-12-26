@@ -4,10 +4,16 @@
 [ext_resource type="Script" path="res://scripts/components/interactable.gd" id="interact"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/yayuci_frames.tres" id="frames"]
 [ext_resource type="PackedScene" path="res://scenes/ui/riddle_menu.tscn" id="menu"]
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+[ext_resource type="Texture2D" path="res://assets/ui/runes/yayuci.png" id="runes"]
 [ext_resource type="Script" path="res://scripts/items/riddle_question.gd" id="q"]
 
 [sub_resource type="RectangleShape2D" id="near"]
-size = Vector2(64, 44)
+size = Vector2(230, 44)
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
 
 [sub_resource type="Resource" id="q1"]
 script = ExtResource("q")
@@ -33,14 +39,29 @@ script = ExtResource("1")
 questions = Array[ExtResource("q")]([SubResource("q1"), SubResource("q2"), SubResource("q3")])
 greeting = "Kimin kalıntısısın, kimin torunusun? Kanatlıların uçmadığı bu yere nasıl geldin?"
 silence_words = "Soyunu bilmeyen buradan geçmez. Dinlen, ölülerini dinle, sonra gel."
+runes = ExtResource("runes")
 pass_words = "Soyunu bildin, suçu da bildin. Geç. Yukarıda bunu senden duymak istemeyecek."
+
+[node name="Glow" type="Sprite2D" parent="."]
+modulate = Color(1, 0.82, 0.5, 0.55)
+material = SubResource("add")
+position = Vector2(8, -56)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+flicker = 0.12
+speed = 2.0
+energy = 0.7
+reach = 2.6
+
+[node name="Threads" type="Node2D" parent="."]
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 autoplay = "Idle"
 centered = false
-offset = Vector2(-48, -76)
+offset = Vector2(-66, -122)
 
 [node name="Look" type="Area2D" parent="."]
 collision_layer = 0
@@ -49,16 +70,16 @@ monitorable = false
 script = ExtResource("interact")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Look"]
-position = Vector2(0, -20)
+position = Vector2(50, -20)
 shape = SubResource("near")
 
 [node name="Prompt" type="Label" parent="Look"]
 visible = false
 z_index = 10
-offset_left = -60.0
-offset_top = -90.0
-offset_right = 60.0
-offset_bottom = -74.0
+offset_left = -40.0
+offset_top = -140.0
+offset_right = 80.0
+offset_bottom = -124.0
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)

@@ -4,6 +4,7 @@ extends CanvasLayer
 ## Geri tuşu sormadan bırakır; cevap sayılmaz.
 
 signal finished(right: bool)
+signal closed ## Cevaplı ya da cevapsız kapandı
 
 var _questions: Array[RiddleQuestion] = []
 var _index := 0
@@ -38,6 +39,7 @@ func open(questions: Array[RiddleQuestion]) -> void:
 func close() -> void:
 	hide()
 	get_tree().paused = false
+	closed.emit()
 
 
 func buttons() -> Array[Button]:
