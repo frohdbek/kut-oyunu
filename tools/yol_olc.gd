@@ -1,0 +1,552 @@
+extends SceneTree
+## Bosslar arası yolu bilen bir oyuncu gibi baştan sona oynar ve süreyi ölçer (OT-139). Hesap yapmaz: tuşlara basar,
+## yürür, zıplar, fark eden düşmanla dövüşür, ruhunu çıkarıp düğüm çözer, kol çeker. İsteğe bağlı yerlere uğramaz.
+## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tools/yol_olc.gd -- <yol> [tohum] [kos]
+## <yol>: `tools/yollar.json` içindeki ad. `kos`: dövüşmez, koşup geçer (alt sınır). Durak türleri:
+##   [x, y]  karo · "Ad"  düğümün üstü · {"dugum": ad, "ara": [[x, y]...]}  ruhla çöz · {"kol": ad} · {"al": ad}
+##   {"in": yön, "sira": y}  basamaklı kuyudan in · {"kir": ad}  duvarı ağır vuruşla yık · {"arena": ad}  savaş başlayana dek
+##   {"bekle": sn} · {"yer": ad}  bundan sonraki süre bu yere yazılır
+
+const RUN := [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"roll", &"heavy_attack"]
+const FIGHT_LIMIT := 45.0 ## Bir düşmanla en çok bu kadar uğraşılır, sn
+const HOP_LIMIT := 1500 ## kare
+
+var game: Node
+var save: Node
+var level: Node2D
+var player: Node2D
+var is_runner := false
+var frames := 0
+var fight_frames := 0
+var puzzle_frames := 0
+var falls := 0 ## Can bitti: ölüm sayılır, olduğu yerden sürer
+var tries := 0 ## Tutmayan zıplayışlar
+var kills := 0
+var ignored := [] ## Yenilemeyip geçilenler
+var places := [] ## [ad, başladığı kare]
+var stuck := ""
+
+var _left := {} # Artık uğraşılmayan düşmanlar
+var _busy := false
+var _ground := Vector2.ZERO ## Son bastığı sağlam yer
+var _side := 1.0
+var _on_plank := false ## Çürük tahtadayken durup dövüşülmez
+
+
+func _initialize() -> void:
+	_run()
+
+
+func _run() -> void:
+	await process_frame
+	var args := OS.get_cmdline_user_args()
+	var road: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/yollar.json"))[args[0]]
+	seed(int(args[1]) if args.size() > 1 else 7)
+	is_runner = args.size() > 2 and args[2] == "kos"
+	game = root.get_node("GameManager")
+	save = root.get_node("SaveManager")
+	save.save_path = "user://yol_olc.json"
+	save.delete_save()
+	save.load_game()
+	game.skip_boss_intros = true
+	for key: String in road.gelisim:
+		game.levels[StringName(key)] = int(road.gelisim[key])
+	for flag: String in road.get("bayrak", []):
+		game.set_flag(flag)
+	for part: Dictionary in road.bolumler:
+		await _play(part)
+		if stuck != "":
+			break
+	_report(args[0])
+	save.delete_save()
+	quit(int(stuck != ""))
+
+
+func _play(part: Dictionary) -> void:
+	if level != null:
+		level.queue_free()
+		await process_frame
+	level = load(part.sahne).instantiate()
+	root.add_child(level)
+	current_scene = level
+	await _wait(5, false)
+	player = level.player
+	player.respawn(_at(part.basla))
+	_ground = _at(part.basla)
+	_on_plank = false
+	player.flask.refill()
+	await _wait(10, false)
+	var stops: Array = part.duraklar
+	var i := 0
+	var backs := 0
+	while i < stops.size():
+		if stops[i] is Dictionary:
+			await _do(stops[i])
+		elif not await _reach(stops[i], 3, backs):
+			for step: Array in part.get("cikis", []): # Çukurun basamağı
+				if _at(step).distance_to(player.global_position) < 90.0 and _at(step).y < player.global_position.y - 8.0:
+					await _hop(step, false)
+			var from := _behind(stops, i) # Düştü: en yakın önceki duraktan yeniden tırmanır
+			backs += 1
+			if backs > 25:
+				stuck = "durağa varılamadı: %s, alp %s" % [stops[i], _cell()]
+			i = from - 1
+		if stuck != "":
+			return
+		i += 1
+
+
+## Alp'in bulunduğu zemine en yakın önceki durak.
+func _behind(stops: Array, i: int) -> int:
+	var best := i
+	var nearest := INF
+	for k in range(i, maxi(i - 14, -1), -1):
+		if stops[k] is Dictionary:
+			if not stops[k].has("yer"):
+				break
+			continue
+		var away: Vector2 = _at(stops[k]) - player.global_position
+		var cost := absf(away.x) + absf(away.y) * 4.0
+		if cost < nearest:
+			nearest = cost
+			best = k
+	return best
+
+
+func _do(stop: Variant) -> void:
+	if stop is Dictionary:
+		if stop.has("yer"):
+			places.append([stop.yer, frames, fight_frames, kills])
+		elif stop.has("bekle"):
+			await _wait(int(stop.bekle * 60.0))
+		elif stop.has("dugum"):
+			await _untie(level.get_node(stop.dugum), stop.get("ara", []))
+		elif stop.has("kol"):
+			var lever: Node2D = level.get_node(stop.kol)
+			await _reach(lever)
+			for i in 20:
+				if lever.is_pulled:
+					break
+				await _press_interact()
+				await _wait(10)
+			if not lever.is_pulled:
+				stuck = "kol çekilmedi: %s" % stop.kol
+			await _wait(60)
+		elif stop.has("al"):
+			await _reach(level.get_node(stop.al))
+			for i in 4:
+				await _press_interact()
+				await _wait(12)
+		elif stop.has("in"):
+			await _down(int(stop["in"]), float(stop.sira))
+		elif stop.has("kir"):
+			await _break(level.get_node(stop.kir))
+		elif stop.has("arena"):
+			var arena: Node2D = level.get_node(stop.arena)
+			for i in 1200:
+				_hold(&"move_right", true)
+				if arena.is_fighting:
+					break
+				await _step()
+			_release()
+			if not arena.is_fighting:
+				stuck = "arena başlamadı: %s alp %s" % [stop.arena, _cell()]
+	else:
+		await _reach(stop)
+
+
+func _reach(stop: Variant, most := 8, turn := 0) -> bool:
+	var row: float = player.global_position.y
+	for attempt in most:
+		if await _hop(stop, randf() < 0.5 if attempt + turn > 0 else false):
+			return true
+		tries += 1
+		_release()
+		while player.stamina.current < player.stamina.max_stamina * 0.7 and not player.is_dead(): # Soluklanır
+			await _defend()
+			await _step()
+		if player.is_dead():
+			await _revive()
+		if player.global_position.y > row + 30.0:
+			break
+	return false
+
+
+## Durağa yürür, gerekince zıplar. Yolda fark eden düşmanla dövüşür.
+func _hop(stop: Variant, sprint: bool) -> bool:
+	var held := 0
+	var last_x := 0.0
+	var still := 0
+	_on_plank = _on_plank or stop is String
+	for i in HOP_LIMIT:
+		if not stop is String and not _on_plank:
+			await _defend()
+		if player.is_dead():
+			return false
+		var target := _at(stop)
+		var away: Vector2 = target - player.global_position
+		var side := signi(int(away.x))
+		var grounded: bool = player.is_on_floor()
+		_side = signf(away.x)
+		if grounded and absf(away.y) < 9.0 and absf(away.x) < (22.0 if stop is String or stop is Node2D else 12.0):
+			_on_plank = stop is String
+			if not _on_plank:
+				_release()
+			return true
+		if grounded and away.y < -62.0:
+			_release()
+			return false # Düştü
+		if grounded and away.y < -20.0 and player.stamina.current < 24.0 and not _on_plank: # Tırmanırken soluklanır
+			_release()
+			await _step()
+			continue
+		var edge := grounded and not _floor_ahead(side)
+		_hold(&"move_left", side < 0 and absf(away.x) > 4.0)
+		_hold(&"move_right", side > 0 and absf(away.x) > 4.0)
+		var dash: bool = sprint or absf(away.x) > 90.0 and absf(away.y) < 20.0 and player.stamina.current > 30.0
+		_hold(&"roll", dash and i > 0)
+		held -= 1
+		if grounded and held < -3 and (edge and absf(away.x) > 20.0 and away.y < 52.0 or away.y < -8.0 and absf(away.x) < 24.0 or player.is_on_wall()):
+			held = 18
+		if grounded and held < -3 and _shot_near():
+			held = 18
+		_hold(&"jump", held > 0)
+		still = still + 1 if absf(player.global_position.x - last_x) < 0.2 else 0
+		last_x = player.global_position.x
+		if still > 240:
+			_release()
+			return false
+		if grounded and away.y > 24.0 and absf(away.x) < 40.0: # Durağın üstündeki basamağa çıkmış
+			return true
+		await _step()
+	_release()
+	return false
+
+
+## Üstüne gelen ok ya da taş: üstünden zıplanır.
+func _shot_near() -> bool:
+	for shot in get_nodes_in_group(&"projectiles"):
+		if shot is Node2D and "_velocity" in shot:
+			var away: Vector2 = shot.global_position - player.global_position
+			if absf(away.y + 16.0) < 30.0 and absf(away.x) < 64.0 and signf(shot._velocity.x) == -signf(away.x):
+				return true
+	return false
+
+
+func _down(first: int, row: float) -> void:
+	var top: float = player.global_position.y
+	for i in 1500: # Önce kuyunun ağzına yürür
+		await _defend()
+		if player.global_position.y > top + 56.0:
+			break
+		_hold(&"move_right", first > 0)
+		_hold(&"move_left", first < 0)
+		_hold(&"jump", player.is_on_wall() and i % 30 < 18)
+		await _step()
+	_release()
+	for i in 40:
+		var side := first if i % 2 == 0 else -first
+		_hold(&"move_right", side > 0)
+		_hold(&"move_left", side < 0)
+		var from_y: float = player.global_position.y
+		for k in 130: # Duvara ya da boşluğa kadar
+			_hold(&"jump", player.is_on_wall() and k % 30 < 18 and i > 5)
+			await _step()
+			if player.is_on_floor() and (player.global_position.y > from_y + 20.0 or player.is_on_wall() and k > 10 and i <= 5):
+				break
+		_release()
+		if player.global_position.y > row * 16 - 8 and player.is_on_floor():
+			return
+		await _defend()
+	stuck = "kuyudan inilemedi: sıra %s, alp %s" % [row, _cell()]
+
+
+## Ruh çıkar, ara noktalardan uçar, düğümü çözer, döner.
+func _untie(seal: Node2D, via: Array) -> void:
+	var begin := frames
+	for attempt in 8:
+		await _calm()
+		while player.tin.current < minf(60.0, player.tin.max_tin * 0.8):
+			await _step()
+			await _defend()
+		if not await _leave_body():
+			continue
+		for point: Array in via:
+			await _fly(_at(point), null)
+		await _fly(seal.global_position, seal)
+		if seal.is_untied:
+			break
+	if player.is_spirit_out():
+		await _tap(&"spirit")
+		for i in 120:
+			if not player.is_spirit_out():
+				break
+			await _step()
+	if not seal.is_untied:
+		stuck = "düğüm çözülmedi: %s" % seal.name
+	await _wait(70)
+	puzzle_frames += frames - begin
+
+
+func _leave_body() -> bool:
+	for i in 40:
+		if player.is_on_floor() and player.state_machine.current.name in [&"Idle", &"Run"]:
+			break
+		await _step()
+	await _tap(&"spirit")
+	await _wait(6, true)
+	return player.is_spirit_out()
+
+
+func _fly(to: Vector2, seal: Node2D) -> void:
+	for i in 260:
+		if not player.is_spirit_out():
+			break
+		var away: Vector2 = to - player.spirit.global_position
+		if seal != null and player.spirit.target == seal:
+			await _tap(&"light_attack")
+			await _wait(8, true)
+			if seal.is_untied:
+				break
+		if seal == null and away.length() < 14.0:
+			break
+		_steer(away)
+		await _step()
+	_release()
+
+
+func _steer(away: Vector2) -> void:
+	_hold(&"move_right", away.x > 6.0)
+	_hold(&"move_left", away.x < -6.0)
+	_hold(&"move_down", away.y > 6.0)
+	_hold(&"move_up", away.y < -6.0)
+
+
+func _break(wall: Node2D) -> void:
+	for i in 30:
+		if wall.is_broken:
+			break
+		var side := signf(wall.global_position.x - player.global_position.x)
+		_hold(&"move_right", side > 0.0)
+		_hold(&"move_left", side < 0.0)
+		await _wait(12, true)
+		_release()
+		_hold(&"heavy_attack", true)
+		await _wait(40, true)
+		_hold(&"heavy_attack", false)
+		await _wait(50, true)
+	if not wall.is_broken:
+		stuck = "duvar yıkılmadı: %s" % wall.name
+
+
+## Yakında uyanık düşman varsa yenilene ya da uzaklaşana dek dövüşür.
+func _defend() -> void:
+	if _busy:
+		return
+	if player.is_dead():
+		await _revive()
+		return
+	if is_runner:
+		return
+	var foe := _foe()
+	if foe == null or not player.is_on_floor() or player.is_spirit_out():
+		return
+	_busy = true
+	_release()
+	var begin := frames
+	var id := foe.get_instance_id()
+	var foe_name := foe.name
+	var far := 0 # Erişilemeyen (yüksekte duran, kaçan) düşman kovalanmaz
+	while is_instance_valid(foe) and not foe.is_dead() and frames - begin < FIGHT_LIMIT * 60.0:
+		if player.is_dead():
+			await _revive()
+			break
+		var gap: Vector2 = foe.global_position - player.global_position
+		if gap.length() > 260.0 or absf(gap.y) > 70.0 and foe.blocks_body():
+			break
+		far = far + 1 if gap.length() > 60.0 and not foe.has_method(&"is_solid") else 0
+		if far > 300:
+			_left[id] = frames + 360
+			if not ignored.has(str(foe_name)):
+				ignored.append(str(foe_name))
+			break
+		await _strike(foe, gap)
+	_release()
+	fight_frames += frames - begin
+	if not is_instance_valid(foe) or foe.is_dead():
+		kills += 1
+		ignored.erase(str(foe_name))
+	elif frames - begin >= FIGHT_LIMIT * 60.0 - 1.0:
+		_left[id] = frames + 600
+		if not ignored.has(str(foe_name)):
+			ignored.append(str(foe_name))
+	_busy = false
+
+
+func _foe() -> Node2D:
+	var best: Node2D = null
+	var nearest := 170.0
+	for foe: Node2D in get_nodes_in_group(&"enemies"):
+		if foe.is_dead() or "arena" in foe or _left.get(foe.get_instance_id(), 0) > frames:
+			continue
+		if not foe.state_machine.current.name in [&"Idle", &"Rise"] and foe.global_position.distance_to(player.global_position) < nearest \
+				and absf(foe.global_position.y - player.global_position.y) < (110.0 if foe.has_method(&"is_solid") else 40.0):
+			nearest = foe.global_position.distance_to(player.global_position)
+			best = foe
+	return best
+
+
+func _strike(foe: Node2D, gap: Vector2) -> void:
+	var side := 1 if gap.x > 0.0 else -1
+	var state: StringName = player.state_machine.current.name
+	var hitbox: Node = foe.hitbox
+	if hitbox.phase == 1 and hitbox.attack != null and state in [&"Idle", &"Run", &"Sprint", &"Block"] and hitbox.windup_left() < 0.2 \
+			and absf(gap.x) < hitbox.attack.offset.x + hitbox.attack.size.x * 0.5 + 40.0 and player.stamina.current > 20.0:
+		_hold(&"move_right", side > 0)
+		_hold(&"move_left", side < 0)
+		await _step()
+		_hold(&"move_right", false)
+		_hold(&"move_left", false)
+		await _tap(&"roll")
+		await _wait(14, true)
+		return
+	if player.health.current < player.health.max_health * 0.4 and player.flask.charges > 0 and state in [&"Idle", &"Run"] and hitbox.phase != 1:
+		_release()
+		await _tap(&"heal")
+		await _wait(30, true)
+		return
+	var needs_soul: bool = not foe.is_solid() if foe.has_method(&"is_solid") else foe.scene_file_path.contains("kalkanli") and not foe.is_ripped
+	if needs_soul and foe.can_be_ripped() and player.tin.current > 45.0 and gap.length() < 180.0 and state in [&"Idle", &"Run"] and hitbox.phase != 1:
+		_release()
+		if await _leave_body():
+			for i in 100:
+				if not is_instance_valid(foe) or not player.is_spirit_out() or not foe.can_be_ripped():
+					break
+				_steer(foe.hurtbox.global_position - player.spirit.global_position)
+				if player.spirit.target == foe:
+					await _tap(&"light_attack")
+					await _wait(8, true)
+				await _step()
+			_release()
+			if player.is_spirit_out():
+				await _tap(&"spirit")
+				for i in 60:
+					if not player.is_spirit_out():
+						break
+					await _step()
+		return
+	if absf(gap.x) > 38.0:
+		var safe := _floor_ahead(side) or gap.y > 14.0 or gap.y < -14.0
+		_hold(&"move_right", side > 0 and safe)
+		_hold(&"move_left", side < 0 and safe)
+		_hold(&"jump", player.is_on_wall() or gap.y < -14.0 and absf(gap.x) < 80.0)
+	else:
+		_release()
+		if player.facing != side:
+			_hold(&"move_right", side > 0)
+			_hold(&"move_left", side < 0)
+		elif player.stamina.current > 25.0 and (hitbox.phase != 1 or hitbox.windup_left() > 0.45):
+			await _tap(&"light_attack")
+			await _wait(4, true)
+	await _step()
+
+
+## Yakındaki dövüş bitsin, durum dinsin.
+func _calm() -> void:
+	for i in 60:
+		await _defend()
+		await _step()
+
+
+func _revive() -> void:
+	falls += 1
+	var at: Vector2 = player.global_position
+	print("  can bitti: %s, %.0f sn" % [_cell(), frames / 60.0])
+	player.respawn(at)
+	player.flask.refill()
+	_left.clear()
+	await _wait(10, true)
+
+
+func _step() -> void:
+	frames += 1
+	if player.health.current < 28.0 and not player.is_dead() and player.is_on_floor(): # Gerçek oyuncu burada ölürdü: sayılır, yol sürer
+		falls += 1
+		print("  can bitti: %s, %.0f sn" % [_cell(), frames / 60.0])
+		player.health.reset()
+		player.flask.refill()
+	if player.is_on_floor() and not _on_plank:
+		_ground = player.global_position
+	elif player.global_position.y > _ground.y + (13.0 if _on_plank else 26.0) * 16.0: # Dipsiz yarık
+		falls += 1
+		print("  yarığa düştü: %s, %.0f sn" % [_cell(), frames / 60.0])
+		player.respawn(_ground + Vector2(-_side * 24.0, -2))
+	if frames > 45000: # Takılan koşu sonsuza dek sürmesin
+		stuck = "süre doldu, alp %s" % _cell()
+		_report("?")
+		quit(1)
+	await physics_frame
+
+
+func _wait(count: int, counts := true) -> void:
+	for i in count:
+		if counts:
+			await _step()
+		else:
+			await physics_frame
+
+
+func _tap(action: StringName) -> void:
+	Input.action_press(action)
+	await _wait(3, true)
+	Input.action_release(action)
+	await _step()
+
+
+## Etkileşim nesneleri tuş olayını dinler.
+func _press_interact() -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = &"interact"
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await _step()
+
+
+func _hold(action: StringName, down: bool) -> void:
+	if down and not Input.is_action_pressed(action):
+		Input.action_press(action)
+	elif not down and Input.is_action_pressed(action):
+		Input.action_release(action)
+
+
+func _release() -> void:
+	for action: StringName in RUN:
+		_hold(action, false)
+
+
+func _at(stop: Variant) -> Vector2:
+	if stop is Array:
+		return Vector2(stop[0] * 16 + 8, stop[1] * 16)
+	return (stop if stop is Node2D else level.get_node(stop as String)).global_position
+
+
+func _cell() -> Vector2:
+	return (player.global_position / 16.0).round()
+
+
+func _floor_ahead(side: int) -> bool:
+	var from: Vector2 = player.global_position + Vector2(side * 10, -6)
+	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 20), player.collision_mask)
+	query.exclude = [player.get_rid()]
+	return not player.get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _report(road: String) -> void:
+	places.append(["", frames, fight_frames, kills])
+	for i in places.size() - 1:
+		print("  %-34s %5.0f sn  (dövüş %3.0f, düşman %d)" % [places[i][0], (places[i + 1][1] - places[i][1]) / 60.0,
+				(places[i + 1][2] - places[i][2]) / 60.0, places[i + 1][3] - places[i][3]])
+	print("YOL %s%s: %.0f sn = %.1f dk | dövüş %.0f sn, bulmaca %.0f sn, düşman %d, can bitti %d, tutmayan %d%s%s" % [road, " (koşan)" if is_runner else "",
+			frames / 60.0, frames / 3600.0, fight_frames / 60.0, puzzle_frames / 60.0, kills, falls, tries,
+			", geçilen %s" % [ignored] if not ignored.is_empty() else "", " | TAKILDI: " + stuck if stuck != "" else ""])

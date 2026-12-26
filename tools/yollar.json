@@ -1,0 +1,777 @@
+{
+ "sari_albasti": {
+  "gelisim": {
+   "vitality": 3,
+   "strength": 2,
+   "endurance": 2
+  },
+  "bayrak": [
+   "res://scenes/levels/oba/yagmalanmis_oba.tscn:sari_albasti"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/oba/mezar_yolu.tscn",
+    "basla": [
+     4,
+     14
+    ],
+    "duraklar": [
+     {
+      "yer": "Mezar koridoru, salon"
+     },
+     [
+      34,
+      14
+     ],
+     [
+      48,
+      14
+     ],
+     [
+      51,
+      14
+     ],
+     {
+      "in": 1,
+      "sira": 28
+     },
+     {
+      "yer": "Alt salon, batı kuyusu"
+     },
+     [
+      44,
+      28
+     ],
+     {
+      "in": -1,
+      "sira": 37
+     },
+     {
+      "yer": "Sayılan taşlar"
+     },
+     [
+      30,
+      37
+     ],
+     [
+      10,
+      37
+     ],
+     {
+      "in": -1,
+      "sira": 47
+     },
+     [
+      12,
+      47
+     ],
+     {
+      "dugum": "SayilanDugum"
+     },
+     {
+      "in": 1,
+      "sira": 54
+     },
+     {
+      "in": -1,
+      "sira": 62
+     },
+     {
+      "yer": "Dizinin bittiği salon"
+     },
+     [
+      8,
+      62
+     ],
+     {
+      "in": -1,
+      "sira": 73
+     },
+     {
+      "yer": "Boş çukurlar"
+     },
+     [
+      15,
+      73
+     ],
+     [
+      26,
+      73
+     ],
+     [
+      29.8,
+      71
+     ],
+     [
+      28,
+      69
+     ],
+     [
+      30,
+      67
+     ],
+     [
+      30,
+      64
+     ],
+     [
+      34,
+      64
+     ],
+     {
+      "kol": "KapakKolu"
+     },
+     {
+      "arena": "AlbastiArena"
+     }
+    ]
+   }
+  ]
+ },
+ "albasti": {
+  "gelisim": {
+   "vitality": 4,
+   "strength": 3,
+   "endurance": 3
+  },
+  "bayrak": [
+   "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/oba/mezar_yolu.tscn",
+    "basla": [
+     60,
+     64
+    ],
+    "duraklar": [
+     {
+      "yer": "Albastı ardı, dönüş kuyusu"
+     },
+     {
+      "al": "CalinanCan"
+     },
+     [
+      97,
+      64
+     ],
+     [
+      98.5,
+      61
+     ],
+     [
+      100.5,
+      58
+     ],
+     [
+      98.5,
+      55
+     ],
+     [
+      100.5,
+      52
+     ],
+     [
+      98.5,
+      49
+     ],
+     [
+      94,
+      46
+     ],
+     [
+      89,
+      46
+     ],
+     [
+      86.5,
+      43
+     ],
+     [
+      84.5,
+      40
+     ],
+     [
+      86.5,
+      38
+     ],
+     [
+      83.2,
+      36
+     ],
+     [
+      86.5,
+      33
+     ],
+     [
+      89,
+      31
+     ],
+     {
+      "dugum": "KokDugumu"
+     },
+     [
+      97,
+      31
+     ],
+     {
+      "yer": "Kök yarığı"
+     },
+     [
+      100,
+      28
+     ],
+     [
+      93,
+      25
+     ],
+     [
+      100,
+      22
+     ],
+     [
+      92,
+      19
+     ],
+     [
+      100,
+      16
+     ],
+     [
+      92,
+      13
+     ],
+     [
+      100,
+      10
+     ],
+     [
+      113,
+      10
+     ]
+    ]
+   },
+   {
+    "sahne": "res://scenes/levels/orman/kara_orman.tscn",
+    "basla": [
+     7,
+     24
+    ],
+    "duraklar": [
+     {
+      "yer": "Orman yüzeyi"
+     },
+     [
+      31,
+      24
+     ],
+     [
+      48,
+      22
+     ],
+     [
+      58,
+      20
+     ],
+     "RottenPlank1",
+     "RottenPlank2",
+     [
+      70,
+      20
+     ],
+     [
+      90,
+      20
+     ],
+     [
+      104,
+      24
+     ],
+     [
+      111,
+      24
+     ],
+     {
+      "in": 1,
+      "sira": 43
+     },
+     {
+      "yer": "Kök tüneli"
+     },
+     [
+      125,
+      43
+     ],
+     [
+      131,
+      43
+     ],
+     [
+      143,
+      43
+     ],
+     "RottenPlank3",
+     "RottenPlank4",
+     "RottenPlank5",
+     [
+      154,
+      43
+     ],
+     [
+      162,
+      43
+     ],
+     [
+      162,
+      40
+     ],
+     [
+      158.5,
+      37
+     ],
+     [
+      162,
+      34
+     ],
+     [
+      158.5,
+      31
+     ],
+     [
+      162,
+      28
+     ],
+     [
+      158,
+      26
+     ],
+     [
+      164,
+      26
+     ],
+     [
+      168,
+      24
+     ],
+     {
+      "yer": "Kök galerisi, diken"
+     },
+     [
+      172,
+      24
+     ],
+     {
+      "in": 1,
+      "sira": 42
+     },
+     [
+      184,
+      42
+     ],
+     [
+      188,
+      42
+     ],
+     "GaleriTahta1",
+     "GaleriTahta2",
+     [
+      197,
+      42
+     ],
+     [
+      207,
+      42
+     ],
+     {
+      "dugum": "SealThorns"
+     },
+     {
+      "kol": "KapakKolu"
+     },
+     [
+      200,
+      39
+     ],
+     [
+      203,
+      36
+     ],
+     [
+      200,
+      33
+     ],
+     [
+      203,
+      30
+     ],
+     [
+      200,
+      27
+     ],
+     [
+      206,
+      24
+     ],
+     [
+      214,
+      24
+     ],
+     {
+      "arena": "YelbegenArena"
+     }
+    ],
+    "cikis": [
+     [
+      196,
+      44
+     ],
+     [
+      189,
+      44
+     ]
+    ]
+   }
+  ]
+ },
+ "yelbegen": {
+  "gelisim": {
+   "vitality": 5,
+   "strength": 4,
+   "endurance": 4
+  },
+  "bayrak": [
+   "res://scenes/levels/orman/kara_orman.tscn:yelbegen"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/orman/kara_orman.tscn",
+    "basla": [
+     250,
+     24
+    ],
+    "duraklar": [
+     {
+      "yer": "Orman çıkışı"
+     },
+     [
+      259,
+      24
+     ]
+    ]
+   },
+   {
+    "sahne": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
+    "basla": [
+     7,
+     24
+    ],
+    "duraklar": [
+     {
+      "yer": "Dağ eteği"
+     },
+     [
+      34,
+      24
+     ],
+     [
+      41,
+      24
+     ],
+     [
+      50,
+      26
+     ],
+     [
+      62,
+      28
+     ],
+     [
+      65.5,
+      25
+     ],
+     [
+      70,
+      28
+     ],
+     [
+      78,
+      30
+     ],
+     [
+      97,
+      30
+     ],
+     {
+      "yer": "Üst mağara"
+     },
+     [
+      118,
+      33
+     ],
+     [
+      138,
+      36
+     ],
+     [
+      150,
+      39
+     ],
+     [
+      172,
+      42
+     ],
+     [
+      180,
+      42
+     ],
+     {
+      "in": 1,
+      "sira": 54
+     },
+     {
+      "yer": "Derin geçit"
+     },
+     [
+      178,
+      54
+     ],
+     [
+      169,
+      54
+     ],
+     "RottenPlank3",
+     "RottenPlank2",
+     "RottenPlank1",
+     [
+      155,
+      54
+     ],
+     [
+      122,
+      54
+     ],
+     [
+      103,
+      54
+     ],
+     [
+      90,
+      54
+     ],
+     [
+      70,
+      54
+     ],
+     [
+      60,
+      54
+     ],
+     {
+      "in": -1,
+      "sira": 68
+     },
+     {
+      "yer": "Sürü galerisi"
+     },
+     [
+      55,
+      68
+     ],
+     "SuruTahta",
+     [
+      62,
+      68
+     ],
+     [
+      78,
+      68
+     ],
+     [
+      75,
+      65
+     ],
+     [
+      68,
+      62
+     ],
+     {
+      "kol": "SuruKolu"
+     },
+     [
+      75,
+      65
+     ],
+     [
+      79,
+      68
+     ],
+     [
+      88,
+      68
+     ],
+     [
+      94,
+      68
+     ],
+     {
+      "kol": "KapakKolu"
+     },
+     [
+      98,
+      72
+     ],
+     {
+      "arena": "TepegozArena"
+     }
+    ],
+    "cikis": [
+     [
+      56,
+      69
+     ],
+     [
+      60,
+      69
+     ]
+    ]
+   }
+  ]
+ },
+ "deneme": {
+  "gelisim": {
+   "vitality": 4,
+   "strength": 3,
+   "endurance": 3
+  },
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/orman/kara_orman.tscn",
+    "basla": [
+     143,
+     43
+    ],
+    "duraklar": [
+     "RottenPlank3",
+     "RottenPlank4",
+     "RottenPlank5",
+     [
+      154,
+      43
+     ],
+     [
+      162,
+      43
+     ],
+     [
+      162,
+      40
+     ],
+     [
+      158.5,
+      37
+     ],
+     [
+      162,
+      34
+     ],
+     [
+      158.5,
+      31
+     ],
+     [
+      162,
+      28
+     ],
+     [
+      158,
+      26
+     ],
+     [
+      164,
+      26
+     ],
+     [
+      168,
+      24
+     ],
+     {
+      "yer": "Kök galerisi, diken"
+     },
+     [
+      172,
+      24
+     ],
+     {
+      "in": 1,
+      "sira": 42
+     },
+     [
+      184,
+      42
+     ],
+     [
+      188,
+      42
+     ],
+     "GaleriTahta1",
+     "GaleriTahta2",
+     [
+      197,
+      42
+     ],
+     [
+      207,
+      42
+     ],
+     {
+      "dugum": "SealThorns"
+     },
+     {
+      "kol": "KapakKolu"
+     },
+     [
+      200,
+      39
+     ],
+     [
+      203,
+      36
+     ],
+     [
+      200,
+      33
+     ],
+     [
+      203,
+      30
+     ],
+     [
+      200,
+      27
+     ],
+     [
+      206,
+      24
+     ],
+     [
+      214,
+      24
+     ],
+     {
+      "arena": "YelbegenArena"
+     }
+    ],
+    "cikis": [
+     [
+      196,
+      44
+     ],
+     [
+      189,
+      44
+     ]
+    ]
+   }
+  ]
+ }
+}
