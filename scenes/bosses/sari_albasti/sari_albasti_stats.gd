@@ -35,5 +35,6 @@ extends EnemyStats
 @export_group("Yalvarış")
 @export_range(0.0, 1.0) var plea_ratio := 0.3 ## Bir kez, canı bunun altına inince diz çöküp söz verir
 @export var plea_time := 2.6
+@export var plea_glow := Color(1.0, 0.82, 0.4) ## Yalvarırken vurulmaz; değen kılıç bu renkte kayar
 @export var plea_line := "Dokunma bana, yiğit. Bir daha kimseye yaklaşmam."
 @export var pelt_hint := "Post kılıcı tutuyor. Kılığı ruh koparır, duvar da düşürür."

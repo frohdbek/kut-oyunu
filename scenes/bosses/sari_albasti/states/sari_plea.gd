@@ -1,5 +1,5 @@
 extends SariState
-## Diz çöküp söz verir ("bazen insana dokunmayacağına söz verir, daima fırsat bekler"). Vurulabilir; süre dolunca tekeye
+## Diz çöküp söz verir ("bazen insana dokunmayacağına söz verir, daima fırsat bekler"). Bu sırada vurulmaz; süre dolunca tekeye
 ## dönüp koşar.
 
 var _left := 0.0

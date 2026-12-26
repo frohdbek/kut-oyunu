@@ -57,7 +57,7 @@ func unmask(duration: float) -> void:
 
 
 func can_be_ripped() -> bool:
-	return is_goat and not is_intangible and super()
+	return is_goat and not is_intangible and state_machine.current.name != &"Plea" and super()
 
 
 func rip_kut(_duration: float) -> void:
@@ -93,6 +93,10 @@ func reset() -> void:
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
+	if state_machine.current.name == &"Plea": # Yalvarırken vuruş saçının üstünden kayar
+		visual.pulse(boss_stats().plea_glow, 0.5)
+		AudioManager.play_at(&"klon_vanish", global_position)
+		return Hurtbox.Result.IGNORED
 	if is_goat and not is_intangible and not is_dead():
 		hit.damage *= boss_stats().pelt_ratio
 		if not _hinted:

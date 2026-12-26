@@ -58,6 +58,11 @@ func _run() -> void:
 	await _tap(KEY_J)
 	await _frames(20)
 	_check("canı azalınca diz çöküp söz veriyor", _state() == "Plea" and _level.hud.subtitle_label.text.contains("Dokunma"))
+	var pleading: float = _boss.health.current
+	var cut := HitInfo.new()
+	cut.attack = load("res://data/attacks/sword_heavy.tres")
+	cut.damage = 42.0
+	_check("yalvarırken vurulmuyor, koparılmıyor", _boss.hurtbox.receive(cut) == 0 and _boss.health.current == pleading and not _boss.can_be_ripped())
 	_boss.set_physics_process(true)
 	await _until(func() -> bool: return _state() == "Charge", 250)
 	_check("sözü hile: tekeye dönüp koşuyor", _state() == "Charge" and _boss.is_goat)
