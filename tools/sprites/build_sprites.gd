@@ -2,7 +2,8 @@ extends SceneTree
 ## Sprite sayfalarını, normal map'lerini (<ad>_n.png) ve SpriteFrames kaynaklarını üretir.
 ## Çalıştırma: godot --headless --path . -s res://tools/sprites/build_sprites.gd
 ## Yalnızca bazılarını üretmek için sona adlarını ekle: ... -- albasti tug
-## Sayfada her animasyon bitişik bir şerittir; yerleri <ad>_frames.tres içindedir, elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
+## Karakterlerin kareleri dört yandan kırpılıp sıkı dizilir (`_build_tight`), nesnelerde her satır bir animasyondur;
+## yerleri <ad>_frames.tres içindedir, elle çizilmiş PNG aynı düzenle üstüne yazılabilir.
 
 const Objects := preload("res://tools/sprites/objects.gd")
 const NormalMap := preload("res://tools/normal_map.gd")
@@ -290,18 +291,17 @@ func _build(id: String, rig: RefCounted) -> void:
 			made.area = made.area.merge(made["_glow"].get_used_rect()) if made["_glow"].get_used_rect().has_area() else made.area
 		drawn[i] = made
 	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(draw, poses.size()))
-	if rig.packs_tight():
+	if rig.packs_tight() and poses.size() > 1:
 		_build_tight(id, animations, drawn, cell, layers)
 		return
-	var size := _arrange(animations, drawn, cell, rig.fills_between())
+	var size := _arrange(animations, cell)
 	for layer: String in layers:
 		var sheet := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
 		if layer == "_n":
 			sheet.fill(NormalMap.FLAT)
 		for animation: Dictionary in animations.values():
-			var area: Rect2i = animation.area
 			for i: int in animation.count:
-				sheet.blit_rect(drawn[animation.first + i][layer], Rect2i(area.position.x, 0, area.size.x, cell.y), animation.at + Vector2i(i * area.size.x, 0))
+				sheet.blit_rect(drawn[animation.first + i][layer], Rect2i(Vector2i.ZERO, cell), animation.at + Vector2i(i * cell.x, 0))
 		sheet.save_png(OUTPUT + id + layer + ".png")
 	if size != cell:
 		_write_frames(id, animations, cell, rig.is_lit)
@@ -312,7 +312,7 @@ func _build(id: String, rig: RefCounted) -> void:
 	print("%s: %d animasyon, %d kare, %s px" % [id, animations.size(), poses.size(), size])
 
 
-## Büyük karelerin kayıpsız dizimi: her kare dört yanından kendi çizimine kırpılır, aynı olanlar (animasyonlar arasında da)
+## Karakterlerin kayıpsız dizimi: her kare dört yanından kendi çizimine kırpılır, aynı olanlar (animasyonlar arasında da)
 ## bir kez durur. Karenin tam yeri AtlasTexture.margin ile korunur; bunu kullanan görsel, gölgelendiriciye `frame` verir.
 func _build_tight(id: String, animations: Dictionary, drawn: Array[Dictionary], cell: Vector2i, layers: Array) -> void:
 	var places: Array[int] = [] # Çizimin tekler listesindeki yeri
@@ -331,12 +331,22 @@ func _build_tight(id: String, animations: Dictionary, drawn: Array[Dictionary], 
 		places.append(at)
 	var size := Vector2i.ZERO
 	var spots: Array[Vector2i] = []
-	for width in range(1536, 4097, 128):
+	var widest := 0
+	for made in singles:
+		widest = maxi(widest, made.crop.size.x)
+	var widths := range(ceili(widest / 32.0) * 32, 4097, 32)
+	var tries: Array[Dictionary] = []
+	tries.resize(widths.size())
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(func(i: int) -> void:
 		var tried: Array[Vector2i] = []
-		var height := _fit(singles, width, tried)
-		if height <= 4096 and (size == Vector2i.ZERO or width * height < size.x * size.y):
-			size = Vector2i(width, height)
-			spots = tried
+		tries[i] = {height = _fit(singles, widths[i], tried), spots = tried}, widths.size()))
+	for i in widths.size():
+		if tries[i].height <= 4096 and (size == Vector2i.ZERO or widths[i] * tries[i].height < size.x * size.y):
+			size = Vector2i(widths[i], tries[i].height)
+			spots = tries[i].spots
+	if size == Vector2i.ZERO:
+		push_error("%s: 4096 px'e sığmıyor" % id)
+		return
 	for layer: String in layers:
 		var sheet := Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
 		if layer == "_n":
@@ -382,9 +392,10 @@ func _fit(singles: Array[Dictionary], width: int, spots: Array[Vector2i]) -> int
 			if line[start].x + size.x > width:
 				break
 			var y := 0
-			for part in line:
-				if part.x < line[start].x + size.x and part.x + part.z > line[start].x:
-					y = maxi(y, part.y)
+			for next_to in range(start, line.size()):
+				if line[next_to].x >= line[start].x + size.x or y >= best.y:
+					break
+				y = maxi(y, line[next_to].y)
 			if y < best.y:
 				best = Vector2i(line[start].x, y)
 		spots[i] = best
@@ -402,37 +413,15 @@ func _fit(singles: Array[Dictionary], width: int, spots: Array[Vector2i]) -> int
 	return total
 
 
-## Her animasyonun sayfadaki yeri (at) ve karesinin kullanılan dilimi (area). Karakterlerde şeritler boş yanlarından
-## kırpılıp yan yana dizilir; nesnelerde her satır bir animasyondur. Kare boyu (yükseklik) hiç kırpılmaz: character.gdshader ona bakar.
-func _arrange(animations: Dictionary, drawn: Array[Dictionary], cell: Vector2i, is_packed: bool) -> Vector2i:
-	var names := animations.keys()
-	var total := 0
+## Nesnelerin sayfası: her satır bir animasyondur, kareler kırpılmaz. `at` animasyonun sayfadaki yeridir.
+func _arrange(animations: Dictionary, cell: Vector2i) -> Vector2i:
 	var width := 0
+	var row := 0
 	for animation: Dictionary in animations.values():
-		animation.area = Rect2i(Vector2i.ZERO, cell)
-		if is_packed:
-			var used: Rect2i = drawn[animation.first].area
-			for i: int in animation.count:
-				used = used.merge(drawn[animation.first + i].area)
-			var left := maxi(used.position.x - EDGE, 0)
-			animation.area = Rect2i(left, 0, mini(used.end.x + EDGE, cell.x) - left, cell.y)
-		total += animation.count * animation.area.size.x
-		width = maxi(width, animation.count * animation.area.size.x)
-	if is_packed:
-		width = maxi(width, ceili(sqrt(total * float(cell.y))))
-		names.sort_custom(func(a: String, b: String) -> bool:
-			return animations[a].count * animations[a].area.size.x > animations[b].count * animations[b].area.size.x)
-	var rows: Array[int] = []
-	for id: String in names:
-		var animation: Dictionary = animations[id]
-		var long: int = animation.count * animation.area.size.x
-		var row := rows.find_custom(func(filled: int) -> bool: return is_packed and filled + long <= width)
-		if row < 0:
-			row = rows.size()
-			rows.append(0)
-		animation.at = Vector2i(rows[row], row * cell.y)
-		rows[row] += long
-	return Vector2i(width, rows.size() * cell.y)
+		animation.at = Vector2i(0, row * cell.y)
+		width = maxi(width, animation.count * cell.x)
+		row += 1
+	return Vector2i(width, row * cell.y)
 
 
 func _write_frames(id: String, animations: Dictionary, cell: Vector2i, is_lit: bool) -> void:
@@ -441,13 +430,9 @@ func _write_frames(id: String, animations: Dictionary, cell: Vector2i, is_lit: b
 	var entries: Array[String] = []
 	for animation_name: String in animations:
 		var animation: Dictionary = animations[animation_name]
-		var area: Rect2i = animation.area
 		for column: int in animation.count:
-			regions += "[sub_resource type=\"AtlasTexture\" id=\"%s_%d\"]\natlas = %s\nregion = Rect2(%d, %d, %d, %d)\n" % [
-					animation_name, column, atlas, animation.at.x + column * area.size.x, animation.at.y, area.size.x, cell.y]
-			if area.size.x != cell.x:
-				regions += "margin = Rect2(%d, 0, %d, 0)\n" % [area.position.x, cell.x - area.size.x]
-			regions += "\n"
+			regions += "[sub_resource type=\"AtlasTexture\" id=\"%s_%d\"]\natlas = %s\nregion = Rect2(%d, %d, %d, %d)\n\n" % [
+					animation_name, column, atlas, animation.at.x + column * cell.x, animation.at.y, cell.x, cell.y]
 		var frames: Array[String] = []
 		for column: int in animation.order:
 			frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"%s_%d\")\n}" % [animation_name, column])

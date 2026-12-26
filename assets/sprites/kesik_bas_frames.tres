@@ -7,103 +7,72 @@
 diffuse_texture = ExtResource("sheet")
 normal_texture = ExtResource("normal")
 
-[sub_resource type="AtlasTexture" id="Idle_0"]
+[sub_resource type="AtlasTexture" id="kare_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 0, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(80, 0, 41, 25)
+margin = Rect2(3, 14, 23, 23)
 
-[sub_resource type="AtlasTexture" id="Idle_1"]
+[sub_resource type="AtlasTexture" id="kare_1"]
 atlas = SubResource("lit")
-region = Rect2(41, 0, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(121, 0, 41, 25)
+margin = Rect2(3, 17, 23, 23)
 
-[sub_resource type="AtlasTexture" id="Idle_2"]
+[sub_resource type="AtlasTexture" id="kare_2"]
 atlas = SubResource("lit")
-region = Rect2(82, 0, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(162, 0, 41, 25)
+margin = Rect2(3, 20, 23, 23)
 
-[sub_resource type="AtlasTexture" id="Open_0"]
+[sub_resource type="AtlasTexture" id="kare_3"]
 atlas = SubResource("lit")
-region = Rect2(0, 48, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(203, 0, 41, 25)
+margin = Rect2(3, 20, 23, 23)
 
-[sub_resource type="AtlasTexture" id="Open_1"]
+[sub_resource type="AtlasTexture" id="kare_4"]
 atlas = SubResource("lit")
-region = Rect2(41, 48, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(80, 25, 41, 25)
+margin = Rect2(3, 20, 23, 23)
 
-[sub_resource type="AtlasTexture" id="Open_2"]
+[sub_resource type="AtlasTexture" id="kare_5"]
 atlas = SubResource("lit")
-region = Rect2(82, 48, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(121, 25, 41, 25)
+margin = Rect2(3, 20, 23, 23)
 
-[sub_resource type="AtlasTexture" id="Bite_0"]
+[sub_resource type="AtlasTexture" id="kare_6"]
 atlas = SubResource("lit")
-region = Rect2(0, 96, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(162, 25, 41, 25)
+margin = Rect2(3, 20, 23, 23)
 
-[sub_resource type="AtlasTexture" id="Bite_1"]
+[sub_resource type="AtlasTexture" id="kare_7"]
 atlas = SubResource("lit")
-region = Rect2(41, 96, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(0, 0, 40, 28)
+margin = Rect2(3, 15, 24, 20)
 
-[sub_resource type="AtlasTexture" id="Bite_2"]
+[sub_resource type="AtlasTexture" id="kare_8"]
 atlas = SubResource("lit")
-region = Rect2(82, 96, 41, 48)
-margin = Rect2(3, 0, 23, 0)
+region = Rect2(40, 0, 40, 28)
+margin = Rect2(3, 14, 24, 20)
 
-[sub_resource type="AtlasTexture" id="Quiet_0"]
+[sub_resource type="AtlasTexture" id="kare_9"]
 atlas = SubResource("lit")
-region = Rect2(0, 144, 42, 48)
-margin = Rect2(3, 0, 22, 0)
+region = Rect2(0, 28, 42, 24)
+margin = Rect2(3, 21, 22, 24)
 
-[sub_resource type="AtlasTexture" id="Quiet_1"]
+[sub_resource type="AtlasTexture" id="kare_10"]
 atlas = SubResource("lit")
-region = Rect2(42, 144, 42, 48)
-margin = Rect2(3, 0, 22, 0)
+region = Rect2(203, 25, 41, 25)
+margin = Rect2(3, 20, 23, 23)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Idle_0")
+"texture": SubResource("kare_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("Idle_1")
+"texture": SubResource("kare_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("Idle_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("Idle_2")
-}],
-"loop": true,
-"name": &"Idle",
-"speed": 4.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Open_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("Open_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("Open_2")
-}],
-"loop": false,
-"name": &"Open",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Bite_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("Bite_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("Bite_2")
+"texture": SubResource("kare_2")
 }],
 "loop": false,
 "name": &"Bite",
@@ -111,10 +80,41 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Quiet_0")
+"texture": SubResource("kare_3")
 }, {
 "duration": 1.0,
-"texture": SubResource("Quiet_1")
+"texture": SubResource("kare_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("kare_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("kare_5")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("kare_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("kare_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("kare_8")
+}],
+"loop": false,
+"name": &"Open",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("kare_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("kare_10")
 }],
 "loop": false,
 "name": &"Quiet",

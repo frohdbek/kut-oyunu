@@ -28,13 +28,6 @@ var _bridge := &"" ## Oynayan ara hareket; bitince durumun kendi animasyonu sür
 var _lead := ""
 
 
-func _ready() -> void:
-	super()
-	# Kareler dört yandan kırpılıdır; gölge ve dağılma tam kareye bakar
-	var size := sprite.sprite_frames.get_frame_texture(&"Idle", 0).get_size()
-	_paint.set_shader_parameter(&"frame", Vector4(sprite.offset.x, sprite.offset.y, size.x, size.y))
-
-
 func _process(delta: float) -> void:
 	super(delta)
 	# Kalkarken gelen savurmanın kızıl uyarısıyla üst üste binmez
@@ -133,6 +126,10 @@ func _update_paint() -> void:
 	_paint.set_shader_parameter(&"opening", Color(opening_on_gold if is_golden else opening_color, light))
 	if light > 0.0:
 		_paint.set_shader_parameter(&"gain", GameFeel.ambient_gain())
+
+
+func grain_start() -> float:
+	return 0.0
 
 
 func _match_beat(from: StringName, frame: int) -> void:

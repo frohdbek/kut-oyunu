@@ -41,10 +41,6 @@ func _init() -> void:
 		leg = Vector2(-1, 15), claws = 0.2, gape = 0.0, dead = 0.0, airborne = true}
 
 
-func packs_tight() -> bool:
-	return true
-
-
 func draw(canvas: Canvas, p: Dictionary) -> void:
 	var coat: Array[Color] = VOID if is_eclipse else STORM if is_storm else NIGHT
 	var far: Array[Color] = MOON_WING if is_eclipse else STORM_FAR if is_storm else NIGHT_FAR

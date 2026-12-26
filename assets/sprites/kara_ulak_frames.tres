@@ -2,36 +2,40 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/kara_ulak.png" id="sheet"]
 
-[sub_resource type="AtlasTexture" id="Idle_0"]
+[sub_resource type="AtlasTexture" id="kare_0"]
 atlas = ExtResource("sheet")
-region = Rect2(0, 0, 58, 32)
+region = Rect2(147, 0, 47, 19)
+margin = Rect2(7, 2, 11, 13)
 
-[sub_resource type="AtlasTexture" id="Idle_1"]
+[sub_resource type="AtlasTexture" id="kare_1"]
 atlas = ExtResource("sheet")
-region = Rect2(58, 0, 58, 32)
+region = Rect2(0, 0, 49, 21)
+margin = Rect2(5, 0, 9, 11)
 
-[sub_resource type="AtlasTexture" id="Idle_2"]
+[sub_resource type="AtlasTexture" id="kare_2"]
 atlas = ExtResource("sheet")
-region = Rect2(116, 0, 58, 32)
+region = Rect2(98, 0, 49, 19)
+margin = Rect2(5, 2, 9, 13)
 
-[sub_resource type="AtlasTexture" id="Idle_3"]
+[sub_resource type="AtlasTexture" id="kare_3"]
 atlas = ExtResource("sheet")
-region = Rect2(174, 0, 58, 32)
+region = Rect2(49, 0, 49, 21)
+margin = Rect2(5, 0, 9, 11)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("Idle_0")
+"texture": SubResource("kare_0")
 }, {
 "duration": 1.0,
-"texture": SubResource("Idle_1")
+"texture": SubResource("kare_1")
 }, {
 "duration": 1.0,
-"texture": SubResource("Idle_2")
+"texture": SubResource("kare_2")
 }, {
 "duration": 1.0,
-"texture": SubResource("Idle_3")
+"texture": SubResource("kare_3")
 }],
 "loop": true,
 "name": &"Idle",

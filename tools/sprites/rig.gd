@@ -61,9 +61,10 @@ func fills_between() -> bool:
 	return true
 
 
-## Kareler dört yandan kırpılıp sıkı mı dizilsin (build_sprites.gd `_build_tight`)? Büyük bosslar içindir.
+## Kareler dört yandan kırpılıp sıkı mı dizilsin (build_sprites.gd `_build_tight`)? Bütün karakterler böyledir; bunları
+## character.gdshader boyar ve karenin tam yerini bilir (SpriteVisual). Nesnelerin gölgelendiricisi bütün kareye bakar.
 func packs_tight() -> bool:
-	return false
+	return fills_between()
 
 
 ## Karesi oyun koduyla seçilen, bu yüzden sayısı değişmeyen animasyonlar.

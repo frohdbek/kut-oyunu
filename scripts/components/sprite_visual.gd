@@ -27,6 +27,10 @@ var _state := &""
 var _is_attacking := false
 var _forward_speed := 0.0
 
+var _framed: SpriteFrames ## Tam karesi boyaya verilen çizim
+var _framed_at := Vector2.INF
+var _grain_of := &""
+
 var _paint := ShaderMaterial.new()
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -94,18 +98,43 @@ func attack_animation(attack: AttackData) -> String:
 
 
 func _update_paint() -> void:
+	_fit_frame()
 	var flash_color := flash_paint()
 	var edge := edge_paint()
 	_paint.set_shader_parameter(&"body", body_paint())
 	_paint.set_shader_parameter(&"flash", flash_color)
 	_paint.set_shader_parameter(&"edge", edge)
 	_paint.set_shader_parameter(&"dissolve", dissolve)
+	if dissolve > 0.0 and sprite.animation != _grain_of:
+		_grain_of = sprite.animation
+		_paint.set_shader_parameter(&"grain_from", grain_start())
 	var rim := outline
 	if rim.a > 0.0:
 		rim.a = lerpf(rim.a, outline_alert, 1.0 if is_alert else minf(_telegraph * 3.0, 1.0)) * visibility
 		_paint.set_shader_parameter(&"outline", rim)
 	if rim.a > 0.0 or flash_color.a > 0.0 or edge.a > 0.0 or dissolve > 0.0:
 		_paint.set_shader_parameter(&"gain", GameFeel.ambient_gain())
+
+
+## Kareler dört yandan kırpılıdır; gölge, kenar ve dağılma tam kareye bakar.
+func _fit_frame() -> void:
+	var frames := sprite.sprite_frames
+	if frames == null or (frames == _framed and sprite.offset == _framed_at):
+		return
+	_framed = frames
+	_framed_at = sprite.offset
+	var size := frames.get_frame_texture(sprite.animation, 0).get_size()
+	var corner := sprite.offset - (size * 0.5 if sprite.centered else Vector2.ZERO)
+	_paint.set_shader_parameter(&"frame", Vector4(corner.x, corner.y, size.x, size.y))
+
+
+## Dağılma deseninin ilk sütunu: animasyonun bütün karelerinin kırpılmış sol kıyısı.
+func grain_start() -> float:
+	var left := INF
+	for i in sprite.sprite_frames.get_frame_count(sprite.animation):
+		var frame := sprite.sprite_frames.get_frame_texture(sprite.animation, i) as AtlasTexture
+		left = minf(left, frame.margin.position.x if frame != null else 0.0)
+	return left if left != INF else 0.0
 
 
 func _play_state(restart := false) -> void:

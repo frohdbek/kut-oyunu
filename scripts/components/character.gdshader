@@ -12,6 +12,7 @@ uniform vec4 opening = vec4(1.0, 0.8, 0.25, 0.0); // Vurulmaya açık dev: iki k
 uniform vec4 outline = vec4(0.6, 0.8, 0.95, 0.0); // Çizimin hemen dışındaki ince soğuk kenar: zeminle aynı renkteki yaratık seçilsin (Yek)
 uniform vec4 frame = vec4(0.0); // Dört yandan kırpılan karede çizimin tam yeri ve boyu (px); boşsa kare kırpılmamıştır
 uniform float dissolve = 0.0;
+uniform float grain_from = 0.0; // Dağılma deseninin başladığı sütun: animasyonun en soldaki çizimi (SpriteVisual)
 uniform vec3 dissolve_color = vec3(1.0, 0.45, 0.2);
 uniform vec3 gain = vec3(1.0); // Karanlık bölümde parlayanlar sönmesin diye ortam ışığının tersi
 uniform vec2 rim_side = vec2(0.55, 1.0); // Işığın yandan ve üstten payı; sağdan gelir
@@ -99,7 +100,7 @@ void fragment() {
 		}
 	}
 	if (dissolve > 0.0) {
-		vec2 texel = floor(cell * whole);
+		vec2 texel = floor(cell * whole) - vec2(grain_from, 0.0);
 		float grain = smoothstep(0.15, 0.85, noise(texel / 7.0) * 0.75 + noise(texel / 3.0 + 17.0) * 0.25);
 		// Ayaktan başa doğru, parça parça çözülür.
 		float order = grain * 0.55 + clamp((0.95 - cell.y) / 0.62, 0.0, 1.0) * 0.45;
