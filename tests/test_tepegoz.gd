@@ -491,6 +491,7 @@ func _setup(gap: float, move: String) -> void:
 		await _tap(KEY_Q)
 	_freeze_boss()
 	await _frames(40)
+	_arena.is_fighting = true # Avuçta ölen alp savaşı bitirmişti; beklerken boss vurulmaz
 	_player.respawn(_arena.global_position + Vector2(250.0, 0.0))
 	_player.facing = 1
 	_player.health.reset()

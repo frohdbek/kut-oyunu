@@ -11,6 +11,16 @@ func wake() -> void:
 	state_machine.transition_to(&"Chase")
 
 
+## Arenada savaş başlamadan boss yerinden kıpırdamaz: ne yaklaşanı fark eder ne vurulur ne kutu koparılır.
+func is_waiting() -> bool:
+	return arena != null and not arena.is_fighting
+
+
+func notice_target() -> void:
+	if not is_waiting():
+		super()
+
+
 ## Yenilince dağılmayıp arenada kalan boss (Erlik). Kayıtta yenilmişse arena onu silmez, `rest_beaten` çağırır.
 func stays_beaten() -> bool:
 	return false
@@ -43,6 +53,6 @@ func pick_move(moves: Dictionary[StringName, float], barred := &"") -> StringNam
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
-	if is_intangible:
+	if is_intangible or is_waiting():
 		return Hurtbox.Result.IGNORED
 	return super(hit)
