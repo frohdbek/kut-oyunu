@@ -9,7 +9,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 const PEAKS := {
 	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
-	sling_whirl = -13.0, sling_cast = -10.0, sling_stone_break = -13.0, sapanci_alert = -11.0, bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
+	sword_loosen = -7.0, sword_wake = -9.0, sword_free = -5.0, sword_kut = -6.0, head_thud = -7.0, sling_whirl = -13.0, sling_cast = -10.0, sling_stone_break = -13.0, sapanci_alert = -11.0, bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
 	hit_1 = -6.0, hit_2 = -6.0, hit_3 = -6.0, hit_heavy_1 = -4.0, hit_heavy_2 = -4.0, hit_axe_1 = -4.0, hit_axe_2 = -4.0,
 	critical = -6.0, kill = -8.0, boss_kill = -3.0, heartbeat = -19.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block_1 = -7.0, block_2 = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
@@ -331,6 +331,59 @@ func bite() -> Synth:
 	s.voice(0.0, 0.26, [150.0, 220.0, 110.0], [[[700.0, 1100.0, 500.0], 3.0, 1.0], [[1900.0], 4.0, 0.5]],
 			1.0, 0.02, 0.1, 0.25, 0.5)
 	s.noise(0.12, 0.05, 2600.0, 1400.0, 1.0, 0.6, 0.001, 0.012)
+	return s
+
+
+## Bağı çözülen kılıç kayanın içinde bir parmak kayar: taş gıcırtısı, ardından uzun çınlama.
+func sword_loosen() -> Synth:
+	var s := Synth.new(1.8)
+	for i in 7:
+		s.noise(i * 0.03, 0.05, 900.0 + i * 160.0, 500.0, 3.0, 0.5, 0.002, 0.018)
+	s.drum(0.0, 0.8, 58.0, 0.2)
+	for part: Array in METAL:
+		s.tone(0.2, 1.5, 392.0 * part[0], 390.0 * part[0], 0.42 * part[1], 0.004, 0.55 / part[0])
+	return s
+
+
+## Uyanan demir: alçaktan yükselen titreşim, kayadan gelen uğultu.
+func sword_wake() -> Synth:
+	var s := Synth.new(1.4)
+	s.tone(0.0, 1.3, 98.0, 196.0, 0.6, 0.6, 0.7)
+	s.tone(0.0, 1.3, 147.0, 294.0, 0.4, 0.7, 0.7)
+	s.tone(0.2, 1.1, 588.0, 784.0, 0.16, 0.7, 0.5)
+	s.noise(0.0, 1.3, 120.0, 320.0, 1.2, 0.6, 0.7, 0.6)
+	return s
+
+
+## Kayadan sıyrılış: taş patlar, namlu boydan boya çınlar.
+func sword_free() -> Synth:
+	var s := Synth.new(2.4)
+	s.drum(0.0, 1.0, 46.0, 0.4)
+	s.noise(0.0, 0.3, 2200.0, 300.0, 0.9, 1.0, 0.001, 0.07)
+	s.noise(0.04, 0.45, 2400.0, 6200.0, 3.0, 0.5, 0.12, 0.12)
+	for part: Array in METAL:
+		s.tone(0.1, 2.2, 523.0 * part[0], 521.0 * part[0], 0.5 * part[1], 0.003, 0.8 / part[0])
+	return s
+
+
+## Demir kuta geçer: üst üste açılan beşliler, sonda kısa bir davul.
+func sword_kut() -> Synth:
+	var s := Synth.new(2.6)
+	for i in 5:
+		var pitch: float = [196.0, 294.0, 392.0, 588.0, 784.0][i]
+		s.tone(i * 0.09, 2.3 - i * 0.2, pitch, pitch * 1.003, 0.42 - i * 0.05, 0.05, 0.75)
+	s.noise(0.0, 1.0, 1200.0, 5200.0, 2.5, 0.25, 0.25, 0.3)
+	s.drum(0.0, 0.9, 52.0, 0.35)
+	s.drum(0.42, 0.5, 60.0, 0.25)
+	return s
+
+
+## Koca başın yere vuruşu.
+func head_thud() -> Synth:
+	var s := Synth.new(0.7)
+	s.drum(0.0, 1.0, 50.0, 0.22)
+	s.noise(0.0, 0.12, 700.0, 180.0, 1.0, 0.9, 0.001, 0.035)
+	s.noise(0.03, 0.2, 500.0, 900.0, 3.0, 0.3, 0.02, 0.05)
 	return s
 
 

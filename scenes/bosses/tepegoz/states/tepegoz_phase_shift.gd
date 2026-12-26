@@ -17,6 +17,8 @@ func enter() -> void:
 
 func exit() -> void:
 	boss.is_intangible = false
+	if boss.arena is TepegozArena:
+		(boss.arena as TepegozArena).open_sword(2)
 
 
 func physics_update(delta: float) -> void:

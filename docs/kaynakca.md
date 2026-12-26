@@ -146,7 +146,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Göz ruhu görür, kapar ve Tin'ini emer (Er Töştük'teki ruh isteyen devden [YORUM], Ögel M2, s. 69). Ruh yüzüğü koparabilir [UYDURMA].
   - Yarı yaralanınca gölcükte gözünü yıkar; ocaktaki kızgın şişle kör edilir (kızgın şiş: Ögel M2, s. 66; pınar: Ögel M2, s. 67, 69; gölcükte yıkanma [YORUM]).
   - Kör dev sese saldırır [YORUM]: kaynakta kör Tepegöz kapıda elleriyle yoklar, kahraman koç postuyla geçer (Ögel M2, s. 66).
-  - Zincire asılı kınsız kılıç düşer, başı onunla kesilir (DK, s. 109–110). Zincirin düğümünü ruhun çözmesi, kılıcı ruhun alıp başı onun kesmesi ve kılıcın kuta geçmesi (ruh kılıcı) [UYDURMA].
+  - Kınsız kılıç mağaradadır ve başı onunla kesilir (DK, s. 109–110). OT-144'ten beri arenanın ortasındaki kayaya gömülüdür: onu oraya peri anasının üç altın bağla bağlaması (yüzükle aynı iplik) [YORUM]; bağları ruhun çözmesi, kılıcın kuta geçmesi ve başı ruhun kesmesi [UYDURMA].
   - Ödül: peri anasının yüzüğü (DK, s. 105). Takılınca silah ve ok az yaralar: kaynaktaki "ok batmaz, kılıç kesmez"in yumuşatılmışı [YORUM]. Ruhu bedene kapatması [YORUM]: Tepegöz'de yüzüğü ruh koparır, takan alp de ruhunu salamaz.
 - **Uyum:** Güçlü uyum. Yüzük ve işlemeyen silahlar kaynakta aynen var.
 - **Not:** Göz-ruh ilişkisi [YORUM]. Er Töştük'teki ruh isteyen dev buna kaynak sağlıyor. Göz kör etme ve koç postu sahneleri bu DK baskısında eksik; Ögel M2, s. 66 kullanılır.

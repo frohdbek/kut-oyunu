@@ -9,7 +9,7 @@ func enter() -> void:
 	GameFeel.spawn_dust(boss.get_parent(), boss.global_position, 1.6)
 	AudioManager.play_at(&"tepegoz_kneel", boss.global_position)
 	if boss.arena is TepegozArena:
-		boss.arena.set_knot_ready(true)
+		boss.arena.open_sword(3)
 		boss.arena.ask_name.call_deferred() # Durum değişimi bitsin
 
 

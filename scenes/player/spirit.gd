@@ -3,6 +3,9 @@ extends CharacterBody2D
 ## Alp'in bedeninden ayrılan kutu. Uçar, ruh perdelerinden geçer; duvarlardan geçemez.
 ## Ne zaman çıkıp döneceğine oyuncunun Spirit durumu karar verir.
 
+## Ara sahnede ruhun duruşu: NONE oyuncuda, STILL kıpırtısız, RAISED kılıcı göğe kaldırmış, SWING biçiyor (KinsizKilic).
+enum Pose { NONE, STILL, RAISED, SWING }
+
 const CORD_STEP := 7.0
 
 @export var speed := 165.0
@@ -20,8 +23,13 @@ const CORD_STEP := 7.0
 ## Şu an koparılabilecek düşman veya çözülebilecek mühür.
 var target: Node2D
 
-var carries_blade := false ## Kınsız kılıcı zincirinden aldı; Tepegöz ölünce kalıcı olur
+var carries_blade := false ## Kınsız kılıcı kayasından aldı; Tepegöz ölünce kalıcı olur
+var pose := Pose.NONE:
+	set(value):
+		pose = value
+		_pose_time = 0.0
 
+var _pose_time := 0.0
 var _time := 0.0
 var _facing := 1
 var _rip_left := 0.0
@@ -35,6 +43,7 @@ var _drag := Vector2.ZERO ## Bu karede ruhu çeken kuvvet (Kara Kız)
 
 func _process(delta: float) -> void:
 	_time += delta
+	_pose_time += delta
 	if visible:
 		queue_redraw()
 		_place_blade()
@@ -59,6 +68,19 @@ func leave(facing: int) -> void:
 	_rip_left = 0.0
 	target = null
 	show()
+
+
+## Ara sahnede yerinde asılı kalır.
+func hold_still() -> void:
+	velocity = Vector2.ZERO
+	target = null
+	hitbox.cancel()
+	sprite.play(&"Rip" if pose == Pose.RAISED or pose == Pose.SWING else &"Idle")
+
+
+func face(direction: int) -> void:
+	_facing = direction
+	sprite.flip_h = direction < 0
 
 
 func vanish() -> void:
@@ -190,7 +212,12 @@ func _place_blade() -> void:
 			angle = lerpf(-1.5, 2.2, ease(hitbox.progress(), 0.5))
 		Hitbox.Phase.RECOVERY:
 			angle = lerpf(2.2, -0.7, hitbox.progress())
-	blade.position = Vector2(_facing * 9.0, 0.0)
+	match pose:
+		Pose.RAISED:
+			angle = lerpf(-0.7, 0.12, ease(minf(_pose_time * 3.0, 1.0), 0.4)) + sin(_time * 22.0) * 0.02
+		Pose.SWING:
+			angle = lerpf(-0.9, 2.5, ease(minf(_pose_time * 7.0, 1.0), 0.4))
+	blade.position = Vector2(_facing * 9.0, -7.0 if pose == Pose.RAISED else 0.0)
 	blade.rotation = (angle + PI) * _facing # Çizimde uç aşağıdadır
 
 

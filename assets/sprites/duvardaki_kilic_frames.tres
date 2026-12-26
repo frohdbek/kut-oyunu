@@ -1,0 +1,258 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/duvardaki_kilic.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/duvardaki_kilic_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Bos_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar0_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 136, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar0_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 136, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar0_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 136, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar0_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 136, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar0_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 136, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar0_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 136, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar1_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 272, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar1_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 272, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar1_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 272, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar1_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 272, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar1_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 272, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar1_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 272, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar2_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 408, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar2_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 408, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar2_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 408, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar2_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 408, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar2_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 408, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar2_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 408, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar3_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 544, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar3_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 544, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar3_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 544, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar3_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 544, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar3_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 544, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Duvar3_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 544, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Cikan_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 680, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Cikan_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 680, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Cikan_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 680, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Cikan_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 680, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Cikan_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 680, 112, 136)
+
+[sub_resource type="AtlasTexture" id="Cikan_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 680, 112, 136)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Bos_0")
+}],
+"loop": true,
+"name": &"Bos",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Duvar0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar0_5")
+}],
+"loop": true,
+"name": &"Duvar0",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Duvar1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar1_5")
+}],
+"loop": true,
+"name": &"Duvar1",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Duvar2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar2_5")
+}],
+"loop": true,
+"name": &"Duvar2",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Duvar3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar3_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar3_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar3_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Duvar3_5")
+}],
+"loop": true,
+"name": &"Duvar3",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Cikan_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cikan_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cikan_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cikan_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cikan_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cikan_5")
+}],
+"loop": true,
+"name": &"Cikan",
+"speed": 10.0
+}]

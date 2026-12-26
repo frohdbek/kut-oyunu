@@ -305,6 +305,11 @@ func _test_blinding() -> void:
 	await _until(func() -> bool: return _state() == "Chase", 300)
 	_check("şiş saplandıktan sonra da silah olarak elde", _player.weapon.id == "kizgin_sis" and _arena.carrier == _player)
 	_check("kör göz artık vurulmuyor", not _boss.eye.monitorable)
+	_check("kör olunca kılıcın ikinci bağı da gevşiyor, üçüncüsü değil", _arena.sword.knots[1].can_be_untied() and not _arena.sword.knots[2].can_be_untied())
+	_boss.state_machine.transition_to(&"Chase")
+	_arena.sword.knots[0].untie()
+	_check("çözülen bağın ışığı devi sersemletiyor", _state() == "Stunned" and _arena.sword.loosened == 1)
+	_boss.state_machine.transition_to(&"Chase")
 
 
 func _test_hearing() -> void:
@@ -348,17 +353,32 @@ func _test_hearing() -> void:
 	await _until(func() -> bool: return "kınsız kılıç" in said.text, 160)
 	_check("sonra kılıcın ipucu geliyor", "kınsız kılıç" in said.text)
 	var sword: Node2D = _arena.sword
-	_check("zincirin düğümü çözülebilir", sword.knot.can_be_untied())
+	_check("diz çökünce çözülmemiş bütün bağlar gevşiyor, kilitlenme yok (OT-144)", sword.has_ready_knot()
+			and sword.knots.all(func(k: Node) -> bool: return k.is_untied or k.can_be_untied()))
+	for k: Node in sword.knots.slice(0, 2):
+		if not k.is_untied:
+			k.untie()
+	_check("iki bağ çözülünce kılıç hâlâ kayada", sword.mode == sword.Mode.BOUND and sword.loosened == 2)
 	_player.respawn(Vector2(sword.global_position.x - 40.0, _arena.global_position.y))
 	await _frames(10)
 	await _tap(KEY_Q)
-	await _steer_spirit(sword.knot, 300)
-	_check("ruh zincirin düğümüne yetişiyor", _player.spirit.target == sword.knot)
+	await _steer_spirit(sword.knots[2], 300)
+	_check("ruh son bağın düğümüne yetişiyor", _player.spirit.target == sword.knots[2])
 	await _tap(KEY_J)
 	await _frames(3)
 	_check("kınsız kılıcı ruh alıyor", sword.mode == sword.Mode.CARRIED and _player.spirit.has_blade())
+	# Üçüncü bağdan sonra beden korunur, Tin azalmaz, ruh dönmez
+	var tin: float = _player.tin.current
+	var life: float = _player.health.current
 	await _tap(KEY_Q)
-	await _until(func() -> bool: return _player.state_machine.current.name == &"Idle", 80)
+	var blow := HitInfo.new()
+	blow.attack = _boss.stats.slam_attack
+	blow.damage = 40.0
+	blow.direction = 1
+	_player.hurtbox.receive(blow)
+	await _frames(200)
+	_check("kılıç eldeyken Tin azalmıyor, bedene vurulmuyor, ruh dönmüyor", _player.is_spirit_out()
+			and _player.tin.current >= tin and _player.health.current == life)
 
 
 func _test_player_death() -> void:
@@ -367,9 +387,9 @@ func _test_player_death() -> void:
 	_check("ölünce savaş sıfırlanıyor", not _arena.is_fighting and _state() == "Idle" and _boss.phase == 1
 			and _boss.health.current == _boss.health.max_health and not _level.hud.boss_panel.visible)
 	_check("göz, yüzük ve kılıç geri geliyor", _boss.visual.sprite.sprite_frames != _boss.stats.blind_frames
-			and _boss.eye.monitorable and not _boss.is_skin_open() and _arena.sword.mode == _arena.sword.Mode.HANGING
+			and _boss.eye.monitorable and not _boss.is_skin_open() and _arena.sword.mode == _arena.sword.Mode.BOUND and _arena.sword.loosened == 0
 			and not _player.spirit.has_blade() and _player.borrowed == null
-			and not _arena.sword.knot.can_be_untied())
+			and not _arena.sword.has_ready_knot())
 
 
 ## Yapay zekâ kendi hâline bırakılır: iki dakikalık dövüşte tüm vuruşlar görülmeli, arenadan çıkmamalı.
@@ -423,26 +443,29 @@ func _test_victory() -> void:
 	_boss.blind()
 	_boss.health.take_damage(_boss.health.max_health * (1.0 - _boss.stats.spent_ratio))
 	_boss.state_machine.transition_to(&"Spent")
-	_arena.set_knot_ready(true)
+	_arena.open_sword(3)
 	_player.borrow(_arena.spit_weapon)
 	_arena.carrier = _player
 	if not _player.borrowed_dropped.is_connected(_arena._on_spit_dropped):
 		_player.borrowed_dropped.connect(_arena._on_spit_dropped)
-	_arena.sword.give()
 	_player.respawn(_boss.global_position + Vector2(-190, 0))
 	await _frames(10)
 	await _tap(KEY_Q)
 	await _frames(4)
+	for k: Node in _arena.sword.knots:
+		k.untie()
+	await _frames(2)
 	await _tap(KEY_K)
 	await _frames(5)
 	_check("uzaktan baş kesilmiyor", not _boss.is_dead())
 	await _frames(40)
 	await _steer_spirit(_boss.eye, 200)
 	await _tap(KEY_K)
-	await _frames(20)
+	await _frames(70)
 	_check("ruh kınsız kılıçla başını kesiyor, Kut veriyor", _boss.is_dead() and _game.kut == kut + _boss.stats.kut_reward)
 	_check("zaferle savaş bitiyor, yüzük kayda geçiyor", not _arena.is_fighting and _level.hud.title_label.visible
 			and _game.has_flag(_arena.ring_flag))
+	_check("kayada boş yarık kalıyor", _arena.sword.mode == _arena.sword.Mode.GONE and _arena.sword.blade.animation == &"Bos")
 	_check("kılıç ruha geçiyor", _game.has_flag(_game.SPIRIT_BLADE) and _player.spirit.has_blade())
 	_check("savaş bitince şiş yere bırakılıyor", _player.borrowed == null and _player.weapon.id != "kizgin_sis" and _arena.held.visible)
 	await _frames(220)

@@ -8,6 +8,7 @@ extends EnemyStats
 @export var eye_points: SpritePoints ## Gözün her karedeki yeri (tools/sprites/tepegoz_eye.gd üretir)
 @export var ring_cut_time := 6.0 ## Ruh yüzüğü koparınca derinin açık kaldığı süre, sn
 @export var ring_drop_stun := 2.6 ## Avucundayken yüzüğü koparılan devin sersemliği, sn
+@export var dazzle_stun := 2.2 ## Duvardaki kılıcın bağı çözülünce ışığından sersemlemesi, sn
 @export var ring_return_time := 5.0 ## Deri kapandıktan sonra yüzük yeniden koparılabilene kadar, sn
 @export var double_hit_guard := 0.12 ## Bir savuruş hem göze hem bedene değerse ikincisi sayılmaz, sn
 

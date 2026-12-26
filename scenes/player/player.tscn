@@ -255,8 +255,7 @@ offset = Vector2(-48, -48)
 
 [node name="Blade" type="AnimatedSprite2D" parent="Spirit"]
 visible = false
-self_modulate = Color(1.2, 1.5, 1.8, 0.95)
-scale = Vector2(0.62, 0.62)
+self_modulate = Color(1.15, 1.25, 1.35, 0.92)
 sprite_frames = ExtResource("blade_frames")
 animation = &"Ready"
 centered = false

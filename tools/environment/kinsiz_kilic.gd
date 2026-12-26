@@ -1,48 +1,46 @@
 extends "res://tools/environment/prop.gd"
-## Kınsız kılıç: zincirde kendi kendine iner kalkar, Tepegöz'ün başını yalnızca o keser (Ergin s. 109).
-## Kabza yukarıda, ağız aşağıda. Idle: sönük. Ready: namludaki Göktürk harfleri ve ağzı yanar.
+## Ruhun elindeki kılıç (OT-144): duvardaki kılıcın kuta geçmiş hâli. Demiri yoktur: ruhla aynı gök renginden örülür,
+## ağzı ak yanar, namlunun ardından kut tütüp dağılır. Kabza yukarıda, uç aşağıda; ölçüsü ruha göredir (1:1 piksel).
 
-const STEEL: Array[Color] = [Color("12141c"), Color("5b6472"), Color("a9b4bf"), Color("eef3f2")]
+const KUT: Array[Color] = [Color("13233f"), Color("2f5482"), Color("6296c2"), Color("c4e6f5")]
+const EDGE := Color("f4fdff")
 const GRIP := Vector2(0, -66) ## Kabzanın kare içindeki yeri, ayağa göre
-const RUNES := [Vector2(0, 19), Vector2(-1, 20), Vector2(1, 20), Vector2(0, 21), Vector2(0, 25), Vector2(1, 26), Vector2(-1, 27), Vector2(0, 28), Vector2(-1, 32), Vector2(0, 33), Vector2(1, 32), Vector2(0, 35)]
 
 
 func _init() -> void:
 	super()
 	frame_size = Vector2i(40, 80)
 	foot = Vector2(20, 76)
-	rest = {wave = 0.0, lit = 0.0}
-	glow_colors = [Color("9fe8ff"), Color("e8fbff")]
+	rest = {wave = 0.0}
+	glow_colors = [KUT[3], EDGE]
 
 
 func animations() -> Dictionary:
-	var ready := []
-	for i in 6:
-		ready.append(pose({lit = 1.0, wave = i / 6.0}))
-	return {Idle = {fps = 1.0, loop = true, frames = [pose({})]}, Ready = {fps = 8.0, loop = true, frames = ready}}
+	return {Ready = waves(8, 10.0).Idle}
 
 
 func draw(canvas: Canvas, p: Dictionary) -> void:
 	var at := func(x: float, y: float) -> Vector2: return GRIP + Vector2(x, y)
-	canvas.ellipse(at.call(0, -3), Vector2(3.4, 3.2), BRASS)
-	canvas.capsule(at.call(0, 0), at.call(0, 9), 2.4, 2.2, Palette.LEATHER)
-	for i in 3:
-		canvas.line(at.call(-2, 1 + i * 3), at.call(2, 2 + i * 3), BRASS[3])
-	# Uçları koçboynuzu gibi kıvrık balçak
-	canvas.capsule(at.call(-9, 11), at.call(9, 11), 2.2, 2.2, BRASS)
-	canvas.capsule(at.call(-9, 11), at.call(-11, 15), 1.8, 1.0, BRASS)
-	canvas.capsule(at.call(9, 11), at.call(11, 15), 1.8, 1.0, BRASS)
-	canvas.merged([[at.call(0, 14), at.call(0, 50), 4.2, 3.6], [at.call(0, 50), at.call(1, 62), 3.4, 0.6]], STEEL, STEEL[0])
-	canvas.line(at.call(-3, 15), at.call(-3, 50), STEEL[3])
-	canvas.line(at.call(0, 14), at.call(0, 48), STEEL[1])
-	for rune: Vector2 in RUNES:
-		canvas.dot(GRIP + rune, Color("e8fbff") if p.lit > 0.0 else STEEL[0])
+	# Namlu dalgalanan bir alev gibi incelir
+	for i in 35:
+		var t := i / 34.0
+		var y := 9.0 + i
+		var drift := sin((p.wave - t * 1.3) * TAU) * t * 0.6
+		var half := lerpf(1.9, 1.3, t) if t < 0.8 else lerpf(1.3, 0.1, (t - 0.8) / 0.2)
+		for x in range(-3, 4):
+			if absf(x) <= half + 0.4:
+				canvas.dot(at.call(x + drift, y), KUT[2] if x > 0 else KUT[3] if x == 0 else EDGE)
+	# Koçboynuzu balçak ve kabza
+	canvas.capsule(at.call(-5, 7), at.call(5, 7), 1.4, 1.4, KUT)
+	for side: float in [-1.0, 1.0]:
+		canvas.line(at.call(side * 6, 8), at.call(side * 6.5, 10), KUT[2])
+	canvas.dot(at.call(0, 7), EDGE)
+	canvas.capsule(at.call(0, 0), at.call(0, 5), 1.2, 1.2, KUT)
+	canvas.dot(at.call(0, -2), KUT[3])
 
 
 func draw_light(canvas: Canvas, p: Dictionary) -> void:
-	if p.lit <= 0.0:
-		return
-	var run: float = 14.0 + p.wave * 46.0
-	for y in range(13, 62, 2):
-		canvas.dot(GRIP + Vector2(-6, y), Color("9fe8ff") if absf(y - run) < 9.0 else Color(0.5, 0.85, 1.0, 0.35))
-		canvas.dot(GRIP + Vector2(6, y), Color("9fe8ff") if absf(y - run) < 9.0 else Color(0.5, 0.85, 1.0, 0.35))
+	for i in 9: # Sırtından kopan kut
+		var rise := fposmod(p.wave + noise(i, 5.0), 1.0)
+		var y := 12.0 + noise(i, 6.0) * 30.0
+		canvas.dot(GRIP + Vector2(3.0 + rise * 5.0, y - rise * 4.0), KUT[3] if rise < 0.35 else KUT[2] if rise < 0.7 else KUT[1])

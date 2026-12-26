@@ -1020,6 +1020,13 @@ func shelter(duration: float) -> void:
 	_hurt_protection_left = maxf(_hurt_protection_left, duration)
 
 
+## Ara sahne ruhla sürer: beden yaralanmaz, Tin azalmaz, ruh geri çağrılmaz. Bitince beden kısa süre daha korunur.
+func keep_spirit_out(on: bool) -> void:
+	_hurt_protection_left = INF if on else 1.0
+	if state_machine.current.name == &"Spirit":
+		state_machine.current.is_kept = on
+
+
 func _block_hit(hit: HitInfo) -> Hurtbox.Result:
 	if _parry_left > 0.0 and hit.attack.can_be_parried:
 		_parry_cooldown_left = 0.0

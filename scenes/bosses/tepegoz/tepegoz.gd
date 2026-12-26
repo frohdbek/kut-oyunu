@@ -5,7 +5,7 @@ extends Boss
 ## Göz ruhu da görür: önündeki ruhu kapar, Tin'ini emer. Bakmıyorken ruh yüzüğü koparırsa deri bir süre açılır.
 ## Bacaklarının arasına gireni çiğner, uzaktakinin üstüne sıçrar, yakaladığını avucunda ısırır (OT-23).
 ## Göz yarı yaralanınca gölcüğe gidip gözünü yıkar; ocaktaki kızgın şişle kör edilir (faz 2).
-## Kör dev sese saldırır. Canı azalınca diz çöker; zincirdeki kınsız kılıç düşürülüp onunla başı kesilir.
+## Kör dev sese saldırır. Canı azalınca diz çöker; kayadaki kınsız kılıç ruha geçer ve başını o keser (KinsizKilic).
 
 ## Ses çıkaran oyuncu durumları. Yürümek, durmak ve ruh sessizdir.
 const NOISY_STATES: Array[StringName] = [
@@ -73,6 +73,8 @@ func state() -> StringName:
 func wake() -> void:
 	AudioManager.play_at(stats.alert_sound, global_position)
 	state_machine.transition_to(&"Rise")
+	if arena is TepegozArena:
+		(arena as TepegozArena).open_sword(1)
 
 
 func think_time() -> float:
@@ -196,6 +198,15 @@ func lose_ring() -> void:
 		state_machine.transition_to(&"Stunned")
 	elif state() in [&"Chase"]:
 		state_machine.transition_to(&"Hurt")
+
+
+## Duvardaki kılıcın bağı çözüldü: ışığı devi sersemletir, avucundaki av düşer.
+func dazzle() -> void:
+	if is_dead() or is_intangible or state() in [&"Idle", &"Rise", &"Reel", &"Wash", &"PhaseShift", &"Spent", &"Leap"]:
+		return
+	stun_time = boss_stats().dazzle_stun
+	visual.flash()
+	state_machine.transition_to(&"Stunned")
 
 
 ## Ocaktaki kızgın şiş gölcükte eğilen gözüne saplandı.

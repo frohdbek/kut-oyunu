@@ -96,8 +96,9 @@ func _finish() -> void:
 	if _full and is_instance_valid(_player):
 		_player.input_locked = false
 		_player.camera.drag_vertical_enabled = true
-		var back := create_tween()
-		back.tween_property(_player.camera, "position", _player.camera_rest, 0.0 if UI.is_calm() else 0.35)
+		if not (holds and _player.is_spirit_out()): # Dışarıdaki ruha kamera kendi yetişir (PlayerSpirit)
+			var back := create_tween()
+			back.tween_property(_player.camera, "position", _player.camera_rest, 0.0 if UI.is_calm() else 0.35)
 	finished.emit()
 	var fade := create_tween()
 	fade.tween_property(card, "modulate:a", 0.0, 0.0 if UI.is_calm() else 0.4)

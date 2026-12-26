@@ -14,9 +14,11 @@
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/tepegoz.png" id="intro_runes"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kizgin_sis_frames.tres" id="sis"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/kinsiz_kilic_frames.tres" id="kilic"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/duvardaki_kilic_frames.tres" id="kilic"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kilic_kayasi_lit.tres" id="rock"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
@@ -35,6 +37,7 @@ script = ExtResource("1")
 spit_weapon = ExtResource("spit_weapon")
 boss_id = "tepegoz"
 victory_text = "TEPEGÖZ YENİLDİ"
+title_wait = 2.8
 intro_runes = ExtResource("intro_runes")
 intro_epithet = "Çobanın suçu, perinin oğlu"
 ground_line = 226.0
@@ -62,7 +65,7 @@ visible = false
 z_index = 2
 modulate = Color(1, 0.5, 0.16, 0.42)
 material = SubResource("add")
-position = Vector2(26, -30)
+position = Vector2(16, -26)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("light")
 script = ExtResource("flicker")
@@ -111,26 +114,31 @@ theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(1, 0.72, 0.38, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "{light_attack}: Göze sapla"
+text = "{light_attack}: Gözünü dağla"
 horizontal_alignment = 1
 
+[node name="Rock" type="Sprite2D" parent="."]
+z_index = -4
+texture = ExtResource("rock")
+centered = false
+offset = Vector2(-104, -276)
+position = Vector2(400, 0)
+
 [node name="Sword" type="Node2D" parent="." groups=["kinsiz_kilic"]]
-z_index = 2
-position = Vector2(760, -150)
+position = Vector2(400, -128)
 script = ExtResource("sword")
-chain_length = 106.0
 
 [node name="Blade" type="AnimatedSprite2D" parent="Sword"]
 sprite_frames = ExtResource("kilic")
-animation = &"Idle"
+animation = &"Duvar0"
 centered = false
-offset = Vector2(-20, -10)
+offset = Vector2(-56, -88)
 
 [node name="Glow" type="Sprite2D" parent="Sword"]
-modulate = Color(0.55, 0.85, 1, 0.4)
+modulate = Color(0.42, 0.72, 1, 0.4)
 material = SubResource("add")
-position = Vector2(0, 26)
-scale = Vector2(0.6, 0.6)
+position = Vector2(0, -20)
+scale = Vector2(0.9, 0.9)
 texture = ExtResource("light")
 script = ExtResource("flicker")
 speed = 3.0
@@ -147,13 +155,29 @@ theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.75, 0.94, 1, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.06, 1)
 theme_override_constants/outline_size = 4
-text = "{light_attack}: Ruhunla başını kes"
+text = "{heavy_attack}: Başını kes"
 horizontal_alignment = 1
 
-[node name="Knot" type="Node2D" parent="Sword" groups=["spirit_seals", "spirit_sight"]]
-z_index = 9
-position = Vector2(0, -34)
+[node name="Knot1" type="Node2D" parent="Sword" groups=["spirit_seals", "spirit_sight"]]
+position = Vector2(-33, -42)
 script = ExtResource("knot")
+form = 1
+stake = Vector2(-27, -24)
+hold = Vector2(23, 14)
+
+[node name="Knot2" type="Node2D" parent="Sword" groups=["spirit_seals", "spirit_sight"]]
+position = Vector2(33, -42)
+script = ExtResource("knot")
+form = 2
+stake = Vector2(27, -24)
+hold = Vector2(-23, 14)
+
+[node name="Knot3" type="Node2D" parent="Sword" groups=["spirit_seals", "spirit_sight"]]
+position = Vector2(0, -9)
+script = ExtResource("knot")
+form = 3
+stake = Vector2(-30, 22)
+hold = Vector2(30, 22)
 
 [node name="Door" type="StaticBody2D" parent="."]
 position = Vector2(-8, 0)

@@ -1,9 +1,9 @@
 class_name TepegozArena
 extends BossArena
-## Tepegöz'ün yatağı: ocakta şişe geçirilmiş koyun, pınar gölcüğü, duvarda zincire asılı kınsız kılıç.
+## Tepegöz'ün yatağı: ocakta şişe geçirilmiş koyun, pınar gölcüğü, ortada kayaya gömülü, üç bağlı kınsız kılıç.
 ## Gözü yaralanan dev gölcüğe koşarken koyunu devirir, şişin akkor ucu ortaya çıkar. Şiş E ile kapılır ve alp'in silahı olur
-## (`Player.borrow`): dürter, savurur. Suya eğilen devin gözüne dürtülünce onu kör eder, savaş bitince yere bırakılır.
-## Dev diz çökünce zincirdeki kılıcı ruh alır ve başını o keser.
+## (`Player.borrow`): savurur. Suya eğilen devin gözüne savrulunca onu kör eder, savaş bitince yere bırakılır.
+## Kılıcın bağları devin formlarında gevşer (`open_sword`); üçüncüsü çözülünce kılıç ruha geçer ve başı o keser.
 
 ## Diz çöken dev adını sorar, alp susar: saklamaz, bilmez (MD-23). Ardından gelen sözler ve gecikmeleri, sn.
 const ASKING: Array[Array] = [[&"name", 3.6], [&"silence", 2.0], [&"sword", 0.0]]
@@ -11,17 +11,21 @@ const ASKING: Array[Array] = [[&"name", 3.6], [&"silence", 2.0], [&"sword", 0.0]
 ## Oyuncu o ana ilk kez varınca ekranın altında beliren sözler.
 const HINTS: Dictionary[StringName, String] = {
 	&"eat": "Avucunda kaldın. Yüzük burnunun dibinde: ruhun koparsın.",
-	&"spit": "Dev suya eğildi. Ocakta şiş akkor: kap, gözüne dürt.",
+	&"spit": "Dev suya eğildi. Ocakta şiş akkor: kap, gözünü dağla.",
 	&"name": "«Adını de. Alp erden adını saklamak ayıptır.»",
 	&"silence": "…",
-	&"sword": "Ölmüyor. Zincirdeki kınsız kılıç titredi. Bedenin eli ona değmez, ruhunun eli değer.",
-	&"carried": "Kınsız kılıç ruhunun elinde. Devin boynuna in.",
+	&"knot_1": "Kayada kınsız bir kılıç. Üç bağından biri gevşedi: ruhun çözer.",
+	&"knot_2": "Dev görmüyor. Kılıcın ikinci bağı da gevşedi.",
+	&"loose_1": "Kılıç kımıldadı. İki bağ kaldı.",
+	&"loose_2": "Kılıç uyanıyor. Son bağ dev diz çökünce gevşer.",
+	&"sword": "Ölmüyor. Kayadaki kınsız kılıç titredi: bağını ruhun çözsün.",
 	&"blade": "Kılıç kınını buldu: kutunu. Ruhun artık keser: {heavy_attack}.",
 }
 
 @export var spit_weapon: WeaponData ## Kapılan şişin silahı
 @export var ring_flag := "taki:peri_yuzugu" ## Yenilince kayda geçen ödül; Heybe'den takılır
 @export var wash_offset := 80.0 ## Dev gölcüğün bu kadar ötesinde durur, yüzü ocağa dönüktür, px
+@export var knot_hint_wait := 6.0 ## Bağ gevşedikten bu kadar sonra, hâlâ çözülmemişse sözü belirir, sn
 @export var stab_reach := 60.0 ## Şişin vuruşu göze bu kadar yakınken onu kör eder, px
 
 var carrier: Player ## Kızgın şişi taşıyan
@@ -44,6 +48,8 @@ func _ready() -> void:
 	if is_defeated():
 		held.queue_free()
 	_restore_spit()
+	if is_defeated():
+		sword.leave_empty()
 
 
 func _physics_process(_delta: float) -> void:
@@ -58,7 +64,7 @@ func _physics_process(_delta: float) -> void:
 		stab_prompt.global_position = giant.eye.global_position + Vector2(-70.0, -44.0)
 
 
-## Şişin vuruşu deve değdi: göz erişimdeyse saplanır, dev kör olur. Şiş alp'in elinde kalır.
+## Şişin vuruşu deve değdi: göz erişimdeyse dağlanır, dev kör olur. Şiş alp'in elinde kalır.
 func try_stab() -> bool:
 	var giant := boss as Tepegoz
 	if giant == null or giant.state() != &"Wash" or not can_stab():
@@ -90,7 +96,7 @@ func hint(id: StringName) -> void:
 func ask_name() -> void:
 	for beat in ASKING:
 		var giant := boss as Tepegoz if is_instance_valid(boss) else null
-		if giant == null or not giant.can_be_beheaded() or sword.mode != KinsizKilic.Mode.HANGING:
+		if giant == null or not giant.can_be_beheaded() or sword.mode != KinsizKilic.Mode.BOUND:
 			return
 		hint(beat[0])
 		if beat[1] > 0.0:
@@ -113,14 +119,24 @@ func set_spit_ready(ready: bool) -> void:
 		skewer.play(&"Hot" if _is_hot else &"Roast")
 
 
-func set_knot_ready(ready: bool) -> void:
-	sword.set_knot_ready(ready)
+## Devin yeni formu: kılıcın o formdaki bağı gevşer. Oyuncu bir süre çözmezse ne olduğu söylenir.
+func open_sword(form: int) -> void:
+	sword.open_for(form)
+	if form > 2:
+		return
+	await get_tree().create_timer(knot_hint_wait, false).timeout
+	var giant := boss as Tepegoz if is_instance_valid(boss) else null
+	if giant != null and is_fighting and giant.phase == form and sword.has_ready_knot() and giant.state() != &"Wash":
+		hint(&"knot_1" if form == 1 else &"knot_2")
 
 
 func reset() -> void:
 	super()
 	_restore_spit()
-	sword.restore()
+	if is_defeated():
+		sword.leave_empty()
+	else:
+		sword.restore()
 	for rock in get_tree().get_nodes_in_group(&"thrown_rocks"):
 		rock.queue_free()
 
@@ -185,4 +201,4 @@ func _on_boss_died(enemy: Enemy) -> void:
 	if carrier != null:
 		carrier.drop_borrowed()
 	_expect(null)
-	get_tree().create_timer(3.5).timeout.connect(func() -> void: _hud().show_subtitle(UI.fill(HINTS[&"blade"])))
+	get_tree().create_timer(6.0).timeout.connect(func() -> void: _hud().show_subtitle(UI.fill(HINTS[&"blade"])))

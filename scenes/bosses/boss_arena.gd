@@ -6,6 +6,7 @@ extends Node2D
 @export var boss_id := "" ## Bölüm içinde benzersiz olmalı; kayıtta kullanılır
 @export var flag_level := "" ## Arena başka bölüme taşındıysa eski bölümün yolu: eski kayıtlar geçerli kalır
 @export var victory_text := ""
+@export var title_wait := 0.0 ## Zafer yazısı boss'un ölümünden bu kadar sonra çıkar; kapanışı olan savaşta yazı onu örtmesin, sn
 @export var bounds := Rect2(0, -224, 560, 224) ## Dövüş alanı, yerel koordinat; alt kenar zemindir
 @export var door_fade_time := 0.4
 @export_range(0.0, 1.0) var darkness_strength := 1.0 ## set_darkness() en çok bu kadar karartır
@@ -188,12 +189,19 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	GameManager.set_flag(_flag())
 	_end_fight()
 	_open_exit()
-	_hud().show_title(victory_text)
-	AudioManager.play(&"victory")
+	if title_wait > 0.0 and not GameManager.skip_boss_intros:
+		get_tree().create_timer(title_wait, false).timeout.connect(_announce)
+	else:
+		_announce()
 	# Bölüm aynı sinyalde Kut ödülünü ekler; kayıt ondan sonra yazılsın.
 	SaveManager.save_game.call_deferred()
 	if victory_scene != null and not GameManager.skip_boss_intros:
 		get_tree().create_timer(victory_wait, false).timeout.connect(show_victory)
+
+
+func _announce() -> void:
+	_hud().show_title(victory_text)
+	AudioManager.play(&"victory")
 
 
 func show_victory() -> void:

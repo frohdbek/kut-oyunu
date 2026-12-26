@@ -223,16 +223,16 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 
 ## 29. OBA'DAN TEPEGÖZ'E (5. tur, KUT-hikaye-15)
 
-- [ ] **OT-135** Kurgan Yazısı'na uğramadan ilerlenemesin (kam davulu kaçıyor); doğal bir engel. Eski kayıtlar takılmasın.
-- [ ] **OT-136** Kurgan Yazısı ve Ak Yazı'ya girince atı çağırma tuşu gösterilsin.
-- [ ] **OT-137** Hayaletlerin canı olsun, tek vuruşta ölmesinler.
-- [ ] **OT-138** Sarı Albastı yalvarırken vurulamasın.
-- [ ] **OT-139** Bosslar arası yolları ölç (yolu bilene yaklaşık 5 dakika), yalnızca kısa olanı uzat: keşif, gizli yer, kısa yol, hikâye izi.
-- [ ] **OT-140** Yelbegen'den önceki mini boss arenaya taşınsın; canı azalınca Yelbegen onu ormana savursun, savaş başlasın.
-- [ ] **OT-141** Mağaradaki okçular mağaranın yaratığı gibi görünsün.
-- [ ] **OT-142** Kızgın şiş elde, gözde ve yerde aynı boyda olsun.
-- [ ] **OT-143** Şiş göze dümdüz girmesin; göz sonra kapalı ve kırmızı çizikli kalsın.
-- [ ] **OT-144** Kınsız kılıcın yerine arenanın ortasında, duvara gömülü büyülü kılıç; ruhla üç kademede çözülür, başı ruh keser.
+- [x] **OT-135** Kurgan Yazısı'na uğramadan ilerlenemesin (kam davulu kaçıyor); doğal bir engel. Eski kayıtlar takılmasın.
+- [x] **OT-136** Kurgan Yazısı ve Ak Yazı'ya girince atı çağırma tuşu gösterilsin.
+- [x] **OT-137** Hayaletlerin canı olsun, tek vuruşta ölmesinler.
+- [x] **OT-138** Sarı Albastı yalvarırken vurulamasın.
+- [x] **OT-139** Bosslar arası yolları ölç (yolu bilene yaklaşık 5 dakika), yalnızca kısa olanı uzat: keşif, gizli yer, kısa yol, hikâye izi.
+- [x] **OT-140** Yelbegen'den önceki mini boss arenaya taşınsın; canı azalınca Yelbegen onu ormana savursun, savaş başlasın.
+- [x] **OT-141** Mağaradaki okçular mağaranın yaratığı gibi görünsün.
+- [x] **OT-142** Kızgın şiş elde, gözde ve yerde aynı boyda olsun.
+- [x] **OT-143** Şiş göze dümdüz girmesin; göz sonra kapalı ve kırmızı çizikli kalsın.
+- [x] **OT-144** Kınsız kılıcın yerine arenanın ortasında, duvara gömülü büyülü kılıç; ruhla üç kademede çözülür, başı ruh keser.
 
 ## 30. BAYTEREK VE TAMU (5. tur, KUT-hikaye-16)
 
