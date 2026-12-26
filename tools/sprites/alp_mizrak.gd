@@ -1,4 +1,4 @@
-extends "res://tools/sprites/alp.gd"
+extends "res://tools/sprites/alp_govde.gd"
 ## Mızrak taşıyan alp. Yürüyüş ve diğer durumlar ortak; saldırılar düz dürtüştür, kol ve gövde ileri uzanır.
 
 const Spear := preload("res://tools/sprites/spear.gd")
@@ -13,11 +13,9 @@ func finish(canvas: Canvas, p: Dictionary) -> void:
 		Spear.draw(canvas, p.dropped, blade_direction(88.0))
 
 
-func animations() -> Dictionary:
-	var result := super()
+func add_moves(result: Dictionary) -> void:
 	result.merge(_attacks(), true)
 	result.merge(_ride_attacks(), true)
-	return result
 
 
 func _attacks() -> Dictionary:

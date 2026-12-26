@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icons/kaftan.png" id="icon"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_uzun_frames.tres" id="sword"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/alp_uzun_once_frames.tres" id="sword_bound"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_once_frames.tres" id="bow_bound"]
 
 [resource]
 script = ExtResource("1")
@@ -13,7 +14,8 @@ frames = Dictionary[String, SpriteFrames]({
 "kilic": ExtResource("sword")
 })
 bound_frames = Dictionary[String, SpriteFrames]({
-"kilic": ExtResource("sword_bound")
+"kilic": ExtResource("sword_bound"),
+"yay": ExtResource("bow_bound")
 })
 id = "kaftan"
 display_name = "Yırtık kaftan"

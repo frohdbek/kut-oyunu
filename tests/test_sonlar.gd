@@ -90,7 +90,7 @@ func _play(id: StringName, expected: Array) -> void:
 			child_seen = child_seen or "cocuk" in path
 			child_with_line = child_with_line or ("cocuk" in path and is_shown)
 			missing += int(figure.sprite_frames == null)
-			alp_seen = alp_seen or path.ends_with("/alp_frames.tres")
+			alp_seen = alp_seen or path.ends_with("/alp_uzun_frames.tres")
 		if _scene.panel.visible:
 			break
 	_check("%s: söz %s" % [id, said], said == expected)

@@ -10,37 +10,17 @@ const OUTPUT := "res://assets/sprites/"
 const EDGE := 4 ## Karenin yanlarında bırakılan boşluk: çevre çizgisi ve kenar ışığı komşu piksele bakar
 const LIT := "diffuse_texture = ExtResource(\"sheet\")\nnormal_texture = ExtResource(\"normal\")\n"
 
+## Zırhlı alp sayfaları: her silah betiği her zırhla (alp_govde.gd `armor`) → alp_<silah>_<zırh>, kılıçta alp_<zırh>.
+const ARMORS: Array[String] = ["kuyak", "abasi", "golge", "elbise"]
+const ARMS: Dictionary[String, String] = {alp = "alp_uzun", alp_balta = "", alp_mizrak = "", alp_comak = "", alp_gurz = "", alp_yay = "", alp_sis = ""}
+
 var _characters := {
-	alp = "res://tools/sprites/alp.gd",
 	alp_balta = "res://tools/sprites/alp_balta.gd",
 	alp_mizrak = "res://tools/sprites/alp_mizrak.gd",
 	alp_comak = "res://tools/sprites/alp_comak.gd",
 	alp_yay = "res://tools/sprites/alp_yay.gd",
-	alp_yay_kuyak = "res://tools/sprites/alp_yay_kuyak.gd",
-	alp_yay_abasi = "res://tools/sprites/alp_yay_abasi.gd",
-	alp_yay_golge = "res://tools/sprites/alp_yay_golge.gd",
-	alp_comak_kuyak = "res://tools/sprites/alp_comak_kuyak.gd",
-	alp_comak_abasi = "res://tools/sprites/alp_comak_abasi.gd",
-	alp_comak_golge = "res://tools/sprites/alp_comak_golge.gd",
-	alp_mizrak_kuyak = "res://tools/sprites/alp_mizrak_kuyak.gd",
-	alp_kuyak = "res://tools/sprites/alp_kuyak.gd",
-	alp_abasi = "res://tools/sprites/alp_abasi.gd",
-	alp_balta_abasi = "res://tools/sprites/alp_balta_abasi.gd",
-	alp_mizrak_abasi = "res://tools/sprites/alp_mizrak_abasi.gd",
-	alp_golge = "res://tools/sprites/alp_golge.gd",
-	alp_balta_golge = "res://tools/sprites/alp_balta_golge.gd",
-	alp_mizrak_golge = "res://tools/sprites/alp_mizrak_golge.gd",
-	alp_balta_kuyak = "res://tools/sprites/alp_balta_kuyak.gd",
-	alp_elbise = "res://tools/sprites/alp_elbise.gd",
-	alp_balta_elbise = "res://tools/sprites/alp_balta_elbise.gd",
-	alp_mizrak_elbise = "res://tools/sprites/alp_mizrak_elbise.gd",
-	alp_comak_elbise = "res://tools/sprites/alp_comak_elbise.gd",
-	alp_yay_elbise = "res://tools/sprites/alp_yay_elbise.gd",
+	alp_yay_once = "res://tools/sprites/alp_yay_once.gd",
 	alp_gurz = "res://tools/sprites/alp_gurz.gd",
-	alp_gurz_kuyak = "res://tools/sprites/alp_gurz_kuyak.gd",
-	alp_gurz_abasi = "res://tools/sprites/alp_gurz_abasi.gd",
-	alp_gurz_golge = "res://tools/sprites/alp_gurz_golge.gd",
-	alp_gurz_elbise = "res://tools/sprites/alp_gurz_elbise.gd",
 	alp_uzun = "res://tools/sprites/alp_uzun.gd",
 	alp_uzun_once = "res://tools/sprites/alp_uzun_once.gd",
 	alp_ruh = "res://tools/sprites/alp_ruh.gd",
@@ -76,10 +56,6 @@ var _characters := {
 	at = "res://tools/sprites/at.gd",
 	kazanci = "res://tools/sprites/kazanci.gd",
 	alp_sis = "res://tools/sprites/alp_sis.gd",
-	alp_sis_kuyak = "res://tools/sprites/alp_sis_kuyak.gd",
-	alp_sis_abasi = "res://tools/sprites/alp_sis_abasi.gd",
-	alp_sis_golge = "res://tools/sprites/alp_sis_golge.gd",
-	alp_sis_elbise = "res://tools/sprites/alp_sis_elbise.gd",
 	kazanci_bos = "res://tools/sprites/kazanci_bos.gd",
 	asci_basi = "res://tools/sprites/asci_basi.gd",
 	asci_basi_tek = "res://tools/sprites/asci_basi_tek.gd",
@@ -262,6 +238,13 @@ func _initialize() -> void:
 	for id: String in _characters:
 		if wanted.is_empty() or id in wanted:
 			_build(id, load(_characters[id]).new())
+	for weapon in ARMS:
+		for armor in ARMORS:
+			var id := weapon + "_" + armor
+			if wanted.is_empty() or id in wanted:
+				var alp: RefCounted = load(_characters[weapon if ARMS[weapon].is_empty() else ARMS[weapon]]).new()
+				alp.armor = armor
+				_build(id, alp)
 	for id: String in _props:
 		if wanted.is_empty() or id in wanted:
 			_build(id, load(_props[id]).new())

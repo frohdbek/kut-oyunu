@@ -1,4 +1,4 @@
-extends "res://tools/sprites/alp.gd"
+extends "res://tools/sprites/alp_govde.gd"
 ## Çomak taşıyan alp. Saldırılar kılıcınkilerdir; elde eğri başlı çoban çomağı durur.
 
 const Club := preload("res://tools/sprites/club.gd")

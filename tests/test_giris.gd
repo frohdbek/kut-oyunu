@@ -179,6 +179,7 @@ func _test_bow() -> void:
 	await _pilot.walk(1, func() -> bool: return _x() > 154.6, 300)
 	await _frames(10)
 	_check("ödünç yay elde, heybede değil", _p.borrowed != null and not _game.has_flag("weapon:yay") and _p.arrows == 10)
+	_check("ödünç yayla da kopmamış alp", _p.visual.sprite.sprite_frames == load("res://assets/sprites/alp_yay_once_frames.tres"))
 	var ropes: Array = _level.bridge.ropes
 	await _press(&"light_attack", 3)
 	await _frames(80)

@@ -1,4 +1,4 @@
-extends "res://tools/sprites/alp.gd"
+extends "res://tools/sprites/alp_govde.gd"
 ## Balta taşıyan alp. Yürüyüş ve diğer durumlar ortak; saldırılar daha ağır, gövdeyle birlikte savrulur.
 ## Pozda edge = -1 baltanın ağzını ters çevirir (aşağıdan yukarı vuruş).
 
@@ -21,10 +21,8 @@ func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	Axe.draw(canvas, hand, blade_direction(angle), _edge)
 
 
-func animations() -> Dictionary:
-	var result := super()
+func add_moves(result: Dictionary) -> void:
 	result.merge(_attacks(), true)
-	return result
 
 
 func _attacks() -> Dictionary:

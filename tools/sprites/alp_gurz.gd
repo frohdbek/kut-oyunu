@@ -8,8 +8,7 @@ func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	Mace.draw(canvas, hand, blade_direction(angle))
 
 
-func animations() -> Dictionary:
-	var result := super()
+func add_moves(result: Dictionary) -> void:
+	super(result)
 	for phase: String in ["_windup", "_active", "_recovery"]:
 		result["light_3" + phase] = result["heavy" + phase]
-	return result

@@ -2,7 +2,7 @@ extends "res://tools/sprites/rig.gd"
 ## Boz At: bozkır atı. Kısa ve kalın boyunlu, iri başlı, koyu ayaklı, sağrısı benekli. Eyeri kızıl keçe üstündedir.
 ## chest ve rump gövdenin uçları, neck göğse göre ensenin yeri. Ayaklar: ön/arka + yakın/uzak;
 ## her ayağın "_fold" değeri bileğin kırılmasıdır (0 basar, 1 toynak geriye kıvrılır).
-## Binen alp ayrıca çizilir (alp.gd "Ride" satırları); eyerin üstü SADDLE yüksekliğindedir.
+## Binen alp ayrıca çizilir (alp_govde.gd, "Ride" satırları); eyerin üstü SADDLE yüksekliğindedir.
 ## Walk, Trot ve Gallop sekizer karedir ve alp'in "Ride_move" satırıyla aynı karede ilerler.
 
 const SADDLE := -32.0 ## Eyerin üstü, ayak çizgisine göre; alp'in oturuşu buna göre çizilir

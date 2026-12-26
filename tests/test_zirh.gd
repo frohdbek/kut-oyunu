@@ -25,6 +25,7 @@ func _run() -> void:
 	_save.load_game()
 	await _open_level()
 	await _test_start()
+	_test_looks()
 	var light_damage := await _hit_damage()
 	var light_roll := await _roll()
 	await _test_pickup()
@@ -44,6 +45,27 @@ func _test_start() -> void:
 	var space := _level.get_world_2d().direct_space_state
 	var ray := PhysicsRayQueryParameters2D.create(pickup.global_position + Vector2(0, -8), pickup.global_position + Vector2(0, 8), 1)
 	_check("mağaradaki kuyak yerde duruyor", not space.intersect_ray(ray).is_empty())
+
+
+## Her silah her zırhla kendi çizimini taşır; hareketleri ve kare sayıları kaftandakiyle aynıdır (vuruş anı kaymaz).
+func _test_looks() -> void:
+	var weapons: Array = _player.weapons.duplicate()
+	weapons.append(load("res://data/weapons/kizgin_sis.tres"))
+	var seen := {}
+	var faults := PackedStringArray()
+	for weapon in weapons:
+		for armor in _player.armors:
+			var frames: SpriteFrames = armor.frames_for(weapon)
+			var label := "%s+%s" % [weapon.id, armor.id]
+			if seen.has(frames):
+				faults.append(label + " başkasının çizimi")
+			seen[frames] = true
+			for animation in weapon.frames.get_animation_names():
+				if animation == &"Kopus": # Yalnızca kaftanla oynanan sahne
+					continue
+				if not frames.has_animation(animation) or frames.get_frame_count(animation) != weapon.frames.get_frame_count(animation):
+					faults.append("%s %s" % [label, animation])
+	_check("%d silah × %d zırh: hepsinin kendi çizimi tam %s" % [weapons.size(), _player.armors.size(), faults], faults.is_empty() and seen.size() == 35)
 
 
 func _test_pickup() -> void:

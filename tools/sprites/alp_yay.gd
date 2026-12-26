@@ -9,14 +9,14 @@ var _pose := {}
 
 
 func draw(canvas: Canvas, p: Dictionary) -> void:
-	_pose = stance(p)
+	_pose = _fit(p)
 	super(canvas, p)
 
 
 func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	var held := Vector2.INF
 	if _pose.get("nock", false):
-		held = shoulder(_pose) + Vector2(3.0, 2.0) + _pose.far_hand
+		held = _joint_of(_pose, "far") + _pose.far_hand
 	Bow.draw(canvas, hand, blade_direction(angle), 3.0, held)
 
 
@@ -25,8 +25,8 @@ func finish(canvas: Canvas, p: Dictionary) -> void:
 		Bow.draw(canvas, p.dropped, blade_direction(88.0), 0.0)
 
 
-func animations() -> Dictionary:
-	var result := super()
+func add_moves(result: Dictionary) -> void:
+	super(result)
 	var stand := pose({hip = Vector2(0, -18.5), lean = 2.0, near_foot = Vector2(-8, 0), far_foot = Vector2(8, 0)})
 	var air := pose({hip = Vector2(0, -22), lean = 2.0, near_foot = Vector2(-8, -8), near_toe = 40.0, far_foot = Vector2(6, -10)})
 	for name in ["light_1", "light_2", "light_3", "heavy", "dash", "roll_cut"]:
@@ -37,7 +37,6 @@ func animations() -> Dictionary:
 		result.merge(_shot("aim_" + way, stand, 3, AIMS[way]), true)
 		result.merge(_shot("air_aim_" + way, air, 1, AIMS[way]), true)
 		result.merge(_shot("ride_aim_" + way, _seat(), 1, AIMS[way]), true)
-	return result
 
 
 ## Nişan, bırakış ve indiriş; çok kareli çekişte kiriş adım adım gerilir. angle: yataydan yukarı, derece.

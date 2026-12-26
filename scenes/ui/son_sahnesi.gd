@@ -126,7 +126,7 @@ func _play_han() -> void:
 	_add("bos_taht", Vector2(240, GROUND - 6), Vector2(56, 108)).modulate = Color(0.8, 0.62, 0.62)
 	var step := _add("balbal_bos", Vector2(222, GROUND - 5), Vector2(14, 41)) # Boş taş tahtın altında yatar
 	step.rotation = PI * 0.5
-	var alp := _add("alp", Vector2(238, GROUND - 22), Vector2(48, 76), &"Ride")
+	var alp := _add("alp_uzun", Vector2(238, GROUND - 22), Vector2(48, 76), &"Ride")
 	alp.modulate = Color(1.2, 0.5, 0.42)
 	var wolf := _add("asena", Vector2(140, GROUND), Vector2(48, 76), &"Sit")
 	await _wait(1.8)
