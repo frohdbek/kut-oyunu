@@ -13,6 +13,7 @@ signal spell_refused(spell: SpellData) ## Tin yetmiyor
 signal spell_silenced(by: Node) ## Yakındaki biri (Aldaçı) büyüyü susturuyor
 signal spell_waiting(spell: SpellData) ## Büyünün beklemesi bitmedi
 signal spell_ready(id: String) ## Bekleme bitti
+signal spell_unset ## Büyü öğrenilmiş ama hiçbir yuvaya konmamış
 signal spell_locked ## Davul bulunmadan büyü yapılmaz
 signal wheel_requested ## Büyü değiştirme tuşu basılı tutuldu
 signal arrows_changed(count: int)
@@ -482,11 +483,14 @@ func spell_cost(item: SpellData) -> float:
 func try_cast() -> bool:
 	if not is_on_floor() or not consume(&"spell"):
 		return false
-	var chosen := spell
-	if chosen == null:
+	if owned_spells().is_empty():
 		return false
 	if not GameManager.knows_drum():
 		spell_locked.emit()
+		return false
+	var chosen := spell
+	if chosen == null:
+		spell_unset.emit()
 		return false
 	if spell_waits.has(chosen.id):
 		spell_waiting.emit(chosen)
@@ -737,8 +741,11 @@ func drop_borrowed() -> void:
 
 
 ## Silahı kuşanılan yuvaya koyar. Öbür yuvadaysa yerlerini değiştirir.
+## Heybe'den seçilen silah ele alınır. Öbür yuva boşsa oraya girer, eldeki yerinde kalır: F ikisi arasında geçer.
 func equip(new_weapon: WeaponData) -> void:
 	var slots := GameManager.weapon_slots
+	if new_weapon.id not in slots and slots.has(""):
+		GameManager.active_slot = slots.find("")
 	var other := 1 - GameManager.active_slot
 	if slots[other] == new_weapon.id:
 		slots[other] = slots[GameManager.active_slot]
@@ -747,23 +754,10 @@ func equip(new_weapon: WeaponData) -> void:
 	_wield(new_weapon)
 
 
-## Silahı eldekine dokunmadan boş yuvaya koyar; boş yuva yoksa yalnızca heybede durur.
+## Bulunan silah heybeye girer, kuşanılmaz; yayın sadağı dolar.
 func stow_weapon(new_weapon: WeaponData) -> void:
 	_fill_quiver(new_weapon)
-	var empty := GameManager.weapon_slots.find("")
-	if empty != -1 and new_weapon.id not in GameManager.weapon_slots:
-		GameManager.weapon_slots[empty] = new_weapon.id
-		_keep_sheets()
-		weapon_changed.emit(weapon)
-
-
-## Yeni bulunan silah boş yuvaya girer, yoksa eldekinin yerini alır; her iki durumda kuşanılır.
-func take_weapon(new_weapon: WeaponData) -> void:
-	_fill_quiver(new_weapon)
-	var empty := GameManager.weapon_slots.find("")
-	if empty != -1 and new_weapon.id not in GameManager.weapon_slots:
-		GameManager.active_slot = empty
-	equip(new_weapon)
+	weapon_changed.emit(weapon)
 
 
 ## Tuş basılı mı; heybe açıkken hiçbir tuş basılı sayılmaz.
@@ -1067,19 +1061,21 @@ func _wield(new_weapon: WeaponData) -> void:
 	weapon_changed.emit(weapon)
 
 
-## Yuvalarda olmayan ya da artık sahip olunmayan silahları düzeltir; boş yuvaya bulunan silah girer.
+## Yuvalarda olmayan ya da artık sahip olunmayan silahları düzeltir; bulunan silahı kuşanmak oyuncuya kalır.
 func _fill_slots() -> void:
 	var slots := GameManager.weapon_slots
 	var owned := owned_weapons().map(func(item: WeaponData) -> String: return item.id)
 	for i in 2:
 		if slots[i] not in owned or (i == 1 and slots[1] == slots[0]):
 			slots[i] = ""
+	# Bulunan silah kendiliğinden yuvaya girmez; eli boş kalan ilk silahı, iki yuvasız eski kayıt ikisini alır.
 	for i in 2:
-		if slots[i].is_empty():
+		if slots[i].is_empty() and (GameManager.are_slots_unset or i == GameManager.active_slot):
 			for id: String in owned:
 				if id not in slots:
 					slots[i] = id
 					break
+	GameManager.are_slots_unset = false
 	if GameManager.is_belt_unset:
 		GameManager.is_belt_unset = false
 		for id: String in GameManager.goods.keys():

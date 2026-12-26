@@ -32,6 +32,15 @@ func grant(_player: Player) -> void:
 	pass
 
 
+## Kuşanılan türler boş bırakmaz: eşya kendiliğinden kuşanılmaz, sözün sonu nereden kuşanılacağını söyler.
+func equip_hint() -> String:
+	return ""
+
+
+func _told() -> String:
+	return description if equip_hint().is_empty() else description.get_slice("{inventory}", 0).strip_edges() + "  {inventory}: " + equip_hint()
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body is not Player or body.is_dead():
 		return
@@ -40,6 +49,6 @@ func _on_body_entered(body: Node2D) -> void:
 	SaveManager.save_game()
 	var hud := (owner as Level).hud
 	hud.show_title(title)
-	hud.show_subtitle(description)
+	hud.show_subtitle(_told().strip_edges())
 	AudioManager.play(&"level_up")
 	queue_free()

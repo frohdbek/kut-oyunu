@@ -45,7 +45,7 @@ func _run() -> void:
 	if is_instance_valid(pickup):
 		pickup.grant(player)
 	await _frames(2)
-	_check("çomak alınıyor ve yuvaya giriyor", player.owned_weapons().has(comak) and game.weapon_slots.has("comak"))
+	_check("çomak alınıyor, kuşanmak oyuncuya kalıyor", player.owned_weapons().has(comak) and not game.weapon_slots.has("comak"))
 	level.queue_free()
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))

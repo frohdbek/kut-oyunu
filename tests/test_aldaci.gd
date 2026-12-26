@@ -28,6 +28,7 @@ func _run() -> void:
 	_player = _level.get_node("Player")
 	_player.spell_silenced.connect(func(_by: Node) -> void: _silenced += 1)
 	load(DAVUL).grant(_player)
+	_player.put_spell(load(DAVUL))
 
 	await _setup(100.0)
 	_player.spell_waits.clear()

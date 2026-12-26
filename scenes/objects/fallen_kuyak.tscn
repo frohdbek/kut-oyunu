@@ -18,7 +18,7 @@ monitorable = false
 script = ExtResource("1")
 title = "DEMİR KUYAK"
 description = "Mağaraya inen savaşçı burada kaldı, zırhı kaldı.
-Ağırdır: takla kısalır. Heybe: I"
+Ağırdır: takla kısalır."
 armor = ExtResource("armor")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -20,8 +20,3 @@ extends ItemData
 func save_flag() -> String:
 	return GameManager.TALISMAN + id
 
-
-## Bulunan takı boş yuva varsa oraya takılır.
-func grant(player: Player) -> void:
-	super(player)
-	player.put_on(self)

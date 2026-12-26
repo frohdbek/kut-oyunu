@@ -1,6 +1,6 @@
 class_name ArmorPickup
 extends Pickup
-## Alınınca zırh heybeye girer ve hemen giyilir.
+## Alınınca zırh heybeye girer; oyuncu oradan giyer.
 
 @export var armor: ArmorData
 
@@ -10,4 +10,8 @@ func flag() -> String:
 
 
 func grant(player: Player) -> void:
-	player.wear(armor)
+	armor.grant(player)
+
+
+func equip_hint() -> String:
+	return "Heybe'den giy"

@@ -33,7 +33,7 @@ func save_flag() -> String:
 	return GameManager.WEAPON + id
 
 
-## Bulunan silah boş yuva varsa oraya girer; eldeki silah değişmez.
+## Bulunan silah heybeye girer; oyuncu oradan kuşanır.
 func grant(player: Player) -> void:
 	super(player)
 	player.stow_weapon(self)

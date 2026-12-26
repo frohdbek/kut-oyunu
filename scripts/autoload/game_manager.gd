@@ -62,6 +62,7 @@ signal goods_changed ## Sayı ya da kemer değişti
 const QUICK_SLOTS := 4
 var quick_slots: Array[String] = ["", "", "", ""] ## Kemer: 1-2-3-4 ile kullanılan sarf eşyaları
 var is_belt_unset := true ## Kemersiz eski kayıt: oyuncu eldekileri kendisi dizer
+var are_slots_unset := false ## İki yuvasız eski kayıt: bulunan silah boş yuvaya bir kez dağıtılır
 var weapon_levels: Dictionary[String, int] = {} ## Demircinin güçlendirdiği silahlar: kimlik → kademe
 signal weapon_upgraded(id: String)
 ## Haritada açılan yerler: bölge kimliği → {parça numarası: true} (WorldMap).
@@ -289,6 +290,7 @@ func from_dict(data: Dictionary) -> void:
 	var saved_levels: Dictionary = data.get("levels", {})
 	for attribute in ATTRIBUTES:
 		levels[attribute] = int(saved_levels.get(String(attribute), 0))
+	are_slots_unset = not data.has("weapon_slots")
 	weapon_slots = ["", ""]
 	var saved_slots: Array = data.get("weapon_slots", [data.get("weapon", ""), ""])
 	for i in mini(saved_slots.size(), 2):

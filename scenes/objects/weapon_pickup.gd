@@ -1,6 +1,6 @@
 class_name WeaponPickup
 extends Pickup
-## Alınınca oyuncunun silahlarına katılır ve hemen kuşanılır.
+## Alınınca heybeye girer; oyuncu oradan kuşanır.
 
 @export var weapon: WeaponData
 
@@ -10,4 +10,8 @@ func flag() -> String:
 
 
 func grant(player: Player) -> void:
-	player.take_weapon(weapon)
+	weapon.grant(player)
+
+
+func equip_hint() -> String:
+	return "Heybe'den kuşan"

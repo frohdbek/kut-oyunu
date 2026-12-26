@@ -1,6 +1,6 @@
 class_name SpellPickup
 extends Pickup
-## Öğrenilen kam yeteneği: ata ruhlarının bıraktığı iz. Alınınca boş büyü yuvasına takılır.
+## Öğrenilen kam yeteneği: ata ruhlarının bıraktığı iz. Alınınca öğrenilir; oyuncu Heybe'den ya da çemberden yuvaya koyar.
 
 @export var spell: SpellData
 @export var hover_height := 14.0
@@ -26,7 +26,11 @@ func flag() -> String:
 
 
 func grant(player: Player) -> void:
-	player.put_spell(spell)
+	spell.grant(player)
 	if not GameManager.knows_drum():
 		description = "Öğrendin, ama davulun yok. Davulsuz kam büyü yapamaz."
 
+
+
+func equip_hint() -> String:
+	return "Heybe, Kam: yuvaya koy" if GameManager.knows_drum() else ""

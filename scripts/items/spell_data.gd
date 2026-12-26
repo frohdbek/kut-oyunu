@@ -35,10 +35,10 @@ func save_flag() -> String:
 	return GameManager.SPELL + id
 
 
-## Öğrenilen büyü boş yuva varsa oraya takılır.
+## Öğrenilen büyü kendiliğinden yuvaya girmez.
 func grant(player: Player) -> void:
 	super(player)
-	player.put_spell(self)
+	player.spells_changed.emit()
 
 
 ## Büyünün etkisi. Tin'i Cast durumu öder; etki bulamayan büyü (çekilecek kut yoksa) false döner, Tin gitmez.

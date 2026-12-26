@@ -1,6 +1,6 @@
 class_name TalismanPickup
 extends Pickup
-## Yerde parıldayan takı: alınınca heybeye girer, boş yuva varsa takılır.
+## Yerde parıldayan takı: alınınca heybeye girer, oyuncu oradan takar.
 
 @export var talisman: TalismanData
 @export var hover_height := 14.0
@@ -26,4 +26,8 @@ func flag() -> String:
 
 
 func grant(player: Player) -> void:
-	player.put_on(talisman)
+	talisman.grant(player)
+
+
+func equip_hint() -> String:
+	return "Heybe'den tak"

@@ -81,8 +81,8 @@ func _test_tabs() -> void:
 
 func _test_weapons() -> void:
 	_game.set_flag("weapon:balta")
-	_player.take_weapon(load(AXE))
-	_check("bulunan balta boş yuvaya girip kuşanılıyor",
+	_player.equip(load(AXE))
+	_check("seçilen balta boş yuvaya girip kuşanılıyor",
 			_game.weapon_slots == ["kilic", "balta"] and _game.active_slot == 1 and _player.weapon.id == "balta")
 	await _tap(KEY_I)
 	_heybe.show_tab(0)

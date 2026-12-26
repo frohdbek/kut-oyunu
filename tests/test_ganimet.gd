@@ -132,8 +132,10 @@ func _test_spear_drop() -> void:
 	await _frames(5)
 	_check("E ile alınıp heybeye giriyor", _game.has_flag("weapon:mizrak") and not is_instance_valid(drop)
 			and _player.owned_weapons().size() == 2)
-	_check("mızrak boş ikinci yuvaya giriyor, eldeki kılıç değişmiyor",
-			_game.weapon_slots == ["kilic", "mizrak"] and _player.weapon.id == "kilic")
+	_check("mızrak heybede duruyor, eldeki kılıç değişmiyor",
+			_game.weapon_slots == ["kilic", ""] and _player.weapon.id == "kilic")
+	_player.equip(load(SPEAR))
+	await _tap(KEY_F)
 
 
 func _test_owned_not_dropped() -> void:
@@ -146,6 +148,7 @@ func _test_owned_not_dropped() -> void:
 
 func _test_spear() -> void:
 	await _tap(KEY_F)
+	await _sheet_ready()
 	_check("F mızrağa geçiyor, mızraklı alp çiziliyor", _player.weapon.id == "mizrak"
 			and _player.visual.sprite.sprite_frames == load("res://assets/sprites/alp_mizrak_frames.tres"))
 	var sword: Resource = load("res://data/weapons/sword.tres")

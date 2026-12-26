@@ -36,6 +36,7 @@ func _run() -> void:
 	var slots: Array = game.talisman_slots.duplicate()
 	var ring: Resource = load("res://data/talismans/peri_yuzugu.tres")
 	ring.grant(player)
+	player.put_on(ring)
 	await _frames(60)
 	_check("Peri Yüzüğü takılıyken ışık yok", player.worn_talismans().has(ring) and kut.lit < 0.01)
 	game.talisman_slots.assign(slots)

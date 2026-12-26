@@ -28,7 +28,8 @@ func _run() -> void:
 	root.add_child(level)
 	await _frames(10)
 	var player: Node = level.player
-	player.take_weapon(yay)
+	yay.grant(player)
+	player.equip(yay)
 	await _frames(2)
 	_check("yay elde, sadak dolu", player.weapon == yay and player.arrows == player.stats.arrow_capacity)
 	# Ok uçar ve önündeki düşmanı yaralar

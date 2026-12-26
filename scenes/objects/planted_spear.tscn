@@ -17,8 +17,7 @@ collision_mask = 2
 monitorable = false
 script = ExtResource("1")
 title = "ALP MIZRAĞI"
-description = "Deve karşı çıkan bir alpın kemiklerine saplı. Uzaktan dürter; üçüncü dürtüş yere serer.
-F: Silah değiştir"
+description = "Deve karşı çıkan bir alpın kemiklerine saplı. Uzaktan dürter; üçüncü dürtüş yere serer."
 weapon = ExtResource("weapon")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

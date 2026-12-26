@@ -54,7 +54,7 @@ func _test_unlearned() -> void:
 	_check("öğrenilmemiş büyü yapılmıyor", _player.state_machine.current.name != &"Cast")
 	_check("büyü yokken yuvalar görünmüyor", not _level.hud.spell_slots.visible)
 	load("res://data/spells/alazlama.tres").grant(_player)
-	_check("davulsuz öğrenilen büyü yuvaları açmıyor", _player.spell != null and not _level.hud.spell_slots.visible)
+	_check("davulsuz öğrenilen büyü yuvaları açmıyor", _player.owned_spells().size() == 1 and _player.spell == null and not _level.hud.spell_slots.visible)
 	var locked := [0]
 	_player.spell_locked.connect(func() -> void: locked[0] += 1)
 	_player.spell_waits.clear()
@@ -67,7 +67,9 @@ func _test_unlearned() -> void:
 
 func _test_cast() -> void:
 	load(DAVUL).grant(_player)
-	_check("Davul öğrenilince boş yuvaya takılıyor", _game.spell_slots[0] == "davul" and _player.spell.id == "davul")
+	_check("öğrenilen büyü kendiliğinden yuvaya girmiyor", _game.spell_slots == ["", "", ""])
+	_player.put_spell(load(DAVUL))
+	_check("Heybe'den yuvaya konuyor", _game.spell_slots[0] == "davul" and _player.spell.id == "davul")
 	_check("davul bulununca yuvalar vuruş vuruş beliriyor", _level.hud.spell_slots.visible and _level.hud.spell_slots.is_revealing())
 	await _frames(100)
 	_check("açılış bitiyor, bedel görünüyor", not _level.hud.spell_slots.is_revealing() and _level.hud.spell_slots.cost_text() == "12")
@@ -438,6 +440,7 @@ func _test_tokmak() -> void:
 	_equip("davul")
 	var full: float = _player.spell_cost(davul)
 	load("res://data/talismans/geyik_tokmak.tres").grant(_player)
+	_player.put_on(load("res://data/talismans/geyik_tokmak.tres"))
 	_check("Tokmak büyü bedelini düşürüyor (%.0f → %.0f)" % [full, _player.spell_cost(davul)], is_equal_approx(_player.spell_cost(davul), full * 0.75))
 	_check("HUD indirimli bedeli gösteriyor (%s)" % _level.hud.spell_slots.cost_text(), _level.hud.spell_slots.cost_text() == str(roundi(full * 0.75)))
 
@@ -459,7 +462,7 @@ func _test_pickup() -> void:
 	_check("Davul Kurgan Yazısı'ndaki kam mezarında", pickup != null and _level.has_node("KamMezariLore"))
 	_player.respawn(pickup.global_position)
 	await _frames(6)
-	_check("davul alınınca öğreniliyor", _game.has_flag("kam:davul") and _game.spell_slots.has("davul"))
+	_check("davul alınınca öğreniliyor", _game.has_flag("kam:davul") and not _game.spell_slots.has("davul"))
 	await _close()
 
 
