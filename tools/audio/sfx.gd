@@ -7,7 +7,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 
 ## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
 const PEAKS := {
-	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
+	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, varis_mezar_yolu = -8.0, varis_kurgan_yazisi = -8.0, varis_kara_orman = -7.0, varis_tepegoz_magarasi = -6.0, varis_ak_yazi = -8.0, varis_bayterek_dallari = -7.0, varis_yer_ucu = -7.0, varis_tamu = -6.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	sword_loosen = -7.0, sword_wake = -9.0, sword_free = -5.0, sword_kut = -6.0, head_thud = -7.0, sling_whirl = -13.0, sling_cast = -10.0, sling_stone_break = -13.0, sapanci_alert = -11.0, bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
 	hit_1 = -6.0, hit_2 = -6.0, hit_3 = -6.0, hit_heavy_1 = -4.0, hit_heavy_2 = -4.0, hit_axe_1 = -4.0, hit_axe_2 = -4.0,
@@ -2201,4 +2201,115 @@ func kor_hiss() -> Synth:
 	s.noise(0.0, 1.5, 5200.0, 3400.0, 1.6, 0.5, 0.1, 0.6)
 	for i in 6:
 		s.noise(0.1 + i * 0.21, 0.03, 3600.0, 2000.0, 2.0, 0.5, 0.001, 0.012)
+	return s
+
+
+# --- Bölgeye ilk varış (OT-155). Görüntüyle eşlidir: iz 1.4. saniyede açılmaya başlar.
+
+## Mezar Yolu: kandiller bir bir üflenir, sonuncudan sonra bir kadın soluğu.
+func varis_mezar_yolu() -> Synth:
+	var s := Synth.new(9.6, false, 71)
+	s.noise(0.0, 9.0, 110.0, 160.0, 0.9, 0.3, 2.0, 3.0)
+	for at: float in [4.3, 5.1, 6.0, 7.4]:
+		s.noise(at - 0.12, 0.7, 1500.0, 260.0, 1.1, 0.5, 0.08, 0.2)
+		s.drum(at + 0.05, 0.35, 48.0, 0.4)
+	for note: Array in [[1.5, 146.8], [2.3, 138.6], [3.3, 110.0]]:
+		s.pluck(note[0], note[1], 0.6, 2.4, 0.25)
+	s.voice(7.7, 1.5, [330.0, 311.0, 277.0], [[[700.0], 6.0, 0.6], [[1250.0], 9.0, 0.35]], 0.2, 0.5, 0.8, 0.01, 0.5)
+	s.reverb(0.65, 2.8)
+	return s
+
+
+## Kurgan Yazısı: yedi taş, yedi ince çan; sekizincide yalnızca toprağın sesi.
+func varis_kurgan_yazisi() -> Synth:
+	var s := Synth.new(9.8, false, 72)
+	s.noise(0.0, 9.2, 300.0, 460.0, 1.0, 0.22, 2.4, 3.6)
+	var bells: Array[float] = [440.0, 523.3, 587.3, 659.3, 784.0, 880.0, 1046.5]
+	for i in bells.size():
+		s.tone(2.3 + i * 0.42, 2.2, bells[i], bells[i], 0.22, 0.01, 0.7, [[1.0, 1.0], [2.0, 0.25]])
+	s.drum(5.5, 0.9, 44.0, 0.7)
+	for note: Array in [[0.8, 110.0], [1.6, 164.8], [6.2, 110.0], [7.0, 98.0]]:
+		s.pluck(note[0], note[1], 0.75, 2.8, 0.4, 0.998)
+	s.reverb(0.55, 2.6)
+	return s
+
+
+## Kara Orman: gıcırdayan gövdeler, yedi göz kapağının tıkırtısı, derinde bir soluk.
+func varis_kara_orman() -> Synth:
+	var s := Synth.new(9.6, false, 73)
+	s.noise(0.0, 9.0, 200.0, 320.0, 0.8, 0.32, 1.6, 3.0)
+	s.voice(1.0, 1.8, [92.0, 70.0, 84.0], [[[420.0, 300.0], 7.0, 0.6]], 0.3, 0.4, 0.6, 0.06, 0.1)
+	for i in 7:
+		s.tone(2.9 + i * 0.34, 0.12, 700.0 - i * 45.0, 420.0, 0.34, 0.002, 0.04)
+		s.noise(2.9 + i * 0.34, 0.05, 2400.0, 1200.0, 1.6, 0.3, 0.002, 0.02)
+	s.voice(5.6, 2.6, [52.0, 46.0, 41.0], [[[260.0, 200.0], 4.0, 0.9], [[620.0, 480.0], 7.0, 0.4]], 0.8, 0.7, 1.2, 0.08, 0.4)
+	s.drum(5.6, 0.7, 40.0, 0.8)
+	s.reverb(0.5, 2.2)
+	return s
+
+
+## Tepegöz'ün dağı: taş sürtünür, göz açılınca boru gibi bir hömey.
+func varis_tepegoz_magarasi() -> Synth:
+	var s := Synth.new(9.6, false, 74)
+	s.noise(1.8, 2.0, 70.0, 190.0, 1.2, 0.9, 0.5, 0.9)
+	s.voice(2.9, 4.6, [65.4, 65.4, 61.7], [[[300.0, 420.0, 280.0], 5.0, 0.9], [[785.0, 980.0, 654.0], 20.0, 0.8]], 0.8, 0.7, 1.6, 0.006, 0.05)
+	s.drum(3.0, 1.0, 38.0, 0.9)
+	s.drum(4.9, 0.6, 38.0, 0.7)
+	s.noise(7.2, 0.9, 180.0, 60.0, 1.2, 0.7, 0.05, 0.4)
+	for note: Array in [[0.6, 98.0], [1.2, 92.5]]:
+		s.pluck(note[0], note[1], 0.7, 2.0, 0.3)
+	s.reverb(0.5, 2.4)
+	return s
+
+
+## Ak Yazı: açık bozkırda yükselen kopuz, ışık köke varınca alçalan tek ses.
+func varis_ak_yazi() -> Synth:
+	var s := Synth.new(9.8, false, 75)
+	s.noise(0.0, 9.0, 420.0, 620.0, 0.9, 0.2, 2.0, 3.2)
+	for note: Array in [[0.5, 146.8], [0.95, 220.0], [1.4, 293.7], [1.85, 329.6], [2.3, 440.0], [3.1, 392.0], [3.7, 329.6], [4.3, 293.7]]:
+		s.pluck(note[0], note[1], 0.7, 2.6, 0.55, 0.998)
+	s.tone(4.6, 3.6, 220.0, 73.4, 0.4, 0.6, 1.4, [[1.0, 1.0], [2.0, 0.3], [3.0, 0.12]])
+	s.drum(5.4, 0.8, 46.0, 0.8)
+	s.reverb(0.5, 2.6)
+	return s
+
+
+## Bayterek: yüksek yel, iri kanat çırpışları, uzak bir kuş çığlığı.
+func varis_bayterek_dallari() -> Synth:
+	var s := Synth.new(9.6, false, 76)
+	s.noise(0.0, 9.0, 520.0, 900.0, 1.4, 0.3, 1.8, 3.0)
+	for note: Array in [[0.7, 293.7], [1.2, 440.0], [1.7, 587.3]]:
+		s.pluck(note[0], note[1], 0.55, 2.4, 0.6, 0.998)
+	for i in 4:
+		var near := 1.0 - absf(i - 1.6) * 0.3
+		s.noise(3.1 + i * 0.85, 0.6, 520.0, 90.0, 0.8, 1.0 * near, 0.09, 0.22)
+		s.drum(3.2 + i * 0.85, 0.5 * near, 42.0, 0.35)
+	s.voice(6.4, 1.3, [880.0, 1180.0, 820.0], [[[1900.0, 2500.0], 6.0, 0.7]], 0.32, 0.06, 0.7, 0.03, 0.25)
+	s.reverb(0.6, 2.8)
+	return s
+
+
+## Yer Ucu: üç ağır soluk, her birinin altında toprağın gümbürtüsü.
+func varis_yer_ucu() -> Synth:
+	var s := Synth.new(9.8, false, 77)
+	s.noise(0.0, 9.2, 240.0, 180.0, 0.9, 0.2, 2.0, 3.0)
+	for at: float in [2.0, 5.0]:
+		s.noise(at, 1.5, 150.0, 480.0, 1.0, 0.7, 1.0, 0.5)
+		s.noise(at + 1.5, 1.6, 420.0, 90.0, 1.0, 0.85, 0.2, 0.8)
+		s.drum(at + 1.4, 0.8, 36.0, 0.9)
+	for note: Array in [[0.6, 110.0], [1.3, 103.8], [4.4, 82.4], [7.6, 73.4]]:
+		s.pluck(note[0], note[1], 0.7, 2.6, 0.3, 0.998)
+	s.reverb(0.55, 2.6)
+	return s
+
+
+## Tamu: sönük örs, ağır davul; gölge doğrulunca gırtlaktan tek bir ses.
+func varis_tamu() -> Synth:
+	var s := Synth.new(9.8, false, 78)
+	s.noise(0.0, 9.2, 70.0, 110.0, 0.8, 0.5, 1.5, 3.0)
+	for at: float in [0.8, 2.4, 4.0, 5.6]:
+		s.drum(at, 0.9, 40.0, 0.7)
+		s.tone(at + 0.8, 1.2, 311.0, 305.0, 0.16, 0.002, 0.35, METAL)
+	s.voice(3.0, 4.8, [55.0, 55.0, 49.0], [[[230.0, 340.0, 220.0], 4.0, 1.0], [[660.0, 550.0], 16.0, 0.7]], 0.8, 1.0, 1.8, 0.01, 0.08)
+	s.reverb(0.6, 3.0)
 	return s

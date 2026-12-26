@@ -32,6 +32,7 @@ func _run() -> void:
 	_save.load_game()
 	await process_frame # Kayıt yöneticisi açılırken oyunu kendisi de yükler
 	root.get_node("GameManager").leave_giris() # Giriş bölümü geride
+	_game.skip_boss_intros = true # İlk varış sahnesi: tests/test_ilk_varis.gd
 
 	await _test_exit_door()
 	await _test_travel()

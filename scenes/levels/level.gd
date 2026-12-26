@@ -59,6 +59,7 @@ var _chunk := -1 ## Alp'in bulunduğu harita parçası
 
 func _ready() -> void:
 	GameManager.resume_level = ""
+	var is_first := IlkVaris.is_due(scene_file_path, GameManager.seen.has(MapScreen.WORLD.region_of(scene_file_path).get("id", "")))
 	var used := tiles.get_used_rect()
 	var tile_size := tiles.tile_set.tile_size
 	if sky_top >= 0 and sky_top < used.position.y:
@@ -108,7 +109,11 @@ func _ready() -> void:
 	_arrive()
 	AudioManager.play_music(music)
 	_set_deep(_is_below(0.0))
-	if not display_name.is_empty():
+	if is_first:
+		var arrival := IlkVaris.new()
+		arrival.play(self)
+		await arrival.finished
+	elif not display_name.is_empty():
 		hud.show_title(display_name)
 		AudioManager.play(&"title")
 	if hints_horse and not GameManager.has_flag(_horse_hint()):

@@ -4,6 +4,7 @@ extends Area2D
 ## İçinden sık sık tamgalı yarmak, çok seyrek bir yudum kımız çıkar; dinlenince yerine gelir, kayda geçmez.
 
 @export var data: BreakableData
+@export var loot_reach := 420.0 ## Alp bundan uzaktayken kırılan (tuzak, hortum) bir şey vermez, px
 @export var sure_coins := 0 ## Sıfırdan büyükse içinden hep bu kadar yarmak çıkar (girişte öğretmek için)
 
 var is_broken := false
@@ -68,6 +69,8 @@ func _spill() -> void:
 	if level == null:
 		return
 	var player := level.player
+	if player.global_position.distance_to(global_position) > loot_reach:
+		return
 	var has_flask := GameManager.has_flag(TulumPickup.FLAG) or not GameManager.is_in_giris()
 	if sure_coins <= 0 and has_flask and randf() < data.flask_chance and player.flask.charges < player.flask.max_charges:
 		player.flask.set_charges(player.flask.charges + 1)
