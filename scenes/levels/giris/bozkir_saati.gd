@@ -10,8 +10,10 @@ extends Node2D
 @export var near_tints: Gradient
 @export var oba_tints: Gradient
 @export var kayin_tints: Gradient ## Ulu kayın, gece Gözcü Sırtı'nda devrilecek olan ağaçtır
-@export var oba_from := Vector2(62, 41) ## Obanın ekran ortasına göre yeri; başta ve sonda
+@export var oba_from := Vector2(-6, 41) ## Obanın ekran ortasına göre yeri; başta ve sonda
 @export var oba_to := Vector2(150, 50)
+@export var oba_slide := 230.0 ## Oba yakınken uzak dağlardan ağır kayar; bu kadar karoda kayması azalır
+@export_range(0.0, 1.0) var slide_share := 0.72 ## Yolun başındaki kaymanın payı; kalanı bütün yola yayılır
 @export var oba_rise := 40.0 ## Son yokuşta alp geriye bakınca oba sırtın üstünden görünür, px
 @export var oba_shrink := 0.55
 @export var hill_color := Color8(67, 54, 63) ## Obanın çizimindeki tepenin rengi
@@ -19,16 +21,19 @@ extends Node2D
 @export var lamp := Color(1.0, 0.72, 0.36)
 
 var hour := 0.0 ## 0 ikindi sonu, 0.6 güneş ufka değer, 1 gece
+var length := 1749.0 ## Bölümün eni, karo
+var backdrop: Node ## Boşsa bölümün kendi arka planı; Gözcü Sırtı'nın ilk gecesi kendininkini verir
+var asleep := 0.0 ## Oba uykuya daldıkça ocaklar söner, 0–1
 var distance := 0.0 ## Alp'in obadan uzaklığı, 0–1
 
 var _time := 0.0
 
-@onready var level: Level = owner
-@onready var red: Sprite2D = level.get_node(^"Background/SkyLayer/Red")
-@onready var night: Sprite2D = level.get_node(^"Background/SkyLayer/Night")
-@onready var sun: Sprite2D = level.get_node(^"Background/SkyLayer/Sun")
-@onready var far: CanvasItem = level.get_node(^"Background/Far")
-@onready var near: CanvasItem = level.get_node(^"Background/Near")
+@onready var _back: Node = backdrop if backdrop != null else owner.get_node(^"Background")
+@onready var red: Sprite2D = _back.get_node(^"SkyLayer/Red")
+@onready var night: Sprite2D = _back.get_node(^"SkyLayer/Night")
+@onready var sun: Sprite2D = _back.get_node(^"SkyLayer/Sun")
+@onready var far: CanvasItem = _back.get_node(^"Far")
+@onready var near: CanvasItem = _back.get_node(^"Near")
 @onready var oba: Node2D = $Oba
 @onready var kayin: CanvasItem = $Oba/Kayin
 @onready var lamps: Node2D = $Oba/Lamps
@@ -60,13 +65,16 @@ func _process(delta: float) -> void:
 	var camera := get_viewport().get_camera_2d()
 	if camera == null:
 		return
-	oba.global_position = camera.get_screen_center_position() + oba_from.lerp(oba_to, distance) - Vector2(0, oba_rise * smoothstep(0.7, 0.86, distance))
+	var slide := slide_share * (1.0 - exp(-distance * length / oba_slide)) + (1.0 - slide_share) * distance
+	var at := Vector2(lerpf(oba_from.x, oba_to.x, slide), lerpf(oba_from.y, oba_to.y, distance) - oba_rise * smoothstep(0.7, 0.86, distance))
+	oba.global_position = camera.get_screen_center_position() + at
 	oba.scale = Vector2.ONE * lerpf(1.0, oba_shrink, distance)
 	($Oba/Sprite as CanvasItem).self_modulate = oba_tints.sample(hour)
 	_hill.visible = distance > hill_from
 	_hill.color = hill_color * oba_tints.sample(hour)
 	kayin.modulate = kayin_tints.sample(hour)
 	var lit := smoothstep(0.62, 0.86, hour)
+	var out := asleep * (lamps.get_child_count() - 1)
 	for i in lamps.get_child_count():
 		var light: Sprite2D = lamps.get_child(i)
-		light.modulate = Color(lamp, lit * (0.8 if UI.is_calm() else 0.68 + 0.14 * sin(_time * (4.0 + i) + i * 2.1)))
+		light.modulate = Color(lamp, lit * (1.0 - clampf(out - (i * 3 + 1) % 7, 0.0, 1.0)) * (0.8 if UI.is_calm() else 0.68 + 0.14 * sin(_time * (4.0 + i) + i * 2.1)))
