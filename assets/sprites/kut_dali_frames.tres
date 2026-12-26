@@ -1,0 +1,117 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kut_dali.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kut_dali_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Bud_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Grow_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 44, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Grow_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 44, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Grow_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 44, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Grow_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 44, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Grow_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 44, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Grow_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 44, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 88, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = SubResource("lit")
+region = Rect2(112, 88, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = SubResource("lit")
+region = Rect2(224, 88, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = SubResource("lit")
+region = Rect2(336, 88, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_4"]
+atlas = SubResource("lit")
+region = Rect2(448, 88, 112, 44)
+
+[sub_resource type="AtlasTexture" id="Idle_5"]
+atlas = SubResource("lit")
+region = Rect2(560, 88, 112, 44)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Bud_0")
+}],
+"loop": true,
+"name": &"Bud",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Grow_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Grow_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Grow_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Grow_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Grow_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Grow_5")
+}],
+"loop": false,
+"name": &"Grow",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_5")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}]

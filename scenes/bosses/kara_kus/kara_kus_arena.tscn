@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/bayterek/eagle_effigy.tscn" id="effigy"]
 
 [ext_resource type="Script" path="res://scenes/bosses/kara_kus/eclipse.gd" id="eclipse"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/kara_kus/spirit_branch.tscn" id="branch"]
 
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
@@ -72,6 +73,38 @@ offset = Vector2(-20, -28)
 
 [node name="Effigy2" parent="." instance=ExtResource("effigy")]
 position = Vector2(1178, 0)
+
+[node name="Dal1" parent="." instance=ExtResource("branch")]
+position = Vector2(224, -48)
+side = 0
+
+[node name="Dal2" parent="." instance=ExtResource("branch")]
+position = Vector2(360, -96)
+side = 0
+
+[node name="Dal3" parent="." instance=ExtResource("branch")]
+position = Vector2(496, -48)
+side = 0
+
+[node name="Dal4" parent="." instance=ExtResource("branch")]
+position = Vector2(624, -96)
+side = 0
+
+[node name="Dal5" parent="." instance=ExtResource("branch")]
+position = Vector2(912, -96)
+side = 1
+
+[node name="Dal6" parent="." instance=ExtResource("branch")]
+position = Vector2(1056, -48)
+side = 1
+
+[node name="Dal7" parent="." instance=ExtResource("branch")]
+position = Vector2(1176, -96)
+side = 1
+
+[node name="Dal8" parent="." instance=ExtResource("branch")]
+position = Vector2(1328, -48)
+side = 1
 
 [node name="Door" type="StaticBody2D" parent="."]
 position = Vector2(-8, 0)

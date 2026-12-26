@@ -236,6 +236,7 @@ var _variants := {
 	yaprak_tac = ["res://tools/environment/bayterek_props.gd", "yaprak_tac"],
 	yayuci = ["res://tools/environment/bayterek_props.gd", "yayuci"],
 	kartal_sureti = ["res://tools/environment/bayterek_props.gd", "kartal_sureti"],
+	kut_dali = ["res://tools/environment/bayterek_props.gd", "kut_dali"],
 	kara_yavru = ["res://tools/environment/bayterek_props.gd", "yavru"],
 	bulut_kapi = ["res://tools/environment/bayterek_props.gd", "bulut_kapi"],
 	planted_gurz = ["res://tools/environment/bayterek_props.gd", "gurz"],

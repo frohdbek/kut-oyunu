@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/kara_kus/spirit_branch.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/kut_dali_frames.tres" id="frames"]
+
+[sub_resource type="RectangleShape2D" id="board"]
+size = Vector2(88, 5)
+
+[node name="SpiritBranch" type="StaticBody2D" groups=["spirit_branches", "spirit_seals", "spirit_sight", "traps"]]
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2.5)
+shape = SubResource("board")
+disabled = true
+one_way_collision = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+show_behind_parent = true
+sprite_frames = ExtResource("frames")
+animation = &"Bud"
+centered = false
+offset = Vector2(-56, -20)

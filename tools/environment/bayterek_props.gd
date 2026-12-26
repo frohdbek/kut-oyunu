@@ -14,6 +14,7 @@ const STAR: Array[Color] = [Color("232a52"), Color("3f4c84"), Color("7184c2"), C
 const IRON: Array[Color] = [Color("10131f"), Color("252b3d"), Color("434c64"), Color("8490aa")]
 const LEAF: Array[Color] = [Color("2c3a1c"), Color("55702a"), Color("8a9e38"), Color("d8cf66")]
 const BARK: Array[Color] = [Color("4a4550"), Color("8d8890"), Color("c4c0bf"), Color("f0ece4")]
+const KUT_LEAF: Array[Color] = [Color("17506e"), Color("2b8db0"), Color("63cfe4"), Color("d2f8ff")]
 const ROTTEN: Array[Color] = [Color("17120f"), Color("33281f"), Color("54432f"), Color("7d6748")]
 const DOWN: Array[Color] = [Color("2b2632"), Color("4f4757"), Color("7d7281"), Color("b0a5ab")]
 const SIZES := { ## kare, ayak
@@ -22,6 +23,7 @@ const SIZES := { ## kare, ayak
 	demir_kazik = [Vector2i(40, 300), Vector2(20, 150)], ay_bulutu = [Vector2i(140, 64), Vector2(70, 32)],
 	yaprak_tac = [Vector2i(120, 60), Vector2(60, 30)], yayuci = [Vector2i(160, 128), Vector2(66, 122)],
 	kartal_sureti = [Vector2i(48, 52), Vector2(24, 48)], yavru = [Vector2i(40, 32), Vector2(20, 28)],
+	kut_dali = [Vector2i(112, 44), Vector2(56, 20)],
 	bulut_kapi = [Vector2i(56, 128), Vector2(28, 122)], gurz = [Vector2i(48, 40), Vector2(24, 36)], elbise = [Vector2i(56, 64), Vector2(28, 60)],
 }
 
@@ -49,6 +51,12 @@ func animations() -> Dictionary:
 			return {
 				Idle = {fps = 3.0, loop = true, frames = [pose({chirp = 0.0}), pose({chirp = 0.0, wave = 0.5})]},
 				Chirp = {fps = 7.0, loop = true, frames = [pose({chirp = 1.0}), pose({chirp = 0.2, wave = 0.5}), pose({chirp = 1.0, wave = 0.25}), pose({chirp = 0.0, wave = 0.75})]},
+			}
+		"kut_dali":
+			return {
+				Bud = {fps = 1.0, loop = true, frames = [pose({grow = 1.0})]},
+				Grow = {fps = 16.0, loop = false, frames = [0.2, 0.45, 0.7, 0.9, 1.06, 1.0].map(func(g: float) -> Dictionary: return pose({grow = g}))},
+				Idle = {fps = 5.0, loop = true, frames = range(6).map(func(i: int) -> Dictionary: return pose({grow = 1.0, wave = i / 6.0}))},
 			}
 		"yayuci", "bulut_kapi":
 			return waves(8, 6.0)
@@ -260,6 +268,41 @@ func _kartal_sureti(canvas: Canvas, _p: Dictionary) -> void:
 	canvas.line(Vector2(-5, -24), Vector2(5, -20), Palette.CRIMSON[2], true)
 	canvas.line(Vector2(-5, -20), Vector2(5, -24), Palette.CRIMSON[1], true)
 	canvas.outline()
+
+
+## Yuvanın kut dalı: tomurcuktan iki yana uzayan ak kayın dalı, ucunda gök yaprak. Basılan yer üstüdür (y 0).
+func _kut_dali(canvas: Canvas, p: Dictionary) -> void:
+	var grow: float = p.get("grow", 1.0)
+	if grow > 0.0:
+		for side: float in [-1.0, 1.0]:
+			var last := Vector2(0, 4)
+			for i in range(1, 13):
+				var t := i / 12.0
+				if t > grow:
+					break
+				var at := Vector2(46.0 * t * side, 4.0 - t * 1.0)
+				canvas.capsule(last, at + Vector2(0, noise(i, 5.0) * 1.2), lerpf(4.6, 2.2, t), lerpf(4.6, 2.2, t), BARK)
+				last = at
+			for i in 5: # Dalın altından sarkan ince sürgünler
+				var t := 0.18 + i * 0.18
+				if t < grow:
+					var from := Vector2(46.0 * t * side, 6)
+					var to := from + Vector2(5.0 * side + sin(p.wave * TAU + i) * 1.0, 6.0 + noise(i, 3.0) * 5.0) * minf((grow - t) * 5.0, 1.0)
+					canvas.line(from, to, BARK[1])
+					canvas.capsule(to, to + Vector2(2.5 * side, 4.5), 1.9, 0.6, KUT_LEAF)
+			for i in 7:
+				var t := 0.12 + i * 0.14
+				if t < grow:
+					var at := Vector2(46.0 * t * side, 0.0)
+					canvas.line(at + Vector2(0, 1 + i % 3), at + Vector2((2.0 + i % 2) * side, 1 + i % 3), TIMBER[1], true)
+			if grow > 0.8: # Ucu göğe kıvrılır
+				canvas.capsule(last, last + Vector2(5 * side, -5), 2.0, 1.0, BARK)
+				for i in 3:
+					var tip := last + Vector2((5 + i * 1.5) * side, -5 - i * 3.0 + sin(p.wave * TAU + i) * 0.8)
+					canvas.capsule(tip, tip + Vector2((4.5 if i % 2 == 0 else -4.0) * side, -2.5), 1.9, 0.6, KUT_LEAF)
+	canvas.ellipse(Vector2(0, 2), Vector2(5.0, 4.4), KUT_LEAF)
+	canvas.line(Vector2(0, -3), Vector2(0, 5), KUT_LEAF[3], true)
+	canvas.outline(Color("1d2a45"))
 
 
 ## Kara Kuş'un yavrusu: tüyü yeni çıkan, koca ağızlı.
