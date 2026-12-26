@@ -125,7 +125,7 @@ func _physics_process(delta: float) -> void:
 		vanish()
 	_hoof_left -= delta
 	if is_busy() and nearest < 300.0 and _hoof_left <= 0.0:
-		_hoof_left = 0.13
+		_hoof_left = 0.17
 		AudioManager.play_at(&"hoof", Vector2(center + signf(_heads[0].x - center) * minf(nearest, 200.0), global_position.y))
 
 

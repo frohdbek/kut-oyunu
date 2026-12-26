@@ -327,7 +327,7 @@ func _follow_rider() -> void:
 func _gallop_sound(delta: float) -> void:
 	_hoof_left -= delta
 	if _hoof_left <= 0.0:
-		_hoof_left = 0.32
+		_hoof_left = 0.54
 		AudioManager.play_at(&"hoof", global_position)
 
 
