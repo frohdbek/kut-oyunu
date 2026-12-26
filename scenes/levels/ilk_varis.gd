@@ -6,16 +6,16 @@ extends Node
 
 signal finished
 
-## Bölüm dosyasının adı → kameranın baktığı nokta (px), uzaktaki iz, söz.
+## Bölüm dosyasının adı → kameranın baktığı nokta (px), uzaktaki iz, söz, ses.
 const VISTAS := {
-	"mezar_yolu": {"aim": Vector2(690, 176), "sign": UzakIz.Kind.LAMPS, "line": "Kandilleri biri söndürüyor. Yürüyerek değil."},
-	"kurgan_yazisi": {"aim": Vector2(700, 190), "sign": UzakIz.Kind.STONES, "line": "Taşları biri saymış. Sonuncusunun ışığı yok."},
-	"kara_orman": {"aim": Vector2(620, 240), "sign": UzakIz.Kind.EYES, "line": "Yedi çift göz, tek bir gövde."},
-	"tepegoz_magarasi": {"aim": Vector2(760, 230), "sign": UzakIz.Kind.MOUNTAIN, "line": "Dağ uyuyor. Gözü uyumuyor."},
-	"ak_yazi": {"aim": Vector2(640, 180), "sign": UzakIz.Kind.ROOT, "line": "Işık köke iniyor. Geri çıkmıyor."},
-	"bayterek_dallari": {"aim": Vector2(330, 2330), "sign": UzakIz.Kind.WING, "line": "Yukarıda biri, geleni çoktan gördü."},
-	"yer_ucu": {"aim": Vector2(700, 200), "sign": UzakIz.Kind.RIFT, "line": "Yer burada bitiyor. Altında bir şey soluyor."},
-	"tamu": {"aim": Vector2(560, 200), "sign": UzakIz.Kind.HORNS, "line": "Burada kimse kovalanmaz. Beklenir."},
+	"mezar_yolu": {"sound": &"varis_mezar_yolu", "aim": Vector2(690, 176), "sign": UzakIz.Kind.LAMPS, "line": "Kandilleri biri söndürüyor. Yürüyerek değil."},
+	"kurgan_yazisi": {"sound": &"varis_kurgan_yazisi", "aim": Vector2(700, 190), "sign": UzakIz.Kind.STONES, "line": "Taşları biri saymış. Sonuncusunun ışığı yok."},
+	"kara_orman": {"sound": &"varis_kara_orman", "aim": Vector2(620, 240), "sign": UzakIz.Kind.EYES, "line": "Yedi çift göz, tek bir gövde."},
+	"tepegoz_magarasi": {"sound": &"varis_tepegoz_magarasi", "aim": Vector2(760, 230), "sign": UzakIz.Kind.MOUNTAIN, "line": "Dağ uyuyor. Gözü uyumuyor."},
+	"ak_yazi": {"sound": &"varis_ak_yazi", "aim": Vector2(640, 180), "sign": UzakIz.Kind.ROOT, "line": "Işık köke iniyor. Geri çıkmıyor."},
+	"bayterek_dallari": {"sound": &"varis_bayterek_dallari", "aim": Vector2(330, 2330), "sign": UzakIz.Kind.WING, "line": "Yukarıda biri, geleni çoktan gördü."},
+	"yer_ucu": {"sound": &"varis_yer_ucu", "aim": Vector2(700, 200), "sign": UzakIz.Kind.RIFT, "line": "Yer burada bitiyor. Altında bir şey soluyor."},
+	"tamu": {"sound": &"varis_tamu", "aim": Vector2(560, 200), "sign": UzakIz.Kind.HORNS, "line": "Burada kimse kovalanmaz. Beklenir."},
 }
 const GLIDE := 2.8 ## Kameranın manzaraya kayışı, sn
 const HOLD := 5.6 ## Manzarada kalışı
@@ -50,7 +50,7 @@ func play(at: Level) -> void:
 	player.shelter(GLIDE + HOLD + BACK + 1.5)
 	level.hud.set_cinematic(true)
 	var bars := _make_bars(vista.line)
-	AudioManager.play(StringName("varis_" + level.scene_file_path.get_file().get_basename()))
+	AudioManager.play(vista.sound)
 	await _wait(0.7)
 	player.camera.position_smoothing_enabled = false
 	var rig := ObaVaris.RemoteCamera.new()

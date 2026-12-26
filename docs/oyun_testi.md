@@ -248,10 +248,10 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 
 ## 31. BÜTÜN OYUN (5. tur, KUT-hikaye-17)
 
-- [ ] **OT-154** Her boss'tan sonra kısa ara sahne ya da sessiz an: hikâyeyi ilerletsin, yeni bir soru bıraksın.
-- [ ] **OT-155** Her bölgeye ilk girişte manzara, bölge adı, kendine özgü ses; uzakta merak edilecek bir şey.
-- [ ] **OT-156** Üç zorluk: Kolay, Orta, Zor. Şimdiki hâl Zor; uyarı süreleri de değişir.
-- [ ] **OT-157** Her boss için form form değiştirilebilir müzik yuvası; docs/muzik_listesi.md.
+- [x] **OT-154** Her boss'tan sonra kısa ara sahne ya da sessiz an: hikâyeyi ilerletsin, yeni bir soru bıraksın.
+- [x] **OT-155** Her bölgeye ilk girişte manzara, bölge adı, kendine özgü ses; uzakta merak edilecek bir şey.
+- [x] **OT-156** Üç zorluk: Kolay, Orta, Zor. Şimdiki hâl Zor; uyarı süreleri de değişir.
+- [x] **OT-157** Her boss için form form değiştirilebilir müzik yuvası; docs/muzik_listesi.md.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -440,5 +440,10 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-151:** Üçüncü formda ana havada hiç yaralanmaz; ancak iki yavru birden çözülünce iner. Ay süzülüşünün sonundaki bedava açıklık kalktı.
 - **OT-152:** Yavrudan ananın göğsüne kara bir ip uzanır, savaşın açılışı onu gösterir. Tahta suretler kalktı. Yuva ve gök yeniden çizildi. Bu arada bir hata çıktı: ruh yavrunun düğümünü yerden dolayı hiç göremiyordu, düzeldi.
 - **OT-153:** Kısa ara sahne ve yeni zafer ekranı; otağın ateşleri artık zaferden sonra da sönük kalır.
+
+- **OT-154:** Kamera boss'un düştüğü yerde kalır, orada bir iz belirir, iki kısa söz okunur: ilki hikâyeyi ilerletir, ikincisi soru bırakır. Kara Kuş ölmez, yuvasında oturur. Domuz ile Erlik'in kendi sahneleri zaten vardı.
+- **OT-155:** Mezar Yolu, Kurgan Yazısı, Kara Orman, Tepegöz'ün Mağarası, Ak Yazı, Bayterek, Yer Ucu ve Tamu'ya geçitten ilk girişte on bir saniyelik varış sahnesi. Oba'nın kendi varışı vardı. Eski kayıtta gezilmiş bölgede oynamaz.
+- **OT-156:** Gelen hasar ×0,5 / 0,75 / 1, düşman canı ×0,7 / 0,85 / 1, uyarı süresi ×1,45 / 1,2 / 1. Yeni Oyun'da sorulur, duraklatma menüsünden değişir. Düşme hasarı her zorlukta aynıdır.
+- **OT-157:** Her boss formunun kendi yuvası var; parça KUT.exe'nin yanındaki `muzik` klasöründen de okunur. Liste ve süreler `docs/muzik_listesi.md` içinde.
 
 ## Ertelenenler
