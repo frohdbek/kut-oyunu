@@ -1,0 +1,74 @@
+# OT-139: bu dosyayı orman_ot139b.js üretir
+stretch 217 102
+fill 204 24 204 24 =
+fill 217 0 318 23 _
+fill 217 0 318 23 ,
+fill 217 0 217 18 #
+fill 217 19 217 23 w
+fill 319 0 319 23 _
+fill 319 0 319 23 ,
+fill 217 24 318 31 #
+fill 217 32 318 57 S
+fill 223 24 244 32 _
+fill 223 24 244 32 ,
+add GolSuyu1 res://scenes/objects/traps/black_water.tscn 3744 384 size=Vector2(352,144) attack=Resource("res://data/attacks/trap_gol.tres") deep=Color(0.016,0.04,0.062,1) face=Color(0.07,0.15,0.19,1) shine=Color(0.42,0.62,0.64,1)
+add AyGolu1 res://scenes/objects/orman/ay_golu.tscn 3744 384 size=Vector2(352,140) phase=0.0 arena=@YelbegenArena
+add GolDali1_1 res://scenes/objects/orman/gol_dali.tscn 3624 358 is_plain=true
+add GolDali1_2 res://scenes/objects/orman/gol_dali.tscn 3691 336 
+add GolDali1_3 res://scenes/objects/orman/gol_dali.tscn 3762 355 
+add GolDali1_4 res://scenes/objects/orman/gol_dali.tscn 3816 323 
+add GolDali1_5 res://scenes/objects/orman/gol_dali.tscn 3880 349 
+fill 250 24 273 32 _
+fill 250 24 273 32 ,
+add GolSuyu2 res://scenes/objects/traps/black_water.tscn 4192 384 size=Vector2(384,144) attack=Resource("res://data/attacks/trap_gol.tres") deep=Color(0.016,0.04,0.062,1) face=Color(0.07,0.15,0.19,1) shine=Color(0.42,0.62,0.64,1)
+add AyGolu2 res://scenes/objects/orman/ay_golu.tscn 4192 384 size=Vector2(384,140) phase=0.0 arena=@YelbegenArena
+add GolDali2_1 res://scenes/objects/orman/gol_dali.tscn 4050 355 
+add GolDali2_2 res://scenes/objects/orman/gol_dali.tscn 4120 330 
+add GolDali2_3 res://scenes/objects/orman/gol_dali.tscn 4174 301 
+add GolDali2_4 res://scenes/objects/orman/gol_dali.tscn 4248 342 
+add GolDali2_5 res://scenes/objects/orman/gol_dali.tscn 4322 358 
+add GolDali2_6 res://scenes/objects/orman/gol_dali.tscn 4366 330 
+fill 280 24 289 32 _
+fill 280 24 289 32 ,
+add GolSuyu3 res://scenes/objects/traps/black_water.tscn 4560 384 size=Vector2(160,144) attack=Resource("res://data/attacks/trap_gol.tres") deep=Color(0.016,0.04,0.062,1) face=Color(0.07,0.15,0.19,1) shine=Color(0.42,0.62,0.64,1)
+add AyGolu3 res://scenes/objects/orman/ay_golu.tscn 4560 384 size=Vector2(160,140) phase=0.0 arena=@YelbegenArena
+fill 293 24 302 32 _
+fill 293 24 302 32 ,
+add GolSuyu4 res://scenes/objects/traps/black_water.tscn 4768 384 size=Vector2(160,144) attack=Resource("res://data/attacks/trap_gol.tres") deep=Color(0.016,0.04,0.062,1) face=Color(0.07,0.15,0.19,1) shine=Color(0.42,0.62,0.64,1)
+add AyGolu4 res://scenes/objects/orman/ay_golu.tscn 4768 384 size=Vector2(160,140) phase=0.0 arena=@YelbegenArena
+add GolKopru1 res://scenes/objects/spirit/root_bridge.tscn 4560 384 rest_length=0.12
+add GolKopru2 res://scenes/objects/spirit/root_bridge.tscn 4768 384 rest_length=0.12
+add GolDugumu1 res://scenes/objects/orman/gol_dugumu.tscn 4578 326 seal_id="gol_1" bound=@GolKopru1
+add GolDugumu2 res://scenes/objects/orman/gol_dugumu.tscn 4798 336 seal_id="gol_2" bound=@GolKopru2
+add DugumBak res://scenes/objects/lore_spot.tscn 4424 384 lines=PackedStringArray("Suyun\siçinde\sbir\sdüğüm\syanıyor.\sSuyun\süstünde\syok.",\s"Dibe\sinmene\sgerek\syok:\ssu\saltta\sne\sgösterirse,\süstte\sde\sodur.") flag="orman:gol_dugumu"
+add GolSozu res://scenes/objects/orman/gol_sozu.tscn 3504 298 room=Rect2(3456,256,260,160)
+add GolBak res://scenes/objects/lore_spot.tscn 3512 384 lines=PackedStringArray("Dal\skaranlıkta\syok,\ssuda\svar.",\s"Ay\sısırılınca\ssuda\sda\skalmıyor.\sBiraz\sbekleyince\sgeri\sgeliyor.") flag="orman:ay_golu"
+add YankiGol res://scenes/objects/spirit/spirit_echo.tscn 3966 368 line="Ay\sher\say\syaralanırdı,\sÜlgen\ssarardı.\sBu\syarayı\ssaran\syok."
+add GolCam1 res://scenes/objects/decor/dark_pine.tscn 3496 384 
+add GolCam2 res://scenes/objects/decor/dark_pine.tscn 3544 384 
+add GolCam3 res://scenes/objects/decor/dark_pine.tscn 3944 384 
+add GolCam4 res://scenes/objects/decor/dark_pine.tscn 3992 384 
+add GolCam5 res://scenes/objects/decor/dark_pine.tscn 4408 384 
+add GolCam6 res://scenes/objects/decor/dark_pine.tscn 4472 384 
+add GolCam7 res://scenes/objects/decor/dark_pine.tscn 4888 384 
+add GolCam8 res://scenes/objects/decor/dark_pine.tscn 5032 384 
+add GolMantar1 res://scenes/objects/decor/glow_mushrooms.tscn 3528 384 
+add GolMantar2 res://scenes/objects/decor/glow_mushrooms.tscn 3938 384 
+add GolMantar3 res://scenes/objects/decor/glow_mushrooms.tscn 3986 384 
+add GolMantar4 res://scenes/objects/decor/glow_mushrooms.tscn 4402 384 
+add GolMantar5 res://scenes/objects/decor/glow_mushrooms.tscn 4456 384 
+add GolMantar6 res://scenes/objects/decor/glow_mushrooms.tscn 4664 384 
+add GolMantar7 res://scenes/objects/decor/glow_mushrooms.tscn 4872 384 
+add GolSazi1 res://scenes/objects/decor/reeds.tscn 3560 384 
+add GolSazi2 res://scenes/objects/decor/reeds.tscn 3928 384 
+add GolSazi3 res://scenes/objects/decor/reeds.tscn 3998 384 
+add GolSazi4 res://scenes/objects/decor/reeds.tscn 4392 384 
+add GolSazi5 res://scenes/objects/decor/reeds.tscn 4478 384 
+add GolSazi6 res://scenes/objects/decor/reeds.tscn 4862 384 
+add GolKutuk res://scenes/objects/decor/stump.tscn 4450 384 
+add KabukEv res://scenes/objects/orman/kabuk_ev.tscn 4965 384 
+add AvciKayak res://scenes/objects/orman/kayak.tscn 5022 384 
+add AvciAtesi res://scenes/objects/decor/campfire.tscn 4917 384 
+add AyDiregi res://scenes/objects/orman/centik_diregi.tscn 4888 384 
+add AgacAvci res://scenes/objects/rest/yuvali_cam.tscn 5074 384 tree_id="avci_evi" guide_lines=PackedStringArray("Avcı\sayı\ssayardı.\sAy\sbitince\ssaymaktan\svazgeçti.","Yedi\sboyun,\sbir\ssoluk.\sRuhun\sonu\sgörür.","Uyuyor.\sSen\suyanık\sgir.")
+add AvciBak res://scenes/objects/lore_spot.tscn 4891 384 lines=PackedStringArray("Her\say\siçin\sbir\sçentik.\sSonuncusu\syarım:\so\say\syarım\skalmış.",\s"Altına\syedi\sküçük\sçizgi\satılmış.\sAvcı\sboyunları\ssaymış,\sdönüp\sgelmemiş.") flag="orman:avci"

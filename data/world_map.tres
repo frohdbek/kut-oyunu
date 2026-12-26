@@ -98,14 +98,14 @@ regions = Array[Dictionary]([{
 }
 }, {
 &"boss": {
-&"at": Vector2(218, 24),
+&"at": Vector2(320, 24),
 &"id": "yelbegen",
 &"level": "res://scenes/levels/orman/kara_orman.tscn"
 },
 &"color": Color(0.4117647, 0.5137255, 0.2901961, 1),
 &"exits": {
 "mezar_orman": Vector2(4.5, 24),
-"orman_magara": Vector2(261.5, 24),
+"orman_magara": Vector2(363.5, 24),
 "yazi_orman": Vector2(3, 15)
 },
 &"id": "kara_orman",
@@ -114,12 +114,14 @@ regions = Array[Dictionary]([{
 &"name": "Kara Orman",
 &"offset": Vector2(521, 54),
 &"posts": {},
-&"rect": Rect2i(0, 0, 264, 58),
+&"rect": Rect2i(0, 0, 366, 58),
 &"tree_names": {
+"avci_evi": "Avcının evi",
 "orman_agzi": "Orman ağzı",
 "orman_ici": "Orman içi"
 },
 &"trees": {
+"avci_evi": Vector2(317, 24),
 "orman_agzi": Vector2(22, 24),
 "orman_ici": Vector2(150, 24)
 }
@@ -138,7 +140,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
 &"name": "Tepegöz'ün Mağarası",
-&"offset": Vector2(662, 54),
+&"offset": Vector2(713, 54),
 &"posts": {},
 &"rect": Rect2i(0, 0, 196, 78),
 &"tree_names": {
@@ -160,7 +162,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/yazi/ak_yazi.tscn",
 &"name": "Ak Yazı",
-&"offset": Vector2(769, 56),
+&"offset": Vector2(820, 56),
 &"posts": {
 "ak_bati": Vector2(18, 20),
 "ak_dogu": Vector2(331.5, 20)
@@ -187,7 +189,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/bayterek/bayterek_dallari.tscn",
 &"name": "Bayterek'in Dalları",
-&"offset": Vector2(968, 4),
+&"offset": Vector2(1019, 4),
 &"posts": {},
 &"rect": Rect2i(0, 16, 110, 154),
 &"tree_names": {
@@ -209,7 +211,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/yer_ucu/yer_ucu.tscn",
 &"name": "Yer Ucu",
-&"offset": Vector2(1032, 56),
+&"offset": Vector2(1083, 56),
 &"posts": {
 "yer_ucu": Vector2(31, 20)
 },
@@ -235,7 +237,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/tamu/tamu.tscn",
 &"name": "Tamu",
-&"offset": Vector2(1171, 72),
+&"offset": Vector2(1222, 72),
 &"posts": {},
 &"rect": Rect2i(0, 0, 240, 110),
 &"tree_names": {
@@ -256,7 +258,7 @@ regions = Array[Dictionary]([{
 &"is_under": false,
 &"level": "res://scenes/levels/kok/kokun_dibi.tscn",
 &"name": "Kökün Dibi",
-&"offset": Vector2(1300, 113),
+&"offset": Vector2(1351, 113),
 &"posts": {},
 &"rect": Rect2i(0, 0, 59, 28),
 &"tree_names": {},

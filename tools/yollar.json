@@ -381,6 +381,42 @@
      [206, 24],
      [214, 24],
      {
+      "yer": "Ay gölü"
+     },
+     [221.5, 24],
+     "GolDali1_1",
+     "GolDali1_2",
+     "GolDali1_3",
+     "GolDali1_4",
+     "GolDali1_5",
+     [247, 24],
+     [249, 24],
+     "GolDali2_1",
+     "GolDali2_2",
+     "GolDali2_3",
+     "GolDali2_4",
+     "GolDali2_5",
+     "GolDali2_6",
+     [276, 24],
+     [279, 24],
+     {
+      "dugum": "GolDugumu1",
+      "ara": []
+     },
+     [291, 24],
+     {
+      "dugum": "GolDugumu2",
+      "ara": []
+     },
+     [304.5, 24],
+     {
+      "yer": "Avcının evi"
+     },
+     [307, 24],
+     {
+      "dinlen": "AgacAvci"
+     },
+     {
       "arena": "YelbegenArena"
      }
     ],
@@ -403,12 +439,12 @@
   "bolumler": [
    {
     "sahne": "res://scenes/levels/orman/kara_orman.tscn",
-    "basla": [250, 24],
+    "basla": [352, 24],
     "duraklar": [
      {
       "yer": "Orman çıkışı"
      },
-     [259, 24]
+     [361, 24]
     ]
    },
    {
@@ -709,6 +745,63 @@
       ]
      },
      [97, 64]
+    ]
+   }
+  ]
+ },
+ "orman_gol": {
+  "gelisim": {
+   "vitality": 4,
+   "strength": 3,
+   "endurance": 3
+  },
+  "bayrak": [
+   "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/orman/kara_orman.tscn",
+    "basla": [214, 24],
+    "duraklar": [
+     {
+      "yer": "Ay gölü"
+     },
+     [221.5, 24],
+     "GolDali1_1",
+     "GolDali1_2",
+     "GolDali1_3",
+     "GolDali1_4",
+     "GolDali1_5",
+     [247, 24],
+     [249, 24],
+     "GolDali2_1",
+     "GolDali2_2",
+     "GolDali2_3",
+     "GolDali2_4",
+     "GolDali2_5",
+     "GolDali2_6",
+     [276, 24],
+     [279, 24],
+     {
+      "dugum": "GolDugumu1",
+      "ara": []
+     },
+     [291, 24],
+     {
+      "dugum": "GolDugumu2",
+      "ara": []
+     },
+     [304.5, 24],
+     {
+      "yer": "Avcının evi"
+     },
+     [307, 24],
+     {
+      "dinlen": "AgacAvci"
+     },
+     {
+      "arena": "YelbegenArena"
+     }
     ]
    }
   ]

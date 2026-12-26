@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/orman/ay_golu.gd" id="1"]
+
+[sub_resource type="CanvasItemMaterial" id="own"]
+light_mode = 1
+
+[node name="AyGolu" type="Node2D"]
+z_index = 4
+material = SubResource("own")
+script = ExtResource("1")

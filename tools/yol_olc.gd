@@ -213,7 +213,7 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 			held = 0
 			await _step()
 			continue
-		if _must_shelter():
+		if _must_shelter() or _must_wait_moon():
 			_release()
 			await _step()
 			continue
@@ -237,7 +237,7 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 		var edge := grounded and not _floor_ahead(side)
 		_hold(&"move_left", side < 0 and absf(away.x) > 4.0)
 		_hold(&"move_right", side > 0 and absf(away.x) > 4.0)
-		var dash: bool = sprint or absf(away.x) > 90.0 and absf(away.y) < 20.0 and player.stamina.current > 30.0
+		var dash: bool = sprint and absf(away.x) > 70.0 or absf(away.x) > 90.0 and absf(away.y) < 20.0 and player.stamina.current > 30.0
 		_hold(&"roll", dash and i > 0 and not _in_storm()) # Kısa basış takladır: ateşin dibinden kaymasın
 		held -= 1
 		if grounded and held < -3 and (edge and absf(away.x) > 20.0 and away.y < 52.0 and (away.y < 20.0 or leaps < 2) or away.y < -8.0 and absf(away.x) < 24.0 or player.is_on_wall()):
@@ -258,6 +258,16 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 	return false
 
 
+## Ay ısırıkken yansı yoktur: gölün başında ya da dalda durup bekler.
+func _must_wait_moon() -> bool:
+	if not player.is_on_floor():
+		return false
+	for lake in get_nodes_in_group(&"ay_golu"):
+		if lake._is_inside and lake.light < 0.5:
+			return true
+	return false
+
+
 ## Ninni kesilmek üzereyken ya da kesikken durur.
 func _must_hush() -> bool:
 	for hall in get_nodes_in_group(&"ninni"):
@@ -267,7 +277,7 @@ func _must_hush() -> bool:
 
 
 func _in_storm() -> bool:
-	return get_nodes_in_group(&"sac_sagnagi").any(func(storm: Node) -> bool: return storm._is_inside)
+	return (get_nodes_in_group(&"sac_sagnagi") + get_nodes_in_group(&"ay_golu")).any(func(storm: Node) -> bool: return storm._is_inside)
 
 
 ## Saç sağnağı: ateşin dibindeyken, bir sonraki ateşe yetişemeyecekse bekler.

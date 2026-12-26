@@ -154,6 +154,10 @@ var _props := {
 
 ## Aynı betiğin türleri: ad → [betik, `kind`].
 var _variants := {
+	gol_dali = ["res://tools/environment/orman_props.gd", "gol_dali"],
+	kabuk_ev = ["res://tools/environment/orman_props.gd", "kabuk_ev"],
+	centik_diregi = ["res://tools/environment/orman_props.gd", "centik_diregi"],
+	kayak = ["res://tools/environment/orman_props.gd", "kayak"],
 	asili_besik = ["res://tools/environment/mezar_props.gd", "besik"],
 	sac_perde = ["res://tools/environment/mezar_props.gd", "sac_perde"],
 	can_kandili = ["res://tools/environment/mezar_props.gd", "can_kandili"],

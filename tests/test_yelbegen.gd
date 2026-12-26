@@ -81,11 +81,13 @@ func _test_thorns() -> void:
 
 func _test_start() -> void:
 	_check("uyuyor, savaş başlamadı", not _arena.is_fighting and _state() == "Idle")
+	_player.respawn(_level.get_node("AgacAvci").position) # Ay gölünü test_ay_golu dener
+	await _frames(5)
 	_key(KEY_D, true)
 	await _until(func() -> bool: return _arena.is_fighting, 500)
 	_key(KEY_D, false)
 	await _frames(5)
-	_check("dikenlerden arenaya yürününce uyanıyor", _arena.is_fighting and _state() == "Rise" and _level.hud.boss_panel.visible)
+	_check("avcının evinden arenaya yürününce uyanıyor", _arena.is_fighting and _state() == "Rise" and _level.hud.boss_panel.visible)
 	_check("uyanırken soluğu koparılamıyor", not _boss.breath.can_be_untied())
 	await _until(func() -> bool: return _state() == "Chase", 200)
 	_check("doğrulup yürüyor", _state() == "Chase")

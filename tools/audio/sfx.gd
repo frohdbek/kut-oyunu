@@ -7,7 +7,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 
 ## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
 const PEAKS := {
-	ninni = -13.0, ninni_kesik = -9.0, sac_gerilme = -11.0, sac_kamci = -6.0, sac_cekil = -10.0, tirnak_surt = -13.0, al_soluk_1 = -14.0, al_soluk_2 = -14.0, al_gulus = -13.0, can_al = -11.0, can_koy = -9.0, besik_gicir = -19.0,
+	ay_isirik = -9.0, ay_donus = -14.0, ninni = -13.0, ninni_kesik = -9.0, sac_gerilme = -11.0, sac_kamci = -6.0, sac_cekil = -10.0, tirnak_surt = -13.0, al_soluk_1 = -14.0, al_soluk_2 = -14.0, al_gulus = -13.0, can_al = -11.0, can_koy = -9.0, besik_gicir = -19.0,
 	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, varis_mezar_yolu = -8.0, varis_kurgan_yazisi = -8.0, varis_kara_orman = -7.0, varis_tepegoz_magarasi = -6.0, varis_ak_yazi = -8.0, varis_bayterek_dallari = -7.0, varis_yer_ucu = -7.0, varis_tamu = -6.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	sword_loosen = -7.0, sword_wake = -9.0, sword_free = -5.0, sword_kut = -6.0, head_thud = -7.0, sling_whirl = -13.0, sling_cast = -10.0, sling_stone_break = -13.0, sapanci_alert = -11.0, bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
@@ -2317,6 +2317,26 @@ func varis_tamu() -> Synth:
 
 
 # --- Mezar Yolu'nun dibi (OT-139): Albastı görünmez, duyulur [YORUM]
+
+## Yelbegen uzakta ayı ısırır: kuru bir çatırtı, ardından inen derin soluk.
+func ay_isirik() -> Synth:
+	var s := Synth.new(2.4, false, 431)
+	for i in 4:
+		s.noise(0.02 + i * 0.05, 0.09, 2600.0 - i * 380.0, 700.0, 1.6, 0.9 - i * 0.14, 0.002, 0.03)
+	s.drum(0.05, 0.9, 46.0, 0.5)
+	s.voice(0.25, 1.5, [92.0, 70.0, 52.0], [[[420.0, 260.0], 5.0, 1.0], [[900.0, 500.0], 7.0, 0.3]], 0.5, 0.35, 0.8, 0.02, 0.8)
+	s.reverb(0.6, 2.0)
+	return s
+
+
+## Ay ağızdan kurtulur: suda ince bir çınlama.
+func ay_donus() -> Synth:
+	var s := Synth.new(1.6, false, 432)
+	for i in 4:
+		s.tone(i * 0.09, 0.9, 520.0 * [1.0, 1.25, 1.5, 2.0][i], 520.0 * [1.0, 1.25, 1.5, 2.0][i], 0.16, 0.01, 0.7, [[1.0, 1.0], [2.01, 0.3]])
+	s.reverb(0.6, 1.6)
+	return s
+
 
 ## Ninni: kısık, genizden, sözsüz bir kadın sesi; ezgi inici ve üç notada döner. Altında beşiğin gıcırtısı.
 func ninni() -> Synth:
