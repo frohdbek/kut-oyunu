@@ -3,6 +3,8 @@
 > **Durum: seçildi (1A, 2A, 3A) ve oyuna işlendi (2026-12-24).** Öteki öneriler de olduğu gibi girdi. "Şimdi" sütunu eski sözlerdir. Hikâye [hikaye_son.md](hikaye_son.md)'ye göre.
 > Süslü ayraç içindekiler tuştur; oyuncunun atadığı tuş orada görünür. Uzun çizgiyle (—) başlayan sözleri Asena söyler.
 
+> **5. turda (2026-12-26):** Yeni sözler: "Batıda gözcü ateşi göründü. Nöbet yerin orası." · "Aşağıda biri ağaç kesiyor. Gecenin bu vaktinde." · "Taşların arasında birileri duruyor. Obadan değiller." · "Kırık Yay. Üst kolu çatlak, iple sarılmış. Birkaç atış ya dayanır ya dayanmaz." · "Kırık Yay ikiye ayrıldı." · "Obadan ışıklar kalkıyor. Uyuyanların kutu göğe çekiliyor." · "Ateş geçip gitmiş. Ses yok." · "Kapılar açık. Obadan kimse yok." Son hâli `giris_metni.gd` içindedir.
+
 Giriş üç soru bırakır: **kayını kim kesti, ben kimim, neden ölmedim?** Hiçbirini cevaplamaz. Han, adak, kam soyu ve alp'in adı anılmaz.
 Ölü kam da burada konuşmaz, çünkü onunla Kurgan Yazısı'nda karşılaşılır.
 

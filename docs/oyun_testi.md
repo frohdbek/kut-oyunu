@@ -204,22 +204,22 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 
 ## 28. GİRİŞ (5. tur, KUT-hikaye-14)
 
-- [ ] **OT-119** Arkadaki oba arka planla azıcık hareket etsin, uzakta olduğu anlaşılsın.
-- [ ] **OT-120** Çadırlar alp'e göre büyüsün.
-- [ ] **OT-121** Alp'in yürüyüşü yumuşasın.
-- [ ] **OT-122** Ata dolgun sesler: kişneme, soluma, nal.
-- [ ] **OT-123** Yılkının kaçışından domuza kadar daha uzun, sessiz bir gerilim.
-- [ ] **OT-124** Domuzun girişi daha ağır ve ürpertici.
-- [ ] **OT-125** Domuz arenasında kamera uzaklaşsın, pikseller bozulmasın.
-- [ ] **OT-126** Domuzdan sonra yol belli olsun: gözcü ateşi uzaktan görünsün, kısa söz yön versin.
-- [ ] **OT-127** Ateş, uyku ve gece uyanış aynı yerde, kesintisiz. Bölüm gerçektir, rüya izlenimi kalmasın.
-- [ ] **OT-128** Talimatlar engelden hemen önce çıksın.
-- [ ] **OT-129** Düşmanlar birden belirmesin: önce uzaktan görülen kolay düşmanlar, sonra ara sahne, sonra asıl tehlike.
-- [ ] **OT-130** Ödünç yayın adı "Kırık Yay"; kırılmak üzere olduğu görünsün (çatlak, gıcırtı, kıymık).
-- [ ] **OT-131** Kırılan nesnelerden düşen yarmak burada anlatılsın.
-- [ ] **OT-132** Kutun kopuşu dövüş öğreticisinden sonra, girişin doruğunda: kayın devrilir, obadakilerin kutu göğe çekilir, sıra alp'e gelir. Hanın suçu ele verilmesin.
-- [ ] **OT-133** Asena'nın gelişi ve ilk ölüm etkileyici ara sahneler olsun.
-- [ ] **OT-134** Yanan obaya varış ayrı bir ara sahne olsun.
+- [x] **OT-119** Arkadaki oba arka planla azıcık hareket etsin, uzakta olduğu anlaşılsın.
+- [x] **OT-120** Çadırlar alp'e göre büyüsün.
+- [x] **OT-121** Alp'in yürüyüşü yumuşasın.
+- [x] **OT-122** Ata dolgun sesler: kişneme, soluma, nal.
+- [x] **OT-123** Yılkının kaçışından domuza kadar daha uzun, sessiz bir gerilim.
+- [x] **OT-124** Domuzun girişi daha ağır ve ürpertici.
+- [x] **OT-125** Domuz arenasında kamera uzaklaşsın, pikseller bozulmasın.
+- [x] **OT-126** Domuzdan sonra yol belli olsun: gözcü ateşi uzaktan görünsün, kısa söz yön versin.
+- [x] **OT-127** Ateş, uyku ve gece uyanış aynı yerde, kesintisiz. Bölüm gerçektir, rüya izlenimi kalmasın.
+- [x] **OT-128** Talimatlar engelden hemen önce çıksın.
+- [x] **OT-129** Düşmanlar birden belirmesin: önce uzaktan görülen kolay düşmanlar, sonra ara sahne, sonra asıl tehlike.
+- [x] **OT-130** Ödünç yayın adı "Kırık Yay"; kırılmak üzere olduğu görünsün (çatlak, gıcırtı, kıymık).
+- [x] **OT-131** Kırılan nesnelerden düşen yarmak burada anlatılsın.
+- [x] **OT-132** Kutun kopuşu dövüş öğreticisinden sonra, girişin doruğunda: kayın devrilir, obadakilerin kutu göğe çekilir, sıra alp'e gelir. Hanın suçu ele verilmesin.
+- [x] **OT-133** Asena'nın gelişi ve ilk ölüm etkileyici ara sahneler olsun.
+- [x] **OT-134** Yanan obaya varış ayrı bir ara sahne olsun.
 
 ## 29. OBA'DAN TEPEGÖZ'E (5. tur, KUT-hikaye-15)
 
@@ -396,5 +396,19 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-116:** Tünel haritanın kenarına kadar uzadı, tavanı ağza doğru yükselir, gün ışığı kademeli girer. Dipsiz yarığın artık bir dibi var, düşen orada ölür (`Ucurum`).
 - **OT-117:** Her at hendeği görünce kenarından sıçrar, karşıya kavisle iner.
 - **OT-118:** Silah, zırh, takı ve büyü yalnızca heybeye girer; söz nereden kuşanılacağını söyler. Sarf eşyası kuşanılmadığı için boş kemere yine kendiliğinden girer. Yuva dolu değilken Heybe'den seçilen silah boş yuvaya girer.
+- **OT-119:** Ufuktaki oba, uzaklaştıkça yavaşlayan küçük bir kaymayla ağaç ve dağlarla birlikte kayar. Uzak çekimde de yerinde durur.
+- **OT-120:** Yalnızca alp'in yanından geçtiği ön çadırlar büyüdü (`ulu_yurt`); ufuktakiler uzak kalsın diye aynı.
+- **OT-123:** Kaçışla domuz arasına yaklaşık yarım dakikalık sessiz yol girdi: müzik yok, at çekinir, yarılmış toprak, kırık çamlar, uzaktan ağır adım sesi.
+- **OT-124:** Domuz önce sırtı dönük toprağı kazan bir karaltıdır; durur, doğrulur, döner, iki ağır adım atar. Yazısı ondan sonra gelir. Bir kez oynar, ölünce yinelenmez.
+- **OT-125:** Uzaklaşma tam sayı piksel ölçeğine oturur (pencereye göre yaklaşık dörtte üçü). Çok küçük pencerede uzaklaşacak tam sayı kalmazsa kamera yerinde kalır.
+- **OT-126:** Ufukta gözcü ateşi yanar ve yaklaştıkça büyür; tek söz: "Batıda gözcü ateşi göründü. Nöbet yerin orası."
+- **OT-127:** Uyku ve uyanış aynı kamerayla, aynı yerde oynar: gece ilerler, at ürküp ipini koparır, alp onun uzaktan gelen sesine uyanır. Gözcü Sırtı'nın başı bunun için gün batımının sonuyla karosu karosuna aynı yapıldı; kendi ufkuna kaya geçidinin içinde geçilir.
+- **OT-128:** İpucu engele yedi karo kala çıkar, geçilince kaybolur. Eskiden engelin önünde birkaç saniye takılınca çıkıyordu. Hikâye sözü ekrandayken yine bekler.
+- **OT-129:** Balballar artık uyanmaz. Üç yavaş Kara Gölge taşların arasında baştan durur, kamera uzaktan gösterir. Köprüdeki Kalkanlı Gölge kendi sahnesiyle gelir: ağır adım, dönüş, kalkanı yere vuruş.
+- **OT-130:** Üst kolu çatlak ve kıymıklı çizildi. Gerilince gıcırdar, her atışta biraz daha çok kıymık atar, son ip kesilince ikiye ayrılır.
+- **OT-131:** Gölgelerden sonra duran çömlekten hep iki yarmak çıkar, ne olduğu o an yazar.
+- **OT-132:** Kayının devrilmesi manzaradan doruğa taşındı; manzarada yalnızca balta sesi başlar. Doruk: balta susar, kayın devrilir, obadan kutlar yükselir, ocaklar söner, sıra alp'e gelir. Kimin yaptığı söylenmez. Yangın da köprüden buraya taşındı.
+- **OT-133:** Göğe çekilen ruhu Asena'nın uluması durdurur. İlk ölümde önce toz ve çakıl akar, sonra kaya iner; diriliş ağacın dibinde diz çökmüş başlar.
+- **OT-134:** Kamera yanmış çadırların üstünden, içeri yürüyen alp'e iner; kızıl göz alışması söner. Yalnızca girişten yürüyerek gelene oynar, bir kez.
 
 ## Ertelenenler
