@@ -187,6 +187,72 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - [x] **OT-91** Kara Kuş çökünce kahverengiye dönmesin: kendi renginde kalsın, altın kenarı atsın, nefesi görünsün
 - [x] **OT-92** Kara Kuş sayfaları kayıpsız küçülsün; savaşta takılma var mı ölçülsün
 
+## 27. HATALAR (5. tur, KUT-hikaye-13)
+
+Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
+
+- [x] **OT-109** Erlik Han biz arenaya girmeden geliyor. Sahnesi başlayana kadar yerinde kalsın; öteki bosslarda da denetlensin.
+- [x] **OT-110** Balta animasyonu bozuk, sağa sola dönüyor.
+- [x] **OT-111** Örs'te yön tuşlarıyla öteki silahlara geçilemiyor.
+- [x] **OT-112** At üstündeyken alp domuzun önünde, at arkasında çiziliyor. Tek katman olsun.
+- [x] **OT-113** Kurgan Yazısı'ndaki taşlı dinlenme yerinde aynı katman sorunu.
+- [x] **OT-114** Oba'daki kırmızı kadın düşmanın sesi yok.
+- [x] **OT-115** Oba'da kökü dikili ağacın üstünde anlamsız bir blok var.
+- [x] **OT-116** Tepegöz Mağarası'nın çıkışında boşluk var, düzgün bir çıkış olsun.
+- [x] **OT-117** Yılkı hendeklerin üstünden havada geçiyor, hepsi atlasın.
+- [x] **OT-118** Alınan eşya kendiliğinden kuşanılmasın, oyuncu Heybe'den seçsin.
+
+## 28. GİRİŞ (5. tur, KUT-hikaye-14)
+
+- [ ] **OT-119** Arkadaki oba arka planla azıcık hareket etsin, uzakta olduğu anlaşılsın.
+- [ ] **OT-120** Çadırlar alp'e göre büyüsün.
+- [ ] **OT-121** Alp'in yürüyüşü yumuşasın.
+- [ ] **OT-122** Ata dolgun sesler: kişneme, soluma, nal.
+- [ ] **OT-123** Yılkının kaçışından domuza kadar daha uzun, sessiz bir gerilim.
+- [ ] **OT-124** Domuzun girişi daha ağır ve ürpertici.
+- [ ] **OT-125** Domuz arenasında kamera uzaklaşsın, pikseller bozulmasın.
+- [ ] **OT-126** Domuzdan sonra yol belli olsun: gözcü ateşi uzaktan görünsün, kısa söz yön versin.
+- [ ] **OT-127** Ateş, uyku ve gece uyanış aynı yerde, kesintisiz. Bölüm gerçektir, rüya izlenimi kalmasın.
+- [ ] **OT-128** Talimatlar engelden hemen önce çıksın.
+- [ ] **OT-129** Düşmanlar birden belirmesin: önce uzaktan görülen kolay düşmanlar, sonra ara sahne, sonra asıl tehlike.
+- [ ] **OT-130** Ödünç yayın adı "Kırık Yay"; kırılmak üzere olduğu görünsün (çatlak, gıcırtı, kıymık).
+- [ ] **OT-131** Kırılan nesnelerden düşen yarmak burada anlatılsın.
+- [ ] **OT-132** Kutun kopuşu dövüş öğreticisinden sonra, girişin doruğunda: kayın devrilir, obadakilerin kutu göğe çekilir, sıra alp'e gelir. Hanın suçu ele verilmesin.
+- [ ] **OT-133** Asena'nın gelişi ve ilk ölüm etkileyici ara sahneler olsun.
+- [ ] **OT-134** Yanan obaya varış ayrı bir ara sahne olsun.
+
+## 29. OBA'DAN TEPEGÖZ'E (5. tur, KUT-hikaye-15)
+
+- [ ] **OT-135** Kurgan Yazısı'na uğramadan ilerlenemesin (kam davulu kaçıyor); doğal bir engel. Eski kayıtlar takılmasın.
+- [ ] **OT-136** Kurgan Yazısı ve Ak Yazı'ya girince atı çağırma tuşu gösterilsin.
+- [ ] **OT-137** Hayaletlerin canı olsun, tek vuruşta ölmesinler.
+- [ ] **OT-138** Sarı Albastı yalvarırken vurulamasın.
+- [ ] **OT-139** Bosslar arası yolları ölç (yolu bilene yaklaşık 5 dakika), yalnızca kısa olanı uzat: keşif, gizli yer, kısa yol, hikâye izi.
+- [ ] **OT-140** Yelbegen'den önceki mini boss arenaya taşınsın; canı azalınca Yelbegen onu ormana savursun, savaş başlasın.
+- [ ] **OT-141** Mağaradaki okçular mağaranın yaratığı gibi görünsün.
+- [ ] **OT-142** Kızgın şiş elde, gözde ve yerde aynı boyda olsun.
+- [ ] **OT-143** Şiş göze dümdüz girmesin; göz sonra kapalı ve kırmızı çizikli kalsın.
+- [ ] **OT-144** Kınsız kılıcın yerine arenanın ortasında, duvara gömülü büyülü kılıç; ruhla üç kademede çözülür, başı ruh keser.
+
+## 30. BAYTEREK VE TAMU (5. tur, KUT-hikaye-16)
+
+- [ ] **OT-145** Abırga çevresindekine de vursun, canı artsın.
+- [ ] **OT-146** Yel Soluğu Kara Kuş yenilince gelsin; ondan önce isteyen engel kalmasın.
+- [ ] **OT-147** Yayuçı açıkça görünsün, kamera ona dönsün.
+- [ ] **OT-148** Karşıya geçiren kuş kalksın, yerine blok.
+- [ ] **OT-149** Bayterek ve Tamu'daki kuru kafalı yeşil hayalet kalksın; iki bölgeye kaynaklı birer yeni düşman.
+- [ ] **OT-150** Kara Kuş'un arenasındaki bloklar ruhla açılsın, 15 saniye açık kalsın.
+- [ ] **OT-151** Kara Kuş'un 3. formu daha zor olsun, ruhun yardımı olmadan yenilemesin.
+- [ ] **OT-152** Yavrular ilk bakışta anlaşılsın, süs olan kalksın, arenanın havası yenilensin.
+- [ ] **OT-153** Erlik yenildikten sonraki sahnenin grafikleri yenilensin.
+
+## 31. BÜTÜN OYUN (5. tur, KUT-hikaye-17)
+
+- [ ] **OT-154** Her boss'tan sonra kısa ara sahne ya da sessiz an: hikâyeyi ilerletsin, yeni bir soru bıraksın.
+- [ ] **OT-155** Her bölgeye ilk girişte manzara, bölge adı, kendine özgü ses; uzakta merak edilecek bir şey.
+- [ ] **OT-156** Üç zorluk: Kolay, Orta, Zor. Şimdiki hâl Zor; uyarı süreleri de değişir.
+- [ ] **OT-157** Her boss için form form değiştirilebilir müzik yuvası; docs/muzik_listesi.md.
+
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
 - Oyun şu an eşyaları ve yetenekleri denemeye yetecek kadar büyük değil
@@ -316,5 +382,19 @@ Bu turdaki bir madde önceki bir maddeyle çelişirse yenisi geçerlidir. Listed
 - **OT-106:** Aşçıbaşı'nın kazanları boyunduruğun iki ucuna asıldı, silueti Kazancı'dan ayrıldı. Göbek tosu, savrulan kazanlar ve kazansız kalınca doğrama yalnızca onun. Hasarları eskisine yakın (60; kazansız 84, eskiden 96, ama daha hızlı).
 - **OT-107:** Tamu'daki üç Kara Gölge kalktı. Yerlerine aynı noktalarda Örs Kurbağası (kıl köprülerin altı), Yek ve Kordoy (ölülerin yolu) kondu; düşman sayısı aynı.
 - **OT-108:** Yek Tamu'nun kızıl karanlığında seçilsin diye çiziminin dışına bir piksellik soğuk mavi kenar geldi (`SpriteVisual.outline`). Kendi rengi aynı. Tavandayken ve vuruşa hazırlanırken kenar tam parlar.
+
+## Kararlar (5. tur)
+
+Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın adı "Kırık Yay". Tepegöz'ün başını ruh keser; o sırada beden vurulmaz, ruhun süresi bitmez. İki boss arası yolu bilene yaklaşık 5 dakika; yalnızca kısa kalan uzar.
+
+- **OT-109:** Savaş başlamadan hiçbir boss alp'i fark etmez ve vurulmaz (`Boss.is_waiting`). Sorun Erlik ve Kara Kuş'taydı, öbürleri zaten yerinde duruyordu; altısı da test ediliyor.
+- **OT-110:** Neden: kareler koşut çizilirken baltanın ağzının yönü ortak bir değişkendeydi, bazı kareler ters ağızla çiziliyordu. Yayda da aynı kusur vardı. İkisinin on bir sayfası yeniden çizildi; ikinci hafif vuruşun dönüşüne bir ara poz kondu.
+- **OT-111:** Sağ ve sol sütun, yukarı ve aşağı satır değiştirir. Son satırın altı Ayrıl.
+- **OT-112, OT-113:** At, binicinin katmanına ve çizim sırasında hemen arkasına girer; inince de orada kalır.
+- **OT-114:** Kırmızı kadın Azgın Ocak İyesi. Mırıltı, fark etme, hazırlık, alev, kül, yaralanma, ölüm ve yatışma sesleri yapıldı.
+- **OT-115:** "Blok" için kesik kayının tepesinde duran tuş yazıları, ardındaki tuğ ve tümseğin köşeli kenarı anlaşıldı; üçü de düzeltildi. Tuşlar zaten Gözcü Sırtı'nda öğretiliyor.
+- **OT-116:** Tünel haritanın kenarına kadar uzadı, tavanı ağza doğru yükselir, gün ışığı kademeli girer. Dipsiz yarığın artık bir dibi var, düşen orada ölür (`Ucurum`).
+- **OT-117:** Her at hendeği görünce kenarından sıçrar, karşıya kavisle iner.
+- **OT-118:** Silah, zırh, takı ve büyü yalnızca heybeye girer; söz nereden kuşanılacağını söyler. Sarf eşyası kuşanılmadığı için boş kemere yine kendiliğinden girer. Yuva dolu değilken Heybe'den seçilen silah boş yuvaya girer.
 
 ## Ertelenenler
