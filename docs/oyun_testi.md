@@ -253,6 +253,17 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-156** Üç zorluk: Kolay, Orta, Zor. Şimdiki hâl Zor; uyarı süreleri de değişir.
 - [x] **OT-157** Her boss için form form değiştirilebilir müzik yuvası; docs/muzik_listesi.md.
 
+## 32. GIF İNCELEMESİ (5. tur, KUT-hikaye-18)
+
+- [x] **OT-158** Ara sahnelerde bütün ipucu ve dünya yazıları gizlensin (Oba'ya varış, ilk ölüm, Tepegöz'ün kılıcı ve öbürleri).
+- [x] **OT-159** Ara sahne yazılarının hepsi alttaki siyah şeritte, aynı yerde dursun.
+- [x] **OT-160** Kara Kuş 3. form: alp, yavrular ve bağ ipi karanlıkta seçilsin.
+- [x] **OT-161** Yavrular analarına benzesin: bitkin, yeni teleklenen yırtıcı; boyunlarındaki kara düğüm ilk bakışta görünsün.
+- [x] **OT-162** Suyla Kırığı ve ışını aydınlık gökte de seçilsin.
+- [x] **OT-163** Varış, boss sonrası ve kopuş sahneleri basılı tutunca geçilsin; görülmüş sahne yeniden çıkmasın.
+- [x] **OT-164** Yoldaki mini bosslara da müzik yuvası.
+- [x] **OT-165** Domuz dövüşünde kameranın uzaklaşmasının (OT-125) önizlemesi.
+
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
 - Oyun şu an eşyaları ve yetenekleri denemeye yetecek kadar büyük değil
@@ -445,5 +456,13 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-155:** Mezar Yolu, Kurgan Yazısı, Kara Orman, Tepegöz'ün Mağarası, Ak Yazı, Bayterek, Yer Ucu ve Tamu'ya geçitten ilk girişte on bir saniyelik varış sahnesi. Oba'nın kendi varışı vardı. Eski kayıtta gezilmiş bölgede oynamaz.
 - **OT-156:** Gelen hasar ×0,5 / 0,75 / 1, düşman canı ×0,7 / 0,85 / 1, uyarı süresi ×1,45 / 1,2 / 1. Yeni Oyun'da sorulur, duraklatma menüsünden değişir. Düşme hasarı her zorlukta aynıdır.
 - **OT-157:** Her boss formunun kendi yuvası var; parça KUT.exe'nin yanındaki `muzik` klasöründen de okunur. Liste ve süreler `docs/muzik_listesi.md` içinde.
+
+- **OT-158:** Dünyaya yazılan bütün sözler ayrı bir görünürlük katmanındadır; sinema şeritleri gelince katman kapanır. Oba'nın yeraltındaki ruh dersi artık yalnızca odasındayken okunur. Tepegöz'ün başının kesilişi ile vedası tek sahnedir.
+- **OT-159:** Şerit 42 piksel; söz de bölge adı da onun içindedir. Asena'nın ilk dirilişteki sözü sahnenin içine alındı.
+- **OT-160:** Alp'in çevresinde ince ak kenar ve hafif ışık; ipler kendi ışığıyla yanar. Yalnızca üçüncü formda.
+- **OT-161:** Düğüm çözülünce yavrunun boynundan kalkar, yavru doğrulup öter; ana yenilince geri gelmez.
+- **OT-163:** Etkileşim, zıplama ya da onay tuşu 0,9 saniye basılı tutulur. İzlenen sahne ayarlarda durur, yeni oyunda da çıkmaz. Kopuş tek istisna: kut kopmadan oyun ilerlemediği için ikinci oyunda sözsüz ve kısa oynar. Boss'un adının yazıldığı giriş, form geçişleri ve çukurdaki üç saniyelik ölüm geçilmez.
+- **OT-164:** Domuz, Sarı Albastı ve Ulu Arçura'nın yuvası vardı; Tuğrul, Temir Kan ve Yutpa'ya eklendi. Dosya konmazsa bu üçü bugünkü gibi müziksizdir.
+- **Tepegöz'ün üçüncü kademesi** şimdiki gibi kaldı: dev diz çökünce açılır (kullanıcı onayı).
 
 ## Ertelenenler
