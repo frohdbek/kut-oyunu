@@ -628,3 +628,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 
 - **Suyla Kırığı:** Suyla insanları korur; gözü otuz günlük yoldan görür, at gözüne benzer; ay ve güneşin kırıntılarından yaratılmıştır, kamın yolundaki kötü ruhları kovar (İnan, s. 33–34). Gök düzeni çözülünce kırılması, kutsuz alp'i kötü ruh sanması [YORUM]; at başı, orağı ve ışığı [SERBEST].
 - **Gök Dilli:** "Yedi gök dilliler Erlik hanın kapıcıları, askerleridir" (İnan, kam duası, s. 126). Kapı gibi gövdesi, miğferi, diliyle çekmesi [SERBEST].
+
+### Bosslar arası yeni yerler (OT-139)
+
+- **Peri pınarı ve kepenek:** Çoban, pınar başında kepeneğini atıp peri kızını tutar; Tepegöz bundan doğar (DK, s. 104–105; Ögel M2, s. 66–69). Suyun kabarıp alçalması, dört uçtan bağlı kepenek [SERBEST].
+- **Sayım ağılı:** Kör dev kapıda koyunlarını elleriyle yoklar (Ögel M2, s. 66). Elin uykuda sayması, kahramanın sürünün içinde geçmesi [YORUM].
+- **Demirli oda:** Albastı'nın demirden kaçması için bu belgedeki Albastı maddesine bakılır. Odanın kendisi, beşikler, eşyalar koridoru [SERBEST].
+- **Ay gölü:** Yedi başlı Yelbegen'in ayı yemesi için bu belgedeki Yelbegen maddesine bakılır. Göl ve yansıdan okunan dallar [SERBEST].

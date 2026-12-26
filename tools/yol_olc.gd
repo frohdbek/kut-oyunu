@@ -8,6 +8,7 @@ extends SceneTree
 ##   {"tasi": [can, kandil]}  canı ruhla kandile taşır · {"besik": ad}  sallanan beşiğe atlar · {"yuksel": [dip, durak]}  yükselen ışığa biner
 ##   {"dus": [x, y]}  basamaktan x sütununa bırakır, y sırasına düşer
 ##   {"sal": ad}  yaklaşan sala atlar · {"saldan": [x, y]}  su onu kaldırınca iner · {"suru": ad}  sürünün içinde sayılır · {"sepet": ad}  biner, çıkar
+##   {"kil": ad, "cik": [[x, y]...]}  kıl köprüyü koşmadan geçer, düşerse `cik` ile çıkıp yeniden dener
 ##   {"dinlen": ad}  ağaçta dinlenir: can ve kımız dolar
 ##   {"bekle": sn} · {"yer": ad}  bundan sonraki süre bu yere yazılır
 
@@ -144,6 +145,8 @@ func _do(stop: Variant) -> void:
 			await _carry(level.get_node(stop.tasi[0]), level.get_node(stop.tasi[1]), stop.get("ara", []))
 		elif stop.has("besik"):
 			await _board(level.get_node(stop.besik))
+		elif stop.has("kil"):
+			await _tread(level.get_node(stop.kil), stop.cik)
 		elif stop.has("sal"):
 			await _float_on(level.get_node(stop.sal))
 		elif stop.has("saldan"):
@@ -324,6 +327,29 @@ func _board(cradle: Node2D) -> void:
 			break
 	_release()
 	await _wait(6)
+
+
+## Kıl köprü: yürür, durmaz, dövüşmez.
+func _tread(bridge: Node2D, way: Array) -> void:
+	var half: float = bridge.length * 0.5
+	for attempt in 5:
+		if player.global_position.x > bridge.global_position.x + half and player.global_position.y < bridge.global_position.y + 20.0:
+			return # Alttan dolaşıp öbür yakaya çıktı
+		await _reach([(bridge.global_position.x - half - 28.0) / 16.0, bridge.global_position.y / 16.0])
+		await _wait(30)
+		for i in 400:
+			_hold(&"move_right", true)
+			await _step()
+			if player.global_position.x > bridge.global_position.x + half + 10.0 or player.global_position.y > bridge.global_position.y + 60.0:
+				break
+		_release()
+		await _wait(20)
+		if player.global_position.y < bridge.global_position.y + 20.0:
+			return
+		tries += 1
+		for spot: Array in way:
+			await _reach(spot)
+	stuck = "kıl köprü geçilmedi: %s" % bridge.name
 
 
 ## Sal erişilecek yükseklikte ve yakındayken üstüne atlar.

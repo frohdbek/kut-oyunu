@@ -425,16 +425,18 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-136:** Tuş, iki bozkıra ilk girişte birer kez görünür.
 - **OT-137:** Üzüt, Körmös, Sıgıtçı, Kara Kız ve Hollotuk'un canı var. Üzüt, Körmös ve Sıgıtçı'da kut kopunca ruh ete bürünür, kılıç o arada öldürür. Albastı'nın gölge klonları göz aldatması olarak tek vuruşta dağılmayı sürdürür.
 - **OT-138:** Yalvarışın sonuna kadar vuruşlar işlemez.
-- **OT-139:** Aşağıdaki tablo. Süre tahmindir: en kısa yürüyüşün bir buçuk katı ve düşman başına sekiz saniye; bulmaca, mini boss ve keşif sayılmadı.
+- **OT-139:** İlk teslimdeki tablo hesaptı ve üç yol 5 dakikanın altındaydı. Yollar artık `tools/yol_olc.gd` ile tuşlarla oynanarak ölçülür; bulmaca ve zorunlu mini boss dahil, isteğe bağlı keşif hariç.
 
-| Yol | Eski yürüyüş / düşman | Yeni yürüyüş / düşman | Tahmin |
+| Yol | Eski (ölçüm) | Yeni (ölçüm) | Eklenen yerler |
 |---|---|---|---|
-| Domuz → Sarı Albastı | değişmedi | 105 sn / 28 | 6,4 dk |
-| Sarı Albastı → Albastı | 15 sn / 2 | 29 sn / 12 | 2,3 dk + düğüm, kol, çukur |
-| Albastı → Yelbegen | 43 sn / 15 | 44 sn / 18 | 3,5 dk + kök galerisi |
-| Yelbegen → Tepegöz | 36 sn / 11 | 51 sn / 17 | 3,5 dk + Aşçıbaşı |
-| Tepegöz → Kara Kuş | değişmedi | 101 sn / 20 | 5,2 dk |
-| Kara Kuş → Erlik | 72 sn / 17 | 85 sn / 20 | 4,8 dk |
+| Sarı Albastı → Albastı | 3,5 dk | 5,3 dk | beşikler salonu, tırnaklı geçit, demirli oda, canların suyu, eşyalar koridoru, dönen canların kuyusu |
+| Albastı → Yelbegen | 4,5 dk | 5,1 dk | ay gölü, avcının evi |
+| Yelbegen → Tepegöz | 3,5–4,4 dk | 5,1–5,6 dk | peri pınarı, çobanın ocağı, sayım ağılı, devin sepeti |
+| Kara Kuş → Erlik | – | 3,5–4,0 dk | **uzatılmadı, 5 dakikanın altında** |
+| Domuz → Sarı Albastı | tahmin 6,4 dk | ölçülmedi | – |
+| Tepegöz → Kara Kuş | tahmin 5,2 dk | ölçülmedi | – |
+
+  Deneme oyuncusunun canı bitince yerinde doldurulur (yol başına 1–5 kez).
 
 - **OT-140:** Ulu Arçura arenada bekler; canı %30'a inince Yelbegen iner. Eskiden onu yenmiş kayıtlar doğrudan Yelbegen'le karşılaşır.
 - **OT-141:** Üç okçu, Tepegöz'e benzemiş sapanlı çobanlar oldu; ok atmazlar.
