@@ -8,8 +8,8 @@ const EAST := [[34, 14], [48, 14], [56, 14], [66, 14], [67.5, 16], [69, 19], [67
 		[97, 31], [100, 28], [93, 25], [100, 22], [92, 19], [100, 16], [92, 13], [100, 10], [113, 10]]
 const WEST := [[101, 10], [96, 22], [94, 25], [97, 31], [89, 31], "CurukTahta2", "CurukTahta1", [78, 31], [70, 28],
 		[69, 25], [67.5, 22], [69, 19], [67.5, 16], [65, 14], [55, 14], [48, 14], [10, 14]]
-const ARENA_WAY := [[36, 64], [70, 64], [97, 64]]
-const UP := [[98.5, 61], [100.5, 58], [98.5, 55], [100.5, 52], [98.5, 49], [94, 46], [89, 46], [86.5, 43], [84.5, 40], [86.5, 38], [83.2, 36], [86.5, 33], [89, 31]]
+const ARENA_WAY := [[60, 118], [78, 118], [97, 118], [108, 118]] ## Yeni arena (OT-139); kuyunun ışıkları test_mezar_dibi'nde
+const UP := [[97, 64], [98.5, 61], [100.5, 58], [98.5, 55], [100.5, 52], [98.5, 49], [94, 46], [89, 46], [86.5, 43], [84.5, 40], [86.5, 38], [83.2, 36], [86.5, 33], [89, 31]]
 const SHAFT_UP := [[40.5, 61], [38.5, 58], [40.5, 55], [38.5, 52], [40.5, 49], [38.5, 46], [40.5, 43], [38.5, 40], [40.5, 37], [38.5, 34], [40.5, 31], [44, 28]]
 ## OT-139: kuyunun kapağından batıya, sayılanların salonları, ağacın oyuğu
 const COUNTED_DOWN := [[43, 28], [40.5, 31], [38.5, 34], [41, 37], [30, 37], [10, 37]]
@@ -98,8 +98,13 @@ func _root_gate() -> void:
 	_check("taş kapak kuyuyu tutuyor", absf(_player.global_position.y - 37 * 16) < 4.0)
 	await _counted()
 	_check("kuyudan yaralanmadan iniliyor", _player.global_position.y > 62 * 16 and _player.health.current >= _player.health.max_health)
+	_stand(Vector2(56, 118))
+	await _frames(10)
 	await _climb("arenanın içinden arkasına", ARENA_WAY)
 	_check("can yoldayken alınıyor", load("res://data/items/calinan_can.tres").is_owned())
+	_level.get_node("DonusKapisi").open(true)
+	_stand(Vector2(106, 64))
+	await _frames(10)
 	await _climb("arenanın ardından kök duvarına", UP)
 	_stand(Vector2(36, 64))
 	await _climb("kuyudan salona geri", SHAFT_UP)

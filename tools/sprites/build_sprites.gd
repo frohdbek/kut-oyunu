@@ -154,6 +154,18 @@ var _props := {
 
 ## Aynı betiğin türleri: ad → [betik, `kind`].
 var _variants := {
+	asili_besik = ["res://tools/environment/mezar_props.gd", "besik"],
+	sac_perde = ["res://tools/environment/mezar_props.gd", "sac_perde"],
+	can_kandili = ["res://tools/environment/mezar_props.gd", "can_kandili"],
+	can_isik = ["res://tools/environment/mezar_props.gd", "can_isik"],
+	tirnak_izi = ["res://tools/environment/mezar_props.gd", "tirnak_izi"],
+	demir_kapak = ["res://tools/environment/mezar_props.gd", "demir_kapak"],
+	sac_taragi = ["res://tools/environment/mezar_props.gd", "sac_taragi"],
+	demirli_esik = ["res://tools/environment/mezar_props.gd", "demirli_esik"],
+	esya_yigini = ["res://tools/environment/mezar_props.gd", "esya_yigini"],
+	asili_patik = ["res://tools/environment/mezar_props.gd", "asili_patik"],
+	asili_tarak = ["res://tools/environment/mezar_props.gd", "asili_tarak"],
+	asili_bilezik = ["res://tools/environment/mezar_props.gd", "asili_bilezik"],
 	talim_kazigi = ["res://tools/environment/gun_batimi_props.gd", "talim"],
 	at_kazigi = ["res://tools/environment/gun_batimi_props.gd", "at_kazigi"],
 	sag_oba = ["res://tools/environment/gun_batimi_props.gd", "sag_oba"],

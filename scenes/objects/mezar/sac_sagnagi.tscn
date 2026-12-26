@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/mezar/sac_sagnagi.gd" id="1"]
+[ext_resource type="Resource" path="res://data/attacks/trap_ninni.tres" id="attack"]
+
+[node name="SacSagnagi" type="Node2D"]
+z_index = 1
+script = ExtResource("1")
+attack = ExtResource("attack")

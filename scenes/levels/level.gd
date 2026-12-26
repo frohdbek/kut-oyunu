@@ -79,6 +79,8 @@ func _ready() -> void:
 		add_child(atmosphere)
 	atmosphere.set_ground(tiles, get_node_or_null(^"BackTiles"))
 	GroundRelief.dress(tiles, get_node_or_null(^"BackTiles"))
+	if deep_y < 0.0 and has_node(^"BackTiles"):
+		GroundRelief.back_posts(get_node(^"BackTiles"))
 	atmosphere.set_moon(moon_color)
 	hud.bind(player)
 	heybe = HEYBE.instantiate()

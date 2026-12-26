@@ -259,6 +259,11 @@ func _track_fall() -> void:
 		_land_hard(ratio)
 
 
+## Düşüşü buradan sayar: bir şey alp'i havada tuttu (CanKuyusu).
+func soften_fall() -> void:
+	_peak_y = global_position.y
+
+
 ## Sert iniş: zırh, takla ve dokunulmazlık korumaz. Atlıysa alp attan da düşer.
 func _land_hard(ratio: float) -> void:
 	if horse != null:

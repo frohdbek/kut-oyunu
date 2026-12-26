@@ -13,6 +13,7 @@ const TILE := 16
 @export var columns := 4 ## Ağzın genişliği, karo
 @export var by_foot := true
 @export var one_way := true ## Kapalıysa çökene dek iki yandan da sağlamdır: alttan geçilmez, üstünden inilmez
+@export var plate: Texture2D ## Doluysa ağzı toprak değil bu çizim örter (demir kapak)
 @export var loosen_time := 0.4 ## Basıldıktan sonra dayandığı süre, sn
 @export var fall_distance := 150.0
 @export var fall_time := 0.55
@@ -36,6 +37,12 @@ func _ready() -> void:
 	reach.shape.size.x = width - 6
 	if by_foot:
 		add_to_group(&"traps")
+	if plate != null:
+		var cover := Sprite2D.new()
+		cover.texture = plate
+		cover.offset.y = plate.get_height() * 0.5 - 6.0
+		turf.add_child(cover)
+		return
 	for entry: Array in LAYERS:
 		_extend(owner.get_node(NodePath(entry[0])), entry[1], entry[2])
 	var ground := _layer(owner.get_node("Tiles"))

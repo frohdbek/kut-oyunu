@@ -40,7 +40,7 @@ func physics_update(delta: float) -> void:
 			return
 	else:
 		if not is_kept:
-			player.tin.drain(player.stats.spirit_drain * (1.0 - minf(player.gear_total(&"spirit_drain_cut"), 0.9)) * delta)
+			player.tin.drain(player.stats.spirit_drain * CanIsigi.warmth(player.get_tree()) * (1.0 - minf(player.gear_total(&"spirit_drain_cut"), 0.9)) * delta)
 		spirit.fly(delta)
 		if player.consume(&"light_attack"):
 			_grasp()

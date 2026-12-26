@@ -7,6 +7,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 
 ## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
 const PEAKS := {
+	ninni = -13.0, ninni_kesik = -9.0, sac_gerilme = -11.0, sac_kamci = -6.0, sac_cekil = -10.0, tirnak_surt = -13.0, al_soluk_1 = -14.0, al_soluk_2 = -14.0, al_gulus = -13.0, can_al = -11.0, can_koy = -9.0, besik_gicir = -19.0,
 	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, varis_mezar_yolu = -8.0, varis_kurgan_yazisi = -8.0, varis_kara_orman = -7.0, varis_tepegoz_magarasi = -6.0, varis_ak_yazi = -8.0, varis_bayterek_dallari = -7.0, varis_yer_ucu = -7.0, varis_tamu = -6.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	sword_loosen = -7.0, sword_wake = -9.0, sword_free = -5.0, sword_kut = -6.0, head_thud = -7.0, sling_whirl = -13.0, sling_cast = -10.0, sling_stone_break = -13.0, sapanci_alert = -11.0, bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
@@ -2312,4 +2313,116 @@ func varis_tamu() -> Synth:
 		s.tone(at + 0.8, 1.2, 311.0, 305.0, 0.16, 0.002, 0.35, METAL)
 	s.voice(3.0, 4.8, [55.0, 55.0, 49.0], [[[230.0, 340.0, 220.0], 4.0, 1.0], [[660.0, 550.0], 16.0, 0.7]], 0.8, 1.0, 1.8, 0.01, 0.08)
 	s.reverb(0.6, 3.0)
+	return s
+
+
+# --- Mezar Yolu'nun dibi (OT-139): Albastı görünmez, duyulur [YORUM]
+
+## Ninni: kısık, genizden, sözsüz bir kadın sesi; ezgi inici ve üç notada döner. Altında beşiğin gıcırtısı.
+func ninni() -> Synth:
+	var s := Synth.new(6.6, false, 411)
+	var notes := [294.0, 330.0, 294.0, 247.0, 262.0, 294.0, 262.0, 220.0]
+	for i in notes.size():
+		var note: float = notes[i]
+		var at := 0.05 + i * 0.79
+		s.voice(at, 0.86, [note * 0.97, note, note * 1.012, note, note * 0.985], [[[380.0, 460.0, 350.0], 6.0, 1.0], [[1050.0, 900.0], 8.0, 0.35], [[2600.0], 9.0, 0.12]], 0.8, 0.16, 0.3, 0.02, 0.3)
+		s.voice(at + 0.05, 0.8, [note * 0.501, note * 0.5], [[[300.0], 6.0, 0.5]], 0.25, 0.2, 0.3, 0.03, 0.5)
+	for i in 4:
+		s.tone(0.4 + i * 1.65, 0.3, 310.0 + (i % 2) * 60.0, 270.0 + (i % 2) * 90.0, 0.07, 0.08, 0.16, [[1.0, 1.0], [2.03, 0.6], [3.1, 0.4]])
+	s.reverb(0.55, 1.8)
+	return s
+
+
+## Ninni kesildi: keskin bir soluk alış, sonra hiç.
+func ninni_kesik() -> Synth:
+	var s := Synth.new(0.9, false, 412)
+	s.noise(0.0, 0.42, 700.0, 2900.0, 2.2, 1.0, 0.34, 0.05)
+	s.voice(0.02, 0.38, [240.0, 420.0], [[[900.0, 1700.0], 5.0, 0.8]], 0.35, 0.3, 0.05, 0.2, 0.9)
+	s.reverb(0.4, 0.8)
+	return s
+
+
+func sac_gerilme() -> Synth:
+	var s := Synth.new(0.6, false, 413)
+	for i in 9:
+		s.pluck(i * 0.05, 180.0 + i * 38.0, 0.35, 0.2, 0.3)
+	s.noise(0.0, 0.55, 500.0, 2400.0, 3.0, 0.5, 0.4, 0.1)
+	return s
+
+
+func sac_kamci() -> Synth:
+	var s := Synth.new(0.8, false, 414)
+	s.noise(0.0, 0.1, 1200.0, 5200.0, 1.4, 1.0, 0.03, 0.03)
+	s.noise(0.08, 0.3, 3200.0, 300.0, 0.8, 1.5, 0.001, 0.08)
+	s.drum(0.08, 1.0, 58.0, 0.2)
+	s.reverb(0.25, 0.7)
+	return s
+
+
+func sac_cekil() -> Synth:
+	var s := Synth.new(1.0, false, 415)
+	s.noise(0.0, 0.8, 2600.0, 600.0, 2.0, 0.9, 0.1, 0.4)
+	s.voice(0.05, 0.6, [360.0, 300.0, 210.0], [[[800.0, 1300.0, 700.0], 5.0, 0.8]], 0.5, 0.05, 0.4, 0.15, 0.8)
+	s.reverb(0.35, 1.0)
+	return s
+
+
+## Taşa sürten uzun tırnaklar.
+func tirnak_surt() -> Synth:
+	var s := Synth.new(1.1, false, 416)
+	for i in 5:
+		s.noise(i * 0.035, 0.85 - i * 0.05, 1900.0 + i * 420.0, 2700.0 + i * 300.0, 14.0, 0.7, 0.08, 0.3)
+	for i in 22:
+		s.noise(s.rng.randf() * 0.85, 0.012, 3000.0, 1800.0, 2.0, 0.5, 0.001, 0.005)
+	s.reverb(0.4, 1.1)
+	return s
+
+
+func _al_soluk(random_seed: int, pitch: float) -> Synth:
+	var s := Synth.new(2.2, false, random_seed)
+	s.noise(0.0, 0.8, 500.0, 1300.0, 1.8, 0.8, 0.5, 0.2)
+	s.noise(0.95, 1.1, 1100.0, 380.0, 1.4, 1.0, 0.15, 0.7)
+	s.voice(1.0, 0.9, [pitch, pitch * 0.92, pitch * 0.8], [[[620.0, 480.0], 5.0, 0.7]], 0.3, 0.2, 0.5, 0.25, 1.0)
+	s.reverb(0.3, 0.9)
+	return s
+
+
+func al_soluk_1() -> Synth: return _al_soluk(417, 150.0)
+func al_soluk_2() -> Synth: return _al_soluk(418, 132.0)
+
+
+## Uzakta, çocuk avutur gibi kısık bir gülüş.
+func al_gulus() -> Synth:
+	var s := Synth.new(1.8, false, 419)
+	for i in 5:
+		var at := i * 0.2
+		s.voice(at, 0.19, [420.0 - i * 24.0, 470.0 - i * 24.0, 380.0 - i * 24.0], [[[760.0, 1000.0], 5.0, 1.0], [[2200.0], 7.0, 0.3]], 0.8 - i * 0.1, 0.03, 0.1, 0.05, 0.5)
+	s.reverb(0.7, 1.9)
+	return s
+
+
+## Can ruhun avucuna gelir: iki yürek atışı, ince bir tel.
+func can_al() -> Synth:
+	var s := Synth.new(1.0, false, 420)
+	s.drum(0.0, 0.8, 70.0, 0.14)
+	s.drum(0.2, 0.6, 62.0, 0.14)
+	s.pluck(0.05, 587.0, 0.5, 0.9, 0.4)
+	s.pluck(0.14, 880.0, 0.35, 0.8, 0.4)
+	s.reverb(0.3, 0.8)
+	return s
+
+
+## Can kandile oturur: alev tutuşur, telden bir üçlü.
+func can_koy() -> Synth:
+	var s := Synth.new(1.6, false, 421)
+	s.noise(0.0, 0.35, 300.0, 1600.0, 0.9, 0.8, 0.12, 0.14)
+	for i in 3:
+		s.pluck(0.06 + i * 0.09, [294.0, 440.0, 587.0][i], 0.7, 1.4, 0.45)
+	s.reverb(0.4, 1.2)
+	return s
+
+
+func besik_gicir() -> Synth:
+	var s := Synth.new(0.5, false, 422)
+	s.tone(0.0, 0.36, 330.0, 270.0, 0.6, 0.08, 0.2, [[1.0, 1.0], [2.03, 0.6], [3.1, 0.4]])
 	return s

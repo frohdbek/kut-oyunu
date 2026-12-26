@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/mezar/ninni_salonu.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/objects/traps/hazard.gd" id="hazard"]
+[ext_resource type="Resource" path="res://data/attacks/trap_ninni.tres" id="attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ninni.wav" id="song"]
+
+[sub_resource type="RectangleShape2D" id="lash"]
+size = Vector2(28, 80)
+
+[node name="NinniSalonu" type="Node2D" groups=["traps"]]
+z_index = 2
+script = ExtResource("1")
+
+[node name="Hazard" type="Area2D" parent="."]
+position = Vector2(0, -40)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("hazard")
+attack = ExtResource("attack")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]
+shape = SubResource("lash")
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("song")
+max_distance = 900.0
+bus = &"World"

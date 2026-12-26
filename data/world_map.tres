@@ -49,7 +49,7 @@ regions = Array[Dictionary]([{
 }
 }, {
 &"boss": {
-&"at": Vector2(44, 64),
+&"at": Vector2(52, 118),
 &"id": "albasti",
 &"level": "res://scenes/levels/oba/yagmalanmis_oba.tscn"
 },
@@ -64,11 +64,13 @@ regions = Array[Dictionary]([{
 &"name": "Mezar Yolu",
 &"offset": Vector2(333, 88),
 &"posts": {},
-&"rect": Rect2i(0, 0, 120, 75),
+&"rect": Rect2i(0, 0, 120, 125),
 &"tree_names": {
+"mezar_demirli": "Demirli oda",
 "mezar_dibi": "Mezarın dibi"
 },
 &"trees": {
+"mezar_demirli": Vector2(57, 79),
 "mezar_dibi": Vector2(32.5, 64)
 }
 }, {

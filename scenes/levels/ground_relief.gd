@@ -17,6 +17,24 @@ static func dress(tiles: TileMapLayer, back: TileMapLayer) -> void:
 		back.material = _paint(back, relief, true)
 
 
+## Bütünü yeraltında olan bölümde direğin ardı da duvardır: direk karosu saydamdır, ardından gök görünmesin.
+static func back_posts(back: TileMapLayer) -> void:
+	var wall := TileMapLayer.new()
+	wall.tile_set = back.tile_set
+	wall.material = back.material
+	wall.collision_enabled = false
+	wall.show_behind_parent = true
+	for cell in back.get_used_cells():
+		if back.get_cell_tile_data(cell).get_custom_data("kind") != &"post":
+			continue
+		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+			var data := back.get_cell_tile_data(cell + side)
+			if data != null and data.get_custom_data("kind") in [&"wall", &"rune"]:
+				wall.set_cell(cell, 0, back.get_cell_atlas_coords(cell + side))
+				break
+	back.add_child(wall)
+
+
 ## `<tema>_<id>.png`; tema karo takımının adından okunur.
 static func texture_of(tiles: TileMapLayer, id: String) -> Texture2D:
 	var path := "res://assets/tiles/%s_%s.png" % [_theme(tiles), id]

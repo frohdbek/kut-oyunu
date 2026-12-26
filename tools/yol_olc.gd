@@ -5,6 +5,9 @@ extends SceneTree
 ## <yol>: `tools/yollar.json` içindeki ad. `kos`: dövüşmez, koşup geçer (alt sınır). Durak türleri:
 ##   [x, y]  karo · "Ad"  düğümün üstü · {"dugum": ad, "ara": [[x, y]...]}  ruhla çöz · {"kol": ad} · {"al": ad}
 ##   {"in": yön, "sira": y}  basamaklı kuyudan in · {"kir": ad}  duvarı ağır vuruşla yık · {"arena": ad}  savaş başlayana dek
+##   {"tasi": [can, kandil]}  canı ruhla kandile taşır · {"besik": ad}  sallanan beşiğe atlar · {"yuksel": [dip, durak]}  yükselen ışığa biner
+##   {"dus": [x, y]}  basamaktan x sütununa bırakır, y sırasına düşer
+##   {"dinlen": ad}  ağaçta dinlenir: can ve kımız dolar
 ##   {"bekle": sn} · {"yer": ad}  bundan sonraki süre bu yere yazılır
 
 const RUN := [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"roll", &"heavy_attack"]
@@ -88,7 +91,7 @@ func _play(part: Dictionary) -> void:
 					await _hop(step, false)
 			var from := _behind(stops, i) # Düştü: en yakın önceki duraktan yeniden tırmanır
 			backs += 1
-			if backs > 25:
+			if backs > 10:
 				stuck = "durağa varılamadı: %s, alp %s" % [stops[i], _cell()]
 			i = from - 1
 		if stuck != "":
@@ -121,6 +124,27 @@ func _do(stop: Variant) -> void:
 			await _wait(int(stop.bekle * 60.0))
 		elif stop.has("dugum"):
 			await _untie(level.get_node(stop.dugum), stop.get("ara", []))
+		elif stop.has("dus"):
+			var goal := _at(stop.dus)
+			for i in 240:
+				_hold(&"move_right", goal.x - player.global_position.x > 3.0)
+				_hold(&"move_left", goal.x - player.global_position.x < -3.0)
+				await _step()
+				if player.is_on_floor() and absf(player.global_position.y - goal.y) < 9.0:
+					break
+			_release()
+		elif stop.has("dinlen"):
+			await _reach(level.get_node(stop.dinlen))
+			await _wait(240) # Oturur, menüye bakar, kalkar
+			player.health.reset()
+			player.flask.refill()
+			player.tin.reset()
+		elif stop.has("tasi"):
+			await _carry(level.get_node(stop.tasi[0]), level.get_node(stop.tasi[1]), stop.get("ara", []))
+		elif stop.has("besik"):
+			await _board(level.get_node(stop.besik))
+		elif stop.has("yuksel"):
+			await _ride_up(stop.yuksel)
 		elif stop.has("kol"):
 			var lever: Node2D = level.get_node(stop.kol)
 			await _reach(lever)
@@ -177,12 +201,22 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 	var held := 0
 	var last_x := 0.0
 	var still := 0
+	var leaps := 0 ## Alttaki durağa zıplayınca duvara çarpıyorsa ikincisinde yürüyüp iner
 	_on_plank = _on_plank or stop is String
 	for i in HOP_LIMIT:
 		if not stop is String and not _on_plank:
 			await _defend()
 		if player.is_dead():
 			return false
+		if _must_hush():
+			_release()
+			held = 0
+			await _step()
+			continue
+		if _must_shelter():
+			_release()
+			await _step()
+			continue
 		var target := _at(stop)
 		var away: Vector2 = target - player.global_position
 		var side := signi(int(away.x))
@@ -204,10 +238,11 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 		_hold(&"move_left", side < 0 and absf(away.x) > 4.0)
 		_hold(&"move_right", side > 0 and absf(away.x) > 4.0)
 		var dash: bool = sprint or absf(away.x) > 90.0 and absf(away.y) < 20.0 and player.stamina.current > 30.0
-		_hold(&"roll", dash and i > 0)
+		_hold(&"roll", dash and i > 0 and not _in_storm()) # Kısa basış takladır: ateşin dibinden kaymasın
 		held -= 1
-		if grounded and held < -3 and (edge and absf(away.x) > 20.0 and away.y < 52.0 or away.y < -8.0 and absf(away.x) < 24.0 or player.is_on_wall()):
+		if grounded and held < -3 and (edge and absf(away.x) > 20.0 and away.y < 52.0 and (away.y < 20.0 or leaps < 2) or away.y < -8.0 and absf(away.x) < 24.0 or player.is_on_wall()):
 			held = 18
+			leaps += 1
 		if grounded and held < -3 and _shot_near():
 			held = 18
 		_hold(&"jump", held > 0)
@@ -221,6 +256,133 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 		await _step()
 	_release()
 	return false
+
+
+## Ninni kesilmek üzereyken ya da kesikken durur.
+func _must_hush() -> bool:
+	for hall in get_nodes_in_group(&"ninni"):
+		if hall._is_inside and (hall.phase == 2 or hall.phase == 1 and hall._left < 0.45):
+			return player.is_on_floor()
+	return false
+
+
+func _in_storm() -> bool:
+	return get_nodes_in_group(&"sac_sagnagi").any(func(storm: Node) -> bool: return storm._is_inside)
+
+
+## Saç sağnağı: ateşin dibindeyken, bir sonraki ateşe yetişemeyecekse bekler.
+func _must_shelter() -> bool:
+	for storm in get_nodes_in_group(&"sac_sagnagi"):
+		if storm._is_inside and storm.is_sheltered(player.global_position) and (storm._age > 0.6):
+			return player.is_on_floor()
+	return false
+
+
+## Ninni sürüyor mu, daha en az `left` saniye sürecek mi.
+func _sings(left: float) -> bool:
+	for hall in get_nodes_in_group(&"ninni"):
+		if hall._is_inside and not (hall.phase == 0 and hall._left > left):
+			return false
+	return true
+
+
+## Beşik yaklaşınca üstüne atlar; düşerse sayılır, yol önceki duraktan sürer.
+func _board(cradle: Node2D) -> void:
+	for i in 1500:
+		var away: Vector2 = cradle.global_position - player.global_position
+		if player.is_on_floor() and _sings(0.6) and absf(away.x) < 74.0 and absf(away.y) < 40.0:
+			break
+		if player.global_position.y > cradle.global_position.y + 40.0 and player.is_on_floor():
+			return # Çukurda
+		await _step()
+	for i in 90:
+		var away: Vector2 = cradle.global_position - player.global_position
+		_hold(&"move_right", away.x > 5.0)
+		_hold(&"move_left", away.x < -5.0)
+		_hold(&"jump", i < 16)
+		await _step()
+		if i > 10 and player.is_on_floor():
+			break
+	_release()
+	await _wait(6)
+
+
+## Ruh canı alır, kandile koyar, döner.
+func _carry(can: Node2D, lamp: Node2D, via: Array) -> void:
+	var begin := frames
+	for attempt in 8:
+		await _calm()
+		while player.tin.current < player.tin.max_tin * 0.85:
+			await _step()
+		if not await _leave_body():
+			continue
+		for point: Array in via:
+			await _fly(_at(point), null)
+		for i in 260: # Canı ya da içinde yandığı kandili tutar
+			if can.is_carried or not player.is_spirit_out():
+				break
+			_steer((can.global_position if can.lamp == null else can.lamp.global_position + Vector2(0, -20)) - player.spirit.global_position)
+			if player.spirit.target == (can if can.lamp == null else can.lamp):
+				await _tap(&"light_attack")
+			await _step()
+		via.reverse()
+		for point: Array in via:
+			await _fly(_at(point), null)
+		via.reverse()
+		for i in 260:
+			if can.lamp == lamp or not player.is_spirit_out():
+				break
+			_steer(lamp.global_position + Vector2(0, -20) - player.spirit.global_position)
+			if player.spirit.target == lamp:
+				await _tap(&"light_attack")
+			await _step()
+		_release()
+		if player.is_spirit_out():
+			await _tap(&"spirit")
+			await _wait(60)
+		if can.lamp == lamp:
+			break
+	if can.lamp != lamp:
+		stuck = "can taşınmadı: %s → %s, alp %s" % [can.name, lamp.name, _cell()]
+	puzzle_frames += frames - begin
+
+
+## Işığın dibinde bekler, biner, durağın hizasına gelince atlar.
+func _ride_up(stop: Array) -> void:
+	var goal := _at(stop[1])
+	for attempt in 12:
+		if absf(player.global_position.y - goal.y) < 9.0 and player.is_on_floor():
+			return
+		var best: Node2D = null
+		for i in 900: # Basılabilir ışık
+			best = null
+			for light in get_nodes_in_group(&"yukselen"):
+				var away: Vector2 = light.global_position - player.global_position
+				if absf(away.x) < 80.0 and away.y < 12.0 and away.y > -46.0 and light._time < light.rise / light.speed * 0.6:
+					best = light
+			if best != null:
+				break
+			await _step()
+		if best == null:
+			break
+		for i in 80:
+			var away: float = best.global_position.x - player.global_position.x
+			_hold(&"move_right", away > 6.0)
+			_hold(&"move_left", away < -6.0)
+			_hold(&"jump", i < 18 and best.global_position.y < player.global_position.y - 4.0)
+			await _step()
+			if i > 12 and player.is_on_floor() and absf(away) < 14.0:
+				break
+		_release()
+		var top: float = player.global_position.y
+		for i in 400: # Yükselir
+			if player.global_position.y < goal.y + 34.0 and absf(goal.x - player.global_position.x) < 80.0 or player.global_position.y > top + 20.0:
+				break
+			if best._time > best.rise / best.speed + best.rest_time:
+				break
+			await _step()
+		await _hop(stop[1], false)
+	stuck = "ışıkla çıkılamadı: %s, alp %s" % [stop[1], _cell()]
 
 
 ## Üstüne gelen ok ya da taş: üstünden zıplanır.
@@ -237,7 +399,7 @@ func _down(first: int, row: float) -> void:
 	var top: float = player.global_position.y
 	for i in 1500: # Önce kuyunun ağzına yürür
 		await _defend()
-		if player.global_position.y > top + 56.0:
+		if player.global_position.y > top + 40.0:
 			break
 		_hold(&"move_right", first > 0)
 		_hold(&"move_left", first < 0)
@@ -245,13 +407,16 @@ func _down(first: int, row: float) -> void:
 		await _step()
 	_release()
 	for i in 40:
-		var side := first if i % 2 == 0 else -first
+		var is_last := player.global_position.y + 56.0 > row * 16.0 # Son basamaktan yolun sürdüğü yana
+		var side := _open_side(first, 64 if is_last else 6)
 		_hold(&"move_right", side > 0)
 		_hold(&"move_left", side < 0)
 		var from_y: float = player.global_position.y
 		for k in 130: # Duvara ya da boşluğa kadar
 			_hold(&"jump", player.is_on_wall() and k % 30 < 18 and i > 5)
 			await _step()
+			if player.is_on_floor() and player.global_position.y > row * 16 - 8:
+				break
 			if player.is_on_floor() and (player.global_position.y > from_y + 20.0 or player.is_on_wall() and k > 10 and i <= 5):
 				break
 		_release()
@@ -259,6 +424,20 @@ func _down(first: int, row: float) -> void:
 			return
 		await _defend()
 	stuck = "kuyudan inilemedi: sıra %s, alp %s" % [row, _cell()]
+
+
+## Basamaktan hangi yana inilir: boşluğu yakın olan yan (duvarın ardı sayılmaz).
+func _open_side(fallback: int, step: int) -> int:
+	var space := player.get_world_2d().direct_space_state
+	var from: Vector2 = player.global_position
+	for i in 20:
+			var side: int = fallback if (i % 2 == 0) == (step == 6) or step == 64 and i < 10 else -fallback
+			var reach := 10 + (i % 10 if step == 64 else i / 2) * 6
+			var wall := PhysicsRayQueryParameters2D.create(from + Vector2(0, -20), from + Vector2(side * (reach + 8), -20), player.collision_mask, [player.get_rid()])
+			var floor_under := PhysicsRayQueryParameters2D.create(from + Vector2(side * reach, -6), from + Vector2(side * reach, 14), player.collision_mask, [player.get_rid()])
+			if space.intersect_ray(wall).is_empty() and space.intersect_ray(floor_under).is_empty():
+				return side
+	return fallback
 
 
 ## Ruh çıkar, ara noktalardan uçar, düğümü çözer, döner.
@@ -284,7 +463,8 @@ func _untie(seal: Node2D, via: Array) -> void:
 			await _step()
 	if not seal.is_untied:
 		stuck = "düğüm çözülmedi: %s" % seal.name
-	await _wait(70)
+	if seal.hold_time <= 0.0: # Süreli düğümde beklemez, koşar
+		await _wait(70)
 	puzzle_frames += frames - begin
 
 

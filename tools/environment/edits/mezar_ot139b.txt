@@ -1,0 +1,249 @@
+# OT-139: bu dosyayı mezar_ot139b.js üretir
+fill 0 75 119 124 S
+fill 35 69 119 74 S
+fill 94 48 97 63 S
+fill 94 60 97 63 _
+fill 94 60 97 63 w
+fill 94 64 97 64 S
+fill 55 64 63 67 _
+fill 55 64 63 67 w
+fill 55 66 56 66 =
+fill 62 66 63 66 =
+fill 72 64 85 67 _
+fill 72 64 85 67 w
+fill 72 66 73 66 =
+fill 84 66 85 66 =
+add Ninni res://scenes/objects/mezar/ninni_salonu.tscn 704 1024 size=Vector2(736,256)
+add Besik1 res://scenes/objects/mezar/sallanan_besik.tscn 952 768 rope=250.0 swing=44.0 period=4.6
+add Besik2 res://scenes/objects/mezar/sallanan_besik.tscn 1214 768 rope=250.0 swing=38.0 period=4.2 phase=0.25
+add Besik3 res://scenes/objects/mezar/sallanan_besik.tscn 1314 768 rope=250.0 swing=38.0 period=5.0 phase=0.7
+add BesikSus1 res://scenes/objects/mezar/sallanan_besik.tscn 768 768 is_solid=false rope=118.0 swing=14.0 period=3.4 phase=0.1 z_index=-3 modulate=Color(0.62,0.6,0.7,1)
+add BesikSus2 res://scenes/objects/mezar/sallanan_besik.tscn 832 768 is_solid=false rope=150.0 swing=16.0 period=3.6999999999999997 phase=0.5 z_index=-3 modulate=Color(0.62,0.6,0.7,1)
+add BesikSus3 res://scenes/objects/mezar/sallanan_besik.tscn 936 768 is_solid=false rope=60.0 swing=18.0 period=4 phase=0.3 z_index=-3 modulate=Color(0.62,0.6,0.7,1)
+add BesikSus4 res://scenes/objects/mezar/sallanan_besik.tscn 992 768 is_solid=false rope=84.0 swing=20.0 period=4.3 phase=0.8 z_index=-3 modulate=Color(0.62,0.6,0.7,1)
+add BesikSus5 res://scenes/objects/mezar/sallanan_besik.tscn 1472 768 is_solid=false rope=112.0 swing=22.0 period=4.6 phase=0.9 z_index=-3 modulate=Color(0.62,0.6,0.7,1)
+fill 88 48 89 57 S
+fill 86 61 87 61 =
+fill 83 58 84 58 =
+fill 86 55 87 55 =
+add Besik4 res://scenes/objects/mezar/sallanan_besik.tscn 1294 768 rope=112.0 swing=36.0 period=4.4
+add Besik5 res://scenes/objects/mezar/sallanan_besik.tscn 1205 768 rope=112.0 swing=36.0 period=4.4 phase=0.45
+add Besik6 res://scenes/objects/mezar/sallanan_besik.tscn 1118 768 rope=112.0 swing=30.0 period=3.9 phase=0.2
+fill 62 55 66 55 =
+add SacBesik res://scenes/objects/mezar/sac_perde.tscn 1424 1024 
+add Tarak res://scenes/objects/mezar/sac_taragi.tscn 1026 880 lever_id="mezar_tarak" bound=@SacBesik strand=PackedVector2Array(0,-26,-6,-70,30,-104,200,-100,372,-104,384,-60,392,44)
+add BesikBak res://scenes/objects/lore_spot.tscn 856 1024 lines=PackedStringArray("Beşiklerin\siçi\sboş,\sbezleri\sılık.",\s"Boncukları\stek\stek\skopmuş.\sKoruyan\sel\sçekilince\sip\sde\stutmamış.") flag="mezar:besik"
+add YankiBesik res://scenes/objects/spirit/spirit_echo.tscn 1096 992 line="Ninniyi\sana\ssöyler.\sBurada\ssöyleyen\sana\sdeğil."
+add DonusKapisi res://scenes/objects/shortcut_gate.tscn 1528 1024 gate_id="mezar_donus" opens_from=1 old_flag="res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
+move KemikArena1 936 1088
+move KemikArena2 1256 1088
+fill 90 64 93 78 _
+fill 90 64 93 78 w
+fill 90 67 91 67 =
+fill 92 70 93 70 =
+fill 90 73 91 73 =
+fill 92 76 93 76 =
+fill 64 73 93 78 _
+fill 64 73 93 78 w
+fill 70 75 86 75 r
+fill 69 73 69 78 |
+fill 88 73 88 78 |
+add Tirnak1 res://scenes/objects/mezar/tirnak_izi.tscn 1472 1232 scale=Vector2(1,1)
+add Tirnak2 res://scenes/objects/mezar/tirnak_izi.tscn 1320 1232 scale=Vector2(-1,1)
+add Tirnak3 res://scenes/objects/mezar/tirnak_izi.tscn 1192 1216 scale=Vector2(1,1)
+add Tirnak4 res://scenes/objects/mezar/tirnak_izi.tscn 1064 1232 scale=Vector2(-1,1)
+add IzGecit res://scenes/objects/mezar/albasti_izi.tscn 1352 1264 zone=Rect2(-60,-90,120,100) route=PackedVector2Array(110,-88,-60,-92,-250,-88) time=3.0 end_sound=&"al_gulus"
+add MangalGecit1 res://scenes/objects/decor/brazier.tscn 1448 1264 
+add MangalGecit2 res://scenes/objects/decor/brazier.tscn 1280 1264 
+add MangalGecit3 res://scenes/objects/decor/brazier.tscn 1096 1264 
+add Sarkit5 res://scenes/objects/traps/stalactite.tscn 1224 1168 
+add KemikGecit res://scenes/objects/decor/bone_pile.tscn 1176 1264 
+fill 76 69 82 71 _
+fill 76 69 82 71 w
+fill 78 72 80 72 _
+fill 78 72 80 72 w
+add DemirciPerdesi res://scenes/objects/spirit/spirit_veil.tscn 1008 1264 size=Vector2(12,64) color=Color(0.95,0.42,0.2,1)
+add DemirciDugumu res://scenes/objects/spirit/spirit_seal.tscn 1314 1130 seal_id="mezar_demirci" bound=@DemirciPerdesi hold_time=4.6
+add EsikBak res://scenes/objects/lore_spot.tscn 1048 1264 lines=PackedStringArray("Kızgın\sdemirle\sdağlanmış\sbir\seşik.\sDemirci\sgirince\sardından\sbağlamış.",\s"Düğümü\sgeride,\stırnakların\saltında.\sÇözülünce\suzun\sdurmaz.") flag="mezar:esik"
+add PatikGecit res://scenes/objects/mezar/asili_patik.tscn 1368 1168 
+add BilezikGecit res://scenes/objects/mezar/asili_bilezik.tscn 1144 1168 
+fill 62 75 63 78 _
+fill 62 75 63 78 w
+fill 36 71 61 78 _
+fill 36 71 61 78 w
+fill 52 73 59 73 r
+fill 45 71 45 78 |
+fill 51 71 51 78 |
+fill 39 71 39 78 |
+add Esik1 res://scenes/objects/mezar/demirli_esik.tscn 976 1136 
+add Esik2 res://scenes/objects/mezar/demirli_esik.tscn 672 1136 scale=Vector2(-1,1)
+add AgacDemirli res://scenes/objects/rest/ardicli_mezar.tscn 912 1264 tree_id="mezar_demirli" guide_lines=PackedStringArray("Demirin\sasılı\solduğu\syere\sgiremez.\sBurada\ssoluklan.",\s"Aldığı\scanı\ssuya\satar.\sSu\ssaklar,\sateş\sgösterir.",\s"Aşağıda\skendi\ssesini\sduyarsan\sdurma.\sSeninki\sdeğildir.")
+add OcakDemirli res://scenes/objects/decor/campfire.tscn 840 1264 
+add DemirciYazi res://scenes/objects/lore_spot.tscn 749 1264 lines=PackedStringArray("Duvara\sçekiçle\skazınmış:\s«Demirci\sgeldi!»",\s"Yedi\skez\syazılmış,\sher\sbiri\sbir\söncekinden\salçakta.\sSonuncusu\sbir\sçocuk\sboyunda.") flag="mezar:demirci"
+fill 47 79 50 117 _
+fill 47 79 50 117 w
+add DemirKapak res://scenes/objects/traps/false_ground.tscn 784 1264 by_foot=false one_way=false plate=Resource("res://assets/sprites/demir_kapak_lit.tres")
+fill 49 79 50 79 =
+fill 47 82 48 82 =
+fill 49 85 50 85 =
+fill 47 88 48 88 =
+fill 49 91 50 91 =
+fill 47 94 48 94 =
+fill 49 97 50 97 =
+fill 47 100 48 100 =
+fill 49 103 50 103 =
+fill 47 106 48 106 =
+fill 49 109 50 109 =
+fill 47 112 48 112 =
+fill 49 115 50 115 =
+fill 40 79 43 83 _
+fill 40 79 43 83 w
+fill 2 84 43 99 _
+fill 2 84 43 99 w
+fill 40 82 41 82 =
+fill 42 85 43 85 =
+fill 40 88 41 88 =
+fill 42 91 43 91 =
+fill 40 94 41 94 =
+fill 42 97 43 97 =
+fill 31 84 33 93 S
+fill 13 84 14 93 S
+fill 7 84 8 93 S
+fill 19 100 30 108 _
+fill 19 100 30 108 w
+fill 36 84 36 99 |
+fill 17 84 17 99 |
+fill 23 88 28 88 r
+add CanSuyu res://scenes/objects/traps/black_water.tscn 400 1600 size=Vector2(192,144) deep=Color(0.02,0.02,0.045,1) face=Color(0.08,0.09,0.19,1) shine=Color(0.45,0.5,0.8,1)
+add SuTas1 res://scenes/objects/traps/sinking_stone.tscn 440 1600 
+add SuTas2 res://scenes/objects/traps/sinking_stone.tscn 357 1600 
+add Can1 res://scenes/objects/mezar/can_isigi.tscn 477 1664 
+add Can2 res://scenes/objects/mezar/can_isigi.tscn 354 1674 
+add SacPerde1 res://scenes/objects/mezar/sac_perde.tscn 520 1600 
+add SacPerde2 res://scenes/objects/mezar/sac_perde.tscn 216 1600 
+add SacPerde3 res://scenes/objects/mezar/sac_perde.tscn 120 1600 
+add Kandil1 res://scenes/objects/mezar/can_kandili.tscn 592 1600 bound=@SacPerde1
+add Kandil2 res://scenes/objects/mezar/can_kandili.tscn 286 1600 bound=@SacPerde2
+add Kandil3 res://scenes/objects/mezar/can_kandili.tscn 152 1600 bound=@SacPerde3 settles=true
+add Kandil4 res://scenes/objects/mezar/can_kandili.tscn 187 1600 bound=@SacPerde3 settles=true
+fill 9 77 12 83 _
+fill 9 77 12 83 w
+fill 12 97 12 97 =
+fill 9 94 9 94 =
+fill 12 91 12 91 =
+fill 9 88 9 88 =
+add Can3 res://scenes/objects/mezar/can_isigi.tscn 171 1264 
+add SuBak res://scenes/objects/lore_spot.tscn 565 1600 lines=PackedStringArray("Suyun\sdibinde\sbir\sşey\satıyor.\sBalık\sdeğil.",\s"Almış,\sburaya\satmış.\sÇanaklar\sboş,\syakan\solmamış.") flag="mezar:can_suyu"
+add YankiSu res://scenes/objects/spirit/spirit_echo.tscn 184 1568 line="Ardında\sbıraktığın\sışık\sda\syürür.\sÇağır,\sgelsin."
+add TarakSu res://scenes/objects/mezar/asili_tarak.tscn 624 1344 
+add PatikSu res://scenes/objects/mezar/asili_patik.tscn 472 1344 
+add BilezikSu res://scenes/objects/mezar/asili_bilezik.tscn 320 1344 
+add MantarSu1 res://scenes/objects/decor/glow_mushrooms.tscn 680 1600 
+add MantarSu2 res://scenes/objects/decor/glow_mushrooms.tscn 251 1600 
+fill 2 100 6 117 _
+fill 2 100 6 117 w
+fill 2 103 4 103 =
+fill 5 106 6 106 =
+fill 2 109 4 109 =
+fill 5 112 6 112 =
+fill 2 115 4 115 =
+fill 34 30 37 31 _
+fill 34 30 37 31 w
+fill 97 10 97 10 =
+fill 2 111 50 117 _
+fill 2 111 50 117 w
+fill 47 112 48 112 =
+fill 49 115 50 115 =
+fill 5 112 6 112 =
+fill 2 115 4 115 =
+fill 12 111 12 117 |
+fill 22 111 22 117 |
+fill 32 111 32 117 |
+fill 42 111 42 117 |
+fill 14 113 20 113 r
+fill 34 113 40 113 r
+add Esya1 res://scenes/objects/mezar/esya_yigini.tscn 240 1888 scale=Vector2(1,1)
+add Esya2 res://scenes/objects/mezar/esya_yigini.tscn 400 1888 scale=Vector2(-1,1)
+add Esya3 res://scenes/objects/mezar/esya_yigini.tscn 568 1888 scale=Vector2(1,1)
+add Asili1 res://scenes/objects/mezar/asili_patik.tscn 152 1776 
+add Asili2 res://scenes/objects/mezar/asili_tarak.tscn 184 1776 
+add Asili3 res://scenes/objects/mezar/asili_patik.tscn 272 1776 
+add Asili4 res://scenes/objects/mezar/asili_bilezik.tscn 304 1776 
+add Asili5 res://scenes/objects/mezar/asili_patik.tscn 336 1776 
+add Asili6 res://scenes/objects/mezar/asili_tarak.tscn 424 1776 
+add Asili7 res://scenes/objects/mezar/asili_patik.tscn 456 1776 
+add Asili8 res://scenes/objects/mezar/asili_patik.tscn 488 1776 
+add Asili9 res://scenes/objects/mezar/asili_bilezik.tscn 560 1776 
+add Asili10 res://scenes/objects/mezar/asili_patik.tscn 592 1776 
+add Asili11 res://scenes/objects/mezar/asili_patik.tscn 616 1776 
+add Asili12 res://scenes/objects/mezar/asili_patik.tscn 640 1776 
+add Asili13 res://scenes/objects/mezar/asili_tarak.tscn 664 1776 
+add Asili14 res://scenes/objects/mezar/asili_patik.tscn 720 1776 
+add Asili15 res://scenes/objects/mezar/asili_patik.tscn 739 1776 
+add TirnakDip1 res://scenes/objects/mezar/tirnak_izi.tscn 136 1856 scale=Vector2(1,1)
+add TirnakDip2 res://scenes/objects/mezar/tirnak_izi.tscn 384 1840 scale=Vector2(-1,1)
+add TirnakDip3 res://scenes/objects/mezar/tirnak_izi.tscn 536 1856 scale=Vector2(1,1)
+add TirnakDip4 res://scenes/objects/mezar/tirnak_izi.tscn 704 1840 scale=Vector2(-1,1)
+add TirnakDip5 res://scenes/objects/mezar/tirnak_izi.tscn 752 1856 scale=Vector2(1,1)
+add EsyaBak res://scenes/objects/lore_spot.tscn 280 1888 lines=PackedStringArray("Patikler\seşlenmiş,\sküçükten\sbüyüğe\sasılmış.",\s"Atmamış.\sTek\stek\ssaymış.") flag="mezar:esya"
+add EsyaBak2 res://scenes/objects/lore_spot.tscn 600 1888 lines=PackedStringArray("Hiçbirinde\stoz\syok.\sEn\seskisi,\skayının\skesildiği\syıldan.",\s"Dizinin\sucunda\sboş\sbir\silmek\sduruyor.") flag="mezar:ilmek"
+add MangalDip1 res://scenes/objects/decor/brazier.tscn 216 1888 
+add MangalDip2 res://scenes/objects/decor/brazier.tscn 440 1888 
+add MangalDip3 res://scenes/objects/decor/brazier.tscn 664 1888 
+add IzDip1 res://scenes/objects/mezar/albasti_izi.tscn 328 1888 zone=Rect2(-40,-90,80,100) route=PackedVector2Array(-180,-96,60,-100,190,-96) sound=&"al_soluk" sound_every=1.3 time=3.2
+add IzDip2 res://scenes/objects/mezar/albasti_izi.tscn 616 1888 zone=Rect2(-40,-90,80,100) route=PackedVector2Array(-60,-100,90,-100,220,-96) time=2.4 end_sound=&"al_gulus"
+add Sagnak res://scenes/objects/mezar/sac_sagnagi.tscn 128 1888 size=Vector2(600,112) fires=[@MangalDip1,@MangalDip2,@MangalDip3]
+add DemirKol res://scenes/objects/lever.tscn 712 1888 lever_id="mezar_demirli" bound=@DemirKapak
+fill 51 111 51 117 _
+fill 51 111 51 117 w
+fill 52 102 103 117 _
+fill 52 102 103 117 w
+fill 55 102 55 117 |
+fill 69 102 69 117 |
+fill 83 102 83 117 |
+fill 97 102 97 117 |
+fill 58 108 66 108 r
+fill 72 108 80 108 r
+fill 86 108 94 108 r
+move AlbastiArena 832 1888
+move CalinanCan 1256 1888
+move KemikArena3 1496 1888
+move SarkanKokDip6 1384 768
+move SarkanKokDip7 1480 768
+add SarkanKokArena1 res://scenes/objects/decor/sarkan_kok.tscn 1000 1632 
+add SarkanKokArena2 res://scenes/objects/decor/sarkan_kok.tscn 1224 1632 
+add SarkanKokArena3 res://scenes/objects/decor/sarkan_kok.tscn 1448 1632 
+fill 104 112 105 117 _
+fill 104 112 105 117 w
+fill 106 56 117 117 _
+fill 106 56 117 117 w
+fill 102 60 105 63 _
+fill 102 60 105 63 w
+fill 98 64 107 64 S
+fill 98 60 101 63 _
+fill 98 60 101 63 w
+fill 98 61 99 61 =
+add CanKuyusu res://scenes/objects/mezar/can_kuyusu.tscn 1696 1888 
+fill 114 109 117 109 S
+fill 106 100 109 100 S
+fill 114 91 117 91 S
+fill 106 82 109 82 S
+fill 114 73 117 73 S
+add Yukselen1 res://scenes/objects/mezar/yukselen_can.tscn 1784 1882 rise=128.0 phase=0
+add Yukselen3 res://scenes/objects/mezar/yukselen_can.tscn 1800 1738 rise=128.0 phase=0.37
+add Yukselen4 res://scenes/objects/mezar/yukselen_can.tscn 1768 1680 rise=112.0 phase=0.8200000000000001
+add Yukselen5 res://scenes/objects/mezar/yukselen_can.tscn 1784 1594 rise=128.0 phase=0.74
+add Yukselen7 res://scenes/objects/mezar/yukselen_can.tscn 1800 1450 rise=128.0 phase=0.10999999999999988
+add Yukselen8 res://scenes/objects/mezar/yukselen_can.tscn 1768 1392 rise=112.0 phase=0.5599999999999998
+add Yukselen9 res://scenes/objects/mezar/yukselen_can.tscn 1784 1306 rise=128.0 phase=0.48
+add Yukselen11 res://scenes/objects/mezar/yukselen_can.tscn 1800 1162 rise=128.0 phase=0.8500000000000001
+add Yukselen12 res://scenes/objects/mezar/yukselen_can.tscn 1768 1104 rise=112.0 phase=0.30000000000000027
+fill 106 58 106 63 |
+fill 117 67 117 72 |
+fill 106 76 106 81 |
+fill 117 85 117 90 |
+fill 106 94 106 99 |
+fill 117 103 117 108 |
+add KuyuBak res://scenes/objects/lore_spot.tscn 1736 1888 lines=PackedStringArray("Kuyu\sısınmış.\sIşıklar\syukarı\sgidiyor,\shiçbiri\sdönüp\sbakmıyor.",\s"Sayıları\sçok.\sObanın\socaklarından\sda\sçok.") flag="mezar:donen_canlar"
+move MangalDonus 1608 1888
+add YankiKuyu res://scenes/objects/spirit/spirit_echo.tscn 1864 1136 line="Biri\sdurdu,\selimi\stuttu.\sSonra\so\sda\sgitti."

@@ -6,7 +6,7 @@ const KURGAN := "res://scenes/levels/yazi/kurgan_yazisi.tscn"
 ## Bilinen yüksek kenarlar: çıkılamayan kaya sırtı ve tahta basamaklı kuyuların basamak atlanan yanı (bölüm → sütunlar)
 const KNOWN := {
 	"res://scenes/levels/giris/gozcu_sirti.tscn": [3, 86, 169, 175, 228, 246, 268, 275, 290], # Çıkılamayan kaya sırtları; çöken yolun dibi 11 karo
-	"res://scenes/levels/oba/mezar_yolu.tscn": [95, 96, 97, 50, 53, 78, 87], # Kök yarığı, çöken taban, kök köprünün boşluğu: en çok 14 karo, yaralamaz
+	"res://scenes/levels/oba/mezar_yolu.tscn": [95, 96, 97, 50, 53, 78, 87, 61, 85, 10, 39, 108, 110, 113], # Kök yarığı, çöken taban, kök köprünün boşluğu, beşiklerin altı, bacanın dibi: en çok 14 karo; 108-113 canların kuyusu: düşeni canlar tutar (test_mezar_dibi)
 	"res://scenes/levels/magara/tepegoz_magarasi.tscn": [98, 101, 158, 166], # 158-166 dipsiz yarık (Ucurum)
 	"res://scenes/levels/tamu/tamu.tscn": [64, 65, 66, 100, 117, 130, 147, 190], ## Kuyular ve kopan köprülerin altı: 12-13 karo, yaralamaz
 	"res://scenes/levels/yazi/kurgan_yazisi.tscn": [187, 188, 189], # Kapak taşının kuyusu: 13 karo, yaralamaz
