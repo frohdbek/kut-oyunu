@@ -18,6 +18,7 @@ const PEAKS := {
 	hoof_walk_1 = -21.0, hoof_walk_2 = -21.0, hoof_walk_stone_1 = -21.0, hoof_walk_stone_2 = -21.0,
 	horse_whistle = -10.0, horse_neigh = -9.0, horse_snort = -14.0, horse_breath = -20.0,
 	jump = -19.0, land = -14.0, roll = -15.0, drink = -13.0, hurt = -9.0, charge = -16.0, player_death = -5.0,
+	ocak_murmur_1 = -17.0, ocak_murmur_2 = -17.0, ocak_alert = -8.0, ocak_windup = -11.0, ocak_sweep = -7.0, ocak_scoop = -13.0, ocak_throw = -9.0, ocak_hurt_1 = -12.0, ocak_hurt_2 = -12.0, ocak_death = -7.0, ocak_calm = -11.0,
 	golge_alert = -12.0, golge_windup = -17.0, golge_death = -10.0,
 	okcu_alert = -13.0,
 	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
@@ -55,6 +56,121 @@ func build(id: String) -> Synth:
 	var synth: Synth = call(id)
 	synth.finish(PEAKS[id])
 	return synth
+
+
+# --- Azgın Ocak İyesi: yaşlı bir kadının kısık sesi, ardında çıtırdayan ocak [YORUM]
+
+## Korların çıtırtısı: kuru, düzensiz, gittikçe seyrelen kıvılcımlar.
+func _embers(s: Synth, at: float, duration: float, count: int, level: float) -> void:
+	for i in count:
+		var part := s.rng.randf()
+		s.noise(at + part * duration, 0.02, 2400.0 + s.rng.randf() * 3200.0, 1500.0, 2.4, level * (0.35 + s.rng.randf() * 0.65) * (1.0 - part * 0.5), 0.0008, 0.009)
+
+
+## Yaşlı kadının sesi: kısık, soluğu bol, titrek.
+func _crone(s: Synth, at: float, duration: float, pitch: Array, mouth: Array, level: float, breath := 0.5) -> void:
+	s.voice(at, duration, pitch, [[mouth, 5.0, 1.0], [[2500.0, 2900.0, 2400.0], 6.0, 0.45]], level, minf(duration * 0.25, 0.08), duration * 0.4, 0.1, breath)
+
+
+func _ocak_murmur(random_seed: int, notes: Array) -> Synth:
+	var s := Synth.new(1.9, false, random_seed)
+	s.noise(0.0, 1.8, 320.0, 260.0, 0.7, 0.22, 0.4, 0.9)
+	for i in notes.size():
+		_crone(s, 0.15 + i * 0.36, 0.34, [notes[i], notes[i] * 1.06, notes[i] * 0.88], [520.0, 900.0, 640.0] if i % 2 else [780.0, 460.0], 0.6, 0.7)
+	_embers(s, 0.0, 1.8, 16, 0.5)
+	s.reverb(0.2, 0.6)
+	return s
+
+
+## Külün başında kendi kendine mırıldanır.
+func ocak_murmur_1() -> Synth: return _ocak_murmur(301, [172.0, 186.0, 164.0, 150.0])
+func ocak_murmur_2() -> Synth: return _ocak_murmur(302, [158.0, 150.0, 178.0])
+
+
+## Külden doğrulur: alev içini çeker, kadın hırıltıyla bağırır.
+func ocak_alert() -> Synth:
+	var s := Synth.new(1.5, false, 303)
+	s.noise(0.0, 0.34, 260.0, 1500.0, 0.8, 0.7, 0.2, 0.12)
+	s.tone(0.26, 0.5, 92.0, 46.0, 0.9, 0.004, 0.18)
+	s.noise(0.26, 0.8, 900.0, 320.0, 0.7, 1.0, 0.01, 0.3)
+	_crone(s, 0.24, 0.85, [210.0, 380.0, 350.0, 220.0], [700.0, 1250.0, 900.0], 1.1, 0.45)
+	_embers(s, 0.3, 1.0, 26, 0.6)
+	s.reverb(0.3, 0.9)
+	return s
+
+
+## Savurmadan önce alev içine çekilir, ses yükselir.
+func ocak_windup() -> Synth:
+	var s := Synth.new(0.62, false, 304)
+	s.noise(0.0, 0.58, 240.0, 1300.0, 1.1, 0.8, 0.4, 0.2)
+	_crone(s, 0.02, 0.54, [150.0, 190.0, 290.0], [480.0, 760.0, 1200.0], 0.9, 0.6)
+	_embers(s, 0.1, 0.45, 9, 0.5)
+	return s
+
+
+## Alevin savruluşu: tok bir parlama, ardından hışırtı.
+func ocak_sweep() -> Synth:
+	var s := Synth.new(0.95, false, 305)
+	s.tone(0.0, 0.3, 130.0, 52.0, 1.0, 0.003, 0.1)
+	s.noise(0.0, 0.42, 520.0, 1900.0, 0.8, 1.2, 0.03, 0.14)
+	s.noise(0.12, 0.75, 1200.0, 380.0, 0.7, 0.6, 0.03, 0.28)
+	_embers(s, 0.12, 0.75, 22, 0.7)
+	s.squash(1.5)
+	return s
+
+
+## Külü avuçlar: kuru hışırtı.
+func ocak_scoop() -> Synth:
+	var s := Synth.new(0.8, false, 306)
+	for i in 3:
+		s.noise(i * 0.17, 0.2, 1500.0, 700.0, 1.1, 0.7, 0.05, 0.07)
+	_crone(s, 0.2, 0.5, [170.0, 215.0], [560.0, 820.0], 0.55, 0.8)
+	_embers(s, 0.1, 0.6, 10, 0.5)
+	return s
+
+
+## Yanan kül yere dökülür.
+func ocak_throw() -> Synth:
+	var s := Synth.new(1.1, false, 307)
+	s.noise(0.0, 0.2, 700.0, 2000.0, 1.0, 0.8, 0.02, 0.07)
+	s.tone(0.18, 0.2, 100.0, 58.0, 0.7, 0.003, 0.06)
+	s.noise(0.18, 0.85, 2300.0, 900.0, 0.8, 0.7, 0.008, 0.3)
+	_embers(s, 0.2, 0.85, 26, 0.8)
+	return s
+
+
+func _ocak_hurt(random_seed: int, pitch: float) -> Synth:
+	var s := Synth.new(0.5, false, random_seed)
+	_crone(s, 0.0, 0.32, [pitch, pitch * 1.25, pitch * 0.8], [900.0, 1300.0, 700.0], 1.0, 0.5)
+	s.noise(0.0, 0.2, 1500.0, 500.0, 0.9, 0.5, 0.003, 0.06)
+	_embers(s, 0.02, 0.4, 10, 0.6)
+	return s
+
+
+func ocak_hurt_1() -> Synth: return _ocak_hurt(308, 270.0)
+func ocak_hurt_2() -> Synth: return _ocak_hurt(309, 235.0)
+
+
+## Ocak söner: ses inerken üstüne su dökülmüş gibi uzun bir cızırtı, son korlar.
+func ocak_death() -> Synth:
+	var s := Synth.new(2.2, false, 310)
+	_crone(s, 0.0, 1.2, [330.0, 290.0, 190.0, 110.0], [1150.0, 800.0, 460.0], 1.0, 0.6)
+	s.noise(0.15, 1.8, 3200.0, 900.0, 0.8, 0.75, 0.05, 0.6)
+	s.tone(0.1, 0.5, 80.0, 40.0, 0.7, 0.01, 0.16)
+	_embers(s, 0.6, 1.5, 18, 0.5)
+	s.reverb(0.35, 1.1)
+	return s
+
+
+## Saçı döküldü: ocak doyar, kadın içini çeker.
+func ocak_calm() -> Synth:
+	var s := Synth.new(1.7, false, 311)
+	s.noise(0.0, 0.5, 2600.0, 1200.0, 0.8, 0.4, 0.02, 0.18)
+	_crone(s, 0.35, 1.0, [205.0, 220.0, 165.0], [640.0, 520.0, 400.0], 0.8, 0.8)
+	s.noise(0.3, 1.3, 380.0, 280.0, 0.7, 0.4, 0.3, 0.6)
+	_embers(s, 0.3, 1.2, 12, 0.35)
+	s.reverb(0.3, 0.9)
+	return s
 
 
 # --- Kırılan nesneler

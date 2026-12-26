@@ -9,15 +9,20 @@ extends Enemy
 @export var ember_cooldown := 4.5
 @export var warmth := 3.0 ## Yatışınca yakındakine saniyede verilen can
 @export var warmth_range := 56.0
+@export var murmur_gap := Vector2(3.5, 6.5) ## Külün başında iki mırıltının arası, sn
+@export var murmur_range := 260.0 ## Alp bundan yakınken duyulur, px
 @export var calm_tint := Color(1.0, 0.85, 0.6, 0.85)
 
 var is_calm := false
 
 var _ember_left := 0.0
+var _murmur_left := 1.0
 var _combo: Array[AttackData] = []
 
 
 func _physics_process(delta: float) -> void:
+	if not GameFeel.is_frozen():
+		_murmur(delta)
 	if is_calm:
 		_warm(delta)
 		return
@@ -46,6 +51,7 @@ func open(instant := false) -> void:
 	visual.modulate = calm_tint
 	if not instant:
 		visual.flash()
+		AudioManager.play_at(&"ocak_calm", global_position)
 
 
 ## Kutu koparılan ocak söner.
@@ -76,7 +82,21 @@ func is_in_attack_position(range_ratio: float) -> bool:
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_calm:
 		return Hurtbox.Result.IGNORED
-	return super(hit)
+	var result := super(hit)
+	if result == Hurtbox.Result.HIT and not is_dead():
+		AudioManager.play_at(&"ocak_hurt", global_position)
+	return result
+
+
+# Uyurken ve yatışmışken ocağın başında kendi kendine mırıldanır: ses, görünmeden önce orada birinin olduğunu söyler.
+func _murmur(delta: float) -> void:
+	_murmur_left -= delta
+	if _murmur_left > 0.0 or state_machine.current.name != &"Idle":
+		return
+	_murmur_left = randf_range(murmur_gap.x, murmur_gap.y)
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	if player != null and player.global_position.distance_to(global_position) < murmur_range:
+		AudioManager.play_at(&"ocak_murmur", global_position)
 
 
 func _warm(delta: float) -> void:

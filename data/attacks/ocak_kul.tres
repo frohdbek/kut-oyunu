@@ -23,5 +23,7 @@ hit_stop_frames = 1
 shake = 1.5
 is_spirit = true
 projectile = ExtResource("2")
+windup_sound = &"ocak_scoop"
+swing_sound = &"ocak_throw"
 hit_sound = &"broth_sizzle"
 glint_offset = Vector2(10, -44)
