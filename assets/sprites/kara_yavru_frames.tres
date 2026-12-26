@@ -9,27 +9,27 @@ normal_texture = ExtResource("normal")
 
 [sub_resource type="AtlasTexture" id="Idle_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 0, 40, 32)
+region = Rect2(0, 0, 100, 76)
 
 [sub_resource type="AtlasTexture" id="Idle_1"]
 atlas = SubResource("lit")
-region = Rect2(40, 0, 40, 32)
+region = Rect2(100, 0, 100, 76)
 
 [sub_resource type="AtlasTexture" id="Chirp_0"]
 atlas = SubResource("lit")
-region = Rect2(0, 32, 40, 32)
+region = Rect2(0, 76, 100, 76)
 
 [sub_resource type="AtlasTexture" id="Chirp_1"]
 atlas = SubResource("lit")
-region = Rect2(40, 32, 40, 32)
+region = Rect2(100, 76, 100, 76)
 
 [sub_resource type="AtlasTexture" id="Chirp_2"]
 atlas = SubResource("lit")
-region = Rect2(80, 32, 40, 32)
+region = Rect2(200, 76, 100, 76)
 
 [sub_resource type="AtlasTexture" id="Chirp_3"]
 atlas = SubResource("lit")
-region = Rect2(120, 32, 40, 32)
+region = Rect2(300, 76, 100, 76)
 
 [resource]
 animations = [{

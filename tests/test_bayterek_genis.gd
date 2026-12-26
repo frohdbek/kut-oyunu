@@ -43,7 +43,6 @@ func _run() -> void:
 	await _rewards()
 	_stand(Vector2(25, 49))
 	await _climb("yuvaya çıkış", NEST) # En son: yuvada savaş başlar
-	await _effigy()
 	await _close()
 	await _open()
 	_check("yel düğümü, asılı kütük ve bulut kapısı kayıtta", _level.get_node("YelDugumu").is_still
@@ -174,37 +173,6 @@ func _riddle() -> void:
 	_check("Böri Çağrısı beliriyor", _level.get_node("BoriCagrisi").visible)
 	_stand(Vector2(30, 79))
 	_check("kapıdan elbiseye geçiliyor", await _hop([19, 79]))
-
-
-func _effigy() -> void:
-	var arena: Node2D = _level.get_node("KaraKusArena")
-	_player.health.max_health = 99999.0
-	_player.health.reset()
-	_player.tin.reset()
-	_player.respawn(arena.global_position + Vector2(760, -2))
-	await _frames(20)
-	_player.respawn(arena.global_position + Vector2(280, -2))
-	await _frames(140)
-	var chick: Node2D = arena.get_node("Chick1")
-	var boss: Node2D = arena.get_node("Boss")
-	# Kuşun darbesi hazırlığı kesebilir: oyuncu gibi yeniden dener
-	for attempt in 6:
-		print("      ruh denemesi %d: %s" % [attempt + 1, _player.state_machine.current.name])
-		Input.action_press(&"spirit")
-		await _frames(4)
-		Input.action_release(&"spirit")
-		await _frames(40)
-		if _player.is_spirit_out():
-			break
-	if not _player.is_spirit_out():
-		_check("ruh çıktı", false)
-		return
-	chick.untie()
-	_player.spirit.global_position = arena.get_node("Effigy1").global_position + Vector2(0, -24)
-	await _frames(40)
-	_check("düğüm kartal suretinde kalıyor", chick.is_freed and arena.get_node("Effigy1").is_bound)
-	_check("ananın havadaki tüyü inceliyor", boss.chicks_freed == 1)
-	_check("kurtulan yavru yeniden bağlanmıyor", not chick.can_be_untied())
 
 
 func _rewards() -> void:

@@ -163,6 +163,8 @@ func grasp() -> Node2D:
 
 
 func point_of(node: Node2D) -> Vector2:
+	if node is ChickKnot: # Düğümü boynundadır; ayağına bakan ışın zemine takılır
+		return (node as ChickKnot).knot_point()
 	return (node as Enemy).hurtbox.global_position if node is Enemy else node.global_position
 
 

@@ -8,9 +8,9 @@ extends Boss
 ## Üç form (`form_steps`), vuruş bir formdan öbürüne taşmaz:
 ## 1. Ana: dalar, savurur, iki tüy atar.
 ## 2. Fırtına (%66): kanatlarını açar, gök kararır: art arda dalar, yelpaze tüy, kasırga, tüy yağmuru (`storm_moves`).
-## 3. Gök kuşu (%33): sağ kanadı güneşi, sol kanadı ayı örter, tutulma başlar (`eclipse_moves`): güneş kanadını
-##    açınca gölgesiz yer yanar (`SunBlaze`), ay kanadını kapayınca gece iner, üç kez karanlıktan süzülür (`MOON`);
-##    üçüncüden sonra yere yorgun konar.
+## 3. Gök kuşu (%33): havadayken tüyüne hiçbir vuruş geçmez; yalnızca iki yavrunun düğümü birden çözükken iner. Sağ kanadı güneşi, sol kanadı ayı örter, tutulma başlar (`eclipse_moves`): güneş kanadını
+##    açınca gölgesiz yer yanar (`SunBlaze`), ay kanadını kapayınca gece iner, dört kez karanlıktan süzülür (`MOON`)
+##    ve sonuncunun ardından kanadıyla savurur.
 ## Diz çökmüş ana bir açıklıkta canının ancak `kneel_limit` kadarını yitirir, sonra kanadıyla savurup kalkar.
 
 @export var dive_attack: AttackData
@@ -22,7 +22,6 @@ extends Boss
 @export var air_ratio := 0.15 ## Havadayken vuruşun geçen payı
 @export var level_ratio := 0.75 ## Alp havadayken ya da dalın üstündeyken geçen payı
 @export var level_height := 14.0 ## Alp'in ayağı yuvadan bu kadar yüksekteyse göz göze sayılır, px
-@export var freed_ratio := 0.3 ## Düğümü surete taşınan her yavru, havada geçen payı bu kadar artırır
 @export var kneel_time := 5.0 ## Yavrusuna inen ananın yerde kaldığı süre
 @export var kneel_limit := 0.13 ## Bir açıklıkta yitirebileceği can payı
 @export var form_steps: Array[float] = [0.66, 0.33]
@@ -46,14 +45,13 @@ extends Boss
 @export_group("Tutulma")
 @export var eclipse_frames: SpriteFrames
 @export var moon_attack: AttackData
-@export var eclipse_tempo := 1.35
-@export var eclipse_power := 1.25
+@export var eclipse_tempo := 1.5
+@export var eclipse_power := 1.35
 @export var eclipse_moves: Array[StringName] = [&"blaze", &"dives", &"moon", &"rain", &"blaze", &"gust", &"moon", &"feathers"]
 @export var eclipse_glow := Color(2.0, 1.75, 1.45) ## Tutulmada tüyler kendi ışığıyla yanar
-@export var moon_passes := 3
+@export var moon_passes := 4
 @export var moon_speed := 430.0
 @export var moon_from := Vector2(250, 150) ## Süzülüşün başladığı yer, alp'e göre
-@export var tired_time := 2.6 ## Üçüncü süzülüşten sonra yerde kaldığı süre
 
 enum Mode { HOVER, DIVE, SHIFT, GUST, RISE, RAIN, BLAZE, MOON }
 
@@ -81,8 +79,6 @@ var _path := Node2D.new() ## Ay ışığı; gecenin örtüsünün önünde
 
 @onready var storm: Storm = get_parent().get_node_or_null(^"Storm")
 @onready var eclipse: Eclipse = get_parent().get_node_or_null(^"Eclipse")
-
-var chicks_freed := 0
 
 
 func _ready() -> void:
@@ -122,6 +118,9 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		visual.set_facing(facing)
 		return
+	if phase == 3 and can_descend() and arena is KaraKusArena and (arena as KaraKusArena).both_loose():
+		descend()
+		return
 	match mode:
 		Mode.HOVER:
 			_hover(delta)
@@ -158,7 +157,6 @@ func reset() -> void:
 	_attacks = 0
 	_dives_left = 0
 	_kneel_from = -1.0
-	chicks_freed = 0
 	is_intangible = false
 	visual.visibility = 1.0
 	show()
@@ -191,21 +189,33 @@ func can_descend() -> bool:
 	return not is_dead() and not is_grounded() and mode not in [Mode.SHIFT, Mode.RISE, Mode.RAIN, Mode.MOON]
 
 
-## Ruh bir yavrunun düğümünü çözdü: ana yavrusuna iner, diz çöker.
+## Yavruların düğümü şimdi çözülebilir mi? Üçüncü formda ilk yarı, ana göğün içindeyken de çözülür.
+func can_loosen() -> bool:
+	if phase < 3:
+		return can_descend()
+	return not is_dead() and not is_grounded() and mode != Mode.SHIFT
+
+
+## Ruh bir yavrunun düğümünü çözdü. Üçüncü formda ana ancak ikisi birden çözükken iner (`_physics_process` bekler).
+func loosen() -> void:
+	if phase < 3:
+		descend()
+	elif arena is KaraKusArena and not (arena as KaraKusArena).both_loose():
+		visual.flash()
+		AudioManager.play_at(stats.alert_sound, global_position)
+		(arena as KaraKusArena).hint(&"half")
+
+
+## Ana yavrusuna iner, diz çöker.
 func descend() -> void:
 	if not can_descend():
 		return
+	if phase == 3 and arena is KaraKusArena:
+		(arena as KaraKusArena).hold_chicks(kneel_time + 1.0)
 	hitbox.cancel()
 	_settle()
 	_dives_left = 0
 	_kneel(kneel_time)
-	AudioManager.play_at(stats.alert_sound, global_position)
-
-
-## Bir yavrunun düğümü kartal suretinde kaldı: ana bu savaşta daha az korunur.
-func free_chick() -> void:
-	chicks_freed += 1
-	visual.flash()
 	AudioManager.play_at(stats.alert_sound, global_position)
 
 
@@ -217,9 +227,11 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_intangible or is_dead():
 		return Hurtbox.Result.IGNORED
 	if not is_grounded():
-		var share := level_ratio if _is_level_with(target) else air_ratio
-		hit.damage *= minf(share + chicks_freed * freed_ratio, 1.0)
-		hit.is_glancing = hit.is_glancing or share + chicks_freed * freed_ratio < 0.4
+		var share := 0.0 if phase == 3 else level_ratio if _is_level_with(target) else air_ratio
+		hit.damage *= share
+		hit.is_glancing = hit.is_glancing or share < 0.4
+		if phase == 3 and arena is KaraKusArena:
+			(arena as KaraKusArena).hint(&"glance")
 	elif _kneel_from >= 0.0 and not _critical_ready:
 		hit.critical_multiplier = 1.0
 	_critical_ready = false
@@ -229,13 +241,25 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	return super(hit)
 
 
+## Gök kuşunun dalışı parry edilince kuş sarsılıp uzaklaşır ama yere düşmez.
+func _on_hit_resolved(result: Hurtbox.Result) -> void:
+	if phase < 3 or result != Hurtbox.Result.PARRIED:
+		super(result)
+		return
+	hitbox.cancel()
+	mode = Mode.HOVER
+	_dives_left = 0
+	visual.flash()
+	_cooldown_left = 1.6
+
+
 func _is_level_with(alp: Player) -> bool:
 	return alp != null and arena != null and alp.global_position.y < arena.global_position.y - level_height
 
 
 ## Diz çökmüş anayı vuruşlar uyandırmaz; açıklığı süre ya da `kneel_limit` bitirir.
 func _react(hit: HitInfo) -> void:
-	if _kneel_from < 0.0:
+	if _kneel_from < 0.0 and phase < 3: # Gök kuşu sendelemez: açıklık yalnızca yavrularındadır
 		super(hit)
 
 
@@ -249,6 +273,8 @@ func _kneel(time: float) -> void:
 
 func _stand_up() -> void:
 	_kneel_from = -1.0
+	if phase == 3 and arena is KaraKusArena:
+		(arena as KaraKusArena).retie_chicks()
 	state_machine.transition_to(&"Chase")
 	hitbox.start(wing_attack, facing)
 
@@ -497,7 +523,7 @@ func _moon(delta: float) -> void:
 		return
 	global_position.x = arena.clamp_x(global_position.x, 60.0)
 	_settle()
-	_kneel(tired_time)
+	hitbox.start(wing_attack, facing) # Son süzülüşün ardından yanındakini savurur
 
 
 ## Ay ışığının çizdiği yol.
@@ -575,4 +601,7 @@ func _shift(delta: float) -> void:
 	hitbox.power = storm_power if phase == 2 else eclipse_power
 	target.shelter(0.4)
 	_settle()
+	if phase == 3 and arena is KaraKusArena:
+		(arena as KaraKusArena).retie_chicks()
+		(arena as KaraKusArena).hint(&"split")
 	start_attack_cooldown()

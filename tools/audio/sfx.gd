@@ -39,7 +39,7 @@ const PEAKS := {
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
-	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
+	feather_whistle = -10.0, kara_kus_cry = -4.0, yavru_cik = -12.0, thunder = -5.0,
 	suyla_alert = -9.0, suyla_chime = -14.0, suyla_gaze = -10.0, suyla_ray = -8.0, suyla_death = -8.0,
 	gok_dilli_alert = -8.0, dil_gather = -11.0, dil_lash = -8.0, gok_dilli_death = -8.0,
 	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
@@ -1896,6 +1896,16 @@ func feather_whistle() -> Synth:
 
 
 ## Kara Kuş'un çığlığı: yırtılan iki ses, ardında kanadın yeli.
+func yavru_cik() -> Synth:
+	var s := Synth.new(0.9, false, 29)
+	for i in 3:
+		var at := i * 0.19
+		s.tone(at, 0.16, 2500.0 + i * 180.0, 3300.0 - i * 250.0, 0.7, 0.01, 0.07, [[1.0, 1.0], [2.02, 0.35]])
+		s.noise(at, 0.1, 4200.0, 3000.0, 3.0, 0.25, 0.005, 0.05)
+	s.reverb(0.25, 0.8)
+	return s
+
+
 func kara_kus_cry() -> Synth:
 	var s := Synth.new(2.2, false, 23)
 	for i in 2:

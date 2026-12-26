@@ -16,13 +16,17 @@ const LEAF: Array[Color] = [Color("2c3a1c"), Color("55702a"), Color("8a9e38"), C
 const BARK: Array[Color] = [Color("4a4550"), Color("8d8890"), Color("c4c0bf"), Color("f0ece4")]
 const KUT_LEAF: Array[Color] = [Color("17506e"), Color("2b8db0"), Color("63cfe4"), Color("d2f8ff")]
 const ROTTEN: Array[Color] = [Color("17120f"), Color("33281f"), Color("54432f"), Color("7d6748")]
-const DOWN: Array[Color] = [Color("2b2632"), Color("4f4757"), Color("7d7281"), Color("b0a5ab")]
+const CHICK: Array[Color] = [Color("0c0918"), Color("231c40"), Color("443a6e"), Color("8a7bb8")] ## Anasının tüyü, daha yumuşak
+const CHICK_DOWN: Array[Color] = [Color("443a6e"), Color("7b6d9c"), Color("b7a8c4"), Color("eadfe2")]
+const KNOT := Color("08050c")
+const TWIG: Array[Color] = [Color("3b3230"), Color("6f6156"), Color("a5957f"), Color("d6c8aa")]
 const SIZES := { ## kare, ayak
 	asili = [Vector2i(96, 88), Vector2(48, 64)], bulut_basamak = [Vector2i(72, 28), Vector2(36, 5)],
 	yildiz_basamak = [Vector2i(52, 18), Vector2(26, 2)], ay_basamak = [Vector2i(56, 18), Vector2(28, 3)],
 	demir_kazik = [Vector2i(40, 300), Vector2(20, 150)], ay_bulutu = [Vector2i(140, 64), Vector2(70, 32)],
 	yaprak_tac = [Vector2i(120, 60), Vector2(60, 30)], yayuci = [Vector2i(160, 128), Vector2(66, 122)],
-	kartal_sureti = [Vector2i(48, 52), Vector2(24, 48)], yavru = [Vector2i(40, 32), Vector2(20, 28)],
+	yavru = [Vector2i(100, 76), Vector2(47, 69)],
+	yuva_orgu = [Vector2i(288, 64), Vector2(136, 60)], yuva_tuy = [Vector2i(56, 96), Vector2(18, 90)],
 	kut_dali = [Vector2i(112, 44), Vector2(56, 20)],
 	bulut_kapi = [Vector2i(56, 128), Vector2(28, 122)], gurz = [Vector2i(48, 40), Vector2(24, 36)], elbise = [Vector2i(56, 64), Vector2(28, 60)],
 }
@@ -32,6 +36,7 @@ var kind := "asili":
 		kind = value
 		frame_size = SIZES[value][0]
 		foot = SIZES[value][1]
+		zoom = 1.35 if value == "yavru" else 1.0
 
 
 func _init() -> void:
@@ -58,6 +63,8 @@ func animations() -> Dictionary:
 				Grow = {fps = 16.0, loop = false, frames = [0.2, 0.45, 0.7, 0.9, 1.06, 1.0].map(func(g: float) -> Dictionary: return pose({grow = g}))},
 				Idle = {fps = 5.0, loop = true, frames = range(6).map(func(i: int) -> Dictionary: return pose({grow = 1.0, wave = i / 6.0}))},
 			}
+		"yuva_tuy":
+			return waves(6, 5.0)
 		"yayuci", "bulut_kapi":
 			return waves(8, 6.0)
 	return super()
@@ -256,20 +263,6 @@ func _yayuci(canvas: Canvas, p: Dictionary) -> void:
 	canvas.outline()
 
 
-## Kartal sureti: çürük ağaçtan, kaba yontulmuş kuş; kazığın üstünde.
-func _kartal_sureti(canvas: Canvas, _p: Dictionary) -> void:
-	beam(canvas, Vector2(0, 0), Vector2(0, -16), 2.6, ROTTEN)
-	canvas.cloth(PackedVector2Array([Vector2(-17, -26), Vector2(-4, -22), Vector2(-5, -14), Vector2(-14, -18)]), ROTTEN, 2)
-	canvas.cloth(PackedVector2Array([Vector2(17, -26), Vector2(4, -22), Vector2(5, -14), Vector2(14, -18)]), ROTTEN, 2)
-	canvas.ellipse(Vector2(0, -20), Vector2(6, 8), ROTTEN)
-	canvas.ellipse(Vector2(1, -31), Vector2(4.4, 4.2), ROTTEN)
-	canvas.capsule(Vector2(4, -31), Vector2(9, -28), 1.6, 0.7, ROTTEN)
-	canvas.dot(Vector2(2, -32), Palette.CRIMSON[2])
-	canvas.line(Vector2(-5, -24), Vector2(5, -20), Palette.CRIMSON[2], true)
-	canvas.line(Vector2(-5, -20), Vector2(5, -24), Palette.CRIMSON[1], true)
-	canvas.outline()
-
-
 ## Yuvanın kut dalı: tomurcuktan iki yana uzayan ak kayın dalı, ucunda gök yaprak. Basılan yer üstüdür (y 0).
 func _kut_dali(canvas: Canvas, p: Dictionary) -> void:
 	var grow: float = p.get("grow", 1.0)
@@ -305,23 +298,80 @@ func _kut_dali(canvas: Canvas, p: Dictionary) -> void:
 	canvas.outline(Color("1d2a45"))
 
 
-## Kara Kuş'un yavrusu: tüyü yeni çıkan, koca ağızlı.
+## Kara Kuş'un yavrusu: anası gibi kara mor, sarı gagalı, göğsü kabarık; kendi küçük yuvasında oturur, boynunda kara ip.
 func _yavru(canvas: Canvas, p: Dictionary) -> void:
 	var chirp: float = p.get("chirp", 0.0)
-	var bob := sin(p.wave * TAU) * 0.8
-	canvas.ellipse(Vector2(-1, -7), Vector2(8.5, 7), DOWN)
-	for i in 10:
-		var at := Vector2(-9 + i * 1.8, -11 + noise(i, 2.0) * 6.0)
-		canvas.line(at, at + Vector2(-2, -2), DOWN[3 if i % 3 == 0 else 2])
-	canvas.cloth(PackedVector2Array([Vector2(-7, -10), Vector2(-14, -6 - chirp * 5.0), Vector2(-5, -5)]), DOWN, 1)
-	var head := Vector2(5, -15 + bob - chirp * 2.0)
-	canvas.ellipse(head, Vector2(5, 4.6), DOWN)
-	canvas.capsule(head + Vector2(4, -0.5 - chirp), head + Vector2(10, -0.5 - chirp * 3.0), 1.4, 0.6, Palette.GOLD)
-	canvas.capsule(head + Vector2(4, 1.5 + chirp), head + Vector2(8.5, 1.5 + chirp * 3.0), 1.2, 0.5, Palette.GOLD)
-	canvas.dot(head + Vector2(1.5, -1), Color("f8e7a0"))
-	canvas.line(Vector2(-3, -1), Vector2(-4, 0), Palette.GOLD[1])
-	canvas.line(Vector2(3, -1), Vector2(4, 0), Palette.GOLD[1])
+	var bob := sin(p.wave * TAU) * 1.0
+	for i in 26: # Yuvanın arka çeperi
+		var x := -25.0 + i * 2.0
+		canvas.line(Vector2(x, -4), Vector2(x + 7.0 * (noise(i, 2.0) - 0.5) * 2.0, -10 - noise(i, 4.0) * 4.0), ROTTEN[1 + i % 2])
+	for side: float in [-1.0, 1.0]: # Güdük kanatlar öterken çırpınır
+		canvas.cloth(PackedVector2Array([Vector2(-2 + 8 * side, -20), Vector2(-2 + (20 + chirp * 3.0) * side, -17 - chirp * 9.0), Vector2(-2 + 15 * side, -11), Vector2(-2 + 7 * side, -9)]), CHICK, 2)
+	canvas.ellipse(Vector2(-2, -14 + bob * 0.4), Vector2(12.5, 11), CHICK)
+	canvas.ellipse(Vector2(2, -11 + bob * 0.4), Vector2(7.5, 7.5), CHICK_DOWN)
+	for i in 14:
+		var at := Vector2(-12 + i * 1.7, -20 + noise(i, 2.0) * 13.0)
+		canvas.line(at, at + Vector2(-1, 2), CHICK[3] if i % 3 == 0 else CHICK[1], true)
+	var head := Vector2(6, -31 + bob - chirp * 2.0)
+	for i in 3: # Anasının sorgucunun küçüğü
+		canvas.capsule(head + Vector2(-5, -4), head + Vector2(-12 + i * 3.0, -9 - i * 2.0), 1.8, 0.7, CHICK)
+	canvas.ellipse(head, Vector2(8.6, 7.8), CHICK)
+	canvas.ellipse(head + Vector2(3, 1.5), Vector2(5, 4.5), CHICK_DOWN)
+	canvas.capsule(head + Vector2(7, 0.0 - chirp * 1.5), head + Vector2(15, 0.5 - chirp * 5.0), 2.8, 0.8, Palette.GOLD)
+	canvas.capsule(head + Vector2(6.5, 3.0 + chirp * 1.5), head + Vector2(12.5, 3.0 + chirp * 5.0), 2.2, 0.8, Palette.GOLD)
+	canvas.ellipse(head + Vector2(2.5, -1.5), Vector2(2.9, 3.0), [Color("120a18"), Color("120a18"), Color("120a18"), Color("2a1a38")] as Array[Color])
+	canvas.dot(head + Vector2(3, -3), Color("fff6d0"))
+	canvas.dot(head + Vector2(4, -3), Color("fff6d0"))
+	for i in 5: # Boynu boğan kara ip
+		canvas.line(Vector2(-3 + i * 3.5, -24 + bob * 0.5 + (i % 2)), Vector2(0 + i * 3.5, -23 + bob * 0.5 - (i % 2)), KNOT)
+		canvas.line(Vector2(-3 + i * 3.5, -23 + bob * 0.5 + (i % 2)), Vector2(0 + i * 3.5, -22 + bob * 0.5 - (i % 2)), KNOT)
+	for i in 44: # Yuvanın ön çeperi: örülmüş çalı
+		var x := -29.0 + i * 1.32
+		var dip := 1.0 - pow(absf(x) / 30.0, 2.0)
+		var from := Vector2(x, -2.0 - noise(i, 6.0) * 8.0 + dip * 1.5)
+		canvas.capsule(from, from + Vector2(8.0 * (1.0 if i % 2 == 0 else -1.0), noise(i, 8.0) * 4.0 - 2.5), 1.0, 0.7, ROTTEN if i % 3 else TIMBER)
+	canvas.cloth(PackedVector2Array([Vector2(-22, -2), Vector2(-18, -10), Vector2(-15, -6), Vector2(-12, -9), Vector2(-11, -2)]), Palette.BONE) # Kırık yumurta
 	canvas.outline()
+
+
+## Yuvanın örgüsü: kalın dalların arasına geçirilmiş çalı; düzlüğün gerisinde alçak duvar.
+func _yuva_orgu(canvas: Canvas, _p: Dictionary) -> void:
+	for layer in 3:
+		for i in 74:
+			var x := -132.0 + i * 3.6 + noise(i, layer) * 5.0
+			var y := -2.0 - layer * 9.0 - noise(i, layer + 5.0) * 11.0
+			var lean := (noise(i, layer + 9.0) - 0.5) * 15.0
+			var ramp: Array[Color] = ROTTEN if (i + layer) % 4 else TWIG
+			canvas.capsule(Vector2(x, y + 5), Vector2(x + 17, y + 5 + lean * 0.8), 1.4, 0.8, ramp)
+	for i in 11: # Çeperin üstüne çıkan uçlar
+		var x := -120.0 + i * 24.0 + noise(i, 21.0) * 12.0
+		var tip := Vector2(x + (noise(i, 22.0) - 0.5) * 44.0, -30 - noise(i, 23.0) * 13.0)
+		canvas.capsule(Vector2(x, -18), tip, 1.4, 0.6, ROTTEN if i % 3 else TWIG)
+		if i % 4 == 1:
+			canvas.capsule(tip, tip + Vector2(4, -3), 1.6, 0.7, LEAF)
+
+
+## Yuvaya saplanmış koca tüy: ananın kanadından.
+func _yuva_tuy(canvas: Canvas, p: Dictionary) -> void:
+	_plume(canvas, Vector2(0, 2), Vector2(0.24 + sin(p.wave * TAU) * 0.02, -1).normalized(), 82.0)
+	canvas.outline()
+
+
+func _plume(canvas: Canvas, foot_at: Vector2, way: Vector2, length: float) -> void:
+	var side := way.orthogonal()
+	var vane := PackedVector2Array()
+	for i in 9:
+		var t := i / 8.0
+		vane.append(foot_at + way * length * lerpf(0.22, 1.0, t) + side * sin(pow(t, 0.7) * PI) * length * 0.13)
+	for i in range(8, -1, -1):
+		var t := i / 8.0
+		vane.append(foot_at + way * length * lerpf(0.22, 1.0, t) - side * sin(pow(t, 0.8) * PI) * length * 0.09)
+	canvas.cloth(vane, CHICK, 3)
+	canvas.line(foot_at, foot_at + way * length * 0.96, Palette.GOLD[2])
+	canvas.line(foot_at + side, foot_at + side + way * length * 0.3, Palette.GOLD[1])
+	for i in 7:
+		var at := foot_at + way * length * (0.35 + i * 0.09)
+		canvas.line(at, at + side * length * 0.1 + way * length * 0.05, CHICK[1], true)
 
 
 ## Yayuçı'nın bulut kapısı: yıldızlı, kapalı sütun.

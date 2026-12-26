@@ -1,7 +1,7 @@
 extends SceneTree
 ## Kara Kuş testi: savaş yuvada başlar; havadayken kılıç az işler; ruh yavrunun kara düğümünü çözünce
 ## ana iner ve yerde tam yaralanır, ama bir açıklıkta canının ancak bir payını yitirir; %66'da fırtına, %33'te tutulma
-## başlar, vuruş formdan forma taşmaz; güneş kanadı gölgesiz yeri yakar, ay kanadından sonra kuş yorgun konar; yenilince kayda geçer, yada taşı belirir.
+## başlar, vuruş formdan forma taşmaz; güneş kanadı gölgesiz yeri yakar, o formda havada hiçbir vuruş işlemez, ana ancak iki yavru birden çözülünce iner; yenilince kayda geçer, yada taşı belirir.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_kara_kus.gd
 
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
@@ -79,8 +79,9 @@ func _run() -> void:
 	_check("on beş saniyede kapanıyor, yeniden açılabilir", not branch.is_open and branch.can_be_untied())
 	bird.set_physics_process(true)
 	_check("yavrunun düğümü çözülebilir", chick.can_be_untied())
-	chick.untie()
-	await _frames(90)
+	var untied: bool = await _spirit_unties(player, arena, chick)
+	_check("ruh düğümü tuşla çözüyor", untied)
+	await _frames(60)
 	_check("ana yere iniyor", bird.is_grounded() and bird.is_on_floor())
 	var paint: ShaderMaterial = bird.visual.sprite.material
 	_check("çökünce kendi renginde, altın kenarı atıyor", bird.visual.body_paint() == Color.WHITE and paint.get_shader_parameter(&"opening").a >= 0.5)
@@ -183,12 +184,75 @@ func _test_eclipse(player: CharacterBody2D, arena: Node, bird: Node) -> void:
 		player.health.reset()
 		highest = maxf(highest, bird.global_position.y - arena.global_position.y)
 		was_night = was_night or bird.mode == 7 and eclipse.night > 0.8
-		if was_night and bird.is_grounded():
-			tired = true
+		tired = tired or bird.is_grounded()
+		if was_night and bird.mode != 7:
 			break
-	_check("ay kanadı: gece iniyor, sonra yorgun konuyor", was_night and tired)
+	_check("ay kanadı: gece iniyor, sonunda bedava açıklık yok", was_night and not tired)
 	_check("dala gömülmüyor (%.0f)" % highest, highest <= 1.0)
+	await _test_split(player, arena, bird)
 	await _frames(40)
+
+
+## Üçüncü form ruhsuz yenilmez: havada vuruş geçmez, parry yere indirmez; ana iki yarı birden çözükken iner.
+func _test_split(player: CharacterBody2D, arena: Node, bird: Node) -> void:
+	var chicks: Array = arena.chicks
+	arena.retie_chicks()
+	player.respawn(arena.global_position + Vector2(300, 0))
+	for i in 600:
+		await physics_frame
+		player.health.reset()
+		if bird.can_descend():
+			break
+	var before: float = bird.health.current
+	for i in 12:
+		_strike(bird, 400.0)
+	_check("tutulmada havada vuruş işlemiyor, sendelemiyor", bird.health.current == before and not bird.is_grounded())
+	bird._on_hit_resolved(3) # PARRIED
+	_check("parry de yere indirmiyor", not bird.is_grounded())
+	chicks[0].untie()
+	await _frames(20)
+	_check("tek yarı yetmiyor", not bird.is_grounded() and chicks[0].is_loose())
+	_check("öbür yarı çözülebilir", chicks[1].can_be_untied())
+	chicks[1].untie()
+	for i in 600:
+		await physics_frame
+		player.health.reset()
+		if bird.is_grounded():
+			break
+	_check("ikisi çözülünce ana iniyor", bird.is_grounded())
+	before = bird.health.current
+	for i in 8:
+		_strike(bird, 80.0)
+		await _frames(2)
+	_check("açıklıkta yaralanıyor (%.0f), payı dolunca kalkıyor" % (before - bird.health.current), bird.health.current < before and not bird.is_grounded())
+	_check("kalkınca iki düğüm de yeniden bağlı", chicks.all(func(chick: Node) -> bool: return not chick.is_loose()))
+
+
+## Oyuncunun tuşlarıyla: ruh çıkar, yavruya uçar, J ile çözer. Kuşun darbesi hazırlığı kesebilir, yeniden dener.
+func _spirit_unties(player: CharacterBody2D, arena: Node, chick: Node2D) -> bool:
+	player.respawn(arena.global_position + Vector2(190, 0))
+	for attempt in 8:
+		player.health.reset()
+		player.tin.reset()
+		if not player.is_spirit_out():
+			Input.action_press(&"spirit")
+			await _frames(4)
+			Input.action_release(&"spirit")
+			await _frames(40)
+		for i in 90:
+			if not player.is_spirit_out() or player.spirit.point_of(chick).distance_to(player.spirit.global_position) < 34.0:
+				break
+			Input.action_press(&"move_left")
+			await physics_frame
+		Input.action_release(&"move_left")
+		if player.is_spirit_out():
+			Input.action_press(&"light_attack")
+			await _frames(5)
+			Input.action_release(&"light_attack")
+			await _frames(8)
+		if chick.is_loose():
+			return true
+	return false
 
 
 func _strike(bird: Node, damage: float) -> void:
