@@ -21,6 +21,14 @@ func _ready() -> void:
 	super()
 
 
+func form() -> int:
+	return 2 if is_enraged else 1
+
+
+func form_count() -> int:
+	return 2
+
+
 func boss_stats() -> SariAlbastiStats:
 	return stats as SariAlbastiStats
 

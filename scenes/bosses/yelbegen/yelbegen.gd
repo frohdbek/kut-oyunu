@@ -36,6 +36,14 @@ func _physics_process(delta: float) -> void:
 			release_moon()
 
 
+func form() -> int:
+	return phase
+
+
+func form_count() -> int:
+	return 2
+
+
 func boss_stats() -> YelbegenStats:
 	return stats as YelbegenStats
 

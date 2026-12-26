@@ -35,6 +35,14 @@ func _physics_process(delta: float) -> void:
 	eye_glow.frame = visual.sprite.frame
 
 
+func form() -> int:
+	return phase
+
+
+func form_count() -> int:
+	return 3
+
+
 func boss_stats() -> AlbastiStats:
 	return stats as AlbastiStats
 

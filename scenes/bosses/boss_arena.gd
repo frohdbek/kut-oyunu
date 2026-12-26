@@ -31,6 +31,7 @@ const INTRO_SCENE := "res://scenes/ui/boss_intro.tscn"
 
 var is_fighting := false
 var intro: BossIntro
+var tunes: BossMusic ## Formların müzik yuvaları
 
 var _limit_rest := 0 ## Savaştan önceki kamera sınırı
 var _limit := 0.0
@@ -50,6 +51,9 @@ var _limit := 0.0
 
 func _ready() -> void:
 	boss.arena = self
+	tunes = BossMusic.new()
+	add_child(tunes)
+	tunes.setup(self)
 	boss.died.connect(_on_boss_died)
 	trigger.body_entered.connect(_on_trigger_entered)
 	door_visual.modulate.a = 0.0
@@ -168,7 +172,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 
 ## Kapı kapandıktan sonrası: müzik, giriş, can barı. Kendi açılışı olan arena önüne ekler (Yelbegen).
 func _begin(body: Player) -> void:
-	AudioManager.play_music(music, rage_music)
+	tunes.start()
 	if not GameManager.skip_boss_intros:
 		var seen := GameManager.has_flag(intro_flag())
 		GameManager.set_flag(intro_flag())
@@ -195,6 +199,7 @@ func _begin(body: Player) -> void:
 func _on_boss_died(_enemy: Enemy) -> void:
 	GameManager.set_flag(_flag())
 	_end_fight()
+	tunes.play_end()
 	_open_exit()
 	if farewell != null and not GameManager.skip_boss_intros:
 		_say_farewell()
@@ -248,7 +253,7 @@ func _end_fight() -> void:
 	_lift_camera(false)
 	if not is_defeated():
 		_kindle(false)
-	AudioManager.stop_music()
+	tunes.stop()
 	_set_door_closed(false)
 	_hud().hide_boss()
 

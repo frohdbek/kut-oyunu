@@ -71,7 +71,7 @@ func prelude(player: Player) -> void:
 	if not is_fighting: return
 	if player.horse != null:
 		AudioManager.play_at(&"horse_neigh", player.global_position)
-	AudioManager.play_music(music, rage_music)
+	tunes.start()
 	hog.state_machine.set_physics_process(true)
 	hog.visual.sprite.modulate = Color.WHITE
 	level.slide_bars(0.0, 0.01)
@@ -97,6 +97,7 @@ func is_open_wide() -> bool:
 func _on_boss_died(_enemy: Enemy) -> void:
 	GameManager.set_flag(_flag())
 	_end_fight()
+	tunes.play_end()
 	SaveManager.save_game.call_deferred()
 	await get_tree().create_timer(hush, false).timeout
 	if not is_inside_tree():

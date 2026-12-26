@@ -223,6 +223,14 @@ func blind() -> void:
 	blinded.emit()
 
 
+func form() -> int:
+	return 3 if state() == &"Spent" else phase
+
+
+func form_count() -> int:
+	return 3
+
+
 func can_be_beheaded() -> bool:
 	return state() == &"Spent" and not is_dead()
 

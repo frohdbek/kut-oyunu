@@ -55,6 +55,14 @@ func _physics_process(delta: float) -> void:
 		state_machine.transition_to(&"PhaseShift")
 
 
+func form() -> int:
+	return phase
+
+
+func form_count() -> int:
+	return 3
+
+
 func boss_stats() -> ErlikStats:
 	return stats as ErlikStats
 

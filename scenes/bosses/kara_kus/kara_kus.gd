@@ -553,6 +553,14 @@ func _draw_path() -> void:
 
 
 ## Form değişimi: yuvanın ortasına yükselir, kanatlarını açıp çığlık atar; fırtına kopar ya da gök tutulur.
+func form() -> int:
+	return phase
+
+
+func form_count() -> int:
+	return 3
+
+
 func _begin_shift() -> void:
 	phase += 1
 	_kneel_from = -1.0

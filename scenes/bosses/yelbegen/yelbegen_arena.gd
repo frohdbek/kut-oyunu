@@ -19,6 +19,7 @@ var _is_landing := false
 var _attempt := 0 ## Yarım kalan savaşın bekleyen sahnesi yeni savaşta uyanmasın
 var _shadow: Polygon2D
 var _flying: Sprite2D
+var _herald_music: AudioStream ## Ulu Arçura'nın müzik yuvası; boşsa savaşı müziksizdir
 
 
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _ready() -> void:
 		herald.reset()
 		return
 	herald.keep(self, herald_ratio)
+	_herald_music = BossMusic.find("ulu_arcura_1")
 	_hide_boss.call_deferred()
 
 
@@ -55,6 +57,8 @@ func _begin(player: Player) -> void:
 	if has_herald():
 		_hud().show_boss(herald.stats.display_name, herald.health)
 		herald.wake()
+		if _herald_music != null:
+			AudioManager.play_music(_herald_music)
 		await herald.yielded
 		if not is_inside_tree() or not is_fighting or mine != _attempt:
 			return
@@ -73,6 +77,7 @@ func _begin(player: Player) -> void:
 
 func _descend(player: Player) -> void:
 	_is_landing = true
+	AudioManager.stop_music() # Yelbegen'in gelişi sessizlikte duyulur
 	for flying: Node in get_tree().get_nodes_in_group(&"projectiles"):
 		flying.queue_free()
 	_hud().hide_boss()

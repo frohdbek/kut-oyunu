@@ -6,6 +6,15 @@ var arena: BossArena
 var is_intangible := false ## Işınlanma ve faz geçişi sırasında vurulamaz
 
 
+## Savaşın kaçıncı formundayız? Müzik yuvaları buna göre değişir (BossMusic).
+func form() -> int:
+	return 1
+
+
+func form_count() -> int:
+	return 1
+
+
 func wake() -> void:
 	AudioManager.play_at(stats.alert_sound, global_position)
 	state_machine.transition_to(&"Chase")
