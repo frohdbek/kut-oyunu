@@ -164,7 +164,7 @@ func _run() -> void:
 	_check("yenilince kayda geçiyor", game.has_flag(TAMU + ":erlik_han"))
 	_check("savaş bitiyor", not arena.is_fighting)
 	# Ölmez, diz çöker (MD-34)
-	_check("Erlik dağılmıyor, diz çöküyor", erlik.visible and erlik.visual.sprite.animation == &"Stunned" and is_zero_approx(erlik.visual.dissolve))
+	_check("Erlik dağılmıyor, diz çöküyor", erlik.visible and erlik.visual.sprite.animation == &"Yielded" and is_zero_approx(erlik.visual.dissolve))
 	_check("son sözünü söylüyor", "Alacağımı yenemedin" in level.hud.subtitle_label.text)
 	_check("yolu kesmiyor, vurulmuyor, kutu kopmuyor", not erlik.blocks_body() and not erlik.can_be_ripped())
 	player.respawn(erlik.global_position + Vector2(-50, 0))
@@ -187,7 +187,7 @@ func _run() -> void:
 	var kut: int = game.kut
 	player.respawn(arena.global_position + Vector2(110, 0))
 	await _frames(150)
-	_check("bölüme dönünce Erlik hâlâ diz çökmüş, savaş yok", erlik.visible and erlik.visual.sprite.animation == &"Stunned" and not arena.is_fighting and erlik.talk.look.enabled)
+	_check("bölüme dönünce Erlik hâlâ diz çökmüş, savaş yok", erlik.visible and erlik.visual.sprite.animation == &"Yielded" and not arena.is_fighting and erlik.talk.look.enabled)
 	_check("Kut ikinci kez verilmiyor", game.kut == kut)
 	save.save_game()
 	game.new_game()
@@ -201,7 +201,9 @@ func _run() -> void:
 	await process_frame
 	var screen: Node = arena.get_children().filter(func(n: Node) -> bool: return n is CanvasLayer and n.has_method("summary"))[0]
 	await _frames(3)
-	_check("zafer ekranı ekrana sığıyor", screen.get_node("Center/Panel").size.y <= 262.0)
+	var low: Control = screen.get_node("Center/Panel")
+	_check("zafer ekranı ekrana sığıyor", low.get_global_rect().end.y <= 270.0 and low.get_global_rect().position.y >= 173.0 and low.size.x <= 480.0)
+	_check("yarık açık, otağın ateşleri sönük", arena.rift.amount == 1.0 and not arena.get_node("Fires/Brazier7").is_lit and not arena.get_node("Fires/Brazier2").is_lit)
 	_check("zafer ekranı oyunu durduruyor", paused and "Yenilenler: 1 / 6" in screen.tally.text)
 	screen.close()
 	_check("Tamu'da kalınıyor", not paused)

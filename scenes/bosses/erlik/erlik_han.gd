@@ -108,9 +108,14 @@ func rest_beaten() -> void:
 	talk.look.enabled = true
 
 
-## Yenilince son sözü; sonra E ile yine konuşur.
-func speak_beaten() -> void:
-	_say(talk.lines[0])
+func last_word() -> String:
+	return talk.lines[0]
+
+
+## Yenilince son sözü; sonra E ile yine konuşur. Sahne sözü kendi yazdıysa (`ErlikArena`) yalnızca konuşma açılır.
+func speak_beaten(aloud := true) -> void:
+	if aloud:
+		_say(last_word())
 	talk.look.enabled = true
 
 

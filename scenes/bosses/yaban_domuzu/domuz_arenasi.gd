@@ -105,7 +105,7 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	(boss as YabanDomuzu).embers.show_up(watch * 0.8)
 	AudioManager.play_at(&"kor_hiss", boss.global_position)
 	if not GameManager.skip_boss_intros and not boss.target.is_dead():
-		intro = INTRO_SCENE.instantiate()
+		intro = _new_intro()
 		add_child(intro)
 		intro.focus = Vector2(0, -34)
 		intro.play(boss, boss.target, null, "", "", true, watch)

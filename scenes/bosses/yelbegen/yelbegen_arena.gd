@@ -85,7 +85,7 @@ func _descend(player: Player) -> void:
 		_show_boss(at)
 		return
 	herald.face_down()
-	intro = INTRO_SCENE.instantiate()
+	intro = _new_intro()
 	add_child(intro)
 	intro.focus = Vector2(side * 24.0, -78)
 	intro.holds = true

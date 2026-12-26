@@ -1,14 +1,16 @@
 class_name VictoryScreen
 extends CanvasLayer
-## Erlik Han yenilince açılan zafer ekranı. Hikâye burada bitmez: tahtın ardındaki yarık kökün dibine iner.
+## Erlik Han yenilince açılan zafer ekranı: sönmüş otağ, diz çökmüş han, yarığa bakan alp. Hikâye burada bitmez: tahtın ardındaki yarık kökün dibine iner.
 ## oyuncu Tamu'da kalıp gezebilir ya da ana menüye döner. Oyun durur, kayıt alınmıştır.
 
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 const BOSSES := 6 ## Sarı Albastı, Albastı, Yelbegen, Tepegöz, Kara Kuş, Erlik Han
 
-@export var dim_time := 1.2
+@export var fade_time := 1.4
 
-@onready var dim: ColorRect = $Dim
+@onready var stage: Control = $Stage
+@onready var rift: OtagYarigi = $Stage/Rift
+@onready var alp: AnimatedSprite2D = $Stage/Alp
 @onready var panel: Control = $Center
 @onready var tally: Label = %Tally
 @onready var stay_button: Button = %StayButton
@@ -19,17 +21,24 @@ func _ready() -> void:
 	stay_button.pressed.connect(close)
 	menu_button.pressed.connect(_on_menu_pressed)
 	var lines := summary()
-	for i in range(0, lines.size(), 2): # İki sütun: panel 270 piksele sığsın
-		tally.text += ("" if i == 0 else "\n") + "     ".join(lines.slice(i, i + 2))
+	tally.text = "     ".join(lines)
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player != null: # Alp o anki zırhı ve silahıyla durur
+		alp.sprite_frames = player.visual.sprite.sprite_frames
+		alp.play(&"Idle")
 	get_tree().paused = true
 	AudioManager.play(&"ui_open")
-	dim.modulate.a = 0.0
-	if UI.is_calm():
-		dim.modulate.a = 1.0
-	else:
-		create_tween().tween_property(dim, "modulate:a", 1.0, dim_time)
-	UI.pop_in(panel)
 	stay_button.grab_focus()
+	if UI.is_calm():
+		rift.amount = 1.0
+		return
+	stage.modulate.a = 0.0
+	panel.modulate.a = 0.0
+	rift.amount = 0.35
+	var tween := create_tween()
+	tween.tween_property(stage, "modulate:a", 1.0, fade_time)
+	tween.parallel().tween_property(rift, "amount", 1.0, fade_time * 2.0).set_trans(Tween.TRANS_SINE)
+	tween.parallel().tween_property(panel, "modulate:a", 1.0, 0.8).set_delay(fade_time * 0.8)
 
 
 func _input(event: InputEvent) -> void:

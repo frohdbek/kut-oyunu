@@ -451,6 +451,15 @@ func animations() -> Dictionary:
 		]},
 		Stunned = {fps = 5.0, loop = true, frames = rocking(
 				pose({hand = Vector2(10, 5), blade = 176.0, grounded = false}, knees()))},
+		Yield = {fps = 5.0, loop = false, frames = [ # Yenildi: kılıcı düşer, dizleri çözülür, eli yere varır
+			pose({hip = Vector2(-5, -18.5), lean = -18.0, head = -20.0, hand = Vector2(8, 4), far_hand = Vector2(10, -4), blade = 90.0, sway = -4.0, glow = 1.0}),
+			pose({hip = Vector2(-4, -17.5), lean = -8.0, head = -10.0, hand = Vector2(8, 6), far_hand = Vector2(9, 3), blade = 112.0, sway = -3.0, glow = 1.0}),
+			pose({hip = Vector2(-3, -14), lean = 6.0, head = 4.0, hand = Vector2(7, 10), far_hand = Vector2(7, 9), no_blade = true, dropped = Vector2(11, -1), sway = 2.0, glow = 0.8}),
+			pose({no_blade = true, dropped = Vector2(11, -1), lean = 30.0, head = 26.0, sway = 2.0, glow = 0.6}, knees()),
+			pose({no_blade = true, dropped = Vector2(11, -1), lean = 23.0, head = 22.0, glow = 0.5}, knees()),
+		]},
+		Yielded = {fps = 2.4, loop = true, frames = [0.0, 0.6, 1.0, 0.6].map(func(breath: float) -> Dictionary: # Ağır ağır solur
+			return pose({no_blade = true, dropped = Vector2(11, -1), lean = 23.0 - breath * 2.5, head = 22.0 - breath * 2.0, glow = 0.35 + breath * 0.35}, knees()))},
 		Dead = {fps = 8.0, loop = false, frames = [
 			pose({hip = Vector2(-5, -18.5), lean = -18.0, head = -20.0, hand = Vector2(8, 4), far_hand = Vector2(10, -4), blade = 90.0, sway = -4.0, glow = 1.0}),
 			pose({hip = Vector2(-3, -14), lean = 4.0, head = 0.0, hand = Vector2(6, 10), blade = 130.0, glow = 1.0}),

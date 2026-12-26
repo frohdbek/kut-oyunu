@@ -30,7 +30,7 @@ func prelude(player: Player) -> void:
 	for other in chicks:
 		if absf(other.global_position.x - boss.global_position.x) < absf(chick.global_position.x - boss.global_position.x):
 			chick = other
-	intro = INTRO_SCENE.instantiate()
+	intro = _new_intro()
 	add_child(intro)
 	intro.focus = Vector2((boss.global_position.x - chick.global_position.x) * 0.5, -74)
 	intro.play(chick, player, null, "", tale, true, tale_time)

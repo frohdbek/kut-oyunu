@@ -68,6 +68,23 @@ func play(boss: Node2D, player: Player, rune_texture: Texture2D, display_name: S
 		AudioManager.play(&"intro_drum")
 
 
+## Sahnenin ortasında alttaki şeride söz yazar; boşsa söz silinir.
+func caption(text: String) -> void:
+	var tween := create_tween()
+	var fade := 0.0 if UI.is_calm() else 0.35
+	tween.tween_property(card, "modulate:a", 0.0, fade if card.modulate.a > 0.0 else 0.0)
+	tween.tween_callback(func() -> void:
+		epithet.text = text
+		epithet.visible = not text.is_empty())
+	tween.tween_property(card, "modulate:a", 1.0 if not text.is_empty() else 0.0, fade)
+
+
+## `holds` ile bakılan yer başka bir noktaya kayar.
+func look_to(point: Vector2, time: float) -> void:
+	create_tween().tween_property(self, "_anchor", point, 0.0 if UI.is_calm() else time) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
 func is_blocking() -> bool:
 	return _full and not _done
 

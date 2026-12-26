@@ -7,7 +7,7 @@ extends Node2D
 
 enum Mode { BOUND, FREEING, CARRIED, SEVERING, GONE }
 
-const INTRO_SCENE := preload("res://scenes/ui/boss_intro.tscn")
+const INTRO_SCENE := "res://scenes/ui/boss_intro.tscn" ## O an yüklenir (BossArena._new_intro)
 const GUARD_HEIGHT := 24.0 ## Bağsızken balçağın yarıktan yüksekliği, px
 const PULL := 7.0 ## Her bağda kılıcın çıktığı pay, px (duvardaki_kilic.gd `SHOWN`)
 
@@ -126,7 +126,7 @@ func _free_blade() -> void:
 		_take()
 		return
 	var total := tremble_time + rise_time + flight_time + merge_time
-	_intro = INTRO_SCENE.instantiate()
+	_intro = (load(INTRO_SCENE) as PackedScene).instantiate()
 	get_parent().add_child(_intro)
 	_intro.focus = Vector2(0, -20)
 	_intro.holds = true

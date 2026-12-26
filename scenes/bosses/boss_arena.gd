@@ -27,7 +27,7 @@ extends Node2D
 @export var shift_focus := Vector2(0, -60) ## Form değişiminde kameranın baktığı yer, boss'un ayağına göre
 
 const SCREEN := Vector2(480, 270)
-const INTRO_SCENE := preload("res://scenes/ui/boss_intro.tscn")
+const INTRO_SCENE := "res://scenes/ui/boss_intro.tscn"
 
 var is_fighting := false
 var intro: BossIntro
@@ -116,11 +116,16 @@ func play_shift(duration: float) -> void:
 		return
 	if is_instance_valid(intro):
 		intro.skip()
-	intro = INTRO_SCENE.instantiate()
+	intro = _new_intro()
 	add_child(intro)
 	intro.focus = shift_focus
 	intro.boss_height = intro_height
 	intro.play(boss, player, null, "", "", true, duration)
+
+
+## Sahne o an yüklenir: betiğin başında yüklenince betikler birbirini beklerken boş kalabiliyor.
+func _new_intro() -> BossIntro:
+	return (load(INTRO_SCENE) as PackedScene).instantiate()
 
 
 ## Adın yazıldığı girişten önce oynayan kısa sahne; boss isterse kendi arenasında kurar.
@@ -169,7 +174,7 @@ func _begin(body: Player) -> void:
 			await prelude(body)
 			if not is_inside_tree() or not is_fighting:
 				return
-		intro = INTRO_SCENE.instantiate()
+		intro = _new_intro()
 		add_child(intro)
 		intro.boss_height = intro_height
 		intro.play(boss, body, intro_runes, boss.stats.display_name, intro_epithet, not seen, intro_time)
