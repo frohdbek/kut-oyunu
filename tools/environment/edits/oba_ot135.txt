@@ -1,0 +1,4 @@
+# OT-135: tünelin ağzını kökler tutar, kam davulu çözer; davul Kurgan Yazısı'ndaki kam mezarında
+add KokNotu res://scenes/objects/lore_spot.tscn 2580 320 lines=PackedStringArray("Kökler\skuyunun\sağzını\stutmuş.\sDemir\sişlemiyor.","Bir\ssese\skulak\skabartır\sgibiler.\sAltlarından\sdavul\satışı\sgeliyor.") flag="oba:kok_tikaci"
+add KokTikaci res://scenes/objects/kok_tikaci.tscn 2672 320 plug_id="kurgan_kuyusu" region_id="yagmalanmis_oba" note=@KokNotu tree=@TreeSteppe
+set TreeSteppe guide_lines=PackedStringArray("Kuyunun\sağzını\skökler\stuttu.\sKök\sdemiri\sduymaz,\sdavulu\sduyar.","Doğuda,\staş\sdizisinin\ssonunda\sbir\skam\syatar.\sDavulu\syanındadır.","Sürü,\syalnız\solanı\skovalar.\sKurtlar\ssıçramadan\sönce\sçöker.","Albastı\sışıkta\sgörünür.\sKaranlıkta\sgözlerini\sara.")

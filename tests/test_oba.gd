@@ -30,6 +30,7 @@ func _run() -> void:
 	await _test_placement()
 	call_group(&"enemies", &"queue_free")
 	await _test_locked_gate()
+	await _test_roots()
 	await _test_full_loop()
 	await _test_tomb()
 	await _test_gate_saved()
@@ -82,6 +83,38 @@ func _test_locked_gate() -> void:
 	await _frames(60)
 	_key(KEY_D, false)
 	_check("kapı soldan açılmıyor", not _gate.is_open and _player.position.x < _gate.position.x)
+
+
+## OT-135: kuyunun ağzını kökler tutar; üstünden geçilir, davulun üç vuruşu açar. Yolu bilen eski kayıtta açık başlar.
+func _test_roots() -> void:
+	var game := root.get_node("GameManager")
+	var plug: Node2D = _level.get_node("KokTikaci")
+	_check("kökler kuyuyu tutuyor", not plug.is_open)
+	_player.respawn(Vector2(160.0 * TILE, SURFACE))
+	await _frames(10)
+	await _travel(KEY_D, func() -> bool: return _player.position.x > 175.0 * TILE)
+	_check("köklerin üstünden Kurgan Yazısı'na yürünüyor", absf(_player.position.y - SURFACE) < 1.0)
+	_player.respawn(Vector2(161.0 * TILE, SURFACE))
+	await _frames(20)
+	var drum: Resource = load("res://data/spells/davul.tres")
+	for beat in 3:
+		_check("%d vuruşta kapalı" % beat, not plug.is_open)
+		drum.cast(_player, beat)
+		await _frames(30)
+	await _frames(70)
+	_check("davul kökleri çözüyor", plug.is_open and plug.shape.disabled)
+	var flag: String = plug._flag()
+	_check("kayda geçiyor", game.has_flag(flag))
+	game.clear_flag(flag)
+	game.seen.erase("yagmalanmis_oba")
+	_check("yeni kayıtta kapalı", not plug._was_below())
+	game.mark_seen("yagmalanmis_oba", ([4011, 4012, 4013] as Array[int]))
+	_check("tüneli gezmiş eski kayıtta açık", plug._was_below())
+	game.seen.erase("yagmalanmis_oba")
+	game.mark_seen("yagmalanmis_oba", ([1021, 2020, 2021, 2022] as Array[int]))
+	game.mark_seen("yagmalanmis_oba", ([3001, 4000, 4001, 4002] as Array[int]))
+	_check("yüzeyi ve giriş kuyusunu gezene kapalı", not plug._was_below())
+	game.set_flag(flag)
 
 
 ## Başlangıç → oba → bozkır → sağ iniş → tünel → kapı → sol kuyudan yüzeye.

@@ -53,6 +53,9 @@ func cast(player: Player, beat := 0) -> bool:
 			_place(wave, player)
 			_strike_around(player, follow_attacks[beat - 1] if beat > 0 else attack, beat)
 			GameFeel.shake(2.0 + beat * 1.5)
+			for thing: Node2D in player.get_tree().get_nodes_in_group(&"drum_things"):
+				if thing.global_position.distance_to(player.global_position) < radius + thing.reach:
+					thing.drum()
 		Effect.FIRE:
 			_place(FireRing.new(), player)
 			_strike_around(player, attack)

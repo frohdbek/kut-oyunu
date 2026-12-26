@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kok_tikac.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kok_tikac_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Left_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 176, 92)
+
+[sub_resource type="AtlasTexture" id="Right_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 92, 176, 92)
+
+[sub_resource type="AtlasTexture" id="Knot_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 184, 176, 92)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Left_0")
+}],
+"loop": false,
+"name": &"Left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Right_0")
+}],
+"loop": false,
+"name": &"Right",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Knot_0")
+}],
+"loop": false,
+"name": &"Knot",
+"speed": 1.0
+}]
