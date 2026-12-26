@@ -265,12 +265,14 @@ func _test_tree_and_pit() -> void:
 	_check("yol çöküyor, alp ölüyor", await _pilot.walk(1, func() -> bool: return _p.is_dead(), 900))
 	await _until(func() -> bool: return not _p.is_dead(), 900)
 	_check("dirilişin sahnesi oynuyor", _level.is_scene_playing)
+	await _until(func() -> bool: return _level.asena_line.text.contains(GirisMetni.DONUS), 600)
+	_check("Asena sahnenin içinde konuşuyor, arayüz ve ipuçları gizli", _level.is_scene_playing and not _level.hud.visible
+			and not root.get_canvas_cull_mask_bit(1) and _level.asena_line.position.y == 228.0)
 	await _until(func() -> bool: return not _level.is_scene_playing, 900)
 	_check("ağaçta diriliyor (%.0f)" % _x(), absf(_x() - 255.0) < 3.0)
 	var dropped: int = _game.dropped_amount
-	await _until(func() -> bool: return _level.hud.subtitle_label.visible, 200)
-	_check("Asena ilk dirilişte konuşuyor", _level.hud.subtitle_label.text == GirisMetni.DONUS and _game.has_flag("giris:donus"))
-	await _until(func() -> bool: return not _level.hud.subtitle_label.visible, 500)
+	await _frames(5)
+	_check("Asena bir daha söylemiyor, yazılar geri geldi", _game.has_flag("giris:donus") and not _level.hud.subtitle_label.visible and root.get_canvas_cull_mask_bit(1))
 	_check("Kut çukurda kaldı, ipucu var", dropped > 0 and _level._find_lesson() == &"kut_geri")
 	_check("çukurun dibindeki Kut'a yürünüyor", await _pilot.walk(1, func() -> bool: return _game.dropped_amount == 0, 900))
 	_check("Kut geri alındı, ikinci çöküş yok", _game.kut >= dropped and not _p.is_dead())
@@ -329,7 +331,7 @@ func _watch_lines() -> void:
 
 
 func _test_lines() -> void:
-	var lines: Array[String] = [GirisMetni.UYANIS, GirisMetni.YAY, GirisMetni.KIRIS, GirisMetni.DONUS, GirisMetni.AT_URKTU, "Unutmayan ağaca dokun."]
+	var lines: Array[String] = [GirisMetni.UYANIS, GirisMetni.YAY, GirisMetni.KIRIS, GirisMetni.AT_URKTU, "Unutmayan ağaca dokun."]
 	for id: StringName in GirisMetni.SCENES:
 		for beat: Dictionary in GirisMetni.SCENES[id]:
 			if beat.has("line"):

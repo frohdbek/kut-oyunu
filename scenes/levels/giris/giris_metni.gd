@@ -122,7 +122,9 @@ const SCENES := {
 		{at = 1.0, do = "return_kut"},
 		{at = 1.5, sound = &"kut_recover", shake = 1.0},
 		{at = 0.9, do = "stand_up", close = 0.0},
-		{at = 0.9},
+		{at = 0.8, do = "greet_asena"},
+		{at = 1.0, line = DONUS, speaker = true},
+		{at = 4.0},
 	],
 }
 const VARIS: Array[String] = ["Ateş geçip gitmiş. Ses yok.", "Kapılar açık. Obadan kimse yok."] ## Oba'ya varış

@@ -223,11 +223,11 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Bottom" type="ColorRect" parent="Tip" unique_id=690556843]
-offset_top = 242.0
+offset_top = 228.0
 offset_right = 480.0
 offset_bottom = 270.0
 scale = Vector2(1, 1e-05)
-pivot_offset = Vector2(0, 28)
+pivot_offset = Vector2(0, 42)
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 

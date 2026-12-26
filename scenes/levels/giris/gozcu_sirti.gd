@@ -74,6 +74,7 @@ func _ready() -> void:
 	spawn_point.global_position = ROOMS[room] * TILE
 	super()
 	tip_box.modulate.a = 0.0
+	SceneBars.back_with_strip(asena_line, bars[1])
 	guard.died.connect(func(_enemy: Enemy) -> void: gate.open())
 	bridge.lowered.connect(_on_bridge_lowered)
 	bow.taken.connect(func() -> void: hud.show_subtitle(GirisMetni.YAY))
@@ -338,13 +339,21 @@ func _crush() -> void:
 func _come_back() -> void:
 	var asena: Asena = $YalnizAgac.asena
 	asena.monitoring = false
+	asena.lines = asena.lines.slice(1) # Sözünü sahne söyler, bir daha söylenmez
 	is_scene_playing = true
 	player.set_physics_process(false)
 	player.visual.play(&"Spirit")
-	$YalnizAgac/Prompt.modulate.a = 0.0
 	await play_scene(&"donus")
-	$YalnizAgac/Prompt.modulate.a = 1.0
+	GameManager.set_flag(RETURNED)
 	asena.monitoring = true
+
+
+## İlk dirilişte ağacın Asena'sı alp'e bakar; sözü alttaki şeritte okunur.
+func greet_asena() -> void:
+	var asena: Asena = $YalnizAgac.asena
+	asena.visual.scale.x = signf(player.global_position.x - asena.global_position.x)
+	asena.appear()
+	AudioManager.play_at(&"asena", asena.global_position)
 
 
 func return_kut() -> void:
@@ -583,6 +592,7 @@ func play_scene(id: StringName) -> void:
 					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		if beat.has("line"):
 			_say(beat.line, beat.get("speaker", false))
+	create_tween().tween_property(player, "spirit_follow", 1.0, 0.0 if UI.is_calm() else 0.8)
 	_slide_bars(0.0)
 	_hold_enemies(false)
 	hud.set_cinematic(false)
@@ -658,6 +668,7 @@ func pull_kut() -> void:
 ## Kut bedenden kopar: ruh ilk kez dışarı çıkar ve sahne bitince oyuncunun elinde kalır.
 func tear_kut() -> void:
 	player.is_kut_bound = false
+	player.spirit_follow = 0.5 # Yükselen ruh da diz çöken beden de ekranda kalsın
 	hud.get_node(^"TinBar").visible = true
 	player.tin.gain(player.tin.max_tin)
 	player.state_machine.transition_to(&"Spirit")

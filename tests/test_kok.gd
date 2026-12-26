@@ -182,7 +182,7 @@ func _test_cut() -> void:
 	await _until(func() -> bool: return not _chosen.is_empty(), 200)
 	_key(KEY_K, false)
 	_check("Kam sonu seçildi", _chosen == [&"kam"])
-	_check("alp adını söylüyor", _said() == "Kayın Alp. Ben." and _level.hud.subtitle_label.is_visible_in_tree())
+	_check("alp adını söylüyor", _level.words != null and _level.words.line.text == "Kayın Alp. Ben." and not _level.hud.visible)
 	_check("son sahnesinde arayüz gizli", not _level.hud.visible)
 	await _until(func() -> bool: return _fade.is_busy, 900)
 	_check("beden diz çökmüş kaldı", _player.visual.sprite.animation == &"Spirit")

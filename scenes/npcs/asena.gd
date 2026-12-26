@@ -42,6 +42,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is not Player:
 		return
 	_player = body
+	if visual.visible and sprite.animation == &"Sit":
+		return # Sahne onu zaten belirtti
 	AudioManager.play_at(&"asena", global_position)
 	appear()
 
@@ -63,6 +65,6 @@ func _on_animation_finished() -> void:
 
 
 func _speak() -> void:
-	if _next_line < lines.size():
+	if _player != null and _next_line < lines.size():
 		spoke.emit(lines[_next_line])
 		_next_line += 1

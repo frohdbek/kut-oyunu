@@ -76,6 +76,7 @@ func _ready() -> void:
 	super()
 	start_music()
 	tip_box.modulate.a = 0.0
+	SceneBars.back_with_strip(line_label, bars[1])
 	player.is_kut_bound = true
 	player.ride_guard_bonus = 1
 	add_child(_far_fire)

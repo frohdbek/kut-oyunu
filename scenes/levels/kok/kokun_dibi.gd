@@ -28,6 +28,7 @@ const ENDING := "res://scenes/ui/son_sahnesi.tscn"
 
 var choice := &"" ## Şu an basılı tutulan son
 var progress := 0.0
+var words: SceneBars ## Seçim sahnesinin şeritleri
 var is_chosen := false
 
 var _armed := &"" ## Tuşa burada basıldı; başka yerde basılıp taşınan tuş sayılmaz
@@ -217,10 +218,10 @@ func _end_alp() -> void:
 ## Alp adını söyler, ruhunu bedenine bağlayan ip kopar. Beden diz çökmüş kalır, soluğu durur.
 func _end_kam() -> void:
 	player.set_physics_process(false)
-	var words := CanvasLayer.new() # Arayüz gizlidir, alp'in sözü görünür
+	words = SceneBars.new() # Arayüz gizlidir, alp'in sözü alttaki şeritte
 	add_child(words)
-	hud.subtitle_label.reparent(words)
-	hud.show_subtitle(name_line)
+	words.open()
+	words.say(name_line)
 	await _wait(2.6)
 	player.spirit.cord_color = Color(1, 1, 1, 0)
 	AudioManager.play(&"kut_snap")

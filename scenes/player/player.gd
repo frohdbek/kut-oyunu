@@ -134,6 +134,7 @@ var arrows: int:
 @onready var hitbox: Hitbox = $Hitbox
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var camera: Camera2D = $Camera2D
+var spirit_follow := 1.0 ## Kameranın dışarıdaki ruhu izleme payı; ara sahne beden de görünsün diye kısar
 @onready var camera_rest := CAMERA_REST ## Kameranın bedene göre yeri
 
 

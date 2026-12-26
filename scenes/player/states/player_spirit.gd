@@ -52,7 +52,7 @@ func physics_update(delta: float) -> void:
 	if player.input_locked and is_kept:
 		_is_catching_up = true
 		return
-	var goal := player.camera_rest + spirit.global_position - spirit.home()
+	var goal := player.camera_rest + (spirit.global_position - spirit.home()) * player.spirit_follow
 	if _is_catching_up:
 		player.camera.position = player.camera.position.move_toward(goal, 380.0 * delta)
 		_is_catching_up = not player.camera.position.is_equal_approx(goal)

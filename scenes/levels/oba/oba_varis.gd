@@ -8,7 +8,6 @@ const FLAG := "giris:varis" ## Gözcü Sırtı koyar, burada silinir
 @export var from_x := 128.0 ## Alp'in girdiği yer, px
 @export var pan := Vector2(620, -34) ## Kameranın başladığı yer, alp'in duracağı yere göre
 @export var walk_speed := 78.0
-@export var read_speed := 16.0
 
 @onready var level: Level = owner
 
@@ -23,7 +22,9 @@ func _ready() -> void:
 func _play() -> void:
 	var player := level.player
 	var stand := level.spawn_point.global_position
-	var bars := _make_bars()
+	var bars := SceneBars.new()
+	add_child(bars)
+	bars.open(true)
 	level.hud.set_cinematic(true)
 	var trees := get_tree().get_nodes_in_group(&"sacred_trees")
 	for tree: SacredTree in trees: # Asena'nın sözü sahneden sonra duyulsun
@@ -42,7 +43,7 @@ func _play() -> void:
 	await _wait(1.0)
 	if not UI.is_calm():
 		await rig.glide(stand + pan * Vector2(0.45, 0.6), 4.2)
-	_say(bars, GirisMetni.VARIS[0])
+	bars.say(GirisMetni.VARIS[0])
 	rig.glide(stand + Player.CAMERA_REST, 5.4)
 	await _wait(1.9)
 	player.visual.play(&"Run")
@@ -51,7 +52,7 @@ func _play() -> void:
 	await walk.finished
 	player.visual.play(&"Idle")
 	await _wait(1.6)
-	_say(bars, GirisMetni.VARIS[1])
+	bars.say(GirisMetni.VARIS[1])
 	await _wait(3.4)
 	rig.queue_free()
 	player.camera.position = player.camera_rest
@@ -66,9 +67,7 @@ func _play() -> void:
 	level.hud.set_cinematic(false)
 	level.hud.show_title(level.display_name)
 	AudioManager.play(&"title")
-	var away := create_tween()
-	away.tween_property(bars, "modulate:a", 0.0, 0.5)
-	away.tween_callback(bars.get_parent().queue_free)
+	bars.close()
 
 
 ## Göz yangından karanlığa alışır: kızıl, kaydırma boyunca söner; külün son korları yelle geçer.
@@ -106,41 +105,6 @@ func _cool_sky() -> void:
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout
-
-
-## Üstte ve altta kara şerit, aralarında söz.
-func _make_bars() -> Control:
-	var layer := CanvasLayer.new()
-	layer.layer = 3
-	var root := Control.new()
-	root.size = Vector2(480, 270)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for y: float in [0.0, 242.0]:
-		var bar := ColorRect.new()
-		bar.color = Color.BLACK
-		bar.position.y = y
-		bar.size = Vector2(480, 28)
-		root.add_child(bar)
-	var line := Label.new()
-	line.name = "Line"
-	line.theme_type_variation = &"LoreLabel"
-	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.position.y = 216
-	line.size = Vector2(480, 24)
-	line.modulate.a = 0.0
-	root.add_child(line)
-	layer.add_child(root)
-	add_child(layer)
-	return root
-
-
-func _say(bars: Control, line: String) -> void:
-	var label: Label = bars.get_node(^"Line")
-	label.text = line
-	var tween := create_tween()
-	tween.tween_property(label, "modulate:a", 1.0, 0.5)
-	tween.tween_interval(maxf(2.4, line.length() / read_speed))
-	tween.tween_property(label, "modulate:a", 0.0, 0.5)
 
 
 ## Sahnenin kamera taşıyıcısı: alp yürürken kamera ondan bağımsız kayar.

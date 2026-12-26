@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://scenes/objects/yakin_yazi.gd" id="yakin_yazi"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_nuy0i"]
 [ext_resource type="PackedScene" path="res://scenes/levels/oba/oba_background.tscn" id="2_viome"]
 [ext_resource type="TileSet" path="res://assets/tiles/oba_tileset.tres" id="3_0g3sr"]
@@ -248,6 +249,8 @@ position = Vector2(240, 560)
 gate_id = "kurgan"
 
 [node name="Hint4" type="Label" parent="." unique_id=821484550]
+script = ExtResource("yakin_yazi")
+room = Rect2(16, 336, 420, 160)
 offset_left = 72.0
 offset_top = 322.0
 offset_right = 222.0

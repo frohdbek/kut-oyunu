@@ -4,6 +4,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="divider"]
 
+[sub_resource type="StyleBoxEmpty" id="no_strip"]
+
 [node name="Intro" type="Node2D"]
 script = ExtResource("1")
 ambience = ExtResource("amb")
@@ -39,6 +41,15 @@ texture = ExtResource("divider")
 stretch_mode = 1
 modulate = Color(1, 1, 1, 0.5)
 
+[node name="BottomBar" type="ColorRect" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
 [node name="LinePanel" type="PanelContainer" parent="UI"]
 unique_name_in_owner = true
 anchors_preset = 12
@@ -46,10 +57,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 60.0
-offset_top = -40.0
+offset_top = -42.0
 offset_right = -60.0
-offset_bottom = -18.0
-theme_type_variation = &"StripPanel"
+theme_override_styles/panel = SubResource("no_strip")
 
 [node name="Line" type="Label" parent="UI/LinePanel"]
 unique_name_in_owner = true

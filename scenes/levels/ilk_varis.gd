@@ -49,7 +49,9 @@ func play(at: Level) -> void:
 	player.input_locked = true
 	player.shelter(GLIDE + HOLD + BACK + 1.5)
 	level.hud.set_cinematic(true)
-	var bars := _make_bars(vista.line)
+	var bars := SceneBars.new()
+	add_child(bars)
+	bars.open()
 	AudioManager.play(vista.sound)
 	await _wait(0.7)
 	player.camera.position_smoothing_enabled = false
@@ -63,10 +65,10 @@ func play(at: Level) -> void:
 	rig.glide(vista.aim, GLIDE)
 	await _wait(GLIDE * 0.5)
 	sign.open()
-	_fade(bars.get_node(^"Name"), 0.9, HOLD - 1.2)
-	await _wait(GLIDE * 0.5 + 0.8)
-	_fade(bars.get_node(^"Line"), 0.6, HOLD - 1.8)
-	await _wait(HOLD - 0.8)
+	bars.say_title(level.display_name, 2.4)
+	await _wait(3.5) # Ad silinir, söz onun yerine gelir
+	bars.say(vista.line, GLIDE * 0.5 + HOLD - 4.5)
+	await _wait(GLIDE * 0.5 + HOLD - 3.5)
 	await rig.glide(player.global_position + player.camera_rest, BACK)
 	if UI.is_calm():
 		await _wait(0.3)
@@ -79,69 +81,10 @@ func play(at: Level) -> void:
 	for tree: SacredTree in trees:
 		tree.asena.monitoring = true
 	level.hud.set_cinematic(false)
-	var away := create_tween().set_parallel()
-	away.tween_property(bars.get_node(^"Top"), "position:y", -28.0, 0.5)
-	away.tween_property(bars.get_node(^"Bottom"), "position:y", 270.0, 0.5)
 	finished.emit()
-	await away.finished
+	await bars.close()
 	queue_free()
 
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout
-
-
-func _fade(item: CanvasItem, rise: float, stay: float) -> void:
-	var tween := create_tween()
-	tween.tween_property(item, "modulate:a", 1.0, rise)
-	tween.tween_interval(stay)
-	tween.tween_property(item, "modulate:a", 0.0, 0.7)
-
-
-## Kayan kara şeritler, altta bölgenin adı, alt şeridin içinde söz.
-func _make_bars(text: String) -> Control:
-	var layer := CanvasLayer.new()
-	layer.layer = 3
-	var root := Control.new()
-	root.size = Vector2(480, 270)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(root)
-	add_child(layer)
-	for side: Array in [["Top", -28.0, 0.0], ["Bottom", 270.0, 242.0]]:
-		var bar := ColorRect.new()
-		bar.name = side[0]
-		bar.color = Color.BLACK
-		bar.size = Vector2(480, 28)
-		bar.position.y = side[1]
-		root.add_child(bar)
-		create_tween().tween_property(bar, "position:y", side[2], 0.7).set_trans(Tween.TRANS_SINE)
-	var name_box := Control.new()
-	name_box.name = "Name"
-	name_box.modulate.a = 0.0
-	root.add_child(name_box)
-	var title := Label.new()
-	title.theme_type_variation = &"TitleLabel"
-	title.text = UI.title_case(level.display_name)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.position.y = 186
-	title.size = Vector2(480, 34)
-	title.add_theme_color_override(&"font_shadow_color", Color(0, 0, 0, 0.85))
-	title.add_theme_constant_override(&"shadow_outline_size", 6)
-	name_box.add_child(title)
-	var rule := TextureRect.new()
-	rule.texture = preload("res://assets/ui/frames/divider.png")
-	rule.stretch_mode = TextureRect.STRETCH_TILE
-	rule.position = Vector2(180, 223)
-	rule.size = Vector2(120, rule.texture.get_height())
-	name_box.add_child(rule)
-	var line := Label.new()
-	line.name = "Line"
-	line.theme_type_variation = &"LoreLabel"
-	line.text = text
-	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	line.position.y = 243
-	line.size = Vector2(480, 26)
-	line.modulate.a = 0.0
-	root.add_child(line)
-	return root
