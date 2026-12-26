@@ -1,0 +1,5 @@
+# OT-139: bu dosyayı yollar_ot139.js üretir
+fill 75 74 78 79 _
+fill 75 74 78 79 #
+add OtagSurgusu res://scenes/objects/shortcut_gate.tscn 1224 1344 gate_id="otag_surgusu" opens_from=1 old_flag="res://scenes/levels/tamu/tamu.tscn:erlik_han" locked_lines=PackedStringArray("Kapı\söbür\syandan\ssürgülü.",\s"Han\sburadan\sinmemiş.\sBatıda\sbir\skuyu\svar,\sadaklar\soradan\sinmiş.")
+move Balbal4 1160 1344

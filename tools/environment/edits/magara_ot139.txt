@@ -1,0 +1,52 @@
+# OT-139: bu dosyayı yollar_ot139.js üretir
+add YatakKapagi res://scenes/objects/traps/false_ground.tscn 1592 864 by_foot=false one_way=false columns=3
+fill 46 54 49 67 _
+fill 46 54 49 67 w
+fill 46 57 47 57 =
+fill 48 60 49 60 =
+fill 46 63 47 63 =
+fill 48 66 49 66 =
+fill 50 62 97 67 _
+fill 50 62 97 67 w
+fill 64 58 76 61 _
+fill 64 58 76 61 w
+fill 66 62 73 62 =
+fill 74 65 76 65 =
+fill 82 62 87 63 S
+fill 56 68 60 70 _
+fill 56 68 60 70 w
+fill 56 69 56 69 =
+fill 60 69 60 69 =
+fill 38 64 44 67 _
+fill 38 64 44 67 w
+fill 45 65 45 67 _
+fill 45 65 45 67 w
+fill 52 64 54 64 r
+fill 89 65 94 65 r
+fill 68 60 72 60 r
+add SuruKapisi res://scenes/objects/shortcut_gate.tscn 1352 1088 gate_id="suru_kapisi" opens_from=0
+add SuruKolu res://scenes/objects/lever.tscn 1080 992 lever_id="magara_suru" bound=@SuruKapisi
+add KapakKolu res://scenes/objects/lever.tscn 1528 1088 lever_id="magara_yatak" bound=@YatakKapagi
+add SuruTahta res://scenes/objects/traps/rotten_plank.tscn 936 1088 
+add SuruDiken res://scenes/objects/traps/spikes.tscn 936 1136 
+add SuruDuvar res://scenes/objects/walls/breakable_wall.tscn 728 1088 wall_id="magara_suru" size=Vector2(16,48)
+add SuruMerhem res://scenes/objects/goods_pickup.tscn 648 1088 goods=Resource("res://data/items/merhem.tres") amount=2 pickup_flag="merhem:magara_suru"
+add SuruCentik res://scenes/objects/lore_spot.tscn 856 1088 lines=PackedStringArray("Duvarda\siki\ssıra\sçentik.\sBiri\skoyunların,\söbürü\sinsanların.",\s"Koyun\ssırası\sdaha\suzun.\sİnsan\ssırası\sdaha\sderin\skazınmış.") flag="magara:suru_centigi"
+add CobanDegnegi res://scenes/objects/lore_spot.tscn 680 1088 lines=PackedStringArray("Bir\sçoban\sdeğneği.\sSürüsünü\sburaya\ssaklamış,\skapıyı\siçeriden\sörmüş.",\s"Sürü\skurtulmuş\smu,\sbelli\sdeğil.\sÇoban\sçıkmamış.") flag="magara:coban"
+add SuruYanki res://scenes/objects/spirit/spirit_echo.tscn 1464 1056 line="Her\sgün\ssayıldık.\sSayanın\skarnı\sdoymadı."
+move Kulakli3 872 864
+move DevKaburga2 856 864
+add Kulakli5 res://scenes/enemies/kulakli/kulakli.tscn 1016 1088 
+add Kazanci5 res://scenes/enemies/kazanci/kazanci.tscn 1256 1088 
+add Kulakli6 res://scenes/enemies/kulakli/kulakli.tscn 1464 1088 
+add AbasiOkcu3 res://scenes/enemies/abasi_okcu/abasi_okcu.tscn 1160 992 
+add SuruSarkit1 res://scenes/objects/traps/stalactite.tscn 1128 928 
+add SuruSarkit2 res://scenes/objects/traps/stalactite.tscn 1288 992 
+add SuruSarkit3 res://scenes/objects/traps/stalactite.tscn 856 992 
+add SuruKemik1 res://scenes/objects/decor/bone_pile.tscn 984 1088 
+add SuruKemik2 res://scenes/objects/decor/bone_pile.tscn 1224 1088 
+add SuruKemik3 res://scenes/objects/decor/bone_pile.tscn 1432 1088 
+add SuruKemik4 res://scenes/objects/decor/bone_pile.tscn 632 1088 
+add SuruMangal1 res://scenes/objects/decor/brazier.tscn 824 1088 
+add SuruMangal2 res://scenes/objects/decor/brazier.tscn 1288 1088 
+add SuruMangal3 res://scenes/objects/decor/brazier.tscn 1496 1088 

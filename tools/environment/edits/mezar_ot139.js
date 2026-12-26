@@ -15,8 +15,24 @@ add("KapakKolu", "objects/lever", 42, 64, 'lever_id="mezar_kapak"', "bound=@TasK
 carve(8, 32, 37, 36); fill(16, 34, 24, 34, "r"); carve(4, 32, 7, 46);
 carve(4, 41, 31, 46); [[4, 5, 39], [6, 7, 42], [4, 5, 45]].forEach((s) => step(...s)); fill(25, 43, 29, 43, "r");
 carve(14, 47, 23, 52); step(15, 16, 50); carve(5, 50, 13, 52);
-carve(28, 47, 31, 57);
-[[30, 31, 49], [28, 29, 52], [30, 31, 55], [28, 29, 58], [30, 31, 61]].forEach((s) => step(...s));
+carve(28, 47, 31, 53); step(30, 31, 49); step(28, 29, 52);
+// Dizinin bittiği salon, altında boş çukurlar; ağacın soluna çıkılır
+carve(25, 51, 27, 61); step(25, 26, 56); step(27, 27, 59);
+carve(3, 56, 24, 61); fill(10, 58, 18, 58, "r"); fill(6, 57, 6, 61, "|"); fill(21, 57, 21, 61, "|");
+carve(3, 62, 6, 72); [[3, 4, 64], [5, 6, 67], [3, 4, 70]].forEach((s) => step(...s));
+carve(7, 67, 30, 72); fill(12, 69, 20, 69, "r");
+carve(28, 64, 30, 66); [[30, 30, 71], [28, 28, 69], [30, 30, 67], [30, 30, 64]].forEach((s) => step(...s));
+fill(28, 58, 28, 63, "_"); fill(28, 58, 28, 63, "S"); // Üst salon ağacın odasına doğrudan açılmaz
+[11, 17, 23].forEach((x) => { carve(x, 73, x + 1, 73); });
+[24, 19, 14, 9].forEach((x, i) => add("SonTas" + (i + 1), "objects/decor/balbal", x, 62, `scale=Vector2(${i % 2 ? -1 : 1},1)`));
+add("BosCukur", "objects/lore_spot", 21, 73, 'lines=PackedStringArray("Dizi burada bitmiş. Çukurlar bitmemiş.", "Toprağı taze, taşı yok. Kimin için kazıldığı yazmıyor.")', 'flag="mezar:bos_cukur"');
+add("YankiCukur", "objects/spirit/spirit_echo", 9, 71, 'line="Taşlar tükendi. Kazma sesi durmadı."');
+add("KalkanliGolge3", "enemies/kalkanli_golge/kalkanli_golge", 18, 62); add("Kormos2", "enemies/kormos/kormos", 11, 60);
+add("KaraGolge5", "enemies/kara_golge/kara_golge", 14, 73); add("KaraGolge6", "enemies/kara_golge/kara_golge", 20, 73); add("Uzut3", "enemies/uzut/uzut", 25, 72);
+add("Kapan2", "objects/traps/jaw_trap", 9, 73); add("Sarkit4", "objects/traps/stalactite", 15, 56);
+[["Mangal12", 22, 62], ["Mangal13", 8, 62], ["Mangal14", 15.5, 73], ["Mangal15", 26, 73]].forEach((m) => add(m[0], "objects/decor/brazier", m[1], m[2]));
+[["KokSayilan5", 26, 56], ["KokSayilan6", 13, 67], ["KokSayilan7", 23, 67]].forEach((k) => add(k[0], "objects/decor/sarkan_kok", k[1], k[2]));
+[["Kemik9", 12, 62], ["Kemik10", 22, 73]].forEach((k) => add(k[0], "objects/decor/bone_pile", k[1], k[2]));
 // Sayılan taşlar
 [34, 31, 28, 25, 22, 19, 16, 13, 10].forEach((x, i) => add("Sayilan" + (i + 1), "objects/decor/balbal", x, 37, `scale=Vector2(${i % 2 ? -1 : 1},1)`));
 add("SayilanLore", "objects/lore_spot", 10, 37, 'lines=PackedStringArray("Her taşın dibinde bir çentik var. Son çentik taze.", "Burada yatanlar çoktan ölmüş. Sayan ölmemiş.")', 'flag="mezar:sayilanlar"');

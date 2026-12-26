@@ -18,13 +18,63 @@ fill 14 47 23 52 w
 fill 15 50 16 50 =
 fill 5 50 13 52 _
 fill 5 50 13 52 w
-fill 28 47 31 57 _
-fill 28 47 31 57 w
+fill 28 47 31 53 _
+fill 28 47 31 53 w
 fill 30 49 31 49 =
 fill 28 52 29 52 =
-fill 30 55 31 55 =
-fill 28 58 29 58 =
-fill 30 61 31 61 =
+fill 25 51 27 61 _
+fill 25 51 27 61 w
+fill 25 56 26 56 =
+fill 27 59 27 59 =
+fill 3 56 24 61 _
+fill 3 56 24 61 w
+fill 10 58 18 58 r
+fill 6 57 6 61 |
+fill 21 57 21 61 |
+fill 3 62 6 72 _
+fill 3 62 6 72 w
+fill 3 64 4 64 =
+fill 5 67 6 67 =
+fill 3 70 4 70 =
+fill 7 67 30 72 _
+fill 7 67 30 72 w
+fill 12 69 20 69 r
+fill 28 64 30 66 _
+fill 28 64 30 66 w
+fill 30 71 30 71 =
+fill 28 69 28 69 =
+fill 30 67 30 67 =
+fill 30 64 30 64 =
+fill 28 58 28 63 _
+fill 28 58 28 63 S
+fill 11 73 12 73 _
+fill 11 73 12 73 w
+fill 17 73 18 73 _
+fill 17 73 18 73 w
+fill 23 73 24 73 _
+fill 23 73 24 73 w
+add SonTas1 res://scenes/objects/decor/balbal.tscn 392 992 scale=Vector2(1,1)
+add SonTas2 res://scenes/objects/decor/balbal.tscn 312 992 scale=Vector2(-1,1)
+add SonTas3 res://scenes/objects/decor/balbal.tscn 232 992 scale=Vector2(1,1)
+add SonTas4 res://scenes/objects/decor/balbal.tscn 152 992 scale=Vector2(-1,1)
+add BosCukur res://scenes/objects/lore_spot.tscn 344 1168 lines=PackedStringArray("Dizi\sburada\sbitmiş.\sÇukurlar\sbitmemiş.",\s"Toprağı\staze,\staşı\syok.\sKimin\siçin\skazıldığı\syazmıyor.") flag="mezar:bos_cukur"
+add YankiCukur res://scenes/objects/spirit/spirit_echo.tscn 152 1136 line="Taşlar\stükendi.\sKazma\ssesi\sdurmadı."
+add KalkanliGolge3 res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn 296 992 
+add Kormos2 res://scenes/enemies/kormos/kormos.tscn 184 960 
+add KaraGolge5 res://scenes/enemies/kara_golge/kara_golge.tscn 232 1168 
+add KaraGolge6 res://scenes/enemies/kara_golge/kara_golge.tscn 328 1168 
+add Uzut3 res://scenes/enemies/uzut/uzut.tscn 408 1152 
+add Kapan2 res://scenes/objects/traps/jaw_trap.tscn 152 1168 
+add Sarkit4 res://scenes/objects/traps/stalactite.tscn 248 896 
+add Mangal12 res://scenes/objects/decor/brazier.tscn 360 992 
+add Mangal13 res://scenes/objects/decor/brazier.tscn 136 992 
+add Mangal14 res://scenes/objects/decor/brazier.tscn 256 1168 
+add Mangal15 res://scenes/objects/decor/brazier.tscn 424 1168 
+add KokSayilan5 res://scenes/objects/decor/sarkan_kok.tscn 424 896 
+add KokSayilan6 res://scenes/objects/decor/sarkan_kok.tscn 216 1072 
+add KokSayilan7 res://scenes/objects/decor/sarkan_kok.tscn 376 1072 
+add Kemik9 res://scenes/objects/decor/bone_pile.tscn 200 992 
+add Kemik10 res://scenes/objects/decor/bone_pile.tscn 360 1168 
 add Sayilan1 res://scenes/objects/decor/balbal.tscn 552 592 scale=Vector2(1,1)
 add Sayilan2 res://scenes/objects/decor/balbal.tscn 504 592 scale=Vector2(-1,1)
 add Sayilan3 res://scenes/objects/decor/balbal.tscn 456 592 scale=Vector2(1,1)

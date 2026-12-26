@@ -1,0 +1,54 @@
+# OT-139: bu dosyayı yollar_ot139.js üretir
+fill 176 24 181 41 _
+fill 176 24 181 41 w
+fill 176 27 178 27 =
+fill 179 30 181 30 =
+fill 176 33 178 33 =
+fill 179 36 181 36 =
+fill 176 39 178 39 =
+fill 182 36 213 41 _
+fill 182 36 213 41 w
+fill 184 38 187 38 r
+fill 203 38 207 38 r
+fill 189 42 196 45 _
+fill 189 42 196 45 w
+fill 189 44 189 44 =
+fill 196 44 196 44 =
+fill 199 24 204 35 _
+fill 199 24 204 35 w
+fill 199 27 201 27 =
+fill 202 30 204 30 =
+fill 199 33 201 33 =
+fill 202 36 204 36 =
+fill 199 39 201 39 =
+fill 166 38 174 41 _
+fill 166 38 174 41 w
+fill 175 39 175 41 _
+fill 175 39 175 41 w
+add KokKapak res://scenes/objects/traps/false_ground.tscn 3232 384 by_foot=false one_way=false columns=6
+add KapakKolu res://scenes/objects/lever.tscn 3336 672 lever_id="orman_kapak" bound=@KokKapak
+move SealThorns 3392 624
+set SpiritEcho3 line="Yedi\sağız,\stek\ssoluk.\sDikenin\sdüğümü\skökündedir,\skökü\saşağıda."
+add GaleriTahta1 res://scenes/objects/traps/rotten_plank.tscn 3064 672 
+add GaleriTahta2 res://scenes/objects/traps/rotten_plank.tscn 3112 672 
+add GaleriDiken1 res://scenes/objects/traps/spikes.tscn 3064 736 
+add GaleriDiken2 res://scenes/objects/traps/spikes.tscn 3112 736 
+add GaleriDuvar res://scenes/objects/walls/breakable_wall.tscn 2808 672 wall_id="orman_kok" size=Vector2(16,48) stone=Color(0.17,0.19,0.18,1) mortar=Color(0.08,0.09,0.09,1)
+add GaleriMerhem res://scenes/objects/goods_pickup.tscn 2712 672 goods=Resource("res://data/items/merhem.tres") amount=2 pickup_flag="merhem:orman_kok"
+add KayinKoku res://scenes/objects/lore_spot.tscn 2760 672 lines=PackedStringArray("Ak\sbir\skök.\sObanın\skayınından\sburaya\skadar\suzanmış.",\s"Ucu\skurumuş.\sKesildiği\sgün,\sburada\sda\sduyulmuş.") flag="orman:kayin_koku"
+add GaleriYanki res://scenes/objects/spirit/spirit_echo.tscn 2984 640 line="Üstte\sorman\ssusar.\sAltta\skök\skonuşur."
+add Arcura8 res://scenes/enemies/arcura/arcura.tscn 2968 672 
+add Arcura9 res://scenes/enemies/arcura/arcura.tscn 3272 672 
+add KalkanliGolge4 res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn 3192 672 
+add Kormos1 res://scenes/enemies/kormos/kormos.tscn 3032 624 
+add GaleriKutuk1 res://scenes/objects/decor/stump.tscn 3000 672 
+add GaleriKutuk2 res://scenes/objects/decor/stump.tscn 3240 672 
+add GaleriMantar1 res://scenes/objects/decor/glow_mushrooms.tscn 2920 672 
+add GaleriMantar2 res://scenes/objects/decor/glow_mushrooms.tscn 3176 672 
+add GaleriMantar3 res://scenes/objects/decor/glow_mushrooms.tscn 3368 672 
+add GaleriMantar4 res://scenes/objects/decor/glow_mushrooms.tscn 2680 672 
+add GaleriKok1 res://scenes/objects/decor/sarkan_kok.tscn 2936 576 
+add GaleriKok2 res://scenes/objects/decor/sarkan_kok.tscn 3080 576 
+add GaleriKok3 res://scenes/objects/decor/sarkan_kok.tscn 3304 576 
+add GaleriKok4 res://scenes/objects/decor/sarkan_kok.tscn 3384 576 
+add GaleriKok5 res://scenes/objects/decor/sarkan_kok.tscn 2728 608 

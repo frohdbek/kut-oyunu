@@ -14,8 +14,10 @@ const SHAFT_UP := [[40.5, 61], [38.5, 58], [40.5, 55], [38.5, 52], [40.5, 49], [
 ## OT-139: kuyunun kapağından batıya, sayılanların salonları, ağacın oyuğu
 const COUNTED_DOWN := [[43, 28], [40.5, 31], [38.5, 34], [41, 37], [30, 37], [10, 37]]
 const COUNTED_ON := [[12, 47], [19, 47], [26, 47],
-		[30.5, 49], [28.8, 52], [30.5, 55], [28.8, 58], [30.5, 61], [34, 64]]
-const COUNTED_UP := [[30.5, 61], [28.8, 58], [30.5, 55], [28.8, 52], [30.5, 49], [26, 47], [19, 47], [10, 47], [6, 47], [5.2, 45], [6.3, 42], [5.2, 39], [9, 37],
+		[30.5, 49], [28.8, 52], [31.2, 54]]
+const DEEP_ON := [[15, 73], [26, 73], [29.8, 71], [28, 69], [30, 67], [30, 64], [34, 64]]
+const DEEP_BACK := [[10, 73], [6.4, 73], [3.6, 70], [5.6, 67], [3.6, 64], [9, 62], [24, 62], [26.8, 59], [26, 56], [29.5, 54]]
+const COUNTED_UP := [[29, 52], [30.5, 49], [26, 47], [19, 47], [10, 47], [6, 47], [5.2, 45], [6.3, 42], [5.2, 39], [9, 37],
 		[30, 37], [39.5, 37], [38.5, 34], [40.5, 31], [44, 28]]
 const PIT := [[17, 53], [15.5, 50], [11, 47]]
 const MOTHER := [[79, 36], [71, 36], [68, 39], [64, 42], [47, 42], [64, 42], [68, 39], [71, 36], [84, 36], [86, 33], [89, 31]]
@@ -55,7 +57,7 @@ func _quiet() -> void:
 	root.add_child(_level)
 	await _frames(10)
 	_player = _level.player
-	_check("on iki düşman ve Albastı", get_node_count_in_group(&"enemies") == 13)
+	_check("on yedi düşman ve Albastı", get_node_count_in_group(&"enemies") == 18)
 	for exit: Node2D in get_nodes_in_group(&"level_exits"):
 		_player.respawn(exit.global_position + exit.arrival_offset)
 		await _frames(90)
@@ -142,6 +144,13 @@ func _counted() -> void:
 		if _player.global_position.y > 46 * 16:
 			break
 	await _climb("yarıktan ağacın oyuğuna", COUNTED_ON)
+	await _wander("dizinin bittiği salona", &"move_left", 61.5)
+	await _climb("salonun batısına", [[8, 62]])
+	await _wander("boş çukurlara", &"move_left", 72.5)
+	await _climb("çukurlardan ağaca", DEEP_ON)
+	await _climb("ağacın odasının batısına", [[31, 64]])
+	await _wander("ağaçtan çukurlara", &"move_left", 72.5)
+	await _climb("çukurlardan geri", DEEP_BACK)
 	await _climb("aşağıdan salona geri", COUNTED_UP)
 	var lid: Node2D = _level.get_node("TasKapak")
 	_level.get_node("KapakKolu").pull()
@@ -149,6 +158,19 @@ func _counted() -> void:
 	_check("dipteki kol kapağı düşürüyor", lid.is_open)
 	_stand(Vector2(36, 64))
 	await _frames(10)
+
+
+
+## Kuyuyu sağa sola yürüyerek iner.
+func _wander(label: String, first: StringName, row: float) -> void:
+	for i in 24:
+		var side := first if i % 2 == 0 else (&"move_right" if first == &"move_left" else &"move_left")
+		Input.action_press(side)
+		await _frames(45)
+		Input.action_release(side)
+		if _player.global_position.y > row * 16:
+			break
+	_check("%s iniliyor %s" % [label, (_player.global_position / 16.0).round()], _player.global_position.y > row * 16)
 
 
 func _floor() -> void:
