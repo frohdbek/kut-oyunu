@@ -1141,5 +1141,87 @@
     ]
    }
   ]
+ },
+ "donus_albasti": {
+  "gelisim": {
+   "vitality": 3,
+   "strength": 2,
+   "endurance": 2
+  },
+  "bayrak": [
+   "res://scenes/levels/oba/yagmalanmis_oba.tscn:sari_albasti",
+   "kol:res://scenes/levels/oba/mezar_yolu.tscn:mezar_demirli"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/oba/mezar_yolu.tscn",
+    "basla": [57, 79],
+    "duraklar": [
+     {
+      "yer": "Demirli odadan arenaya"
+     },
+     {
+      "in": -1,
+      "sira": 118
+     },
+     {
+      "arena": "AlbastiArena"
+     }
+    ]
+   }
+  ]
+ },
+ "donus_yelbegen": {
+  "gelisim": {
+   "vitality": 4,
+   "strength": 3,
+   "endurance": 3
+  },
+  "bayrak": [
+   "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/orman/kara_orman.tscn",
+    "basla": [317, 24],
+    "duraklar": [
+     {
+      "yer": "Avcının evinden arenaya"
+     },
+     {
+      "arena": "YelbegenArena"
+     }
+    ]
+   }
+  ]
+ },
+ "donus_tepegoz": {
+  "gelisim": {
+   "vitality": 5,
+   "strength": 4,
+   "endurance": 4
+  },
+  "bayrak": [
+   "res://scenes/levels/orman/kara_orman.tscn:yelbegen",
+   "kol:res://scenes/levels/magara/tepegoz_magarasi.tscn:magara_yatak"
+  ],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/magara/tepegoz_magarasi.tscn",
+    "basla": [110, 54],
+    "duraklar": [
+     {
+      "yer": "Mağara ağacından arenaya"
+     },
+     {
+      "in": -1,
+      "sira": 72
+     },
+     {
+      "arena": "TepegozArena"
+     }
+    ]
+   }
+  ]
  }
 }

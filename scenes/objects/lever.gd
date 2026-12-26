@@ -58,8 +58,12 @@ func _set_pulled(instant: bool) -> void:
 	is_free = true
 	look.enabled = false
 	sprite.play(&"Pulled")
-	if bound != null:
-		bound.open(instant)
+	if bound == null:
+		return
+	if instant: # Kayıttan açılırken bağlanan nesne sahnede daha sonra gelebilir, hazır olması beklenir
+		bound.open.call_deferred(true)
+	else:
+		bound.open(false)
 
 
 func _flag() -> String:
