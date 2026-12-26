@@ -216,13 +216,7 @@ func _head(canvas: Canvas, p: Dictionary) -> void:
 func _eye(canvas: Canvas, p: Dictionary, at: Callable, _turned: float) -> void:
 	var center: Vector2 = at.call(11, -14)
 	if blind:
-		# Dağlanmış çukur: şişin kırığı içinde kalmış, kan çeneye akar
-		canvas.ellipse(center, Vector2(8.5, 7.5), [Color("12060a"), Color("2b0c10"), Color("4a1417"), Color("6b1e1c")])
-		canvas.ellipse(center, Vector2(4, 3.4), [Color("0a0306"), Palette.EMBER[0], Palette.EMBER[1], Palette.EMBER[1]])
-		canvas.capsule(center, at.call(25, -17), 1.8, 1.6, IRON)
-		canvas.dot(at.call(25, -17), Palette.EMBER[2])
-		for i in 5:
-			canvas.line(at.call(6 + i * 2, -9), at.call(6 + i * 2.2, -3 + i * 2), Palette.CRIMSON[1 + i % 2], true)
+		_scarred_lid(canvas, p, at)
 		return
 	canvas.ellipse(center, Vector2(10.5, 9.5), [OGRE[0], OGRE[1], OGRE[1], OGRE[2]])
 	var open: float = p.eye
@@ -244,10 +238,38 @@ func _eye(canvas: Canvas, p: Dictionary, at: Callable, _turned: float) -> void:
 	var lid := 9.0 * open
 	canvas.merged([[at.call(1, -15.0 - lid * 0.75), at.call(20, -12.5 - lid * 0.7), 3.0, 2.4]], OGRE, OGRE[0])
 	if p.stake > 0.0:
-		canvas.capsule(center, center + Vector2(34, 14), 2.0, 2.4, IRON)
 		canvas.ellipse(center, Vector2(5, 4), [Palette.EMBER[0], Palette.EMBER[1], Palette.EMBER[2], Palette.EMBER[2]])
 		for i in 4:
 			canvas.line(center + Vector2(-4 + i * 3, 5), center + Vector2(-5 + i * 3, 14 + i % 2 * 5), Palette.CRIMSON[2])
+
+
+## Dağlanmış göz: kapak bir daha açılmaz, üstünden çapraz kızıl bir çizik iner (OT-143).
+func _scarred_lid(canvas: Canvas, p: Dictionary, at: Callable) -> void:
+	canvas.ellipse(at.call(11, -14), Vector2(10.5, 9.5), [OGRE[0], OGRE[1], OGRE[1], OGRE[2]])
+	canvas.ellipse(at.call(11, -14.5), Vector2(8.6, 7.4), OGRE)
+	# Kapalı kapağın kıvrımı, büzülmüş derisi
+	for i in 17:
+		var t := i / 16.0
+		var fold: float = sin(t * PI) * 3.4
+		canvas.dot(at.call(3.0 + t * 16.0, -13.0 + fold), Palette.OUTLINE)
+		canvas.dot(at.call(3.0 + t * 16.0, -12.0 + fold), OGRE[0])
+	for x: float in [6.0, 10.0, 14.0]:
+		canvas.line(at.call(x, -9.0), at.call(x - 1.0, -6.4), OGRE[0], true)
+	canvas.merged([[at.call(0, -21.0), at.call(20, -19.5), 3.0, 2.4]], OGRE, OGRE[0])
+	# Çizik: kaşı da yarar; ortası taze, kenarı yanık
+	var from_brow: Vector2 = at.call(15.5, -21.5)
+	var to_cheek: Vector2 = at.call(5.5, -6.5)
+	var across := (to_cheek - from_brow).normalized().orthogonal()
+	for i in 45:
+		var t := i / 44.0
+		var on := from_brow.lerp(to_cheek, t) + across * sin(t * PI) * 1.2
+		var width := sin(t * PI) * 0.9
+		canvas.line(on - across * (width + 0.7), on + across * (width + 0.7), Color("3d0a10"))
+		canvas.line(on - across * width * 0.6, on + across * width * 0.6, Palette.CRIMSON[3 if t > 0.25 and t < 0.75 else 2])
+	# Altından süzülen kan
+	for i in 3:
+		var drip: Vector2 = at.call(4.0 + i * 3.0, -5.0)
+		canvas.line(drip, drip + Vector2(0, 5 + (i * 3 + int(p.wave * 6.0)) % 4), Palette.CRIMSON[1 + i % 2], true)
 
 
 func _arm(canvas: Canvas, p: Dictionary, side: String) -> void:
@@ -372,7 +394,7 @@ func animations() -> Dictionary:
 		Stunned = {fps = 4.0, loop = true, frames = _breathe(kneeling, 4, 1.0)},
 		Reel = {fps = 6.0, loop = true, frames = _waved(clutching, 4)},
 		Wash = {fps = 4.0, loop = true, frames = _breathe(washing, 4, 1.0)},
-		PhaseShift = _once([impaled] + _waved(impaled, 6) + _tween(impaled, roaring, 2) + _waved(roaring, 4), 5.0),
+		PhaseShift = _once([impaled] + _waved(impaled, 1) + _tween(impaled, clutching, 2) + _waved(clutching, 4) + _tween(clutching, roaring, 2) + _waved(roaring, 4), 5.0),
 		Spent = {fps = 3.0, loop = true, frames = _breathe(begging, 4, 0.8)},
 		Dead = _once([struck] + _tween(struck, kneeling, 2) + _tween(kneeling, fallen, 2) + [fallen, fallen, fallen], 4.0),
 	}
