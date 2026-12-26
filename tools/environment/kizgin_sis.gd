@@ -1,7 +1,8 @@
 extends "res://tools/environment/prop.gd"
 ## Tepegöz'ün ocağı üstündeki demir şiş (OT-23). Roast: çatalların üstünde koyun döner. Hot: et dökülmüş, ucu akkor.
-## Held: alp'in elindeki şiş, ucu sağda. Dede Korkut: Basat şişi ocakta kızdırıp devin gözüne basar (Ergin s. 108).
+## Held: yere bırakılan şiş, ucu sağda. Boyu her yerde aynı: LENGTH (elde `alp_sis.gd`). Dede Korkut: Basat şişi ocakta kızdırıp devin gözüne basar (Ergin s. 108).
 
+const LENGTH := 50.0
 const MEAT: Array[Color] = [Color("2a1210"), Color("5a2a1c"), Color("8e4a2a"), Color("c27b41")]
 
 
@@ -26,38 +27,37 @@ func animations() -> Dictionary:
 func draw(canvas: Canvas, p: Dictionary) -> void:
 	if p.kind != "held":
 		# Çatallı iki demir ayak
-		for x: float in [-36.0, 30.0]:
-			canvas.capsule(Vector2(x, 0), Vector2(x + 2, -28), 2.0, 1.6, METAL)
-			canvas.capsule(Vector2(x + 2, -28), Vector2(x - 3, -35), 1.6, 1.0, METAL)
-			canvas.capsule(Vector2(x + 2, -28), Vector2(x + 7, -35), 1.6, 1.0, METAL)
+		for x: float in [-19.0, 15.0]:
+			canvas.capsule(Vector2(x, 0), Vector2(x + 2, -24), 2.0, 1.6, METAL)
+			canvas.capsule(Vector2(x + 2, -24), Vector2(x - 2, -30), 1.6, 1.0, METAL)
+			canvas.capsule(Vector2(x + 2, -24), Vector2(x + 6, -30), 1.6, 1.0, METAL)
 	if p.kind == "empty":
 		return
-	var y := -20.0 if p.kind == "held" else -31.0
-	canvas.capsule(Vector2(-50, y), Vector2(48, y), 2.4, 1.8, METAL)
+	var y := -20.0 if p.kind == "held" else -26.0
+	var tail := -LENGTH * 0.5
+	canvas.capsule(Vector2(tail + 2, y), Vector2(-tail, y), 1.5, 1.1, METAL)
 	# Deri sarılı kabza ve halka
-	canvas.capsule(Vector2(-50, y), Vector2(-36, y), 3.0, 3.0, Palette.LEATHER)
-	for i in 4:
-		canvas.line(Vector2(-48 + i * 4, y - 3), Vector2(-46 + i * 4, y + 3), ROPE[2], true)
-	canvas.ellipse(Vector2(-53, y), Vector2(3, 3), METAL)
+	canvas.capsule(Vector2(tail + 5, y), Vector2(tail + 12, y), 1.7, 1.7, Palette.LEATHER)
+	canvas.ellipse(Vector2(tail + 1.5, y), Vector2(2, 2), METAL)
 	if p.kind == "roast":
-		canvas.merged([[Vector2(-16, y + 1), Vector2(14, y + 1), 10.0, 8.0], [Vector2(-14, y + 6), Vector2(-20, y + 15), 3.4, 1.6],
-				[Vector2(12, y + 6), Vector2(18, y + 14), 3.4, 1.6]], MEAT, MEAT[0])
-		canvas.ellipse(Vector2(20, y - 2), Vector2(5, 4.5), MEAT)
+		canvas.merged([[Vector2(-10, y + 1), Vector2(8, y + 1), 7.5, 6.0], [Vector2(-9, y + 4), Vector2(-13, y + 11), 2.6, 1.3],
+				[Vector2(7, y + 4), Vector2(11, y + 10), 2.6, 1.3]], MEAT, MEAT[0])
+		canvas.ellipse(Vector2(13, y - 1.5), Vector2(3.8, 3.4), MEAT)
 		for i in 6:
-			canvas.line(Vector2(-14 + i * 5, y - 6), Vector2(-13 + i * 5, y + 5), MEAT[0 if i % 2 else 3], true)
+			canvas.line(Vector2(-9 + i * 3.4, y - 4), Vector2(-8 + i * 3.4, y + 4), MEAT[0 if i % 2 else 3], true)
 		return
 	# Akkor uç: kabzaya doğru soğur
-	for i in 60:
-		var t := i / 59.0
+	for i in 26:
+		var t := i / 25.0
 		var heat: float = t * 1.25 * p.lit
 		var tone := EMBER[0] if heat < 0.35 else EMBER[1] if heat < 0.6 else EMBER[2] if heat < 0.82 else EMBER[3] if heat < 1.02 else WHITE_HOT
-		canvas.line(Vector2(-12 + i, y - 1), Vector2(-12 + i, y + (1 if t < 0.9 else 0)), tone)
+		canvas.line(Vector2(-1 + i, y - 1), Vector2(-1 + i, y + (0 if t < 0.9 else -1)), tone)
 
 
 func draw_light(canvas: Canvas, p: Dictionary) -> void:
 	if p.kind != "hot" and p.kind != "held":
 		return
-	var y := -20.0 if p.kind == "held" else -31.0
+	var y := -20.0 if p.kind == "held" else -26.0
 	for i in 5:
 		var rise := fposmod(p.wave + i * 0.23, 1.0)
-		canvas.dot(Vector2(8 + i * 9 + sin(rise * 9.0 + i) * 2.0, y - 4 - rise * 18.0), EMBER[3 if rise < 0.4 else 2 if rise < 0.7 else 1])
+		canvas.dot(Vector2(2 + i * 5 + sin(rise * 9.0 + i) * 2.0, y - 4 - rise * 18.0), EMBER[3 if rise < 0.4 else 2 if rise < 0.7 else 1])
