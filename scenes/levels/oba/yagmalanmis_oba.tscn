@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Script" path="res://scenes/levels/oba/oba_varis.gd" id="varis"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_nuy0i"]
 [ext_resource type="PackedScene" path="res://scenes/levels/oba/oba_background.tscn" id="2_viome"]
 [ext_resource type="TileSet" path="res://assets/tiles/oba_tileset.tres" id="3_0g3sr"]
@@ -650,6 +651,9 @@ lines = PackedStringArray("Tuğun ucu doğuya bakıyor. Boy bu yoldan sefere ç�
 
 [node name="SariArena" parent="." unique_id=1882642000 instance=ExtResource("46_5qciq")]
 position = Vector2(576, 880)
+
+[node name="Varis" type="Node" parent="."]
+script = ExtResource("varis")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)
