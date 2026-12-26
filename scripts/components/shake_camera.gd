@@ -8,9 +8,11 @@ extends Camera2D
 @export var threat_range := 260.0 ## Arkadaki düşmanın tehdit sayıldığı uzaklık, px
 
 const CLOSE_ZOOM := 1.5
+const WIDE := 0.74
 const CLOSE_FRAME := Vector2(0, -30) ## Yakın çekimde ekranın ortası, alp'in ayağına göre
 
 var close_up := 0.0 ## Kısa sahnede alp'e yaklaşma payı, 0–1; kamera nerede olursa olsun alp'i ortalar
+var wide := 0.0 ## Uzaklaşma payı, 0–1 (geniş arenalar)
 var _look := 0.0
 
 @onready var _player: Player = owner
@@ -22,7 +24,19 @@ func _physics_process(delta: float) -> void:
 	offset = GameFeel.shake_offset + Vector2(_inside_limits(_look), 0)
 	if close_up > 0.0:
 		offset = GameFeel.shake_offset + (_player.global_position + CLOSE_FRAME - center) * close_up
-	zoom = Vector2.ONE * (lerpf(1.0, CLOSE_ZOOM, close_up) + GameFeel.zoom_punch)
+	zoom = Vector2.ONE * (lerpf(1.0, CLOSE_ZOOM, close_up) * lerpf(1.0, wide_zoom(), wide) + GameFeel.zoom_punch)
+
+
+## Uzak çekimin yakınlığı: her piksel ekranda yine tam sayı kadar yer kaplasın diye pencerenin ölçeğine göre seçilir
+## (1080p'de 4 yerine 3, 1440p'de 5 yerine 4). Küçük pencerede tam sayı kalmaz, dörtte üçe iner.
+func wide_zoom() -> float:
+	var scale_now := get_viewport().get_screen_transform().get_scale().x
+	return maxf(roundf(scale_now * WIDE), 1.0) / scale_now if scale_now > 2.1 else 0.75
+
+
+## Ekranın sol üst köşesi ile ortası arası; uzak çekimde büyür. Göğe asılı şeyler köşeye göre yerleşir.
+func half_view() -> Vector2:
+	return get_viewport_rect().size * 0.5 / zoom
 
 
 func _wanted_look() -> float:

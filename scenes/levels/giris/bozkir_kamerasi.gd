@@ -1,11 +1,12 @@
 class_name BozkirKamerasi
 extends Node
 ## Gün batımının kamerası: zemini ekranın alt dörtte birinde tutar, gök açılır. Zıplayan alp'i izlemez,
-## alçalan zemini izler; hendeğin dibi ekranda kalır. Domuzla dövüşürken zemin can barının biraz daha üstündedir.
+## alçalan zemini izler; hendeğin dibi ekranda kalır. Domuzla dövüşürken kamera uzaklaşır, zemin can barının üstünde kalır.
 
 @export var ground_line := 203.0 ## Zeminin ekrandaki yeri, üstten px
 @export var fight_line := 194.0
 @export var follow := 3.2 ## Yeni zemine oturma hızı
+@export var widen := 0.55 ## Domuzda uzaklaşmanın hızı, 1/sn
 @export var settle := 0.4 ## Boss sahnesinin kendi dönüşü bu kadar sürer, sn
 
 const HALF := 135.0
@@ -35,7 +36,10 @@ func snap() -> void:
 
 func _physics_process(delta: float) -> void:
 	var player := level.player
-	var line := fight_line if level.arena.is_fighting else ground_line
+	var is_wide := level.arena.is_open_wide()
+	var camera := player.camera
+	camera.wide = move_toward(camera.wide, float(is_wide), widen * delta) if not UI.is_calm() else float(is_wide)
+	var line := (lerpf(ground_line, fight_line, camera.wide) - HALF) / camera.zoom.y + HALF # Ekrandaki yer, dünyadaki uzaklık
 	player.camera_rest.y = HALF - line
 	player.camera.drag_vertical_enabled = false
 	if level.is_framing() or level.arena.is_blocked():
