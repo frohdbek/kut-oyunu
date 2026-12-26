@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/suyla_reap.tres" id="a0"]
+[ext_resource type="Resource" path="res://data/attacks/suyla_rise.tres" id="a1"]
+[ext_resource type="Resource" path="res://data/items/merhem.tres" id="item"]
+
+[resource]
+script = ExtResource("1")
+drops = Dictionary[Resource, float]({
+ExtResource("item"): 0.02
+})
+combo = Array[ExtResource("2")]([ExtResource("a0"), ExtResource("a1")])
+display_name = "Suyla Kırığı"
+max_health = 120
+kut_reward = 115
+poise = 40
+move_speed = 46
+turn_delay = 0.3
+detection_range = 210
+lose_range = 320
+vertical_range = 26
+attack_range = 50
+attack_cooldown = 1.1
+cooldown_variance = 0.5
+needs_line_of_sight = true
+alert_sound = &"suyla_alert"
+death_sound = &"suyla_death"
+death_duration = 0.9
+blood_color = Color(0.95, 0.8, 0.4, 1)

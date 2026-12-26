@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stamina_cost = 0.0
+windup = 0.7
+active = 0.16
+recovery = 0.36
+damage = 16
+knockback = -400.0
+force = 1
+block_stamina_cost = 24
+lunge_speed = 0
+size = Vector2(128, 16)
+offset = Vector2(88, -38)
+animation = "spear"
+slash_arc = false
+glint_offset = Vector2(26, -46)
+windup_sound = &"dil_gather"
+swing_sound = &"dil_lash"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stamina_cost = 0.0
+spares_footing = true
+windup = 0.55
+active = 0.14
+recovery = 0.22
+damage = 17
+knockback = 60
+block_stamina_cost = 22
+lunge_speed = 46
+size = Vector2(52, 40)
+offset = Vector2(32, -34)
+animation = "reap"
+glint_offset = Vector2(-18, -92)
+windup_sound = &"suyla_chime"
+swing_sound = &"swing_light"

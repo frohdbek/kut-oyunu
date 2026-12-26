@@ -40,6 +40,8 @@ const PEAKS := {
 	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, thunder = -5.0,
+	suyla_alert = -9.0, suyla_chime = -14.0, suyla_gaze = -10.0, suyla_ray = -8.0, suyla_death = -8.0,
+	gok_dilli_alert = -8.0, dil_gather = -11.0, dil_lash = -8.0, gok_dilli_death = -8.0,
 	pura_alert = -7.0, pura_stamp = -10.0, pura_death = -8.0, tiyin_chatter = -13.0, tiyin_death = -12.0, cone_burst = -13.0,
 	kazanci_hook = -11.0, kazanci_clank = -7.0, kazanci_splash = -9.0, asci_chain = -13.0, asci_whirl = -7.0, asci_chop = -8.0,
 	kulakli_draw = -14.0, kulakli_pound = -5.0, kulakli_click = -12.0,
@@ -995,6 +997,86 @@ func yarmak() -> Synth:
 	var s := Synth.new(0.3)
 	for hit: Array in [[0.0, 2650.0, 0.6], [0.05, 3480.0, 0.45]]:
 		s.tone(hit[0], 0.22, hit[1], hit[1] * 0.995, hit[2], 0.002, 0.2)
+	return s
+
+
+## Suyla: birbirine değen ay ve güneş kırıkları; cam gibi, soğuk.
+func suyla_alert() -> Synth:
+	var s := Synth.new(1.6, false, 81)
+	for i in 6:
+		s.tone(0.02 + i * 0.07, 1.0, 880.0 * (1.0 + i * 0.26), 870.0 * (1.0 + i * 0.26), 0.5 - i * 0.05)
+	s.voice(0.1, 0.8, [210.0, 280.0, 190.0], [[[700.0, 1100.0, 600.0], 4.0, 1.0], [[2400.0], 6.0, 0.4]], 0.5, 0.08, 0.5, 0.1, 0.3)
+	s.reverb(0.35, 1.4)
+	return s
+
+
+func suyla_chime() -> Synth:
+	var s := Synth.new(0.7, false, 82)
+	for i in 4:
+		s.tone(i * 0.05, 0.4, 1320.0 + i * 410.0, 1300.0 + i * 410.0, 0.5)
+	s.noise(0.0, 0.3, 5200.0, 7000.0, 3.0, 0.2, 0.05, 0.15)
+	return s
+
+
+## Göz doluyor: yükselen ince ses, bitince vuruş gelir.
+func suyla_gaze() -> Synth:
+	var s := Synth.new(1.0, false, 83)
+	s.tone(0.0, 0.95, 320.0, 1480.0, 0.6)
+	s.tone(0.0, 0.95, 484.0, 2230.0, 0.35)
+	s.noise(0.3, 0.65, 2400.0, 6800.0, 2.4, 0.25, 0.5, 0.1)
+	return s
+
+
+func suyla_ray() -> Synth:
+	var s := Synth.new(0.9, false, 84)
+	s.noise(0.0, 0.35, 6000.0, 700.0, 1.0, 1.0, 0.002, 0.13)
+	s.tone(0.0, 0.5, 1480.0, 240.0, 0.7)
+	s.drum(0.0, 0.7, 90.0, 0.16)
+	s.reverb(0.25, 0.8)
+	return s
+
+
+## Kırıklar yere saçılır.
+func suyla_death() -> Synth:
+	var s := Synth.new(1.6, false, 85)
+	s.noise(0.0, 0.2, 5200.0, 2600.0, 1.4, 1.0, 0.001, 0.07)
+	for i in 14:
+		s.tone(0.04 + i * 0.055 * (1.0 + i * 0.03), 0.3, 1100.0 + (i * 677) % 1900, 1080.0 + (i * 677) % 1900, 0.5 - i * 0.03)
+	s.reverb(0.3, 1.2)
+	return s
+
+
+## Gök Dilli: demir miğferin içinden gelen boğuk böğürme, ıslak dil.
+func gok_dilli_alert() -> Synth:
+	var s := Synth.new(1.4, false, 86)
+	s.voice(0.0, 1.0, [62.0, 92.0, 80.0, 50.0], [[[380.0, 620.0, 420.0], 4.0, 1.0], [[1300.0, 1700.0], 6.0, 0.4]], 1.0, 0.05, 0.6, 0.25, 0.5)
+	s.noise(0.1, 0.5, 1700.0, 700.0, 2.6, 0.35, 0.05, 0.2)
+	s.reverb(0.25, 1.0)
+	return s
+
+
+func dil_gather() -> Synth:
+	var s := Synth.new(0.7, false, 87)
+	for i in 7:
+		s.noise(0.02 + i * 0.075, 0.07, 500.0 + i * 90.0, 1500.0 + i * 120.0, 3.2, 0.8, 0.01, 0.03)
+	s.voice(0.0, 0.6, [70.0, 118.0], [[[300.0, 720.0], 4.0, 1.0]], 0.5, 0.15, 0.1, 0.3, 0.5)
+	return s
+
+
+func dil_lash() -> Synth:
+	var s := Synth.new(0.6, false, 88)
+	s.noise(0.0, 0.18, 500.0, 3600.0, 1.4, 1.0, 0.02, 0.07)
+	s.noise(0.11, 0.2, 2600.0, 420.0, 1.6, 0.9, 0.002, 0.06)
+	s.drum(0.11, 0.6, 110.0, 0.09)
+	return s
+
+
+func gok_dilli_death() -> Synth:
+	var s := Synth.new(1.6, false, 89)
+	s.voice(0.0, 0.8, [104.0, 78.0, 42.0], [[[520.0, 380.0, 260.0], 4.0, 1.0]], 1.0, 0.03, 0.6, 0.3, 0.7)
+	for at: float in [0.55, 0.72, 0.8]:
+		s.drum(at, 0.8, 70.0, 0.18)
+		s.noise(at, 0.3, 2100.0, 900.0, 3.0, 0.4, 0.001, 0.1)
 	return s
 
 

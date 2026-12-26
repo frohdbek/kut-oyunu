@@ -623,3 +623,8 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Sönmeyen kor:** Tanrı, Erlik'i yer altına sürerken "Üzerinde sönmez ateş olsun" der (İnan, s. 17). Örsten çıkan domuzun derisinde bu ateşin kalması [YORUM]. Oyunda açıklanmaz.
 - **Ad:** Runlar *toŋuz* (domuz) yazar.
 - [SERBEST] Hamleleri, at sırtında dövüş, yılkıyı ürkütmesi, talim kazıkları, nöbette uyuyakalma, kopuk ip, kutu bağlanan atın sahibini tanımaması.
+
+### Göğün gözcüsü ve Erlik'in kapıcısı (OT-149)
+
+- **Suyla Kırığı:** Suyla insanları korur; gözü otuz günlük yoldan görür, at gözüne benzer; ay ve güneşin kırıntılarından yaratılmıştır, kamın yolundaki kötü ruhları kovar (İnan, s. 33–34). Gök düzeni çözülünce kırılması, kutsuz alp'i kötü ruh sanması [YORUM]; at başı, orağı ve ışığı [SERBEST].
+- **Gök Dilli:** "Yedi gök dilliler Erlik hanın kapıcıları, askerleridir" (İnan, kam duası, s. 126 dolayı; sayfa taramadan, doğrulanmalı). Kapı gibi gövdesi, miğferi, diliyle çekmesi [SERBEST].

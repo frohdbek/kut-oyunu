@@ -34,7 +34,6 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/walls/breakable_wall.tscn" id="30_scq78"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_air.tscn" id="31_d6cpq"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="33_vfyyw"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="34_xi5v4"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spell_pickup.tscn" id="35_q1e0o"]
 [ext_resource type="Resource" path="res://data/spells/bori_cagrisi.tres" id="36_8f4bj"]
 [ext_resource type="PackedScene" path="res://scenes/objects/asili_elbise.tscn" id="37_il08a"]
@@ -55,6 +54,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/pura/pura.tscn" id="54_chadl"]
 [ext_resource type="PackedScene" path="res://scenes/ui/death_screen.tscn" id="54_eskvn"]
 [ext_resource type="Resource" path="res://data/spells/yel_solugu.tres" id="55_1efqn"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/suyla/suyla.tscn" id="55_624kw"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="56_c0alx"]
 [ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="ek1"]
 [ext_resource type="Resource" path="res://data/breakables/yuva.tres" id="ek2"]
@@ -436,12 +436,6 @@ position = Vector2(1176, 912)
 [node name="KaraKiz4" parent="." unique_id=1619162362 instance=ExtResource("11_hvntg")]
 position = Vector2(1512, 912)
 
-[node name="Uzut1" parent="." unique_id=481942485 instance=ExtResource("34_xi5v4")]
-position = Vector2(888, 1024)
-
-[node name="Uzut2" parent="." unique_id=1927441289 instance=ExtResource("34_xi5v4")]
-position = Vector2(1576, 976)
-
 [node name="BoriCagrisi" parent="." unique_id=491502591 instance=ExtResource("35_q1e0o")]
 position = Vector2(488, 1264)
 spell = ExtResource("36_8f4bj")
@@ -789,6 +783,12 @@ position = Vector2(1016, 1520)
 
 [node name="BulutGecit3" parent="." unique_id=1820130569 instance=ExtResource("18_wyfeo")]
 position = Vector2(1272, 1472)
+
+[node name="Suyla1" parent="." unique_id=1805373234 instance=ExtResource("55_624kw")]
+position = Vector2(800, 1024)
+
+[node name="Suyla2" parent="." unique_id=1149091897 instance=ExtResource("55_624kw")]
+position = Vector2(1544, 976)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=986527971]
 position = Vector2(200, 2624)

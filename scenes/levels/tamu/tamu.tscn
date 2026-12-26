@@ -30,7 +30,6 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/ocak/cold_hearth.tscn" id="24_e5nt5"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="29_aax0l"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/uzut/uzut.tscn" id="29_cs3kq"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="30_yoy7e"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="31_fcc40"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="31_grcdc"]
@@ -51,6 +50,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/kam_iskeleti.tscn" id="46_trri7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/bone_pile.tscn" id="47_shqyd"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal.tscn" id="49_kyiys"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/gok_dilli/gok_dilli.tscn" id="55_s4kt7"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal_damgali.tscn" id="damgali"]
 [ext_resource type="PackedScene" path="res://scenes/objects/breakables/breakable.tscn" id="ek1"]
 [ext_resource type="Resource" path="res://data/breakables/kara_kup.tres" id="ek2"]
@@ -342,18 +342,6 @@ position = Vector2(2792, 480)
 
 [node name="Aldaci2" parent="." unique_id=642924607 instance=ExtResource("16_t8s1f")]
 position = Vector2(3304, 1280)
-
-[node name="Uzut1" parent="." unique_id=305429110 instance=ExtResource("29_cs3kq")]
-position = Vector2(1960, 672)
-
-[node name="Uzut2" parent="." unique_id=326445255 instance=ExtResource("29_cs3kq")]
-position = Vector2(2280, 672)
-
-[node name="Uzut3" parent="." unique_id=1070502122 instance=ExtResource("29_cs3kq")]
-position = Vector2(3448, 1280)
-
-[node name="Uzut4" parent="." unique_id=834742215 instance=ExtResource("29_cs3kq")]
-position = Vector2(3144, 1280)
 
 [node name="KalkanliGolge1" parent="." unique_id=1017316714 instance=ExtResource("31_grcdc")]
 position = Vector2(392, 1344)
@@ -798,9 +786,6 @@ data = ExtResource("ek3")
 [node name="KalkanliAdak" parent="." unique_id=506574226 instance=ExtResource("31_grcdc")]
 position = Vector2(470, 1632)
 
-[node name="UzutAdak1" parent="." unique_id=766584395 instance=ExtResource("29_cs3kq")]
-position = Vector2(760, 1632)
-
 [node name="YekAdak" parent="." unique_id=1098754268 instance=ExtResource("12_xa3dk")]
 position = Vector2(1300, 1632)
 
@@ -827,6 +812,18 @@ position = Vector2(1224, 1344)
 gate_id = "otag_surgusu"
 locked_lines = PackedStringArray("Kapı öbür yandan sürgülü.", "Han buradan inmemiş. Batıda bir kuyu var, adaklar oradan inmiş.")
 old_flag = "res://scenes/levels/tamu/tamu.tscn:erlik_han"
+
+[node name="GokDilli1" parent="." unique_id=1404563674 instance=ExtResource("55_s4kt7")]
+position = Vector2(2120, 672)
+
+[node name="GokDilli2" parent="." unique_id=926482113 instance=ExtResource("55_s4kt7")]
+position = Vector2(3080, 1280)
+
+[node name="GokDilli3" parent="." unique_id=310969477 instance=ExtResource("55_s4kt7")]
+position = Vector2(1160, 1344)
+
+[node name="GokDilliAdak" parent="." unique_id=1182610525 instance=ExtResource("55_s4kt7")]
+position = Vector2(760, 1632)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(120, 192)

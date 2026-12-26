@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyStats" format=3]
+
+[ext_resource type="Script" path="res://scenes/enemies/enemy_stats.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/attacks/gok_dilli_fist.tres" id="a0"]
+[ext_resource type="Resource" path="res://data/items/ardic.tres" id="item"]
+
+[resource]
+script = ExtResource("1")
+drops = Dictionary[Resource, float]({
+ExtResource("item"): 0.02
+})
+combo = Array[ExtResource("2")]([ExtResource("a0")])
+display_name = "Gök Dilli"
+max_health = 170
+kut_reward = 150
+poise = 60
+move_speed = 32
+turn_delay = 0.45
+detection_range = 180
+lose_range = 280
+vertical_range = 40
+attack_range = 142
+attack_cooldown = 1
+cooldown_variance = 0.5
+needs_line_of_sight = true
+alert_sound = &"gok_dilli_alert"
+death_sound = &"gok_dilli_death"
+death_duration = 1
+blood_color = Color(0.2, 0.6, 0.85, 1)
