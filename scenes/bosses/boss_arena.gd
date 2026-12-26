@@ -122,6 +122,11 @@ func play_shift(duration: float) -> void:
 	intro.play(boss, player, null, "", "", true, duration)
 
 
+## Adın yazıldığı girişten önce oynayan kısa sahne; boss isterse kendi arenasında kurar.
+func prelude(_player: Player) -> void:
+	pass
+
+
 ## Dünya koordinatındaki x değerini duvarlardan `margin` px içeride tutar.
 func clamp_x(x: float, margin: float) -> float:
 	var left := global_position.x + bounds.position.x
@@ -154,6 +159,10 @@ func _on_trigger_entered(body: Node2D) -> void:
 	if not GameManager.skip_boss_intros:
 		var seen := GameManager.has_flag(intro_flag())
 		GameManager.set_flag(intro_flag())
+		if not seen:
+			await prelude(body)
+			if not is_inside_tree() or not is_fighting:
+				return
 		intro = INTRO_SCENE.instantiate()
 		add_child(intro)
 		intro.boss_height = intro_height

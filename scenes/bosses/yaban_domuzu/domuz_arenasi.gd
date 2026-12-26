@@ -8,6 +8,91 @@ signal embers_shown
 @export var hush := 1.7 ## Yıkıldıktan bu kadar sonra kamera ona döner, sn
 @export var watch := 5.2 ## Korlara bakılan süre, sn
 
+@export_group("Belirişi")
+@export var approach := 2.6 ## Kameranın domuza kayışı, sn
+@export var shade := Color(0.42, 0.38, 0.46) ## Kazarken karaltıdır
+
+var _is_staging := false
+
+
+func _ready() -> void:
+	super()
+	if is_instance_valid(boss) and not is_defeated() and not GameManager.has_flag(intro_flag()):
+		(func() -> void:
+			boss.visual.play(&"Kaz")
+			boss.facing = -1
+			boss.visual.set_facing(-1)
+			boss.visual.sprite.modulate = shade).call_deferred()
+
+
+## Kamera ve domuz sessizce tanışır: karaltı toprağı kazar, durur, doğrulur, döner, iki ağır adım atar.
+func prelude(player: Player) -> void:
+	_is_staging = true
+	player.is_invulnerable = true
+	var hog := boss as YabanDomuzu
+	var level: GunBatimi = owner
+	hog.set_physics_process(false)
+	hog.state_machine.set_physics_process(false)
+	player.input_locked = true
+	AudioManager.stop_music()
+	_hud().set_cinematic(true)
+	level.slide_bars(1.0)
+	hog.visual.play(&"Kaz")
+	var calm := UI.is_calm()
+	var look := hog.global_position + Vector2(0, -50) - player.global_position
+	create_tween().tween_property(player.camera, "position", look, 0.0 if calm else approach).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for i in 3:
+		await _wait(1.0)
+		if not is_fighting: return
+		AudioManager.play_at(&"domuz_dig", hog.global_position)
+		GameFeel.spawn_dust(self, hog.global_position + Vector2(-34, 0), 0.8)
+	hog.visual.play(&"Dur") # Kazma kesilir: duydu
+	await _wait(1.5)
+	if not is_fighting: return
+	hog.visual.play(&"Dogrul")
+	create_tween().tween_property(hog.visual.sprite, "modulate", Color.WHITE, 2.2)
+	AudioManager.play_at(&"domuz_hirla", hog.global_position)
+	await _wait(1.6)
+	if not is_fighting: return
+	hog.facing = hog.side_of_target()
+	hog.visual.set_facing(hog.facing)
+	hog.visual.play(&"Hirla")
+	await _wait(0.9)
+	for i in 2: # İki ağır adım
+		if not is_fighting: return
+		hog.visual.play(&"Chase_move")
+		create_tween().tween_property(hog, "global_position:x", hog.global_position.x + hog.facing * 15.0, 0.42)
+		await _wait(0.42)
+		hog.visual.play(&"Hirla")
+		AudioManager.play_at(&"domuz_uzak", hog.global_position)
+		GameFeel.spawn_dust(self, hog.global_position + Vector2(hog.facing * 24.0, 0), 1.4)
+		GameFeel.shake(3.5 + i * 2.0)
+		await _wait(0.75)
+	if not is_fighting: return
+	if player.horse != null:
+		AudioManager.play_at(&"horse_neigh", player.global_position)
+	AudioManager.play_music(music, rage_music)
+	hog.state_machine.set_physics_process(true)
+	hog.visual.sprite.modulate = Color.WHITE
+	level.slide_bars(0.0, 0.01)
+	player.is_invulnerable = false
+	_is_staging = false
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds, false).timeout
+
+
+func reset() -> void:
+	super()
+	if is_instance_valid(boss) and not is_defeated():
+		boss.visual.sprite.modulate = Color.WHITE
+
+
+## Kamera uzaklaşsın mı? Giriş biter bitmez, domuz ölüp korları görünene kadar.
+func is_open_wide() -> bool:
+	return is_fighting and not _is_staging and not is_blocked()
+
 
 func _on_boss_died(_enemy: Enemy) -> void:
 	GameManager.set_flag(_flag())
@@ -30,7 +115,7 @@ func _on_boss_died(_enemy: Enemy) -> void:
 
 ## Giriş ya da son sahne oynuyor.
 func is_blocked() -> bool:
-	return is_instance_valid(intro) and intro.is_blocking()
+	return _is_staging or (is_instance_valid(intro) and intro.is_blocking())
 
 
 ## Alp görünmez kenara dayandı mı?

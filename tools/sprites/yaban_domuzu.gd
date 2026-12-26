@@ -155,7 +155,18 @@ func animations() -> Dictionary:
 	var down := pose({body = Vector2(2, -15), pitch = 4.0, head = Vector2(33, 6), nod = 14.0, front_near = Vector2(31, 0), front_far = Vector2(37, 0), back_near = Vector2(-31, 0), back_far = Vector2(-37, 0), dead = 1.0, gape = 0.5})
 	var charge := {head = Vector2(33, 5), nod = 24.0, hackle = 1.0, gape = 0.3}
 	var gallop := _walk(6, 15.0, 9.0, charge, true)
+	# Giriş: başı toprağın içinde kazar, durur, doğrulup kılını kabartır, dişini gösterir
+	var root_in := pose({body = Vector2(1, -27), pitch = 15.0, head = Vector2(27, 17), nod = 52.0, front_near = Vector2(15, 0), front_far = Vector2(24, 0)})
+	var root_up := pose({body = Vector2(-1, -29), pitch = 11.0, head = Vector2(30, 11), nod = 34.0, wave = 0.5, tail = 0.8}, root_in)
+	var still := pose({head = Vector2(29, 12), nod = 40.0, wave = 0.2}, root_in)
+	var rise := pose({body = Vector2(-2, -34), pitch = -3.0, head = Vector2(31, -5), nod = 6.0, hackle = 0.7})
+	var tall := pose({body = Vector2(-2, -36), pitch = -6.0, head = Vector2(31, -9), nod = -4.0, hackle = 1.0, wave = 0.4})
+	var snarl := pose({gape = 0.75, nod = 8.0, head = Vector2(33, -4), wave = 0.6, hackle = 1.25}, tall)
 	return {
+		Kaz = {fps = 5.0, loop = true, frames = [root_in, root_up, root_in, pose({head = Vector2(28, 14), nod = 44.0, wave = 0.7}, root_in)]},
+		Dur = {fps = 2.0, loop = true, frames = [still, pose({body = still.body + Vector2(0, 0.7), wave = 0.35}, still)]},
+		Dogrul = {fps = 5.0, loop = false, frames = [still, blend(still, rise, 0.3), blend(still, rise, 0.65), rise, tall, tall]},
+		Hirla = {fps = 9.0, loop = true, frames = [snarl, pose({body = snarl.body + Vector2(0, 0.8), gape = 0.9, wave = 0.75}, snarl), pose({nod = 10.0, wave = 0.9}, snarl)]},
 		Idle = {fps = 6.0, loop = true, frames = idle},
 		Chase = {fps = 6.0, loop = true, frames = idle},
 		Chase_move = {fps = 12.0, loop = true, frames = _walk(8, 9.0, 5.0)},
