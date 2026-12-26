@@ -155,6 +155,7 @@ Her madde dört başlıkla yazıldı: kaynak ne diyor, oyunda nasıl, uyumu ve �
   - Keçi postu ve kızgın şiş motifleri faz 2'de kullanılabilir. Örneğin körken postla gizlenme.
 
 **Kazancı**
+- **Sapancı (OT-141):** Çobanın silahı sapandır: Karacık Çoban ağıl kapısına taş yığar, "alaca kollu sapan"la düşmanı yere serer; taş bitince keçi koyun demez, sapana koyar (DK, s. 24-25; Ögel). Devin sürüsünü güden, ona benzemiş tek gözlü çoban [YORUM].
 - **Kaynak:** Oğuz, Tepegöz'e "Yünlü Koca ile Yapağılı Koca" adlı iki adamı aşçı olarak verir (DK, s. 106).
 - **Oyunda:** Sırtında kaynar kazan, elinde kepçe taşıyan kambur ihtiyar. Kepçe sallar, uzaktakinin önüne kaynar çorba döker; kutu koparılınca kazanı devrilir.
 - **Uyum:** Ad ve görevi kaynaktan, kişiliği ve dövüşü [YORUM].

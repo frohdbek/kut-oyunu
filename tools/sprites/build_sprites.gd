@@ -28,6 +28,7 @@ var _characters := {
 	kara_golge = "res://tools/sprites/kara_golge.gd",
 	kalkanli_golge = "res://tools/sprites/kalkanli_golge.gd",
 	abasi_okcu = "res://tools/sprites/abasi_okcu.gd",
+	sapanci = "res://tools/sprites/sapanci.gd",
 	kara_kurt = "res://tools/sprites/kara_kurt.gd",
 	arcura = "res://tools/sprites/arcura.gd",
 	ulu_arcura = "res://tools/sprites/ulu_arcura.gd",

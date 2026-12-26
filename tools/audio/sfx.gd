@@ -9,7 +9,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 const PEAKS := {
 	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
-	bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
+	sling_whirl = -13.0, sling_cast = -10.0, sling_stone_break = -13.0, sapanci_alert = -11.0, bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
 	hit_1 = -6.0, hit_2 = -6.0, hit_3 = -6.0, hit_heavy_1 = -4.0, hit_heavy_2 = -4.0, hit_axe_1 = -4.0, hit_axe_2 = -4.0,
 	critical = -6.0, kill = -8.0, boss_kill = -3.0, heartbeat = -19.0, axe_ground = -10.0, equip = -15.0, execute = -3.0, body_fall = -9.0, block_1 = -7.0, block_2 = -7.0, parry = -5.0, guard_break = -5.0,
 	step_earth_1 = -22.0, step_earth_2 = -22.0, step_earth_3 = -22.0,
@@ -331,6 +331,47 @@ func bite() -> Synth:
 	s.voice(0.0, 0.26, [150.0, 220.0, 110.0], [[[700.0, 1100.0, 500.0], 3.0, 1.0], [[1900.0], 4.0, 0.5]],
 			1.0, 0.02, 0.1, 0.25, 0.5)
 	s.noise(0.12, 0.05, 2600.0, 1400.0, 1.0, 0.6, 0.001, 0.012)
+	return s
+
+
+## Baş üstünde dönen sapan: her turda bir uğultu, gittikçe sıklaşır.
+func sling_whirl() -> Synth:
+	var s := Synth.new(0.95)
+	var at := 0.04
+	var gap := 0.24
+	while at < 0.8:
+		var hurry := at / 0.8
+		s.noise(at, 0.2, 320.0 + hurry * 260.0, 900.0 + hurry * 700.0, 2.6, 0.55 + hurry * 0.45, 0.06, 0.035)
+		at += gap
+		gap *= 0.8
+	return s
+
+
+## Taş gözden çıkar: kayış şaklar, taş vınlar.
+func sling_cast() -> Synth:
+	var s := Synth.new(0.4)
+	s.noise(0.0, 0.05, 3400.0, 1600.0, 1.6, 0.9, 0.001, 0.01)
+	s.noise(0.01, 0.35, 1500.0, 600.0, 4.0, 0.7, 0.01, 0.1)
+	s.tone(0.0, 0.1, 190.0, 90.0, 0.6, 0.001, 0.03)
+	return s
+
+
+## Un ufak olan taş.
+func sling_stone_break() -> Synth:
+	var s := Synth.new(0.35)
+	s.noise(0.0, 0.05, 1800.0, 600.0, 1.1, 1.0, 0.0006, 0.012)
+	s.tone(0.0, 0.1, 210.0, 90.0, 0.8, 0.001, 0.025)
+	for i in 5:
+		s.noise(0.05 + i * 0.045, 0.03, 2600.0 - i * 200.0, 1500.0, 5.0, 0.4 - i * 0.06, 0.001, 0.007)
+	return s
+
+
+## Çobanın kursaktan gelen sürü çağrısı: kısa, kırık iki hece.
+func sapanci_alert() -> Synth:
+	var s := Synth.new(0.7)
+	s.voice(0.0, 0.2, [150.0, 210.0, 190.0], [[[520.0, 700.0], 4.0, 1.0], [[1150.0], 5.0, 0.5]], 0.9, 0.03, 0.08, 0.12, 0.15)
+	s.voice(0.24, 0.4, [230.0, 185.0, 120.0], [[[760.0, 640.0, 420.0], 4.0, 1.0], [[1250.0, 1000.0], 5.0, 0.45]], 1.0, 0.04, 0.2, 0.15, 0.2)
+	s.noise(0.0, 0.6, 900.0, 500.0, 1.5, 0.15, 0.04, 0.25)
 	return s
 
 

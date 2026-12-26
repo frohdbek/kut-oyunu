@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/tin_relic.tscn" id="21_w0eoy"]
 [ext_resource type="PackedScene" path="res://scenes/objects/spirit/spirit_echo.tscn" id="22_6ywsp"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kara_kurt/kara_kurt.tscn" id="23_8lfek"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/abasi_okcu/abasi_okcu.tscn" id="24_p80yb"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/sapanci/sapanci.tscn" id="24_p80yb"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn" id="26_ciyd1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="27_y7ikn"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/oba_air.tscn" id="28_wwlm6"]
@@ -286,10 +286,10 @@ position = Vector2(768, 416)
 [node name="KaraKurt2" parent="." unique_id=31865103 instance=ExtResource("23_8lfek")]
 position = Vector2(848, 416)
 
-[node name="AbasiOkcu1" parent="." unique_id=1888318024 instance=ExtResource("24_p80yb")]
+[node name="Sapanci1" parent="." unique_id=1888318024 instance=ExtResource("24_p80yb")]
 position = Vector2(1048, 400)
 
-[node name="AbasiOkcu2" parent="." unique_id=1959816967 instance=ExtResource("24_p80yb")]
+[node name="Sapanci2" parent="." unique_id=1959816967 instance=ExtResource("24_p80yb")]
 position = Vector2(2112, 816)
 
 [node name="Kazanci1" parent="." unique_id=292883904 instance=ExtResource("kazanci")]
@@ -619,7 +619,7 @@ position = Vector2(1256, 1088)
 [node name="Kulakli6" parent="." unique_id=671191764 instance=ExtResource("42_5t006")]
 position = Vector2(1464, 1088)
 
-[node name="AbasiOkcu3" parent="." unique_id=1693464865 instance=ExtResource("24_p80yb")]
+[node name="Sapanci3" parent="." unique_id=1693464865 instance=ExtResource("24_p80yb")]
 position = Vector2(1160, 992)
 
 [node name="SuruSarkit1" parent="." unique_id=439315799 instance=ExtResource("12_ntyd0")]
