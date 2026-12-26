@@ -4,6 +4,7 @@ extends FlickerLight
 ## Ruhu bedene mühürleyen takı (Peri Yüzüğü) takılıyken söner. Bölüm açar (`Level.kut_light`).
 ## Düşük efektte hale ve titreme yoktur, gerçek ışık kalır: yolu görmek ayara bağlı olmamalı.
 
+@export var heeds_seal := true ## Kapalıysa mühürlü ruhta da yanar (Kara Kuş'un tutulması: alp seçilmeli)
 @export var fade_time := 0.7 ## Yanma ve sönme süresi, sn
 @export var unity_glow := 1.25 ## Kut bedenle birken ışığın çarpanı
 @export var follow := 9.0 ## Ruhun ya da bedenin ardından gelme hızı, 1/sn
@@ -34,7 +35,7 @@ func _process(delta: float) -> void:
 
 
 func shines() -> bool:
-	return not player.is_dead() and (player.is_united or not player.worn_talismans().any(
+	return not player.is_dead() and (not heeds_seal or player.is_united or not player.worn_talismans().any(
 			func(talisman: TalismanData) -> bool: return talisman.seals_spirit))
 
 

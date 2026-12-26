@@ -7,7 +7,9 @@ extends Node2D
 @export var sun_color := Color(1.0, 0.78, 0.36)
 @export var moon_color := Color(0.78, 0.88, 1.0)
 @export var fade := 1.4
-@export var night_strength := 0.42
+@export var night_strength := 0.26
+@export var ambient := Color(0.64, 0.68, 0.88) ## Yuvanın ışığı: gök kararır, yuva okunur kalır
+@export var rim := Color(0.78, 0.92, 1.0, 0.95) ## Alp'in çevresindeki ince ışık
 
 var is_up := false
 var night := 0.0 ## Ay kanadı kapandıkça 1'e yaklaşır
@@ -16,7 +18,10 @@ var _amount := 0.0
 var _time := 0.0
 var _tween: Tween
 var _night_tween: Tween
+var _glow_tween: Tween
+var _light: KutLight ## Alp'in çevresini açan ışık
 
+@onready var _nest_color: Color = get_parent().get_node(^"Nest").modulate
 @onready var sky: CanvasLayer = $Sky
 @onready var disc: Node2D = $Sky/Disc
 
@@ -34,6 +39,7 @@ func start() -> void:
 	set_process(true)
 	_fade_to(1.0)
 	_set_weather(true)
+	_light_up(true)
 
 
 func stop() -> void:
@@ -42,6 +48,7 @@ func stop() -> void:
 	is_up = false
 	set_night(false, 0.4)
 	_set_weather(false)
+	_light_up(false)
 	_fade_to(0.0)
 	_tween.tween_callback(func() -> void:
 		sky.hide()
@@ -102,7 +109,40 @@ func _fade_to(amount: float) -> void:
 	_tween.tween_property(self, "_amount", amount, fade)
 
 
+## Alp ince bir ışıkla çevrilir, yuvanın çalısı ay ışığı alır; yavrular kendi rengini korur (`ChickKnot.shine`).
+func _light_up(on: bool) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null:
+		return
+	if on and _light == null:
+		_light = Level.KUT_LIGHT.instantiate()
+		_light.heeds_seal = false
+		_light.energy = 0.7
+		_light.back_energy = 0.6 # Arkadaki çalı alp ile yarışmasın
+		_light.reach = 3.4
+		_light.modulate.a = 0.16
+		player.add_child(_light)
+	elif not on and _light != null:
+		_light.queue_free()
+		_light = null
+	if _glow_tween != null:
+		_glow_tween.kill()
+	_glow_tween = create_tween().set_parallel()
+	_glow_tween.tween_property(player.visual, "outline", rim if on else Color(rim, 0.0), fade)
+	var nest: Node2D = get_parent().get_node(^"Nest")
+	_glow_tween.tween_property(nest, "modulate", Color(0.92, 0.95, 1.25) if on else _nest_color, fade)
+	for chick: ChickKnot in (get_parent() as KaraKusArena).chicks:
+		_glow_tween.tween_property(chick, "shine", 1.0 if on else 0.0, fade)
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(_light):
+		_light.queue_free()
+
+
 func _set_weather(dark: bool) -> void:
 	var level := get_parent().owner as Level
 	if level != null and level.is_node_ready():
 		level.set_storm(dark, fade)
+		if dark:
+			level.player.set_ambient(ambient, fade)

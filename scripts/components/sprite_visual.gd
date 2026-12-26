@@ -27,6 +27,7 @@ var _state := &""
 var _is_attacking := false
 var _forward_speed := 0.0
 
+var _has_rim := false
 var _framed: SpriteFrames ## Tam karesi boyaya verilen çizim
 var _framed_at := Vector2.INF
 var _grain_of := &""
@@ -109,7 +110,8 @@ func _update_paint() -> void:
 		_grain_of = sprite.animation
 		_paint.set_shader_parameter(&"grain_from", grain_start())
 	var rim := outline
-	if rim.a > 0.0:
+	if rim.a > 0.0 or _has_rim: # Sönen kenar son bir kez daha yazılır
+		_has_rim = rim.a > 0.0
 		rim.a = lerpf(rim.a, outline_alert, 1.0 if is_alert else minf(_telegraph * 3.0, 1.0)) * visibility
 		_paint.set_shader_parameter(&"outline", rim)
 	if rim.a > 0.0 or flash_color.a > 0.0 or edge.a > 0.0 or dissolve > 0.0:
