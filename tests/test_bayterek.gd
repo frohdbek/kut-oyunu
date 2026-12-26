@@ -1,7 +1,7 @@
 extends SceneTree
 ## Bayterek'in Dalları testi: bölüm açılır, alp kök dibinde yerde durur; Ak Yazı'nın kök kapısıyla karşılıklı
 ## geçit; iki kutsal ağaç; kök dibinden yuvaya kadar zıplanarak çıkılabilir (karo haritasında arama; bulut, ay ve yıldız
-## basamakları ile kaz da basılacak yer sayılır). Gerçek tuşlarla tırmanış: test_bayterek_genis.gd
+## basamakları ile asılı kütük de basılacak yer sayılır). Gerçek tuşlarla tırmanış: test_bayterek_genis.gd
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_bayterek.gd
 
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"
@@ -69,13 +69,13 @@ func _solid(cell: Vector2i) -> bool:
 	return _kind(cell) in SOLID
 
 
-## Karo olmayan basamaklar: çürük, bulut ve ay basamağı; kazın iki ucu ve yolu; yıldızların dolandığı yer.
+## Karo olmayan basamaklar: çürük, bulut ve ay basamağı; asılı kütüğün iki ucu ve yolu; yıldızların dolandığı yer.
 func _steps(level: Node) -> void:
 	for node in level.get_children():
 		var file := node.scene_file_path.get_file()
 		if file in ["rotten_plank.tscn", "cloud_step.tscn", "moon_step.tscn"]:
 			_plank(node.position, 1)
-		elif file == "goose_ride.tscn":
+		elif file == "branch_lift.tscn":
 			for i in 41:
 				_plank(node.position + node.travel * i / 40.0, 1)
 		elif file == "pole_wheel.tscn":

@@ -2,7 +2,8 @@ class_name WindZone
 extends Node2D
 ## Yandan esen yel: aralıklarla eser, alp'i `push` yönünde sürükler. Ruh bedensizdir, yel onu tutmaz.
 ## Esmeden önce çizgileri uçuşmaya başlar. Blok tutan alp az sürüklenir (`PlayerStats.wind_block_ratio`).
-## `knot_id` verilirse yelin düğümü vardır: Yel Soluğu büyüsü düğümü çözer, yel bir daha esmez (kayda geçer).
+## `knot_id` verilirse yelin düğümü vardır: ruh düğümü (`SpiritSeal`, bound = yel) ya da Yel Soluğu büyüsü çözer, yel bir
+## daha esmez (kayda geçer).
 
 const FLAG := "yel:"
 
@@ -67,6 +68,14 @@ func blow_point() -> Vector2:
 	return global_position + knot_at
 
 
+## Ruh, yelin ortasındaki düğümü çözdü.
+func open(instant := false) -> void:
+	if instant:
+		is_still = true
+	else:
+		be_blown()
+
+
 func be_blown() -> void:
 	if not has_knot():
 		return
@@ -75,6 +84,10 @@ func be_blown() -> void:
 	SaveManager.save_game()
 	AudioManager.play_at(&"seal_untie", blow_point())
 	GameFeel.spawn_dust(get_parent(), blow_point(), 1.0)
+	for seal: Node in get_tree().get_nodes_in_group(&"spirit_seals"):
+		if seal is SpiritSeal and seal.bound == self and seal.can_be_untied(): # Büyü çözdüyse düğüm de gider
+			seal.is_untied = true
+			seal.hide()
 
 
 func _draw() -> void:

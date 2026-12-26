@@ -1,5 +1,5 @@
 extends SceneTree
-## GN-02 testi: Bayterek'in katları. Alp kök dibinden yuvaya bütün katları gerçek tuşlarla tırmanır (kaz, Demir Kazık'ın
+## GN-02 testi: Bayterek'in katları. Alp kök dibinden yuvaya bütün katları gerçek tuşlarla tırmanır (dal basamakları, asılı kütük, Demir Kazık'ın
 ## yıldızları, ay basamakları dahil); yel, yıldırım, güneş ve gölge, Yayuçı'nın soruları, kartal sureti, yeni ödüller.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_bayterek_genis.gd
 
@@ -9,6 +9,7 @@ const TRIES := 6
 const TRUNK := [[48.5, 161], [40, 158], [47, 155], [57, 152], "CurukKertik2", [40, 146], [47, 143], [57, 140], "CurukKertik5", [40, 134],
 		[47, 131], [57, 128], "CurukKertik8", [40, 122], [47, 119], [57, 116], [50, 113], [56, 111], [66, 112]]
 const CLOUDS := [[98, 112], "Bulut1", "Bulut2", "Bulut3", [94, 100], [80, 100], "Bulut4", "Bulut5", [64, 100], [42, 100], "Bulut6", "Bulut7", [29, 91]]
+const CROSSING := [[29, 91], [35, 91], [41, 92], "BulutGecit1", [51.5, 94], [58, 95], "BulutGecit2", [68, 94], [74, 93], "BulutGecit3", [84, 91], [90, 91]]
 const POLE := [[103, 91], [102, 88], [105, 85], [101.5, 82], [96, 79], [76, 79]]
 const MOON := [[19.5, 79], [19.5, 76], "AyBasamak1", "AyBasamak2", "AyBasamak3", [36, 64], [60, 64], "AyBasamak4", "AyBasamak5", "AyBasamak6",
 		"AyBasamak7", [86, 61], [101.5, 61]]
@@ -45,8 +46,8 @@ func _run() -> void:
 	await _effigy()
 	await _close()
 	await _open()
-	_check("yel düğümü, kazlar ve bulut kapısı kayıtta", _level.get_node("YelDugumu").is_still and _level.get_node("GokKazi").is_awake
-			and _level.get_node("KazInis").is_awake and _level.get_node("BulutKapi").is_open)
+	_check("yel düğümü, asılı kütük ve bulut kapısı kayıtta", _level.get_node("YelDugumu").is_still
+			and _level.get_node("KutukInis").is_awake and _level.get_node("BulutKapi").is_open)
 	await _close()
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
@@ -68,7 +69,7 @@ func _climbs() -> void:
 	_stand(Vector2(44, 164))
 	await _climb("gövdenin dokuz kertiği", TRUNK)
 	await _climb("bulut katı (yel eserken)", CLOUDS)
-	await _goose()
+	await _climb("dal basamaklarıyla karşı dala", CROSSING)
 	await _climb("Demir Kazık'a basamaklar", POLE)
 	await _wheel()
 	await _climb("yıldızlardan sonra bulut kapısı önü", [[30, 79]])
@@ -80,23 +81,6 @@ func _climbs() -> void:
 	await _climb("gürz kovuğunun önü ve geri çıkış", HOLLOW)
 	await _hidden()
 	await _descent()
-
-
-func _goose() -> void:
-	var goose: Node2D = _level.get_node("GokKazi")
-	var seal: Node2D = _level.get_node("KazDugumu")
-	_reach_knot(seal, Vector2(30, 91))
-	_check("kaz uykuda", not goose.is_awake)
-	seal.untie()
-	_stand(Vector2(29, 91))
-	_check("kazın sırtına çıkılıyor", await _hop("GokKazi"))
-	for i in 900:
-		await physics_frame
-		if goose.global_position.x > 82 * 16:
-			break
-	await _frames(30)
-	_check("kaz alp'i karşı dala taşıyor (%d)" % int(_player.global_position.x / 16.0), _player.is_on_floor() and _player.global_position.x > 81 * 16)
-	await _climb("kazdan inilen dal", [[90, 91]])
 
 
 func _wheel() -> void:
@@ -140,12 +124,12 @@ func _hidden() -> void:
 
 
 func _descent() -> void:
-	var goose: Node2D = _level.get_node("KazInis")
-	var seal: Node2D = _level.get_node("KazInisDugumu")
+	var goose: Node2D = _level.get_node("KutukInis")
+	var seal: Node2D = _level.get_node("KutukInisDugumu")
 	_reach_knot(seal, Vector2(14.6, 79))
 	seal.untie()
 	_stand(Vector2(15, 79))
-	_check("iniş kazına biniliyor", await _hop("KazInis"))
+	_check("asılı kütüğe biniliyor", await _hop("KutukInis"))
 	await _frames(1200)
 	_check("kök dibine iniyor", _player.is_on_floor() and _player.global_position.y > 160 * 16)
 

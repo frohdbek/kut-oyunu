@@ -182,9 +182,7 @@ func _kaz() -> void:
 	_game.leave_giris()
 	await _open(BAYTEREK, Vector2(544, 1440))
 	_keep_only([])
-	var goose: Node = _level.get_node("GokKazi")
-	goose.open(true)
-	_player.respawn(goose.global_position + Vector2(0, -14))
+	_player.respawn(Vector2(560, 1454)) # Gök kazı OT-148'de kalktı; çekim artık dal basamaklarını gösterir
 	_player.facing = 1
 	_player.camera.position = _player.camera_rest + Vector2(30, 0)
 	_player.camera.reset_smoothing()

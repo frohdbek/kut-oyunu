@@ -68,7 +68,7 @@ for (const [id, l] of Object.entries(L)) {
 	rows.push({ id, ad: l.ad, bozkir: !!l.bozkir, w: m.w, h: m.h, yol: legs.reduce((a, b) => a + b, 0), legs, side: side.reduce((a, b) => a + b, 0), sides: side,
 		normal: normal.length, tur: new Set(normal.map(name)).size, kume: groups.length, mini: mini.length, boss: BOSS[id] ? 1 : 0,
 		can: normal.reduce((s, n) => s + hp(n), 0), miniCan: mini.reduce((s, n) => s + hp(n), 0), bossCan: boss,
-		agac: count(/^(sacred_tree|ocak)$/), kisayol: count(/shortcut_gate|_gate$/) - count(/root_gate/) + nodes.filter((n) => n.ad === "KazInis").length, tuzak: count(/jaw_trap|spikes|rotten_plank|hair_bridge|sinking_stone|molten_lead|forge_hammer|black_water|swinging_log|stalactite|lightning_mark|wind_zone|cloud_step|moon_step|sun_zone|false_ground/),
+		agac: count(/^(sacred_tree|ocak)$/), kisayol: count(/shortcut_gate|_gate$/) - count(/root_gate/) + nodes.filter((n) => n.ad === "KutukInis").length, tuzak: count(/jaw_trap|spikes|rotten_plank|hair_bridge|sinking_stone|molten_lead|forge_hammer|black_water|swinging_log|stalactite|lightning_mark|wind_zone|cloud_step|moon_step|sun_zone|false_ground/),
 		bulmaca: count(/spirit_seal|cold_hearth|lever|breakable_wall|yayuci|pole_wheel/), odul: count(/pickup|relic|planted|fallen_|kuyak|asili_/), npc: count(/bezirgan|tarkan|yayuci|kam$/), soz: count(/lore_spot|spirit_echo|stele/) });
 }
 const sum = (f, of = rows) => of.reduce((s, r) => s + f(r), 0), f1 = (x) => x.toFixed(1), mm = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;

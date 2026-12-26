@@ -1,0 +1,16 @@
+# OT-146: Yel Soluğu yuvada; yelin düğümünü ruh da çözer. OT-148: gök kazı kalktı, yerine dal basamakları
+add YelSolugu res://scenes/objects/spell_pickup.tscn 1104 256 spell=Resource("res://data/spells/yel_solugu.tres") title="YEL\sSOLUĞU" description="Kuşun\sdinen\sfırtınası.\s\s{inventory}:\sHeybe,\sKam" needs_flag="res://scenes/levels/bayterek/bayterek_dallari.tscn:kara_kus"
+add YelRuhDugumu res://scenes/objects/spirit/spirit_seal.tscn 448 1768 seal_id="yel_bati" bound=@YelDugumu
+remove KazDugumu
+remove GokKazi
+fill 34 91 36 91 =
+fill 40 92 42 92 =
+fill 50 94 53 94 =
+fill 57 95 59 95 =
+fill 67 94 69 94 =
+fill 73 93 75 93 =
+fill 83 91 85 91 =
+add BulutGecit1 res://scenes/objects/bayterek/cloud_step.tscn 744 1488
+add BulutGecit2 res://scenes/objects/bayterek/cloud_step.tscn 1016 1520
+add BulutGecit3 res://scenes/objects/bayterek/cloud_step.tscn 1272 1472
+move Kirik23 728 1264

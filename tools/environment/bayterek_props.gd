@@ -5,27 +5,27 @@ const Mace := preload("res://tools/sprites/mace.gd")
 
 const CLOUDY: Array[Color] = [Color("5d6984"), Color("8e9bb4"), Color("bcc7d8"), Color("eaf0f6")]
 const STORM: Array[Color] = [Color("2b3145"), Color("454d66"), Color("68728c"), Color("98a3b8")]
-const GOOSE: Array[Color] = [Color("6b7184"), Color("a9aebb"), Color("d9dbe0"), Color("ffffff")]
-const GOOSE_FAR: Array[Color] = [Color("4c5266"), Color("6b7184"), Color("8f95a5"), Color("b6bac6")]
-const GOOSE_TIP: Array[Color] = [Color("14161f"), Color("23262f"), Color("3a3e4a"), Color("5b606e")]
 const SILVER: Array[Color] = [Color("41507e"), Color("7489b8"), Color("b4c6e6"), Color("f2f8ff")]
+const GOWN: Array[Color] = [Color("5b6488"), Color("98a2c4"), Color("cdd5ec"), Color("f6f8ff")] ## Yayuçı'nın ak eteği
+const GOWN_FAR: Array[Color] = [Color("3a4166"), Color("5b6488"), Color("8490b6"), Color("aab5d6")]
+const PALE_SKIN: Array[Color] = [Color("8a5a48"), Color("c08a68"), Color("e3b48c"), Color("f7d8b4")]
+const SKY_ROBE: Array[Color] = [Color("173a5e"), Color("24618c"), Color("3d93bb"), Color("86cfe4")]
 const STAR: Array[Color] = [Color("232a52"), Color("3f4c84"), Color("7184c2"), Color("cfdcff")]
 const IRON: Array[Color] = [Color("10131f"), Color("252b3d"), Color("434c64"), Color("8490aa")]
-const BEAK: Array[Color] = [Color("7a3a12"), Color("c96a1c"), Color("f29a34"), Color("ffc96a")]
 const LEAF: Array[Color] = [Color("2c3a1c"), Color("55702a"), Color("8a9e38"), Color("d8cf66")]
 const BARK: Array[Color] = [Color("4a4550"), Color("8d8890"), Color("c4c0bf"), Color("f0ece4")]
 const ROTTEN: Array[Color] = [Color("17120f"), Color("33281f"), Color("54432f"), Color("7d6748")]
 const DOWN: Array[Color] = [Color("2b2632"), Color("4f4757"), Color("7d7281"), Color("b0a5ab")]
 const SIZES := { ## kare, ayak
-	kaz = [Vector2i(160, 128), Vector2(80, 66)], bulut_basamak = [Vector2i(72, 28), Vector2(36, 5)],
+	asili = [Vector2i(96, 88), Vector2(48, 64)], bulut_basamak = [Vector2i(72, 28), Vector2(36, 5)],
 	yildiz_basamak = [Vector2i(52, 18), Vector2(26, 2)], ay_basamak = [Vector2i(56, 18), Vector2(28, 3)],
 	demir_kazik = [Vector2i(40, 300), Vector2(20, 150)], ay_bulutu = [Vector2i(140, 64), Vector2(70, 32)],
-	yaprak_tac = [Vector2i(120, 60), Vector2(60, 30)], yayuci = [Vector2i(96, 80), Vector2(48, 76)],
+	yaprak_tac = [Vector2i(120, 60), Vector2(60, 30)], yayuci = [Vector2i(160, 128), Vector2(66, 122)],
 	kartal_sureti = [Vector2i(48, 52), Vector2(24, 48)], yavru = [Vector2i(40, 32), Vector2(20, 28)],
 	bulut_kapi = [Vector2i(56, 128), Vector2(28, 122)], gurz = [Vector2i(48, 40), Vector2(24, 36)], elbise = [Vector2i(56, 64), Vector2(28, 60)],
 }
 
-var kind := "kaz":
+var kind := "asili":
 	set(value):
 		kind = value
 		frame_size = SIZES[value][0]
@@ -35,15 +35,15 @@ var kind := "kaz":
 func _init() -> void:
 	super()
 	rest = {wave = 0.0, airborne = true} # Basılan yerden aşağısı da çizilir
-	kind = "kaz"
+	kind = "asili"
 
 
 func animations() -> Dictionary:
 	match kind:
-		"kaz":
+		"asili":
 			return {
-				Sleep = {fps = 2.0, loop = true, frames = [pose({asleep = 1.0}), pose({asleep = 1.0, wave = 0.25}), pose({asleep = 1.0, wave = 0.5}), pose({asleep = 1.0, wave = 0.75})]},
-				Idle = {fps = 9.0, loop = true, frames = range(8).map(func(i: int) -> Dictionary: return pose({asleep = 0.0, wave = i / 8.0}))},
+				Sleep = {fps = 1.0, loop = true, frames = [pose({leaf = 0.0})]},
+				Idle = {fps = 5.0, loop = true, frames = range(6).map(func(i: int) -> Dictionary: return pose({leaf = 1.0, wave = i / 6.0}))},
 			}
 		"yavru":
 			return {
@@ -59,99 +59,36 @@ func draw(canvas: Canvas, p: Dictionary) -> void:
 	call("_" + kind, canvas, p)
 
 
-## Gök kazı (OT-65): iri bir yaban kazı. Damla gövde, kat kat kapanan kanat, S boyun, kara uçlu telekler.
-## Uykuda tüneyip başını sırtına gömer; uçarken boynu ileri uzanır, bacakları geriye toplanır. Basılan yer sırtıdır (y 0).
-func _kaz(canvas: Canvas, p: Dictionary) -> void:
-	var asleep: bool = p.get("asleep", 1.0) > 0.5
-	if asleep:
-		_goose_rest(canvas, p)
-	else:
-		_goose_fly(canvas, p)
+## Asılı kütük: iki ucundan kökle tutulmuş ak kayın kütüğü. Düğümlüyken kuru, çözülünce yapraklanır. Basılan yer üstüdür (y 0).
+func _asili(canvas: Canvas, p: Dictionary) -> void:
+	var awake: float = p.get("leaf", 0.0)
+	for side: float in [-1.0, 1.0]: # Kökler tepede birleşir
+		var last := Vector2(24 * side, 8)
+		for i in range(1, 12):
+			var t := i / 11.0
+			var at := Vector2(lerpf(24.0, 0.0, t * t) * side + sin(t * 9.0 + side) * 1.6, lerpf(4.0, -56.0, t))
+			canvas.capsule(last, at, lerpf(2.4, 1.6, t), lerpf(2.4, 1.6, t), BARK)
+			last = at
+	canvas.capsule(Vector2(-21, 6), Vector2(21, 6), 6.0, 6.0, Palette.BONE)
+	canvas.cloth(PackedVector2Array([Vector2(-26, 0), Vector2(26, 0), Vector2(26, 3), Vector2(-26, 3)]), Palette.BONE)
+	for i in 9: # Kayın kabuğunun kara çentikleri
+		var x := -20.0 + i * 5.0
+		canvas.line(Vector2(x, 4 + noise(i, 2.0) * 5.0), Vector2(x + 2.0 + noise(i, 5.0) * 2.0, 4 + noise(i, 2.0) * 5.0), BARK[0], true)
+	for side: float in [-1.0, 1.0]: # Kesik uçlar: yıl halkaları
+		canvas.ellipse(Vector2(23 * side, 6), Vector2(3.0, 5.4), TIMBER)
+		canvas.dot(Vector2(23 * side, 6), TIMBER[3])
+		for i in 3: # Kütüğü saran kök
+			canvas.line(Vector2((15 + i * 2) * side, 0), Vector2((16 + i * 2) * side, 11), BARK[1 + i % 2], true)
+	if awake > 0.0:
+		for i in 12:
+			var side := -1.0 if i % 2 == 0 else 1.0
+			var t := (i + 1) / 13.0
+			var at := Vector2(lerpf(24.0, 0.0, t * t) * side + 3.0 * side, lerpf(2.0, -54.0, t) + sin(p.wave * TAU + i) * 0.8)
+			canvas.ellipse(at, Vector2(2.8, 1.8), LEAF)
+		for i in 5:
+			var x := -16.0 + i * 8.0
+			canvas.line(Vector2(x, 11), Vector2(x + sin(p.wave * TAU + i), 15 + noise(i, 8.0) * 5.0), LEAF[2])
 	canvas.outline(Color("2c3146"))
-
-
-func _goose_body(canvas: Canvas) -> void:
-	# Kuyruk telekleri: ak, ucu kara
-	for i in 5:
-		var tip := Vector2(-50 + i * 2.0, 1.0 + i * 3.0)
-		canvas.capsule(Vector2(-28, 5.0 + i * 1.6), tip, 3.0, 1.4, GOOSE)
-		canvas.capsule(tip, tip + Vector2(3, 0), 1.2, 1.4, GOOSE_TIP)
-	canvas.merged([[Vector2(-26, 8), Vector2(-8, 11), 6.0, 10.5], [Vector2(-8, 11), Vector2(14, 11), 10.5, 11.0],
-			[Vector2(14, 11), Vector2(26, 7), 11.0, 7.0]], GOOSE, GOOSE[0])
-	canvas.cloth(PackedVector2Array([Vector2(-27, 1), Vector2(-20, 0), Vector2(22, 0), Vector2(28, 3), Vector2(22, 6), Vector2(-24, 6)]), GOOSE)
-	# Karın altı gölgesi ve göğsün pul pul tüyleri
-	for row in 3:
-		for i in 7 - row:
-			var at := Vector2(4.0 + i * 3.6 - row * 1.4, 9.0 + row * 3.6)
-			canvas.line(at, at + Vector2(1.4, 1.2), GOOSE[1], true)
-			canvas.line(at + Vector2(1.4, 1.2), at + Vector2(2.8, 0), GOOSE[1], true)
-
-
-func _goose_head(canvas: Canvas, at: Vector2, side: float, closed: bool) -> void:
-	canvas.capsule(at + Vector2(-2.0 * side, 0), at + Vector2(1.5 * side, 0.4), 3.8, 3.4, GOOSE)
-	canvas.cloth(PackedVector2Array([at + Vector2(3.0 * side, -2.4), at + Vector2(7.0 * side, -0.8), at + Vector2(11.5 * side, 1.6),
-			at + Vector2(10.5 * side, 2.8), at + Vector2(3.0 * side, 3.2)]), BEAK)
-	canvas.line(at + Vector2(4.0 * side, 1.4), at + Vector2(10.5 * side, 2.0), BEAK[0], true)
-	canvas.dot(at + Vector2(4.6 * side, -1.6), GOOSE_TIP[0], true)
-	if closed:
-		canvas.line(at + Vector2(0, -0.6), at + Vector2(2.0 * side, -0.4), GOOSE[0], true)
-	else:
-		canvas.dot(at + Vector2(1.2 * side, -1.0), GOOSE_TIP[0])
-
-
-func _goose_rest(canvas: Canvas, p: Dictionary) -> void:
-	var breath := roundf(sin(p.wave * TAU) * 0.8)
-	for x: float in [-4.0, 8.0]: # Altına topladığı perdeli ayaklar
-		canvas.capsule(Vector2(x, 20), Vector2(x + 7, 22), 1.6, 1.8, BEAK)
-	_goose_body(canvas)
-	# Kapalı kanat: omuz örtüleri, sonra uzun telekler
-	canvas.cloth(PackedVector2Array([Vector2(17, 5), Vector2(8, 3), Vector2(-14, 4), Vector2(-40, 8), Vector2(-30, 13), Vector2(-6, 17 + breath), Vector2(12, 14)]), GOOSE_FAR)
-	for i in 5:
-		canvas.capsule(Vector2(4 - i * 4.0, 12.0 - i * 0.6), Vector2(-26 - i * 4.4, 13.0 - i * 1.4), 1.9, 1.0, GOOSE if i < 3 else GOOSE_TIP)
-	for row in 2:
-		for i in 6:
-			canvas.capsule(Vector2(12.0 - i * 4.0 - row * 2.0, 6.0 + row * 3.4), Vector2(9.0 - i * 4.0 - row * 2.0, 8.0 + row * 3.4), 2.2, 1.8, GOOSE)
-	# Boyun kıvrılıp geriye döner, gagası sırt tüylerinde
-	var arch := Vector2(33, -9 + breath)
-	canvas.merged([[Vector2(23, 8), Vector2(32, 2), 6.0, 4.4], [Vector2(32, 2), arch, 4.4, 3.6], [arch, Vector2(25, -11 + breath), 3.6, 3.4]], GOOSE, GOOSE[0])
-	_goose_head(canvas, Vector2(21, -8 + breath), -1.0, true)
-
-
-func _goose_fly(canvas: Canvas, p: Dictionary) -> void:
-	var beat := sin(p.wave * TAU)
-	_goose_wing(canvas, Vector2(6, 5), beat, GOOSE_FAR, 5.0)
-	for y: float in [16.0, 18.5]: # Geriye uzanan bacaklar
-		canvas.capsule(Vector2(-14, y), Vector2(-34, y + 1.0), 1.4, 1.1, BEAK)
-		canvas.capsule(Vector2(-34, y + 1.0), Vector2(-41, y + 0.5), 1.0, 2.0, BEAK)
-	_goose_body(canvas)
-	var bob := -beat * 1.4
-	canvas.merged([[Vector2(23, 8), Vector2(36, 4 + bob * 0.5), 6.5, 4.4], [Vector2(36, 4 + bob * 0.5), Vector2(51, -1 + bob), 4.4, 3.2]], GOOSE, GOOSE[0])
-	canvas.line(Vector2(30, 8), Vector2(46, 3 + bob), GOOSE[1], true)
-	_goose_head(canvas, Vector2(56, -2 + bob), 1.0, false)
-	_goose_wing(canvas, Vector2(2, 7), beat, GOOSE, 0.0)
-
-
-## Çırpan kanat: kol, bilek, el; üst örtüler ve kanat ucunda açılan kara telekler. beat 1 yukarı, -1 aşağı.
-func _goose_wing(canvas: Canvas, shoulder: Vector2, beat: float, ramp: Array[Color], ahead: float) -> void:
-	var lift := deg_to_rad(lerpf(38.0, -62.0, beat * 0.5 + 0.5)) # Kanat arkaya ve yana açılır
-	var fold := deg_to_rad(lerpf(26.0, -14.0, beat * 0.5 + 0.5))
-	var arm := Vector2(-cos(lift) * 0.55, sin(lift)).normalized()
-	var wrist := shoulder + Vector2(ahead, 0) + arm * 20.0
-	var hand := arm.rotated(-fold)
-	var tip := wrist + hand * 22.0
-	var trail := Vector2(-1, 0.25)
-	for i in 7: # El telekleri
-		var root := wrist.lerp(tip, i / 6.0)
-		var plume := (hand * (0.35 + i * 0.13) + trail * (1.0 - i * 0.1)).normalized()
-		canvas.capsule(root, root + plume * (15.0 - absf(i - 3.0) * 0.8), 2.2, 1.1, ramp)
-		canvas.capsule(root + plume * 10.0, root + plume * (16.0 - absf(i - 3.0) * 0.8), 1.7, 0.8, GOOSE_TIP)
-	for i in 7: # Kol telekleri
-		var root := shoulder.lerp(wrist, i / 6.0)
-		canvas.capsule(root, root + trail * (17.0 - i * 0.4), 2.4, 1.4, ramp)
-	canvas.merged([[shoulder, wrist, 4.6, 3.4], [wrist, tip, 3.4, 1.6]], ramp, ramp[0])
-	for i in 6: # Örtü tüyleri
-		var at := shoulder.lerp(tip, (i + 0.6) / 6.5) + trail * 4.0
-		canvas.line(at, at + trail * 4.0, ramp[1], true)
 
 
 func _puffs(canvas: Canvas, spots: Array, ramp: Array[Color]) -> void:
@@ -225,46 +162,89 @@ func _yaprak_tac(canvas: Canvas, _p: Dictionary) -> void:
 
 ## Yayuçı: beşinci göğün yaratıcı hatunu (İnan s. 106); ak örgülü, yüksek başlıklı. Önünde tezgâh, parmaklarında soy iplikleri.
 func _yayuci(canvas: Canvas, p: Dictionary) -> void:
-	var breath := sin(p.wave * TAU) * 0.6
-	# Bağdaş kurmuş beden: gök kaftan
-	canvas.cloth(PackedVector2Array([Vector2(-30, 0), Vector2(-21, -34 + breath), Vector2(8, -34 + breath), Vector2(17, 0)]), Palette.NAVY, 4)
-	canvas.capsule(Vector2(-28, -5), Vector2(14, -5), 5.0, 5.0, Palette.NAVY)
-	canvas.line(Vector2(-21, -17 + breath), Vector2(9, -17 + breath), Palette.GOLD[3], true)
-	canvas.line(Vector2(-21, -16 + breath), Vector2(9, -16 + breath), Palette.GOLD[1], true)
-	for i in 7:
-		canvas.dot(Vector2(-24 + i * 6, -3), Palette.GOLD[2], true)
-		canvas.dot(Vector2(-22 + i * 5, -26 + noise(i, 4.0) * 5.0), STAR[3], true)
-	# Baş: yüksek hatun başlığı, omuzlara inen ak örtü, göğse sarkan iki ak örgü
-	canvas.cloth(PackedVector2Array([Vector2(-15, -24 + breath), Vector2(-14, -48 + breath), Vector2(-5, -52 + breath), Vector2(0, -44 + breath), Vector2(-8, -26 + breath)]), Palette.BONE, 2)
-	canvas.ellipse(Vector2(-5, -42 + breath), Vector2(5.2, 6), Palette.SKIN)
-	canvas.line(Vector2(-4, -43 + breath), Vector2(-2, -42 + breath), Palette.OUTLINE)
-	canvas.line(Vector2(-9, -42 + breath), Vector2(-7, -43 + breath), Palette.OUTLINE)
-	canvas.line(Vector2(-5, -38 + breath), Vector2(-3, -38 + breath), Palette.CRIMSON[2])
-	for side: float in [-11.0, 1.0]:
-		for i in 10:
-			canvas.ellipse(Vector2(side + (0.8 if i % 2 == 0 else -0.8), -41 + i * 2.2 + breath), Vector2(1.7, 1.5), Palette.BONE)
-		canvas.dot(Vector2(side, -19 + breath), Palette.GOLD[3])
-		canvas.dot(Vector2(side, -18 + breath), Palette.CRIMSON[3])
-	canvas.cloth(PackedVector2Array([Vector2(-12, -46 + breath), Vector2(-10, -63 + breath), Vector2(-1, -65 + breath), Vector2(1, -46 + breath)]), Palette.CRIMSON, 2)
-	canvas.line(Vector2(-12, -46 + breath), Vector2(1, -46 + breath), Palette.GOLD[3])
-	canvas.line(Vector2(-12, -47 + breath), Vector2(1, -47 + breath), Palette.GOLD[1])
-	canvas.line(Vector2(-11, -56 + breath), Vector2(0, -56 + breath), Palette.GOLD[2])
-	for i in 4: # Alından sarkan gümüş pullar
-		canvas.dot(Vector2(-10 + i * 3, -45 + breath), STAR[3])
-	canvas.line(Vector2(-4, -65 + breath), Vector2(-2, -71 + breath), STAR[3])
-	canvas.line(Vector2(-6, -65 + breath), Vector2(-7, -70 + breath), Palette.BONE[3])
-	# Tezgâh ve iplikler; biri kopuk ve kara
-	canvas.line(Vector2(24, 0), Vector2(24, -36), BRASS[2])
-	canvas.line(Vector2(25, 0), Vector2(25, -36), BRASS[1])
-	canvas.line(Vector2(42, 0), Vector2(42, -36), BRASS[2])
-	canvas.line(Vector2(22, -36), Vector2(44, -36), BRASS[3])
+	var breath := sin(p.wave * TAU) * 0.8
+	var weave := sin(p.wave * TAU)
+	var up := Vector2(0, breath)
+	# Uzak kol tezgâhın üst kirişinde
+	canvas.capsule(Vector2(0, -50) + up, Vector2(20, -44) + up * 0.6, 5.0, 4.2, GOWN_FAR)
+	canvas.capsule(Vector2(20, -44) + up * 0.6, Vector2(39, -57), 4.2, 3.0, GOWN_FAR)
+	canvas.ellipse(Vector2(41, -58), Vector2(3, 3), PALE_SKIN)
+	# Tezgâh: boynuz başlı iki direk, kirişten inen soy iplikleri, dibinde dokunan kumaş
+	for x: float in [38.0, 80.0]:
+		canvas.capsule(Vector2(x, 0), Vector2(x, -62), 2.2, 2.0, TIMBER)
+		canvas.line(Vector2(x - 1, -2), Vector2(x - 1, -60), TIMBER[3], true)
+		for side: float in [-1.0, 1.0]:
+			canvas.line(Vector2(x, -64), Vector2(x + 3 * side, -67), BRASS[3])
+			canvas.line(Vector2(x + 3 * side, -67), Vector2(x + 4 * side, -64), BRASS[2])
+	canvas.capsule(Vector2(35, -60), Vector2(83, -60), 2.0, 2.0, BRASS)
+	for i in 12:
+		var x := 42.0 + i * 3.1
+		var cut := i == 8
+		var tone: Color = [Palette.CRIMSON[3], Palette.GOLD[3], STAR[3], Palette.BONE[3]][i % 4]
+		canvas.line(Vector2(x, -58), Vector2(x, -40 if cut else -4), Color("17131c") if cut else tone)
+		if cut: # Kesik soy: ucu kıvrılır
+			canvas.line(Vector2(x, -40), Vector2(x + 2, -37), Color("17131c"))
+	for y in range(-22, -2):
+		for x in range(41, 78):
+			var knot := (absi(x - 59) + absi(y + 12)) % 8
+			canvas.dot(Vector2(x, y), Palette.CRIMSON[2] if knot < 3 else Palette.GOLD[2] if knot == 3 else Palette.CRIMSON[1])
+	for x in range(41, 78):
+		canvas.dot(Vector2(x, -22), Palette.GOLD[3])
+	# Bağdaş kurmuş dizler, yere yayılan ak etek
+	canvas.cloth(PackedVector2Array([Vector2(-58, 0), Vector2(-52, -12), Vector2(-34, -24), Vector2(-14, -28), Vector2(6, -24), Vector2(22, -12), Vector2(28, 0)]), GOWN, 6)
+	canvas.merged([[Vector2(-44, -10), Vector2(-18, -16), 9.0, 10.0], [Vector2(-14, -16), Vector2(12, -10), 10.0, 9.0]], GOWN, GOWN[1])
+	for i in 28: # Etek ucu: altın işleme
+		var x := -56.0 + i * 3.0
+		canvas.line(Vector2(x, -3), Vector2(x + 1.5, -5 if i % 2 == 0 else -1), Palette.GOLD[3 if i % 2 == 0 else 2], true)
+	# Gövde: gök kaftan, önü kızıl, omuzları işli
+	canvas.cloth(PackedVector2Array([Vector2(-40, -16), Vector2(-34, -30), Vector2(-35, -46) + up, Vector2(-27, -57) + up, Vector2(-3, -57) + up, Vector2(5, -46) + up, Vector2(5, -30), Vector2(12, -16)]), SKY_ROBE, 4)
+	canvas.cloth(PackedVector2Array([Vector2(-18, -16), Vector2(-18, -54) + up, Vector2(-9, -54) + up, Vector2(-5, -16)]), Palette.CRIMSON, 1)
+	for y in range(-52, -20, 5):
+		canvas.line(Vector2(-18, y) + up, Vector2(-8, y) + up, Palette.GOLD[2], true)
+	canvas.line(Vector2(-34, -27) + up * 0.5, Vector2(6, -27) + up * 0.5, Palette.GOLD[3], true)
+	canvas.line(Vector2(-34, -26) + up * 0.5, Vector2(6, -26) + up * 0.5, Palette.GOLD[2], true)
+	canvas.line(Vector2(-34, -25) + up * 0.5, Vector2(6, -25) + up * 0.5, Palette.GOLD[1], true)
+	# Omuzlara inen ak örtü, yüz
+	canvas.cloth(PackedVector2Array([Vector2(-32, -44) + up, Vector2(-26, -68) + up, Vector2(-20, -80) + up, Vector2(-6, -80) + up, Vector2(-3, -66) + up, Vector2(-1, -46) + up, Vector2(-14, -50) + up]), Palette.BONE, 4)
+	canvas.cloth(PackedVector2Array([Vector2(-19, -76) + up, Vector2(-19, -66) + up, Vector2(-15, -59) + up, Vector2(-11, -56) + up, Vector2(-8, -57) + up, Vector2(-5, -62) + up, Vector2(-4, -68) + up, Vector2(-4, -76) + up]), PALE_SKIN)
+	for cheek: float in [-15.0, -6.0]:
+		canvas.dot(Vector2(cheek, -64) + up, Color("d98c74"), true)
+		canvas.dot(Vector2(cheek + 1, -64) + up, Color("d98c74"), true)
+	for eye: float in [-13.0, -7.0]: # Yumuk gözler: görmeden dokur
+		canvas.line(Vector2(eye - 1.5, -68) + up, Vector2(eye + 1.5, -67) + up, Palette.OUTLINE)
+		canvas.line(Vector2(eye - 1.5, -71) + up, Vector2(eye + 1.5, -72) + up, Palette.BONE[2])
+	canvas.line(Vector2(-9, -67) + up, Vector2(-9, -64) + up, PALE_SKIN[1])
+	canvas.line(Vector2(-11, -61) + up, Vector2(-8, -61) + up, Palette.CRIMSON[2])
+	canvas.dot(Vector2(-10, -58) + up, Palette.GOLD[3]) # Çenede ongun damgası
+	# Yüksek başlık: kızıl, altın kuşaklı, alnında gümüş pullar, tepesinde kuğu tüyü
+	canvas.cloth(PackedVector2Array([Vector2(-22, -74) + up, Vector2(-19, -98) + up, Vector2(-16, -106) + up, Vector2(-8, -106) + up, Vector2(-5, -98) + up, Vector2(-2, -74) + up]), Palette.CRIMSON, 2)
+	for y: float in [-75.0, -87.0, -99.0]:
+		canvas.line(Vector2(-21, y) + up, Vector2(-3, y) + up, Palette.GOLD[3], true)
+		canvas.line(Vector2(-21, y + 1) + up, Vector2(-3, y + 1) + up, Palette.GOLD[1], true)
+	for i in 4:
+		canvas.line(Vector2(-19 + i * 4.4, -83) + up, Vector2(-17 + i * 4.4, -79) + up, Palette.GOLD[2], true)
 	for i in 6:
-		var x := 27.0 + i * 2.6
-		var cut := i == 4
-		canvas.line(Vector2(x, -35), Vector2(x, -20 if cut else -2), Color("17131c") if cut else [Palette.CRIMSON[3], Palette.GOLD[2], STAR[3]][i % 3])
-	canvas.capsule(Vector2(4, -30 + breath), Vector2(16, -22 + breath), 3.4, 2.8, Palette.NAVY)
-	canvas.capsule(Vector2(16, -22 + breath), Vector2(26, -24 + sin(p.wave * TAU) * 2.0), 2.8, 2.0, Palette.NAVY)
-	canvas.ellipse(Vector2(28, -24 + sin(p.wave * TAU) * 2.0), Vector2(2, 2), Palette.SKIN)
+		canvas.line(Vector2(-19 + i * 3.0, -73) + up, Vector2(-19 + i * 3.0, -72 + i % 2) + up, STAR[3])
+	for i in 3:
+		for j in 4: # Arkaya kıvrılan üç kuğu tüyü
+			var bend := j / 4.0
+			var next := (j + 1) / 4.0
+			canvas.capsule(Vector2(-12 - i * 1.5 - bend * bend * (5.0 + i * 5.0), -105 - bend * (13.0 - i * 3.0)) + up,
+					Vector2(-12 - i * 1.5 - next * next * (5.0 + i * 5.0), -105 - next * (13.0 - i * 3.0)) + up, 1.9 - bend * 0.6, 1.7 - next * 0.6, GOWN)
+	# Göğse inen iki ak örgü, uçlarında altın toka
+	for side: float in [-22.0, -3.0]:
+		for i in 15:
+			canvas.ellipse(Vector2(side + (1.2 if i % 2 == 0 else -1.2), -66 + i * 2.5) + up, Vector2(2.5, 2.0), Palette.BONE)
+		canvas.line(Vector2(side - 2, -28) + up, Vector2(side + 2, -28) + up, Palette.GOLD[3])
+		canvas.line(Vector2(side, -27) + up, Vector2(side, -23) + up, Palette.CRIMSON[3])
+	# Yakın kol: mekiği iplerin arasından geçirir
+	var hand := Vector2(56 + weave * 13.0, -27 + absf(weave) * -2.0)
+	var elbow := Vector2(4 + weave * 6.0, -27) + up * 0.5
+	canvas.capsule(Vector2(-27, -49) + up, elbow, 6.4, 5.0, SKY_ROBE)
+	canvas.cloth(PackedVector2Array([elbow + Vector2(-4, -5), elbow + Vector2(5, -5), hand + Vector2(-17, -3), hand + Vector2(-15, 3), elbow + Vector2(16, 13), elbow + Vector2(9, 17), elbow + Vector2(0, 6)]), GOWN, 2)
+	canvas.line(hand + Vector2(-17, -3), hand + Vector2(-15, 3), Palette.GOLD[3], true)
+	canvas.capsule(hand + Vector2(-16, 0), hand, 2.4, 2.0, PALE_SKIN)
+	canvas.cloth(PackedVector2Array([hand + Vector2(-2, 0), hand + Vector2(4, -3), hand + Vector2(11, 0), hand + Vector2(4, 3)]), BRASS)
 	canvas.outline()
 
 
