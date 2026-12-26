@@ -8,11 +8,14 @@ const HEYBE := preload("res://scenes/ui/heybe.tscn")
 const KUT_LIGHT := preload("res://scenes/player/kut_light.tscn")
 const ITEM_DROP := preload("res://scenes/objects/item_drop.tscn")
 const MAP_SCREEN := preload("res://scenes/ui/map_screen.tscn")
+const HORSE_HINT_DELAY := 3.0 ## Bölge adı silindikten sonra at ipucu çıkar, sn
 const AWAKE_REACH := 480.0 ## Bu kadar yakında uyanık düşman varsa kazıktan yola çıkılmaz, px
 
 @export var display_name := "" ## Girişte ekranda beliren bölge adı
 @export var fall_margin := 64.0 ## Haritanın altından kaç px düşünce ölünür
 @export var fall_scale := 1.0 ## Düşüşün sayılan payı; Bayterek'in gövdesinde hava düşeni tutar
+
+@export var hints_horse := false ## İlk gelişte atı çağırma tuşunu gösteren bozkır
 
 @export_group("Ses")
 @export var ambience: AudioStream
@@ -108,6 +111,8 @@ func _ready() -> void:
 	if not display_name.is_empty():
 		hud.show_title(display_name)
 		AudioManager.play(&"title")
+	if hints_horse and not GameManager.has_flag(_horse_hint()):
+		_hint_horse()
 
 
 ## Haritanın iki yanı görünmez duvardır: kenarı açık bölümde kimse dışarı çıkıp düşmez.
@@ -162,6 +167,27 @@ func restart() -> void:
 	_reset_enemies()
 	_update_active_tree()
 	_place_kut_pile()
+
+
+## Atın çağrılabildiği bozkıra ilk gelişte tuşu gösterir: yaya alp yeri görüp yürümeye başlayınca, bir kez (OT-136).
+func _hint_horse() -> void:
+	var timer := Timer.new()
+	timer.wait_time = HORSE_HINT_DELAY
+	add_child(timer)
+	timer.timeout.connect(func() -> void:
+		if player.horse != null: # Atı kendi bulmuş ya da atlı gelmiş: inene kadar bekler
+			return
+		if player.input_locked or player.is_dead() or not player.can_call_horse():
+			return
+		GameManager.set_flag(_horse_hint())
+		hud.show_subtitle("Boz At ıslığını duyar.  {call_horse}: atı çağır")
+		AudioManager.play_at(&"horse_neigh", player.global_position + Vector2(-260, 0))
+		timer.queue_free())
+	timer.start()
+
+
+func _horse_hint() -> String:
+	return "ipucu:at:" + scene_file_path
 
 
 ## Başka bölgeden gelen oyuncuyu geçide koyar; canı ve kımızı geldiği gibi kalır.

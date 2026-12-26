@@ -1166,6 +1166,12 @@ func _try_switch_weapon() -> void:
 		AudioManager.play_at(&"equip", global_position)
 
 
+## Burada ıslık çalınsa gelecek bir at var mı?
+func can_call_horse() -> bool:
+	return GameManager.has_flag(Horse.FLAG) and get_tree().get_nodes_in_group(&"horses").any(
+			func(candidate: Horse) -> bool: return candidate.can_answer(self))
+
+
 ## Islıkla atı çağırır: yalnızca at bulunmuşsa, yayayken ve atın girebildiği yerde (HorseZone).
 func _try_call_horse() -> void:
 	if not consume(&"call_horse"):

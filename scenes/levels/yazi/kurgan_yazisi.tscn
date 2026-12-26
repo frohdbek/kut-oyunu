@@ -69,6 +69,7 @@
 [node name="KurganYazisi" type="Node2D" unique_id=924401234]
 script = ExtResource("1_gd1ii")
 display_name = "KURGAN YAZISI"
+hints_horse = true
 ambience = ExtResource("2_jghn2")
 music = ExtResource("steppe_music")
 deep_ambience = ExtResource("3_stwyq")
