@@ -7,6 +7,7 @@ signal died(enemy: Enemy)
 @export var stats: EnemyStats
 @export_enum("Sol:-1", "Sağ:1") var start_facing := -1
 @export var look: SpriteFrames ## Doluysa sahnedeki çizimin yerine geçer (mağaranın Kalkanlı Gölgesi)
+@export var music_slot := "" ## Boş değilse yoldaki dövüşün kendi müziği: `<yuva>_1`, `_2`, `_son` (RoadMusic)
 @export var once_id := "" ## Boş değilse bir kez yenilir (mini boss): kayda geçer, bir daha doğmaz
 
 var facing := -1
@@ -44,6 +45,8 @@ func _ready() -> void:
 	hitbox.hit_resolved.connect(_on_hit_resolved)
 	state_machine.state_changed.connect(visual.play)
 	state_machine.start()
+	if not music_slot.is_empty():
+		add_child(RoadMusic.new())
 	reset()
 
 

@@ -28,6 +28,7 @@ floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")
 once_id = "yutpa"
+music_slot = "yutpa"
 swallow_attack = ExtResource("swallow")
 
 [node name="Shadow" type="RayCast2D" parent="."]

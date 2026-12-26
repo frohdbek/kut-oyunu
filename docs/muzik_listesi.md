@@ -94,5 +94,20 @@ Parça bitip oyuna kalıcı girecekse dosyayı projede `assets/audio/music/boss/
 | `erlik_han_3` | Can üçte bire inince; alp'in kutunu çeker, birlik açılır | 6,4 sn | aynı ve öfke katmanı | 90–140 sn | Kopuş, sonra iki sesin birleşmesi |
 | `erlik_han_son` | Diz çökünce, ateşler sönerken | | sessizlik | 10–12 sn | Soğuyan otağ |
 
+### Yoldaki mini bosslar
+Bunların kapanan arenası, giriş sahnesi ve şimdiki müziği yoktur. Dosya koymazsan bölgenin ortam sesiyle dövüşülür. Parça, mini boss alp'i görünce başlar; alp ölünce ya da kaçınca (4 saniye) susar. Yalnızca `_1` koymak yeter.
+
+| Yuva | Ne zaman | Önerilen boy | Hava |
+|---|---|---|---|
+| `tugrul_1` | Bayterek, yuvaya çıkan basamaklar: Tuğrul alp'i görünce | 45–75 sn | Kanat, yel, tepeden bakan |
+| `tugrul_2` | Canı yarıya inince | 45–75 sn | Aynı, daha sık tüy ve dalış |
+| `tugrul_son` | Yenilince | 6–8 sn | Düşen tek tüy |
+| `temir_kan_1` | Tamu demirhanesi: Temir Kan alp'i görünce | 60–90 sn | Örs, zincir, ağır adım |
+| `temir_kan_2` | Canı yarıya inince | 60–90 sn | Kızgın demir |
+| `temir_kan_son` | Yenilince | 6–8 sn | Soğuyan demirin sızısı |
+| `yutpa_1` | Kara su kıyısı: Yutpa alp'i görünce | 45–75 sn | Boğuk, ıslak, dipten gelen |
+| `yutpa_2` | Canı yarıya inince | 45–75 sn | Aynı, daha aç |
+| `yutpa_son` | Yenilince | 6–8 sn | Suya batan ses |
+
 Boş bırakılan `_son` yuvası eksik değildir: sessizlik bilerek seçildi, parça koymazsan öyle kalır.
-Yolda karşılaşılan küçük bossların (Balbal Beyi, Kulaklı, Aşçıbaşı, Temir Kan, Yutpa, Tuğrul) kapanan arenası ve müziği yoktur; bölgenin ortam sesiyle dövüşülür.
+Yolda karşılaşılan küçük bossların (Balbal Beyi, Kulaklı, Aşçıbaşı) müzik yuvası yoktur; bölgenin ortam sesiyle dövüşülür.
