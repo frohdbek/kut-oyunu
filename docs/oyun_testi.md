@@ -410,5 +410,25 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-132:** Kayının devrilmesi manzaradan doruğa taşındı; manzarada yalnızca balta sesi başlar. Doruk: balta susar, kayın devrilir, obadan kutlar yükselir, ocaklar söner, sıra alp'e gelir. Kimin yaptığı söylenmez. Yangın da köprüden buraya taşındı.
 - **OT-133:** Göğe çekilen ruhu Asena'nın uluması durdurur. İlk ölümde önce toz ve çakıl akar, sonra kaya iner; diriliş ağacın dibinde diz çökmüş başlar.
 - **OT-134:** Kamera yanmış çadırların üstünden, içeri yürüyen alp'e iner; kızıl göz alışması söner. Yalnızca girişten yürüyerek gelene oynar, bir kez.
+- **OT-135:** Oba'nın tünele inen kuyusunu kökler tutar; yalnızca kam davulu açar. Davul Kurgan Yazısı'nda olduğu için atlanamaz. Tünele daha önce inmiş kayıtlarda açık başlar.
+- **OT-136:** Tuş, iki bozkıra ilk girişte birer kez görünür.
+- **OT-137:** Üzüt, Körmös, Sıgıtçı, Kara Kız ve Hollotuk'un canı var. Üzüt, Körmös ve Sıgıtçı'da kut kopunca ruh ete bürünür, kılıç o arada öldürür. Albastı'nın gölge klonları göz aldatması olarak tek vuruşta dağılmayı sürdürür.
+- **OT-138:** Yalvarışın sonuna kadar vuruşlar işlemez.
+- **OT-139:** Aşağıdaki tablo. Süre tahmindir: en kısa yürüyüşün bir buçuk katı ve düşman başına sekiz saniye; bulmaca, mini boss ve keşif sayılmadı.
+
+| Yol | Eski yürüyüş / düşman | Yeni yürüyüş / düşman | Tahmin |
+|---|---|---|---|
+| Domuz → Sarı Albastı | değişmedi | 105 sn / 28 | 6,4 dk |
+| Sarı Albastı → Albastı | 15 sn / 2 | 29 sn / 12 | 2,3 dk + düğüm, kol, çukur |
+| Albastı → Yelbegen | 43 sn / 15 | 44 sn / 18 | 3,5 dk + kök galerisi |
+| Yelbegen → Tepegöz | 36 sn / 11 | 51 sn / 17 | 3,5 dk + Aşçıbaşı |
+| Tepegöz → Kara Kuş | değişmedi | 101 sn / 20 | 5,2 dk |
+| Kara Kuş → Erlik | 72 sn / 17 | 85 sn / 20 | 4,8 dk |
+
+- **OT-140:** Ulu Arçura arenada bekler; canı %30'a inince Yelbegen iner. Eskiden onu yenmiş kayıtlar doğrudan Yelbegen'le karşılaşır.
+- **OT-141:** Üç okçu, Tepegöz'e benzemiş sapanlı çobanlar oldu; ok atmazlar.
+- **OT-142:** Şiş her yerde 50 piksel. Dürtme yerine kılıç gibi savrulur, göze de öyle değer.
+- **OT-143:** Göz kapalı kalır, üstünde çapraz kızıl çizik vardır. Şiş gözde saplı durmaz.
+- **OT-144:** Üç kademe: göz açıkken, kör olunca, diz çökünce. Üçüncü "form" diz çöktüğü andır, yeni bir dövüş formu eklenmedi (kullanıcıya soruldu). İlk iki bağ isteğe bağlıdır, ışıkları devi sersemletir; sona kalan bağlar diz çökünce art arda çözülür. Zafer yazısı baş yere düştükten sonra çıkar.
 
 ## Ertelenenler
