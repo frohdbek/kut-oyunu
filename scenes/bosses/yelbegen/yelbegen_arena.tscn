@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/bosses/boss_farewell.gd" id="farewell"]
 [ext_resource type="Script" path="res://scenes/bosses/yelbegen/yelbegen_arena.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/fog_gate_frames.tres" id="frames"]
@@ -102,3 +103,11 @@ offset_bottom = 300.0
 mouse_filter = 2
 script = ExtResource("2")
 braziers = NodePath("../Braziers")
+
+[node name="Farewell" type="Node2D" parent="."]
+script = ExtResource("farewell")
+sign = 2
+lines = PackedStringArray("Ay yerine döndü. Işığı toprağa indi, kök kara.", "Kesilen ağacın kökü kurur, çürümez. Bunu aşağıdan çeken kim?")
+wait = 3
+sound = &"root_grow"
+tone = Color(0.72, 0.84, 1, 1)

@@ -44,6 +44,8 @@ var _limit := 0.0
 ## Varsa savaşta tabandaki boşluğu kapatır (Kara Kuş'un yuvasına çıkılan delik).
 @onready var lid_shape: CollisionShape2D = get_node_or_null(^"Lid/CollisionShape2D")
 @onready var darkness: ArenaDarkness = get_node_or_null(^"Darkness")
+## Varsa zaferden sonraki sessizlik; zafer yazısı onun ardından çıkar.
+@onready var farewell: BossFarewell = get_node_or_null(^"Farewell")
 
 
 func _ready() -> void:
@@ -194,7 +196,9 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	GameManager.set_flag(_flag())
 	_end_fight()
 	_open_exit()
-	if title_wait > 0.0 and not GameManager.skip_boss_intros:
+	if farewell != null and not GameManager.skip_boss_intros:
+		_say_farewell()
+	elif title_wait > 0.0 and not GameManager.skip_boss_intros:
 		get_tree().create_timer(title_wait, false).timeout.connect(_announce)
 	else:
 		_announce()
@@ -202,6 +206,30 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	SaveManager.save_game.call_deferred()
 	if victory_scene != null and not GameManager.skip_boss_intros:
 		get_tree().create_timer(victory_wait, false).timeout.connect(show_victory)
+
+
+## Sessizlik: iz belirir, iki söz okunur. Alp o sırada yaralanmaz; ölmüşse sahne oynamaz.
+func _say_farewell() -> void:
+	var place := Vector2(clamp_x(boss.global_position.x, SCREEN.x * 0.5), global_position.y)
+	await get_tree().create_timer(farewell.wait, false).timeout
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player == null or player.is_dead() or not is_inside_tree():
+		return
+	player.shelter(farewell.total() + 0.6)
+	intro = _new_intro()
+	add_child(intro)
+	farewell.open(place)
+	intro.focus = farewell.focus
+	intro.holds = true
+	intro.play(farewell, player, null, "", farewell.lines[0], true, farewell.total())
+	for i in range(1, farewell.lines.size()):
+		await get_tree().create_timer(farewell.line_time, false).timeout
+		if is_instance_valid(intro) and intro.is_blocking():
+			intro.caption(farewell.lines[i])
+	if is_instance_valid(intro) and intro.is_blocking():
+		await intro.finished
+	if is_inside_tree():
+		_announce()
 
 
 func _announce() -> void:

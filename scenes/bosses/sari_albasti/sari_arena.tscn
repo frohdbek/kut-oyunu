@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/bosses/boss_farewell.gd" id="farewell"]
 [ext_resource type="Script" path="res://scenes/bosses/boss_arena.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/fog_gate_frames.tres" id="frames"]
@@ -87,3 +88,10 @@ shape = SubResource("trigger")
 
 [node name="Boss" parent="." instance=ExtResource("4")]
 position = Vector2(430, 0)
+
+[node name="Farewell" type="Node2D" parent="."]
+script = ExtResource("farewell")
+sign = 0
+lines = PackedStringArray("«Kapıyı ben açmadım. Kayın kesildi, Umay gitti; eşik boştu.»", "«Aşağıdaki benden beter. Bir can saklıyor. Kimin, ona sor.»")
+wait = 1.8
+sound = &"agac_devrilme"

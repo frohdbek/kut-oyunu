@@ -201,4 +201,8 @@ func _on_boss_died(enemy: Enemy) -> void:
 	if carrier != null:
 		carrier.drop_borrowed()
 	_expect(null)
-	get_tree().create_timer(6.0).timeout.connect(func() -> void: _hud().show_subtitle(UI.fill(HINTS[&"blade"])))
+
+
+func _announce() -> void:
+	super()
+	get_tree().create_timer(3.2).timeout.connect(func() -> void: _hud().show_subtitle(UI.fill(HINTS[&"blade"])))

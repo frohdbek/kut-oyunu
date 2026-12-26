@@ -17,7 +17,7 @@
 [ext_resource type="Resource" path="res://data/attacks/kara_kus_feather.tres" id="feather"]
 [ext_resource type="Resource" path="res://data/attacks/kara_kus_gust.tres" id="gust"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kus_firtina_frames.tres" id="storm_frames"]
-[ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
+[ext_resource type="Script" path="res://scenes/bosses/kara_kus/kara_kus_rest.gd" id="dead"]
 
 [ext_resource type="Resource" path="res://data/attacks/kara_kus_moon.tres" id="moon"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/kara_kus_tutulma_frames.tres" id="eclipse_frames"]

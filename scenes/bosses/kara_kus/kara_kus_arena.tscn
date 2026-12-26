@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/bosses/boss_farewell.gd" id="farewell"]
 [ext_resource type="Script" path="res://scenes/bosses/kara_kus/kara_kus_arena.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/fog_gate_frames.tres" id="frames"]
@@ -257,3 +258,10 @@ layer = -9
 [node name="Boss" parent="." instance=ExtResource("4")]
 position = Vector2(440, 0)
 
+[node name="Farewell" type="Node2D" parent="."]
+script = ExtResource("farewell")
+sign = 4
+lines = PackedStringArray("«Düğümü boyun bağladı, sen çözdün. Suçu sende aramam.»", "«Ama kök hâlâ çekiliyor. Öbür ucunu tutan kim?»")
+wait = 1.6
+sound = &"yavru_cik"
+tone = Color(0.6, 0.86, 1, 1)

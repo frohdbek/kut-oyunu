@@ -179,6 +179,17 @@ func die() -> void:
 	_quiet_sky()
 
 
+## Ölmez, yatışır: yuvasında kalır (kara_kus_rest.gd).
+func stays_beaten() -> bool:
+	return true
+
+
+func rest_beaten() -> void:
+	health.current = 0.0
+	(state_machine.get_node(^"Dead") as Node).is_settled = true
+	state_machine.transition_to(&"Dead")
+
+
 ## Yerde (yavrusuna inmiş, sendelemiş ya da ölmüş): yerçekimine teslim olur, kılıç tam işler.
 func is_grounded() -> bool:
 	return state_machine.current.name in [&"Dead", &"Stunned", &"Hurt"]

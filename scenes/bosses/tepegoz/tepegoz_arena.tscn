@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/bosses/boss_farewell.gd" id="farewell"]
 [ext_resource type="Script" path="res://scenes/bosses/tepegoz/tepegoz_arena.gd" id="1"]
 [ext_resource type="Resource" path="res://data/weapons/kizgin_sis.tres" id="spit_weapon"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
@@ -224,3 +225,10 @@ shape = SubResource("trigger")
 [node name="Boss" parent="." instance=ExtResource("boss")]
 position = Vector2(560, 0)
 start_facing = 1
+
+[node name="Farewell" type="Node2D" parent="."]
+script = ExtResource("farewell")
+sign = 3
+lines = PackedStringArray("Ona her gün iki can verdiler. Verenler yaşadı.", "Senin obandan kimse kalmadı. Veren nerede?")
+wait = 2.8
+sound = &"stone_crack"

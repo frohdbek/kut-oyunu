@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/bosses/boss_farewell.gd" id="farewell"]
 [ext_resource type="Script" path="res://scenes/bosses/boss_arena.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/fog_gate_frames.tres" id="frames"]
@@ -108,3 +109,11 @@ offset_bottom = 300.0
 mouse_filter = 2
 script = ExtResource("2")
 braziers = NodePath("../Braziers")
+
+[node name="Farewell" type="Node2D" parent="."]
+script = ExtResource("farewell")
+sign = 1
+lines = PackedStringArray("«Aldıklarım bunlar. Obandakileri ben almadım.»", "«Bir gecede bunca kutu kim ister?»")
+wait = 2.4
+sound = &"kut_goc"
+tone = Color(1, 0.88, 0.62, 1)
