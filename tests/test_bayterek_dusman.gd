@@ -223,15 +223,41 @@ func _abirga() -> void:
 				break
 		Input.action_release(way)
 		_check("%s nişan donunca yana yürüyene değmiyor" % id, locked and is_equal_approx(_player.health.current, health))
-		# Üstündeki dala dokunmaz
+		# Üstündeki dalda duranı kuyruğuyla karşılar: uyarır, vurur, zıplayana değmez, düşürmez
 		snake.reset()
-		_player.respawn(Vector2(snake.global_position.x, snake.global_position.y - 34.0))
-		_player.is_invulnerable = false
-		var woke := false
-		for i in 90:
+		var top := Vector2(snake.global_position.x + (-40.0 if id == "Abirga1" else 40.0), snake.global_position.y + snake._surface)
+		_check("%s dalın yüzünü biliyor (%.0f)" % [id, snake._surface], snake._surface < 0.0)
+		await _stand(top)
+		health = _player.health.current
+		warned = 0
+		struck = false
+		for i in 200:
 			await physics_frame
-			woke = woke or snake.hitbox.phase != 0
-		_check("%s üstündeki dala dokunmuyor" % id, not woke)
+			if snake.hitbox.phase == 1:
+				warned += 1
+			if _player.health.current < health:
+				struck = true
+				break
+		_check("%s üstündekine kuyruğuyla vuruyor (%d kare uyarı)" % [id, warned], struck and warned >= 45)
+		await _frames(20)
+		_check("%s kuyruğu daldan düşürmüyor" % id, absf(_player.global_position.y - top.y) < 12.0)
+		var tail_health: float = snake.health.current
+		_check("%s yatan kuyruğa kılıç yetişiyor" % id, snake.is_tail_out() and absf(snake.hurtbox.global_position.y - _player.global_position.y) < 24.0 and tail_health > 0.0)
+		snake.reset()
+		await _stand(top)
+		health = _player.health.current
+		var jumped := false
+		var lashed := false # Güneş dalında can kendiliğinden de iner: kuyruğun değmesine bakılır
+		for i in 200:
+			await physics_frame
+			if not jumped and snake.hitbox.phase == 1 and snake.hitbox.windup_left() < 0.14:
+				jumped = true
+				Input.action_press(&"jump")
+			lashed = lashed or snake.hitbox.has_connected()
+			if jumped and snake.hitbox.phase == 3:
+				break
+		Input.action_release(&"jump")
+		_check("%s kuyruğun üstünden zıplanıyor" % id, jumped and not lashed)
 	var snake: Node = _level.get_node("Abirga1")
 	snake.rip_kut(3.0)
 	await _frames(60)

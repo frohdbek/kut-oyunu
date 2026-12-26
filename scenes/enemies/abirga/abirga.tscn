@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/enemies/abirga/abirga.gd" id="1"]
 [ext_resource type="Resource" path="res://data/enemies/abirga.tres" id="stats"]
 [ext_resource type="Script" path="res://scenes/enemies/abirga/abirga_visual.gd" id="visual"]
+[ext_resource type="Resource" path="res://data/attacks/abirga_lash.tres" id="lash"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/abirga_frames.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/components/health_component.gd" id="health"]
 [ext_resource type="Script" path="res://scripts/components/hurtbox.gd" id="hurtbox"]
@@ -23,6 +24,10 @@
 [sub_resource type="CanvasItemMaterial" id="unlit"]
 light_mode = 1
 
+[sub_resource type="Curve" id="taper"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.55, 0.72), -0.8, -0.8, 0, 0, Vector2(1, 0.12), -1.6, 0.0, 0, 0]
+point_count = 3
+
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(34, 20)
 
@@ -32,6 +37,7 @@ collision_mask = 33
 floor_snap_length = 4.0
 script = ExtResource("1")
 stats = ExtResource("stats")
+lash_attack = ExtResource("lash")
 coil = ExtResource("coil")
 skin = ExtResource("skin")
 
@@ -45,6 +51,16 @@ texture_mode = 1
 texture_repeat = 2
 joint_mode = 2
 begin_cap_mode = 0
+
+[node name="Tail" type="Line2D" parent="."]
+visible = false
+z_index = 1
+width = 14.0
+width_curve = SubResource("taper")
+texture_mode = 1
+texture_repeat = 2
+joint_mode = 2
+end_cap_mode = 2
 
 [node name="Coils" type="Sprite2D" parent="."]
 z_index = 1

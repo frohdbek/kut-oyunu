@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttackData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+stamina_cost = 0.0
+spares_footing = true
+slash_arc = false
+windup = 0.9
+active = 0.14
+recovery = 1.0
+damage = 20.0
+knockback = 90.0
+block_stamina_cost = 26.0
+lunge_speed = 0.0
+size = Vector2(124, 20)
+offset = Vector2(68, -10)
+animation = "bite"
+windup_sound = &"abirga_hiss"
+swing_sound = &"tail_whip"
+hit_stop_frames = 3
+shake = 2.0
+impact_shake = 3.0

@@ -46,7 +46,7 @@ const PEAKS := {
 	temir_alert = -8.0, temir_groan = -13.0, temir_stomp = -5.0, temir_chain = -13.0, temir_throw = -9.0, temir_clang = -5.0, temir_death = -6.0,
 	aldaci_alert = -11.0, aldaci_point = -14.0, aldaci_send = -12.0, aldaci_gasp = -13.0, aldaci_scream = -6.0, aldaci_death = -10.0,
 	yek_alert = -11.0, yek_hiss = -12.0, yek_click = -16.0, yek_death = -9.0,
-	abirga_hiss = -11.0, abirga_death = -9.0,
+	abirga_hiss = -11.0, tail_whip = -8.0, abirga_death = -9.0,
 	birds_flush = -14.0, offering = -12.0, kam_davul = -6.0, kam_davul_orta = -5.0, kam_davul_kalin = -3.0,
 	kam_alaz = -9.0, kam_yel = -7.0, kam_ayi = -6.0, kam_ayi_pence = -5.0, kam_kut = -10.0, kam_uluma = -7.0,
 }
@@ -1271,6 +1271,16 @@ func abirga_hiss() -> Synth:
 	var s := Synth.new(1.1, false, 18)
 	s.noise(0.0, 0.3, 1500.0, 2200.0, 1.4, 0.4, 0.05, 0.12)
 	s.noise(0.15, 0.85, 3800.0, 6200.0, 1.8, 0.9, 0.25, 0.3)
+	return s
+
+
+## Abırga'nın kuyruğu: havayı yaran uğultu, dala inen tok kabuk sesi.
+func tail_whip() -> Synth:
+	var s := Synth.new(0.55, false, 23)
+	s.noise(0.0, 0.12, 700.0, 2600.0, 1.6, 0.7, 0.01, 0.05)
+	s.noise(0.07, 0.05, 3200.0, 900.0, 1.0, 1.0, 0.001, 0.03)
+	s.drum(0.08, 0.32, 88.0, 0.5)
+	s.noise(0.1, 0.25, 900.0, 400.0, 1.4, 0.35, 0.002, 0.12)
 	return s
 
 
