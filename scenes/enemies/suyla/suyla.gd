@@ -18,6 +18,7 @@ var _combo: Array[AttackData] = []
 var _reach := 0.0
 
 @onready var _beam: Line2D = $Beam
+@onready var _shade: Line2D = $Beam/Shade ## Işının koyu kılıfı: aydınlık gökte de seçilsin
 @onready var _core: Line2D = $Beam/Core
 
 
@@ -72,9 +73,12 @@ func _show_beam() -> void:
 	var points := PackedVector2Array([Vector2(eye.x * facing, eye.y), Vector2(_reach * facing, BEAM_HEIGHT)])
 	_beam.points = points
 	_core.points = points
+	_shade.points = points
 	var strikes := hitbox.phase == Hitbox.Phase.ACTIVE
 	var ready_now := hitbox.windup_left() < 0.25
-	_beam.width = 13.0 * (1.0 - hitbox.progress() * 0.5) if strikes else (2.0 if ready_now else 1.0)
+	_beam.width = 13.0 * (1.0 - hitbox.progress() * 0.5) if strikes else (3.0 if ready_now else 1.5)
+	_shade.width = _beam.width + (6.0 if strikes else 3.5)
+	_shade.default_color.a = 0.9 if strikes or ready_now else 0.35 + 0.4 * hitbox.progress()
 	_core.width = _beam.width * 0.45 if strikes else 1.0
-	_beam.default_color = Color(1, 0.8, 0.35, 0.75) if strikes else Color(1, 0.82, 0.4, 0.85 if ready_now else 0.25 + 0.3 * hitbox.progress())
+	_beam.default_color = Color(1, 0.62, 0.12, 1.0) if strikes else Color(1, 0.7, 0.2, 1.0 if ready_now else 0.5 + 0.4 * hitbox.progress())
 	_core.visible = strikes or ready_now

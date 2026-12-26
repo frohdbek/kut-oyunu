@@ -4,9 +4,9 @@ extends "res://tools/environment/prop.gd"
 ## kırıklarından; başı at başı biçiminde, gözü bütün yüzünü kaplar. Kolunun biri ayçadan orak.
 ## `apart` kırıkların dağılması: 0 bir arada, 1 yere saçılmış.
 
-const MOON: Array[Color] = [Color("141a38"), Color("3d4c80"), Color("7f93c6"), Color("d3e0f8")]
-const MOON_FAR: Array[Color] = [Color("10142c"), Color("2b3660"), Color("546497"), Color("8b9cca")]
-const SUN: Array[Color] = [Color("4e210f"), Color("a85a17"), Color("e79a28"), Color("ffe28a")]
+const MOON: Array[Color] = [Color("090b1e"), Color("1a2150"), Color("35427e"), Color("a9c0f0")] ## Gece laciverdi: aydınlık gökte silueti koyu kalsın
+const MOON_FAR: Array[Color] = [Color("060816"), Color("111738"), Color("222b5a"), Color("4c5c96")]
+const SUN: Array[Color] = [Color("5a1c0a"), Color("b8500f"), Color("f08c14"), Color("ffd84e")]
 const EYE := Color("ffd75e")
 const EYE_CORE := Color("fff8dc")
 const PUPIL := Color("1a1020")
