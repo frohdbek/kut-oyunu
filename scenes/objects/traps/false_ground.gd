@@ -12,6 +12,7 @@ const TILE := 16
 
 @export var columns := 4 ## Ağzın genişliği, karo
 @export var by_foot := true
+@export var one_way := true ## Kapalıysa çökene dek iki yandan da sağlamdır: alttan geçilmez, üstünden inilmez
 @export var loosen_time := 0.4 ## Basıldıktan sonra dayandığı süre, sn
 @export var fall_distance := 150.0
 @export var fall_time := 0.55
@@ -29,6 +30,7 @@ func _ready() -> void:
 	var width := columns * TILE
 	shape.shape = shape.shape.duplicate()
 	shape.shape.size.x = width
+	shape.one_way_collision = one_way
 	var reach: CollisionShape2D = sensor.get_node("CollisionShape2D")
 	reach.shape = reach.shape.duplicate()
 	reach.shape.size.x = width - 6

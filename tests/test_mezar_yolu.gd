@@ -11,6 +11,13 @@ const WEST := [[101, 10], [96, 22], [94, 25], [97, 31], [89, 31], "CurukTahta2",
 const ARENA_WAY := [[36, 64], [70, 64], [97, 64]]
 const UP := [[98.5, 61], [100.5, 58], [98.5, 55], [100.5, 52], [98.5, 49], [94, 46], [89, 46], [86.5, 43], [84.5, 40], [86.5, 38], [83.2, 36], [86.5, 33], [89, 31]]
 const SHAFT_UP := [[40.5, 61], [38.5, 58], [40.5, 55], [38.5, 52], [40.5, 49], [38.5, 46], [40.5, 43], [38.5, 40], [40.5, 37], [38.5, 34], [40.5, 31], [44, 28]]
+## OT-139: kuyunun kapağından batıya, sayılanların salonları, ağacın oyuğu
+const COUNTED_DOWN := [[43, 28], [40.5, 31], [38.5, 34], [41, 37], [30, 37], [10, 37]]
+const COUNTED_ON := [[12, 47], [19, 47], [26, 47],
+		[30.5, 49], [28.8, 52], [30.5, 55], [28.8, 58], [30.5, 61], [34, 64]]
+const COUNTED_UP := [[30.5, 61], [28.8, 58], [30.5, 55], [28.8, 52], [30.5, 49], [26, 47], [19, 47], [10, 47], [6, 47], [5.2, 45], [6.3, 42], [5.2, 39], [9, 37],
+		[30, 37], [39.5, 37], [38.5, 34], [40.5, 31], [44, 28]]
+const PIT := [[17, 53], [15.5, 50], [11, 47]]
 const MOTHER := [[79, 36], [71, 36], [68, 39], [64, 42], [47, 42], [64, 42], [68, 39], [71, 36], [84, 36], [86, 33], [89, 31]]
 
 var _game: Node
@@ -48,7 +55,7 @@ func _quiet() -> void:
 	root.add_child(_level)
 	await _frames(10)
 	_player = _level.player
-	_check("yedi düşman ve Albastı", get_node_count_in_group(&"enemies") == 8)
+	_check("on iki düşman ve Albastı", get_node_count_in_group(&"enemies") == 13)
 	for exit: Node2D in get_nodes_in_group(&"level_exits"):
 		_player.respawn(exit.global_position + exit.arrival_offset)
 		await _frames(90)
@@ -86,6 +93,8 @@ func _root_gate() -> void:
 		Input.action_release(side)
 		if _player.global_position.y > 62 * 16:
 			break
+	_check("taş kapak kuyuyu tutuyor", absf(_player.global_position.y - 37 * 16) < 4.0)
+	await _counted()
 	_check("kuyudan yaralanmadan iniliyor", _player.global_position.y > 62 * 16 and _player.health.current >= _player.health.max_health)
 	await _climb("arenanın içinden arkasına", ARENA_WAY)
 	_check("can yoldayken alınıyor", load("res://data/items/calinan_can.tres").is_owned())
@@ -95,6 +104,51 @@ func _root_gate() -> void:
 	seal.untie()
 	await _frames(5)
 	_check("canla düğüm çözülüyor, kök duvarı açılıyor", seal.is_untied and wall.is_open)
+
+
+
+## OT-139: köprü ruhla açılır, yarığa düşen çıkar, saklı duvarın ardına varılır, dipteki kol kapağı düşürür.
+func _counted() -> void:
+	var bridge: Node2D = _level.get_node("SayilanKopru")
+	var seal: Node2D = _level.get_node("SayilanDugum")
+	_reach_knot(seal, Vector2(13, 47))
+	_stand(Vector2(12, 47))
+	await _frames(20)
+	_check("yarık köprüsüz atlanmıyor", not await _hop([26, 47], true))
+	_stand(Vector2(19, 53))
+	await _frames(20)
+	await _climb("yarığa düşen çıkıyor", PIT)
+	var wall: Node2D = _level.get_node("SakliDuvar")
+	for i in wall.strength:
+		var hit := HitInfo.new()
+		hit.attack = load("res://data/attacks/kam_davul.tres").duplicate()
+		hit.attack.force = 1
+		hit.direction = -1
+		wall.hurtbox.receive(hit)
+	_stand(Vector2(19, 53))
+	await _frames(20)
+	await _climb("saklı taşa gidiş dönüş", [[7, 53], [17, 53]])
+	seal.untie()
+	await _frames(90)
+	_check("kök köprü yarığı örtüyor", bridge.is_open)
+	_stand(Vector2(44, 28))
+	await _frames(20)
+	await _climb("sayılanların salonundan batıya", COUNTED_DOWN)
+	for i in 20: # Batı kuyusundan iner
+		var side := &"move_left" if i % 2 == 0 else &"move_right"
+		Input.action_press(side)
+		await _frames(45)
+		Input.action_release(side)
+		if _player.global_position.y > 46 * 16:
+			break
+	await _climb("yarıktan ağacın oyuğuna", COUNTED_ON)
+	await _climb("aşağıdan salona geri", COUNTED_UP)
+	var lid: Node2D = _level.get_node("TasKapak")
+	_level.get_node("KapakKolu").pull()
+	await _frames(90)
+	_check("dipteki kol kapağı düşürüyor", lid.is_open)
+	_stand(Vector2(36, 64))
+	await _frames(10)
 
 
 func _floor() -> void:

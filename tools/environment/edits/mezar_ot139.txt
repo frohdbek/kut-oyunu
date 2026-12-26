@@ -1,0 +1,64 @@
+# OT-139: bu dosyayı mezar_ot139.js üretir
+fill 40 37 41 37 =
+add TasKapak res://scenes/objects/traps/false_ground.tscn 640 592 by_foot=false one_way=false
+add KapakKolu res://scenes/objects/lever.tscn 680 1024 lever_id="mezar_kapak" bound=@TasKapak
+fill 8 32 37 36 _
+fill 8 32 37 36 w
+fill 16 34 24 34 r
+fill 4 32 7 46 _
+fill 4 32 7 46 w
+fill 4 41 31 46 _
+fill 4 41 31 46 w
+fill 4 39 5 39 =
+fill 6 42 7 42 =
+fill 4 45 5 45 =
+fill 25 43 29 43 r
+fill 14 47 23 52 _
+fill 14 47 23 52 w
+fill 15 50 16 50 =
+fill 5 50 13 52 _
+fill 5 50 13 52 w
+fill 28 47 31 57 _
+fill 28 47 31 57 w
+fill 30 49 31 49 =
+fill 28 52 29 52 =
+fill 30 55 31 55 =
+fill 28 58 29 58 =
+fill 30 61 31 61 =
+add Sayilan1 res://scenes/objects/decor/balbal.tscn 552 592 scale=Vector2(1,1)
+add Sayilan2 res://scenes/objects/decor/balbal.tscn 504 592 scale=Vector2(-1,1)
+add Sayilan3 res://scenes/objects/decor/balbal.tscn 456 592 scale=Vector2(1,1)
+add Sayilan4 res://scenes/objects/decor/balbal.tscn 408 592 scale=Vector2(-1,1)
+add Sayilan5 res://scenes/objects/decor/balbal.tscn 360 592 scale=Vector2(1,1)
+add Sayilan6 res://scenes/objects/decor/balbal.tscn 312 592 scale=Vector2(-1,1)
+add Sayilan7 res://scenes/objects/decor/balbal.tscn 264 592 scale=Vector2(1,1)
+add Sayilan8 res://scenes/objects/decor/balbal.tscn 216 592 scale=Vector2(-1,1)
+add Sayilan9 res://scenes/objects/decor/balbal.tscn 168 592 scale=Vector2(1,1)
+add SayilanLore res://scenes/objects/lore_spot.tscn 168 592 lines=PackedStringArray("Her\staşın\sdibinde\sbir\sçentik\svar.\sSon\sçentik\staze.",\s"Burada\syatanlar\sçoktan\sölmüş.\sSayan\sölmemiş.") flag="mezar:sayilanlar"
+add YankiSayilan res://scenes/objects/spirit/spirit_echo.tscn 424 720 line="Bizi\sbir\skez\sgömdüler,\siki\skez\ssaydılar."
+add SayilanKopru res://scenes/objects/spirit/root_bridge.tscn 304 752
+add SayilanDugum res://scenes/objects/spirit/spirit_seal.tscn 400 720 seal_id="mezar_sayilan" bound=@SayilanKopru
+add SakliDuvar res://scenes/objects/walls/breakable_wall.tscn 216 848 wall_id="mezar_sakli" size=Vector2(16,48) stone=Color(0.2,0.17,0.23,1) mortar=Color(0.09,0.07,0.11,1)
+add SakliTas res://scenes/objects/decor/balbal.tscn 120 848 scale=Vector2(0.6,0.6)
+add SakliLore res://scenes/objects/lore_spot.tscn 120 848 lines=PackedStringArray("Küçük\sbir\staş.\sÇentiği\sparmakla\ssilinmiş.",\s"Biri\sonu\ssayıdan\ssaklamış.") flag="mezar:sakli_tas"
+add SakliArdic res://scenes/objects/goods_pickup.tscn 152 848 goods=Resource("res://data/items/ardic.tres") amount=1 pickup_flag="ardic:mezar"
+add KaraGolge3 res://scenes/enemies/kara_golge/kara_golge.tscn 440 592 
+add KaraGolge4 res://scenes/enemies/kara_golge/kara_golge.tscn 328 592 
+add KalkanliGolge2 res://scenes/enemies/kalkanli_golge/kalkanli_golge.tscn 216 592 start_facing=1
+add Uzut2 res://scenes/enemies/uzut/uzut.tscn 136 736 
+add Sigitci2 res://scenes/enemies/sigitci/sigitci.tscn 472 742 
+add Mangal8 res://scenes/objects/decor/brazier.tscn 584 592 
+add Mangal9 res://scenes/objects/decor/brazier.tscn 280 592 
+add Mangal10 res://scenes/objects/decor/brazier.tscn 168 752 
+add Mangal11 res://scenes/objects/decor/brazier.tscn 408 752 
+add Kemik6 res://scenes/objects/decor/bone_pile.tscn 376 592 
+add Kemik7 res://scenes/objects/decor/bone_pile.tscn 312 848 
+add Kemik8 res://scenes/objects/decor/bone_pile.tscn 152 848 
+add Mantar6 res://scenes/objects/decor/glow_mushrooms.tscn 344 848 
+add Mantar7 res://scenes/objects/decor/glow_mushrooms.tscn 104 752 
+add Mantar8 res://scenes/objects/decor/glow_mushrooms.tscn 472 1024 
+add KokSayilan1 res://scenes/objects/decor/sarkan_kok.tscn 488 512 
+add KokSayilan2 res://scenes/objects/decor/sarkan_kok.tscn 232 512 
+add KokSayilan3 res://scenes/objects/decor/sarkan_kok.tscn 200 656 
+add KokSayilan4 res://scenes/objects/decor/sarkan_kok.tscn 440 656 
+add Sarkit3 res://scenes/objects/traps/stalactite.tscn 376 512 
