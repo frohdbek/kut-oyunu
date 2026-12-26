@@ -4,6 +4,8 @@ extends SceneTree
 
 const Pilot := preload("res://tests/pilot.gd")
 
+const RETRY := 1206.0 ## Yarım kalan dövüşün başı, karo
+
 var _failures := 0
 var _level: Node
 var _p: Node2D
@@ -113,7 +115,7 @@ func _test_gallop() -> void:
 		while not marks.is_empty() and at > marks[0]:
 			marks.pop_front()
 			tell.call()
-		if at > 1040.0:
+		if at > 1018.0:
 			break
 		var x := _p.global_position.x
 		if _p.is_on_floor() and _level._ground_at(x - 48.0) - _level._ground_at(x - 20.0) > 24.0:
@@ -135,10 +137,11 @@ func _test_gallop() -> void:
 func _test_boar() -> void:
 	var arena: Node = _level.arena
 	var boar: Node = arena.boss
-	await _until(func() -> bool: return arena.is_fighting, 400)
-	_took("domuza varış")
+	await _until(func() -> bool: return arena.is_fighting, 60 * 90)
+	var silence := _took("sessiz yol")
+	_check("kaçıştan domuza 25–75 sn sessizlik", silence > 25.0 and silence < 75.0)
 	_check("domuz bekliyor, kayıt alındı", _game.has_flag("giris:gb:domuz"))
-	await _until(func() -> bool: return not arena.is_blocked(), 400)
+	await _until(func() -> bool: return not arena.is_blocked(), 1500)
 	Input.action_release(&"move_left")
 	await _until(func() -> bool: return absf(_p.velocity.x) < 1.0, 200)
 	# İlk vuruş attan düşürmez, ikincisi düşürür; at kendi gelir, domuz bekler
@@ -206,7 +209,7 @@ func _test_fire() -> void:
 	await _until(func() -> bool:
 		if _p.horse == null and _p.can_interact():
 			_pilot.tap(&"interact")
-		return _level.progress() > 1569.0, 60 * 60)
+		return _level.progress() > 1736.0, 60 * 60)
 	Input.action_release(&"move_left")
 	await _until(func() -> bool: return absf(_p.velocity.x) < 1.0, 200)
 	_took("son bozkır")
@@ -218,10 +221,10 @@ func _test_fire() -> void:
 	await _until(func() -> bool: return _level._is_sleeping, 200)
 	_check("inince at bağlanıyor", _level._is_sleeping and _p.input_locked)
 	var gozcu: String = _game.GOZCU
-	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == gozcu, 900)
+	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == gozcu, 2700)
 	_took("ateş ve uyku")
 	_check("uyku Gözcü Sırtı'na açılıyor, kayıt orada", current_scene != null and current_scene.scene_file_path == gozcu and _game.current_level() == gozcu)
-	await _until(func() -> bool: return not current_scene.player.input_locked, 600)
+	await _until(func() -> bool: return not current_scene.player.input_locked, 900)
 	_check("uyanınca gece ve kopuk ip", current_scene.get_node_or_null("KopukIp") != null)
 
 
@@ -241,9 +244,9 @@ func _test_retry() -> void:
 	for flag in ["giris:gb:alisti", "giris:gb:boz_at", "giris:gb:domuz"]:
 		_game.set_flag(flag)
 	await _open()
-	_check("yarım kalan oyun domuzun önünde, atlı", _p.horse != null and _level.progress() > 1030.0 and _level.progress() < 1046.0)
+	_check("yarım kalan oyun domuzun önünde, atlı", _p.horse != null and absf(_level.progress() - RETRY) < 12.0)
 	Input.action_press(&"move_left")
-	await _until(func() -> bool: return _level.arena.is_fighting and not _level.arena.is_blocked(), 900)
+	await _until(func() -> bool: return _level.arena.is_fighting and not _level.arena.is_blocked(), 2400)
 	Input.action_release(&"move_left")
 	_level.arena.boss.health.take_damage(200.0)
 	_p.health.take_damage(_p.health.current - 1.0)
@@ -253,11 +256,11 @@ func _test_retry() -> void:
 	await _until(func() -> bool: return not _p.is_dead(), 900)
 	await _frames(30)
 	var boar: Node = _level.arena.boss
-	_check("dövüşün başında, atlı, canı dolu", _p.horse != null and _level.progress() > 1030.0 and _level.progress() < 1046.0 and _p.health.current == _p.health.max_health)
+	_check("dövüşün başında, atlı, canı dolu", _p.horse != null and absf(_level.progress() - RETRY) < 12.0 and _p.health.current == _p.health.max_health)
 	_check("domuz baştan başlıyor", boar.health.current == boar.health.max_health and not _level.arena.is_fighting and _game.dropped_amount == 0)
 	_game.set_flag(_level.scene_file_path + ":yaban_domuzu")
 	await _open()
-	_check("yenildikten sonra dönen: beden yerinde, kor yanıyor, yol açık", _level.arena.boss.embers.reveal == 1.0 and _level.arena.exit_door.get_child(0).disabled and _level.progress() > 1140.0)
+	_check("yenildikten sonra dönen: beden yerinde, kor yanıyor, yol açık", _level.arena.boss.embers.reveal == 1.0 and _level.arena.exit_door.get_child(0).disabled and _level.progress() > 1310.0)
 
 
 ## Alp'in bastığı yerin ekrandaki yüksekliği, üstten px.

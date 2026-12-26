@@ -137,6 +137,34 @@ func sweep_scene(path: String, direction: int) -> void:
 	is_busy = false
 
 
+## Aynı yeri gösteren iki bölüm arasında görünmeden geçer: son kare donar, altında yeni bölüm açılır, kare yavaşça erir.
+func melt_scene(path: String, seconds: float) -> void:
+	if is_busy:
+		return
+	is_busy = true
+	await get_tree().process_frame
+	var headless := DisplayServer.get_name() == "headless"
+	var image := null if headless else get_viewport().get_texture().get_image()
+	if image != null and not image.is_empty():
+		_shot.texture = ImageTexture.create_from_image(image)
+		_shot.modulate.a = 1.0
+		var paint := _shot.material
+		_shot.material = null
+		_shot.show()
+		await _switch(path)
+		var tween := create_tween()
+		tween.tween_interval(0.12) # Yeni bölümün ilk kareleri yerine otursun
+		tween.tween_property(_shot, "modulate:a", 0.0, seconds)
+		await tween.finished
+		_shot.hide()
+		_shot.texture = null
+		_shot.modulate.a = 1.0
+		_shot.material = paint
+	else:
+		await _switch(path)
+	is_busy = false
+
+
 func _switch(path: String) -> void:
 	var packed: PackedScene = await _take(path)
 	var error := get_tree().change_scene_to_packed(packed) if packed != null else ERR_CANT_OPEN
