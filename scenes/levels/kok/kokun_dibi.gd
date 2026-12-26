@@ -191,6 +191,7 @@ func _choose(id: StringName) -> void:
 	stone_look.enabled = false
 	throne_look.enabled = false
 	hud.subtitle_label.hide()
+	hud.set_cinematic(true)
 	chosen.emit(id)
 	SonSahnesi.ending = id
 	await call("_end_" + id)
@@ -216,6 +217,9 @@ func _end_alp() -> void:
 ## Alp adını söyler, ruhunu bedenine bağlayan ip kopar. Beden diz çökmüş kalır, soluğu durur.
 func _end_kam() -> void:
 	player.set_physics_process(false)
+	var words := CanvasLayer.new() # Arayüz gizlidir, alp'in sözü görünür
+	add_child(words)
+	hud.subtitle_label.reparent(words)
 	hud.show_subtitle(name_line)
 	await _wait(2.6)
 	player.spirit.cord_color = Color(1, 1, 1, 0)

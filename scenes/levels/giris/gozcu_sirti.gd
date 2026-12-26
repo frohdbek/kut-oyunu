@@ -97,6 +97,7 @@ func _remember_dusk() -> void:
 
 func _wake_up() -> void:
 	GameManager.set_flag(AWAKE)
+	hud.set_cinematic(true)
 	player.input_locked = true
 	player.facing = 1
 	player.visual.set_facing(1)
@@ -108,6 +109,8 @@ func _wake_up() -> void:
 	player.set_physics_process(true)
 	player.visual.play(player.state_machine.current.name)
 	player.input_locked = false
+	hud.set_cinematic(false)
+	hud.show_title(display_name)
 
 
 ## Yarım kalan oyuna dönünce geride kalanlar açık durur.
@@ -405,6 +408,7 @@ func play_scene(id: StringName) -> void:
 	GameManager.set_flag(SCENE + id)
 	player.input_locked = true
 	player.velocity.x = 0.0
+	hud.set_cinematic(true)
 	_slide_bars(1.0)
 	for beat: Dictionary in GirisMetni.SCENES[id]:
 		await get_tree().create_timer(beat.at, false).timeout
@@ -425,6 +429,7 @@ func play_scene(id: StringName) -> void:
 		if beat.has("line"):
 			_say(beat.line, beat.get("speaker", false))
 	_slide_bars(0.0)
+	hud.set_cinematic(false)
 	player.input_locked = false
 	is_scene_playing = false
 

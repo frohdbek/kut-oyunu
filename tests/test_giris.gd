@@ -213,7 +213,9 @@ func _look() -> String:
 
 func _test_spirit() -> void:
 	_check("düşüş sahnesi başlıyor", await _pilot.walk(1, func() -> bool: return _level.is_scene_playing, 500))
+	_check("kopuş sahnesinde arayüz gizli", not _level.hud.visible)
 	await _until(func() -> bool: return not _level.is_scene_playing, 1200)
+	_check("sahneden sonra arayüz geri geliyor", _level.hud.visible)
 	_check("kopunca görünüşü değişiyor, bedeni diz çökmüş", _look() == "alp_uzun" and _p.visual.sprite.animation == &"Spirit")
 	_check("sahne bitince ruh dışarıda ve oyuncuda", _p.is_spirit_out() and not _p.input_locked and not _p.is_kut_bound)
 	_check("ilk düğüm bedenden erişiliyor", await _untie("Dugum1", 0))
