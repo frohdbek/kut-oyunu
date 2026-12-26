@@ -1,0 +1,5 @@
+# Doruk sahnesinin yeri açılır: soldaki kaya kalkar, oba ve göğe çekilen kutlar görünür. Çömlek sakin bir yere gelir (OT-131).
+fill 208 9 217 21 .
+fill 211 5 217 8 .
+move GirisComlek 2232 352
+set GirisComlek data=Resource("res://data/breakables/as_kabi.tres")

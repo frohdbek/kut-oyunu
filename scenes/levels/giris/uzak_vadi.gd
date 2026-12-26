@@ -24,16 +24,19 @@ extends Node2D
 @export var hill_scroll := 0.09
 @export var hill_horizon := 58.0 ## Tepenin sırtı ekran ortasından bu kadar aşağıda, px
 
+var lit := 1.0 ## Ocakların ışığı; kutları çekilince söner
 var burning := 0.0 ## 0 ocak ışıkları, 1 yangın
 
 var _time := 0.0
 
 @onready var tree: Node2D = $Tree
 @onready var oba: Node2D = $Oba
+@onready var _souls := KutGocu.new()
 
 
 func _ready() -> void:
 	process_priority = 200 # Kameradan sonra
+	add_child(_souls)
 
 
 func _process(delta: float) -> void:
@@ -45,6 +48,7 @@ func _process(delta: float) -> void:
 	tree.global_position = center + Vector2((tree_anchor - center.x) * tree_scroll, horizon)
 	oba.global_position = center + Vector2((oba_anchor - center.x) * oba_scroll, horizon)
 	var share := smoothstep(near_from, near_to, center.x) if near != null else 0.0
+	_souls.global_position = oba.global_position
 	oba.modulate.a = 1.0 - smoothstep(0.0, 0.5, share)
 	if near != null:
 		near.visible = share > 0.0
@@ -55,7 +59,7 @@ func _process(delta: float) -> void:
 	for i in oba.get_child_count():
 		var light: Sprite2D = oba.get_child(i)
 		var flicker := 1.0 if UI.is_calm() else 0.86 + 0.14 * sin(_time * (5.0 + i) + i * 2.3)
-		light.modulate = Color(lamp.lerp(fire, burning), lerpf(0.55, 0.9, burning) * flicker)
+		light.modulate = Color(lamp.lerp(fire, burning), lerpf(0.55 * lit, 0.9, burning) * flicker)
 		var size := lerpf(0.09, 0.34 + 0.1 * (i % 3), burning)
 		light.scale = Vector2(size, size * lerpf(1.0, 1.5, burning))
 
@@ -67,6 +71,12 @@ func fell(instant := false) -> void:
 	var tween := create_tween()
 	tween.tween_property(tree, "rotation_degrees", 88.0, fall_time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tween.tween_property(tree, "modulate:a", 0.0, 2.5)
+
+
+## Uyuyanların kutu göğe çekilir, ocaklar ardından söner.
+func rise_kuts() -> void:
+	_souls.rise()
+	create_tween().tween_property(self, "lit", 0.0, 7.0)
 
 
 func burn(instant := false) -> void:
