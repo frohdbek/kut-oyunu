@@ -17,6 +17,7 @@ lunge_speed = 0.0
 size = Vector2(124, 20)
 offset = Vector2(68, -10)
 animation = "bite"
+glint_offset = Vector2(100, -10)
 windup_sound = &"abirga_hiss"
 swing_sound = &"tail_whip"
 hit_stop_frames = 3
