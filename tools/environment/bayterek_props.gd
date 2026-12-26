@@ -17,7 +17,7 @@ const BARK: Array[Color] = [Color("4a4550"), Color("8d8890"), Color("c4c0bf"), C
 const KUT_LEAF: Array[Color] = [Color("17506e"), Color("2b8db0"), Color("63cfe4"), Color("d2f8ff")]
 const ROTTEN: Array[Color] = [Color("17120f"), Color("33281f"), Color("54432f"), Color("7d6748")]
 const CHICK: Array[Color] = [Color("0c0918"), Color("231c40"), Color("443a6e"), Color("8a7bb8")] ## Anasının tüyü, daha yumuşak
-const CHICK_DOWN: Array[Color] = [Color("443a6e"), Color("7b6d9c"), Color("b7a8c4"), Color("eadfe2")]
+const CHICK_DOWN: Array[Color] = [Color("352c50"), Color("61557c"), Color("9387a0"), Color("cfc3c8")]
 const KNOT := Color("08050c")
 const TWIG: Array[Color] = [Color("3b3230"), Color("6f6156"), Color("a5957f"), Color("d6c8aa")]
 const SIZES := { ## kare, ayak
@@ -41,7 +41,7 @@ var kind := "asili":
 
 func _init() -> void:
 	super()
-	rest = {wave = 0.0, airborne = true} # Basılan yerden aşağısı da çizilir
+	rest = {wave = 0.0, up = 0.0, chirp = 0.0, knot = 1.0, airborne = true} # Basılan yerden aşağısı da çizilir
 	kind = "asili"
 
 
@@ -54,7 +54,8 @@ func animations() -> Dictionary:
 			}
 		"yavru":
 			return {
-				Idle = {fps = 3.0, loop = true, frames = [pose({chirp = 0.0}), pose({chirp = 0.0, wave = 0.5})]},
+				Idle = {fps = 4.0, loop = true, frames = range(6).map(func(i: int) -> Dictionary: return pose({chirp = 0.0, wave = i / 6.0}))},
+				Free = {fps = 5.0, loop = true, frames = range(6).map(func(i: int) -> Dictionary: return pose({knot = 0.0, up = 1.0, chirp = [0.0, 0.0, 0.0, 0.5, 1.0, 0.6][i], wave = i / 6.0}))},
 				Chirp = {fps = 7.0, loop = true, frames = [pose({chirp = 1.0}), pose({chirp = 0.2, wave = 0.5}), pose({chirp = 1.0, wave = 0.25}), pose({chirp = 0.0, wave = 0.75})]},
 			}
 		"kut_dali":
@@ -298,40 +299,86 @@ func _kut_dali(canvas: Canvas, p: Dictionary) -> void:
 	canvas.outline(Color("1d2a45"))
 
 
-## Kara Kuş'un yavrusu: anası gibi kara mor, sarı gagalı, göğsü kabarık; kendi küçük yuvasında oturur, boynunda kara ip.
+## Kara Kuş'un yavrusu: anasının çengel gagası, çatık kaşı ve altın gözü; kirli havın arasından yeni teleği çıkmış, bitkin.
+## Boynundaki koca kara düğümün ağırlığıyla başı öne düşer (`knot`); öterken doğrulur (`chirp`), çözülünce boynu açılır.
 func _yavru(canvas: Canvas, p: Dictionary) -> void:
 	var chirp: float = p.get("chirp", 0.0)
-	var bob := sin(p.wave * TAU) * 1.0
+	var up: float = p.get("up", 0.0)
+	var breath := sin(p.wave * TAU)
 	for i in 26: # Yuvanın arka çeperi
 		var x := -25.0 + i * 2.0
 		canvas.line(Vector2(x, -4), Vector2(x + 7.0 * (noise(i, 2.0) - 0.5) * 2.0, -10 - noise(i, 4.0) * 4.0), ROTTEN[1 + i % 2])
-	for side: float in [-1.0, 1.0]: # Güdük kanatlar öterken çırpınır
-		canvas.cloth(PackedVector2Array([Vector2(-2 + 8 * side, -20), Vector2(-2 + (20 + chirp * 3.0) * side, -17 - chirp * 9.0), Vector2(-2 + 15 * side, -11), Vector2(-2 + 7 * side, -9)]), CHICK, 2)
-	canvas.ellipse(Vector2(-2, -14 + bob * 0.4), Vector2(12.5, 11), CHICK)
-	canvas.ellipse(Vector2(2, -11 + bob * 0.4), Vector2(7.5, 7.5), CHICK_DOWN)
-	for i in 14:
-		var at := Vector2(-12 + i * 1.7, -20 + noise(i, 2.0) * 13.0)
-		canvas.line(at, at + Vector2(-1, 2), CHICK[3] if i % 3 == 0 else CHICK[1], true)
-	var head := Vector2(6, -31 + bob - chirp * 2.0)
-	for i in 3: # Anasının sorgucunun küçüğü
-		canvas.capsule(head + Vector2(-5, -4), head + Vector2(-12 + i * 3.0, -9 - i * 2.0), 1.8, 0.7, CHICK)
-	canvas.ellipse(head, Vector2(8.6, 7.8), CHICK)
-	canvas.ellipse(head + Vector2(3, 1.5), Vector2(5, 4.5), CHICK_DOWN)
-	canvas.capsule(head + Vector2(7, 0.0 - chirp * 1.5), head + Vector2(15, 0.5 - chirp * 5.0), 2.8, 0.8, Palette.GOLD)
-	canvas.capsule(head + Vector2(6.5, 3.0 + chirp * 1.5), head + Vector2(12.5, 3.0 + chirp * 5.0), 2.2, 0.8, Palette.GOLD)
-	canvas.ellipse(head + Vector2(2.5, -1.5), Vector2(2.9, 3.0), [Color("120a18"), Color("120a18"), Color("120a18"), Color("2a1a38")] as Array[Color])
-	canvas.dot(head + Vector2(3, -3), Color("fff6d0"))
-	canvas.dot(head + Vector2(4, -3), Color("fff6d0"))
-	for i in 5: # Boynu boğan kara ip
-		canvas.line(Vector2(-3 + i * 3.5, -24 + bob * 0.5 + (i % 2)), Vector2(0 + i * 3.5, -23 + bob * 0.5 - (i % 2)), KNOT)
-		canvas.line(Vector2(-3 + i * 3.5, -23 + bob * 0.5 + (i % 2)), Vector2(0 + i * 3.5, -22 + bob * 0.5 - (i % 2)), KNOT)
+	var shoulder := Vector2(-2, -19 - breath * 0.7 - up * 2.0)
+	_quills(canvas, shoulder + Vector2(5, 1), Vector2(16, -13 - up * 6.0), Vector2(19, -6 - up * 5.0), 4, CHICK, p.wave) # Uzak kanat
+	for i in 4: # Kuyruğun yeni çıkan telekleri
+		var root := Vector2(-15, -12)
+		canvas.capsule(root, root + Vector2(-9 - i % 2 * 2.0, -5 + i * 3.0), 1.5, 0.7, CHICK)
+	canvas.merged([[Vector2(-12, -11), shoulder, 8.5, 8.0 + breath * 0.5], [shoulder, Vector2(3, -9), 8.0, 6.5]], CHICK_DOWN, CHICK_DOWN[0])
+	for i in 34: # Hav tutam tutam, dökülmüş
+		var at := Vector2(-18 + noise(i, 31.0) * 25.0, -24 + noise(i, 33.0) * 17.0)
+		canvas.line(at, at + Vector2(-2, 2), [CHICK_DOWN[3], CHICK_DOWN[1], CHICK[2]][i % 3], true)
+	for i in 9: # Sırtta teleklenen koyu yamalar
+		var at := Vector2(-17 + i * 2.1, -17 - sin(i / 8.0 * PI) * 7.0 - breath * 0.5)
+		canvas.capsule(at, at + Vector2(-5, 3.5), 2.0, 0.7, CHICK)
+	var head: Vector2 = Vector2(17, -26 + breath * 0.8).lerp(Vector2(11, -38 + breath * 0.4), maxf(up, chirp * 0.75))
+	var look := Vector2.from_angle(deg_to_rad(lerpf(24.0, -14.0, maxf(up, chirp))))
+	var top := Vector2(look.y, -look.x)
+	var throat: Vector2 = Vector2(5, -24).lerp(Vector2(5, -27), up)
+	canvas.merged([[shoulder + Vector2(1, 1), throat, 5.0, 3.0], [throat, head - look * 2.0, 3.0, 3.2]], CHICK_DOWN, CHICK_DOWN[0])
+	for i in 3: # Anasının sorgucu, daha seyrek; bitkinken yana yatar
+		var root := head + top * (4.0 - i) - look * (1.0 + i * 1.6)
+		canvas.capsule(root, root + (top * (0.15 + 0.7 * up - i * 0.15) - look).normalized() * (10.0 - i * 1.6), 1.3, 0.5, CHICK)
+	canvas.ellipse(head, Vector2(6.8, 5.8), CHICK)
+	canvas.ellipse(head - top * 3.0 - look * 1.0, Vector2(3.6, 2.4), CHICK_DOWN)
+	if chirp > 0.1:
+		var jaw := look.rotated(deg_to_rad(36.0 * chirp))
+		canvas.capsule(head + look * 3.5 - top * 2.0, head + look * 3.5 - top * 2.0 + jaw * 8.0, 1.8, 0.7, Palette.GOLD)
+		canvas.line(head + look * 6.0 - top * 1.8, head + look * 9.0 - top * (1.8 + chirp), Palette.CRIMSON[2])
+	canvas.merged([[head + look * 4.6 + top * 0.6, head + look * 10.0 + top * 0.6, 3.0, 2.4], [head + look * 10.0 + top * 0.6, head + look * 12.8 - top * 1.8, 2.4, 1.4],
+			[head + look * 12.8 - top * 1.8, head + look * 12.4 - top * 5.4, 1.4, 0.5]], Palette.GOLD, Palette.GOLD[0])
+	var eye := head + look * 2.0 + top * 0.6
+	canvas.ellipse(eye - top * 0.6, Vector2(2.3, 1.7 if up > 0.0 or chirp > 0.1 else 1.2), [Color("cf9836"), Color("ffd24a"), Color("ffd24a"), Color("ffd24a")] as Array[Color])
+	canvas.dot(eye + look * 0.8 - top * 0.6, Color("120a18"))
+	canvas.capsule(head - look * 1.5 + top * 3.8, head + look * 5.6 + top * 2.4, 1.3, 0.8, CHICK) # Çatık kaş
+	if p.get("knot", 1.0) > 0.0:
+		_kara_dugum(canvas, throat + Vector2(0, 1), breath)
 	for i in 44: # Yuvanın ön çeperi: örülmüş çalı
 		var x := -29.0 + i * 1.32
 		var dip := 1.0 - pow(absf(x) / 30.0, 2.0)
-		var from := Vector2(x, -2.0 - noise(i, 6.0) * 8.0 + dip * 1.5)
+		var from := Vector2(x, -2.0 - noise(i, 6.0) * 6.0 + dip * 1.5)
 		canvas.capsule(from, from + Vector2(8.0 * (1.0 if i % 2 == 0 else -1.0), noise(i, 8.0) * 4.0 - 2.5), 1.0, 0.7, ROTTEN if i % 3 else TIMBER)
-	canvas.cloth(PackedVector2Array([Vector2(-22, -2), Vector2(-18, -10), Vector2(-15, -6), Vector2(-12, -9), Vector2(-11, -2)]), Palette.BONE) # Kırık yumurta
+	_quills(canvas, shoulder + Vector2(-3, 2), Vector2(-15, -13 - up * 4.0 - chirp * 3.0), Vector2(-22, -6 - up * 6.0 - chirp * 5.0), 7, CHICK, p.wave) # Yakın kanat, yuvadan sarkar
 	canvas.outline()
+
+
+## Yavrunun kanadı: ince kemik, ucunda kınından yeni sıyrılan seyrek telekler.
+func _quills(canvas: Canvas, root: Vector2, elbow: Vector2, wrist: Vector2, count: int, ramp: Array[Color], wave: float) -> void:
+	for i in count:
+		var t := i / float(count - 1)
+		var from := root.lerp(elbow, 0.55 + t * 0.45).lerp(wrist, t * t)
+		var way := Vector2(signf(wrist.x - root.x) * (0.25 + t * 0.7), 1.0 - t * 0.35).normalized().rotated(sin(wave * TAU + i) * 0.04)
+		var long := 9.0 + t * 4.5 - (3.5 if i % 3 == 1 else 0.0)
+		canvas.line(from, from + way * 3.0, TWIG[3])
+		canvas.capsule(from + way * 2.5, from + way * long, 1.8, 0.7, ramp)
+	canvas.merged([[root, elbow, 2.8, 1.8], [elbow, wrist, 1.8, 1.1]], CHICK_DOWN, CHICK_DOWN[0])
+	for i in count: # Kolun üstüne inen kısa örtü telekleri
+		var t := (i + 0.5) / count
+		var from := root.lerp(elbow, t * 1.4) if t < 0.7 else elbow.lerp(wrist, (t - 0.7) * 3.0)
+		canvas.capsule(from + Vector2(0, -1), from + Vector2(signf(wrist.x - root.x) * 2.5, 4.0 + i % 2 * 1.5), 1.5, 0.6, ramp)
+
+
+## Boynu boğan kara düğüm: üst üste dolanmış kalın ip, iki ucu göğse sarkar; kenarında mor ışık.
+func _kara_dugum(canvas: Canvas, at: Vector2, sway: float) -> void:
+	var rope: Array[Color] = [KNOT, Color("0d0714"), Color("1a0f28"), Color("4b2a78")]
+	for i in 2:
+		var tip := at + Vector2(-3.5 + i * 6.5, 12.5 - i * 2.5) + Vector2(sway * 0.7, 0)
+		canvas.merged([[at + Vector2(-1 + i * 2.0, 3), at + Vector2(-3 + i * 5.5, 8), 1.7, 1.5], [at + Vector2(-3 + i * 5.5, 8), tip, 1.5, 0.8]], rope, Color("4b2a78"))
+	for ring: Array in [[Vector2(-1.5, -3.5), 0.5], [Vector2(0.5, 3.0), -0.35], [Vector2(0, 0), 0.15]]: # Boynu saran üç dolam
+		var dir := Vector2.from_angle(ring[1])
+		canvas.capsule(at + ring[0] - dir * 6.0, at + ring[0] + dir * 6.0, 2.1, 2.1, rope)
+	canvas.ellipse(at + Vector2(1, 0.5), Vector2(4.4, 4.0), rope)
+	canvas.line(at + Vector2(-2, -1), at + Vector2(3, 3), Color("7a45c0"))
+	canvas.line(at + Vector2(-1, 3), at + Vector2(3, -1.5), Color("7a45c0"))
 
 
 ## Yuvanın örgüsü: kalın dalların arasına geçirilmiş çalı; düzlüğün gerisinde alçak duvar.

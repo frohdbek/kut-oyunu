@@ -18,6 +18,13 @@ var _time := 0.0
 var _is_seen := false
 var _tug := -1.0 ## İpten anaya yürüyen parıltı (giriş sahnesi, çözülme)
 
+## Karanlıkta kendi rengini koruma payı (Eclipse açar)
+var shine := 0.0:
+	set(value):
+		shine = value
+		if is_node_ready():
+			sprite.modulate = Color.WHITE.lerp(Color(1.5, 1.5, 1.6), value)
+
 @onready var arena: BossArena = get_parent()
 @onready var sprite: AnimatedSprite2D = $Sprite
 
@@ -31,6 +38,11 @@ func _physics_process(delta: float) -> void:
 	if GameFeel.is_frozen():
 		return
 	_time += delta
+	if arena.is_defeated(): # Ana yenildi: düğüm bir daha bağlanmaz
+		if sprite.animation != &"Free":
+			sprite.play(&"Free")
+			queue_redraw()
+		return
 	if _tug >= 0.0:
 		_tug += delta / 1.1
 		if _tug > 1.0:
@@ -74,8 +86,11 @@ func _draw_cord(boss: KaraKus, tone: Color, alpha: float) -> void:
 		line.append(neck.lerp(to, t) + sag * 4.0 * t * (1.0 - t))
 	for i in line.size(): # Yuvanın içine gömülmesin
 		line[i].y = minf(line[i].y, -3.0)
-	draw_polyline(line, Color(0.04, 0.02, 0.07, alpha), 4.0)
-	draw_polyline(line, Color(tone, 0.85 * alpha), 2.0 if is_split() else 1.0)
+	if is_split(): # Tutulmanın karanlığında ip kendi ışığıyla yanar
+		draw_polyline(line, Color(tone, 0.16), 11.0)
+		draw_polyline(line, Color(tone, 0.28), 7.0)
+	draw_polyline(line, Color(0.04, 0.02, 0.07, alpha), 5.0 if is_split() else 4.0)
+	draw_polyline(line, tone.lightened(0.25) if is_split() else Color(tone, 0.85 * alpha), 2.5 if is_split() else 1.0)
 	if _tug >= 0.0:
 		var at := line[clampi(roundi(_tug * 24.0), 0, 24)]
 		for ring: Array in [[11.0, 0.25], [6.0, 0.5], [2.5, 1.0]]:
@@ -122,7 +137,7 @@ func untie() -> void:
 func hold(time: float) -> void:
 	_retie_left = time
 	_hold = time
-	sprite.play(&"Chirp")
+	sprite.play(&"Free")
 
 
 ## Giriş sahnesi: yavru öter, ip boynundan anaya doğru çekilir.

@@ -15,21 +15,61 @@ region = Rect2(0, 0, 100, 76)
 atlas = SubResource("lit")
 region = Rect2(100, 0, 100, 76)
 
-[sub_resource type="AtlasTexture" id="Chirp_0"]
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = SubResource("lit")
+region = Rect2(200, 0, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = SubResource("lit")
+region = Rect2(300, 0, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Idle_4"]
+atlas = SubResource("lit")
+region = Rect2(400, 0, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Idle_5"]
+atlas = SubResource("lit")
+region = Rect2(500, 0, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Free_0"]
 atlas = SubResource("lit")
 region = Rect2(0, 76, 100, 76)
 
-[sub_resource type="AtlasTexture" id="Chirp_1"]
+[sub_resource type="AtlasTexture" id="Free_1"]
 atlas = SubResource("lit")
 region = Rect2(100, 76, 100, 76)
 
-[sub_resource type="AtlasTexture" id="Chirp_2"]
+[sub_resource type="AtlasTexture" id="Free_2"]
 atlas = SubResource("lit")
 region = Rect2(200, 76, 100, 76)
 
-[sub_resource type="AtlasTexture" id="Chirp_3"]
+[sub_resource type="AtlasTexture" id="Free_3"]
 atlas = SubResource("lit")
 region = Rect2(300, 76, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Free_4"]
+atlas = SubResource("lit")
+region = Rect2(400, 76, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Free_5"]
+atlas = SubResource("lit")
+region = Rect2(500, 76, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Chirp_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 152, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Chirp_1"]
+atlas = SubResource("lit")
+region = Rect2(100, 152, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Chirp_2"]
+atlas = SubResource("lit")
+region = Rect2(200, 152, 100, 76)
+
+[sub_resource type="AtlasTexture" id="Chirp_3"]
+atlas = SubResource("lit")
+region = Rect2(300, 152, 100, 76)
 
 [resource]
 animations = [{
@@ -39,10 +79,45 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_5")
 }],
 "loop": true,
 "name": &"Idle",
-"speed": 3.0
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Free_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Free_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Free_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Free_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Free_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Free_5")
+}],
+"loop": true,
+"name": &"Free",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
