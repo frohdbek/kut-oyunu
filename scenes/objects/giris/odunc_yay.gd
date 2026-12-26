@@ -14,12 +14,14 @@ var _player: Player
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	_expect.call_deferred(bow)
 
 
 ## Yay artık işe yaramaz: eldeyse düşer.
 func spend() -> void:
 	is_spent = true
 	hide()
+	_expect(null)
 	if _player != null and _player.borrowed == bow:
 		_player.drop_borrowed()
 
@@ -34,6 +36,12 @@ func _on_body_entered(body: Node2D) -> void:
 		_player.borrowed_dropped.connect(_on_dropped)
 	hide()
 	taken.emit()
+
+
+func _expect(item: WeaponData) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player != null:
+		player.expect_borrow(item)
 
 
 func _on_dropped() -> void:

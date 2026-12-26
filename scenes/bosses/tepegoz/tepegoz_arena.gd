@@ -106,6 +106,8 @@ func set_spit_ready(ready: bool) -> void:
 		GameFeel.spawn_particles(self, $Hearth.global_position + Vector2(0, -30), 1, Color(1.0, 0.6, 0.2), 22)
 		AudioManager.play_at(&"broth_sizzle", $Hearth.global_position)
 	spit.enabled = ready and carrier == null
+	if ready:
+		_expect(spit_weapon)
 	$Hearth/Glow.visible = ready and carrier == null
 	if carrier == null and skewer.animation != &"Empty":
 		skewer.play(&"Hot" if _is_hot else &"Roast")
@@ -130,12 +132,19 @@ func _restore_spit() -> void:
 		holder.drop_borrowed()
 	_is_hot = false
 	_is_open = false
+	_expect(null)
 	if is_instance_valid(held):
 		held.hide()
 	stab_prompt.hide()
 	spit.enabled = false
 	$Hearth/Glow.hide()
 	skewer.play(&"Empty" if is_defeated() else &"Roast")
+
+
+func _expect(item: WeaponData) -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player != null:
+		player.expect_borrow(item)
 
 
 ## Şiş elden bırakıldı. Dev henüz görüyorsa ocağa döner, yeniden kapılır; kör ya da ölüyse yerde kalır.
@@ -175,4 +184,5 @@ func _on_boss_died(enemy: Enemy) -> void:
 	super(enemy)
 	if carrier != null:
 		carrier.drop_borrowed()
+	_expect(null)
 	get_tree().create_timer(3.5).timeout.connect(func() -> void: _hud().show_subtitle(UI.fill(HINTS[&"blade"])))

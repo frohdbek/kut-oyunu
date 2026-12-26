@@ -9,6 +9,7 @@ extends Area2D
 @export var exit_id := "" ## İki bölgedeki karşılıklı geçitlerde aynı olmalı
 @export var arrival_offset := Vector2(40, 0) ## Buradan çıkan oyuncunun yeri; alanın dışında olmalı
 @export var preload_reach := 960.0 ## Alp bu kadar yaklaşınca hedef bölüm yüklenmeye başlar, px
+@export var release_reach := 1440.0 ## Bu kadar uzaklaşınca yüklenen bölüm bırakılır, px
 
 @export_group("Ağız")
 @export var mouth_length := 0.0 ## Çıkıştan öteye boyanan yol, px; 0 ise ağız boyanmaz (açık bozkır)
@@ -19,6 +20,7 @@ extends Area2D
 const MOUTH_Z := 5 ## Alp ağzın içinde kaybolur: karakterlerin önünde
 
 var _player: Player
+var _is_near := false
 
 
 func _ready() -> void:
@@ -55,9 +57,13 @@ func _physics_process(_delta: float) -> void:
 		_player = get_tree().get_first_node_in_group(&"player") as Player
 		if _player == null:
 			return
-	if _player.global_position.distance_to(global_position) < preload_reach:
+	var gap := _player.global_position.distance_to(global_position)
+	if gap < (release_reach if _is_near else preload_reach):
+		_is_near = true
 		ScreenFade.preload_scene(target_level)
-		set_physics_process(false)
+	elif _is_near:
+		_is_near = false
+		ScreenFade.forget_scene(target_level)
 
 
 func _on_body_entered(body: Node2D) -> void:

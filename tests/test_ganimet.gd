@@ -180,6 +180,7 @@ func _test_armors() -> void:
 	_game.set_flag("armor:abasi")
 	_game.set_flag("armor:golge_zirhi")
 	_player.wear(abasi)
+	await _sheet_ready()
 	_check("keçe abayla mızraklı alp yosun rengi keçede", _player.visual.sprite.sprite_frames
 			== load("res://assets/sprites/alp_mizrak_abasi_frames.tres"))
 	var arrow: Resource = load("res://data/attacks/abasi_okcu_arrow.tres")
@@ -193,7 +194,7 @@ func _test_armors() -> void:
 	_check("gölge zırhı orta ağırlıkta", golge.weight == 1 and abasi.weight == 0)
 	for armor: Resource in [abasi, golge, load("res://data/armors/kuyak.tres")]:
 		for weapon_id in ["kilic", "balta", "mizrak"]:
-			_check("%s ile %s çizimi var" % [armor.id, weapon_id], armor.frames.has(weapon_id) and armor.frames[weapon_id] != null)
+			_check("%s ile %s çizimi var" % [armor.id, weapon_id], armor.sheets.has(weapon_id) and load(armor.sheets[weapon_id]) is SpriteFrames)
 
 
 func _test_rest_clears() -> void:
@@ -269,3 +270,10 @@ func _frames(count: int) -> void:
 func _check(label: String, passed: bool) -> void:
 	print("%s  %s" % ["OK  " if passed else "HATA", label])
 	_failures += int(not passed)
+
+
+## Çizim arka planda yüklenir; testte saat oyundan hızlı aktığı için gerçek zamanla beklenir.
+func _sheet_ready() -> void:
+	var limit := Time.get_ticks_msec() + 10000
+	while _player._sheet != "" and Time.get_ticks_msec() < limit:
+		await physics_frame

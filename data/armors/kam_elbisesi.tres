@@ -2,27 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/kam_elbisesi.png" id="icon"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_elbise_frames.tres" id="kilic"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_elbise_frames.tres" id="balta"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_mizrak_elbise_frames.tres" id="mizrak"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_elbise_frames.tres" id="comak"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_elbise_frames.tres" id="yay"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_gurz_elbise_frames.tres" id="gurz"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_sis_elbise_frames.tres" id="sis"]
 
 [resource]
 script = ExtResource("1")
 defense = 0.05
 spell_cost_cut = 0.2
 spirit_drain_cut = 0.25
-frames = Dictionary[String, SpriteFrames]({
-"kizgin_sis": ExtResource("sis"),
-"kilic": ExtResource("kilic"),
-"balta": ExtResource("balta"),
-"mizrak": ExtResource("mizrak"),
-"comak": ExtResource("comak"),
-"yay": ExtResource("yay"),
-"gurz": ExtResource("gurz")
+sheets = Dictionary[String, String]({
+"kizgin_sis": "res://assets/sprites/alp_sis_elbise_frames.tres",
+"kilic": "res://assets/sprites/alp_elbise_frames.tres",
+"balta": "res://assets/sprites/alp_balta_elbise_frames.tres",
+"mizrak": "res://assets/sprites/alp_mizrak_elbise_frames.tres",
+"comak": "res://assets/sprites/alp_comak_elbise_frames.tres",
+"yay": "res://assets/sprites/alp_yay_elbise_frames.tres",
+"gurz": "res://assets/sprites/alp_gurz_elbise_frames.tres"
 })
 id = "kam_elbisesi"
 display_name = "Kam Elbisesi"

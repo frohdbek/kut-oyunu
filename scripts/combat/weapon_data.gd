@@ -1,7 +1,7 @@
 class_name WeaponData
 extends ItemData
 
-@export var frames: SpriteFrames ## Bu silahı taşıyan alp
+@export_file("*.tres") var sheet := "" ## Bu silahı taşıyan alp çizimi; yolu durur, çizimi gerekince `AlpSheets` yükler
 @export var slash_color := Color(0.66, 0.78, 0.96, 0.7) ## Havadaki izin rengi
 @export_range(0.05, 0.9) var slash_thickness := 0.28
 @export var light_combo: Array[AttackData] = []
@@ -15,6 +15,12 @@ extends ItemData
 @export var charge_time := 0.7 ## Ağır saldırının tam şarj süresi, sn
 @export var hold_stamina := 0.0 ## Doluysa ağır saldırı tuş bırakılana kadar gerili kalır ve saniyede bunca stamina yer (yay)
 @export var charge_multiplier := 1.6 ## Tam şarjda hasar çarpanı
+
+
+## Çizimin kendisi; bellekte değilse o anda yüklenir (araçlar ve testler için).
+var frames: SpriteFrames:
+	get:
+		return load(sheet)
 
 
 func all_attacks() -> Array[AttackData]:

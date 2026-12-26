@@ -12,13 +12,12 @@
 [ext_resource type="Resource" path="res://data/attacks/comak_roll.tres" id="roll"]
 [ext_resource type="Resource" path="res://data/attacks/comak_execute.tres" id="execute"]
 
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_frames.tres" id="frames"]
 [ext_resource type="Resource" path="res://data/attacks/comak_ride.tres" id="ride"]
 
 [resource]
 script = ExtResource("1")
 id = "comak"
-frames = ExtResource("frames")
+sheet = "res://assets/sprites/alp_comak_frames.tres"
 display_name = "Çomak"
 description = "Çobanın eğri başlı ardıç çomağı. Vurmayı bilen yiğide çomak, ok ve kılıçtan iyidir, derlerdi.\n\nKısa ve hızlıdır, kesmez, ezer: her vuruşu duruşu kırar, ağır vuruşu kalkanı sarsar."
 icon = ExtResource("icon")

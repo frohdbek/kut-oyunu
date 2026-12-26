@@ -84,8 +84,13 @@ var is_kut_bound := false:
 	set(value):
 		is_kut_bound = value
 		if is_node_ready():
+			AlpSheets.take(armor.sheet_for(weapon, value)) # Öbür hâli bir kare bile görünmesin
 			_show_weapon()
 var borrowed: WeaponData ## Savaş içinde kapılan silah (kızgın şiş); yuvalara ve kayda girmez
+var _sheet := "" ## Yüklenmesi beklenen çizim; gelene kadar eskisi görünür
+var _expected: WeaponData ## Az sonra ele alınabilecek ödünç silah
+var _tried_weapon: WeaponData ## Heybe'de seçili satır
+var _tried_armor: ArmorData
 var _in_spirit_sight := false
 var _coyote_left := 0.0
 var _air_attack_used := false
@@ -145,7 +150,6 @@ func _ready() -> void:
 	state_machine.state_changed.connect(_play_state_sound)
 	state_machine.state_changed.connect(_react_to_state)
 	visual.sprite.frame_changed.connect(_play_step)
-	state_machine.start()
 	_fill_slots()
 	weapon = slot_weapon(GameManager.active_slot)
 	if weapon == null:
@@ -156,6 +160,7 @@ func _ready() -> void:
 		if owned.id == GameManager.armor_id:
 			armor = owned
 	_show_weapon()
+	state_machine.start()
 	GameFeel.warm_up.call_deferred(get_parent(), weapon.light_combo[0])
 
 
@@ -190,6 +195,7 @@ func _physics_process(delta: float) -> void:
 	visual.set_facing(facing)
 	visual.set_motion(velocity.x * facing)
 	visual.set_status(is_invulnerable, charge)
+	_show_sheet(hitbox.phase != Hitbox.Phase.IDLE)
 	visual.show_attack(hitbox)
 
 
@@ -747,6 +753,7 @@ func stow_weapon(new_weapon: WeaponData) -> void:
 	var empty := GameManager.weapon_slots.find("")
 	if empty != -1 and new_weapon.id not in GameManager.weapon_slots:
 		GameManager.weapon_slots[empty] = new_weapon.id
+		_keep_sheets()
 		weapon_changed.emit(weapon)
 
 
@@ -1097,9 +1104,55 @@ func _release_input() -> void:
 
 
 func _show_weapon() -> void:
-	visual.set_frames(armor.frames_for(weapon, is_kut_bound))
+	_sheet = armor.sheet_for(weapon, is_kut_bound)
+	if visual.sprite.sprite_frames == null: # Bölüm kurulurken arka plan yüklemesi beklenmez: motor o sırada yarım sahneyi çizer
+		AlpSheets.take(_sheet)
+	_keep_sheets()
+	_show_sheet()
 	visual.slash_color = weapon.slash_color
 	visual.slash_thickness = weapon.slash_thickness
+
+
+## Beklenen çizim hazırsa gösterir. Saldırı eski silahla başlamaz: `must` yüklemenin bitmesini bekler.
+func _show_sheet(must := false) -> void:
+	if _sheet.is_empty():
+		return
+	var frames := AlpSheets.take(_sheet) if must else AlpSheets.find(_sheet)
+	if frames != null:
+		_sheet = ""
+		visual.set_frames(frames)
+
+
+## Bellekte duracak çizimler: iki yuva, eldeki, beklenen ödünç silah ve Heybe'de seçili olan.
+func _keep_sheets() -> void:
+	var paths: Array[String] = []
+	for item: WeaponData in [weapon, slot_weapon(0), slot_weapon(1), _expected]:
+		if item != null:
+			paths.append(armor.sheet_for(item))
+			if is_kut_bound:
+				paths.append(armor.sheet_for(item, true))
+	if _tried_weapon != null:
+		paths.append(armor.sheet_for(_tried_weapon, is_kut_bound))
+	if _tried_armor != null:
+		paths.append(_tried_armor.sheet_for(weapon, is_kut_bound))
+	AlpSheets.keep(paths)
+
+
+## Heybe'de seçilen silahın ya da zırhın çizimini arka planda hazırlar; başka eşyada bırakır.
+func prepare_look(item: ItemData) -> void:
+	var tried_weapon := item as WeaponData
+	var tried_armor := item as ArmorData
+	if tried_weapon != _tried_weapon or tried_armor != _tried_armor:
+		_tried_weapon = tried_weapon
+		_tried_armor = tried_armor
+		_keep_sheets()
+
+
+## Yerde ya da ocakta duran ödünç silahın çizimi önceden hazır olsun; artık alınamazsa null.
+func expect_borrow(item: WeaponData) -> void:
+	if item != _expected:
+		_expected = item
+		_keep_sheets()
 
 
 ## Silah yalnızca boştayken değişir; saldırı sırasında basılan tuş kısa süre bekler.

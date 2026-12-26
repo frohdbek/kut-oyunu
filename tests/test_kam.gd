@@ -235,7 +235,7 @@ func _test_distinct() -> void:
 	for item: Resource in _player.spells:
 		_check("%s: kendi hareketi bütün sayfalarda" % item.display_name, _player.weapons.all(func(w: Resource) -> bool:
 			return w.frames.has_animation("Cast_" + item.id)) and _player.armors.slice(1).all(func(a: Resource) -> bool:
-			return a.frames.values().all(func(f: SpriteFrames) -> bool: return f.has_animation("Cast_" + item.id))))
+			return a.sheets.values().all(func(f: String) -> bool: return load(f).has_animation("Cast_" + item.id))))
 		sounds[item.sounds[0]] = true
 	_check("altı büyünün altı ayrı sesi var", sounds.size() == _player.spells.size() and sounds.size() == 6)
 

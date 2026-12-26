@@ -232,7 +232,7 @@ func _rewards() -> void:
 	for name: String in mace.light_combo.map(func(a: Resource) -> String: return a.animation):
 		_check("gürz çizimi: %s" % name, mace.frames.has_animation(name + "_windup") and mace.frames.has_animation(name + "_active"))
 	for armor: Resource in _player.armors.slice(1):
-		_check("%s: her silah için çizim" % armor.id, _player.weapons.all(func(w: Resource) -> bool: return armor.frames.has(w.id)))
+		_check("%s: her silah için çizim" % armor.id, _player.weapons.all(func(w: Resource) -> bool: return armor.sheets.has(w.id) and ResourceLoader.exists(armor.sheets[w.id])))
 	var knot: Node2D = _level.get_node("YelDugumu")
 	_player.respawn(Vector2(30 * 16, 112 * 16 - 2))
 	_player.facing = -1

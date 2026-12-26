@@ -2,27 +2,20 @@
 
 [ext_resource type="Script" path="res://scripts/items/armor_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/abasi.png" id="icon"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_abasi_frames.tres" id="sword"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_balta_abasi_frames.tres" id="axe"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_mizrak_abasi_frames.tres" id="spear"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_comak_abasi_frames.tres" id="club"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_yay_abasi_frames.tres" id="bow"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_gurz_abasi_frames.tres" id="gurz"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_sis_abasi_frames.tres" id="sis"]
 
 [resource]
 script = ExtResource("1")
 defense = 0.08
 weight = 0
 projectile_defense = 0.4
-frames = Dictionary[String, SpriteFrames]({
-"balta": ExtResource("axe"),
-"comak": ExtResource("club"),
-"gurz": ExtResource("gurz"),
-"kizgin_sis": ExtResource("sis"),
-"kilic": ExtResource("sword"),
-"mizrak": ExtResource("spear"),
-"yay": ExtResource("bow")
+sheets = Dictionary[String, String]({
+"balta": "res://assets/sprites/alp_balta_abasi_frames.tres",
+"comak": "res://assets/sprites/alp_comak_abasi_frames.tres",
+"gurz": "res://assets/sprites/alp_gurz_abasi_frames.tres",
+"kizgin_sis": "res://assets/sprites/alp_sis_abasi_frames.tres",
+"kilic": "res://assets/sprites/alp_abasi_frames.tres",
+"mizrak": "res://assets/sprites/alp_mizrak_abasi_frames.tres",
+"yay": "res://assets/sprites/alp_yay_abasi_frames.tres"
 })
 id = "abasi"
 display_name = "Keçe aba"

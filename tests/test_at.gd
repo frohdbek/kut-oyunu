@@ -47,8 +47,8 @@ func _test_drawings() -> void:
 	for weapon: Resource in _player.weapons:
 		var sheets: Array = [weapon.frames]
 		for armor: Resource in _player.armors:
-			if armor.frames.has(weapon.id):
-				sheets.append(armor.frames[weapon.id])
+			if armor.sheets.has(weapon.id):
+				sheets.append(armor.frames_for(weapon))
 		for frames: SpriteFrames in sheets:
 			for animation in ["Ride", "Ride_move", "ride_windup", "ride_active", "ride_recovery"]:
 				if not frames.has_animation(animation):

@@ -12,13 +12,12 @@
 [ext_resource type="Resource" path="res://data/attacks/sword_roll.tres" id="roll"]
 [ext_resource type="Resource" path="res://data/attacks/sword_execute.tres" id="execute"]
 
-[ext_resource type="SpriteFrames" path="res://assets/sprites/alp_uzun_frames.tres" id="frames"]
 [ext_resource type="Resource" path="res://data/attacks/sword_ride.tres" id="ride"]
 
 [resource]
 script = ExtResource("1")
 id = "kilic"
-frames = ExtResource("frames")
+sheet = "res://assets/sprites/alp_uzun_frames.tres"
 display_name = "Kılıç"
 description = "Alp'in eğri kılıcı. Ne hafif ne ağır, ne uzun ne kısa.\n\nKutu bedeninden kopan alp onu bırakmadı; el, ruhtan önce kabzayı tanır."
 icon = ExtResource("icon")

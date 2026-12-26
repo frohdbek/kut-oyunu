@@ -17,7 +17,7 @@ var _is_closed := false ## Kapanışta süren yüklemeler bitti
 
 var _black := ColorRect.new()
 var _shot := TextureRect.new()
-var _requested: Dictionary[String, bool] = {}
+var _requested: Dictionary[String, bool] = {} ## Yol → hâlâ isteniyor mu
 
 
 func _ready() -> void:
@@ -53,6 +53,14 @@ func _exit_tree() -> void:
 	guard.wait_to_finish()
 
 
+## İstenmeyen yükleme bitince alınıp bırakılır; alınmayan sonuç bütün çizimleriyle bellekte kalırdı.
+func _process(_delta: float) -> void:
+	for path: String in _requested.keys():
+		if not _requested[path] and ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			ResourceLoader.load_threaded_get(path)
+			_requested.erase(path)
+
+
 func _guard_exit(deadline: int) -> void:
 	while not _is_closed:
 		if Time.get_ticks_msec() > deadline:
@@ -68,14 +76,23 @@ func _input(_event: InputEvent) -> void:
 
 ## Bölümü arka planda yüklemeye başlar; geçide varılınca hazır olur.
 func preload_scene(path: String) -> void:
-	if path.is_empty() or _requested.has(path) or ResourceLoader.has_cached(path):
+	if _requested.has(path):
+		_requested[path] = true
+		return
+	if path.is_empty() or ResourceLoader.has_cached(path):
 		return
 	if ResourceLoader.load_threaded_request(path) == OK:
 		_requested[path] = true
 
 
+## Alp geçitten uzaklaştı: bölüm artık bellekte beklemez.
+func forget_scene(path: String) -> void:
+	if _requested.has(path):
+		_requested[path] = false
+
+
 func is_preloading(path: String) -> bool:
-	return _requested.has(path)
+	return _requested.get(path, false)
 
 
 ## Ekranı karartır, sahneyi değiştirir, duraklatmayı kaldırır ve yeniden açar.
@@ -123,8 +140,11 @@ func sweep_scene(path: String, direction: int) -> void:
 func _switch(path: String) -> void:
 	var packed: PackedScene = await _take(path)
 	var error := get_tree().change_scene_to_packed(packed) if packed != null else ERR_CANT_OPEN
+	packed = null
 	if error == OK:
 		await get_tree().scene_changed
+		for other: String in _requested:
+			_requested[other] = false # Yeni bölümün geçitleri gerekeni yeniden ister
 	else:
 		push_error("Sahne açılamadı: %s (%s)" % [path, error_string(error)])
 
@@ -132,6 +152,7 @@ func _switch(path: String) -> void:
 ## Önceden istenmişse arka plandaki yüklemeyi alır (bitmediyse `load_timeout` kadar bekler), yoksa hemen yükler.
 func _take(path: String) -> PackedScene:
 	if _requested.has(path):
+		_requested[path] = true
 		var deadline := Time.get_ticks_msec() + int(load_timeout * 1000.0)
 		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			if Time.get_ticks_msec() >= deadline:

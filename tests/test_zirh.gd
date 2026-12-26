@@ -77,10 +77,12 @@ func _test_pickup() -> void:
 	await _frames(10)
 	_check("kuyak alınıp giyiliyor", _player.armor.id == "kuyak" and _game.has_flag("armor:kuyak")
 			and not _level.has_node("FallenKuyak"))
+	await _sheet_ready()
 	_check("çizim kuyaklı alp'e dönüyor",
 			_player.visual.sprite.sprite_frames == load("res://assets/sprites/alp_kuyak_frames.tres"))
 	_game.set_flag("weapon:balta")
 	_player.take_weapon(load("res://data/weapons/axe.tres"))
+	await _sheet_ready()
 	_check("baltayla kuyaklı baltalı alp çiziliyor",
 			_player.visual.sprite.sprite_frames == load("res://assets/sprites/alp_balta_kuyak_frames.tres"))
 	await _tap(KEY_F)
@@ -103,6 +105,7 @@ func _test_heybe() -> void:
 	_check("kuyak ağır yazıyor", heybe._stats(heybe.items[1]).contains("Ağır"))
 	heybe.select(0)
 	await _tap(KEY_ENTER)
+	await _sheet_ready()
 	_check("Enter kaftanı giydiriyor", _player.armor.id == "kaftan" and _game.armor_id == "kaftan"
 			and _player.visual.sprite.sprite_frames == load("res://assets/sprites/alp_uzun_frames.tres"))
 	await _tap(KEY_I)
@@ -200,3 +203,10 @@ func _frames(count: int) -> void:
 func _check(label: String, passed: bool) -> void:
 	print("%s  %s" % ["OK  " if passed else "HATA", label])
 	_failures += int(not passed)
+
+
+## Çizim arka planda yüklenir; testte saat oyundan hızlı aktığı için gerçek zamanla beklenir.
+func _sheet_ready() -> void:
+	var limit := Time.get_ticks_msec() + 10000
+	while _player._sheet != "" and Time.get_ticks_msec() < limit:
+		await physics_frame

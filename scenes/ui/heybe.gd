@@ -106,6 +106,7 @@ func close() -> void:
 	hide()
 	if _player != null:
 		_player.input_locked = false
+		_player.prepare_look(null)
 
 
 func show_tab(new_tab: int) -> void:
@@ -247,6 +248,8 @@ func _refresh() -> void:
 	belt_row.visible = tab == Tab.GOODS
 	_keep_in_view.call_deferred()
 	_show_details(selected())
+	if _player != null and visible:
+		_player.prepare_look(selected())
 
 
 ## Uzun listede seçili satır görünür kalır.
