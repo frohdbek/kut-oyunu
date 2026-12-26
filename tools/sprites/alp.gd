@@ -74,14 +74,39 @@ func _stick(canvas: Canvas, hand: Vector2, angle: float, burning := false) -> vo
 			canvas.ellipse(at, Vector2(2.6 - i * 0.45, 1.6), FIRE)
 
 
+## Yürüyüş: topuk önce basar, ayak yere oturur, parmak ucundan itilir. Gövde ağır salınır, baş ve kılıç sabit kalır.
+func _stroll(base: Dictionary, count: int, stride: float, lift: float, arm_swing: float) -> Array:
+	var frames := []
+	for i in count:
+		var phase := float(i) / count
+		var near := _stroll_foot(phase, stride, lift)
+		var far := _stroll_foot(fposmod(phase + 0.5, 1.0), stride, lift)
+		var swing := cos(phase * TAU)
+		var sink := cos(phase * TAU * 2.0) # Ayaklar açıkken gövde iner
+		frames.append(pose({
+			near_foot = Vector2(near.x, near.y), near_toe = near.z, far_foot = Vector2(far.x, far.y), far_toe = far.z,
+			hip = base.hip + Vector2(0, 0.7 * sink), lean = base.lean + sink * 1.2, head = -sink * 1.2,
+			hand = base.hand + Vector2(-swing * arm_swing, -absf(swing) * 0.5), far_hand = base.far_hand + Vector2(swing * arm_swing, -absf(swing) * 0.5),
+			blade = base.blade + swing * 3.0, sway = base.sway + sin(phase * TAU * 2.0) * 0.7,
+		}, base))
+	return frames
+
+
+func _stroll_foot(phase: float, stride: float, lift: float) -> Vector3:
+	if phase < 0.5: # Yerde: hız sabittir, ayak kaymaz
+		var ground := phase / 0.5
+		return Vector3(lerpf(stride, -stride, ground), 0.0, lerpf(-16.0, 0.0, minf(ground / 0.2, 1.0)) + 34.0 * smoothstep(0.55, 1.0, ground))
+	var air := (phase - 0.5) / 0.5
+	return Vector3(lerpf(-stride, stride, smoothstep(0.0, 1.0, air)), -sin(air * PI) * lift, lerpf(38.0, -16.0, smoothstep(0.1, 0.9, air)))
+
+
 func animations() -> Dictionary:
 	var stand := rest
 	var ready := pose({hip = Vector2(0, -18.5), lean = 8.0, near_foot = Vector2(-8, 0), far_foot = Vector2(7, 0)})
 	return {
 		Idle = {fps = 5.0, loop = true, frames = _idle(stand)},
-		Run = {fps = 14.0, loop = true, frames = gait(
-				pose({hip = Vector2(0, -19.0), lean = 12.0, hand = Vector2(1, 11), far_hand = Vector2(2, 10), blade = 112.0, sway = 2.0}),
-				8, 11.0, 7.0, 0.42, 0.9, 5.0)},
+		Run = {fps = 14.8, loop = true, frames = _stroll(
+				pose({hip = Vector2(0, -20.2), lean = 7.0, hand = Vector2(-1, 11), far_hand = Vector2(3, 10), blade = 122.0, sway = 1.6}), 8, 13.5, 5.0, 3.2)},
 		Sprint = {fps = 18.0, loop = true, frames = gait(
 				pose({hip = Vector2(0, -18.5), lean = 24.0, head = -6.0, hand = Vector2(-5, 9), far_hand = Vector2(2, 9), blade = 250.0, sway = 4.5}),
 				8, 12.5, 9.0, 0.36, 1.2, 6.0)},
