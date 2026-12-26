@@ -1,0 +1,19 @@
+# Gözcü Sırtı, beşinci tur (OT-127, 129, 131, 132). Eski harita üstüne bir kez uygulanır; sütunlar sağdan sola açılır.
+stretch 97 8
+stretch 50 6
+stretch 17 18
+# Ateşin başı gün batımının sonuyla karosu karosuna aynıdır
+move KopukIp 256 320
+move KopukIpSozu 256 300
+# Balballar uyanmaz: aralarında uzaktan görülen gölgeler durur
+remove Balbal1
+remove Balbal2
+add BalbalYeni1 res://scenes/objects/decor/balbal.tscn 2128 352
+add BalbalYeni2 res://scenes/objects/decor/balbal.tscn 2224 352
+add OncuGolge1 res://scenes/enemies/kara_golge/kara_golge.tscn 2064 352 start_facing=1
+add OncuGolge2 res://scenes/enemies/kara_golge/kara_golge.tscn 2176 352 start_facing=1
+add OncuGolge3 res://scenes/enemies/kara_golge/kara_golge.tscn 2248 352 start_facing=-1
+set KalkanliGolge1 start_facing=1
+add GirisComlek res://scenes/objects/breakables/breakable.tscn 2792 352 data=Resource("res://data/breakables/as_kabi.tres") sure_coins=2
+set UzakVadi tree_anchor=4687.0 tree_scroll=0.06 oba_anchor=2853.0 near_anchor=5734.0 near_from=4842.0 near_to=5664.0
+set AtAlistirma range_to=5112.0
