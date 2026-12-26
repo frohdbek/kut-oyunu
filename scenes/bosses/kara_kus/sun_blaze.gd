@@ -25,6 +25,7 @@ var _cover := Node2D.new() ## Gölgeler ışığın üstüne değil, önüne çi
 
 ## Biri alp'in bir yanında, öbürü ötesinde iki gölge; ikisi de koşarak yetişilir uzaklıktadır.
 func begin(target_x: float, left: float, right: float) -> void:
+	warn_time = GameManager.warn_time(warn_time)
 	_bounds = Vector2(left + shade_half, right - shade_half)
 	var side := 1.0 if randf() < 0.5 else -1.0
 	for offset: float in [side * randf_range(90.0, 150.0), -side * randf_range(190.0, 250.0)]:
@@ -72,7 +73,7 @@ func _physics_process(delta: float) -> void:
 	if player == null or player.is_dead() or is_shaded(player.global_position.x) or _tick_left > 0.0:
 		return
 	_tick_left = tick
-	player.health.take_damage(damage)
+	player.wound(damage)
 	player.visual.pulse(light, 0.9)
 	GameFeel.spawn_particles(get_parent(), player.global_position + Vector2(0, -24), -player.facing, light, 5)
 	AudioManager.play_at(&"broth_sizzle", player.global_position)

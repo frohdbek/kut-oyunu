@@ -3,6 +3,10 @@ extends Node
 
 signal kut_changed(amount: int)
 signal flag_set(flag: String)
+signal difficulty_changed(health_ratio: float) ## Düşman canının yeni düzeyde eskisine oranı
+
+enum Difficulty { EASY, NORMAL, HARD }
+const RULES: Array[DifficultyData] = [preload("res://data/difficulty/kolay.tres"), preload("res://data/difficulty/orta.tres"), preload("res://data/difficulty/zor.tres")]
 
 const PROGRESSION: ProgressionData = preload("res://data/progression.tres")
 const START_LEVEL := "res://scenes/levels/giris/gun_batimi.tscn" ## Yeni oyunun başı: nöbetten önceki gün batımı
@@ -33,6 +37,7 @@ const REMOVED_TREES := {
 }
 
 var kut := 0
+var difficulty: int = Difficulty.HARD ## Zorluktan önceki kayıtlar Zor sayılır
 ## Özellik adı → satın alınan seviye sayısı.
 var levels: Dictionary[StringName, int] = {}
 var weapon_slots: Array[String] = ["", ""] ## İki eldeki silahlar; F aralarında geçer
@@ -78,8 +83,27 @@ var travel_mounted := false ## Oyuncu bölge geçişine atlı girdi
 var travel_speed := 0.0 ## Geçide giriş hızı; alp öbür yanda bu hızla, aynı yöne yürümeye devam eder
 
 
-func new_game() -> void:
+## Seçili zorluğun sayıları.
+func rules() -> DifficultyData:
+	return RULES[difficulty]
+
+
+func set_difficulty(level: int) -> void:
+	if level == difficulty:
+		return
+	var before := rules().enemy_health
+	difficulty = clampi(level, 0, RULES.size() - 1)
+	difficulty_changed.emit(rules().enemy_health / before)
+
+
+## Uyarı süresi: zorluk düştükçe uzar.
+func warn_time(seconds: float) -> float:
+	return seconds * rules().warning
+
+
+func new_game(level: int = Difficulty.HARD) -> void:
 	from_dict({})
+	difficulty = level
 	set_flag(GIRIS)
 	set_flag(SUNSET)
 
@@ -259,6 +283,7 @@ func knows_drum() -> bool:
 func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
+		"difficulty": difficulty,
 		"levels": levels.duplicate(),
 		"weapon_slots": weapon_slots.duplicate(),
 		"active_slot": active_slot,
@@ -284,6 +309,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(data: Dictionary) -> void:
 	kut = int(data.get("kut", 0))
+	difficulty = clampi(int(data.get("difficulty", Difficulty.HARD)), 0, RULES.size() - 1)
 	travel_exit = ""
 	travel_post = ""
 	travel_mounted = false

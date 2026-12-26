@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	match state:
 		Beat.WAITING:
 			if _left <= 0.0:
-				_enter(Beat.MARKED, mark_time)
+				_enter(Beat.MARKED, GameManager.warn_time(mark_time))
 		Beat.MARKED:
 			if _left <= 0.0:
 				_strike()
@@ -76,7 +76,7 @@ func _strike() -> void:
 
 func _draw() -> void:
 	if state == Beat.MARKED:
-		var heat := 1.0 - _left / mark_time
+		var heat := 1.0 - _left / GameManager.warn_time(mark_time)
 		var half := width * 0.5
 		for i in 3: # Zeminde daralan halka
 			var spread := half * (1.0 + (1.0 - heat) * 0.6) - i * 4.0

@@ -21,6 +21,7 @@ func launch(new_attack: AttackData, _direction: Vector2) -> void:
 	var found := get_world_2d().direct_space_state.intersect_ray(query)
 	if not found.is_empty():
 		global_position.y = found.position.y
+	warn_time = GameManager.warn_time(warn_time)
 	lifetime = warn_time + up_time
 	monitoring = false
 	AudioManager.play_at(&"stone_crack", global_position)

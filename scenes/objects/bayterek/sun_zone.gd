@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	if not _has_spoken and not first_words.is_empty() and owner is Level:
 		(owner as Level).hud.show_subtitle(first_words)
 	_has_spoken = true
-	player.health.take_damage(damage)
+	player.wound(damage)
 	if player.health.is_empty():
 		player.die()
 

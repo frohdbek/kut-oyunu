@@ -813,7 +813,7 @@ func _fall_from_horse(hit: HitInfo) -> Hurtbox.Result:
 	var old := horse
 	dismount()
 	old.startle()
-	health.take_damage(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
+	wound(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
 	visual.take_hit(hit)
 	AudioManager.play_at(&"hurt", global_position)
 	velocity = Vector2(hit.direction * stats.ride_fall_knockback, -120.0)
@@ -830,7 +830,7 @@ func ride_guard_left() -> int:
 
 ## Yele Bağı tutar: alp yaralanır ve sendeler ama eyerde kalır.
 func _brace_on_horse(hit: HitInfo) -> Hurtbox.Result:
-	health.take_damage(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
+	wound(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
 	if is_dead():
 		return _fall_from_horse(hit)
 	_ride_guard_used += 1
@@ -932,11 +932,16 @@ func weapon_power() -> float:
 
 
 ## Vuruşun zehri kana karışır; takı (Arbağ) hem gücünü hem süresini düşürür.
+## Düşmanın ve tuzağın verdiği hasar; zorluk payını burada alır. Düşüş ve ölüm buradan geçmez.
+func wound(amount: float) -> void:
+	health.take_damage(amount * GameManager.rules().damage_taken)
+
+
 func _take_poison(hit: HitInfo) -> void:
 	if hit.attack == null or is_dead():
 		return
 	var resist := 1.0 - minf(talisman_total(&"poison_resist"), 1.0)
-	poison.infect(hit.attack.poison * resist, hit.attack.poison_time * lerpf(1.0, resist, 0.5))
+	poison.infect(hit.attack.poison * resist * GameManager.rules().damage_taken, hit.attack.poison_time * lerpf(1.0, resist, 0.5))
 
 
 ## Zehir son canı götürdü.
@@ -957,7 +962,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return _brace_on_horse(hit) if ride_guard_left() > 0 else _fall_from_horse(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"
 	var guarded := boons.is_guarded() and not is_empty_body
-	health.take_damage(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body)
+	wound(hit.damage * (stats.body_hit_multiplier if is_empty_body else 1.0) * armor_ratio(hit) * talisman_ratio(hit, is_empty_body)
 			* (1.0 - boons.guard_ratio if guarded else 1.0))
 	_take_poison(hit)
 	if is_empty_body:

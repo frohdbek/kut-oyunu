@@ -22,7 +22,7 @@ var has_roots: bool:
 		return _open_left <= 0.0
 
 var _arena: BossArena
-var _floor := 0.0 ## Canı bunun altına inmez
+var _floor_ratio := 0.0 ## Canı tam canın bu payından aşağı inmez
 var _has_yielded := false
 
 var _open_left := 0.0
@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 ## Yelbegen'in arenasında dövüşülür: savaş başlayana kadar bekler, canı `ratio` payına inince çöker.
 func keep(arena: BossArena, ratio: float) -> void:
 	_arena = arena
-	_floor = stats.max_health * ratio
+	_floor_ratio = ratio
 	if not is_node_ready():
 		await ready
 	if health_bar != null:
@@ -140,9 +140,9 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if _arena == null:
 		return super(hit)
 	var scale := hit.critical_multiplier if state_machine.current.name == &"Stunned" else 1.0
-	hit.damage = minf(hit.damage, maxf(health.current - _floor, 0.0) / maxf(scale, 1.0))
+	hit.damage = minf(hit.damage, maxf(health.current - health.max_health * _floor_ratio, 0.0) / maxf(scale, 1.0))
 	var result := super(hit)
-	if health.current <= _floor + 0.5:
+	if health.current <= health.max_health * _floor_ratio + 0.5:
 		_has_yielded = true
 		yielded.emit()
 	return result

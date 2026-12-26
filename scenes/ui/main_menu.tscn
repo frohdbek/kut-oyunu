@@ -154,6 +154,46 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Sil ve Baştan Başla"
 
+[node name="DifficultyPanel" type="PanelContainer" parent="UI/Center"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="UI/Center/DifficultyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="UI/Center/DifficultyPanel/Rows"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Yolun zorluğu"
+horizontal_alignment = 1
+
+[node name="Easy" type="Button" parent="UI/Center/DifficultyPanel/Rows"]
+layout_mode = 2
+
+[node name="Normal" type="Button" parent="UI/Center/DifficultyPanel/Rows"]
+layout_mode = 2
+
+[node name="Hard" type="Button" parent="UI/Center/DifficultyPanel/Rows"]
+layout_mode = 2
+
+[node name="Lore" type="Label" parent="UI/Center/DifficultyPanel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 26)
+theme_type_variation = &"FadedLabel"
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+
+[node name="Later" type="Label" parent="UI/Center/DifficultyPanel/Rows"]
+layout_mode = 2
+theme_type_variation = &"FadedLabel"
+theme_override_font_sizes/font_size = 9
+text = "Sonra duraklatma menüsünden değişir."
+horizontal_alignment = 1
+
 [node name="Damgalar" type="Control" parent="UI"]
 anchors_preset = 1
 anchor_left = 1.0

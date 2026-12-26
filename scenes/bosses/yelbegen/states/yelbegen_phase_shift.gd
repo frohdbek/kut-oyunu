@@ -17,7 +17,7 @@ func enter() -> void:
 	boss.shed_heads()
 	boss.release_moon()
 	boss.arena.play_shift(boss.boss_stats().phase_shift_time)
-	boss.health.max_health = boss.stats.max_health * boss.boss_stats().health_scale
+	boss.health.max_health = boss.base_health() * boss.boss_stats().health_scale
 	boss.health.reset()
 	GameFeel.moment(6.0)
 	_spill(26)

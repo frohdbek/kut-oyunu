@@ -41,7 +41,7 @@ func physics_update(delta: float) -> void:
 	if _elapsed < stats.bite_every * (_bites + 1):
 		return
 	_bites += 1
-	prey.health.take_damage(stats.bite_damage * boss.hitbox.power)
+	prey.wound(stats.bite_damage * boss.hitbox.power)
 	GameFeel.shake(3.0)
 	GameFeel.spawn_particles(boss.get_parent(), boss.mouth(), boss.facing, Color(0.7, 0.08, 0.08), 14)
 	AudioManager.play_at(&"hit_heavy", boss.mouth())

@@ -55,7 +55,7 @@ func reset() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if state == State.HANGING and body is Player:
 		state = State.WARNING
-		_left = warn_time
+		_left = GameManager.warn_time(warn_time)
 		AudioManager.play_at(&"stone_crack", global_position)
 		GameFeel.puff(get_parent(), global_position + Vector2(0, 6), -1, 3, 0.6)
 		GameFeel.puff(get_parent(), global_position + Vector2(0, 6), 1, 3, 0.6)

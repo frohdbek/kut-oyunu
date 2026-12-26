@@ -61,7 +61,7 @@ func strike(player: Player) -> void:
 	hit.attack = stats.combo[0]
 	player.stamina.drain(wail_stamina * ratio)
 	player.slow(wail_slow * ratio)
-	player.health.take_damage(wail_damage * ratio * player.armor_ratio(hit) * player.talisman_ratio(hit, false))
+	player.wound(wail_damage * ratio * player.armor_ratio(hit) * player.talisman_ratio(hit, false))
 	player.visual.pulse(Color(1.0, 0.5, 0.45), 0.8)
 	if player.health.is_empty():
 		player.die()

@@ -33,7 +33,9 @@ var _target_behind_for := 0.0
 
 func _ready() -> void:
 	_spawn_position = global_position
-	health.max_health = stats.max_health
+	health.max_health = base_health()
+	hitbox.warning = GameManager.rules().warning
+	GameManager.difficulty_changed.connect(_on_difficulty_changed)
 	if health_bar != null:
 		health.changed.connect(health_bar.set_value)
 	if look != null:
@@ -43,6 +45,19 @@ func _ready() -> void:
 	state_machine.state_changed.connect(visual.play)
 	state_machine.start()
 	reset()
+
+
+## Zorluğa göre tam can.
+func base_health() -> float:
+	return stats.max_health * GameManager.rules().enemy_health
+
+
+## Oyunun ortasında zorluk değişti: canın kalan payı korunur, uyarılar hemen uzar ya da kısalır.
+func _on_difficulty_changed(health_ratio: float) -> void:
+	hitbox.warning = GameManager.rules().warning
+	health.max_health *= health_ratio
+	health.current *= health_ratio
+	health.changed.emit(health.current, health.max_health)
 
 
 func _physics_process(delta: float) -> void:

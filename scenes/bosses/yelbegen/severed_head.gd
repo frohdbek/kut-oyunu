@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 			if _left <= 0.0 and player != null and not player.is_dead() \
 					and absf(player.global_position.x - global_position.x) < sense_range and absf(player.global_position.y - global_position.y) < 40.0:
 				sprite.scale.x = 1.0 if player.global_position.x >= global_position.x else -1.0
-				_set_mode(&"Open", open_time)
+				_set_mode(&"Open", GameManager.warn_time(open_time))
 				AudioManager.play_at(&"yelbegen_windup", global_position)
 		&"Open":
 			if _left <= 0.0:

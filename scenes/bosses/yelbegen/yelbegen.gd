@@ -228,7 +228,7 @@ func reset() -> void:
 		return
 	phase = 1
 	is_ripped = false
-	health.max_health = stats.max_health
+	health.max_health = base_health()
 	health.reset()
 	visual.size_scale = 1.0
 	_devour_cooldown_left = 0.0

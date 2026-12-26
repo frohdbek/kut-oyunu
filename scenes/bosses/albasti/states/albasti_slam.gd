@@ -55,7 +55,7 @@ func physics_update(delta: float) -> void:
 				boss.visual.warn(stats.slam_attack)
 		Step.HOVER:
 			boss.velocity = Vector2.ZERO
-			if _elapsed >= stats.slam_hover_time:
+			if _elapsed >= GameManager.warn_time(stats.slam_hover_time):
 				_set_step(Step.DROP)
 		Step.DROP:
 			boss.velocity = Vector2(0, stats.slam_drop_speed)

@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	match state:
 		Beat.WAITING:
 			if _left <= 0.0:
-				_enter(Beat.WARNING, warn_time)
+				_enter(Beat.WARNING, GameManager.warn_time(warn_time))
 				AudioManager.play_at(&"log_creak", head.global_position)
 		Beat.WARNING:
 			head.position.x = randi_range(-1, 1)

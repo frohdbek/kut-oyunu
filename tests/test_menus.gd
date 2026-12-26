@@ -66,7 +66,13 @@ func _test_first_launch() -> void:
 			and current_scene.settings_button.has_focus())
 	await _tap(KEY_W)
 	await _tap(KEY_ENTER)
+	_check("Yeni Oyun zorluğu soruyor, Orta seçili", current_scene.difficulty_buttons[1].has_focus())
+	await _tap(KEY_ESCAPE)
+	_check("Esc ana menüye dönüyor", current_scene.main_buttons.visible and not current_scene.difficulty_panel.visible)
+	await _tap(KEY_ENTER)
+	await _tap(KEY_ENTER)
 	await _scene_ready()
+	_check("Orta geçerli", _game.difficulty == 1)
 	_check("ilk Yeni Oyun açılış sahnesini oynatıyor", current_scene.scene_file_path == INTRO)
 	await _frames(400)
 	_check("açılış kareleri ilerliyor", current_scene.shot_index >= 1 and not current_scene.is_done)
@@ -153,7 +159,7 @@ func _test_return_to_menu() -> void:
 	_game.add_kut(75)
 	current_scene.player.respawn(Vector2(1500.0, 320.0))
 	await _tap(KEY_ESCAPE)
-	for i in 3: # Harita ve Ayarlar geçilir.
+	for i in 4: # Harita, Ayarlar ve Zorluk geçilir.
 		await _tap(KEY_S)
 	await _tap(KEY_ENTER)
 	await _tap(KEY_ESCAPE)
@@ -195,7 +201,11 @@ func _test_new_game_confirm() -> void:
 	await _tap(KEY_ENTER)
 	await _tap(KEY_S)
 	await _tap(KEY_ENTER)
+	_check("ardından zorluk soruluyor, Orta seçili", current_scene.difficulty_panel.visible and current_scene.difficulty_buttons[1].has_focus())
+	await _tap(KEY_W)
+	await _tap(KEY_ENTER)
 	await _scene_ready()
+	_check("seçilen zorluk geçerli", _game.difficulty == 0)
 	_check("onaylayınca sıfırdan başlıyor", current_scene.scene_file_path == _game.START_LEVEL and _game.kut == 0
 			and _game.checkpoint_tree.is_empty() and not _save.has_save())
 	# Girişi bitirmiş oyuncuya atlaması sorulur
@@ -206,6 +216,8 @@ func _test_new_game_confirm() -> void:
 	await _frames(5)
 	_check("giriş görüldüyse atlama soruluyor", current_scene.confirm_panel.visible and current_scene.confirm_button.text == "Girişi Atla")
 	current_scene.confirm_button.pressed.emit()
+	await _frames(5)
+	current_scene.difficulty_buttons[2].pressed.emit()
 	await _scene_ready()
 	_check("atlayan Oba'da başlıyor", current_scene.scene_file_path == OBA and _game.has_flag("at:boz_at"))
 

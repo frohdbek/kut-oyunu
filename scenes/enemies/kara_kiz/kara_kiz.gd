@@ -118,7 +118,7 @@ func _bite(delta: float) -> void:
 	if _bite_left > 0.0:
 		return
 	_bite_left = bite_every
-	target.health.take_damage(bite)
+	target.wound(bite)
 	target.visual.pulse(shell_color, 0.8)
 	GameFeel.spawn_particles(get_parent(), target.spirit.global_position, facing, shell_color, 5)
 	AudioManager.play_at(&"hurt", target.global_position)

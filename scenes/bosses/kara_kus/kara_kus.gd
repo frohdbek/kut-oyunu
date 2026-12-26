@@ -438,7 +438,7 @@ func _rain(delta: float) -> void:
 		return
 	if _waves_left > 0:
 		_waves_left -= 1
-		_wait = rain_every if _waves_left > 0 else rain_delay + 0.5
+		_wait = rain_every if _waves_left > 0 else GameManager.warn_time(rain_delay) + 0.5
 		_drop_wave()
 		return
 	show()
@@ -459,7 +459,7 @@ func _drop_wave() -> void:
 	rain.add_to_group(&"projectiles")
 	get_parent().add_child(rain)
 	rain.global_position = Vector2(target.global_position.x, arena.global_position.y)
-	rain.fall(feather_attack, spots, RAIN_HEIGHT, rain_delay)
+	rain.fall(feather_attack, spots, RAIN_HEIGHT, GameManager.warn_time(rain_delay))
 
 
 ## Güneş kanadı: alp'in üstünde iki kanadını açar, yuva yanar; yalnızca bulutların gölgesi korur.

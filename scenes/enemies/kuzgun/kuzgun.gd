@@ -168,7 +168,7 @@ func _perch(delta: float) -> void:
 	_peck_left -= delta
 	if _peck_left <= 0.0:
 		_peck_left = peck_every
-		target.health.take_damage(peck_damage)
+		target.wound(peck_damage)
 		AudioManager.play_at(&"hit", global_position)
 	# Takla atan alp kuşu silkeler
 	if _perch_left <= 0.0 or target.is_invulnerable or target.is_dead():

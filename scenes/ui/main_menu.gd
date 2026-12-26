@@ -22,6 +22,8 @@ const SKIP := ["O akşamı ve geceyi biliyorsun.", "Atlarsan Oba'nın önünde u
 @onready var confirm_button: Button = %ConfirmButton
 @onready var cancel_button: Button = %CancelButton
 @onready var logo: Control = %Logo
+@onready var difficulty_panel: Control = %DifficultyPanel
+@onready var difficulty_buttons: Array[Button] = [$UI/Center/DifficultyPanel/Rows/Easy, $UI/Center/DifficultyPanel/Rows/Normal, $UI/Center/DifficultyPanel/Rows/Hard]
 @onready var question: Label = %Question
 @onready var warning: Label = %Warning
 @onready var hint_label: Label = %Hint
@@ -31,6 +33,7 @@ const SKIP := ["O akşamı ve geceyi biliyorsun.", "Atlarsan Oba'nın önünde u
 
 
 var _asks_skip := false ## Açık soru: girişi atla
+var _skips := false ## Zorluk seçilince giriş atlanacak
 
 
 func _ready() -> void:
@@ -47,6 +50,11 @@ func _ready() -> void:
 	confirm_button.pressed.connect(_on_confirmed)
 	cancel_button.pressed.connect(_on_cancelled)
 	settings_menu.closed.connect(_on_settings_closed)
+	for level in difficulty_buttons.size():
+		var rules: DifficultyData = GameManager.RULES[level]
+		difficulty_buttons[level].text = rules.display_name
+		difficulty_buttons[level].pressed.connect(_start_new_game.bind(level))
+		difficulty_buttons[level].focus_entered.connect(func() -> void: %Lore.text = rules.description)
 	continue_button.visible = SaveManager.has_save()
 	UI.device_changed.connect(_show_hint)
 	if not UI.is_calm():
@@ -56,7 +64,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if confirm_panel.visible and not ScreenFade.is_busy and event.is_action_pressed(&"ui_cancel"):
+	if (confirm_panel.visible or difficulty_panel.visible) and not ScreenFade.is_busy and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		AudioManager.play(&"ui_back")
 		_show_main()
@@ -64,6 +72,7 @@ func _input(event: InputEvent) -> void:
 
 func _show_main() -> void:
 	confirm_panel.hide()
+	difficulty_panel.hide()
 	main_buttons.show()
 	UI.pop_in(menu_box)
 	if continue_button.visible:
@@ -114,19 +123,29 @@ func _ask_skip() -> void:
 	if UI.giris_seen:
 		_ask(SKIP, true)
 	else:
-		_start_new_game()
+		_ask_difficulty(false)
+
+
+## Son soru: Orta seçili gelir.
+func _ask_difficulty(skips_giris: bool) -> void:
+	_skips = skips_giris
+	main_buttons.hide()
+	confirm_panel.hide()
+	difficulty_panel.show()
+	UI.pop_in(menu_box)
+	difficulty_buttons[GameManager.Difficulty.NORMAL].grab_focus()
 
 
 func _on_confirmed() -> void:
 	if _asks_skip:
-		_start_new_game(true)
+		_ask_difficulty(true)
 	else:
 		_ask_skip()
 
 
 func _on_cancelled() -> void:
 	if _asks_skip:
-		_start_new_game()
+		_ask_difficulty(false)
 	else:
 		_show_main()
 
@@ -136,9 +155,9 @@ func _continue_game() -> void:
 	ScreenFade.change_scene(GameManager.current_level())
 
 
-func _start_new_game(skips_giris := false) -> void:
+func _start_new_game(level: int) -> void:
 	SaveManager.delete_save()
-	GameManager.new_game()
-	if skips_giris:
+	GameManager.new_game(level)
+	if _skips:
 		GameManager.leave_giris()
 	ScreenFade.change_scene(GameManager.current_level() if UI.intro_seen else INTRO)

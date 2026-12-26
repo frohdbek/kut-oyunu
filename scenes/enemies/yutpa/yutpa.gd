@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 	_digest_left -= delta
 	if _digest_left <= 0.0:
 		_digest_left = digest_every
-		_held.health.take_damage(digest_damage)
+		_held.wound(digest_damage)
 		if _held.health.is_empty():
 			var body := _held
 			_spit()

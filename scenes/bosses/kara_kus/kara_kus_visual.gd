@@ -82,7 +82,7 @@ func show_attack(hitbox: Hitbox) -> void:
 	if hitbox.phase != Hitbox.Phase.WINDUP or _lead == "":
 		return
 	var lead := StringName(attack_animation(hitbox.attack) + "_lead" + _lead)
-	var share := hitbox.progress() * hitbox.attack.windup / hitbox.tempo / LEAD_TIME
+	var share := hitbox.progress() * hitbox.attack.windup * hitbox.warning / hitbox.tempo / LEAD_TIME
 	if share < 1.0 and sprite.sprite_frames.has_animation(lead):
 		sprite.animation = lead
 		sprite.frame = mini(int(share * sprite.sprite_frames.get_frame_count(lead)), sprite.sprite_frames.get_frame_count(lead) - 1)

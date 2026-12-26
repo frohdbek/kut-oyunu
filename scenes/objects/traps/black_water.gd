@@ -47,7 +47,7 @@ func _swallow(player: Player, x: float) -> void:
 	hit.attack = attack
 	hit.damage = attack.damage
 	if player.hurtbox.receive(hit) == Hurtbox.Result.IGNORED:
-		player.health.take_damage(attack.damage) # Takla suyun içinde korumaz
+		player.wound(attack.damage) # Takla suyun içinde korumaz
 	if player.is_dead():
 		player.state_machine.transition_to(&"Dead")
 		return

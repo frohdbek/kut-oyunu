@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/ui/difficulty_button.gd" id="zorluk"]
 [ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="3"]
 
@@ -53,6 +54,12 @@ text = "Harita"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Ayarlar"
+
+[node name="DifficultyButton" type="Button" parent="Center/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Zorluk"
+script = ExtResource("zorluk")
 
 [node name="MainMenuButton" type="Button" parent="Center/Panel/Rows"]
 unique_name_in_owner = true

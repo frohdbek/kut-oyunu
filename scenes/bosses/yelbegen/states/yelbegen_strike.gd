@@ -24,7 +24,7 @@ func physics_update(delta: float) -> void:
 	if not _has_marked and _elapsed >= stats.strike_raise:
 		_has_marked = true
 		_mark()
-	if _elapsed >= stats.strike_raise + stats.strike_warn + stats.strike_count * stats.strike_gap + stats.strike_stuck:
+	if _elapsed >= stats.strike_raise + GameManager.warn_time(stats.strike_warn) + stats.strike_count * stats.strike_gap + stats.strike_stuck:
 		machine.transition_to(&"Chase")
 
 
@@ -36,7 +36,7 @@ func _mark() -> void:
 		var strike: HeadStrike = stats.strike_scene.instantiate()
 		strike.position = Vector2(boss.arena.clamp_x(middle + side * (i - 1) * stats.strike_spacing, 14.0), boss._spawn_position.y) - boss.arena.global_position
 		strike.root = boss.global_position + Vector2(boss.facing * (-12.0 + i * 8.0), -100.0 * boss.visual.size_scale)
-		strike.warn_time = stats.strike_warn + i * stats.strike_gap
+		strike.warn_time = GameManager.warn_time(stats.strike_warn) + i * stats.strike_gap
 		if i == stats.strike_count - 1:
 			strike.stay_time = stats.strike_stuck
 			strike.boss = boss
