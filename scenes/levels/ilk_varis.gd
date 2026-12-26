@@ -2,7 +2,7 @@ class_name IlkVaris
 extends Node
 ## Bir bölgeye ilk geliş (OT-155): alp geçidin ağzında durur, kamera manzaraya kayar, bölgenin adı kendi sesiyle belirir
 ## ve uzakta merak edilecek bir şey görünür (`UzakIz`). Yalnızca geçitten yürüyerek ya da atlı ilk girişte oynar,
-## geçilemez. Oba'nın varışı kendi sahnesidir (`ObaVaris`); Gözcü Sırtı ve kökün dibi kendi başlangıçlarını taşır.
+## basılı tutunca geçilir, bir kez izlenen yeni oyunda da çıkmaz. Oba'nın varışı kendi sahnesidir (`ObaVaris`); Gözcü Sırtı ve kökün dibi kendi başlangıçlarını taşır.
 
 signal finished
 
@@ -35,7 +35,7 @@ static func is_due(scene_path: String, was_seen: bool) -> bool:
 	if GameManager.has_flag(flag_of(scene_path)):
 		return false
 	GameManager.set_flag(flag_of(scene_path))
-	return not was_seen and not GameManager.skip_boss_intros
+	return not was_seen and not GameManager.skip_boss_intros and not UI.has_scene(flag_of(scene_path))
 
 
 func play(at: Level) -> void:
@@ -53,7 +53,8 @@ func play(at: Level) -> void:
 	add_child(bars)
 	bars.open()
 	AudioManager.play(vista.sound)
-	await _wait(0.7)
+	var skip := SceneSkip.attach(self)
+	await skip.wait(0.7)
 	player.camera.position_smoothing_enabled = false
 	var rig := ObaVaris.RemoteCamera.new()
 	rig.setup(player, player.global_position + player.camera_rest)
@@ -63,15 +64,14 @@ func play(at: Level) -> void:
 	sign.life = GLIDE * 0.5 + HOLD
 	level.add_child(sign)
 	rig.glide(vista.aim, GLIDE)
-	await _wait(GLIDE * 0.5)
+	await skip.wait(GLIDE * 0.5)
 	sign.open()
 	bars.say_title(level.display_name, 2.4)
-	await _wait(3.5) # Ad silinir, söz onun yerine gelir
+	await skip.wait(3.5) # Ad silinir, söz onun yerine gelir
 	bars.say(vista.line, GLIDE * 0.5 + HOLD - 4.5)
-	await _wait(GLIDE * 0.5 + HOLD - 3.5)
-	await rig.glide(player.global_position + player.camera_rest, BACK)
-	if UI.is_calm():
-		await _wait(0.3)
+	await skip.wait(GLIDE * 0.5 + HOLD - 3.5)
+	rig.glide(player.global_position + player.camera_rest, BACK)
+	await skip.wait(BACK)
 	rig.queue_free()
 	sign.queue_free()
 	player.camera.position = player.camera_rest
@@ -81,10 +81,11 @@ func play(at: Level) -> void:
 	for tree: SacredTree in trees:
 		tree.asena.monitoring = true
 	level.hud.set_cinematic(false)
+	if skip.is_skipped:
+		player.end_shelter()
+	skip.done()
+	UI.mark_scene(flag_of(level.scene_file_path))
 	finished.emit()
 	await bars.close()
 	queue_free()
 
-
-func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false).timeout

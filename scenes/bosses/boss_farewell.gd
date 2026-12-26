@@ -1,7 +1,7 @@
 class_name BossFarewell
 extends Node2D
 ## Boss yenildikten sonraki kısa sessizlik (OT-154): kamera boss'un düştüğü yerde kalır, orada bir iz belirir, alttaki
-## şeritte iki söz okunur. İlki hikâyeyi bir adım ilerletir, ikincisi yeni bir soru bırakır. BossArena oynatır, geçilemez.
+## şeritte iki söz okunur. İlki hikâyeyi bir adım ilerletir, ikincisi yeni bir soru bırakır. BossArena oynatır; basılı tutunca geçilir.
 ## Arenada `Farewell` adıyla durur; iz koddan çizilir.
 
 enum Sign { LEAVES, LIVES, MOON, TALLY, CORDS }

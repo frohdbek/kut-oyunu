@@ -1026,6 +1026,11 @@ func shelter(duration: float) -> void:
 	_hurt_protection_left = maxf(_hurt_protection_left, duration)
 
 
+## Sahne geçildi: uzun koruma da biter, yalnızca kısa bir pay kalır.
+func end_shelter() -> void:
+	_hurt_protection_left = minf(_hurt_protection_left, 0.8)
+
+
 ## Ara sahne ruhla sürer: beden yaralanmaz, Tin azalmaz, ruh geri çağrılmaz. Bitince beden kısa süre daha korunur.
 func keep_spirit_out(on: bool) -> void:
 	_hurt_protection_left = INF if on else 1.0

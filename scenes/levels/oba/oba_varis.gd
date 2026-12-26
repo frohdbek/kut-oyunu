@@ -1,7 +1,7 @@
 class_name ObaVaris
 extends Node
 ## Girişten gelen alp'in Oba'ya varışı: kamera yanmış çadırların üstünden, dumanın içinden yürüyen alp'e iner.
-## Yalnızca Gözcü Sırtı'ndan yürüyerek gelince oynar.
+## Basılı tutunca geçilir, bir kez izlenen yeni oyunda da çıkmaz. Yalnızca Gözcü Sırtı'ndan yürüyerek gelince oynar.
 
 const FLAG := "giris:varis" ## Gözcü Sırtı koyar, burada silinir
 
@@ -16,6 +16,9 @@ func _ready() -> void:
 	if not GameManager.has_flag(FLAG):
 		return
 	await level.ready
+	if UI.has_scene(FLAG):
+		GameManager.clear_flag(FLAG)
+		return
 	_play()
 
 
@@ -40,20 +43,24 @@ func _play() -> void:
 	add_child(rig)
 	AudioManager.play(&"oba_varis")
 	_cool_sky()
-	await _wait(1.0)
+	var skip := SceneSkip.attach(self)
+	await skip.wait(1.0)
 	if not UI.is_calm():
-		await rig.glide(stand + pan * Vector2(0.45, 0.6), 4.2)
+		rig.glide(stand + pan * Vector2(0.45, 0.6), 4.2)
+		await skip.wait(4.2)
 	bars.say(GirisMetni.VARIS[0])
 	rig.glide(stand + Player.CAMERA_REST, 5.4)
-	await _wait(1.9)
+	await skip.wait(1.9)
 	player.visual.play(&"Run")
 	var walk := create_tween()
 	walk.tween_property(player, "global_position:x", stand.x, (stand.x - from_x) / walk_speed)
-	await walk.finished
+	await skip.wait((stand.x - from_x) / walk_speed)
+	walk.kill()
+	player.global_position.x = stand.x
 	player.visual.play(&"Idle")
-	await _wait(1.6)
+	await skip.wait(1.6)
 	bars.say(GirisMetni.VARIS[1])
-	await _wait(3.4)
+	await skip.wait(3.4)
 	rig.queue_free()
 	player.camera.position = player.camera_rest
 	player.camera.reset_smoothing()
@@ -64,6 +71,8 @@ func _play() -> void:
 		tree.asena.monitoring = true
 	GameManager.clear_flag(FLAG)
 	SaveManager.save_game()
+	skip.done()
+	UI.mark_scene(FLAG)
 	level.hud.set_cinematic(false)
 	level.hud.show_title(level.display_name)
 	AudioManager.play(&"title")
@@ -101,10 +110,6 @@ func _cool_sky() -> void:
 	cooling.tween_callback(func() -> void: embers.emitting = false)
 	cooling.tween_interval(5.0)
 	cooling.tween_callback(layer.queue_free)
-
-
-func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false).timeout
 
 
 ## Sahnenin kamera taşıyıcısı: alp yürürken kamera ondan bağımsız kayar.

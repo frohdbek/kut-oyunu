@@ -110,6 +110,17 @@ const SCENES := {
 		{at = 0.9, do = "burn_oba"},
 		{at = 2.2},
 	],
+	# Kopuşu önceki bir oyunda izlemiş olana: sözsüz, kısa
+	dusus_kisa = [
+		{at = 0.1, do = "silence_axe", look = Vector2(10, -58)},
+		{at = 1.3, do = "fell_tree"},
+		{at = 1.8, do = "raise_kuts", sound = &"kut_goc", shake = 6.0},
+		{at = 2.2, look = Vector2.ZERO, do = "pull_kut", close = 0.8},
+		{at = 1.4, do = "tear_kut", sound = &"kut_rip", shake = 5.0},
+		{at = 1.2, do = "howl", sound = &"uluma", close = 0.0},
+		{at = 0.9, do = "burn_oba"},
+		{at = 1.4},
+	],
 	# İlk ölüm: çukurun dibi
 	gomulme = [
 		{at = 0.2, close = 0.7, sound = &"topragin_alti"},

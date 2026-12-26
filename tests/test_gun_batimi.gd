@@ -22,6 +22,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await process_frame
+	root.get_node("UI").scenes_seen.clear() # Önceki koşudan kalan
 	seed(3)
 	_game = root.get_node("GameManager")
 	var save: Node = root.get_node("SaveManager")

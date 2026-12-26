@@ -10,6 +10,7 @@ const COLLAPSED := "giris:coktu"
 const WATCH := "giris:nobet" ## İlk söz söylendi
 const AWAKE := "giris:uyandi" ## Gün batımından gelen alp ateşin başında uyandı
 const RETURNED := "giris:donus" ## Asena ilk dirilişte konuştu
+const SPIRIT_END := Vector2(-40, -34) ## Kopuşun sonunda ruhun bedene göre yeri, px
 const SIT := Vector2(148, 320) ## Alp'in ateşin başında oturduğu yer; gün batımında da oradadır, px
 const WAKE_LINE := 203.0 ## Gün batımının kamerasında zeminin yeri, px
 const MAP := "giris:harita2" ## Harita beşinci turda uzadı
@@ -17,6 +18,12 @@ const MAP_SHIFT := 512.0 ## Çukurun kaydığı yol, px
 const BOULDER := preload("res://assets/sprites/stalactite_lit.tres")
 const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
 const ASENA := preload("res://scenes/npcs/asena.tscn")
+const NIGHT := "giris:uyku" ## Uyku ve uyanış (UI.has_scene)
+## Geçilen sahnede de olması gerekenler: adım → karanlıkta yapılan hâli
+const QUICK: Dictionary[StringName, StringName] = {
+	&"silence_axe": &"silence_axe", &"start_axe": &"start_axe", &"guard_turn": &"guard_turn", &"guard_free": &"guard_free",
+	&"fell_tree": &"fell_now", &"tear_kut": &"tear_kut", &"burn_oba": &"burn_now", &"stand_up": &"stand_up", &"greet_asena": &"greet_asena",
+}
 const COLUMN := { ## Bölümün işaretli sütunları, karo
 	iskele = 39.0, dar_gecit = 54.0, kutuk = 63.5, manzara = 91.0, kazik = 97.0, golge = 116.0, kopru = 144.5,
 	cadir = 173.0, yarik = 185.0, kiris = 208.0, dusus = 220.0, agac = 248.0, cukur = 265.0, duz = 288.0,
@@ -51,6 +58,8 @@ var _axe_left := 1.2
 var _block_time := 0.0
 var _asena: Asena
 var _drift: Tween
+var _line_tween: Tween
+var _scene_tweens: Array[Tween] = []
 
 @onready var vadi: UzakVadi = $UzakVadi
 @onready var bridge: AsmaKopru = $Kopru
@@ -108,6 +117,9 @@ func _remember_dusk() -> void:
 ## Gün batımının son karesiyle aynı yer, aynı kamera: alp ateşin başında uyur, uzaktan atının sesi gelir, irkilip kalkar.
 func _wake_up() -> void:
 	GameManager.set_flag(AWAKE)
+	var skip := SceneSkip.attach(self)
+	if UI.has_scene(NIGHT):
+		skip.is_skipped = true
 	hud.set_cinematic(true)
 	for bar in bars:
 		bar.scale.y = 1.0
@@ -125,22 +137,29 @@ func _wake_up() -> void:
 	var flame: Node2D = $GozcuAtesi/Sprite
 	glow.lit = GunBatimi.EMBERS
 	flame.scale = Vector2.ONE * (0.55 + GunBatimi.EMBERS * 0.4)
-	await get_tree().create_timer(3.4, false).timeout
+	await skip.wait(3.4)
 	AudioManager.play(&"horse_neigh_far") # Doğuda, karanlıkta
-	await get_tree().create_timer(1.1, false).timeout
+	await skip.wait(1.1)
 	if player.visual.sprite.animation == &"Uyku":
 		player.visual.play(&"Uyan")
 	create_tween().tween_property(glow, "lit", 0.75, 2.0)
 	create_tween().tween_property(flame, "scale", Vector2.ONE * 0.85, 2.0)
-	await get_tree().create_timer(1.5, false).timeout
-	create_tween().tween_property(camera, "position", player.camera_rest, 0.0 if UI.is_calm() else 1.6) \
+	await skip.wait(1.5)
+	var rise := create_tween()
+	rise.tween_property(camera, "position", player.camera_rest, 0.0 if UI.is_calm() else 1.6) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_slide_bars(0.0)
 	player.facing = 1
 	player.visual.set_facing(1)
 	player.set_physics_process(true)
 	player.visual.play(player.state_machine.current.name)
-	await get_tree().create_timer(0.0 if UI.is_calm() else 1.7, false).timeout
+	await skip.wait(0.0 if UI.is_calm() else 1.7)
+	if skip.is_skipped:
+		rise.kill()
+		camera.position = player.camera_rest
+		camera.reset_smoothing()
+	skip.done()
+	UI.mark_scene(NIGHT)
 	camera.drag_vertical_enabled = true
 	player.input_locked = false
 	hud.set_cinematic(false)
@@ -574,10 +593,23 @@ func play_scene(id: StringName) -> void:
 	hud.set_cinematic(true)
 	_slide_bars(1.0)
 	_hold_enemies(true)
-	for beat: Dictionary in GirisMetni.SCENES[id]:
-		await get_tree().create_timer(beat.at, false).timeout
+	_scene_tweens.clear()
+	var seen := UI.has_scene(SCENE + id)
+	var beats: Array = GirisMetni.SCENES[&"dusus_kisa" if seen and id == &"dusus" else id]
+	var skip: SceneSkip = null if id == &"gomulme" else SceneSkip.attach(self) # Çukurdaki ölüm üç saniyedir, geçilmez
+	if skip != null and seen and id != &"dusus":
+		skip.is_skipped = true
+	for beat: Dictionary in beats:
+		if skip == null:
+			await get_tree().create_timer(beat.at, false).timeout
+		else:
+			await skip.wait(beat.at)
 		if not is_inside_tree():
 			return
+		if skip != null and skip.is_skipped:
+			if QUICK.has(StringName(beat.get("do", ""))):
+				call(QUICK[StringName(beat.do)])
+			continue
 		if beat.has("do"):
 			call(beat.do)
 		if beat.has("sound"):
@@ -585,19 +617,51 @@ func play_scene(id: StringName) -> void:
 		if beat.has("shake"):
 			GameFeel.shake(beat.shake)
 		if beat.has("look"):
-			create_tween().tween_property(player.camera, "position", player.camera_rest + beat.look, 0.0 if UI.is_calm() else 1.2) \
+			_scene_tween().tween_property(player.camera, "position", player.camera_rest + beat.look, 0.0 if UI.is_calm() else 1.2) \
 					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		if beat.has("close"):
-			create_tween().tween_property(player.camera, "close_up", beat.close, 0.0 if UI.is_calm() else 1.1) \
+			_scene_tween().tween_property(player.camera, "close_up", beat.close, 0.0 if UI.is_calm() else 1.1) \
 					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		if beat.has("line"):
 			_say(beat.line, beat.get("speaker", false))
+	if skip != null:
+		if skip.is_skipped:
+			_settle()
+			if id == &"dusus":
+				fell_now()
+		skip.done()
+	UI.mark_scene(SCENE + id)
 	create_tween().tween_property(player, "spirit_follow", 1.0, 0.0 if UI.is_calm() else 0.8)
 	_slide_bars(0.0)
 	_hold_enemies(false)
 	hud.set_cinematic(false)
 	player.input_locked = false
 	is_scene_playing = false
+
+
+func _scene_tween() -> Tween:
+	var tween := create_tween()
+	_scene_tweens.append(tween)
+	return tween
+
+
+## Geçilen sahnenin ardından kamera, söz, ruh ve Asena sahnenin sonundaki yerine oturur.
+func _settle() -> void:
+	for tween in _scene_tweens:
+		tween.kill()
+	if _line_tween != null:
+		_line_tween.kill()
+	asena_line.modulate.a = 0.0
+	player.camera.set(&"close_up", 0.0)
+	if is_instance_valid(_asena):
+		_asena.queue_free()
+	if _drift != null:
+		_drift.kill()
+	if player.is_spirit_out():
+		player.spirit.global_position = player.spirit.home() + SPIRIT_END
+	else:
+		player.camera.position = player.camera_rest
+	player.camera.reset_smoothing()
 
 
 ## Sahne oynarken alp'in ardından gelen gölgeler olduğu yerde kalır, vurmaz.
@@ -616,7 +680,10 @@ func _slide_bars(share: float) -> void:
 func _say(line: String, is_speech: bool) -> void:
 	asena_line.text = ("— " if is_speech else "") + line
 	asena_line.theme_type_variation = &"StatLabel" if is_speech else &"LoreLabel"
+	if _line_tween != null:
+		_line_tween.kill()
 	var tween := create_tween()
+	_line_tween = tween
 	tween.tween_property(asena_line, "modulate:a", 1.0, 0.5)
 	tween.tween_interval(maxf(2.4, line.length() / read_speed))
 	tween.tween_property(asena_line, "modulate:a", 0.0, 0.5)
@@ -629,6 +696,16 @@ func silence_axe() -> void:
 func fell_tree() -> void:
 	vadi.fell()
 	AudioManager.play(&"agac_devrilme")
+
+
+func fell_now() -> void:
+	vadi.fell(true)
+
+
+func burn_now() -> void:
+	vadi.lit = 0.0
+	vadi.burn(true)
+	_set_mood(1, 0.0)
 
 
 func start_axe() -> void:
@@ -651,7 +728,7 @@ func howl() -> void:
 	GameFeel.burst(self, player.spirit.global_position, player.spirit.target_color)
 	_drift = create_tween()
 	_drift.tween_interval(0.5)
-	_drift.tween_property(player.spirit, "global_position", player.spirit.home() + Vector2(-40, -34), 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_drift.tween_property(player.spirit, "global_position", player.spirit.home() + SPIRIT_END, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 ## Kutu çekilmeye başlar: alp göğsünü tutar, ayak uçlarına kalkar, yüzünden kan çekilir.

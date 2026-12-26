@@ -23,6 +23,7 @@ func _check(label: String, ok: bool, extra: Variant = "") -> void:
 
 func _run() -> void:
 	await process_frame
+	root.get_node("UI").scenes_seen.clear() # Önceki koşudan kalan
 	var game: Node = root.get_node("GameManager")
 	var save: Node = root.get_node("SaveManager")
 	save.save_path = "user://test_veda.json"

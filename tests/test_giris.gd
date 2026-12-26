@@ -22,6 +22,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await process_frame
+	root.get_node("UI").scenes_seen.clear() # Önceki koşudan kalan
 	_game = root.get_node("GameManager")
 	_save = root.get_node("SaveManager")
 	_save.save_path = "user://test_giris.json"

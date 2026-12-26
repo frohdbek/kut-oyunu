@@ -317,6 +317,8 @@ func _open() -> void:
 	_opening.parallel().tween_property(player.camera, "position:y", player.camera_rest.y, opening_time * 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_opening.parallel().tween_callback(_say.bind(GirisMetni.AKSAM)).set_delay(opening_time - 5.6)
 	_opening.parallel().tween_callback(_hand_over).set_delay(opening_time - hand_over)
+	if UI.has_scene(OPENED):
+		skip_opening()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -345,6 +347,7 @@ func skip_opening() -> void:
 func _hand_over() -> void:
 	is_opening = false
 	GameManager.set_flag(OPENED)
+	UI.mark_scene(OPENED)
 	SaveManager.save_game()
 	player.input_locked = false
 	hud.set_cinematic(false)
@@ -365,6 +368,7 @@ func _try_sleep() -> void:
 
 func _sleep() -> void:
 	_is_sleeping = true
+	var skip := SceneSkip.attach(self)
 	player.input_locked = true
 	hud.set_cinematic(true)
 	slide_bars(1.0)
@@ -376,13 +380,16 @@ func _sleep() -> void:
 		horse.take.enabled = false
 		horse.sprite.play(&"Graze"))
 	var fire: Node2D = $GozcuAtesi
-	await _walk_to(fire.global_position.x + SIT)
+	await _walk_to(fire.global_position.x + SIT, skip)
 	AudioManager.play_at(&"equip", peg.global_position)
 	AudioManager.stop_music()
 	player.facing = -1
 	player.visual.set_facing(-1)
 	player.visual.play(&"Otur")
-	await _pause(3.4)
+	await skip.wait(3.4 if not UI.has_scene(GozcuSirti.NIGHT) else 1.4)
+	if UI.has_scene(GozcuSirti.NIGHT) and not skip.is_skipped: # Önceki bir oyunda izlendi: yalnızca oturur
+		skip.cut()
+		await skip.skipped
 	player.visual.play(&"Dal")
 	AudioManager.play_ambience(NIGHT_SOUND)
 	# Ateş çöker, obanın ocakları tek tek söner, yıldızlar artar
@@ -391,22 +398,19 @@ func _sleep() -> void:
 	night.tween_property(clock, "asleep", 1.0, 6.5).set_delay(1.0)
 	night.tween_property(fire.get_node(^"Glow"), "lit", EMBERS, 6.0).set_delay(1.0)
 	night.tween_property(fire.get_node(^"Sprite"), "scale", Vector2.ONE * (0.55 + EMBERS * 0.4), 6.0).set_delay(1.0)
-	await _pause(3.4)
+	await skip.wait(3.4)
 	player.visual.play(&"Uyku")
-	await _pause(4.6)
-	await _break_loose(peg)
+	await skip.wait(4.6)
+	if not skip.is_skipped:
+		await _break_loose(peg, skip)
 	GameManager.set_flag(GameManager.SLEPT)
 	SaveManager.save_game()
 	ScreenFade.melt_scene(GameManager.GOZCU, 0.0 if UI.is_calm() else 0.9)
 
 
-func _pause(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false).timeout
-
-
 ## Alp oturacağı yere kendi yürür.
-func _walk_to(x: float) -> void:
-	await _pause(0.5)
+func _walk_to(x: float, skip: SceneSkip) -> void:
+	await skip.wait(0.5)
 	player.velocity = Vector2.ZERO
 	player.set_physics_process(false)
 	var side := -1 if x < player.global_position.x else 1
@@ -414,27 +418,30 @@ func _walk_to(x: float) -> void:
 	player.visual.set_facing(side)
 	player.visual.play(&"Run")
 	var way := create_tween()
-	way.tween_property(player, "global_position:x", x, absf(x - player.global_position.x) / 92.0)
-	await way.finished
+	var time := absf(x - player.global_position.x) / 92.0
+	way.tween_property(player, "global_position:x", x, time)
+	await skip.wait(time)
+	way.kill()
+	player.global_position.x = x
 
 
 ## Uyuyan alp duymaz: at başını kaldırır, bir şeyden ürker, ipi koparıp doğuya, obaya doğru kaçar.
-func _break_loose(peg: Node2D) -> void:
+func _break_loose(peg: Node2D, skip: SceneSkip) -> void:
 	horse._face(1)
 	horse.sprite.play(&"Idle")
 	AudioManager.play_at(&"horse_snort", horse.global_position)
-	await _pause(1.5)
+	await skip.wait(1.5)
 	horse.sprite.play(&"Rear")
 	AudioManager.play_at(&"horse_neigh", horse.global_position)
-	await _pause(0.75)
+	await skip.wait(0.75)
 	AudioManager.play_at(&"ip_kopma", peg.global_position)
 	var torn: Node2D = TORN_ROPE.instantiate()
 	torn.position = peg.position
 	peg.add_sibling(torn)
 	peg.hide()
-	await _pause(0.35)
+	await skip.wait(0.35)
 	horse.lead(horse.global_position.x + 620.0, 290.0, horse.leave)
-	await _pause(2.8)
+	await skip.wait(2.8)
 
 
 # --- İpuçları ------------------------------------------------------------------------------------------------------

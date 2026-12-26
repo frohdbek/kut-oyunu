@@ -33,6 +33,7 @@ var is_fighting := false
 var intro: BossIntro
 var tunes: BossMusic ## Formların müzik yuvaları
 
+var _is_victory_shown := false
 var _limit_rest := 0 ## Savaştan önceki kamera sınırı
 var _limit := 0.0
 
@@ -209,16 +210,23 @@ func _on_boss_died(_enemy: Enemy) -> void:
 		_announce()
 	# Bölüm aynı sinyalde Kut ödülünü ekler; kayıt ondan sonra yazılsın.
 	SaveManager.save_game.call_deferred()
+	_is_victory_shown = false
 	if victory_scene != null and not GameManager.skip_boss_intros:
 		get_tree().create_timer(victory_wait, false).timeout.connect(show_victory)
 
 
-## Sessizlik: iz belirir, iki söz okunur. Alp o sırada yaralanmaz; ölmüşse sahne oynamaz.
+## Sessizlik: iz belirir, iki söz okunur; basılı tutunca geçilir. Alp o sırada yaralanmaz; ölmüşse sahne oynamaz.
 func _say_farewell() -> void:
 	var place := Vector2(clamp_x(boss.global_position.x, SCREEN.x * 0.5), global_position.y)
 	await get_tree().create_timer(farewell.wait, false).timeout
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or player.is_dead() or not is_inside_tree():
+		return
+	var id := "veda:" + boss_id
+	if UI.has_scene(id): # Önceki bir oyunda izlendi
+		if is_instance_valid(intro):
+			intro.skip()
+		_announce()
 		return
 	player.shelter(farewell.total() + 0.6)
 	var before := intro
@@ -229,14 +237,23 @@ func _say_farewell() -> void:
 	farewell.open(place)
 	intro.focus = farewell.focus
 	intro.holds = true
+	var skip := SceneSkip.attach(self)
+	var scene := intro
+	skip.skipped.connect(func() -> void:
+		farewell.hide()
+		player.end_shelter()
+		if is_instance_valid(scene):
+			scene.skip())
 	intro.play(farewell, player, null, "", farewell.lines[0], true, farewell.total())
 	for i in range(1, farewell.lines.size()):
-		await get_tree().create_timer(farewell.line_time, false).timeout
+		await skip.wait(farewell.line_time)
 		if is_instance_valid(intro) and intro.is_blocking():
 			intro.caption(farewell.lines[i])
 	if is_instance_valid(intro) and intro.is_blocking():
 		await intro.finished
 	if is_inside_tree():
+		skip.done()
+		UI.mark_scene(id)
 		_announce()
 
 
@@ -247,7 +264,10 @@ func _announce() -> void:
 
 func show_victory() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if _is_victory_shown:
+		return
 	if is_inside_tree() and not ScreenFade.is_busy and player != null and not player.is_dead():
+		_is_victory_shown = true
 		add_child(victory_scene.instantiate())
 
 
