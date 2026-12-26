@@ -5,18 +5,17 @@ extends "res://tools/sprites/alp_mizrak.gd"
 const Bow := preload("res://tools/sprites/bow.gd")
 const AIMS := {up = 90.0, rise = 45.0, fall = -45.0} ## Yön adı → yataydan açı
 
-var _pose := {}
-
 
 func draw(canvas: Canvas, p: Dictionary) -> void:
-	_pose = _fit(p)
+	canvas.set_meta(&"pose", _fit(p)) # Kareler aynı anda, ayrı iplerde çizilir: poz betikte değil tuvalde durur
 	super(canvas, p)
 
 
 func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
 	var held := Vector2.INF
-	if _pose.get("nock", false):
-		held = _joint_of(_pose, "far") + _pose.far_hand
+	var drawn: Dictionary = canvas.get_meta(&"pose", {})
+	if drawn.get("nock", false):
+		held = _joint_of(drawn, "far") + drawn.far_hand
 	Bow.draw(canvas, hand, blade_direction(angle), 3.0, held)
 
 

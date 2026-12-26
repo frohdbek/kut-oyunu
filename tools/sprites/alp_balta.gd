@@ -4,21 +4,19 @@ extends "res://tools/sprites/alp_govde.gd"
 
 const Axe := preload("res://tools/sprites/axe.gd")
 
-var _edge := 1.0
-
 
 func draw(canvas: Canvas, p: Dictionary) -> void:
-	_edge = p.get("edge", 1.0)
+	canvas.set_meta(&"edge", p.get("edge", 1.0)) # Kareler aynı anda, ayrı iplerde çizilir: yön betikte değil tuvalde durur
 	super(canvas, p)
 
 
 func finish(canvas: Canvas, p: Dictionary) -> void:
-	_edge = -1.0 # Düşen baltanın ağzı toprağa gömülmesin.
+	canvas.set_meta(&"edge", -1.0) # Düşen baltanın ağzı toprağa gömülmesin.
 	super(canvas, p)
 
 
 func _blade(canvas: Canvas, hand: Vector2, angle: float) -> void:
-	Axe.draw(canvas, hand, blade_direction(angle), _edge)
+	Axe.draw(canvas, hand, blade_direction(angle), canvas.get_meta(&"edge", 1.0))
 
 
 func add_moves(result: Dictionary) -> void:
@@ -58,6 +56,7 @@ func _attacks() -> Dictionary:
 		light_2_recovery = _clip([
 			pose({hip = Vector2(5, -18.5), lean = -9.0, head = -4.0, far_foot = Vector2(13, 0), hand = Vector2(1, -13), blade = -20.0, far_hand = Vector2(-7, 7), edge = -1.0, sway = 3.0}, ready),
 			pose({hip = Vector2(4, -18), lean = -6.0, far_foot = Vector2(12, 0), hand = Vector2(2, -12), blade = -8.0, far_hand = Vector2(-3, 9), edge = -1.0}, ready),
+			pose({hip = Vector2(2, -18), lean = 0.0, hand = Vector2(7, -5), blade = 38.0, far_hand = Vector2(1, 10)}, ready), # Bilek tepede döner: ağız yeniden öne bakar
 			pose({hip = Vector2(1, -18.5), lean = 6.0, hand = Vector2(8, 6), blade = 90.0, far_hand = Vector2(3, 11)}, ready),
 		]),
 		heavy_windup = _clip([
