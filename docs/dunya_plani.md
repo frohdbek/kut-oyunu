@@ -665,7 +665,7 @@ Genelleştirilen mevcut nesneler: `SpiritSeal` (ruh), `RockPlug` (yuvarlanan), `
 | **Alazlama** | Çevrede kısa ateş halkası; ruhani düşmanları iter ve yakar, sönmüş ocakları ve mangalları yakar, dikenleri tutuşturur | 30 | Oba, ata odasının ocağında (Albastı'dan sonra) | Albastı ve klonlarına karşı | Ocak yakma, diken yakma | Yağlı paçavrayla ateşle arıtma (İnan s. 68); Albastı ateşten korkar (İnan s. 170–171) |
 | **Aba Töz** | 5 sn gelen hasar %40 az, duruş kırılmaz | 40 | Kara Orman, ruhla erişilen ayı tözü | Ağır vuruşu karşılamak | Sallanan kütüğe dayanmak | Ayı tözü "aba tös" (İnan s. 45–46) |
 | **Kut Çekme** | Kutu koparılmış düşmandan can çeker (kut başına 40 can) | 25 | Balbal Beyi | Bitiriciye seçenek: öldürmek yerine iyileşmek | — | Kurbanın kutu yakalanıp ekmeğe katılır (İnan s. 104) [YORUM] |
-| **Yel Soluğu** | Önündeki düşmanı ve okları savurur | 30 | Yelbegen yenilince yankısından | Okçu ve sürüye | Bayterek'te rüzgâr düğümleri, Hollotuk | Tın rüzgâr demektir (İnan s. 176); Yelbegen |
+| **Yel Soluğu** | Önündeki düşmanı ve okları savurur | 30 | Kara Kuş yenilince yuvadan (OT-146) | Okçu ve sürüye | Bayterek'te rüzgâr düğümleri, Hollotuk | Tın rüzgâr demektir (İnan s. 176); Yelbegen |
 | **Böri Çağrısı** | Asena'nın gölgesi ileri atılıp ilk düşmanı yere serer | 50 | Bayterek, Yayuçı ad sorusundan sonra | Açık yaratma (yere serme) | — | Ana-hayvan ije-kil (İnan s. 81); Kök Türk böri bayrağı (Esin s. 89–91) |
 
 Yuva sayısı: 2 (Heybe'de değişir; dururken). Takı **Geyik Boynuzu Tokmak** ve zırh **Kam Elbisesi** bedeli düşürür. Yaşlı Kam (B.7) yuva sayısını 3'e çıkarabilir (kam bakşı toy ayini, İnan s. 76).
@@ -686,7 +686,7 @@ Yuva sayısı: 2 (Heybe'de değişir; dururken). Takı **Geyik Boynuzu Tokmak** 
 - **Ruh + kol** (Oba gizli oda): beden kolu tutarken kapı açık; ruh düğümü çözmezse kapanır.
 - **Ocak yakma** (Oba, Tamu): alazlamayla ocakları sırayla yakıp karanlık geçidi aydınlatmak.
 - **Yayuçı'nın sorusu** (Bayterek 5. kat): doğru soy sözü (oyun boyunca yankılardan toplanan) seçilmezse geçit kapanır (İnan s. 106).
-- **Kartal sureti** (Bayterek yuvası): kara düğümlü yavrunun düğümü, çürük ağaçtan yapılmış surete taşınarak çözülür (İnan s. 119).
+- **Kartal sureti** (Bayterek yuvası; OT-152 ile kaldırıldı): kara düğümlü yavrunun düğümü, çürük ağaçtan yapılmış surete taşınarak çözülür (İnan s. 119).
 
 **Sürpriz mekanikler (inançtan sisteme)**
 1. **Adak / saçı** (B.4): kansız kurban — taş, ok, kımız, bez (İnan s. 98, 100).

@@ -66,7 +66,7 @@
   - Asena: "Cevabı bende arama. Aşağıda, ölülerin dilinde."
   - Asena: "Buradan öte gölgeden gölgeye. Işık da yakar, karanlık gibi."
   - Asena: "Yuvada bir ana var. Yavrularının boynundaki düğümü boyun bağladı."
-  - Asena: "Düğümü çözmek yetmez, koyacak yer ister. Surete bırak."
+  - Asena: "O düğümü el çözmez, ruh çözer. Ana yavrusunu ağlatmaz, iner."
   - Asena: "Kuş seni kökün yanına bıraktı. Burası yerin bittiği yer."
   - Asena: "Doğuda uçurumun dibinde ilk çıktığımız mağara var. Seni oraya götürüyorum."
   - Asena: "Kara Alp burada bekçiydi. Bekçisi gidince yer karardı."

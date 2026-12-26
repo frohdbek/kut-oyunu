@@ -236,15 +236,15 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 
 ## 30. BAYTEREK VE TAMU (5. tur, KUT-hikaye-16)
 
-- [ ] **OT-145** Abırga çevresindekine de vursun, canı artsın.
-- [ ] **OT-146** Yel Soluğu Kara Kuş yenilince gelsin; ondan önce isteyen engel kalmasın.
-- [ ] **OT-147** Yayuçı açıkça görünsün, kamera ona dönsün.
-- [ ] **OT-148** Karşıya geçiren kuş kalksın, yerine blok.
-- [ ] **OT-149** Bayterek ve Tamu'daki kuru kafalı yeşil hayalet kalksın; iki bölgeye kaynaklı birer yeni düşman.
-- [ ] **OT-150** Kara Kuş'un arenasındaki bloklar ruhla açılsın, 15 saniye açık kalsın.
-- [ ] **OT-151** Kara Kuş'un 3. formu daha zor olsun, ruhun yardımı olmadan yenilemesin.
-- [ ] **OT-152** Yavrular ilk bakışta anlaşılsın, süs olan kalksın, arenanın havası yenilensin.
-- [ ] **OT-153** Erlik yenildikten sonraki sahnenin grafikleri yenilensin.
+- [x] **OT-145** Abırga çevresindekine de vursun, canı artsın.
+- [x] **OT-146** Yel Soluğu Kara Kuş yenilince gelsin; ondan önce isteyen engel kalmasın.
+- [x] **OT-147** Yayuçı açıkça görünsün, kamera ona dönsün.
+- [x] **OT-148** Karşıya geçiren kuş kalksın, yerine blok.
+- [x] **OT-149** Bayterek ve Tamu'daki kuru kafalı yeşil hayalet kalksın; iki bölgeye kaynaklı birer yeni düşman.
+- [x] **OT-150** Kara Kuş'un arenasındaki bloklar ruhla açılsın, 15 saniye açık kalsın.
+- [x] **OT-151** Kara Kuş'un 3. formu daha zor olsun, ruhun yardımı olmadan yenilemesin.
+- [x] **OT-152** Yavrular ilk bakışta anlaşılsın, süs olan kalksın, arenanın havası yenilensin.
+- [x] **OT-153** Erlik yenildikten sonraki sahnenin grafikleri yenilensin.
 
 ## 31. BÜTÜN OYUN (5. tur, KUT-hikaye-17)
 
@@ -430,5 +430,15 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-142:** Şiş her yerde 50 piksel. Dürtme yerine kılıç gibi savrulur, göze de öyle değer.
 - **OT-143:** Göz kapalı kalır, üstünde çapraz kızıl çizik vardır. Şiş gözde saplı durmaz.
 - **OT-144:** Üç kademe: göz açıkken, kör olunca, diz çökünce. Üçüncü "form" diz çöktüğü andır, yeni bir dövüş formu eklenmedi (kullanıcıya soruldu). İlk iki bağ isteğe bağlıdır, ışıkları devi sersemletir; sona kalan bağlar diz çökünce art arda çözülür. Zafer yazısı baş yere düştükten sonra çıkar.
+
+- **OT-145:** Dalın üstünde yakınında durana kuyruğunu savurur; canı 130.
+- **OT-146:** Büyü Kara Kuş yenilince yuvada belirir. Onu isteyen tek düğümü ruh da çözer. Yelbegen artık büyü vermez. Eskiden öğrenmiş kayıtlarda büyü durur.
+- **OT-147:** Baştan çizildi; ilk yaklaşmada kamera ona döner, adı yazar, soru sorarken ekranda kalır.
+- **OT-148:** İki kaz da kalktı: boşluğa dal basamakları, kök dibine inen kısayola asılı kütük geldi.
+- **OT-149:** Suyla Kırığı (Bayterek) ve Gök Dilli (Tamu, İnan s. 126). Üzüt Oba'da ve gizli kurganda kaldı.
+- **OT-150:** Sekiz dal hayal gibi durur; ruh birine dokununca o yandaki dördü 15 saniye taşır.
+- **OT-151:** Üçüncü formda ana havada hiç yaralanmaz; ancak iki yavru birden çözülünce iner. Ay süzülüşünün sonundaki bedava açıklık kalktı.
+- **OT-152:** Yavrudan ananın göğsüne kara bir ip uzanır, savaşın açılışı onu gösterir. Tahta suretler kalktı. Yuva ve gök yeniden çizildi. Bu arada bir hata çıktı: ruh yavrunun düğümünü yerden dolayı hiç göremiyordu, düzeldi.
+- **OT-153:** Kısa ara sahne ve yeni zafer ekranı; otağın ateşleri artık zaferden sonra da sönük kalır.
 
 ## Ertelenenler

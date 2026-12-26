@@ -1,6 +1,6 @@
 extends SceneTree
 ## GN-02 testi: Bayterek'in katları. Alp kök dibinden yuvaya bütün katları gerçek tuşlarla tırmanır (dal basamakları, asılı kütük, Demir Kazık'ın
-## yıldızları, ay basamakları dahil); yel, yıldırım, güneş ve gölge, Yayuçı'nın soruları, kartal sureti, yeni ödüller.
+## yıldızları, ay basamakları dahil); yel, yıldırım, güneş ve gölge, Yayuçı'nın soruları, yeni ödüller.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tests/test_bayterek_genis.gd
 
 const BAYTEREK := "res://scenes/levels/bayterek/bayterek_dallari.tscn"

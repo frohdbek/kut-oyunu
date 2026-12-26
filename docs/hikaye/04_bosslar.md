@@ -84,7 +84,7 @@
   - Giriş ünvanı: "Ağacın tepesindeki göz"
   - Söz: "Kuş yukarıda bekliyor. Seni değil, hanını."
   - "Yuvada bir ana var. Yavrularının boynundaki düğümü boyun bağladı."
-  - "Düğümü çözmek yetmez, koyacak yer ister. Surete bırak."
+  - "O düğümü el çözmez, ruh çözer. Ana yavrusunu ağlatmaz, iner."
   - Heybede ad: "Yada taşı"
   - Heybede açıklama: "Kara Kuş'un yuvasında, yavruların altında bulunan yağmur taşı. Yatçı onu suya batırıp okur, gökten yağmur ve kar indirir.<br><br>Yuvadaki yavrular üşümesin diye mi saklanmış? Ana, kara düğümü çözeni yargılamadı."
 - Hikâyedeki yeri: Kökü satan boyu suçlu gören gök kuşu; yavrularının boynunda kara düğüm vardır. Üç form: ana, fırtına (%66), gün ile ay (%33). Yenilince yuvanın doğu kapısı açılır, Yada taşı belirir, 2200 Kut verir

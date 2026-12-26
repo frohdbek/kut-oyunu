@@ -796,7 +796,7 @@
   - Bölge adı: "BAYTEREK'İN DALLARI"
   - İlk girişte: "Işık burada yakar. Gölgeden gölgeye."
   - Kapı yazısı: "Bulut dokunmuş gibi sık"
-- Hikâyedeki yeri: Dikey, sekiz kat; her katın kendi göğü vardır (gövde içi, fırtına, kaz geçidi, Demir Kazık, ay, güneş, öğle ışığında yuva). Oyuncu kökü kesenin kendi hanı olduğunu öğrenir ve Yayuçı'ya söyler
+- Hikâyedeki yeri: Dikey, sekiz kat; her katın kendi göğü vardır (gövde içi, fırtına, dal geçidi, Demir Kazık, ay, güneş, öğle ışığında yuva). Oyuncu kökü kesenin kendi hanı olduğunu öğrenir ve Yayuçı'ya söyler
 - Bağlantıları: Yayuçı, Kara Kuş, Yer Ucu
 - Mitolojik kaynağı: Ögel M2 s. 172, 176, 179; İnan s. 103, 106–107
 - Durum: [OYUNDA]
@@ -826,7 +826,7 @@
 
 ### Kaz yankısı
 - Tür: yankı
-- Nerede: Kaz geçidi
+- Nerede: Dal geçidi
 - Oyuncunun gördüğü metinler:
   - Söz: "Kayını düşman kesmedi. Borcu olan kesti; kendi hanımız."
 - Hikâyedeki yeri: Suçun boyun kendi hanında olduğunu ilk kez yolun üstünde, açıkça söyler (3. cevap)
@@ -876,9 +876,9 @@
 - Oyuncunun gördüğü metinler:
   - Asena: "Buradan öte gölgeden gölgeye. Işık da yakar, karanlık gibi."
   - Asena: "Yuvada bir ana var. Yavrularının boynundaki düğümü boyun bağladı."
-  - Asena: "Düğümü çözmek yetmez, koyacak yer ister. Surete bırak."
+  - Asena: "O düğümü el çözmez, ruh çözer. Ana yavrusunu ağlatmaz, iner."
 - Hikâyedeki yeri: Kara Kuş'un yavrularını ve düğümü boyun bağladığını söyler
-- Bağlantıları: Kara Kuş, Kartal sureti
+- Bağlantıları: Kara Kuş
 - Mitolojik kaynağı: İnan s. 64, 119
 - Durum: [OYUNDA]
 - Eksik: Boyun düğümü nasıl ve neden bağladığı söylenmez

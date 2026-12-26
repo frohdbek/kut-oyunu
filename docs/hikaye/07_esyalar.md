@@ -739,38 +739,16 @@
 - Durum: [OYUNDA]
 - Eksik: Bir kazığın alp'i ötekine nasıl götürdüğü söylenmez
 
-### Gök kazı
-- Tür: canlı, taşıyan
-- Nerede: Bayterek, kaz geçidi ve kök dibine inen kaz
-- Oyuncunun gördüğü metinler:
-  - "Gökteki ak yol kazların yoludur. Onlar da Bayterek'e gider."
-- Hikâyedeki yeri: Kamı göğe taşıyan kaz
-- Bağlantıları: Bayterek
-- Mitolojik kaynağı: İnan s. 104, 106
-- Durum: [OYUNDA]
-- Eksik: Neden düğümle uyuduğu söylenmez
-
 ### Kara düğümlü yavrular
 - Tür: canlı
 - Nerede: Kara Kuş'un yuvası
 - Oyuncunun gördüğü metinler:
   - "Yuvada bir ana var. Yavrularının boynundaki düğümü boyun bağladı."
 - Hikâyedeki yeri: Boyun suçunun masuma değen yanı
-- Bağlantıları: Kara Kuş, Kartal sureti
+- Bağlantıları: Kara Kuş
 - Mitolojik kaynağı: [YORUM]
 - Durum: [OYUNDA]
 - Eksik: Savaştan sonra ne oldukları söylenmez
-
-### Kartal sureti
-- Tür: nesne
-- Nerede: Kara Kuş'un yuvası
-- Oyuncunun gördüğü metinler:
-  - "Düğümü çözmek yetmez, koyacak yer ister. Surete bırak."
-- Hikâyedeki yeri: Kötünün ağaçtan kuş suretine geçirilmesi
-- Bağlantıları: Kara düğümlü yavrular
-- Mitolojik kaynağı: İnan s. 119
-- Durum: [OYUNDA]
-- Eksik: Kimin yonttuğu söylenmez
 
 ### Kıl köprü
 - Tür: nesne (tuzak)
