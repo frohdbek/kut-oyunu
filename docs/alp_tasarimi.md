@@ -1,7 +1,7 @@
 # Alp'in yeni görünüşü
 
-> **Durum: A seçildi (2026-12-25), kılıç ve kaftanla oyunda.** Öteki silah ve zırhlar kullanıcının onayını bekliyor; o zamana dek eski alp'i gösterirler. Hareketler `build/onizleme/alp2/` klasöründe.
-> Üç taslağın çizimleri `tools/sprites/alp_taslak.gd` içindedir (`design` = a, b, c; `is_torn` = kut koptuktan sonra).
+> **Durum: A seçildi (2026-12-25), bütün silah ve zırhlarla oyunda (2026-12-26).** Birleşimlerin hepsi `build/onizleme/alp_birlesimler.png` içinde.
+> B ve C yalnızca taslaktı, çizim betikleri kaldırıldı.
 > Görüntüler `build/onizleme/alp/` klasöründe.
 
 ## Ortak kararlar
@@ -11,11 +11,18 @@
 - **Kızılın doğuşu:** Kut çekilirken gözlerinden kan gelir, alp eliyle siler, kızıl göz çevresine yayılır ve bir daha çıkmaz.
 
 ## Seçilen: A
-- **Çizim:** `tools/sprites/alp_uzun_once.gd` (kopmadan önce) ve `alp_uzun.gd` (sonra). Ruh da bu bedenin açık saçlı karaltısıdır (`alp_ruh.gd`)
+- **Çizim:** Beden ve zırhlar `tools/sprites/alp_govde.gd`; kılıç `alp_uzun_once.gd` (kopmadan önce) ve `alp_uzun.gd` (sonra). Ruh da bu bedenin açık saçlı karaltısıdır (`alp_ruh.gd`)
 - **Önce:** Kaftanın önü yırtmaçlıdır: adımda açılır, açık renk şalvar ve koyu çizme görünür. Kalın kemer beli daraltır, omuz taslaktan biraz geniştir
 - **Sonra:** Saçta ve omuzda ince soğuk ışık, kaftanın kızılı daha parlak; karanlıkta kaybolmaz. Örgünün ucundaki kızıl boncuk açık saçta da durur [SERBEST]
 - **Pelerin yoktur**
 - **Kopuş:** Göğsünü tutar, ayak uçlarına kalkar, kanı çekilir; kut kopunca kılıcına çöker, gözünden kan gelir, eliyle siler, kızıl yayılır, eline bakar
+- **Zırhlar:** Beden aynı incelikte kalır, zırhı başlık ve etek söyler
+  - Keçe aba: sivri kukuleta, düz inen boz etek, yün yaka
+  - Gölge zırhı: yarım yüzlük, dikenli tek omuzluk, yırtık mor etek
+  - Demir kuyak: sivri tulga, pullu göğüs ve dilimli pul etek
+  - Kam elbisesi: tüylü başlık, bakır çıngıraklar, şeritli etek
+  - Saç, kızıl gözler ve boncuk hepsinde görünür (kukuletada boncuk öne düşen tutamdadır)
+- **Kopmadan önce** yalnızca kılıç ve ödünç yay çizilir; o bölümde başka silah ve zırh yoktur
 
 ## Üç tasarım
 | | Siluet | Saç: önce → sonra | Giysi |
