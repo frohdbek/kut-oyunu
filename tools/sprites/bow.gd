@@ -18,12 +18,14 @@ static func draw(canvas: Canvas, hand: Vector2, direction: Vector2, pull := 3.0,
 		for i in range(1, 12):
 			var t := i / 11.0
 			var at := hand + side * sign * t * REACH - direction * (t * t * 4.0) + direction * (pow(t, 6.0) * 2.0)
-			if bent and t > 0.5: # Çatlaktan öteye geri katlanır
-				at -= direction * (t - 0.5) * 5.0
+			if bent and t > 0.45: # Çatlaktan öteye geri sarkar
+				at -= direction * (t - 0.45) * 13.0
 			canvas.line(last, at, Palette.BONE[1] if t > 0.3 else Palette.LEATHER[2])
-			if bent and i in [5, 6]: # Yarık ve kıymığı
-				canvas.dot(at, Palette.CRIMSON[1])
-				canvas.line(at + direction, at + direction * 3.0 + side * sign * 2.0, Palette.BONE[3])
+			if bent and i in [4, 5, 6]: # Kızıl iple sarılı yarık, üstünde kıymık
+				canvas.line(at - direction * 1.4, at + direction * 1.4, Palette.CRIMSON[3 if i == 5 else 2])
+			if bent and i == 6:
+				canvas.line(at + direction, at + direction * 4.0 + side * sign * 3.0, Palette.BONE[3])
+				canvas.line(at + direction, at + direction * 3.0 - side * sign, Palette.BONE[3])
 			last = at
 		tips.append(last)
 		canvas.dot(last, Palette.BONE[3])
