@@ -1,12 +1,15 @@
 class_name YilkiSurusu
 extends Node2D
 ## Yılkı: otlar, alp'in yanında koşar, ürküp kaçar. Çarpışması yoktur, kimse binemez.
-## Sürü alp'in gerisinde ve önünde, iki sırada durur; hendeğin üstünden kendisi atlar.
+## Sürü alp'in gerisinde ve önünde, iki sırada durur; önüne çıkan hendeği kenarından sıçrayıp kavisle aşar.
 
 enum Mode { GRAZE, RUN, BOLT, GONE }
 
-const REACH := 56.0 ## Zemine bu genişlikte bakılır: çukura inmez, üstünden geçer
-const LEAP := 14.0 ## Ayağının altındaki boşluk bundan derinse atlar, px
+const REACH := 24.0 ## Zemine bu genişlikte bakılır: basamağı yumuşak çıkar
+const DROP := 14.0 ## Önündeki zemin bundan derine iniyorsa hendektir, px
+const TAKEOFF := 30.0 ## Hendeğin kenarına bu kadar kala sıçrar, karşı kenardan bu kadar öteye iner, px
+const WIDEST := 230.0 ## Bundan geniş alçalma hendek değil yamaçtır, px
+const LEAP_SPEED := 190.0 ## Havadaki at bundan yavaşlayamaz, px/sn
 
 @export var sheets: Array[SpriteFrames] = []
 @export var count := 9
@@ -39,7 +42,7 @@ func _ready() -> void:
 		sprite.z_index = 3 if is_front else -1
 		add_child(sprite)
 		_heads.append({sprite = sprite, x = 0.0, y = 0.0, speed = 0.0, lift = 3.0 if is_front else -2.0 - i % 3,
-			size = _rng.randf_range(0.8, 0.96) if i % 5 == 1 else _rng.randf_range(0.95, 1.04), gap = 0.0, wait = _rng.randf() * 4.0})
+			size = _rng.randf_range(0.8, 0.96) if i % 5 == 1 else _rng.randf_range(0.95, 1.04), leap = {}, gap = 0.0, wait = _rng.randf() * 4.0})
 	graze(global_position.x)
 
 
@@ -55,6 +58,7 @@ func graze(at: float) -> void:
 		var head := _heads[i]
 		head.x = at + ((i + 0.5) / _heads.size() - 0.5) * span + _rng.randf_range(-22.0, 22.0)
 		head.speed = 0.0
+		head.leap = {}
 		head.sprite.play(&"Graze" if i % 3 else &"Idle")
 		head.sprite.frame = _rng.randi() % 3
 		_face(head, 1 if _rng.randf() < 0.4 else -1)
@@ -111,6 +115,7 @@ func _physics_process(delta: float) -> void:
 				head.speed = move_toward(head.speed, clampf(_player.velocity.x + (goal - head.x) * follow, -top_speed, top_speed), 420.0 * delta)
 			Mode.BOLT:
 				head.speed = move_toward(head.speed, _way * bolt_speed * head.gap, 420.0 * delta)
+		_watch_ditch(head)
 		head.x += head.speed * delta
 		_settle(head, delta)
 		_show(head)
@@ -132,11 +137,46 @@ func _wander(head: Dictionary, delta: float) -> void:
 		head.speed = (1.0 if _rng.randf() < 0.5 else -1.0) * 22.0 if _rng.randf() < 0.45 else 0.0
 
 
-# Çevresindeki en yüksek zemine oturur: hendeğe inmez, basamağı yumuşak çıkar.
+# Koşan at önündeki hendeği görünce kenarında sıçrar; ineceği yer karşı kenarın ötesidir.
+func _watch_ditch(head: Dictionary) -> void:
+	if not head.leap.is_empty():
+		var way := signf(head.leap.to - head.leap.from)
+		if (head.x - head.leap.to) * way >= 0.0:
+			head.leap = {}
+			if _is_seen(head.x):
+				AudioManager.play_at(&"hoof", Vector2(head.x, head.y))
+		else:
+			head.speed = way * maxf(absf(head.speed), LEAP_SPEED)
+		return
+	if absf(head.speed) < 120.0:
+		return
+	var side := signf(head.speed)
+	var here := _ground(head.x)
+	if _ground(head.x + side * TAKEOFF) - here < DROP:
+		return
+	var reach := TAKEOFF + 8.0
+	while reach < WIDEST:
+		if _ground(head.x + side * reach) - here < DROP:
+			var to: float = head.x + side * (reach + TAKEOFF)
+			head.leap = {from = head.x, to = to, low = here, high = _ground(to), rise = clampf(reach * 0.32, 22.0, 46.0)}
+			return
+		reach += 8.0
+
+
+func _is_seen(x: float) -> bool:
+	return absf(x - get_viewport().get_camera_2d().get_screen_center_position().x) < 280.0
+
+
+# Havadayken kavisi izler; yerdeyken çevresindeki en yüksek zemine oturur.
 func _settle(head: Dictionary, delta := 0.0) -> void:
+	if not head.leap.is_empty():
+		var part := clampf((head.x - head.leap.from) / (head.leap.to - head.leap.from), 0.0, 1.0)
+		head.part = part
+		head.y = lerpf(head.leap.low, head.leap.high, part) - 4.0 * head.leap.rise * part * (1.0 - part)
+		head.sprite.global_position = Vector2(head.x, head.y + head.lift)
+		return
 	var here := _ground(head.x)
 	var top := minf(here, minf(_ground(head.x - REACH), _ground(head.x + REACH))) if absf(head.speed) > 120.0 else here
-	head.gap_below = here - top > LEAP
 	head.y = top if delta <= 0.0 else move_toward(head.y, top, 150.0 * delta)
 	head.sprite.global_position = Vector2(head.x, head.y + head.lift)
 
@@ -152,10 +192,10 @@ func _show(head: Dictionary) -> void:
 	var speed := absf(head.speed)
 	if speed > 6.0:
 		_face(head, 1 if head.speed > 0.0 else -1)
-	if head.gap_below and speed > 120.0:
+	if not head.leap.is_empty():
 		sprite.play(&"Jump")
 		sprite.pause()
-		sprite.frame = 1
+		sprite.frame = clampi(int(head.get("part", 0.0) * sprite.sprite_frames.get_frame_count(&"Jump")), 0, sprite.sprite_frames.get_frame_count(&"Jump") - 1)
 		return
 	var animation := &"Gallop" if speed > 110.0 else &"Walk" if speed > 6.0 else sprite.animation if sprite.animation in [&"Idle", &"Graze"] else &"Graze"
 	if sprite.animation != animation or not sprite.is_playing():
