@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_chase.gd" id="chase_s"]
 [ext_resource type="Resource" path="res://data/attacks/hollotuk_gust.tres" id="dive"]
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_dead.gd" id="dead"]
+[ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="ghost_bar"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(20, 44)
@@ -64,6 +65,15 @@ target_position = Vector2(0, 12)
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("health")
+
+[node name="HealthBar" type="Control" parent="."]
+visible = false
+offset_left = -16.0
+offset_top = -72.0
+offset_right = 16.0
+offset_bottom = -68.0
+mouse_filter = 2
+script = ExtResource("ghost_bar")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
 script = ExtResource("machine")

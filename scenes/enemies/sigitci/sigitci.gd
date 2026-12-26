@@ -2,7 +2,7 @@ class_name Sigitci
 extends Uzut
 ## Sıgıtçı: yuğda ağlayan kadının ruhu. Yerinden kıpırdamaz; alp yaklaşınca tırnaklarını yüzüne geçirir, sonra
 ## ağıdı halka halka yayılır (`Wail`): değdiğini yaralar, soluğunu keser, ağırlaştırır. Takla halkanın içinden geçirir,
-## kalkan yarısını tutar. Kılıç onu yaralamaz ama hazırlanırken değerse ağıdı boğazında kalır. Kutu koparılınca ya da büyüyle dağılır.
+## kalkan yarısını tutar. Kılıç onu ancak kutu koparılınca ya da büyü değince yaralar; hazırlanırken değerse ağıdı boğazında kalır.
 
 @export var wail_range := 150.0
 @export var wail_damage := 8.0
@@ -68,7 +68,7 @@ func strike(player: Player) -> void:
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
-	if not hit.attack.is_spell and not is_dead() and hitbox.phase == Hitbox.Phase.WINDUP:
+	if not hit.attack.is_spell and not is_dead() and not is_solid() and hitbox.phase == Hitbox.Phase.WINDUP:
 		hitbox.cancel()
 		visual.flash()
 		_cooldown_left = choke_time

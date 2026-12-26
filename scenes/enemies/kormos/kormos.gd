@@ -1,12 +1,12 @@
 class_name Kormos
 extends Uzut
 ## Körmös: aşı verilmemiş ölü yiğidin ruhu. Alp'in çevresinde, kılıcın erişemediği uzaklıkta dolanır; sonra durup
-## kılıcını kaldırır ve düz bir çizgide dalar. Yalnızca dalarken ete kemiğe bürünür: o an bir kılıç vuruşu ya da
-## parry onu dağıtır. Dolanırken kılıç içinden geçer; ruh ve büyü her zaman işler.
+## kılıcını kaldırır ve düz bir çizgide dalar. Dalarken ete kemiğe bürünür: o an kılıç işler, parry
+## onu bir süre öyle tutar. Dolanırken kılıç içinden geçer; ruh ve büyü her zaman işler.
 
 @export var orbit := Vector2(96, 34) ## Dolandığı uzaklık ve yükseklik, px
+@export var parry_time := 2.4 ## Savuşturulunca ete kemiğe büründüğü süre, sn
 @export var orbit_time := 2.4 ## Bir yandan öbürüne geçiş, sn
-@export var solid_alpha := 1.0
 
 var _side := 1.0
 var _dive := Vector2.RIGHT
@@ -19,6 +19,7 @@ func _physics_process(delta: float) -> void:
 		target = get_tree().get_first_node_in_group(&"player")
 	if state_machine.current.name in [&"Dead", &"Stunned"]:
 		velocity = Vector2.ZERO
+		_sink(delta)
 		state_machine.physics_update(delta)
 		return
 	_time += delta
@@ -56,7 +57,6 @@ func _physics_process(delta: float) -> void:
 func _start_dive() -> void:
 	facing = 1 if target.global_position.x >= global_position.x else -1
 	_dive = (target.global_position + Vector2(0, -8) - global_position).normalized()
-	create_tween().tween_property(visual, "modulate:a", solid_alpha, 0.3)
 	hitbox.start(stats.combo[0], facing)
 
 
@@ -77,23 +77,18 @@ func _advance_dive(delta: float) -> void:
 	if hitbox.phase == Hitbox.Phase.IDLE:
 		_side = signf(global_position.x - target.global_position.x)
 		start_attack_cooldown()
-		create_tween().tween_property(visual, "modulate:a", hidden_alpha, 0.5)
 
 
 func is_solid() -> bool:
-	return hitbox.phase in [Hitbox.Phase.ACTIVE, Hitbox.Phase.RECOVERY]
+	return super() or hitbox.phase in [Hitbox.Phase.ACTIVE, Hitbox.Phase.RECOVERY]
+
+
+## Dalışta da koparılabilir.
+func can_be_ripped() -> bool:
+	return stats.can_be_ripped and not is_dead() and not super.is_solid()
 
 
 func _on_hit_resolved(result: Hurtbox.Result) -> void:
 	if result == Hurtbox.Result.PARRIED:
 		target.tin.gain(tin_reward)
-		die()
-
-
-func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
-	if is_dead() or not (is_solid() or hit.attack.is_spell):
-		return Hurtbox.Result.IGNORED
-	hit.is_kill = true
-	visual.flash()
-	die()
-	return Hurtbox.Result.HIT
+		_solidify(parry_time)

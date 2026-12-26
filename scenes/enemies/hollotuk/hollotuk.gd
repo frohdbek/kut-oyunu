@@ -2,10 +2,12 @@ class_name Hollotuk
 extends Enemy
 ## Hollotuk: hortumun içindeki ruh. Dalın üstünde gidip gelir, alp'i görünce ona yürür; değdiğini savurur
 ## (bloklanmaz, yere serer). Kılıç işlemez; büyülerden yalnızca Yel Soluğu dağıtır. Ya da ruh hortumun içine girip ortadaki iyenin kutunu
-## koparırsa hortum dağılır.
+## koparır: ilkinde hortum durulur (`calm_time`), ikincisinde dağılır.
 
 @export var gust: AttackData
 @export var patrol_range := 96.0 ## Doğduğu yerin iki yanına gidip gelme, px
+@export_range(0.0, 1.0) var rip_share := 0.5 ## Her koparışın götürdüğü can payı
+@export var calm_time := 2.6 ## Koparılınca durulduğu süre, sn: savurmaz, yürümez
 @export var reach := 26.0 ## Bu kadar yakındakini savurur
 
 var _noticed := false
@@ -84,6 +86,14 @@ func can_be_ripped() -> bool:
 	return stats.can_be_ripped and not is_dead()
 
 
-## Ruh iyenin kutunu koparır: hortum dağılır.
+## Ruh iyenin kutunu koparır: hortum önce durulur, canı bitince dağılır.
 func rip_kut(_duration: float) -> void:
-	die()
+	hitbox.cancel()
+	visual.flash()
+	health.take_damage(health.max_health * rip_share)
+	_show_health_bar(true)
+	if health.is_empty():
+		die()
+		return
+	stun_time = calm_time
+	state_machine.transition_to(&"Stunned")

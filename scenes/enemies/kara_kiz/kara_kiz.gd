@@ -3,18 +3,17 @@ extends Uzut
 ## Kara Kız: Erlik'in kızlarından; göğe çıkan kamı yolundan şaşırtır. Yalnızca ruh dışarıdayken görünür ve
 ## ona saldırır: değince ruhun ipini dolar, ruhu yolundan kendi yerine doğru sürükler ve Tin emer.
 ## Emerken yaralar: ruhun yarası bedene işler. Kılıç ona işlemez. İlk koparışta ya da büyüde dağılmaz, üstüne
-## ruh kabuğu çeker (`shell_time`); kabuk kalkınca ikinci vuruş dağıtır ve Tin verir.
+## ruh kabuğu çeker (`shell_time`); kabuk kalkınca ikincisi yine yarı canını alır. Canı bitince dağılır ve Tin verir.
 
 @export var pull_force := 80.0 ## Değerken ruhu sürükleme hızı, px/sn
 @export var bite := 7.0 ## Değerken her ısırıkta giden can
 @export var bite_every := 0.7 ## sn
 @export var shell_time := 4.0 ## İlk vuruştan sonra kabuğun kalma süresi, sn
+@export_range(0.0, 1.0) var wound_share := 0.5 ## Her vuruşun götürdüğü can payı
 @export var recoil := 170.0 ## İlk vuruşta geri savrulma hızı
 @export var shell_color := Color(1.0, 0.3, 0.42)
 @export var pull_direction := Vector2(0, 1) ## Kendi yerindeyken ruhu çektiği yön (aşağı: köke doğru)
 
-
-var is_wounded := false ## İlk vuruşu yedi; kabuk kalkınca bir vuruş daha yeter
 
 var _shell_left := 0.0
 var _bite_left := 0.0
@@ -76,18 +75,13 @@ func can_be_ripped() -> bool:
 	return super() and not is_shelled()
 
 
-func rip_kut(duration: float) -> void:
-	if is_shelled():
-		return
-	if is_wounded:
-		super(duration)
-	else:
+func rip_kut(_duration: float) -> void:
+	if not is_shelled():
 		_take_wound()
 
 
 func reset() -> void:
 	super()
-	is_wounded = false
 	_shell_left = 0.0
 	_recoil = Vector2.ZERO
 	queue_redraw()
@@ -99,15 +93,18 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	if is_shelled():
 		AudioManager.play_at(&"block", global_position)
 		return Hurtbox.Result.IGNORED
-	if is_wounded:
-		return super(hit)
 	_take_wound()
 	return Hurtbox.Result.HIT
 
 
-## İlk vuruş: savrulur, kutunu kabuğa çeker. Kabuk varken ne ruh ne büyü işler, ama emmeyi bırakmaz.
+## Vuruş: canının yarısı gider, savrulur, kutunu kabuğa çeker. Kabuk varken ne ruh ne büyü işler, ama emmeyi bırakmaz.
 func _take_wound() -> void:
-	is_wounded = true
+	health.take_damage(health.max_health * wound_share)
+	_show_health_bar(true)
+	if health.is_empty():
+		target.tin.gain(tin_reward)
+		die()
+		return
 	_shell_left = shell_time
 	var from: Vector2 = target.spirit.global_position if target.is_spirit_out() else target.global_position
 	_recoil = (global_position - from).normalized() * recoil

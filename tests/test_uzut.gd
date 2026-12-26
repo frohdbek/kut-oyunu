@@ -58,14 +58,27 @@ func _run() -> void:
 	_player.tin.drain(_player.tin.max_tin)
 	_check("ruh kutunu koparabiliyor", uzut.can_be_ripped())
 	uzut.rip_kut(1.0)
-	_check("kut koparılınca dağılıyor ve Tin veriyor", uzut.is_dead() and _player.tin.current >= 19.0)
+	_check("kut koparılınca dağılmıyor, ete bürünüyor ve Tin veriyor", not uzut.is_dead() and uzut.is_solid() and _player.tin.current >= 19.0)
+	_check("ete bürünmüşken yeniden koparılamıyor, can barı görünüyor", not uzut.can_be_ripped() and uzut.health_bar.visible)
+	var hits := 0
+	while not uzut.is_dead() and hits < 9:
+		var cut := HitInfo.new()
+		cut.attack = load("res://data/attacks/sword_light_1.tres")
+		cut.damage = 20.0
+		cut.direction = 1
+		uzut.hurtbox.receive(cut)
+		hits += 1
+	_check("kılıç dağıtıyor, tek vuruş yetmiyor (%d)" % hits, uzut.is_dead() and hits in [2, 3])
 	# Büyü dağıtır
 	var other: Node2D = _spawn(Vector2(30, -10))
 	await _frames(2)
 	_player.tin.gain(100.0)
 	load("res://data/spells/davul.tres").cast(_player)
 	await _frames(2)
-	_check("büyü değince dağılıyor", other.is_dead())
+	_check("büyü değince ete bürünüyor, ölmüyor", other.is_solid() and not other.is_dead() and other.health.current < other.health.max_health)
+	await _until(func() -> bool: return not other.is_solid(), 200)
+	_check("süre dolunca yine hayalet", not other.is_solid() and other.can_be_ripped())
+	other.die()
 	await _frames(60)
 	_check("ağırlık geçiyor", not _player.is_slowed())
 	await _test_sigitci()
@@ -95,7 +108,10 @@ func _test_sigitci() -> void:
 			and _player.health.current > health - 12.0 and _player.is_slowed())
 	_check("sıgıtçı yerinden kıpırdamıyor", ghost.global_position == at)
 	ghost.rip_kut(1.0)
-	_check("ruh koparınca dağılıyor", ghost.is_dead())
+	_check("ruh koparınca susup ete bürünüyor", ghost.is_solid() and not ghost.is_dead())
+	ghost.hurtbox.receive(hit)
+	ghost.hurtbox.receive(hit)
+	_check("sonra kılıç dağıtıyor", ghost.is_dead())
 	await _frames(60)
 
 
@@ -114,7 +130,15 @@ func _test_kormos() -> void:
 	await _until(func() -> bool: return ghost.hitbox.phase == 0, 200)
 	await _until(func() -> bool: return ghost.is_solid(), 500)
 	ghost.hurtbox.receive(hit)
-	_check("dalarken kılıç dağıtıyor", ghost.is_dead())
+	_check("dalarken kılıç yaralıyor, tek vuruşta ölmüyor", not ghost.is_dead() and ghost.health.current < ghost.health.max_health)
+	ghost.health.reset()
+	ghost.hitbox.cancel()
+	ghost.global_position = _player.global_position + Vector2(60, -44)
+	ghost.rip_kut(1.0)
+	await _frames(40)
+	_check("ete bürününce yere çöküyor", absf(ghost.global_position.y - _player.global_position.y) < 3.0)
+	ghost.hurtbox.receive(hit)
+	_check("kutu koparılmışken kılıç dağıtıyor", ghost.is_dead())
 
 
 func _spawn(offset: Vector2, path := UZUT) -> Node2D:
