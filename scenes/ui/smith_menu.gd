@@ -45,12 +45,31 @@ func open(smith: TarkanUsta, player: Player) -> void:
 		_buttons.append(button)
 		_weapons.append(weapon)
 	info_label.text = PRICE
+	_link_rows()
 	_refresh()
 	get_tree().paused = true
 	show()
 	(_buttons[0] if not _buttons.is_empty() else leave_button).grab_focus()
 	UI.pop_in($Center)
 	AudioManager.play(&"ui_open")
+
+
+## Yön tuşları iki sütunda komşu satıra gider; son sıranın altı Ayrıl, onun altı ilk satırdır.
+func _link_rows() -> void:
+	var columns := weapon_grid.columns
+	var count := _buttons.size()
+	for i in count:
+		var button := _buttons[i]
+		var row := i - i % columns
+		button.focus_neighbor_left = _buttons[row if i > row else mini(row + columns, count) - 1].get_path()
+		button.focus_neighbor_right = _buttons[i + 1 if i + 1 < mini(row + columns, count) else row].get_path()
+		button.focus_neighbor_top = (_buttons[i - columns] if i >= columns else leave_button).get_path()
+		button.focus_neighbor_bottom = (_buttons[i + columns] if i + columns < count else leave_button).get_path()
+		button.focus_next = (_buttons[i + 1] if i + 1 < count else leave_button).get_path()
+		button.focus_previous = (_buttons[i - 1] if i > 0 else leave_button).get_path()
+	if count > 0:
+		leave_button.focus_neighbor_top = _buttons[-1].get_path()
+		leave_button.focus_neighbor_bottom = _buttons[0].get_path()
 
 
 func close() -> void:
