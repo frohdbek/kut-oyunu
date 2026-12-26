@@ -124,7 +124,7 @@ func _test_placement() -> void:
 	await _frames(30)
 	var misplaced: Array[String] = []
 	for enemy: CharacterBody2D in get_nodes_in_group(&"enemies"):
-		if not enemy.is_on_floor() and enemy.name != &"Kormos1" or enemy.state_machine.current.name != &"Idle":
+		if not enemy.is_on_floor() and enemy.name not in [&"Kormos1", &"Boss"] or enemy.state_machine.current.name != &"Idle":
 			misplaced.append(enemy.name)
 	_check("23 düşman yerinde bekliyor %s" % [misplaced],
 			get_node_count_in_group(&"enemies") == 23 and misplaced.is_empty())

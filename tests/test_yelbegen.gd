@@ -20,7 +20,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	seed(5)
+	seed(11)
 	_game = root.get_node("GameManager")
 	_save = root.get_node("SaveManager")
 	_save.save_path = "user://test_save.json"
@@ -28,6 +28,10 @@ func _run() -> void:
 	_save.load_game()
 	root.get_node("GameManager").skip_boss_intros = true # Giriş ayrı sınanıyor (test_boss_giris)
 	await _open_level()
+	# Ulu Arçura ve iniş ayrı sınanıyor (test_mini_boss)
+	_game.set_flag(LEVEL + ":ulu_arcura")
+	_level.get_node("UluArcura").reset()
+	_arena._show_boss(_boss.global_position)
 
 	await _test_thorns()
 	await _test_start()
@@ -52,13 +56,17 @@ func _run() -> void:
 func _test_thorns() -> void:
 	var thorns: Node2D = _level.get_node("ThornWall")
 	var seal: Node2D = _level.get_node("SealThorns")
-	_level.get_node("UluArcura").die()
 	_player.respawn(thorns.position + Vector2(-60, 0))
 	await _frames(5)
 	_key(KEY_D, true)
 	await _frames(70)
 	_key(KEY_D, false)
 	_check("dikenler bedeni durduruyor", _player.position.x < thorns.position.x)
+	for foe: Node in get_nodes_in_group(&"enemies"):
+		if foe != _boss:
+			foe.process_mode = Node.PROCESS_MODE_DISABLED
+	_player.respawn(Vector2(207.5 * 16, 42 * 16)) # Düğüm artık kök galerisinin sonunda (OT-139)
+	await _frames(20)
 	await _tap(KEY_Q)
 	_key(KEY_D, true)
 	await _until(func() -> bool: return _player.spirit.target == seal, 120)
@@ -67,6 +75,8 @@ func _test_thorns() -> void:
 	_check("ruh ardındaki düğümü çözüyor", seal.is_untied and thorns.is_open)
 	await _tap(KEY_Q)
 	await _until(func() -> bool: return _player.state_machine.current.name == &"Idle", 60)
+	_player.respawn(thorns.position + Vector2(-60, 0))
+	await _frames(5)
 
 
 func _test_start() -> void:

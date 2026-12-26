@@ -11,6 +11,11 @@ const TALL_BAR := 16.0 ## Uzun boss'ta üst şeridin eni; alttaki yazıyı taş�
 var focus := Vector2(0, -40) ## Kameranın baktığı yer, boss'un ayağına göre
 var boss_height := 0.0 ## Doluysa boss'un tepesi üst şeridin altına sığacak biçimde bakılır, px
 
+var holds := false ## Alp savrulsa da kamera baktığı yerde kalır (Yelbegen'in inişi)
+
+var _anchor := Vector2.ZERO
+var _slide: Tween
+
 var _left := 0.0
 var _full := false
 var _done := false
@@ -52,6 +57,8 @@ func play(boss: Node2D, player: Player, rune_texture: Texture2D, display_name: S
 		if _hud != null:
 			_hud.set_cinematic(true)
 		_camera_target = boss.global_position + focus - player.global_position
+		_anchor = boss.global_position + focus
+		_slide = tween
 		tween.tween_property(player.camera, "position", _camera_target, 0.0 if calm else 0.8) \
 				.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	for bar: ColorRect in [top_bar, bottom_bar]:
@@ -73,6 +80,8 @@ func skip() -> void:
 func _process(delta: float) -> void:
 	if _done:
 		return
+	if holds and _full and _slide != null and not _slide.is_running() and is_instance_valid(_player):
+		_player.camera.position = _anchor - _player.global_position
 	_left -= delta
 	if _left <= 0.0:
 		_finish()

@@ -4,6 +4,8 @@ extends Enemy
 ## ve iki yanından kök fırlatır; toprağa gömülüp alp'in altından çıkar (Burrow). Kalın kabuğu kılıcı yarı yarıya tutar.
 ## Ruh kutunu koparınca göğsündeki kor yürek açılır: bir süre kabuk tutmaz, kökler kurur, gömülemez.
 
+signal yielded ## Canı arenanın payına indi: ölmez, diz çöker
+
 @export var root_attack: AttackData
 @export var erupt_attack: AttackData
 @export var root_cooldown := 5.0
@@ -18,6 +20,10 @@ extends Enemy
 var has_roots: bool:
 	get:
 		return _open_left <= 0.0
+
+var _arena: BossArena
+var _floor := 0.0 ## Canı bunun altına inmez
+var _has_yielded := false
 
 var _open_left := 0.0
 var _root_left := 0.0
@@ -37,8 +43,43 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 
 
+## Yelbegen'in arenasında dövüşülür: savaş başlayana kadar bekler, canı `ratio` payına inince çöker.
+func keep(arena: BossArena, ratio: float) -> void:
+	_arena = arena
+	_floor = stats.max_health * ratio
+	if not is_node_ready():
+		await ready
+	if health_bar != null:
+		health_bar.queue_free() # Canı arenanın barında
+		health_bar = null
+
+
+func is_waiting() -> bool:
+	return _arena != null and not _arena.is_fighting
+
+
+func wake() -> void:
+	notice_target()
+
+
+func notice_target() -> void:
+	if not is_waiting():
+		super()
+
+
+## Yelbegen inmeden önce: diz çökmüş, kıpırdamadan yukarıyı bekler.
+func face_down() -> void:
+	velocity = Vector2.ZERO
+	hitbox.cancel()
+	stun_time = 60.0
+	state_machine.transition_to(&"Stunned")
+	visual.tint = Color(0.82, 0.8, 0.86) # Altın açıklık rengi değil: gölge düşüyor
+	set_physics_process(false)
+
+
 func reset() -> void:
 	super()
+	_has_yielded = false
 	_open_left = 0.0
 	_root_left = 0.0
 	_burrow_left = 3.0
@@ -53,7 +94,7 @@ func blocks_body() -> bool:
 
 
 func can_be_ripped() -> bool:
-	return super() and not is_buried()
+	return super() and not is_buried() and not is_waiting() and not _has_yielded
 
 
 func rip_kut(duration: float) -> void:
@@ -91,12 +132,20 @@ func shoot(attack: AttackData) -> void:
 
 
 func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
-	if is_buried():
+	if is_buried() or is_waiting() or _has_yielded:
 		return Hurtbox.Result.IGNORED
 	if has_roots and state_machine.current.name != &"Stunned":
 		hit.damage *= bark_ratio
 		hit.is_glancing = true
-	return super(hit)
+	if _arena == null:
+		return super(hit)
+	var scale := hit.critical_multiplier if state_machine.current.name == &"Stunned" else 1.0
+	hit.damage = minf(hit.damage, maxf(health.current - _floor, 0.0) / maxf(scale, 1.0))
+	var result := super(hit)
+	if health.current <= _floor + 0.5:
+		_has_yielded = true
+		yielded.emit()
+	return result
 
 
 func _can_root() -> bool:

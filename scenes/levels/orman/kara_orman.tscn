@@ -483,8 +483,9 @@ position = Vector2(1232, 592)
 [node name="Balbal5" parent="." unique_id=962214115 instance=ExtResource("10_ym2js")]
 position = Vector2(972.8, 592)
 
-[node name="YelbegenArena" parent="." unique_id=1449203552 instance=ExtResource("29_s1em3")]
+[node name="YelbegenArena" parent="." unique_id=1449203552 node_paths=PackedStringArray("herald") instance=ExtResource("29_s1em3")]
 position = Vector2(3488, 384)
+herald = NodePath("../UluArcura")
 
 [node name="SealThorns" parent="." unique_id=1645801875 node_paths=PackedStringArray("bound") instance=ExtResource("26_o51vj")]
 position = Vector2(3392, 624)
@@ -579,11 +580,11 @@ position = Vector2(1472, 320)
 position = Vector2(2284.8, 688)
 
 [node name="UluArcura" parent="." unique_id=650076874 instance=ExtResource("36_373fd")]
-position = Vector2(2990, 384)
-burrow_reach = 300.0
+position = Vector2(3850, 384)
+burrow_reach = 250.0
 
 [node name="UluArdic" parent="." unique_id=425035504 instance=ExtResource("37_n0r52")]
-position = Vector2(3248, 384)
+position = Vector2(4040, 384)
 goods = ExtResource("38_cbo66")
 pickup_flag = "orman:ulu_ardic"
 amount = 3
@@ -592,7 +593,7 @@ description = "Ulu kütüğün dibinde birikmiş ardıç.  {inventory}: Heybe"
 needs_flag = "res://scenes/levels/orman/kara_orman.tscn:ulu_arcura"
 
 [node name="PoladUlu" parent="." unique_id=2065893326 instance=ExtResource("37_n0r52")]
-position = Vector2(3280, 384)
+position = Vector2(4072, 384)
 goods = ExtResource("39_n0r52")
 pickup_flag = "polad:ulu"
 title = "KARA POLAD"

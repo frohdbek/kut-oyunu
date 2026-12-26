@@ -155,6 +155,11 @@ func _on_trigger_entered(body: Node2D) -> void:
 	_set_door_closed(true)
 	_kindle(true)
 	AudioManager.play_at(&"arena_door", $Door.global_position)
+	_begin(body)
+
+
+## Kapı kapandıktan sonrası: müzik, giriş, can barı. Kendi açılışı olan arena önüne ekler (Yelbegen).
+func _begin(body: Player) -> void:
 	AudioManager.play_music(music, rage_music)
 	if not GameManager.skip_boss_intros:
 		var seen := GameManager.has_flag(intro_flag())
