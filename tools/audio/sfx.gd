@@ -7,7 +7,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 
 ## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
 const PEAKS := {
-	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
+	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
 	hit_1 = -6.0, hit_2 = -6.0, hit_3 = -6.0, hit_heavy_1 = -4.0, hit_heavy_2 = -4.0, hit_axe_1 = -4.0, hit_axe_2 = -4.0,
@@ -1834,6 +1834,69 @@ func domuz_alert() -> Synth:
 	s.noise(0.05, 1.2, 420.0, 160.0, 0.8, 0.7, 0.04, 0.5)
 	s.drum(0.02, 0.6, 54.0, 0.3)
 	s.reverb(0.25, 1.3)
+	return s
+
+
+## Çatlak yay gerilir: boynuz ve ağaç birbirine sürtünür.
+func yay_gicirti() -> Synth:
+	var s := Synth.new(0.7, false, 61)
+	for i in 11:
+		s.noise(0.03 + i * 0.045 + (i % 3) * 0.008, 0.05, 900.0 + i * 70.0, 700.0 + i * 60.0, 6.0, 0.35 + i * 0.05, 0.002, 0.014)
+	s.tone(0.05, 0.5, 170.0, 240.0, 0.16, 0.12, 0.14, [[1.0, 1.0], [2.7, 0.5]])
+	return s
+
+
+## Kıymık atar: kuru, ince bir çatırtı.
+func yay_catirti() -> Synth:
+	var s := Synth.new(0.5, false, 62)
+	for hit: Array in [[0.0, 1.0], [0.035, 0.6], [0.09, 0.4], [0.17, 0.2]]:
+		s.noise(hit[0], 0.04, 3200.0, 1400.0, 1.6, hit[1], 0.001, 0.012)
+	s.pluck(0.0, 146.8, 0.5, 0.3, 0.6, 0.97)
+	return s
+
+
+## Obanın kutları göğe çekilir: üst üste binen ince sesler yükselir, altında derin bir soluk.
+func kut_goc() -> Synth:
+	var s := Synth.new(10.5, false, 63)
+	var scale := [220.0, 261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3]
+	for i in 26:
+		var at := pow(i / 25.0, 0.62) * 7.0
+		var pitch: float = scale[(i * 5) % scale.size()]
+		s.tone(at, 2.4, pitch, pitch * 1.5, 0.13, 0.35, 0.8, [[1.0, 1.0], [2.0, 0.3], [3.0, 0.1]])
+	s.voice(0.4, 8.0, [73.4, 73.4, 82.4, 98.0], [[[420.0, 520.0], 4.0, 0.7], [[1100.0, 1760.0], 16.0, 0.8]], 0.5, 1.8, 2.4, 0.004, 0.05)
+	s.noise(0.0, 9.0, 260.0, 1500.0, 1.2, 0.22, 4.0, 2.4)
+	s.reverb(0.8, 2.4)
+	return s
+
+
+## Asena'nın uluması, gece bozkırında.
+func uluma() -> Synth:
+	var s := Synth.new(4.2, false, 64)
+	s.voice(0.0, 3.0, [233.0, 392.0, 440.0, 440.0, 432.0, 415.0, 311.0], [[[520.0, 800.0, 840.0, 820.0, 560.0], 4.0, 1.0], [[1500.0, 1700.0], 6.0, 0.2]], 1.0, 0.3, 1.1, 0.005, 0.07)
+	s.reverb(0.9, 2.6)
+	return s
+
+
+## Yanmış obaya varış: kül üstünde yel, uzakta çöken direk, tek bir kopuz teli.
+func oba_varis() -> Synth:
+	var s := Synth.new(9.0, false, 65)
+	s.noise(0.0, 8.5, 240.0, 420.0, 0.8, 0.4, 2.2, 3.0)
+	s.drum(2.1, 0.7, 46.0, 0.6)
+	s.noise(2.05, 0.7, 900.0, 200.0, 1.0, 0.35, 0.01, 0.25)
+	for note: Array in [[0.7, 73.4], [3.6, 110.0], [4.4, 98.0], [6.4, 73.4]]:
+		s.pluck(note[0], note[1], 0.75, 2.4, 0.35)
+	s.reverb(0.6, 2.2)
+	return s
+
+
+## Çöken yolun dibi: üstte kaya yerinden oynar, toz akar.
+func topragin_alti() -> Synth:
+	var s := Synth.new(2.4, false, 66)
+	s.noise(0.0, 2.2, 90.0, 240.0, 0.9, 0.9, 0.7, 0.8)
+	for i in 8:
+		s.noise(0.2 + i * 0.21, 0.08, 1300.0 + (i * 311) % 700, 500.0, 1.8, 0.18 + i * 0.03, 0.002, 0.03)
+	s.drum(1.5, 0.7, 40.0, 0.5)
+	s.reverb(0.3, 1.2)
 	return s
 
 

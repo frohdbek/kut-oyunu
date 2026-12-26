@@ -10,21 +10,26 @@ const COLLAPSED := "giris:coktu"
 const WATCH := "giris:nobet" ## İlk söz söylendi
 const AWAKE := "giris:uyandi" ## Gün batımından gelen alp ateşin başında uyandı
 const RETURNED := "giris:donus" ## Asena ilk dirilişte konuştu
+const SIT := Vector2(148, 320) ## Alp'in ateşin başında oturduğu yer; gün batımında da oradadır, px
+const WAKE_LINE := 203.0 ## Gün batımının kamerasında zeminin yeri, px
+const MAP := "giris:harita2" ## Harita beşinci turda uzadı
+const MAP_SHIFT := 512.0 ## Çukurun kaydığı yol, px
+const BOULDER := preload("res://assets/sprites/stalactite_lit.tres")
 const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
 const ASENA := preload("res://scenes/npcs/asena.tscn")
 const COLUMN := { ## Bölümün işaretli sütunları, karo
-	iskele = 21.0, dar_gecit = 36.0, kutuk = 45.5, manzara = 67.0, kazik = 73.0, balbal = 94.0, kopru = 112.0,
-	cadir = 141.0, yarik = 153.0, kiris = 176.0, dusus = 188.0, agac = 216.0, cukur = 233.0, duz = 256.0,
-	golgeler = 300.0, oba = 339.0, son = 358.0,
+	iskele = 39.0, dar_gecit = 54.0, kutuk = 63.5, manzara = 91.0, kazik = 97.0, golge = 116.0, kopru = 144.5,
+	cadir = 173.0, yarik = 185.0, kiris = 208.0, dusus = 220.0, agac = 248.0, cukur = 265.0, duz = 288.0,
+	golgeler = 332.0, oba = 371.0, son = 390.0,
 }
 ## Odaların başı: ağaca kadar ölen alp burada uyanır.
-const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(37, 21), Vector2(73, 22), Vector2(111, 22), Vector2(142, 22),
-		Vector2(152, 22), Vector2(187, 22), Vector2(217, 22)]
-const PIT := Vector2(240, 33) ## Çöken yolun dibi: düşen Kut burada parlar
+const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(55, 21), Vector2(97, 22), Vector2(143, 22), Vector2(174, 22),
+		Vector2(184, 22), Vector2(219, 22), Vector2(249, 22)]
+const PIT := Vector2(272, 33) ## Çöken yolun dibi: düşen Kut burada parlar
 
-@export var moods: Array[FloorLook] ## Alacakaranlık, gece, yanan ufuk
-@export var sky_tints: Array[Color] = [Color(1.0, 0.86, 0.86), Color(0.8, 0.85, 1.0), Color(1.1, 0.62, 0.56)]
-@export var steppe_tints: Array[Color] = [Color(0.34, 0.42, 0.75), Color(0.32, 0.45, 0.85), Color.WHITE] ## Yangından önce bozkırın yanıkları sönük
+@export var moods: Array[FloorLook] ## Gece, yanan ufuk
+@export var sky_tints: Array[Color] = [Color(0.8, 0.85, 1.0), Color(1.1, 0.62, 0.56)]
+@export var steppe_tints: Array[Color] = [Color(0.32, 0.45, 0.85), Color.WHITE] ## Yangından önce bozkırın yanıkları sönük
 @export var axe_every := 2.4 ## Vadiden gelen balta seslerinin arası, sn
 @export var pit_kut := 40 ## Kut'u kalmamış alp'e çukurda düşecek pay
 @export var log_width := 34.0 ## İlk kütüğün vuran boyu: takla rahat yetişsin, px
@@ -44,8 +49,8 @@ var _flash := &"" ## Kısa süre gösterilen söz (dayanıklılık)
 var _flash_left := 0.0
 var _axe_left := 1.2
 var _block_time := 0.0
-var _risen: Array[Enemy] = []
 var _asena: Asena
+var _drift: Tween
 
 @onready var vadi: UzakVadi = $UzakVadi
 @onready var bridge: AsmaKopru = $Kopru
@@ -53,6 +58,8 @@ var _asena: Asena
 @onready var taming: AtAlistirma = $AtAlistirma
 @onready var guard: Enemy = $KalkanliGolge1
 @onready var gate: ShortcutGate = $KopruKapisi
+@onready var scouts: Array[Enemy] = [$OncuGolge1, $OncuGolge2, $OncuGolge3]
+@onready var jar: Breakable = $GirisComlek
 @onready var pit: FalseGround = $CokenYol
 @onready var tip_layer: CanvasLayer = $Tip
 @onready var tip_box: Control = $Tip/Center/Box
@@ -63,6 +70,7 @@ var _asena: Asena
 
 func _ready() -> void:
 	room = _saved_room()
+	_shift_old_kut()
 	spawn_point.global_position = ROOMS[room] * TILE
 	super()
 	tip_box.modulate.a = 0.0
@@ -81,6 +89,7 @@ func _ready() -> void:
 			GameManager.set_flag(RETURNED))
 	_restore_progress()
 	_remember_dusk()
+	_hold_guard()
 
 
 ## Akşam bağlanan at gece yoktur: kazıkta kopuk ip kalmıştır. Yarım kalmış eski girişlerde akşam hiç yaşanmadı.
@@ -95,41 +104,73 @@ func _remember_dusk() -> void:
 		_wake_up()
 
 
+## Gün batımının son karesiyle aynı yer, aynı kamera: alp ateşin başında uyur, uzaktan atının sesi gelir, irkilip kalkar.
 func _wake_up() -> void:
 	GameManager.set_flag(AWAKE)
 	hud.set_cinematic(true)
+	for bar in bars:
+		bar.scale.y = 1.0
 	player.input_locked = true
+	player.global_position = SIT
+	player.facing = -1
+	player.visual.set_facing(-1)
+	player.set_physics_process(false)
+	player.visual.play(&"Uyku" if player.visual.sprite.sprite_frames.has_animation(&"Uyku") else &"Spirit")
+	var camera := player.camera
+	camera.drag_vertical_enabled = false
+	camera.position = Vector2(0, 135.0 - WAKE_LINE)
+	camera.reset_smoothing()
+	var glow: FlickerLight = $GozcuAtesi/Glow
+	var flame: Node2D = $GozcuAtesi/Sprite
+	glow.lit = GunBatimi.EMBERS
+	flame.scale = Vector2.ONE * (0.55 + GunBatimi.EMBERS * 0.4)
+	await get_tree().create_timer(3.4, false).timeout
+	AudioManager.play(&"horse_neigh_far") # Doğuda, karanlıkta
+	await get_tree().create_timer(1.1, false).timeout
+	if player.visual.sprite.animation == &"Uyku":
+		player.visual.play(&"Uyan")
+	create_tween().tween_property(glow, "lit", 0.75, 2.0)
+	create_tween().tween_property(flame, "scale", Vector2.ONE * 0.85, 2.0)
+	await get_tree().create_timer(1.5, false).timeout
+	create_tween().tween_property(camera, "position", player.camera_rest, 0.0 if UI.is_calm() else 1.6) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_slide_bars(0.0)
 	player.facing = 1
 	player.visual.set_facing(1)
-	player.set_physics_process(false)
-	player.visual.play(&"Spirit") # Oturduğu yerde uyuyakalmış
-	await get_tree().create_timer(1.1, false).timeout
-	AudioManager.play_at(&"horse_neigh", player.global_position + Vector2(230, 0)) # Doğuda, karanlıkta
-	await get_tree().create_timer(1.3, false).timeout
 	player.set_physics_process(true)
 	player.visual.play(player.state_machine.current.name)
+	await get_tree().create_timer(0.0 if UI.is_calm() else 1.7, false).timeout
+	camera.drag_vertical_enabled = true
 	player.input_locked = false
 	hud.set_cinematic(false)
 	hud.show_title(display_name)
+
+
+## Uzayan haritada eski kaydın düşmüş Kut'u çukurun yeni yerine taşınır.
+func _shift_old_kut() -> void:
+	if not GameManager.has_flag(MAP) and room > 0 and GameManager.dropped_level == scene_file_path:
+		GameManager.dropped_position.x += MAP_SHIFT
+	GameManager.set_flag(MAP)
 
 
 ## Yarım kalan oyuna dönünce geride kalanlar açık durur.
 func _restore_progress() -> void:
 	player.is_kut_bound = not _has_seen(&"dusus")
 	hud.get_node(^"TinBar").visible = not player.is_kut_bound
-	if _has_seen(&"kesilen_agac"):
+	if _has_seen(&"dusus"):
 		vadi.fell(true)
+		vadi.lit = 0.0
+		vadi.burn(true)
 	var x := player.global_position.x / TILE
 	if x > COLUMN.cadir:
 		gate.open(true)
 	if x > COLUMN.kiris:
 		bridge.open(true)
 		bow.spend()
-		vadi.burn(true)
 	if GameManager.has_flag(COLLAPSED):
 		pit.by_foot = false
 		pit.open(true)
-	_set_mood(2 if x > COLUMN.kiris else 1 if _has_seen(&"kesilen_agac") or GameManager.has_flag(GameManager.SLEPT) else 0, 0.0)
+	_set_mood(1 if _has_seen(&"dusus") else 0, 0.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -144,7 +185,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_run_events()
 	_watch_stamina(delta)
-	_show_lesson(_flash if _flash_left > 0.0 else &"" if hud.title_label.visible else _find_lesson(), delta)
+	_show_lesson(_flash if _flash_left > 0.0 else &"" if hud.title_label.visible or player.input_locked else _find_lesson(), delta)
 	if not GameManager.has_flag(WATCH) and not hud.title_label.visible:
 		GameManager.set_flag(WATCH)
 		if room == 0:
@@ -184,7 +225,7 @@ func _mark_room() -> void:
 
 ## Vadiden gelen balta: kimse açıklamaz, Oba'daki kesik kütük açıklar.
 func _play_axe(delta: float) -> void:
-	if _has_seen(&"kesilen_agac") or is_scene_playing:
+	if not _has_seen(&"manzara") or _has_seen(&"dusus") or is_scene_playing and _axe_left > axe_every:
 		return
 	_axe_left -= delta
 	if _axe_left <= 0.0:
@@ -194,10 +235,12 @@ func _play_axe(delta: float) -> void:
 
 func _run_events() -> void:
 	var x := column()
-	if x > COLUMN.manzara and not _has_seen(&"kesilen_agac") and player.is_on_floor():
-		play_scene(&"kesilen_agac")
-	elif x > COLUMN.balbal and _risen.is_empty() and room == 2:
-		_wake_balbals()
+	if x > COLUMN.manzara and x < COLUMN.kopru and not _has_seen(&"manzara") and player.is_on_floor():
+		play_scene(&"manzara")
+	elif x > COLUMN.golge and x < COLUMN.kopru and not _has_seen(&"golgeler") and player.is_on_floor() and not _is_telling():
+		play_scene(&"golgeler")
+	elif x > COLUMN.kopru and x < COLUMN.cadir and not _has_seen(&"bekci") and player.is_on_floor() and not guard.is_dead():
+		play_scene(&"bekci")
 	elif x > COLUMN.dusus and not _is_telling() and not _has_seen(&"dusus") and player.is_on_floor():
 		play_scene(&"dusus")
 	elif not GameManager.has_flag(COLLAPSED) and player.global_position.y > 25.0 * TILE and absf(x - PIT.x) < 9.0 and player.is_on_floor():
@@ -212,13 +255,41 @@ func _run_events() -> void:
 		hud.show_subtitle(GirisMetni.SADAK)
 
 
-func _wake_balbals() -> void:
-	for balbal: SleepingBalbal in [$Balbal1, $Balbal2]:
-		balbal.awaken()
-		balbal.risen.died.connect(_on_enemy_died)
-		balbal.risen.hitbox.tempo = slow_tempo
-		_risen.append(balbal.risen)
-	GameFeel.shake(3.0)
+## Köprünün bekçisi sırtı dönük durur; sahnesi oynanana kadar alp'i fark etmez.
+func _hold_guard() -> void:
+	var is_held := not _has_seen(&"bekci")
+	guard.start_facing = 1 if is_held else -1
+	guard.facing = guard.start_facing
+	guard.visual.set_facing(guard.facing)
+	guard.set_physics_process(not is_held)
+	guard.state_machine.set_physics_process(not is_held)
+
+
+func guard_step() -> void:
+	guard.visual.play(&"Chase")
+	guard.visual.set_motion(40.0)
+	var step := create_tween()
+	step.tween_property(guard, "global_position:x", guard.global_position.x + 9.0, 0.5)
+	step.tween_callback(func() -> void:
+		guard.visual.set_motion(0.0)
+		guard.visual.play(&"Idle"))
+	GameFeel.spawn_dust(self, guard.global_position, 0.8)
+
+
+func guard_turn() -> void:
+	guard.start_facing = -1
+	guard.facing = -1
+	guard.visual.set_facing(-1)
+
+
+func guard_slam() -> void:
+	guard.visual.play(&"Shove")
+	GameFeel.spawn_particles(self, guard.global_position + Vector2(-14, -24), -1, Color(1.0, 0.8, 0.4), 12)
+
+
+func guard_free() -> void:
+	guard.visual.play(&"Idle")
+	_hold_guard()
 
 
 ## Yol ilk kez çökünce kaya alp'in üstüne iner: ölüm ve Kut'un geri alınışı burada öğrenilir.
@@ -227,12 +298,76 @@ func _bury() -> void:
 	pit.by_foot = false
 	if GameManager.kut < pit_kut:
 		GameManager.add_kut(pit_kut - GameManager.kut)
+	play_scene(&"gomulme")
+
+
+## Tavandan toz ve çakıl akar: üstteki kaya yerinden oynamıştır.
+func trickle() -> void:
+	for i in 4:
+		GameFeel.spawn_dust(self, player.global_position + Vector2((i - 1.5) * 18, -96 + (i % 2) * 14), 0.7)
+	var field := GameFeel.debris(self)
+	if field != null:
+		field.shards(player.global_position + Vector2(0, -110), 1, [Color("4c3f3c"), Color("6e5b50")] as Array[Color], 7)
+
+
+func drop_boulder() -> void:
+	var rock := Sprite2D.new()
+	rock.texture = BOULDER
+	rock.scale = Vector2(2.4, 1.7)
+	rock.z_index = 3
+	rock.position = player.global_position + Vector2(0, -190)
+	add_child(rock)
+	var fall := create_tween()
+	fall.tween_property(rock, "position:y", player.global_position.y - 18.0, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fall.tween_callback(_crush)
+	fall.tween_interval(3.0)
+	fall.tween_callback(rock.queue_free)
+
+
+func _crush() -> void:
 	for i in 5:
 		GameFeel.spawn_dust(self, player.global_position + Vector2((i - 2) * 16, -10), 1.6)
 	GameFeel.shake(9.0)
 	AudioManager.play_at(&"boulder_roll", player.global_position)
+	GameFeel.burst(self, player.global_position + Vector2(0, -20), Color(1.0, 0.82, 0.4)) # Kut savrulur
 	player.last_ground_position = (PIT + Vector2(4.5, 0)) * TILE # Tünelin önü: basamaklardan inen görür
 	player.die()
+
+
+## Ağacın dibinde ilk diriliş: alp diz çökmüş uyanır, kutu ağaçtan göğsüne döner. Ardından Asena konuşur.
+func _come_back() -> void:
+	var asena: Asena = $YalnizAgac.asena
+	asena.monitoring = false
+	is_scene_playing = true
+	player.set_physics_process(false)
+	player.visual.play(&"Spirit")
+	$YalnizAgac/Prompt.modulate.a = 0.0
+	await play_scene(&"donus")
+	$YalnizAgac/Prompt.modulate.a = 1.0
+	asena.monitoring = true
+
+
+func return_kut() -> void:
+	var tree := $YalnizAgac as Node2D
+	var home := player.spirit.home()
+	for i in 14:
+		var mote := Sprite2D.new()
+		mote.texture = KutGocu.LIGHT
+		mote.scale = Vector2.ONE * 0.11
+		mote.modulate = player.spirit.target_color
+		mote.z_index = 4
+		mote.position = tree.global_position + Vector2(randf_range(-46, 46), randf_range(-120, -60))
+		add_child(mote)
+		var way := create_tween()
+		way.tween_interval(i * 0.06)
+		way.tween_property(mote, "position", home, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+		way.tween_callback(mote.queue_free)
+
+
+func stand_up() -> void:
+	GameFeel.burst(self, player.spirit.home(), player.spirit.target_color)
+	player.set_physics_process(true)
+	player.visual.play(player.state_machine.current.name)
 
 
 func _on_player_died() -> void:
@@ -249,13 +384,14 @@ func _on_player_died() -> void:
 func restart() -> void:
 	super()
 	_empty_flask()
-	_risen.clear()
-	for balbal: Node in [$Balbal1, $Balbal2]:
-		balbal.reset()
-		balbal.seal.hide()
+	_hold_guard()
+	for scout in scouts:
+		scout.hitbox.tempo = slow_tempo
 	guard.hitbox.tempo = slow_tempo
 	if GameManager.has_flag(COLLAPSED) and not GameManager.has_flag(RETURNED):
 		$YalnizAgac.asena.say_next(GirisMetni.DONUS)
+		if is_node_ready() and GameManager.checkpoint_level == scene_file_path:
+			_come_back()
 
 
 func rest(tree: SacredTree) -> void:
@@ -270,22 +406,32 @@ func _empty_flask() -> void:
 
 
 func _on_bridge_lowered() -> void:
-	vadi.burn()
-	_set_mood(2, 5.0)
 	if player.borrowed == bow.bow: # Son ok yayı da götürür
 		bow.spend()
 		AudioManager.play_at(&"plank_crack", player.global_position)
 		_say(GirisMetni.KIRIS, false)
 
 
-## Bölümün sonu: Oba'nın başına geçilir, dönüş yoktur.
+## Bölümün sonu: alp yanan kapıdan içeri yürür, Oba'nın varış sahnesi (ObaVaris) açılır. Dönüş yoktur.
 func _finish() -> void:
-	if ScreenFade.is_busy:
+	if ScreenFade.is_busy or player.input_locked:
 		return
+	player.input_locked = true
+	hud.set_cinematic(true)
+	_slide_bars(1.0)
+	ScreenFade.preload_scene(GameManager.OBA)
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(false)
+	player.facing = 1
+	player.visual.set_facing(1)
+	player.visual.play(&"Run")
+	create_tween().tween_property(player, "global_position:x", player.global_position.x + 150.0, 1.9)
+	await get_tree().create_timer(1.5, false).timeout
 	GameManager.leave_giris()
+	GameManager.set_flag(ObaVaris.FLAG)
 	UI.mark_giris_seen()
 	SaveManager.save_game()
-	ScreenFade.sweep_scene(GameManager.OBA, 1)
+	ScreenFade.change_scene(GameManager.OBA)
 
 
 # --- İpuçları -------------------------------------------------------------------------------------------------------
@@ -296,6 +442,10 @@ func _watch_stamina(delta: float) -> void:
 		_done[&"dayaniklilik"] = true
 		_flash = &"dayaniklilik"
 		_flash_left = 4.5
+	if jar.is_broken and not _done.has(&"yarmak") and column() < COLUMN.cadir:
+		_done[&"yarmak"] = true
+		_flash = &"yarmak_ne"
+		_flash_left = 6.0
 	if player.state_machine.current.name == &"Block":
 		_block_time += delta
 
@@ -306,13 +456,13 @@ func _find_lesson() -> StringName:
 	if player.horse == null and x < COLUMN.duz and _wants_kimiz():
 		return &"kimiz"
 	if x < COLUMN.iskele:
-		return &"yuru" if x < 13.0 else &"zipla"
+		return &"yuru" if x < 14.0 else &"zipla" if x > COLUMN.iskele - 8.0 else &""
 	if x < COLUMN.dar_gecit:
 		return &"in_asagi" if player.global_position.y < 16.0 * TILE else &""
 	if x < COLUMN.manzara:
 		if $TikacKaya.state == FallingStalactite.State.WARNING:
 			return &"geri_takla"
-		return &"takla" if x < COLUMN.kutuk else &""
+		return &"takla" if x < COLUMN.kutuk and x > COLUMN.kutuk - 8.0 else &""
 	if x < COLUMN.kopru:
 		return _find_post_lesson(x)
 	if x < COLUMN.cadir:
@@ -327,7 +477,7 @@ func _find_lesson() -> StringName:
 	if x < COLUMN.duz:
 		if GameManager.dropped_amount > 0 and GameManager.dropped_level == scene_file_path:
 			return &"kut_geri"
-		return &"agac" if x < COLUMN.cukur and not _done.get(&"agac", false) and GameManager.checkpoint_level != scene_file_path else &""
+		return &"agac" if x < COLUMN.cukur and x > COLUMN.agac + 2.5 and not _done.get(&"agac", false) and GameManager.checkpoint_level != scene_file_path else &""
 	if player.horse != null and taming.step == AtAlistirma.Step.RIDE:
 		return &"at_vur" if x > COLUMN.golgeler else &"at_dortnal"
 	return taming.lesson
@@ -339,13 +489,17 @@ func _wants_kimiz() -> bool:
 
 func _find_post_lesson(x: float) -> StringName:
 	for post: CurukKazik in [$KazikHafif, $KazikAgir, $KazikHava]:
-		if not post.is_broken and x < post.global_position.x / TILE:
+		var gap := post.global_position.x / TILE - x
+		if not post.is_broken and gap > 0.0 and gap < 7.0:
 			return [&"hafif", &"agir", &"hava"][post.kind]
-	return &"golge" if _risen.any(func(enemy: Enemy) -> bool: return is_instance_valid(enemy) and not enemy.is_dead()) else &""
+	var is_near := absf(jar.global_position.x / TILE - x) < 6.0
+	if not jar.is_broken and is_near and not _done.has(&"yarmak") and scouts.all(func(enemy: Enemy) -> bool: return not is_instance_valid(enemy) or enemy.is_dead()):
+		return &"yarmak"
+	return &"golge" if scouts.any(func(enemy: Enemy) -> bool: return is_instance_valid(enemy) and not enemy.is_dead() and absf(enemy.global_position.x / TILE - x) < 7.0) else &""
 
 
 func _find_guard_lesson() -> StringName:
-	if guard.is_dead():
+	if guard.is_dead() or not _has_seen(&"bekci"):
 		return &""
 	if guard.state_machine.current.name == &"Stunned":
 		return &"bitir"
@@ -372,7 +526,7 @@ func _find_spirit_lesson(x: float) -> StringName:
 		return &"ruh_don" if is_out else &""
 	if next_veil == 1:
 		return &"ruh_uc" if is_out else &"ruh_cik"
-	if x < 200.0:
+	if x < 232.0:
 		return &"ruh_don" if is_out else &""
 	return &"ruh_cik" if not is_out else &"ruh_uc" if shade.is_dead() else &"kopar"
 
@@ -382,9 +536,9 @@ func _show_lesson(id: StringName, delta: float) -> void:
 		_lesson = id
 		_stuck = 0.0
 	if id in URGENT or not _is_telling():
-		_stuck += delta
-	elif _shown != &"":
-		_stuck = 0.0
+		_stuck = maxf(_stuck, 0.0) + delta
+	else:
+		_stuck = -1.0
 	var wanted := id if id != &"" and _stuck >= float(GirisMetni.LESSONS[id][0]) else &""
 	if wanted == _shown:
 		return
@@ -410,6 +564,7 @@ func play_scene(id: StringName) -> void:
 	player.velocity.x = 0.0
 	hud.set_cinematic(true)
 	_slide_bars(1.0)
+	_hold_enemies(true)
 	for beat: Dictionary in GirisMetni.SCENES[id]:
 		await get_tree().create_timer(beat.at, false).timeout
 		if not is_inside_tree():
@@ -429,9 +584,17 @@ func play_scene(id: StringName) -> void:
 		if beat.has("line"):
 			_say(beat.line, beat.get("speaker", false))
 	_slide_bars(0.0)
+	_hold_enemies(false)
 	hud.set_cinematic(false)
 	player.input_locked = false
 	is_scene_playing = false
+
+
+## Sahne oynarken alp'in ardından gelen gölgeler olduğu yerde kalır, vurmaz.
+func _hold_enemies(is_held: bool) -> void:
+	for enemy: Node in get_tree().get_nodes_in_group(&"enemies"):
+		if enemy != guard:
+			enemy.process_mode = Node.PROCESS_MODE_DISABLED if is_held else Node.PROCESS_MODE_INHERIT
 
 
 func _slide_bars(share: float) -> void:
@@ -458,13 +621,27 @@ func fell_tree() -> void:
 	AudioManager.play(&"agac_devrilme")
 
 
-func scare_birds() -> void:
-	for flock: GroundBirds in [$Birds1]:
-		flock.scatter(player)
+func start_axe() -> void:
+	_axe_left = 0.0
 
 
-func turn_night() -> void:
-	_set_mood(1, 2.5)
+func raise_kuts() -> void:
+	vadi.rise_kuts()
+
+
+func burn_oba() -> void:
+	vadi.burn()
+	_set_mood(1, 4.0)
+
+
+## Göğe çekilen ruh ulumayla durur, bedene geri iner.
+func howl() -> void:
+	if _drift != null:
+		_drift.kill()
+	GameFeel.burst(self, player.spirit.global_position, player.spirit.target_color)
+	_drift = create_tween()
+	_drift.tween_interval(0.5)
+	_drift.tween_property(player.spirit, "global_position", player.spirit.home() + Vector2(-40, -34), 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 ## Kutu çekilmeye başlar: alp göğsünü tutar, ayak uçlarına kalkar, yüzünden kan çekilir.
@@ -485,7 +662,8 @@ func tear_kut() -> void:
 	player.tin.gain(player.tin.max_tin)
 	player.state_machine.transition_to(&"Spirit")
 	player.visual.play_rift()
-	create_tween().tween_property(player.spirit, "global_position", player.spirit.home() + Vector2(-40, -34), 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_drift = create_tween() # Öbür ışıkların ardından göğe
+	_drift.tween_property(player.spirit, "global_position", player.spirit.home() + Vector2(-26, -128), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	GameFeel.burst(self, player.spirit.home(), player.spirit.target_color)
 
 
@@ -495,6 +673,7 @@ func show_asena() -> void:
 	_asena.monitoring = false
 	add_child(_asena)
 	_asena.appear()
+	_asena.visual.scale.x = -1.0
 	AudioManager.play_at(&"asena", _asena.global_position)
 
 
