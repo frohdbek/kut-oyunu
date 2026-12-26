@@ -1,7 +1,7 @@
 class_name GunBatimi
 extends Level
 ## Girişin ilk bölümü: nöbetten önceki gün batımı. Alp obanın yılkısından Boz At'ı alır, güneşe karşı batıya sürer,
-## azılı domuzu yener, gözcü ateşinde uyur; oradan Gözcü Sırtı'nın gecesi başlar. Batı soldur: bölüm sağdan sola akar.
+## azılı domuzu yener, gözcü ateşinde uyur; aynı ateşin başında, Gözcü Sırtı'nın gecesinde uyanır. Batı soldur: bölüm sağdan sola akar.
 ## Sözleri `GirisMetni` içindedir. Buradaki hiçbir şey açıklanmaz; ölen alp dövüşün başında, at üstünde uyanır.
 
 const TILE := 16.0
@@ -10,14 +10,17 @@ const OPENED := "giris:gb:acilis"
 const HORSE := "giris:gb:boz_at"
 const TAMED := "giris:gb:alisti"
 const AT_BOAR := "giris:gb:domuz"
-const WIDTH := 1600.0 ## Haritanın eni, karo
+const WIDTH := 1749.0 ## Haritanın eni, karo
 ## Obadan uzaklık, karo (sağ kenardan sola). `gun_batimi_ot93.js` ile aynıdır.
 const AT := {
 	basla = 24.0, suru = 92.0, sinir = 130.0, kos = 118.0, yoldas = 150.0, ayril = 268.0, hendek = 330.0, dere = 430.0, sirt = 560.0, sirt_son = 640.0,
 	talim = 712.0, talim_son = 806.0, yoldas2 = 822.0, ayril2 = 900.0, hendek2 = 858.0, hendek3 = 925.0, hendek4 = 941.0, urku = 1004.0,
-	domuz = 1046.0, arena_son = 1140.0, yildiz = 1180.0, ates = 1570.0,
+	sessiz = 1018.0, iz = 1064.0, uzak = 1100.0, uzak2 = 1158.0, uzak3 = 1194.0,
+	domuz = 1216.0, arena_son = 1310.0, yildiz = 1350.0, gecit = 1660.0, ates = 1741.5,
 }
-const HOURS: Array[Vector2] = [Vector2(24, 0.0), Vector2(130, 0.08), Vector2(560, 0.36), Vector2(640, 0.42), Vector2(1040, 0.62), Vector2(1140, 0.66), Vector2(1480, 1.0)]
+const SIT := 28.0 ## Alp ateşin bu kadar doğusunda oturur, px; Gözcü Sırtı'nda da oradadır
+const EMBERS := 0.4 ## Uyurken ateş bu kadar kısılır
+const HOURS: Array[Vector2] = [Vector2(24, 0.0), Vector2(130, 0.08), Vector2(560, 0.36), Vector2(640, 0.42), Vector2(1004, 0.6), Vector2(1200, 0.72), Vector2(1310, 0.74), Vector2(1600, 1.0)]
 
 @export var looks: Array[FloorLook] ## İkindi, kızıl, alacakaranlık, gece
 @export var look_hours: Array[float] = [0.0, 0.34, 0.68, 0.9]
@@ -27,8 +30,11 @@ const HOURS: Array[Vector2] = [Vector2(24, 0.0), Vector2(130, 0.08), Vector2(560
 @export var skip_after := 1.0 ## Açılış bu süreden sonra tuşla geçilir, sn
 @export var fall_shelter := 2.2 ## Attan düşen alp bu kadar süre yaralanmaz, sn
 @export var read_speed := 16.0
+@export_range(0.0, 1.0) var wary_pace := 0.46 ## Sessiz yolda atın gitmek istediği hızın payı
 @export var gallop_layer: AudioStream ## Dörtnalda müziğe eklenen katman
 
+const TORN_ROPE := preload("res://scenes/objects/decor/kopuk_ip.tscn")
+const NIGHT_SOUND := preload("res://assets/audio/ambience/yazi_gece.wav")
 const BOAR := LEVEL + ":yaban_domuzu"
 const DARK_AFTER := 0.86 ## Domuz ölünce günün vardığı saat: korlar karanlıkta görülür
 
@@ -50,6 +56,8 @@ var _is_fallen := false
 var _seen_moves := {}
 var _boar_hits := 0
 var _edge_told := -INF
+var _is_way_shown := false
+var _far_fire := UzakAtes.new()
 
 @onready var view: BozkirKamerasi = $Kamera
 @onready var clock: BozkirSaati = $Saat
@@ -70,6 +78,7 @@ func _ready() -> void:
 	tip_box.modulate.a = 0.0
 	player.is_kut_bound = true
 	player.ride_guard_bonus = 1
+	add_child(_far_fire)
 	arena.embers_shown.connect(_darken)
 	(arena.boss as YabanDomuzu).move_started.connect(func(move: StringName) -> void: _seen_moves[move] = _seen_moves.get(move, 0) + 1)
 	(arena.boss as YabanDomuzu).health.changed.connect(func(current: float, most: float) -> void: _boar_hits += int(current < most))
@@ -130,6 +139,7 @@ func _physics_process(delta: float) -> void:
 		_opening_left -= delta
 		return
 	_run_events()
+	_hold_horse(delta)
 	_pace_music()
 	_show_lesson(_find_lesson(), delta)
 
@@ -175,6 +185,7 @@ func _run_events() -> void:
 			herd.bolt(-1)
 	if _reach(&"urku"):
 		_foretell()
+	_run_silence()
 	if _reach(&"domuz") and not GameManager.has_flag(AT_BOAR):
 		GameManager.set_flag(AT_BOAR)
 		SaveManager.save_game()
@@ -182,7 +193,55 @@ func _run_events() -> void:
 		_bring_horse(get_physics_process_delta_time())
 	if _reach(&"yildiz"):
 		start_music()
+	if GameManager.has_flag(BOAR) and not _is_way_shown and not arena.is_blocked() and not arena.is_fighting:
+		_is_way_shown = true
+		_show_way()
+	_far_fire.share = clampf(inverse_lerp(AT.arena_son, AT.gecit, progress()), 0.0, 1.0)
+	if progress() > AT.gecit - 12.0:
+		_far_fire.strength = move_toward(_far_fire.strength, 0.0, 0.02)
 	_try_sleep()
+
+
+## Yılkı kaçtıktan sonra: müzik, kuş, sürü yok; yalnız yel ve atın soluğu. İzler sıklaşır, uzaktaki vuruş yaklaşır.
+func _run_silence() -> void:
+	if GameManager.has_flag(arena.intro_flag()):
+		return
+	if _reach(&"sessiz"):
+		AudioManager.stop_music()
+		_is_fast = false
+	if _reach(&"iz"):
+		AudioManager.play_at(&"horse_snort", player.global_position)
+	for step: StringName in [&"uzak", &"uzak2", &"uzak3"]:
+		if _reach(step):
+			var near := inverse_lerp(AT.uzak - 60.0, AT.domuz, AT[step])
+			AudioManager.play_at(&"domuz_uzak", player.global_position + Vector2(lerpf(-520.0, -190.0, near), 0))
+			GameFeel.shake(lerpf(0.8, 3.2, near))
+			if step == &"uzak2":
+				await get_tree().create_timer(1.3, false).timeout
+				AudioManager.play_at(&"horse_breath", player.global_position)
+			elif step == &"uzak3":
+				await get_tree().create_timer(0.9, false).timeout
+				AudioManager.play_at(&"horse_neigh", player.global_position)
+
+
+## Ürken at ağırlaşır: domuz görünene kadar dörtnala kalkmaz.
+func _hold_horse(delta: float) -> void:
+	var is_wary := progress() > AT.sessiz and not GameManager.has_flag(arena.intro_flag())
+	player.ride_pace = move_toward(player.ride_pace, wary_pace if is_wary else 1.0, delta * 0.45)
+
+
+## Domuzdan sonra: ufukta gözcü ateşi belirir, kamera bir an ona bakar.
+func _show_way() -> void:
+	_far_fire.appear()
+	if progress() > AT.gecit - 60.0:
+		return
+	_say(GirisMetni.ATES_UZAK)
+	if UI.is_calm() or player.is_dead():
+		return
+	var look := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	look.tween_property(player.camera, "position:x", player.camera_rest.x - 96.0, 1.5)
+	look.tween_interval(1.4)
+	look.tween_property(player.camera, "position:x", player.camera_rest.x, 1.6)
 
 
 ## Attan düşen alp'e Boz At kendi gelir; domuz o arada saldırmaz.
@@ -217,7 +276,7 @@ func _foretell() -> void:
 
 ## Dörtnalda müziğe toynak davulu biner; durunca çekilir.
 func _pace_music() -> void:
-	var fast := player.horse != null and absf(player.velocity.x) > 170.0 and progress() < AT.urku
+	var fast := player.horse != null and absf(player.velocity.x) > 170.0 and (progress() < AT.urku or progress() > AT.yildiz)
 	if fast != _is_fast:
 		_is_fast = fast
 		AudioManager.set_music_intensity(fast)
@@ -288,12 +347,13 @@ func _hand_over() -> void:
 	SaveManager.save_game()
 	player.input_locked = false
 	hud.set_cinematic(false)
-	_slide_bars(0.0)
+	slide_bars(0.0)
 
 
 # --- Gözcü ateşi ---------------------------------------------------------------------------------------------------
 
-## Alp ateşin yanında attan inince at bağlanır, alp oturur, ekran kararır. Atsız gelene at kendi gelir.
+## Alp ateşin yanında attan inince at bağlanır, alp oturur, uyuyakalır. Gece aynı kamerada ilerler; at ürküp ipini koparır.
+## Ekran hiç kararmaz: Gözcü Sırtı aynı yerin gecesidir ve son karenin altında açılır.
 func _try_sleep() -> void:
 	if _is_sleeping or absf(progress() - AT.ates) > 5.5 or not player.is_on_floor():
 		return
@@ -306,26 +366,74 @@ func _sleep() -> void:
 	_is_sleeping = true
 	player.input_locked = true
 	hud.set_cinematic(true)
-	_slide_bars(1.0)
+	slide_bars(1.0)
+	ScreenFade.preload_scene(GameManager.GOZCU)
+	_far_fire.strength = 0.0
 	var peg: Node2D = $AtKazigi
 	horse.lead(peg.global_position.x + 26.0, 46.0, func() -> void:
 		horse._wait()
 		horse.take.enabled = false
 		horse.sprite.play(&"Graze"))
-	await get_tree().create_timer(1.6, false).timeout
+	var fire: Node2D = $GozcuAtesi
+	await _walk_to(fire.global_position.x + SIT)
 	AudioManager.play_at(&"equip", peg.global_position)
-	player.facing = -1 if player.global_position.x > $GozcuAtesi.global_position.x else 1
-	player.velocity = Vector2.ZERO
-	player.set_physics_process(false)
-	player.visual.set_facing(player.facing)
-	player.visual.play(&"Spirit") # Ateşin başına diz çöker
-	await get_tree().create_timer(4.6, false).timeout
-	create_tween().tween_property(fade, "color:a", 1.0, 2.6)
-	await get_tree().create_timer(2.8, false).timeout
+	AudioManager.stop_music()
+	player.facing = -1
+	player.visual.set_facing(-1)
+	player.visual.play(&"Otur")
+	await _pause(3.4)
+	player.visual.play(&"Dal")
+	AudioManager.play_ambience(NIGHT_SOUND)
+	# Ateş çöker, obanın ocakları tek tek söner, yıldızlar artar
+	var night := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	night.tween_property(self, "_hour_floor", 1.0, 4.0).from(clock.hour)
+	night.tween_property(clock, "asleep", 1.0, 6.5).set_delay(1.0)
+	night.tween_property(fire.get_node(^"Glow"), "lit", EMBERS, 6.0).set_delay(1.0)
+	night.tween_property(fire.get_node(^"Sprite"), "scale", Vector2.ONE * (0.55 + EMBERS * 0.4), 6.0).set_delay(1.0)
+	await _pause(3.4)
+	player.visual.play(&"Uyku")
+	await _pause(4.6)
+	await _break_loose(peg)
 	GameManager.set_flag(GameManager.SLEPT)
 	SaveManager.save_game()
-	AudioManager.stop_music()
-	ScreenFade.change_scene(GameManager.GOZCU)
+	ScreenFade.melt_scene(GameManager.GOZCU, 0.0 if UI.is_calm() else 0.9)
+
+
+func _pause(seconds: float) -> void:
+	await get_tree().create_timer(seconds, false).timeout
+
+
+## Alp oturacağı yere kendi yürür.
+func _walk_to(x: float) -> void:
+	await _pause(0.5)
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(false)
+	var side := -1 if x < player.global_position.x else 1
+	player.facing = side
+	player.visual.set_facing(side)
+	player.visual.play(&"Run")
+	var way := create_tween()
+	way.tween_property(player, "global_position:x", x, absf(x - player.global_position.x) / 92.0)
+	await way.finished
+
+
+## Uyuyan alp duymaz: at başını kaldırır, bir şeyden ürker, ipi koparıp doğuya, obaya doğru kaçar.
+func _break_loose(peg: Node2D) -> void:
+	horse._face(1)
+	horse.sprite.play(&"Idle")
+	AudioManager.play_at(&"horse_snort", horse.global_position)
+	await _pause(1.5)
+	horse.sprite.play(&"Rear")
+	AudioManager.play_at(&"horse_neigh", horse.global_position)
+	await _pause(0.75)
+	AudioManager.play_at(&"ip_kopma", peg.global_position)
+	var torn: Node2D = TORN_ROPE.instantiate()
+	torn.position = peg.position
+	peg.add_sibling(torn)
+	peg.hide()
+	await _pause(0.35)
+	horse.lead(horse.global_position.x + 620.0, 290.0, horse.leave)
+	await _pause(2.8)
 
 
 # --- İpuçları ------------------------------------------------------------------------------------------------------
@@ -384,10 +492,10 @@ func _show_lesson(id: StringName, delta: float) -> void:
 	create_tween().tween_property(tip_box, "modulate:a", 1.0 if wanted != &"" else 0.0, 0.0 if UI.is_calm() else 0.18)
 
 
-func _slide_bars(share: float) -> void:
+func slide_bars(share: float, seconds := 0.6) -> void:
 	var tween := create_tween().set_parallel()
 	for bar in bars:
-		tween.tween_property(bar, "scale:y", share, 0.0 if UI.is_calm() else 0.6)
+		tween.tween_property(bar, "scale:y", share, 0.0 if UI.is_calm() else seconds)
 
 
 func _say(line: String) -> void:
