@@ -663,16 +663,16 @@ func _tab_icon(rows: Array) -> Image:
 
 # --- Harita işaretleri
 
-const MAP_ALP := [ # Sivri börk ve yüz
-	"....x....",
-	"...xrx...",
-	"..xrrrx..",
-	".xrrrrrx.",
-	".x44444x.",
-	".xsssssx.",
-	".xsxsxsx.",
-	"..xsssx..",
-	"...xxx...",
+const MAP_ALP := [ # Çözülmüş kara saç, ak yüz, kızıl göz
+	"..xxxxx..",
+	".xaaAaax.",
+	"xaaAaaaax",
+	"xaaeeeeax",
+	"xaarerrax",
+	"xaaeeeeax",
+	"xaxeeexax",
+	"xax.x.xax",
+	".x.....x.",
 ]
 const MAP_TREE := [ # Bez bağlı dilek ağacı
 	"..xxxxx..",
@@ -721,6 +721,7 @@ const MAP_KUT := [ # Düşen Kut
 const MAP_KEYS := {
 	"x": X, "r": Palette.CRIMSON[3], "s": Palette.SKIN[3], "g": Palette.FOREST[3], "h": Palette.BONE[3],
 	"b": Palette.LEATHER[3], "3": Palette.GOLD[2], "4": Palette.BONE[3], "k": Palette.SKY[2], "w": Palette.SKY[3],
+	"a": Color("373142"), "A": Color("646f91"), "e": Palette.ASHEN[3],
 }
 
 

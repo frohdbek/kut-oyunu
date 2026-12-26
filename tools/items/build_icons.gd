@@ -7,6 +7,7 @@ const Palette := preload("res://tools/sprites/palette.gd")
 const Canvas := preload("res://tools/sprites/pixel_canvas.gd")
 const Axe := preload("res://tools/sprites/axe.gd")
 const Spear := preload("res://tools/sprites/spear.gd")
+const Alp := preload("res://tools/sprites/alp_govde.gd") ## Kumaş renkleri giyilenle aynıdır
 const Club := preload("res://tools/sprites/club.gd")
 const Bow := preload("res://tools/sprites/bow.gd")
 const Mace := preload("res://tools/sprites/mace.gd")
@@ -130,13 +131,18 @@ func _peri_yuzugu(canvas: Canvas) -> void:
 	canvas.dot(Vector2(-1, -5), Color("ffffff"))
 
 
-## Önden kaftan: kızıl gövde, iki yana açılan etek, altın kemer, kürk yaka.
+## Önden yırtık kaftan: devrik deri yaka, açık göğüste sargı, parçalanmış etek.
 func _kaftan(canvas: Canvas) -> void:
-	_coat(canvas, Palette.WINE)
-	canvas.line(Vector2(0, -6), Vector2(0, 10), Palette.CRIMSON[0], true)
+	_coat(canvas, Alp.TORN)
+	canvas.cloth(PackedVector2Array([Vector2(-3, -9), Vector2(3, -9), Vector2(1, 1), Vector2(-1, 1)]), Palette.WRAP)
+	for y: float in [-5.0, -3.0, -1.0]:
+		canvas.line(Vector2(-2, y), Vector2(2, y - 1.0), Palette.WRAP[1], true)
+	for side: float in [-1.0, 1.0]:
+		canvas.cloth(PackedVector2Array([Vector2(side * 2, -10), Vector2(side * 6.5, -8), Vector2(side * 3, -2)]), Palette.LEATHER)
+	for i in 5: # Yırtıklar
+		canvas.line(Vector2(-7 + i * 3.5, 11), Vector2(-7 + i * 3.5, 7 + i % 2 * 2), Color.TRANSPARENT)
+	canvas.line(Vector2(0, 2), Vector2(0, 10), Alp.TORN[0], true)
 	_belt(canvas)
-	canvas.capsule(Vector2(-5, -8), Vector2(5, -8), 2.6, 2.6, Palette.FUR)
-	canvas.line(Vector2(-6, 10), Vector2(6, 10), Palette.GOLD[1], true)
 
 
 ## Demir kuyak: kaftanın üstünde sıra sıra pullar, omuzluklar.
@@ -181,7 +187,7 @@ func _gurz(canvas: Canvas) -> void:
 
 ## Kam elbisesi: deri manyak, bakır çıngıraklar, etekte renkli şeritler.
 func _kam_elbisesi(canvas: Canvas) -> void:
-	_coat(canvas, Palette.BELLY)
+	_coat(canvas, Alp.HIDE)
 	for i in 7:
 		var ramp: Array[Color] = [Palette.CRIMSON, Palette.SKY, Palette.LEATHER][i % 3]
 		canvas.line(Vector2(-8 + i * 2.7, 6), Vector2(-8 + i * 2.7, 11), ramp[2])
@@ -208,27 +214,28 @@ func _mizrak(canvas: Canvas) -> void:
 	Spear.draw(canvas, Vector2(-9, 9), Vector2(1, -1).normalized())
 
 
-## Keçe aba: yosun rengi kalın keçe, kenarları kemik rengi dikişli.
+## Keçe aba: kalın boz keçe, yün yaka, kenarları kemik rengi dikişli.
 func _abasi(canvas: Canvas) -> void:
-	_coat(canvas, Palette.DUST)
-	canvas.line(Vector2(0, -6), Vector2(0, 10), Palette.MOSS[0], true)
+	_coat(canvas, Alp.FELT)
+	canvas.line(Vector2(0, -6), Vector2(0, 10), Alp.FELT[0], true)
 	for y in range(-6, 10, 3):
 		canvas.dot(Vector2(-1, y), Palette.BONE[1], true)
 		canvas.dot(Vector2(1, y + 1), Palette.BONE[1], true)
 	_belt(canvas)
-	canvas.capsule(Vector2(-5, -8), Vector2(5, -8), 2.4, 2.4, Palette.MOSS)
+	canvas.capsule(Vector2(-5, -8), Vector2(5, -8), 2.4, 2.4, Alp.LINEN)
 
 
 ## Gölge zırhı: gece moru kaftan, göğsünde demir pullar.
 func _golge_zirhi(canvas: Canvas) -> void:
-	_coat(canvas, Palette.SHADE)
+	_coat(canvas, Alp.DUSK)
 	var plates := PackedVector2Array([Vector2(-6, -7), Vector2(6, -7), Vector2(6, 1), Vector2(-6, 1)])
 	canvas.cloth(plates, Palette.IRON)
 	for row in 4:
 		var y := -5.0 + row * 2.0
 		canvas.line(Vector2(-6, y), Vector2(6, y), Palette.IRON[0], true)
-	for side: float in [-1.0, 1.0]:
-		canvas.capsule(Vector2(side * 7.5, -6), Vector2(side * 8.5, -2), 2.6, 2.2, Palette.IRON)
+	for spike: Vector2 in [Vector2(-10, -9), Vector2(-7, -11)]: # Dikenli tek omuzluk
+		canvas.capsule(Vector2(-7.5, -6), spike, 1.6, 0.6, Palette.STEEL)
+	canvas.capsule(Vector2(-7.5, -6), Vector2(-8.5, -2), 2.8, 2.3, Palette.IRON)
 	_belt(canvas)
 
 
