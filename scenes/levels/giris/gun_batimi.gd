@@ -38,6 +38,8 @@ const NIGHT_SOUND := preload("res://assets/audio/ambience/yazi_gece.wav")
 const BOAR := LEVEL + ":yaban_domuzu"
 const DARK_AFTER := 0.86 ## Domuz ölünce günün vardığı saat: korlar karanlıkta görülür
 
+const FIRE_SEEN := 0.7 ## Tutuşan ateş sözden önce bu kadar tek başına görünür, sn
+
 var is_opening := false
 
 var _look := -1
@@ -231,18 +233,21 @@ func _hold_horse(delta: float) -> void:
 	player.ride_pace = move_toward(player.ride_pace, wary_pace if is_wary else 1.0, delta * 0.45)
 
 
-## Domuzdan sonra: ufukta gözcü ateşi belirir, kamera bir an ona bakar.
+## Domuzdan sonra: kamera batıya döner, ufukta gözcü ateşi tutuşur. Söz ancak ateş bütünüyle görününce gelir.
 func _show_way() -> void:
-	_far_fire.appear()
 	if progress() > AT.gecit - 60.0:
-		return
-	_say(GirisMetni.ATES_UZAK)
-	if UI.is_calm() or player.is_dead():
+		_far_fire.appear()
 		return
 	var look := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	look.tween_property(player.camera, "position:x", player.camera_rest.x - 96.0, 1.5)
-	look.tween_interval(1.4)
-	look.tween_property(player.camera, "position:x", player.camera_rest.x, 1.6)
+	var turns := not UI.is_calm() and not player.is_dead()
+	if turns:
+		look.tween_property(player.camera, "position:x", player.camera_rest.x - 96.0, 1.5)
+	look.tween_callback(_far_fire.appear)
+	look.tween_interval(UzakAtes.KINDLE_TIME + FIRE_SEEN)
+	look.tween_callback(_say.bind(GirisMetni.ATES_UZAK))
+	if turns:
+		look.tween_interval(2.2)
+		look.tween_property(player.camera, "position:x", player.camera_rest.x, 1.6)
 
 
 ## Attan düşen alp'e Boz At kendi gelir; domuz o arada saldırmaz.

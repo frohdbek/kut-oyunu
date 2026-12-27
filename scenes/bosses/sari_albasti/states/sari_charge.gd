@@ -28,8 +28,7 @@ func physics_update(delta: float) -> void:
 		return
 	boss.visual.held_pose = &"charge_active"
 	boss.velocity.x = boss.facing * stats.charge_speed
-	var ahead := boss.global_position.x + boss.facing
-	if is_equal_approx(boss.arena.clamp_x(ahead, stats.wall_margin), ahead) and not boss.is_on_wall():
+	if _past_edge(boss.facing) <= 0.0 and not (boss.is_on_wall() and boss.get_wall_normal().x * boss.facing < 0.0):
 		return
 	boss.velocity.x = 0.0
 	GameFeel.shake(stats.charge_attack.impact_shake)
@@ -45,4 +44,13 @@ func physics_update(delta: float) -> void:
 func _begin() -> void:
 	boss.visual.held_pose = &""
 	boss.facing = 1 if boss.target.global_position.x > boss.global_position.x else -1
+	if _past_edge(boss.facing) > 0.0: # Duvarın dibindeki alp'e değil arenaya döner: duvara karşı koşulmaz
+		boss.facing = -boss.facing
 	boss.hitbox.start(boss.boss_stats().charge_attack, boss.facing)
+
+
+## Bakılan yönde arenanın kenarını ne kadar aştığı. Arkasındaki kenar sayılmaz: tosladığı duvardan dönen teke
+## o duvara yeniden çarpmış sayılıyor, ikinci koşuya kalkamıyordu.
+func _past_edge(side: int) -> float:
+	var ahead := boss.global_position.x + side
+	return (ahead - boss.arena.clamp_x(ahead, boss.boss_stats().wall_margin)) * side

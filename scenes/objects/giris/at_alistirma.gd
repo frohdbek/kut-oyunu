@@ -20,7 +20,8 @@ const BUCK_SIDES: Array[int] = [1, -1, 1] ## Atın alp'i attığı yanlar; tersi
 @export var range_to := 5040.0
 @export var buck_time := 1.5 ## Tersine asılmak için süre, sn
 @export var buck_grace := 0.25 ## Bu süre içinde basılan tuş sayılmaz
-@export var buck_rest := 0.45
+@export var buck_rest := 0.75
+@export var pull_time := 0.5 ## Asılan alp'in öbür yana yatıp eyere oturması, sn
 @export var with_knot := true ## Kapalıysa yatışan at düğümsüz kabul eder
 @export var tamed_flag := TAMED
 @export var buck_facing := 1
@@ -35,6 +36,8 @@ var _count := 0
 var _has_shied := false
 var _left := 0.0
 var _player: Player
+var _pulling: Tween
+var _seat := Vector2.ZERO ## Atın çiziminin olağan yeri
 
 
 func _ready() -> void:
@@ -143,6 +146,7 @@ func _start_buck() -> void:
 	step = Step.BUCK
 	_player.input_locked = true
 	_player.velocity = Vector2.ZERO
+	_seat = horse.sprite.position
 	_left = -buck_rest
 	horse.sprite.play(&"Idle")
 	horse.is_bucking = true
@@ -156,32 +160,28 @@ func _buck(delta: float) -> void:
 	_player.facing = buck_facing
 	if _left < 0.0: # İki şahlanma arasında kısa soluk
 		_left += delta
-		if _left >= 0.0:
+		if _left >= 0.0 and _count >= BUCK_SIDES.size():
+			GameManager.set_flag(tamed_flag)
+			_stop_buck(Step.RIDE)
+		elif _left >= 0.0:
 			_left = buck_time
-			horse.sprite.play(&"Rear")
+			if BUCK_SIDES[_count] != buck_facing:
+				horse.sprite.play(&"Rear")
 			AudioManager.play_at(&"horse_neigh", horse.global_position)
 			GameFeel.shake(2.0)
 		return
 	_left -= delta
 	var side := BUCK_SIDES[_count]
 	lesson = &"at_sol" if side > 0 else &"at_sag"
-	if not horse.sprite.is_playing():
-		horse.sprite.play(&"Rear")
-	var swing := sin(clampf(1.0 - _left / buck_time, 0.0, 1.0) * PI)
-	_player.visual.position = Vector2(side * 3.0 - 11.0, -3.0) * swing
-	_player.visual.rotation = (side * 0.12 - 0.42) * swing # At dikilince binen geri yatar
+	_toss(side, sin(clampf(1.0 - _left / buck_time, 0.0, 1.0) * PI))
 	if _left > buck_time - buck_grace:
 		return
 	var pull := int(Input.is_action_just_pressed(&"move_right")) - int(Input.is_action_just_pressed(&"move_left"))
 	if pull == -side:
 		_count += 1
-		_sit()
-		horse.sprite.play(&"Idle")
+		_pull(pull)
 		AudioManager.play_at(&"horse_snort", horse.global_position)
 		_left = -buck_rest
-		if _count >= BUCK_SIDES.size():
-			GameManager.set_flag(tamed_flag)
-			_stop_buck(Step.RIDE)
 	elif pull == side or _left <= 0.0:
 		_throw(side)
 
@@ -196,9 +196,37 @@ func _throw(side: int) -> void:
 	_player.state_machine.transition_to(&"Hurt")
 
 
+## Atın attığı yana savrulur: at dikilince ardına, çifte atınca boynuna doğru. Yan ekrandadır, atın yüzü nereye dönükse dönsün.
+func _toss(side: int, swing: float) -> void:
+	_player.visual.position = Vector2(side * 11.0, -3.0) * swing
+	_player.visual.rotation = side * 0.46 * swing
+	if side == buck_facing: # Ardını kaldırır
+		horse.sprite.play(&"Idle")
+		horse.sprite.rotation = side * 0.3 * swing
+		horse.sprite.position = _seat + Vector2(side * 4.0, -5.0) * swing
+	elif not horse.sprite.is_playing():
+		horse.sprite.play(&"Rear")
+
+
+## Basılan yana asılır: gövde önce o yana yatar, sonra eyere oturur; at da iner.
+func _pull(way: int) -> void:
+	_pulling = create_tween().set_parallel()
+	_pulling.tween_property(_player.visual, "rotation", way * 0.24, pull_time * 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_pulling.tween_property(_player.visual, "position", Vector2(way * 3.0, 0.0), pull_time * 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_pulling.tween_property(horse.sprite, "rotation", 0.0, pull_time * 0.5)
+	_pulling.tween_property(horse.sprite, "position", _seat, pull_time * 0.5)
+	_pulling.tween_callback(horse.sprite.play.bind(&"Idle")).set_delay(pull_time * 0.3)
+	_pulling.chain().tween_property(_player.visual, "rotation", 0.0, pull_time * 0.6).set_trans(Tween.TRANS_SINE)
+	_pulling.tween_property(_player.visual, "position", Vector2.ZERO, pull_time * 0.6).set_trans(Tween.TRANS_SINE)
+
+
 func _sit() -> void:
+	if _pulling != null:
+		_pulling.kill()
 	_player.visual.position = Vector2.ZERO
 	_player.visual.rotation = 0.0
+	horse.sprite.rotation = 0.0
+	horse.sprite.position = _seat
 
 
 func _stop_buck(next: Step) -> void:

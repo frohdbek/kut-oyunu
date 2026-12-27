@@ -92,7 +92,7 @@ func _test_taming() -> void:
 	for i in 3:
 		await _until(func() -> bool: return taming._count == i and taming.step == 3 and taming._left > 0.0 and taming._left < 1.1, 300)
 		await _press(&"move_left" if taming.BUCK_SIDES[i] > 0 else &"move_right", 3)
-	await _frames(5)
+	await _until(func() -> bool: return taming.step == 4, 120)
 	_check("tersine asılan ata alışıyor", taming.step == 4 and _p.horse == horse)
 	_check("Oba'nın atı sayılmıyor, gece yeniden bulunacak", not _game.has_flag("at:boz_at"))
 	_took("evcilleştirme")

@@ -504,5 +504,5 @@ func _test_old_save() -> void:
 	for i in 3:
 		await _until(func() -> bool: return taming._count == i and taming._left > 0.0 and taming._left < 1.1, 200)
 		await _press(&"move_left" if taming.BUCK_SIDES[i] > 0 else &"move_right", 3)
-	await _frames(5)
+	await _until(func() -> bool: return taming.step == 4, 120)
 	_check("tersine asılan ata alışıyor", taming.step == 4 and _p.horse == horse and not _p.input_locked)

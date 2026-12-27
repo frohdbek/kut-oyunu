@@ -33,6 +33,8 @@ var falls := 0 ## Can bitti: ölüm sayılır, olduğu yerden sürer
 var tries := 0 ## Tutmayan zıplayışlar
 var slips := 0 ## Düşüp önceki basamaktan sürülen (`yerinde`)
 var kills := 0
+var foe_hits := 0 ## Düşmandan yenen vuruş ve götürdüğü can; tuzaklarınki (`trap_`) sayılmaz
+var foe_loss := 0.0
 var ignored := [] ## Yenilemeyip geçilenler
 var places := [] ## [ad, başladığı kare]
 var stuck := ""
@@ -87,6 +89,7 @@ func _play(part: Dictionary) -> void:
 	await _wait(5, false)
 	player = level.player
 	player.respawn(_at(part.basla))
+	_count_hits(player.hurtbox)
 	_ground = _at(part.basla)
 	_on_plank = false
 	_shunned = part.get("kacin", [])
@@ -126,6 +129,17 @@ func _play(part: Dictionary) -> void:
 		if stuck != "":
 			return
 		i += 1
+
+
+func _count_hits(hurtbox: Hurtbox) -> void:
+	var receive := hurtbox.handler
+	hurtbox.handler = func(hit: HitInfo) -> Hurtbox.Result:
+		var before: float = player.health.current
+		var result: Hurtbox.Result = receive.call(hit)
+		if not hit.attack.resource_path.get_file().begins_with("trap_") and player.health.current < before:
+			foe_hits += 1
+			foe_loss += before - player.health.current
+		return result
 
 
 ## Alp'in bulunduğu zemine en yakın önceki durak.
@@ -1176,6 +1190,7 @@ func _report(road: String) -> void:
 	for i in places.size() - 1:
 		print("  %-34s %5.0f sn  (dövüş %3.0f, düşman %d)" % [places[i][0], (places[i + 1][1] - places[i][1]) / 60.0,
 				(places[i + 1][2] - places[i][2]) / 60.0, places[i + 1][3] - places[i][3]])
+	print("  düşmandan: %d vuruş, %.0f can" % [foe_hits, foe_loss])
 	if slips > 0:
 		print("  düşüp önceki basamaktan sürdü: %d" % slips)
 	print("YOL %s%s: %.0f sn = %.1f dk | dövüş %.0f sn, bulmaca %.0f sn, düşman %d, can bitti %d, tutmayan %d%s%s" % [road, " (koşan)" if is_runner else "",

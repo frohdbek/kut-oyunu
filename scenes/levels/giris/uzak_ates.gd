@@ -5,9 +5,11 @@ extends Node2D
 
 const LIGHT := preload("res://assets/sprites/light.png")
 
+const KINDLE_TIME := 2.2 ## Tutuşması, sn
+
 @export var tint := Color(1.0, 0.62, 0.26)
-@export var from := Vector2(-196, 40) ## Ekran ortasına göre yeri: göründüğünde ve geçide varınca
-@export var to := Vector2(-120, 18)
+@export var from := Vector2(-168, 10) ## Ekran ortasına göre yeri: göründüğünde ve geçide varınca
+@export var to := Vector2(-112, 2)
 @export var hill := Color8(40, 36, 58)
 
 var share := 0.0 ## 0 en uzak, 1 geçidin ağzı
@@ -31,7 +33,7 @@ func _ready() -> void:
 
 
 func appear() -> void:
-	create_tween().tween_property(self, "strength", 1.0, 2.6).set_trans(Tween.TRANS_SINE)
+	create_tween().tween_property(self, "strength", 1.0, KINDLE_TIME).set_trans(Tween.TRANS_SINE)
 
 
 func _process(delta: float) -> void:
@@ -44,12 +46,12 @@ func _process(delta: float) -> void:
 	modulate.a = strength
 	var beat := 1.0 if UI.is_calm() else 0.84 + 0.1 * sin(_time * 9.0) + 0.06 * sin(_time * 21.0)
 	_glow.modulate = Color(tint, beat)
-	_glow.scale = Vector2.ONE * lerpf(0.42, 0.72, share) * lerpf(0.94, 1.0, beat)
+	_glow.scale = Vector2.ONE * lerpf(0.55, 0.9, share) * lerpf(0.94, 1.0, beat)
 	queue_redraw()
 
 
 func _draw() -> void:
-	var size := lerpf(1.0, 2.0, share)
+	var size := lerpf(1.8, 3.2, share)
 	for i in 60: # Üstünde yandığı sırt
 		var x := (i - 30) * 4.0
 		var top := 1.0 + x * x * 0.0032 * (1.0 if x > 0.0 else 0.55)
