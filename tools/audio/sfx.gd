@@ -9,7 +9,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 const PEAKS := {
 	abra_kalkar = -6.0, abra_dalar = -7.0, abra_solur = -10.0, abra_bakar = -8.0, eller_kabarir = -11.0, terazi_kalkar = -11.0, terazi_gicir = -15.0, zincir_kopar = -7.0,
 	pinar_yuksel = -13.0, pinar_cekil = -14.0, pinar_bosal = -6.0, el_iner = -11.0, el_sayar_1 = -9.0, el_sayar_2 = -9.0, el_kapar = -6.0, koyun_1 = -15.0, koyun_2 = -15.0, sepet_ceker = -12.0,
-	ay_isirik = -9.0, terazi_tin = -17.0, ay_donus = -14.0, ninni = -13.0, ninni_kesik = -9.0, sac_gerilme = -11.0, sac_kamci = -6.0, sac_cekil = -10.0, tirnak_surt = -13.0, al_soluk_1 = -14.0, al_soluk_2 = -14.0, al_gulus = -13.0, can_al = -11.0, can_koy = -9.0, besik_gicir = -19.0,
+	ay_isirik = -9.0, terazi_tin = -17.0, ata_sustu = -9.0, ata_titrer = -11.0, ay_donus = -14.0, ninni = -13.0, ninni_kesik = -9.0, sac_gerilme = -11.0, sac_kamci = -6.0, sac_cekil = -10.0, tirnak_surt = -13.0, al_soluk_1 = -14.0, al_soluk_2 = -14.0, al_gulus = -13.0, can_al = -11.0, can_koy = -9.0, besik_gicir = -19.0,
 	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, varis_mezar_yolu = -8.0, varis_kurgan_yazisi = -8.0, varis_kara_orman = -7.0, varis_tepegoz_magarasi = -6.0, varis_ak_yazi = -8.0, varis_bayterek_dallari = -7.0, varis_yer_ucu = -7.0, varis_tamu = -6.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
 	swing_light = -15.0, swing_heavy = -11.0, swing_claw = -12.0, swing_thrust = -14.0, bite = -10.0,
 	sword_loosen = -7.0, sword_wake = -9.0, sword_free = -5.0, sword_kut = -6.0, head_thud = -7.0, sling_whirl = -13.0, sling_cast = -10.0, sling_stone_break = -13.0, sapanci_alert = -11.0, bow = -10.0, arrow_stick = -15.0, bow_draw = -15.0,
@@ -2641,4 +2641,22 @@ func terazi_tin() -> Synth:
 	for hit: Array in [[0.0, 1480.0, 0.6], [0.16, 1240.0, 0.45], [0.3, 1490.0, 0.22]]:
 		s.tone(hit[0], 0.5, hit[1], hit[1] * 0.997, hit[2], 0.002, 0.42, [[1.0, 1.0], [2.76, 0.5], [5.4, 0.2]])
 	s.tone(0.1, 0.3, 240.0, 205.0, 0.16, 0.06, 0.18, [[1.0, 1.0], [2.03, 0.6]])
+	return s
+
+
+## Alp'i tutan atalardan biri susar: hömeyin içinden bir ses ayrılır, titrer, yarıda kesilir.
+func ata_sustu() -> Synth:
+	var s := Synth.new(3.2, false, 441)
+	s.voice(0.0, 2.2, [98.0, 98.0, 96.0], [[[420.0, 520.0, 380.0], 5.0, 0.7], [[1100.0, 1350.0, 900.0], 9.0, 0.35]], 0.55, 0.2, 0.9, 0.004, 0.08)
+	s.voice(0.05, 1.05, [147.0, 151.0, 139.0], [[[500.0, 640.0, 420.0], 4.0, 1.0], [[1300.0, 1500.0, 1000.0], 8.0, 0.4]], 0.9, 0.12, 0.05, 0.02, 0.16)
+	s.noise(1.05, 0.9, 700.0, 240.0, 1.0, 0.22, 0.02, 0.6)
+	s.reverb(0.7, 2.0)
+	return s
+
+
+## Son ata yorulur: tek ses titreyerek sürer, soluğu kısalır.
+func ata_titrer() -> Synth:
+	var s := Synth.new(2.8, false, 442)
+	s.voice(0.0, 1.9, [147.0, 143.0, 149.0, 137.0, 128.0], [[[500.0, 600.0, 430.0], 4.0, 1.0], [[1300.0, 1450.0, 950.0], 8.0, 0.3]], 0.8, 0.2, 0.9, 0.035, 0.3)
+	s.reverb(0.7, 1.8)
 	return s
