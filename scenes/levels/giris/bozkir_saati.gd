@@ -10,14 +10,17 @@ extends Node2D
 @export var near_tints: Gradient
 @export var oba_tints: Gradient
 @export var kayin_tints: Gradient ## Ulu kayın, gece Gözcü Sırtı'nda devrilecek olan ağaçtır
-@export var oba_from := Vector2(-6, 41) ## Obanın ekran ortasına göre yeri; başta ve sonda
-@export var oba_to := Vector2(150, 50)
-@export var oba_slide := 230.0 ## Oba yakınken uzak dağlardan ağır kayar; bu kadar karoda kayması azalır
-@export_range(0.0, 1.0) var slide_share := 0.72 ## Yolun başındaki kaymanın payı; kalanı bütün yola yayılır
-@export var oba_rise := 40.0 ## Son yokuşta alp geriye bakınca oba sırtın üstünden görünür, px
-@export var oba_shrink := 0.55
-@export var hill_color := Color8(67, 54, 63) ## Obanın çizimindeki tepenin rengi
-@export var hill_from := 0.6 ## Oba bu uzaklıktan sonra bir tepenin üstünde durur; tepe sırtın ardına kadar iner
+## Oba dağın eteğinde durur; alp uzaklaştıkça ikisi birden küçülüp sağa, doğuya kayar. Yerler ekran ortasına göredir.
+@export var oba_from := Vector2(34, 6)
+@export var oba_to := Vector2(158, 27)
+@export var oba_shrink := 0.3
+@export var oba_slide := 420.0 ## Yakınken hızlı küçülür: bu kadar karoda küçülmesi yavaşlar
+@export_range(0.0, 1.0) var slide_share := 0.7 ## Yolun başındaki kaymanın payı; kalanı bütün yola yayılır
+@export var massif_from := Vector2(96, 46) ## Dağın eteği; oba kadar kaymaz, daha uzaktadır
+@export var massif_to := Vector2(150, 44)
+@export var massif_shrink := 0.74
+@export var haze := Color(1.0, 0.9, 0.76) ## Uzaklık pusu; oba uzaklaştıkça ona karışır
+@export var smoke := Color(0.52, 0.45, 0.47, 0.5)
 @export var lamp := Color(1.0, 0.72, 0.36)
 
 var hour := 0.0 ## 0 ikindi sonu, 0.6 güneş ufka değer, 1 gece
@@ -34,23 +37,18 @@ var _time := 0.0
 @onready var sun: Sprite2D = _back.get_node(^"SkyLayer/Sun")
 @onready var far: CanvasItem = _back.get_node(^"Far")
 @onready var near: CanvasItem = _back.get_node(^"Near")
+@onready var massif: Sprite2D = $Dag
+@onready var skirt: Sprite2D = $Oba/Etek
+@onready var middle: CanvasItem = _back.get_node(^"Middle")
 @onready var oba: Node2D = $Oba
 @onready var kayin: CanvasItem = $Oba/Kayin
 @onready var lamps: Node2D = $Oba/Lamps
 
-var _hill := Polygon2D.new()
+const SMOKES: Array[Vector2] = [Vector2(-66, -16), Vector2(-34, -20), Vector2(12, -8), Vector2(46, -16), Vector2(84, -14)] ## Tüten ocaklar
 
 
 func _ready() -> void:
 	process_priority = 200 # Kameradan sonra
-	var edge := PackedVector2Array()
-	for i in 41:
-		var x := lerpf(-460.0, 460.0, i / 40.0)
-		edge.append(Vector2(x, 6.0 + x * x * 0.00062))
-	edge.append_array([Vector2(460, 300), Vector2(-460, 300)])
-	_hill.polygon = edge
-	oba.add_child(_hill)
-	oba.move_child(_hill, 0)
 
 
 func _process(delta: float) -> void:
@@ -66,15 +64,34 @@ func _process(delta: float) -> void:
 	if camera == null:
 		return
 	var slide := slide_share * (1.0 - exp(-distance * length / oba_slide)) + (1.0 - slide_share) * distance
-	var at := Vector2(lerpf(oba_from.x, oba_to.x, slide), lerpf(oba_from.y, oba_to.y, distance) - oba_rise * smoothstep(0.7, 0.86, distance))
-	oba.global_position = camera.get_screen_center_position() + at
-	oba.scale = Vector2.ONE * lerpf(1.0, oba_shrink, distance)
-	($Oba/Sprite as CanvasItem).self_modulate = oba_tints.sample(hour)
-	_hill.visible = distance > hill_from
-	_hill.color = hill_color * oba_tints.sample(hour)
+	var middle_of_view := camera.get_screen_center_position()
+	oba.global_position = middle_of_view + oba_from.lerp(oba_to, slide)
+	oba.scale = Vector2.ONE * lerpf(1.0, oba_shrink, slide)
+	massif.global_position = middle_of_view + massif_from.lerp(massif_to, slide)
+	massif.scale = Vector2.ONE * lerpf(1.0, massif_shrink, slide)
+	var tint := oba_tints.sample(hour)
+	var fog := haze * far.modulate
+	skirt.modulate = tint.darkened(0.3 * (1.0 - slide)).lerp(fog, slide * 0.26)
+	massif.modulate = tint.lerp(fog, 0.12 + slide * 0.14)
+	middle.modulate = near_tints.sample(hour)
+	var geese := _back.get_node_or_null(^"Geese") as CanvasItem
+	if geese != null: # Kuşlar karanlıkta konar
+		geese.modulate.a = 1.0 - smoothstep(0.72, 0.9, hour)
+	queue_redraw()
 	kayin.modulate = kayin_tints.sample(hour)
 	var lit := smoothstep(0.62, 0.86, hour)
 	var out := asleep * (lamps.get_child_count() - 1)
 	for i in lamps.get_child_count():
 		var light: Sprite2D = lamps.get_child(i)
 		light.modulate = Color(lamp, lit * (1.0 - clampf(out - (i * 3 + 1) % 7, 0.0, 1.0)) * (0.8 if UI.is_calm() else 0.68 + 0.14 * sin(_time * (4.0 + i) + i * 2.1)))
+
+
+## Ocakların dumanı: eteğin üstünde ince ince yükselir, rüzgârla doğuya yatar.
+func _draw() -> void:
+	var tint := smoke * oba_tints.sample(hour).lerp(Color.WHITE, 0.4)
+	for i in SMOKES.size():
+		var root := to_local(oba.to_global(SMOKES[i]))
+		for j in 22:
+			var rise := fposmod(j / 22.0 + _time * 0.035 + i * 0.31, 1.0)
+			var at := root + Vector2(rise * rise * 26.0 + sin(rise * 7.0 + _time * 0.5 + i * 2.0) * 2.4 * rise, -rise * 58.0) * oba.scale.x
+			draw_rect(Rect2(at, Vector2(1.0 + rise * 2.0, 2.0) * maxf(oba.scale.x, 0.5)), Color(tint, smoke.a * (1.0 - rise) * smoothstep(0.0, 0.1, rise)))

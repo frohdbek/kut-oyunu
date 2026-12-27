@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/giris/bozkir_saati.gd" id="saat"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/sag_oba_frames.tres" id="oba"]
-[ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="canli"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gb_dag.png" id="dag"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/gb_etek.png" id="etek"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/ak_kayin_frames.tres" id="kayin"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="isik"]
 
@@ -34,65 +34,71 @@ near_tints = SubResource("yakin")
 oba_tints = SubResource("obarengi")
 kayin_tints = SubResource("kayinrengi")
 
+[node name="Dag" type="Sprite2D" parent="."]
+texture_filter = 2
+z_index = -1
+texture = ExtResource("dag")
+centered = false
+offset = Vector2(-360, -160)
+
 [node name="Oba" type="Node2D" parent="."]
+
+[node name="Etek" type="Sprite2D" parent="Oba"]
+texture_filter = 2
+texture = ExtResource("etek")
+centered = false
+offset = Vector2(-318, -52)
 
 [node name="Kayin" type="AnimatedSprite2D" parent="Oba"]
 texture_filter = 2
-position = Vector2(15, 2)
-scale = Vector2(0.62, 0.62)
+position = Vector2(-2, 2)
+scale = Vector2(0.6, 0.6)
 sprite_frames = ExtResource("kayin")
 animation = &"Idle"
 autoplay = "Idle"
 centered = false
 offset = Vector2(-76, -137)
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Oba"]
-sprite_frames = ExtResource("oba")
-animation = &"Idle"
-centered = false
-offset = Vector2(-160, -118)
-script = ExtResource("canli")
-
 [node name="Lamps" type="Node2D" parent="Oba"]
 
 [node name="Ocak1" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(-118, -4)
+position = Vector2(-66, -1)
 scale = Vector2(0.16, 0.13)
 texture = ExtResource("isik")
 
 [node name="Ocak2" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(-90, -4)
+position = Vector2(-34, -17)
 scale = Vector2(0.16, 0.13)
 texture = ExtResource("isik")
 
 [node name="Ocak3" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(-58, -4)
+position = Vector2(12, -6)
 scale = Vector2(0.16, 0.13)
 texture = ExtResource("isik")
 
 [node name="Ocak4" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(-26, -4)
+position = Vector2(46, -18)
 scale = Vector2(0.22, 0.18)
 texture = ExtResource("isik")
 
 [node name="Ocak5" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(54, -4)
+position = Vector2(68, -2)
 scale = Vector2(0.16, 0.13)
 texture = ExtResource("isik")
 
 [node name="Ocak6" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(86, -4)
+position = Vector2(110, -8)
 scale = Vector2(0.16, 0.13)
 texture = ExtResource("isik")
 
 [node name="Ocak7" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(120, -4)
+position = Vector2(-118, 3)
 scale = Vector2(0.16, 0.13)
 texture = ExtResource("isik")

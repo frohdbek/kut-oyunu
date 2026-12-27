@@ -6,13 +6,8 @@ const STRAW: Array[Color] = [Color("4a3620"), Color("7d6136"), Color("b3904f"), 
 
 const SIZES := { ## kare, ayak
 	talim = [Vector2i(48, 64), Vector2(24, 61)], at_kazigi = [Vector2i(64, 40), Vector2(20, 37)], kopuk_ip = [Vector2i(64, 40), Vector2(20, 37)],
-	sag_oba = [Vector2i(320, 150), Vector2(160, 118)],
 	kirik_cam = [Vector2i(196, 92), Vector2(60, 86)], yarik_toprak = [Vector2i(112, 34), Vector2(56, 26)],
 }
-const FAR_FELT: Array[Color] = [Color("4e414b"), Color("75636a"), Color("a08a83"), Color("d3bc9e")]
-const FAR_GROUND: Array[Color] = [Color("43363f"), Color("5c4b50")]
-## Sağlam obanın çadırları: x, yarı genişlik, yükseklik
-const YURTS: Array[Vector3] = [Vector3(-118, 11, 15), Vector3(-90, 14, 19), Vector3(-58, 11, 15), Vector3(-26, 17, 23), Vector3(54, 14, 19), Vector3(86, 17, 22), Vector3(120, 11, 15)]
 
 var kind := "talim":
 	set(value):
@@ -26,13 +21,7 @@ func _init() -> void:
 	kind = "talim"
 
 
-func animations() -> Dictionary:
-	return waves(12, 7.0) if kind == "sag_oba" else super()
-
-
 func draw(canvas: Canvas, _p: Dictionary) -> void:
-	if kind == "sag_oba":
-		return
 	if kind == "kirik_cam":
 		_snapped_pine(canvas)
 	elif kind == "yarik_toprak":
@@ -43,12 +32,6 @@ func draw(canvas: Canvas, _p: Dictionary) -> void:
 	else:
 		_peg(canvas, kind == "kopuk_ip")
 	canvas.outline()
-
-
-## Uzaktaki oba çerçevesizdir: pusun içinde keskin durmasın.
-func draw_light(canvas: Canvas, p: Dictionary) -> void:
-	if kind == "sag_oba":
-		_whole_camp(canvas, p.wave)
 
 
 const PINE: Array[Color] = [Color("0e0b10"), Color("231d20"), Color("3b302b"), Color("5e4a38")]
@@ -128,47 +111,3 @@ func _peg(canvas: Canvas, is_snapped: bool) -> void:
 		canvas.line(path[-1], path[-1] + way, ROPE[3])
 	for i in 5:
 		canvas.ellipse(Vector2(-10 + i * 4.6, -0.4), Vector2(3.2, 1.6 + noise(i, 4.0)), [TIMBER[0], TIMBER[1], TIMBER[2], TIMBER[2]] as Array[Color])
-
-
-## Uzaktan sağlam oba: ak çadırlar, tepelerinden tüten duman. Ortalarındaki ulu kayın ayrı çizimdir (`ak_kayin`): gece devrilen ağacın kendisi. Işık batıdan, soldan gelir.
-func _whole_camp(canvas: Canvas, wave: float) -> void:
-	for x in range(-160, 160):
-		var crest := int(pow(absf(x) / 160.0, 4.0) * 22.0 + noise(floorf(x / 5.0), 12.0) * 1.5)
-		for y in range(crest, 33):
-			canvas.dot(Vector2(x, y), FAR_GROUND[1 if y < crest + 2 else 0])
-	for i in YURTS.size():
-		_smoke(canvas, Vector2(YURTS[i].x, -YURTS[i].z), fposmod(wave + i * 0.29, 1.0), i)
-	for yurt in YURTS:
-		_far_yurt(canvas, yurt)
-	for i in 34: # Ağıl çiti
-		var x := -140.0 + i * 8.4
-		if absf(x - 15.0) > 14.0:
-			canvas.line(Vector2(x, 1), Vector2(x, -3 - (i % 2)), FAR_GROUND[0])
-
-
-func _far_yurt(canvas: Canvas, yurt: Vector3) -> void:
-	for y in int(yurt.z):
-		var t := y / yurt.z
-		var wide := yurt.y * (1.0 if t < 0.46 else 0.2 if t > 0.94 else lerpf(1.06, 0.16, pow((t - 0.46) / 0.48, 1.2)))
-		for x in range(-int(wide), int(wide) + 1):
-			var tone := 3 if x < -wide * 0.35 else 2 if x < wide * 0.35 else 1
-			if absf(x) > wide - 1.0 or t > 0.94:
-				tone = maxi(tone - 1, 0)
-			if y == int(yurt.z * 0.46): # Kuşak
-				canvas.dot(Vector2(yurt.x + x, -y), RED[2])
-			else:
-				canvas.dot(Vector2(yurt.x + x, -y), FAR_FELT[tone])
-	for y in int(yurt.z * 0.38):
-		for x in range(-1, 2):
-			canvas.dot(Vector2(yurt.x + x, -y), RED[1 if x else 0])
-
-
-## İnce ocak dumanı: yükseldikçe doğuya yatar ve dağılır.
-func _smoke(canvas: Canvas, from: Vector2, wave: float, salt: int) -> void:
-	for i in 26:
-		var t := fposmod(i / 26.0 + wave / 13.0, 1.0)
-		var at := from + Vector2(t * t * 18.0 + sin((t * 2.0 + wave) * TAU + salt) * 1.8 * t, -t * 54.0)
-		var size := 0.7 + t * 2.4
-		for dx in range(-int(size), int(size) + 1):
-			if posmod(int(at.x) + dx + int(at.y), 2) == 0 or t < 0.35:
-				canvas.dot(at + Vector2(dx, 0), Color(0.93, 0.84, 0.76, (1.0 - t) * 0.6))
