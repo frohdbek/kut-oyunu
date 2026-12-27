@@ -9,6 +9,8 @@ extends SceneTree
 ##   {"dus": [x, y]}  basamaktan x sütununa bırakır, y sırasına düşer
 ##   {"sal": ad}  yaklaşan sala atlar · {"saldan": [x, y]}  su onu kaldırınca iner · {"suru": ad}  sürünün içinde sayılır · {"sepet": ad}  biner, çıkar
 ##   {"kil": ad, "cik": [[x, y]...]}  kıl köprüyü koşmadan geçer, düşerse `cik` ile çıkıp yeniden dener
+##   {"kefe": ad, "cik": [x, y]}  terazinin kefesine çıkar, ruhu bırakıp yükselir ("mandal" varsa o arada çözer) · {"adak": ad} · {"taslar": ad}
+##   {"abra": ad, "tahta": [[x, y]...], "cik": [x, y]}  Abra'nın sırtında geçer, dalınca tahtalara atlar
 ##   {"dinlen": ad}  ağaçta dinlenir: can ve kımız dolar
 ##   {"bekle": sn} · {"yer": ad}  bundan sonraki süre bu yere yazılır
 
@@ -147,6 +149,19 @@ func _do(stop: Variant) -> void:
 			await _board(level.get_node(stop.besik))
 		elif stop.has("kil"):
 			await _tread(level.get_node(stop.kil), stop.cik)
+		elif stop.has("kefe"):
+			await _weigh(level.get_node(stop.kefe), stop)
+		elif stop.has("taslar"):
+			await _load_stones(level.get_node(stop.taslar))
+		elif stop.has("adak"):
+			await _reach(level.get_node(stop.adak))
+			for i in 6:
+				if not level.get_node(stop.adak).is_done:
+					await _press_interact()
+					await _wait(10)
+			await _wait(90)
+		elif stop.has("abra"):
+			await _swim(level.get_node(stop.abra), stop)
 		elif stop.has("sal"):
 			await _float_on(level.get_node(stop.sal))
 		elif stop.has("saldan"):
@@ -380,6 +395,164 @@ func _float_on(raft: Node2D) -> void:
 			return
 		tries += 1
 	stuck = "sala binilmedi: %s, alp %s" % [raft.name, _cell()]
+
+
+## Kefeye biner, ruhu bırakır; asılı taş varsa koparır, düğüm varsa yükselince çözer; dönüp kenara geçer.
+func _weigh(scale: Node2D, stop: Dictionary) -> void:
+	var begin := frames
+	var held := 0
+	for attempt in 6:
+		for i in 400: # Kefeye çıkar
+			var away: float = scale.pan.global_position.x - player.global_position.x
+			if player.is_on_floor() and absf(away) < 8.0 and scale.rider() != null:
+				break
+			_hold(&"move_right", away > 5.0)
+			_hold(&"move_left", away < -5.0)
+			if player.is_on_floor() and player.global_position.y > scale.pan.global_position.y + 8.0 and absf(away) < 40.0 and held < -10:
+				held = 24
+			held -= 1
+			_hold(&"jump", held > 0)
+			await _step()
+		_release()
+		await _calm()
+		for i in 1200: # Tin dolmadan ruhu bırakmaz
+			if player.tin.current > player.tin.max_tin * 0.9:
+				break
+			await _step()
+		if not await _leave_body():
+			continue
+		for i in 12:
+			var stone: Node2D = null
+			for node in scale.pan.get_children():
+				if node.is_in_group(&"cuttable") and not node.is_cut:
+					stone = node
+			if stone == null:
+				break
+			await _fly(stone.global_position, null)
+			await _tap(&"light_attack")
+			await _wait(24, true)
+		for i in 900:
+			if scale.at > 0.97 or not player.is_spirit_out():
+				break
+			if stop.has("mandal"): # Yükselirken düğümün yanına süzülür
+				_steer(level.get_node(stop.mandal).global_position - player.spirit.global_position)
+			await _step()
+		if stop.has("mandal"):
+			var seal: Node2D = level.get_node(stop.mandal)
+			for i in 200:
+				if seal.is_untied or not player.is_spirit_out():
+					break
+				_steer(seal.global_position - player.spirit.global_position)
+				if player.spirit.target == seal:
+					await _tap(&"light_attack")
+				await _step()
+			_release()
+		if player.is_spirit_out():
+			await _tap(&"spirit")
+		for i in 120:
+			if not player.is_spirit_out():
+				break
+			await _step()
+		await _hop(stop.cik, false)
+		if player.global_position.distance_to(_at(stop.cik)) < 15.0:
+			puzzle_frames += frames - begin
+			return
+		tries += 1
+	stuck = "kefeden geçilmedi: %s, alp %s" % [scale.name, _cell()]
+
+
+## Tavandaki taşları ruhla kefeye düşürür, kapının kalkmasını bekler.
+func _load_stones(scale: Node2D) -> void:
+	var begin := frames
+	for attempt in 5:
+		await _calm()
+		for i in 1200:
+			if player.tin.current > player.tin.max_tin * 0.9:
+				break
+			await _step()
+		if await _leave_body():
+			for stone in scale.get_children():
+				if stone.is_in_group(&"cuttable") and not stone.is_cut and player.is_spirit_out():
+					await _fly(stone.global_position, null)
+					await _tap(&"light_attack")
+					await _wait(16, true)
+			if player.is_spirit_out():
+				await _tap(&"spirit")
+		await _wait(90)
+		if scale.landed == scale.stones:
+			puzzle_frames += frames - begin
+			return
+		tries += 1
+	stuck = "taşlar kefeye düşmedi: %d" % scale.landed
+
+
+## Abra yanaşınca sırtına biner; soluyup yavaşlayınca tahtalara geçer, ötede yeniden biner. Eller çıkınca öbür yarıya koşar.
+func _swim(beast: Node2D, stop: Dictionary) -> void:
+	var begin := frames
+	var goal := _at(stop.cik)
+	var plank := 0
+	var held := 0
+	var to := player.global_position.x
+	for i in 60 * 75:
+		if player.is_dead():
+			await _revive()
+			plank = 0
+		var on_beast: bool = beast.is_ridden()
+		if on_beast and beast._gaze_left > 0.0 and beast._is_owed() and player.is_on_floor() and player.tin.current > player.tin.max_tin * 0.9:
+			_release()
+			await _calm()
+			if await _leave_body():
+				for hung: Node2D in get_nodes_in_group(&"abra_payi"):
+					if player.is_spirit_out() and not hung.is_cut:
+						await _fly(hung.global_position, null)
+						await _tap(&"light_attack")
+						await _wait(20, true)
+				if player.is_spirit_out():
+					await _tap(&"spirit")
+				await _wait(40, true)
+			continue
+		if player.is_on_floor() and player.global_position.x > goal.x - 12.0:
+			_release()
+			puzzle_frames += frames - begin
+			return
+		var leap := false
+		var here := player.global_position
+		var planks: Array = stop.tahta
+		var ahead := planks.filter(func(at: Array) -> bool: return _at(at).x > here.x + 12.0)
+		if on_beast:
+			to = beast.global_position.x
+			if beast._hand_age >= 0.0: # Öbür yarıya
+				to -= beast._hand_side * 34.0
+			elif beast.at > beast.travel - 2.0:
+				to = goal.x
+				leap = here.x > beast.global_position.x + 50.0
+			elif not ahead.is_empty() and _at(ahead[0]).x - here.x < 125.0:
+				to = _at(ahead[0]).x
+				leap = beast.global_position.x + 52.0 < here.x or _at(ahead[0]).x - here.x < 58.0
+			else:
+				to += 12.0
+		elif not player.is_on_floor():
+			pass # Havada: atladığı yere
+		elif here.y < _at(planks[0]).y + 8.0 and here.x > _at(planks[0]).x - 30.0 and not ahead.is_empty():
+			to = _at(ahead[0]).x
+			leap = not _floor_ahead(1)
+		else: # Kıyıda ya da son tahtada: yanaşmasını bekler
+			var near: bool = beast._sink < 6.0 and absf(beast.global_position.x - here.x) < 140.0
+			var on_plank: bool = here.y < goal.y - 20.0
+			to = beast.global_position.x if near else here.x if on_plank else _at([8.6, 0]).x
+			leap = near
+			if on_plank and near: # Tahtanın altına yanaştı: kenardan yürüyüp sırtına iner
+				to = here.x + 40.0
+				leap = false
+		_hold(&"move_right", to - player.global_position.x > 5.0)
+		_hold(&"move_left", to - player.global_position.x < -5.0)
+		held -= 1
+		if leap and player.is_on_floor() and held < -4:
+			held = 18
+		_hold(&"jump", held > 0)
+		await _step()
+	_release()
+	stuck = "Abra'yla geçilmedi: yol %.0f, alp %s" % [beast.at, _cell()]
 
 
 ## Su salı durağın hizasına getirince iner; su çekiliyorsa kabarmasını bekler.
@@ -755,8 +928,14 @@ func _calm() -> void:
 		await _step()
 
 
+var _revived := -1000 ## Son yerinde dirilişin karesi
+var _spot := Vector2.INF ## Dirilişten sonraki son yer
+
+
 func _revive() -> void:
 	falls += 1
+	_revived = frames
+	_spot = player.global_position
 	var at: Vector2 = player.global_position
 	print("  can bitti: %s, %.0f sn" % [_cell(), frames / 60.0])
 	player.respawn(at)
@@ -767,6 +946,10 @@ func _revive() -> void:
 
 func _step() -> void:
 	frames += 1
+	if frames - _revived < 400 and player != null and is_instance_valid(player): # Oyunun kendi dirilişi de gelirse yerine döner
+		if player.global_position.distance_to(_spot) > 500.0:
+			player.respawn(_spot)
+		_spot = player.global_position
 	if player.health.current < 28.0 and not player.is_dead() and player.is_on_floor(): # Gerçek oyuncu burada ölürdü: sayılır, yol sürer
 		falls += 1
 		print("  can bitti: %s, %.0f sn" % [_cell(), frames / 60.0])

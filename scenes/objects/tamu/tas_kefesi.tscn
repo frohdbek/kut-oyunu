@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/tamu/tas_kefesi.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/terazi_kefe_lit.tres" id="kefe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/terazi_kol_lit.tres" id="kol"]
+[ext_resource type="Texture2D" path="res://assets/sprites/terazi_direk_lit.tres" id="direk"]
+
+[sub_resource type="RectangleShape2D" id="gate"]
+size = Vector2(24, 66)
+
+[node name="TasKefesi" type="Node2D" groups=["traps"]]
+z_index = -2
+script = ExtResource("1")
+
+[node name="Beam" type="Sprite2D" parent="."]
+texture = ExtResource("kol")
+
+[node name="Head" type="Sprite2D" parent="."]
+texture = ExtResource("direk")
+centered = false
+offset = Vector2(-32, -40)
+
+[node name="Tray" type="Node2D" parent="."]
+
+[node name="Pile" type="Node2D" parent="Tray"]
+
+[node name="Sprite" type="Sprite2D" parent="Tray"]
+texture = ExtResource("kefe")
+centered = false
+offset = Vector2(-38, -8)
+
+[node name="Gate" type="AnimatableBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate"]
+position = Vector2(0, -33)
+shape = SubResource("gate")

@@ -1116,7 +1116,7 @@
       "yer": "Ölülerin yolu"
      },
      [30, 84],
-     [10, 84],
+     [13, 84],
      {
       "in": -1,
       "sira": 102
@@ -1126,12 +1126,73 @@
      },
      [16, 102],
      [22, 100],
-     [45, 102],
-     [57, 101],
-     [65, 102],
-     [73, 100],
-     [84, 102],
-     [96, 102],
+     [33, 102],
+     {
+      "dus": [36, 108]
+     },
+     [43, 108],
+     {
+      "in": 1,
+      "sira": 126
+     },
+     {
+      "yer": "Alacak terazisi"
+     },
+     [36, 126],
+     {
+      "kefe": "Terazi1",
+      "cik": [27, 117]
+     },
+     [25, 117],
+     [20, 126],
+     {
+      "kefe": "Terazi2",
+      "cik": [6, 117],
+      "mandal": "TeraziDugumu"
+     },
+     {
+      "in": -1,
+      "sira": 140
+     },
+     {
+      "yer": "Kara deniz, Abra"
+     },
+     {
+      "adak": "SuretAdagi"
+     },
+     {
+      "abra": "Abra",
+      "cik": [94.6, 140],
+      "tahta": [
+       [49, 137],
+       [55, 135],
+       [61, 137]
+      ]
+     },
+     {
+      "yer": "Kıyı ve son kefe"
+     },
+     {
+      "dinlen": "OcakAbra"
+     },
+     [122, 140],
+     {
+      "taslar": "TasKefesi1"
+     },
+     [139, 140],
+     {
+      "kol": "KefeKolu"
+     },
+     [139, 140],
+     [120, 140],
+     [104, 140],
+     {
+      "kefe": "Terazi3",
+      "cik": [100, 102]
+     },
+     {
+      "yer": "Otağın önü"
+     },
      {
       "dinlen": "OcakOtag"
      },
@@ -1219,6 +1280,95 @@
      },
      {
       "arena": "TepegozArena"
+     }
+    ]
+   }
+  ]
+ },
+ "tamu_dip": {
+  "gelisim": {
+   "vitality": 9,
+   "strength": 7,
+   "endurance": 7,
+   "spirit": 5
+  },
+  "bayrak": [],
+  "bolumler": [
+   {
+    "sahne": "res://scenes/levels/tamu/tamu.tscn",
+    "basla": [33, 102],
+    "duraklar": [
+     {
+      "dus": [36, 108]
+     },
+     [43, 108],
+     {
+      "in": 1,
+      "sira": 126
+     },
+     {
+      "yer": "Alacak terazisi"
+     },
+     [36, 126],
+     {
+      "kefe": "Terazi1",
+      "cik": [27, 117]
+     },
+     [25, 117],
+     [20, 126],
+     {
+      "kefe": "Terazi2",
+      "cik": [6, 117],
+      "mandal": "TeraziDugumu"
+     },
+     {
+      "in": -1,
+      "sira": 140
+     },
+     {
+      "yer": "Kara deniz, Abra"
+     },
+     {
+      "adak": "SuretAdagi"
+     },
+     {
+      "abra": "Abra",
+      "cik": [94.6, 140],
+      "tahta": [
+       [49, 137],
+       [55, 135],
+       [61, 137]
+      ]
+     },
+     {
+      "yer": "Kıyı ve son kefe"
+     },
+     {
+      "dinlen": "OcakAbra"
+     },
+     [122, 140],
+     {
+      "taslar": "TasKefesi1"
+     },
+     [139, 140],
+     {
+      "kol": "KefeKolu"
+     },
+     [139, 140],
+     [120, 140],
+     [104, 140],
+     {
+      "kefe": "Terazi3",
+      "cik": [100, 102]
+     },
+     {
+      "yer": "Otağın önü"
+     },
+     {
+      "dinlen": "OcakOtag"
+     },
+     {
+      "arena": "ErlikArena"
      }
     ]
    }

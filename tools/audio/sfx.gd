@@ -7,6 +7,7 @@ const METAL := [[1.0, 1.0], [1.51, 0.7], [2.27, 0.55], [3.13, 0.4], [4.36, 0.25]
 
 ## Ses adı → en yüksek tepe, dB. Seslerin birbirine göre gürlüğü buradan ayarlanır.
 const PEAKS := {
+	abra_kalkar = -6.0, abra_dalar = -7.0, abra_solur = -10.0, abra_bakar = -8.0, eller_kabarir = -11.0, terazi_kalkar = -11.0, terazi_gicir = -15.0, zincir_kopar = -7.0,
 	pinar_yuksel = -13.0, pinar_cekil = -14.0, pinar_bosal = -6.0, el_iner = -11.0, el_sayar_1 = -9.0, el_sayar_2 = -9.0, el_kapar = -6.0, koyun_1 = -15.0, koyun_2 = -15.0, sepet_ceker = -12.0,
 	ay_isirik = -9.0, ay_donus = -14.0, ninni = -13.0, ninni_kesik = -9.0, sac_gerilme = -11.0, sac_kamci = -6.0, sac_cekil = -10.0, tirnak_surt = -13.0, al_soluk_1 = -14.0, al_soluk_2 = -14.0, al_gulus = -13.0, can_al = -11.0, can_koy = -9.0, besik_gicir = -19.0,
 	domuz_alert = -7.0, domuz_uzak = -10.0, domuz_hirla = -8.0, ip_kopma = -9.0, yay_gicirti = -15.0, yay_catirti = -10.0, kut_goc = -7.0, uluma = -7.0, oba_varis = -7.0, varis_mezar_yolu = -8.0, varis_kurgan_yazisi = -8.0, varis_kara_orman = -7.0, varis_tepegoz_magarasi = -6.0, varis_ak_yazi = -8.0, varis_bayterek_dallari = -7.0, varis_yer_ucu = -7.0, varis_tamu = -6.0, topragin_alti = -8.0, domuz_stamp = -9.0, domuz_squeal = -8.0, domuz_dig = -8.0, domuz_death = -6.0, domuz_wave = -9.0, yilki_rumble = -9.0, straw_burst = -9.0, kor_hiss = -17.0,
@@ -2347,6 +2348,86 @@ func pinar_bosal() -> Synth:
 	s.noise(0.08, 4.0, 520.0, 1500.0, 0.7, 1.0, 0.3, 2.4)
 	s.voice(0.9, 2.6, [440.0, 494.0, 587.0, 523.0], [[[700.0, 480.0], 8.0, 1.0], [[1500.0, 1200.0], 10.0, 0.35]], 0.22, 0.5, 1.6, 0.02, 0.5)
 	s.reverb(0.6, 2.4)
+	return s
+
+
+## Abra sudan kalkar: dipten gelen gümbürtü, üstünden boşanan su, uzun bir hırıltı.
+func abra_kalkar() -> Synth:
+	var s := Synth.new(3.6, false, 1661)
+	s.drum(0.0, 0.8, 34.0, 0.9)
+	s.noise(0.05, 2.6, 180.0, 700.0, 0.8, 0.9, 0.5, 1.5)
+	s.noise(0.7, 2.4, 1500.0, 500.0, 0.7, 0.4, 0.2, 1.6)
+	s.voice(0.4, 2.4, [38.0, 47.0, 41.0, 33.0], [[[240.0, 420.0, 260.0], 5.0, 1.0], [[640.0, 900.0, 520.0], 7.0, 0.35]], 0.7, 0.5, 1.2, 0.05, 0.5)
+	s.reverb(0.5, 2.6)
+	return s
+
+
+## Dalar: su üstüne kapanır, kabarcıklar yükselir.
+func abra_dalar() -> Synth:
+	var s := Synth.new(3.0, false, 1662)
+	s.noise(0.0, 1.5, 900.0, 160.0, 0.8, 1.0, 0.03, 1.0)
+	s.drum(0.05, 0.6, 40.0, 0.5)
+	for i in 12:
+		s.tone(0.5 + i * 0.13, 0.11, 170.0 + (i * 83) % 200, 330.0 + (i * 61) % 240, 0.13, 0.01, 0.05, [[1.0, 1.0]])
+	s.reverb(0.45, 1.8)
+	return s
+
+
+## Burnundan solur: kalın, ıslak iki soluk.
+func abra_solur() -> Synth:
+	var s := Synth.new(1.5, false, 1663)
+	for i in 2:
+		s.noise(i * 0.42, 0.5, 320.0, 780.0, 1.1, 0.8, 0.04, 0.3)
+		s.voice(i * 0.42, 0.5, [44.0, 36.0], [[[300.0, 220.0], 5.0, 1.0]], 0.5, 0.05, 0.3, 0.06, 0.6)
+	s.reverb(0.35, 1.2)
+	return s
+
+
+## Başını çevirip bakar: göğsünden gelen uzun, alçak bir ses.
+func abra_bakar() -> Synth:
+	var s := Synth.new(3.4, false, 1664)
+	s.voice(0.0, 3.0, [31.0, 36.0, 34.0, 29.0], [[[200.0, 340.0, 230.0], 6.0, 1.0], [[560.0, 700.0, 480.0], 9.0, 0.3]], 0.9, 0.9, 1.4, 0.03, 0.4)
+	s.tone(0.2, 2.8, 31.0, 29.0, 0.35, 0.8, 1.4, [[1.0, 1.0], [2.0, 0.4]])
+	s.reverb(0.6, 2.8)
+	return s
+
+
+## Boğulanlar yüzeye çıkar: kabarcık ve ağızdan kaçan soluk.
+func eller_kabarir() -> Synth:
+	var s := Synth.new(1.8, false, 1665)
+	for i in 16:
+		s.tone(i * 0.07, 0.08, 260.0 + (i * 97) % 300, 520.0 + (i * 53) % 300, 0.2, 0.005, 0.04, [[1.0, 1.0]])
+	s.voice(0.3, 1.1, [150.0, 196.0, 170.0], [[[500.0, 760.0], 7.0, 1.0], [[1300.0, 1500.0], 9.0, 0.4]], 0.25, 0.3, 0.6, 0.05, 1.0)
+	s.reverb(0.5, 1.6)
+	return s
+
+
+## Kefe kalkar: zincir gerilir, demir uğuldar.
+func terazi_kalkar() -> Synth:
+	var s := Synth.new(2.4, false, 1666)
+	for i in 7:
+		s.tone(i * 0.11, 0.1, 900.0 - i * 40.0, 860.0 - i * 40.0, 0.25, 0.002, 0.05, [[1.0, 1.0], [2.41, 0.5], [3.9, 0.3]])
+	s.tone(0.1, 2.0, 98.0, 131.0, 0.5, 0.4, 1.2, [[1.0, 1.0], [2.76, 0.3], [5.4, 0.12]])
+	s.reverb(0.55, 2.2)
+	return s
+
+
+func terazi_gicir() -> Synth:
+	var s := Synth.new(1.0, false, 1667)
+	s.noise(0.0, 0.7, 620.0, 940.0, 9.0, 0.7, 0.1, 0.4)
+	s.tone(0.05, 0.5, 210.0, 236.0, 0.3, 0.1, 0.3, [[1.0, 1.0], [2.8, 0.5]])
+	s.reverb(0.4, 1.4)
+	return s
+
+
+## Zincir kopar, taş dibe gider.
+func zincir_kopar() -> Synth:
+	var s := Synth.new(2.0, false, 1668)
+	s.tone(0.0, 0.5, 1400.0, 1250.0, 0.6, 0.001, 0.25, [[1.0, 1.0], [2.3, 0.6], [4.1, 0.4]])
+	s.noise(0.0, 0.1, 3000.0, 1500.0, 1.0, 0.6, 0.001, 0.06)
+	s.drum(0.55, 0.9, 46.0, 0.5)
+	s.noise(0.55, 0.6, 500.0, 180.0, 0.9, 0.6, 0.005, 0.4)
+	s.reverb(0.5, 1.8)
 	return s
 
 

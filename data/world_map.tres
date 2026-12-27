@@ -241,12 +241,14 @@ regions = Array[Dictionary]([{
 &"name": "Tamu",
 &"offset": Vector2(1222, 72),
 &"posts": {},
-&"rect": Rect2i(0, 0, 240, 110),
+&"rect": Rect2i(0, 0, 240, 152),
 &"tree_names": {
+"tamu_abra": "Kara denizin kıyısı",
 "tamu_ocak": "Erlik'in ocağı",
 "tamu_otag": "Otağın önü"
 },
 &"trees": {
+"tamu_abra": Vector2(111.5, 140),
 "tamu_ocak": Vector2(25, 12),
 "tamu_otag": Vector2(103.5, 102)
 }

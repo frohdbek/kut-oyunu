@@ -1,13 +1,13 @@
 class_name Offering
 extends Node2D
 ## Adak: kansız kurban. Alp E ile bir şey bırakır: taş yığınına taş, balbala ya da taş heykele ok,
-## ocağa kımız saçısı, ağaca bez. Her adak bir kez yapılır ve kayda geçer (`adak:<id>`).
+## ocağa kımız saçısı, ağaca bez, kara suya tahtadan bir suret. Her adak bir kez yapılır ve kayda geçer (`adak:<id>`).
 ## Karşılığı küçüktür: bir söz, biraz Kut ya da Tin, bir eşya, ya da bağlı nesnenin açılması.
 
-enum Gift { TAS, OK, SACI, BEZ }
+enum Gift { TAS, OK, SACI, BEZ, SURET }
 
 const FLAG := "adak:"
-const PROMPTS := ["{interact}: Taş koy", "{interact}: Ok bırak", "{interact}: Saçı saç", "{interact}: Bez bağla"]
+const PROMPTS := ["{interact}: Taş koy", "{interact}: Ok bırak", "{interact}: Saçı saç", "{interact}: Bez bağla", "{interact}: Sureti suya bırak"]
 const EMPTY_FLASK := "Tulum boş."
 
 @export var offering_id := "" ## Bütün oyunda benzersiz olmalı; kayıtta kullanılır

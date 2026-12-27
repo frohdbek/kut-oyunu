@@ -635,3 +635,10 @@ Tasarım `docs/dunya_plani.md` Bölüm B'de; ara notlar `docs/kaynak_notlari/`. 
 - **Sayım ağılı:** Kör dev kapıda koyunlarını elleriyle yoklar (Ögel M2, s. 66). Elin uykuda sayması, kahramanın sürünün içinde geçmesi [YORUM].
 - **Demirli oda:** Albastı'nın demirden kaçması için bu belgedeki Albastı maddesine bakılır. Odanın kendisi, beşikler, eşyalar koridoru [SERBEST].
 - **Ay gölü:** Yedi başlı Yelbegen'in ayı yemesi için bu belgedeki Yelbegen maddesine bakılır. Göl ve yansıdan okunan dallar [SERBEST].
+
+### Tamu'nun dibi (OT-166)
+
+- **Abra:** Yeraltı denizinde yaşayan, dört ayaklı, çatal kuyruklu, timsaha benzer canavar; hem Erlik'in simgesi hem insanın koruyucusudur (Ögel M1, s. 440–441). Sırtına bindirmesi, hakkını istemesi [SERBEST].
+- **Suret bırakmak:** Kurban yerine hastanın suretinin verilmesi (İnan, s. 116). Hanın önce suret yollaması [UYDURMA].
+- **Suyun dibindeki eller:** Boğulanların Erlik'in hizmetçisi olması (İnan, s. 39). Sırttan yakalamaları [YORUM].
+- **Alacak terazisi, son kefe, taşların salonu:** Kaynakta terazi yoktur [UYDURMA]; Erlik'in alacaklı oluşundan türetildi.

@@ -1,0 +1,95 @@
+# OT-166: bu dosyayı tamu_ot166.js üretir
+fill 0 110 239 151 #
+fill 0 105 111 110 #
+fill 40 97 41 98 S
+add AdakKapisi res://scenes/objects/shortcut_gate.tscn 648 1632 gate_id="adak_gecidi" opens_from=1 locked_lines=PackedStringArray("Kapı\söteden\ssürgülü.\sZemindeki\skuyudan\szincir\ssesi\sgeliyor.")
+move KamAdak 200 1632
+move KirikAdak2 152 1632
+fill 34 102 38 107 _
+fill 34 102 38 107 w
+fill 39 104 48 107 _
+fill 39 104 48 107 w
+fill 34 105 35 105 =
+add TeraziMangal0 res://scenes/objects/decor/brazier.tscn 664 1728 
+add KuyuYazisi res://scenes/objects/lore_spot.tscn 622 1728 lines=PackedStringArray("Duvara\sçentik\satılmış.\sHer\sçentik\sbir\scan,\shepsi\saynı\selden.",\s"Son\sçentik\syarım\skalmış.\sÖdeyen\sçekip\sgitmiş.") flag="tamu:centik"
+fill 45 108 48 125 _
+fill 45 108 48 125 w
+fill 45 111 46 111 =
+fill 47 114 48 114 =
+fill 45 117 46 117 =
+fill 47 120 48 120 =
+fill 45 123 46 123 =
+fill 2 111 44 125 _
+fill 2 111 44 125 w
+fill 24 117 27 125 S
+fill 6 117 9 125 S
+add Terazi1 res://scenes/objects/tamu/terazi.tscn 504 2016 terazi_id="ilk" hint="Kutu\siçinde\solan\sağırdır.\sBoş\sbeden\stüy\skadar\sçeker."
+add Terazi2 res://scenes/objects/tamu/terazi.tscn 216 2016 terazi_id="iki" arm=72.0 up_speed=95.0 load_image="res://assets/sprites/terazi_kilic_lit.tres"
+add TeraziPerdesi res://scenes/objects/spirit/spirit_veil.tscn 128 1872 size=Vector2(10,96)
+add TeraziDugumu res://scenes/objects/spirit/spirit_seal.tscn 320 1824 seal_id="terazi" bound=@TeraziPerdesi hold_time=6.0
+add KilicBak res://scenes/objects/lore_spot.tscn 352 2016 lines=PackedStringArray("Karşı\skefede\shanın\skılıcı\sduruyor.\sÇok\sağır,\sama\shan\sdeğil.",\s"Alacaklı\skılıcı\startmış,\sgeri\skoymuş.") flag="tamu:kilic"
+add TeraziMangal1 res://scenes/objects/decor/brazier.tscn 584 2016 
+add TeraziMangal2 res://scenes/objects/decor/brazier.tscn 296 2016 
+add TeraziKam res://scenes/objects/decor/kam_iskeleti.tscn 656 2016 
+add TeraziKemik res://scenes/objects/decor/bone_pile.tscn 184 2016 
+fill 2 111 5 139 _
+fill 2 111 5 139 w
+fill 4 119 5 119 =
+fill 2 122 3 122 =
+fill 4 125 5 125 =
+fill 2 128 3 128 =
+fill 4 131 5 131 =
+fill 2 134 3 134 =
+fill 4 137 5 137 =
+fill 6 130 9 139 _
+fill 6 130 9 139 w
+fill 10 129 49 146 _
+fill 10 129 49 146 ,
+fill 50 116 93 146 _
+fill 50 116 93 146 ,
+fill 20 129 22 130 #
+fill 36 129 41 130 #
+fill 66 116 70 119 #
+fill 67 120 69 122 #
+fill 80 116 86 117 #
+add SuretYigini res://scenes/objects/tamu/suret_yigini.tscn 123 2240 
+add SuretBak res://scenes/objects/lore_spot.tscn 107 2240 lines=PackedStringArray("Avuç\siçi\skadar\ssuretler.\sHer\sbirinin\syüzü\sbaşka.",\s"Han\sönce\sbunları\syollamış.\sAlacaklı\ssahtesini\salmamış.") flag="tamu:suret"
+add YankiAbra res://scenes/objects/spirit/spirit_echo.tscn 72 2224 line="Abra\shem\sonundur\shem\sbizim.\sÖnüne\sbir\sşey\skoyanı\sboğmaz."
+add Abra res://scenes/objects/tamu/abra.tscn 230 2232 travel=1158.0 dives=PackedVector2Array(454,862) hands=PackedFloat32Array(120,290,985) gaze=905.0 gaze_hint="Abra\sdurdu.\sTavanda\sasılı\skalan\shakkına\sbakıyor."
+add AsiliSuret1 res://scenes/objects/tamu/asili_suret.tscn 1086 2092 suret_id="bir" chain=140.0 drop=140.0
+add AsiliSuret2 res://scenes/objects/tamu/asili_suret.tscn 1196 2068 suret_id="iki" chain=216.0 drop=164.0
+add SuretYankisi res://scenes/objects/spirit/spirit_echo.tscn 1176 2200 line="Boyumuzun\ssaçını\sbunlara\sörmüş.\sSuya\satmaya\seli\svarmamış."
+add KaraDeniz res://scenes/objects/traps/black_water.tscn 832 2240 size=Vector2(1344,112)
+add SuretAdagi res://scenes/objects/offering.tscn 146 2240 offering_id="tamu_suret" gift=4 bound=@Abra line="Suret\sbattı.\sSuyun\sdibinde\sbir\sşey\sdöndü."
+fill 48 137 50 137 =
+fill 54 135 56 135 =
+fill 60 137 62 137 =
+fill 91 140 93 140 =
+add IskeleMangal res://scenes/objects/decor/brazier.tscn 50 2240 
+fill 94 128 116 139 _
+fill 94 128 116 139 w
+fill 95 105 106 127 _
+fill 95 105 106 127 w
+fill 95 102 101 104 _
+fill 95 102 101 104 w
+fill 95 102 101 102 S
+fill 96 102 100 102 =
+add Terazi3 res://scenes/objects/tamu/terazi.tscn 1576 2200 terazi_id="son" rise=572.0 arm=40.0 head=70.0 has_beam=false locked=true hint="Kefe\syere\szincirli.\sZincir\sdoğudaki\sduvarın\siçine\sgiriyor." up_speed=150.0 down_speed=24.0
+add OcakAbra res://scenes/objects/ocak/ocak.tscn 1784 2240 tree_id="tamu_abra" guide_lines=PackedStringArray("Su\sseni\stanıdı.\sBir\sdaha\ssormaz.",\s"Son\skefe\syukarı\sçıkar.\sZincirlemişler,\skimse\skalkmasın\sdiye.\sZincirin\sucu\sdoğuda.",\s"Tartılan\ssen\sdeğilsin.\sYine\sde\süstüne\sçık.")
+add TasBak res://scenes/objects/lore_spot.tscn 1694 2240 lines=PackedStringArray("Bir\skefede\sobanın\staşları.\sÖbürüne\shan\sçıkacakmış.",\s"Çıkmamış.\sKefeyi\sde\szincirlemiş,\skimse\startılmasın\sdiye.") flag="tamu:sonkefe"
+add KiyiMangal res://scenes/objects/decor/brazier.tscn 1848 2240 
+add KiyiMantar0 res://scenes/objects/decor/glow_mushrooms.tscn 1534 2240 
+add KiyiMantar1 res://scenes/objects/decor/glow_mushrooms.tscn 1736 2240 
+add KiyiKam res://scenes/objects/decor/kam_iskeleti.tscn 1720 2240 
+fill 117 134 121 139 _
+fill 117 134 121 139 w
+fill 122 126 151 139 _
+fill 122 126 151 139 w
+add TasKefesi1 res://scenes/objects/tamu/tas_kefesi.tscn 2040 2240 scale_id="oba"
+add TasBak2 res://scenes/objects/lore_spot.tscn 1982 2240 lines=PackedStringArray("Tavandaki\staşlarda\sboyunun\sdamgası\svar.",\s"Kefeye\sinseler\skapı\skalkardı.\sKimse\sindirmemiş.") flag="tamu:tavan"
+add SalonMangal1 res://scenes/objects/decor/brazier.tscn 1920 2240 
+add SalonMangal2 res://scenes/objects/decor/brazier.tscn 2408 2240 
+add KefeKolu res://scenes/objects/lever.tscn 2352 2240 lever_id="son_kefe" bound=@Terazi3
+add YongaBak res://scenes/objects/lore_spot.tscn 2280 2240 lines=PackedStringArray("Taşlar\sburada\syontulmuş.\sYongaları\shâlâ\syerde.",\s"Köşede\sbir\staş\sdaha\svar.\sYontmaya\sbaşlamış,\sbırakmış.") flag="tamu:yonga"
+add SalonKemik res://scenes/objects/decor/bone_pile.tscn 2304 2240 
+add SalonMantar res://scenes/objects/decor/glow_mushrooms.tscn 2240 2240 

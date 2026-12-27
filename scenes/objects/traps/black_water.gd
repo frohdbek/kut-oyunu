@@ -17,6 +17,7 @@ const SHORE_REACH := 320.0 ## Kıyı sayılan zeminin sudan en çok uzaklığı,
 
 var _time := 0.0
 var _shore := Vector2.INF
+var _perch := Vector2.INF ## Suyun üstündeki sabit basamakta son basılan yer
 var _ripples: Array[Vector2] = [] ## x, yaş
 
 
@@ -35,6 +36,8 @@ func _physics_process(delta: float) -> void:
 		if player.is_on_floor() and absf(at.x) < size.x * 0.5 + SHORE_REACH and absf(at.y) < 90.0:
 			_shore = player.global_position
 		return
+	if player.is_on_floor() and at.y < 2.0 and at.y > -120.0 and _stands_on_tiles(player):
+		_perch = player.global_position
 	if at.y > SWALLOW and at.y < size.y + 40.0 and _shore != Vector2.INF:
 		_swallow(player, at.x)
 
@@ -70,6 +73,12 @@ func _hurl(player: Player) -> void:
 ## Suyun üstündeki ayakta taşlar ve son basılan kıyı içinde en yakını.
 func _landing(from: Vector2) -> Vector2:
 	var best := _shore
+	if _perch.distance_to(from) < best.distance_to(from):
+		best = _perch
+	for raft: Node2D in get_tree().get_nodes_in_group(&"water_rafts"):
+		var spot: Vector2 = raft.landing_point()
+		if spot.is_finite() and absf(to_local(spot).x) < size.x * 0.5 and spot.distance_to(from) < best.distance_to(from):
+			best = spot
 	for node: Node in get_tree().get_nodes_in_group(&"traps"):
 		var stone := node as RottenPlank
 		if stone == null or stone.is_fallen or stone._tween != null:
@@ -79,10 +88,24 @@ func _landing(from: Vector2) -> Vector2:
 	return best
 
 
+func _stands_on_tiles(player: Player) -> bool:
+	for i in player.get_slide_collision_count():
+		if player.get_slide_collision(i).get_collider() is TileMapLayer:
+			return true
+	return false
+
+
 func _draw() -> void:
 	var left := -size.x * 0.5
+	var from := 0
+	var to := int(size.x)
+	var camera := get_viewport().get_camera_2d()
+	if camera != null and size.x > 640.0: # Geniş denizin yalnızca görünen yeri çizilir
+		var middle := int(to_local(camera.get_screen_center_position()).x - left)
+		from = clampi((middle - 330) / 2 * 2, 0, to)
+		to = clampi(middle + 330, 0, to)
 	draw_rect(Rect2(left, SURFACE + 3.0, size.x, size.y - SURFACE - 3.0), Color(deep, 0.94))
-	for x in range(0, int(size.x), 2):
+	for x in range(from, to, 2):
 		var wave := sin(x * 0.05 + _time * 0.8) + sin(x * 0.13 - _time * 0.6) * 0.6
 		for ring in _ripples:
 			var away := absf(left + x - ring.x)

@@ -30,7 +30,7 @@ const REGIONS := [
 const TREES := {
 	giris_agac = "Yalnız ağaç", giris = "Oba'nın girişi", bozkir = "Bozkırın başı", orman_agzi = "Orman ağzı", orman_ici = "Orman içi", avci_evi = "Avcının evi",
 	magara_ocak = "Çobanın ocağı", mezar_dibi = "Mezarın dibi", mezar_demirli = "Demirli oda", agil = "Çobanın ağılı", magara_ici = "Mağaranın derini",
-	bayterek_besinci = "Göğün beşinci katı", bayterek_gunes = "Güneş dalı", tamu_ocak = "Erlik'in ocağı", tamu_otag = "Otağın önü", kurgan_yazisi = "Balbal dizisi",
+	bayterek_besinci = "Göğün beşinci katı", bayterek_gunes = "Güneş dalı", tamu_ocak = "Erlik'in ocağı", tamu_abra = "Kara denizin kıyısı", tamu_otag = "Otağın önü", kurgan_yazisi = "Balbal dizisi",
 	ak_yazi = "Bayterek'in dibi", yer_ucu = "Kökün yanı",
 }
 
