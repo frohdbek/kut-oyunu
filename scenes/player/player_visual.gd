@@ -70,6 +70,7 @@ func attack_animation(attack: AttackData) -> String:
 func _update_paint() -> void:
 	super()
 	_paint.set_shader_parameter(&"kut", unity)
+	_paint.set_shader_parameter(&"scar", Tutanlar.scar())
 	if unity > 0.0:
 		_paint.set_shader_parameter(&"kut_color", unity_color)
 		_paint.set_shader_parameter(&"gain", Vector3.ONE.lerp(GameFeel.ambient_gain(), unity_gain))

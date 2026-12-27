@@ -37,6 +37,11 @@ const REMOVED_TREES := {
 }
 
 var kut := 0
+var deaths := 0 ## Girişten sonraki ölümler (Tutanlar); eski kayıtlarda sıfırdan başlar
+var death_floor := 0 ## Zorluk değişince sınırın inemeyeceği yer
+var scar_floor := 0.0 ## Kalıcı yaranın ağırlığı, 0–1
+var asena_word := "" ## Asena'nın dirilişten sonra söyleyeceği
+var is_released := false ## Dördüncü son oynuyor: hiçbir şey kaydedilmez, kayıt yüklenince biter
 var difficulty: int = Difficulty.HARD ## Zorluktan önceki kayıtlar Zor sayılır
 ## Özellik adı → satın alınan seviye sayısı.
 var levels: Dictionary[StringName, int] = {}
@@ -93,6 +98,7 @@ func set_difficulty(level: int) -> void:
 		return
 	var before := rules().enemy_health
 	difficulty = clampi(level, 0, RULES.size() - 1)
+	Tutanlar.on_difficulty_changed()
 	difficulty_changed.emit(rules().enemy_health / before)
 
 
@@ -135,6 +141,12 @@ func drop_kut(level: String, at: Vector2) -> void:
 	dropped_level = level
 	dropped_position = at
 	add_kut(-kut)
+
+
+## Taşınan da yerde duran da gider.
+func lose_kut() -> void:
+	add_kut(-kut)
+	dropped_amount = 0
 
 
 func recover_kut() -> void:
@@ -293,6 +305,10 @@ func to_dict() -> Dictionary:
 	return {
 		"kut": kut,
 		"difficulty": difficulty,
+		"deaths": deaths,
+		"death_floor": death_floor,
+		"scar_floor": scar_floor,
+		"asena_word": asena_word,
 		"levels": levels.duplicate(),
 		"weapon_slots": weapon_slots.duplicate(),
 		"active_slot": active_slot,
@@ -319,6 +335,10 @@ func to_dict() -> Dictionary:
 func from_dict(data: Dictionary) -> void:
 	kut = int(data.get("kut", 0))
 	difficulty = clampi(int(data.get("difficulty", Difficulty.HARD)), 0, RULES.size() - 1)
+	deaths = maxi(int(data.get("deaths", 0)), 0)
+	death_floor = int(data.get("death_floor", 0))
+	scar_floor = float(data.get("scar_floor", 0.0))
+	asena_word = str(data.get("asena_word", ""))
 	travel_exit = ""
 	travel_post = ""
 	travel_mounted = false

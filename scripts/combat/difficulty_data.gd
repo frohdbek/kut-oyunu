@@ -7,3 +7,4 @@ extends Resource
 @export var damage_taken := 1.0 ## Düşmanın ve tuzağın alp'e verdiği hasar
 @export var enemy_health := 1.0
 @export var warning := 1.0 ## Vuruştan önceki hazırlık ve yerdeki işaretler bu kadar uzun sürer
+@export var deaths := 40 ## Ataların alp'i geri çekebildiği ölüm sayısı (Tutanlar)
