@@ -46,7 +46,7 @@ func _ready() -> void:
 	continue_button.pressed.connect(_continue_game)
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	settings_button.pressed.connect(_open_settings)
-	quit_button.pressed.connect(get_tree().quit)
+	quit_button.pressed.connect(ScreenFade.close_game)
 	confirm_button.pressed.connect(_on_confirmed)
 	cancel_button.pressed.connect(_on_cancelled)
 	settings_menu.closed.connect(_on_settings_closed)

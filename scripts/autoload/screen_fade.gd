@@ -39,6 +39,18 @@ func _ready() -> void:
 	add_child(_shot)
 
 
+## Pencere kapatıldı: bölüm kaydını aynı bildirimde yazar, ertelenen kapanış ondan sonra gelir.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		close_game.call_deferred()
+
+
+## Oyunu motorun toparlanmasına girmeden kapatır. Kalabalık bölümlerde (Tamu) motor çıkışta kendi betiklerini boşaltırken
+## on kapanışın üçünde çöküyordu; kayıt ve ayarlar o ana dek yazılmış olduğu için toparlanacak bir şey kalmaz.
+func close_game() -> void:
+	OS.kill(OS.get_process_id())
+
+
 ## Oyun kapanırken arka planda süren yükleme yarıda kesilmesin diye bitmesi beklenir.
 ## Yükleme takılırsa oyun kapanmadan asılı kalmaz: kayıt bu noktadan önce yazılmıştır, bekçi oyunu kapatır.
 func _exit_tree() -> void:
