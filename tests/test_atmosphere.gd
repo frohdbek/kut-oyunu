@@ -29,7 +29,7 @@ func _run() -> void:
 	_audio = root.get_node("AudioManager")
 	_settings.settings_path = SETTINGS
 	_audio.settings_path = SETTINGS
-	DirAccess.remove_absolute(SETTINGS)
+	SafeConfig.erase(SETTINGS)
 	_settings.effects = 2
 	await process_frame
 	for path in LEVELS:
@@ -44,7 +44,7 @@ func _run() -> void:
 	_test_quality()
 	_test_file()
 	await _test_menu_row()
-	DirAccess.remove_absolute(SETTINGS)
+	SafeConfig.erase(SETTINGS)
 	save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)

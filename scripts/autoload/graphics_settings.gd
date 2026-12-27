@@ -36,18 +36,18 @@ func _ready() -> void:
 
 func save_settings() -> void:
 	var file := ConfigFile.new()
-	file.load(settings_path) # Öbür bölümler korunur; dosya yoksa boş başlar.
+	SafeConfig.read(file, settings_path) # Öbür bölümler korunur; dosya yoksa boş başlar.
 	file.set_value(SECTION, "effects", effects)
 	file.set_value(SECTION, "shake", shake)
 	file.set_value(SECTION, "fullscreen", fullscreen)
-	var error := file.save(settings_path)
+	var error := SafeConfig.save(file, settings_path)
 	if error != OK:
 		push_error("Ayarlar yazılamadı: %s" % error_string(error))
 
 
 func load_settings() -> void:
 	var file := ConfigFile.new()
-	if file.load(settings_path) == OK:
+	if SafeConfig.read(file, settings_path) == OK:
 		effects = int(file.get_value(SECTION, "effects", effects))
 		shake = float(file.get_value(SECTION, "shake", shake))
 		fullscreen = bool(file.get_value(SECTION, "fullscreen", fullscreen))

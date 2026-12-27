@@ -71,3 +71,10 @@ Erlik, saldırıların %80'inden kaçan bir oyuncuyla:
 ## Benim ölçemediğim
 
 Sesleri duyamıyorum; seslerin yerinde çaldığını kodla denetliyorum, nasıl duyulduğunu değil.
+
+## Kayıt yazılırken ölen oyun (OT-197, 2026-12-27)
+
+- **Belirti:** `test_yukleme` yük altında bir kez kaldı. Kayıt yazan oyunu altı koldan, 120 kez rastgele anda öldürünce 26 kez kayıt gitti.
+- **Neden:** Windows'ta dosya değiştirmek eskisini silip yenisini adlandırmaktır. Arada kesilince ya da dosya kilitliyken asıl kayıt silinmiş, yenisi yalnızca `.tmp` içinde kalıyordu. Sıradaki kayıt o `.tmp`'yi boşaltarak açıyor, tam o anda ölen oyunda hiç sağlam dosya kalmıyordu.
+- **Çözüm:** Yazmadan önce yarım değişim onarılır, yenisi yazılıp okunarak denetlenir, eskisi `.yedek` olur, sonra yenisi yerine geçer. Her adımda en az bir sağlam dosya vardır. Aynı ölçümde 120'de 0.
+- **Deneme:** `tests/test_yukleme.gd` yarım kalan her durumu elle kurar, ayrıca oyunu sekiz kez öldürür.

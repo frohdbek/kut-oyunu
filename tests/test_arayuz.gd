@@ -34,7 +34,7 @@ func _run() -> void:
 	_save.save_path = "user://test_save.json"
 	for node: Node in [_ui, _graphics, _audio]:
 		node.settings_path = "user://test_settings.cfg"
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_settings.cfg"))
+	SafeConfig.erase("user://test_settings.cfg")
 	_test_frames()
 	await _test_pop_in()
 	await _test_hints()
@@ -43,7 +43,7 @@ func _run() -> void:
 	await _test_legacy_save()
 	await _test_heybe_tabs()
 	_save.delete_save()
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_settings.cfg"))
+	SafeConfig.erase("user://test_settings.cfg")
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
 

@@ -155,17 +155,17 @@ func set_volume(bus: StringName, volume: float) -> void:
 
 func save_settings() -> void:
 	var file := ConfigFile.new()
-	file.load(settings_path) # Aynı dosyadaki görüntü ayarları korunur.
+	SafeConfig.read(file, settings_path) # Aynı dosyadaki görüntü ayarları korunur.
 	for bus: StringName in VOLUME_BUSES:
 		file.set_value("audio", bus, get_volume(bus))
-	var error := file.save(settings_path)
+	var error := SafeConfig.save(file, settings_path)
 	if error != OK:
 		push_error("Ayarlar yazılamadı: %s" % error_string(error))
 
 
 func load_settings() -> void:
 	var file := ConfigFile.new()
-	if file.load(settings_path) != OK:
+	if SafeConfig.read(file, settings_path) != OK:
 		return
 	for bus: StringName in VOLUME_BUSES:
 		set_volume(bus, float(file.get_value("audio", bus, get_volume(bus))))

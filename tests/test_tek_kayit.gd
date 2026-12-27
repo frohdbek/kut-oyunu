@@ -93,7 +93,7 @@ func _run() -> void:
 	_check("üç sondan sonra kayıt kökün dibinde, bayraklar tam", _game.current_level() == KOK and _missing().is_empty())
 
 	_save.delete_save()
-	DirAccess.remove_absolute(_ui.settings_path)
+	SafeConfig.erase(_ui.settings_path)
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
 

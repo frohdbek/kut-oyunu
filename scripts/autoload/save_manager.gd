@@ -10,46 +10,80 @@ func _ready() -> void:
 	load_game()
 
 
+## Her adımda diskte en az bir sağlam kayıt durur: yenisi .tmp'ye yazılıp okunarak denetlenir, eskisi .yedek olur,
+## yenisi onun yerine geçer. Windows'ta dosya değiştirmek eskisini silip yenisini adlandırmaktır, yarıda kesilebilir.
 func save_game() -> void:
 	if GameManager.is_released: # Dördüncü son: kayıt son ağaçta durur
 		return
-	# Önce geçici dosyaya yazılır ki yarıda kesilen kayıt eskisini bozmasın.
+	_repair() # Önceki değiştirme yarım kaldıysa tek sağlam kopya .tmp olabilir, üstüne yazılmaz
 	var temp_path := save_path + ".tmp"
+	var has_old := not _read(save_path).is_empty()
+	if not has_old and not _read(temp_path).is_empty() and _read(save_path + ".yedek").is_empty():
+		push_error("Kayıt yazılamadı: dosya kilitli")
+		return
+	var data := GameManager.to_dict()
+	data["version"] = VERSION
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
 		push_error("Kayıt yazılamadı: %s" % error_string(FileAccess.get_open_error()))
 		return
-	var data := GameManager.to_dict()
-	data["version"] = VERSION
 	file.store_string(JSON.stringify(data, "\t"))
 	file.close()
-	var error := DirAccess.rename_absolute(temp_path, save_path)
-	if error != OK:
-		push_error("Kayıt yazılamadı: %s" % error_string(error))
-
-
-## Windows'ta dosyayı değiştirmek eskisini silip yenisini adlandırmaktır. Oyun tam o arada ölürse kayıt
-## yalnızca geçici dosyadadır; bitmiş yazıldığı için oradan geri alınır.
-func _rescue() -> void:
-	var temp_path := save_path + ".tmp"
-	if has_save() or not FileAccess.file_exists(temp_path):
+	if _read(temp_path).is_empty(): # Disk dolu ya da yazım yarım: eski kayıt yerinde kalır
+		push_error("Kayıt yazılamadı: dosya eksik")
 		return
+	if has_old and not _move(save_path, save_path + ".yedek"):
+		return
+	_move(temp_path, save_path)
+
+
+## Dosyayı yeni adına taşır. Virüs tarayıcısı gibi bir program dosyayı kısa süre tutabilir, birkaç kez denenir.
+func _move(from: String, to: String) -> bool:
+	var error := OK
+	for i in 6:
+		error = DirAccess.rename_absolute(from, to)
+		if error == OK:
+			return true
+		OS.delay_msec(4 << i)
+	push_error("Kayıt taşınamadı: %s" % error_string(error))
+	return false
+
+
+## Dosyadaki kayıt; yoksa, yarımsa ya da okunamıyorsa boş.
+func _read(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
 	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(temp_path)) == OK and json.data is Dictionary and json.data.has("version"):
-		DirAccess.rename_absolute(temp_path, save_path)
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
+		return {}
+	return json.data
+
+
+## Asıl kayıt yoksa ya da bozuksa sağlam kopyadan geri kurulur: önce bitmiş .tmp (en yenisi), sonra .yedek.
+func _repair() -> void:
+	if not _read(save_path).is_empty():
+		return
+	for spare: String in [save_path + ".tmp", save_path + ".yedek"]:
+		if not _read(spare).has("version"):
+			continue
+		if FileAccess.file_exists(save_path):
+			_move(save_path, save_path + ".bozuk")
+		_move(spare, save_path)
+		return
 
 
 ## Kayıt yoksa veya okunamıyorsa yeni oyun başlatır ve false döner.
 func load_game() -> bool:
 	GameManager.is_released = false
-	_rescue()
-	if has_save():
-		var json := JSON.new()
-		if json.parse(FileAccess.get_file_as_string(save_path)) == OK and json.data is Dictionary:
-			GameManager.from_dict(json.data)
+	_repair()
+	for path: String in [save_path, save_path + ".tmp", save_path + ".yedek"]: # Onarım kilide takıldıysa kopyadan okunur
+		var data := _read(path)
+		if not data.is_empty():
+			GameManager.from_dict(data)
 			return true
+	if FileAccess.file_exists(save_path):
 		push_warning("Kayıt okunamadı, .bozuk uzantısıyla saklanıyor.")
-		DirAccess.rename_absolute(save_path, save_path + ".bozuk")
+		_move(save_path, save_path + ".bozuk")
 	GameManager.new_game()
 	return false
 
@@ -82,7 +116,6 @@ func has_save() -> bool:
 
 
 func delete_save() -> void:
-	if has_save():
-		DirAccess.remove_absolute(save_path)
-	if FileAccess.file_exists(save_path + ".tmp"): # Silinen oyun geri gelmesin
-		DirAccess.remove_absolute(save_path + ".tmp")
+	for path: String in [save_path, save_path + ".tmp", save_path + ".yedek"]: # Silinen oyun geri gelmesin
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)

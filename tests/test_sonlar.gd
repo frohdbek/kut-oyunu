@@ -59,7 +59,7 @@ func _run() -> void:
 	_check("atlanan sahne arkadan sürüp dökümü bozmuyor", _scene.panel.visible and _scene.get_node("%Seen").text.ends_with("3 / 4") and _scene.get_node("%Tally").text.count("Yenilenler") == 1)
 
 	_save.delete_save()
-	DirAccess.remove_absolute("user://test_sonlar.cfg")
+	SafeConfig.erase("user://test_sonlar.cfg")
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
 

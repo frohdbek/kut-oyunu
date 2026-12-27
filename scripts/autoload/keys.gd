@@ -65,7 +65,7 @@ func _ready() -> void:
 
 func load_settings() -> void:
 	var file := ConfigFile.new()
-	var found := file.load(settings_path) == OK
+	var found := SafeConfig.read(file, settings_path) == OK
 	for action: String in ACTIONS:
 		for device in Device.values():
 			var code := str(file.get_value(SECTIONS[device], action, "")) if found else ""
@@ -202,7 +202,7 @@ func _decode(code: String) -> InputEvent:
 ## Yalnızca varsayılandan farklı atamalar yazılır; öbür ayarlar korunur.
 func _save() -> void:
 	var file := ConfigFile.new()
-	file.load(settings_path)
+	SafeConfig.read(file, settings_path)
 	for device in Device.values():
 		if file.has_section(SECTIONS[device]):
 			file.erase_section(SECTIONS[device])
@@ -210,6 +210,6 @@ func _save() -> void:
 			var now := events_of(action, device).map(_encode)
 			if now != _default_events(action, device).map(_encode) and not now.is_empty():
 				file.set_value(SECTIONS[device], action, now[0])
-	var error := file.save(settings_path)
+	var error := SafeConfig.save(file, settings_path)
 	if error != OK:
 		push_error("Tuşlar yazılamadı: %s" % error_string(error))

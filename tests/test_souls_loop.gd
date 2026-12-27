@@ -148,7 +148,14 @@ func _test_broken_save() -> void:
 	var file := FileAccess.open(_save.save_path, FileAccess.WRITE)
 	file.store_string("{bozuk")
 	file.close()
-	_check("bozuk kayıt yeni oyun açıyor", not _save.load_game() and _game.kut == 0)
+	var kept: bool = FileAccess.file_exists(_save.save_path + ".yedek")
+	_check("bozuk kayıt yedekten dönüyor", kept and _save.load_game())
+	for tail in ["", ".yedek"]:
+		file = FileAccess.open(_save.save_path + tail, FileAccess.WRITE)
+		file.store_string("{bozuk")
+		file.close()
+	_check("yedeği de bozuk kayıt yeni oyun açıyor", not _save.load_game() and _game.kut == 0)
+	DirAccess.remove_absolute(_save.save_path + ".yedek")
 	DirAccess.remove_absolute(_save.save_path + ".bozuk")
 
 

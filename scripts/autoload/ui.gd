@@ -148,16 +148,16 @@ func has_scene(id: String) -> bool:
 
 func _mark(key: String, value: Variant = true) -> void:
 	var file := ConfigFile.new()
-	file.load(settings_path) # Öbür bölümler korunur.
+	SafeConfig.read(file, settings_path) # Öbür bölümler korunur.
 	file.set_value(SECTION, key, value)
-	var error := file.save(settings_path)
+	var error := SafeConfig.save(file, settings_path)
 	if error != OK:
 		push_error("Ayarlar yazılamadı: %s" % error_string(error))
 
 
 func load_settings() -> void:
 	var file := ConfigFile.new()
-	var is_read := file.load(settings_path) == OK
+	var is_read := SafeConfig.read(file, settings_path) == OK
 	intro_seen = is_read and bool(file.get_value(SECTION, "intro_seen", false))
 	giris_seen = is_read and bool(file.get_value(SECTION, "giris_seen", false))
 	scenes_seen = file.get_value(SECTION, "scenes_seen", PackedStringArray()) if is_read else PackedStringArray()

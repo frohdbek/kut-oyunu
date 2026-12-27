@@ -76,6 +76,7 @@ func _run() -> void:
 			broken += 1
 		save.delete_save()
 	_check("yazarken öldürülen oyunun kaydı sağlam (8 kez)", broken == 0)
+	_check_every_step(save, game)
 	# Kaydı silinip geçicisi kalan oyun, silme ve adlandırma arasında ölmüş demektir
 	game.kut = 777
 	save.save_game()
@@ -107,3 +108,43 @@ func _check(what: String, ok: bool) -> void:
 	print(("tamam: " if ok else "HATA: ") + what)
 	if not ok:
 		_failed += 1
+
+
+## Yazmanın yarıda kalabileceği her adım elle kurulur: hangi dosyalar varsa var, sağlam olan bulunmalı ve sonraki
+## kayıt onu ezmemeli.
+func _check_every_step(save: Node, game: Node) -> void:
+	var path: String = save.save_path
+	game.kut = 777
+	save.delete_save()
+	save.save_game()
+	var sound := FileAccess.get_file_as_string(path)
+	var half := sound.left(sound.length() / 2)
+	for state: Array in [["", "", sound], ["", half, sound], [half, "", sound], ["0", "0", sound], ["", sound, ""], ["0", sound, ""], [half, sound, half], [sound, half, ""]]:
+		for writes in [false, true]:
+			save.delete_save()
+			for i in 3:
+				if state[i] != "":
+					var file := FileAccess.open(path + ["", ".tmp", ".yedek"][i], FileAccess.WRITE)
+					file.store_string("" if state[i] == "0" else state[i])
+					file.close()
+			game.kut = 777
+			if writes:
+				save.save_game()
+			game.kut = 0
+			var ok: bool = save.load_game() and game.kut == 777 and save.has_save()
+			if not ok:
+				_check("yarım kalan adımdan kayıt geliyor %s" % [state.map(func(one: String) -> int: return one.length())], false)
+	_check("yazmanın her yarım adımından kayıt geri geliyor", true)
+	if FileAccess.file_exists(path + ".bozuk"):
+		DirAccess.remove_absolute(path + ".bozuk")
+	# Ayar dosyası da öyle
+	var shelf := "user://test_yukleme.cfg"
+	for i in 2:
+		var file := ConfigFile.new()
+		file.set_value("a", "b", i)
+		SafeConfig.save(file, shelf)
+	FileAccess.open(shelf, FileAccess.WRITE).close()
+	var read := ConfigFile.new()
+	_check("boşalan ayar dosyası yedekten okunuyor", SafeConfig.read(read, shelf) == OK and read.get_value("a", "b") == 0)
+	for tail in ["", ".yedek"]:
+		DirAccess.remove_absolute(shelf + tail)

@@ -42,7 +42,7 @@ func _run() -> void:
 	await _test_volume()
 
 	_save.delete_save()
-	DirAccess.remove_absolute("user://test_settings.cfg")
+	SafeConfig.erase("user://test_settings.cfg")
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
 
