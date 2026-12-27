@@ -2,6 +2,8 @@ class_name Level
 extends Node2D
 ## Bölüm tabanı: kamera sınırları, ölüm ve diriliş, kutsal ağaçlar, yere düşen Kut, ortam sesi.
 
+signal kut_taken
+
 const KUT_PILE := preload("res://scenes/objects/kut_pile.tscn")
 const ATMOSPHERE := preload("res://scenes/levels/atmosphere/atmosphere.tscn")
 const HEYBE := preload("res://scenes/ui/heybe.tscn")
@@ -47,6 +49,8 @@ var _kut_pile: KutPile
 @onready var player: Player = $Player
 @onready var hud: HUD = $HUD
 @onready var rest_menu: RestMenu = $RestMenu
+@export var gives_kut := true ## Kapalıysa bölümde Kut da yarmak da yoktur, sayacı görünmez (giriş)
+
 @onready var death_screen: DeathScreen = $DeathScreen
 @onready var pause_menu: PauseMenu = $PauseMenu
 @onready var spawn_point: Marker2D = $SpawnPoint
@@ -71,6 +75,7 @@ func _ready() -> void:
 	player.camera.limit_right = _bounds.end.x
 	player.camera.limit_bottom = _bounds.end.y
 	player.fall_scale = fall_scale
+	hud.kut_label.visible = gives_kut
 	_make_edges()
 	_make_moon()
 	if kut_light:
@@ -274,7 +279,8 @@ func rest(tree: SacredTree) -> void:
 	_update_active_tree()
 	SaveManager.save_game()
 	AudioManager.play(&"rest")
-	rest_menu.open(player)
+	if gives_kut: # Güçlenmek Oba'da öğrenilir
+		rest_menu.open(player)
 
 
 func _is_below(margin: float) -> bool:
@@ -391,14 +397,16 @@ func _kind_at(at: Vector2) -> StringName:
 
 
 func _on_enemy_died(enemy: Enemy) -> void:
-	GameManager.add_kut(enemy.stats.kut_reward)
+	if gives_kut:
+		GameManager.add_kut(enemy.stats.kut_reward)
+		AudioManager.play(&"kut")
 	_drop_items(enemy)
 	player.tin.gain(player.talisman_total(&"kill_tin"))
-	AudioManager.play(&"kut")
 
 
 func _on_kut_collected() -> void:
 	GameManager.recover_kut()
+	kut_taken.emit()
 	AudioManager.play(&"kut_recover")
 	SaveManager.save_game()
 

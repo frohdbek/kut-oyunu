@@ -1,6 +1,5 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scenes/objects/yakin_yazi.gd" id="yakin_yazi"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_nuy0i"]
 [ext_resource type="PackedScene" path="res://scenes/levels/oba/oba_background.tscn" id="2_viome"]
 [ext_resource type="TileSet" path="res://assets/tiles/oba_tileset.tres" id="3_0g3sr"]
@@ -61,7 +60,9 @@
 [ext_resource type="Resource" path="res://data/talismans/kutas.tres" id="talisman_kutas"]
 [ext_resource type="PackedScene" path="res://scenes/objects/talisman_pickup.tscn" id="talisman_pickup"]
 [ext_resource type="Script" path="res://scenes/levels/oba/oba_varis.gd" id="varis"]
+[ext_resource type="Script" path="res://scenes/levels/oba/oba_dersleri.gd" id="dersler"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/water.tscn" id="water"]
+[ext_resource type="Script" path="res://scenes/objects/yakin_yazi.gd" id="yakin_yazi"]
 
 [node name="YagmalanmisOba" type="Node2D" unique_id=487611634]
 script = ExtResource("1_nuy0i")
@@ -249,8 +250,6 @@ position = Vector2(240, 560)
 gate_id = "kurgan"
 
 [node name="Hint4" type="Label" parent="." unique_id=821484550]
-script = ExtResource("yakin_yazi")
-room = Rect2(16, 336, 420, 160)
 offset_left = 72.0
 offset_top = 322.0
 offset_right = 222.0
@@ -263,6 +262,8 @@ theme_override_constants/outline_size = 4
 text = "{spirit}: Ruhunu ayır / bedene dön
 {move_up} {move_left} {move_down} {move_right}: Uç
 {light_attack}: Kut kopar, düğüm çöz, bitir"
+script = ExtResource("yakin_yazi")
+room = Rect2(16, 336, 420, 160)
 
 [node name="KaraGolge1" parent="." unique_id=1927648488 instance=ExtResource("12_l7wk4")]
 position = Vector2(864, 288)
@@ -671,6 +672,11 @@ region_id = "yagmalanmis_oba"
 note = NodePath("../KokNotu")
 tree = NodePath("../TreeSteppe")
 
+[node name="DersKupu" parent="." unique_id=2095546485 instance=ExtResource("ek1")]
+position = Vector2(608, 320)
+data = ExtResource("kir_as_kabi")
+sure_coins = 3
+
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=845246894]
 position = Vector2(352, 320)
 
@@ -700,3 +706,6 @@ offset = Vector2(0, -22)
 position = Vector2(2448, 320)
 lines = PackedStringArray("Bağlama kazığı boş. Yuları dişle koparılmış.", "Toynak izleri gün doğusuna, Kurgan Yazısı\'na gidiyor.")
 flag = "yazi:bos_kazik"
+
+[node name="Dersler" type="Node" parent="."]
+script = ExtResource("dersler")

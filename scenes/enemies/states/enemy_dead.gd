@@ -29,7 +29,9 @@ func physics_update(delta: float) -> void:
 	_shed_ash(delta)
 	if not _has_released and enemy.visual.dissolve >= (boss_moment if enemy is Boss else kut_moment):
 		_has_released = true
-		GameFeel.release_kut(enemy.get_parent(), enemy.hurtbox.global_position, enemy.stats.kut_reward)
+		var level := enemy.owner as Level
+		if level == null or level.gives_kut:
+			GameFeel.release_kut(enemy.get_parent(), enemy.hurtbox.global_position, enemy.stats.kut_reward)
 		if enemy is Boss:
 			GameFeel.burst(enemy.get_parent(), enemy.hurtbox.global_position, enemy.visual.dissolve_color)
 	if _left <= 0.0:

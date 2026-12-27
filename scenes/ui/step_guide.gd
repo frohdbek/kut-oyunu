@@ -10,6 +10,8 @@ const TEACH_DELAY := 2.6 ## Eşyanın kendi sözü okunsun diye, sn
 const TOP := 62.0
 const TOP_IN_BAG := 3.0 ## Heybe açıkken kutu onun üstünde durur
 
+var note := "" ## Bölümün kendi dersi (ObaDersleri): eşya adımı yokken aynı kutuda yazılır
+
 var _level: Level
 var _player: Player
 var _heybe: Heybe
@@ -84,7 +86,7 @@ func _find_step() -> Array:
 	var ask := _nearest()
 	if ask == null:
 		_lack_left = LACK_TIME
-		return [_lesson, _equip_step(_lesson)] if _lesson != null and _lesson_wait <= 0.0 else []
+		return [_lesson, _equip_step(_lesson)] if _lesson != null and _lesson_wait <= 0.0 else [null, note] if not note.is_empty() and not _heybe.visible else []
 	if ask.item != null and not ask.lack.is_empty() and not ask.item.is_owned() or ask.item is SpellData and not GameManager.knows_drum():
 		_lack_left -= EVERY
 		return [ask.item, ask.lack] if _lack_left > 0.0 and not _heybe.visible else []

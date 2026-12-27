@@ -76,7 +76,7 @@ func _spill() -> void:
 		player.flask.set_charges(player.flask.charges + 1)
 		AudioManager.play_at(&"drink", global_position)
 		level.hud.show_subtitle("Kırıkların arasında bir yudum kımız kalmış.")
-	elif sure_coins > 0 or randf() < data.coin_chance:
+	elif level.gives_kut and (sure_coins > 0 or randf() < data.coin_chance):
 		var amount := sure_coins if sure_coins > 0 else randi_range(data.coins.x, data.coins.y)
 		GameManager.add_goods(GameManager.COIN, amount, GameManager.COIN_LIMIT)
 		var burst := YarmakBurst.new()
