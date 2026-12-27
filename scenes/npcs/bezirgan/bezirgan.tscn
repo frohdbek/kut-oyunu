@@ -14,6 +14,12 @@
 
 [ext_resource type="Resource" path="res://data/items/balli_talkan.tres" id="balli_talkan"]
 
+[ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
 [sub_resource type="RectangleShape2D" id="near"]
 size = Vector2(56, 40)
 
@@ -24,14 +30,15 @@ stock = Array[ExtResource("consumable")]([ExtResource("ok"), ExtResource("kece_k
 prices = PackedInt32Array(3, 4, 4, 5, 6, 7, 9)
 late_line = "Kut almam. Kut satılmaz. Hanın sattı, gördün ne oldu."
 late_flag = "res://scenes/levels/bayterek/bayterek_dallari.tscn:kara_kus"
-lines = PackedStringArray("Kut almam. Kut satılmaz.", "Boyunun tamgasını taşıyan yarmak getir. Kaçarken çömleğe, sandığa gömdüler. Kır, bul.", "Han kervandan vergi alırdı. Şimdi alan yok, veren de yok.", "Bezirgana güvenme derler. Doğrudur. Ben de sana güvenmiyorum.", "Okun ucu demir, sapı kayın. Han bunlardan bin tane aldı, hangi boya yolladığını sormadım.")
+greeting = PackedStringArray("Duman üç günlük yoldan görünür, alp. Gördüm, yükümü boşalttım, geldim.", "Yağma bitince gelirim. Ölü pazarlık etmez.", "Yüzün ak, gözün kızıl. Seni de onlardan sandım. Çizmene bakıyordum.")
+lines = PackedStringArray("Kut almam. Kut satılmaz.", "Çizmenin sahibi artık yürümüyor. Örgüyü sorma, o satılık değil.", "Boyunun tamgasını taşıyan yarmak getir. Kaçarken çömleğe, sandığa gömdüler. Kır, bul.", "Han kervandan vergi alırdı. Şimdi alan yok, veren de yok.", "Bezirgana güvenme derler. Doğrudur. Ben de sana güvenmiyorum.", "Okun ucu demir, sapı kayın. Han bunlardan bin tane aldı, hangi boya yolladığını sormadım.")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 autoplay = "Idle"
 centered = false
-offset = Vector2(-36, -52)
+offset = Vector2(-80, -88)
 
 [node name="Look" type="Area2D" parent="."]
 collision_layer = 0
@@ -58,3 +65,13 @@ text = "{interact}: Alışveriş"
 horizontal_alignment = 1
 
 [node name="ShopMenu" parent="." instance=ExtResource("menu")]
+
+[node name="Kandil" type="Sprite2D" parent="."]
+modulate = Color(1, 0.55, 0.22, 0.34)
+material = SubResource("add")
+position = Vector2(46, -10)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("light")
+script = ExtResource("flicker")
+energy = 0.8
+height = 14.0
