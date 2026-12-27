@@ -1,7 +1,8 @@
 [gd_resource type="Theme" format=3]
 
-[ext_resource type="FontVariation" path="res://assets/fonts/grenze/body.tres" id="body"]
-[ext_resource type="FontVariation" path="res://assets/fonts/grenze/title.tres" id="title"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kut/menu.tres" id="body"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kut/title.tres" id="title"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kut/speech.tres" id="speech"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/panel.png" id="panel"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/inset.png" id="inset"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/strip.png" id="strip"]
@@ -189,7 +190,7 @@ StripPanel/styles/panel = SubResource("strip")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(0.96, 0.76, 0.36, 1)
 TitleLabel/constants/outline_size = 4
-TitleLabel/font_sizes/font_size = 19
+TitleLabel/font_sizes/font_size = 18
 TitleLabel/fonts/font = ExtResource("title")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/colors/font_color = Color(0.96, 0.76, 0.36, 1)
@@ -202,3 +203,11 @@ LoreLabel/colors/font_color = Color(0.8, 0.76, 0.66, 1)
 LoreLabel/constants/line_spacing = 1
 FadedLabel/base_type = &"Label"
 FadedLabel/colors/font_color = Color(0.6, 0.58, 0.55, 1)
+SpeechLabel/base_type = &"Label"
+SpeechLabel/colors/font_color = Color(0.86, 0.82, 0.72, 1)
+SpeechLabel/font_sizes/font_size = 13
+SpeechLabel/fonts/font = ExtResource("speech")
+SpeakerLabel/base_type = &"Label"
+SpeakerLabel/colors/font_color = Color(0.7, 0.8, 0.94, 1)
+SpeakerLabel/font_sizes/font_size = 13
+SpeakerLabel/fonts/font = ExtResource("speech")

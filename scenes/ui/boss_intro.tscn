@@ -54,7 +54,7 @@ theme_type_variation = &"TitleLabel"
 horizontal_alignment = 1
 
 [node name="Epithet" type="Label" parent="Card/Box"]
+theme_type_variation = &"SpeechLabel"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.86, 0.83, 0.76, 1)
-theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1

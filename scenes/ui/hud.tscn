@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/frames/yarmak.png" id="yarmak"]
 [ext_resource type="Script" path="res://scenes/ui/status_row.gd" id="status_row"]
 [ext_resource type="Script" path="res://scenes/ui/spell_wheel.gd" id="spell_wheel"]
-[ext_resource type="FontVariation" path="res://assets/fonts/grenze/title.tres" id="title_font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/kut/title.tres" id="title_font"]
 
 
 [sub_resource type="Gradient" id="bossshade"]
@@ -205,7 +205,7 @@ anchor_right = 1.0
 offset_top = 64.0
 offset_bottom = 92.0
 theme_override_fonts/font = ExtResource("title_font")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.87, 0.83, 0.73, 1)
 theme_override_constants/outline_size = 4
 horizontal_alignment = 1
@@ -225,6 +225,7 @@ texture = ExtResource("divider")
 stretch_mode = 1
 
 [node name="SubtitleLabel" type="Label" parent="."]
+theme_type_variation = &"SpeechLabel"
 visible = false
 anchor_top = 1.0
 anchor_right = 1.0
@@ -233,7 +234,6 @@ offset_left = 40.0
 offset_top = -46.0
 offset_right = -40.0
 offset_bottom = -14.0
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(0.72, 0.87, 0.97, 1)
 theme_override_constants/outline_size = 4
 horizontal_alignment = 1

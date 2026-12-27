@@ -26,8 +26,8 @@ func _ready() -> void:
 	_line.position = Vector2(40, 200)
 	_line.size = Vector2(400, 20)
 	_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_line.theme_type_variation = &"LoreLabel"
-	_line.add_theme_font_size_override(&"font_size", 13)
+	_line.theme_type_variation = &"SpeechLabel"
+	_line.add_theme_font_size_override(&"font_size", 14)
 	message.add_child(_line)
 
 

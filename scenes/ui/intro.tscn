@@ -64,8 +64,7 @@ theme_override_styles/panel = SubResource("no_strip")
 [node name="Line" type="Label" parent="UI/LinePanel"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"LoreLabel"
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"SpeechLabel"
 theme_override_constants/outline_size = 4
 text = "…"
 horizontal_alignment = 1

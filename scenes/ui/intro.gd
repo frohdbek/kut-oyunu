@@ -144,7 +144,7 @@ func _figure(frames_path: String, animation: StringName, at: Vector2, foot: Vect
 
 func _show_line(shot: Dictionary) -> void:
 	line_label.text = ("— " if shot.get("speaker", false) else "") + String(shot.line)
-	line_label.theme_type_variation = &"StatLabel" if shot.get("speaker", false) else &"LoreLabel"
+	line_label.theme_type_variation = &"SpeakerLabel" if shot.get("speaker", false) else &"SpeechLabel"
 	if UI.is_calm():
 		line_panel.modulate.a = 1.0
 		return

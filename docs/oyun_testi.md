@@ -305,7 +305,9 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-193** Sağ ormanın yarığı ve ormanın içindeki eğitim.
 - [x] **OT-194** Kopuş ormanın açıklığında; orman Oba'nın girişine çıkar.
 - [x] **OT-195** Ufuktaki obada okunur çadırlar, kapılardan ışık, ince duman.
-- [ ] **OT-188** Üç yazı takımı önerisi, oyun içi görüntüyle.
+- [x] **OT-188** Yazı: başlık New Rocker, menü ve eşya açıklaması Fira Sans Condensed, konuşma Alegreya (B, konuşması A).
+- [x] **OT-196** Yanan çadır ve orman ateşleri tek kütle alev; içeriden ışık, kara duman, çöken iskelet.
+- [x] **OT-197** Yarıda kesilen kayıt: eski kodda 120 ölümün 26'sında kayıt gidiyordu, yenisinde 0. Ayar dosyası da korunuyor.
 - [ ] **OT-189** İngilizce.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)

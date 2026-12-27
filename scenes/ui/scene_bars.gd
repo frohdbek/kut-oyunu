@@ -8,7 +8,7 @@ const TOP := 28.0
 const BOTTOM := 42.0
 const READ_SPEED := 16.0 ## Saniyede okunan harf
 
-var line := _make_label(&"LoreLabel")
+var line := _make_label(&"SpeechLabel")
 var title := _make_label(&"TitleLabel")
 
 var _top := ColorRect.new()

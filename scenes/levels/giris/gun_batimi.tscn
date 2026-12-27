@@ -175,7 +175,7 @@ modulate = Color(1, 1, 1, 0)
 offset_top = 214.0
 offset_right = 480.0
 offset_bottom = 238.0
-theme_type_variation = &"LoreLabel"
+theme_type_variation = &"SpeechLabel"
 horizontal_alignment = 1
 
 [node name="Fade" type="ColorRect" parent="Tip" unique_id=2004315880]

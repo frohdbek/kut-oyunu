@@ -24,7 +24,7 @@ func _run() -> void:
 		root.add_child(view)
 		var label := Label.new()
 		label.text = TEXTS[id][0]
-		label.add_theme_font_override(&"font", load("res://assets/fonts/grenze/title.tres" if id != "son" else "res://assets/fonts/grenze/body.tres"))
+		label.add_theme_font_override(&"font", load("res://assets/fonts/kut/title.tres" if id != "son" else "res://assets/fonts/kut/speech.tres"))
 		label.add_theme_font_size_override(&"font_size", TEXTS[id][1] * 4)
 		label.add_theme_color_override(&"font_color", Color(TEXTS[id][3]))
 		label.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.75))

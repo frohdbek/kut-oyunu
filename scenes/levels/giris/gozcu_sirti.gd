@@ -721,7 +721,7 @@ func _slide_bars(share: float) -> void:
 
 func _say(line: String, is_speech: bool) -> void:
 	asena_line.text = ("— " if is_speech else "") + line
-	asena_line.theme_type_variation = &"StatLabel" if is_speech else &"LoreLabel"
+	asena_line.theme_type_variation = &"SpeakerLabel" if is_speech else &"SpeechLabel"
 	if _line_tween != null:
 		_line_tween.kill()
 	var tween := create_tween()
