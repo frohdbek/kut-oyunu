@@ -400,9 +400,9 @@ func _consumable_stats(item: ConsumableData) -> String:
 	if item.tin > 0.0:
 		parts.append("Tin +%d" % roundi(item.tin))
 	if item.stamina > 0.0:
-		parts.append("Stamina +%d" % roundi(item.stamina))
+		parts.append("Dayanıklılık +%d" % roundi(item.stamina))
 	if item.stamina_boost > 1.0:
-		parts.append("Stamina dolumu +%d%%, %d sn" % [roundi((item.stamina_boost - 1.0) * 100.0), roundi(item.boost_time)])
+		parts.append("Dayanıklılık dolumu +%d%%, %d sn" % [roundi((item.stamina_boost - 1.0) * 100.0), roundi(item.boost_time)])
 	if item.power_boost > 1.0:
 		parts.append("Hasar +%d%%, %d sn" % [roundi((item.power_boost - 1.0) * 100.0), roundi(item.boost_time)])
 	return "\n".join(parts)
@@ -419,7 +419,7 @@ func _talisman_stats(talisman: TalismanData) -> String:
 	if talisman.kill_tin > 0.0:
 		parts.append("Öldürünce Tin +%d" % roundi(talisman.kill_tin))
 	if talisman.stealth > 0.0:
-		parts.append("Fark edilme −%d%%" % roundi(talisman.stealth * 100.0))
+		parts.append("Fark edilme -%d%%" % roundi(talisman.stealth * 100.0))
 	if talisman.tether_bonus > 0.0:
 		parts.append("Ruh ipi +%d%%" % roundi(talisman.tether_bonus * 100.0))
 	if talisman.knot_hold_bonus > 0.0:

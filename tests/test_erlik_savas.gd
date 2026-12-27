@@ -34,6 +34,8 @@ func _run() -> void:
 	save.save_path = "user://test_save.json"
 	save.delete_save()
 	save.load_game()
+	if OS.has_environment("ZORLUK"): # 0 kolay, 1 orta, 2 zor; verilmezse zor
+		game.set_difficulty(int(OS.get_environment("ZORLUK")))
 	game.skip_boss_intros = true
 	for attribute: StringName in LEVELS:
 		game.levels[attribute] = LEVELS[attribute]

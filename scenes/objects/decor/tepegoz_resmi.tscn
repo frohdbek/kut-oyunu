@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tepegoz_resmi.png" id="resim"]
 
 [node name="TepegozResmi" instance=ExtResource("lore")]
-lines = PackedStringArray("Aşı boyası, parmakla sürülmüş. Üç resim, üç adam. Hiçbiri geri dönüp dördüncüyü çizmemiş.", "İlkinde ocaktaki şiş. İkincisinde suya eğilen göz.", "Sonuncusunda kılıç, zincirinden kendi inmiş.")
+lines = PackedStringArray("Aşı boyası, parmakla sürülmüş. Üç resim, üç adam. Hiçbiri geri dönüp dördüncüyü çizmemiş.", "İlkinde ocaktaki şiş. İkincisinde suya eğilen göz.", "Sonuncusunda kılıç, kayasından kendi inmiş.")
 prompt_text = "{interact}: Duvardaki resme bak"
 flag = "soz:tepegoz_resmi"
 

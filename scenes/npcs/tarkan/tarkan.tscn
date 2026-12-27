@@ -13,7 +13,7 @@ size = Vector2(64, 40)
 [node name="TarkanUsta" type="Node2D"]
 z_index = -1
 script = ExtResource("1")
-lines = PackedStringArray("Kam ile demirci bir yuvadandır, derlerdi. Ben dövdüm, o ruhları bağladı.", "Dev, kılıcımı duvarına astı. Onu ben dövmüştüm, kınsız bıraktım.", "Kara polad getir. Kut'u da getir; ocak boş yanmaz.")
+lines = PackedStringArray("Kam ile demirci bir yuvadandır, derlerdi. Ben dövdüm, o ruhları bağladı.", "Devin yatağında, kayaya gömülü kılıç benim işim. Kınsız bıraktım.", "Kara polad getir. Kut'u da getir; ocak boş yanmaz.")
 
 [node name="Glow" type="Sprite2D" parent="."]
 modulate = Color(1, 0.55, 0.25, 0.6)

@@ -89,6 +89,17 @@ func _run() -> void:
 			var box: Rect2 = heybe.get_node("Center/Panel").get_global_rect()
 			if box.position.y < 0.0 or box.end.y > screen:
 				_check("%s Heybe'ye sığıyor (%.0f px)" % [heybe.items[i].display_name, box.size.y], false)
+	var ui: Node = root.get_node("UI")
+	for folder: String in ["items", "armors", "weapons", "talismans", "spells"]:
+		for file: String in DirAccess.get_files_at("res://data/" + folder):
+			var item: Resource = load("res://data/%s/%s" % [folder, file.trim_suffix(".remap")])
+			if item == null or not "description" in item:
+				continue
+			if ui.title_case(item.display_name) != item.display_name:
+				_check("adı başlık yazımında: %s" % item.display_name, false)
+			var key := RegEx.create_from_string("\\b[A-Z] (basılı|tuşu|ile)")
+			if key.search(item.description) != null or "  " in item.description:
+				_check("%s: açıklamada elle yazılmış tuş ya da çift boşluk" % item.display_name, false)
 	_check("Heybe'nin bütün eşyaları ekrana sığıyor (%d)" % seen, seen > 40)
 	level.queue_free()
 	save.delete_save()

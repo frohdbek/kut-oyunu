@@ -1,6 +1,6 @@
 extends "res://tools/environment/prop.gd"
 ## Yatağın ağzındaki aşı boyası resim (OT-23): nasıl yenileceğini gösterir. Soldan sağa üç kare:
-## ocaktaki şişi alan adam; suya eğilmiş devin gözüne saplayan adam; zincirden düşen kılıçla kesilen baş.
+## ocaktaki şişi alan adam; suya eğilmiş devin gözüne saplayan adam; kayasından inen kılıçla kesilen baş.
 
 const PAINT: Array[Color] = [Color("5e2413"), Color("93391c"), Color("c25a28")]
 const COAL := Color("1a100c")
@@ -25,10 +25,13 @@ func draw(canvas: Canvas, _p: Dictionary) -> void:
 	_man(canvas, Vector2(-24, -8), Vector2(-18, -19))
 	for i in 5:
 		canvas.line(Vector2(-12 + i * 5, -4 + i % 2), Vector2(-9 + i * 5, -5 + i % 2), COAL)
-	# 3. Zincirdeki kılıç iner, baş gövdeden ayrılır
+	# 3. Kayadaki kılıç iner, baş gövdeden ayrılır; bağlarının üç düğümü çözük
 	_giant(canvas, Vector2(58, -8), false)
-	for i in 9:
-		canvas.dot(Vector2(43, -56 + i * 3), COAL)
+	canvas.merged([[Vector2(43, -55), Vector2(42, -38), 4.0, 6.0]], [PAINT[0], PAINT[0], PAINT[1], PAINT[1]], PAINT[0])
+	canvas.line(Vector2(43, -52), Vector2(43, -35), COAL) # Kılıcın kayada bıraktığı yarık
+	for i in 3:
+		canvas.line(Vector2(37, -50 + i * 6), Vector2(40, -49 + i * 6), CHALK)
+		canvas.line(Vector2(46, -49 + i * 6), Vector2(49, -50 + i * 6), CHALK)
 	_stroke(canvas, Vector2(43, -30), Vector2(43, -12), CHALK)
 	canvas.line(Vector2(40, -29), Vector2(46, -29), CHALK)
 	canvas.ellipse(Vector2(33, -11), Vector2(5, 5), [PAINT[1], PAINT[1], PAINT[2], PAINT[2]])

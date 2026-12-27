@@ -673,7 +673,7 @@ data = ExtResource("ek2")
 [node name="OluKam" parent="." unique_id=1372501215 instance=ExtResource("olu_kam")]
 position = Vector2(1090, 592)
 meeting = 2
-lines = PackedStringArray("Kaçanı gördüm. Kendi saçını yoldu, ateşe girdi. Sen dön.", "Kök dediğin ağacın dibi değildir. Kök, senden öncekilerdir.", "Yer bittiği yerde bir mağara var. Ağzında bekliyorum.")
+lines = PackedStringArray("Kaçanı gördüm. Kendi saçını yoldu, ateşe girdi. Sen dön.", "Kök dediğin ağacın dibi değildir. Kök, senden öncekilerdir.", "Yerin bittiği yerde bir mağara var. Ağzında bekliyorum.")
 early_line = "Seni tanımıyorum. Önce mezarımın başına git, davulumun sesini duyayım."
 late_line = "Yerin bittiği yerde, mağaranın ağzındayım."
 

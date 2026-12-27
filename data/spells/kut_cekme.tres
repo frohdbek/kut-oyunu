@@ -18,5 +18,5 @@ radius = 110.0
 ring_color = Color(0.75, 0.9, 1, 1)
 id = "kut_cekme"
 display_name = "Kut Çekme"
-description = "Kurbanın kutu yakalanır, kam onu ekmeğe katıp halka dağıtır. Kopan kut boşa gitmez.\n\nC basılı tutuldukça kutu kopmuş düşmanlardan can akar; kıpırdarsan iplik kopar. Yorgun düşmandan da az gelir. Bitirici vuruşu harcar."
+description = "Kurbanın kutu yakalanır, kam onu ekmeğe katıp halka dağıtır. Kopan kut boşa gitmez.\n\n{spell} basılı tutuldukça kutu kopmuş düşmanlardan can akar; kıpırdarsan iplik kopar. Yorgun düşmandan da az gelir. Bitirici vuruşu harcar."
 icon = ExtResource("icon")

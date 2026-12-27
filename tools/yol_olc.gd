@@ -2,6 +2,7 @@ extends SceneTree
 ## Bosslar arası yolu bilen bir oyuncu gibi baştan sona oynar ve süreyi ölçer (OT-139). Hesap yapmaz: tuşlara basar,
 ## yürür, zıplar, fark eden düşmanla dövüşür, ruhunu çıkarıp düğüm çözer, kol çeker. İsteğe bağlı yerlere uğramaz.
 ## Çalıştırma: godot --headless --fixed-fps 60 --path . -s res://tools/yol_olc.gd -- <yol> [tohum] [kos]
+## Zorluk `ZORLUK` ortam değişkeniyle verilir (0 kolay, 1 orta, 2 zor).
 ## <yol>: `tools/yollar.json` içindeki ad. `kos`: dövüşmez, koşup geçer (alt sınır). Durak türleri:
 ##   [x, y]  karo · "Ad"  düğümün üstü · {"dugum": ad, "ara": [[x, y]...]}  ruhla çöz · {"kol": ad} · {"al": ad}
 ##   {"in": yön, "sira": y}  basamaklı kuyudan in · {"kir": ad}  duvarı ağır vuruşla yık · {"arena": ad}  savaş başlayana dek
@@ -60,6 +61,8 @@ func _run() -> void:
 	save.save_path = "user://yol_olc.json"
 	save.delete_save()
 	save.load_game()
+	if OS.has_environment("ZORLUK"): # 0 kolay, 1 orta, 2 zor; verilmezse zor
+		game.set_difficulty(int(OS.get_environment("ZORLUK")))
 	game.skip_boss_intros = true
 	for key: String in road.gelisim:
 		game.levels[StringName(key)] = int(road.gelisim[key])
