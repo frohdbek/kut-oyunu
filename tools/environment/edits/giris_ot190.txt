@@ -1,0 +1,118 @@
+# OT-190: gece bozkırı çadıra kadar uzar; dersler yakılarak açılmış ormanın içine taşınır, taş kütle ve tavan kalmaz
+fill 36 15 50 19 .
+stretch 139 330
+# --- gece bozkırı: akşamın işaretleri ters sırayla
+move YilkiIzi 2560 336
+move YilkiSozu 2900 316
+move YilkiIzi2 3240 336
+move GeceGolu 4400 336
+move GeceSazi 4308 336
+move AksamIzi2 4900 336
+add TalimGece1 res://scenes/objects/giris/talim_kazigi.tscn 3720 336
+add TalimGece2 res://scenes/objects/giris/talim_kazigi.tscn 4016 336
+add GeceCami2 res://scenes/objects/decor/kirik_cam.tscn 5480 336
+move Birds1 5700 336
+# --- alp'in çadırı
+add YananCadir res://scenes/levels/giris/yanan_cadir.tscn 6560 336
+add CadirKazan res://scenes/objects/lore_spot.tscn 6474 316
+add CadirAski res://scenes/objects/lore_spot.tscn 6648 316
+# --- ormanın yarığı
+add Ayaklar res://scenes/objects/giris/ayak_izi.tscn 6700 336 length=1500.0
+add YarikAgac1 res://scenes/objects/giris/orman_dekoru.tscn 6790 336 kind="agac3"
+add YarikAlev1 res://scenes/objects/giris/yer_alevi.tscn 6796 336
+add YarikTomruk1 res://scenes/objects/giris/orman_dekoru.tscn 6880 338 kind="tomruk" z_index=-2
+add YarikAgac2 res://scenes/objects/giris/orman_dekoru.tscn 6950 336 kind="agac1"
+add YarikKutuk res://scenes/objects/giris/orman_dekoru.tscn 7010 338 kind="kutuk"
+add YarikAlev2 res://scenes/objects/giris/yer_alevi.tscn 6962 336 is_big=true
+add YarikAgac3 res://scenes/objects/giris/orman_dekoru.tscn 7120 336 kind="agac2" is_flipped=true
+add YarikTomruk2 res://scenes/objects/giris/orman_dekoru.tscn 7090 339 kind="tomruk" is_flipped=true z_index=-2
+# --- zıpla ve in: devrik çam
+add DevrikCam res://scenes/objects/giris/devrik_cam.tscn 7248 336
+add DevrikAlev res://scenes/objects/giris/yer_alevi.tscn 7430 336
+add DevrikAgac res://scenes/objects/giris/orman_dekoru.tscn 7520 336 kind="agac1" is_flipped=true
+# --- takla ve geri takla: takılı gövdeler
+fill 466 8 511 20 .
+remove GeceKok1
+remove GeceKok2
+remove GeceKok3
+add TakiliA res://scenes/objects/giris/orman_dekoru.tscn 7580 240 kind="asili" z_index=-3
+add TakiliAgacA res://scenes/objects/giris/orman_dekoru.tscn 7590 336 kind="agac2"
+add TakiliAgacB res://scenes/objects/giris/orman_dekoru.tscn 7862 336 kind="agac2" is_flipped=true
+add TakiliB res://scenes/objects/giris/orman_dekoru.tscn 8116 240 kind="asili" is_flipped=true z_index=-3
+add TakiliAgacC res://scenes/objects/giris/orman_dekoru.tscn 8140 336 kind="agac1"
+add TakiliAlev1 res://scenes/objects/giris/yer_alevi.tscn 7650 336
+add TakiliAlev2 res://scenes/objects/giris/yer_alevi.tscn 7935 336
+set CikmazOrgu is_earth=false
+# --- çürük ağaçlar
+add KazikSiper res://scenes/objects/giris/orman_dekoru.tscn 8596 352 kind="siper" z_index=1
+add KazikAlev res://scenes/objects/giris/yer_alevi.tscn 8410 352
+add KazikAgac1 res://scenes/objects/giris/orman_dekoru.tscn 8318 352 kind="agac1"
+add KazikAgac2 res://scenes/objects/giris/orman_dekoru.tscn 8500 352 kind="agac3" is_flipped=true
+# --- üç gölge: yanık açıklık
+remove BalbalEski1
+remove BalbalEski2
+remove BalbalYeni1
+remove BalbalYeni2
+add GolgeKutuk1 res://scenes/objects/giris/orman_dekoru.tscn 8800 354 kind="kutuk"
+add GolgeKutuk2 res://scenes/objects/giris/orman_dekoru.tscn 8944 354 kind="kutuk" is_flipped=true
+add GolgeAgac1 res://scenes/objects/giris/orman_dekoru.tscn 8720 352 kind="agac2"
+add GolgeAgac2 res://scenes/objects/giris/orman_dekoru.tscn 8870 352 kind="agac1"
+add GolgeAgac3 res://scenes/objects/giris/orman_dekoru.tscn 9010 352 kind="agac3"
+add GolgeAlev1 res://scenes/objects/giris/yer_alevi.tscn 8736 352 is_big=true
+add GolgeAlev2 res://scenes/objects/giris/yer_alevi.tscn 8960 352
+# --- çürük köprü: iki dar dere yarığı, ortası toprak
+fill 568 23 585 32 #
+add KopruAgac1 res://scenes/objects/giris/orman_dekoru.tscn 9112 352 kind="agac2" is_flipped=true
+add KopruAgac2 res://scenes/objects/giris/orman_dekoru.tscn 9320 352 kind="agac1"
+add KopruAlev res://scenes/objects/giris/yer_alevi.tscn 9306 352
+# --- terk edilmiş ocak
+remove Tug2
+remove GozcuCadiri
+add OcakTomruk res://scenes/objects/giris/orman_dekoru.tscn 9640 353 kind="tomruk"
+add OcakAgac res://scenes/objects/giris/orman_dekoru.tscn 9690 352 kind="agac3" is_flipped=true
+remove KopruCami1
+remove KopruCami2
+add YarikKenar1 res://scenes/objects/giris/orman_dekoru.tscn 9764 352 kind="agac1" is_flipped=true
+add YarikKenar2 res://scenes/objects/giris/orman_dekoru.tscn 10050 352 kind="agac2"
+# --- kopuş açıklığı ve kök kemerleri
+fill 648 10 665 21 .
+remove GeceKok5
+add AcikKutuk res://scenes/objects/giris/orman_dekoru.tscn 10150 354 kind="kutuk"
+add Kovuk1 res://scenes/objects/giris/kovuk_agac.tscn 10416 352
+add Kovuk2 res://scenes/objects/giris/kovuk_agac.tscn 10528 352
+add KovukAlev res://scenes/objects/giris/yer_alevi.tscn 10590 352
+add KovukAgac res://scenes/objects/giris/orman_dekoru.tscn 10660 352 kind="agac3"
+# --- çöken yol: kıyısı oyulmuş dere yatağı, üstü açık
+fill 684 24 710 32 .
+fill 688 8 710 23 .
+add CokenAgac res://scenes/objects/giris/orman_dekoru.tscn 10990 352 kind="agac1"
+add CukurAgac res://scenes/objects/giris/orman_dekoru.tscn 11264 528 kind="agac2"
+add CukurAlev res://scenes/objects/giris/yer_alevi.tscn 11282 528
+add CukurTomruk res://scenes/objects/giris/orman_dekoru.tscn 11190 530 kind="tomruk" z_index=-2
+# --- yakılıp açılmış geniş yol
+set AtAlistirma range_from=10960.0 range_to=11832.0
+remove Balbal3
+remove OvaCami
+remove SiraTas1
+remove SiraTas2
+remove SiraTas3
+remove SiraTas4
+remove SiraTas5
+remove SirtTasi
+remove SirtCami
+add YolIzi res://scenes/objects/giris/ayak_izi.tscn 11300 528 length=700.0
+add YolAgac1 res://scenes/objects/giris/orman_dekoru.tscn 11410 528 kind="agac1" is_flipped=true
+add YolAgac2 res://scenes/objects/giris/orman_dekoru.tscn 11570 528 kind="agac3"
+add YolAlev1 res://scenes/objects/giris/yer_alevi.tscn 11425 528 is_big=true
+add YolTomruk1 res://scenes/objects/giris/orman_dekoru.tscn 11690 529 kind="tomruk"
+add YolAgac3 res://scenes/objects/giris/orman_dekoru.tscn 11800 528 kind="agac2"
+add YolAlev2 res://scenes/objects/giris/yer_alevi.tscn 11786 528
+add YolAgac4 res://scenes/objects/giris/orman_dekoru.tscn 12060 496 kind="agac3" is_flipped=true
+add YolAlev3 res://scenes/objects/giris/yer_alevi.tscn 12070 496 is_big=true
+add YolAgac5 res://scenes/objects/giris/orman_dekoru.tscn 12250 464 kind="agac1"
+add YolAgac6 res://scenes/objects/giris/orman_dekoru.tscn 12390 432 kind="agac3"
+add YolKutuk res://scenes/objects/giris/orman_dekoru.tscn 12180 480 kind="kutuk"
+add YolAgac7 res://scenes/objects/giris/orman_dekoru.tscn 12560 432 kind="agac2" is_flipped=true
+add YolAlev4 res://scenes/objects/giris/yer_alevi.tscn 12574 432
+add YolAgac8 res://scenes/objects/giris/orman_dekoru.tscn 12690 480 kind="agac3"
+add YolTomruk2 res://scenes/objects/giris/orman_dekoru.tscn 12720 481 kind="tomruk"

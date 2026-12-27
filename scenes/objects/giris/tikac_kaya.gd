@@ -1,6 +1,6 @@
 class_name TikacKaya
 extends FallingStalactite
-## Çıkmazda düşen kaya: altından geri takla ile kaçılır, düşünce önündeki örgüyü (`bound`) yıkıp yolu açar.
+## Asılı gövdeden kopan yanık parça: altından geri takla ile kaçılır, düşünce önündeki yığını (`bound`) yıkıp yolu açar.
 
 @export var bound: BreakableWall
 @export var sense_width := 60.0

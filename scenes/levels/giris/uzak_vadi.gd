@@ -11,6 +11,9 @@ extends Node2D
 @export var fall_time := 2.4
 @export var fire := Color(1.0, 0.36, 0.14)
 @export var lamp := Color(1.0, 0.78, 0.45)
+@export var yurt_tint := Color(1.35, 1.32, 1.4)
+@export var yurt_burnt := Color(0.95, 0.5, 0.5)
+@export var smoke := Color(0.5, 0.5, 0.66, 0.42)
 
 @export_group("Yakından")
 @export var near: Node2D ## Yanan oba; sırta yaklaşınca ışıkların yerini alır
@@ -28,14 +31,19 @@ var lit := 1.0 ## Ocakların ışığı; kutları çekilince söner
 var burning := 0.0 ## 0 ocak ışıkları, 1 yangın
 
 var _time := 0.0
+var _marks := Node2D.new()
 
 @onready var tree: Node2D = $Tree
 @onready var oba: Node2D = $Oba
+@onready var yurts: Sprite2D = $Oba/Cadirlar
+@onready var lights: Array[Sprite2D] = [$Oba/Ocak1, $Oba/Ocak2, $Oba/Ocak3, $Oba/Ocak4, $Oba/Ocak5, $Oba/Ocak6, $Oba/Ocak7]
 @onready var _souls := KutGocu.new()
 
 
 func _ready() -> void:
 	process_priority = 200 # Kameradan sonra
+	add_child(_marks)
+	_marks.draw.connect(_draw_marks)
 	add_child(_souls)
 
 
@@ -56,12 +64,31 @@ func _process(delta: float) -> void:
 		near_hill.visible = center.x > near_from - 300.0
 		near_hill.modulate.a = smoothstep(near_from - 300.0, near_from, center.x)
 		near_hill.global_position = center + Vector2((near_anchor - center.x) * hill_scroll, hill_horizon)
-	for i in oba.get_child_count():
-		var light: Sprite2D = oba.get_child(i)
+	_marks.global_position = oba.global_position
+	_marks.modulate.a = oba.modulate.a
+	_marks.queue_redraw()
+	yurts.modulate = yurt_tint.lerp(yurt_burnt, burning)
+	for i in lights.size():
+		var light := lights[i]
 		var flicker := 1.0 if UI.is_calm() else 0.86 + 0.14 * sin(_time * (5.0 + i) + i * 2.3)
 		light.modulate = Color(lamp.lerp(fire, burning), lerpf(0.55 * lit, 0.9, burning) * flicker)
 		var size := lerpf(0.09, 0.34 + 0.1 * (i % 3), burning)
 		light.scale = Vector2(size, size * lerpf(1.0, 1.5, burning))
+
+
+## Kapıdan görünen ocak ve tündükten çıkan ince duman; yangında duman kalınlaşıp kararır.
+func _draw_marks() -> void:
+	for i in lights.size():
+		var door := lights[i].position
+		_marks.draw_rect(Rect2(door - Vector2(1, 1), Vector2(2, 3)), Color(1.0, 0.86, 0.55, lights[i].modulate.a * 1.3))
+		var rate := maxf(lit, burning) # Kutu gidenin ocağı tütmez
+		if rate < 0.02:
+			continue
+		for j in 16:
+			var rise := fposmod(j / 16.0 + _time * 0.04 + i * 0.37, 1.0)
+			var at := door + Vector2(sin(rise * 6.0 + _time * 0.5 + i * 2.0) * 2.0 * rise + rise * rise * 13.0, -13.0 - rise * lerpf(27.0, 54.0, burning))
+			var wide := 1.0 + rise * lerpf(1.0, 5.0, burning)
+			_marks.draw_rect(Rect2(at.round(), Vector2(wide, 2.0)), Color(smoke.lerp(Color(0.24, 0.13, 0.16, 0.6), burning), smoke.a * (1.0 - rise) * rate))
 
 
 func fell(instant := false) -> void:

@@ -1,5 +1,5 @@
-extends "res://tools/environment/prop.gd"
-## Yolu kesen çürük kazık demeti. Hafif: ince ve kurtlu; ağır: demir kuşaklı kalın; hava: ucuna bez bağlı.
+extends "res://tools/environment/yangin_props.gd"
+## Yolu kesen çürük ağaç. Hafif: ince ve kurtlu; ağır: budaklı kalın gövde; hava: yüksekteki dibi oyuk gövde, dalına bez takılı.
 
 
 func _init() -> void:
@@ -17,19 +17,22 @@ func animations() -> Dictionary:
 
 
 func draw(canvas: Canvas, p: Dictionary) -> void:
-	var kind := int(p.kind)
-	var stakes: Array = [[[-3, 70, 1, 4.0], [4, 60, -1, 3.0]], [[-6, 66, 1, 5.0], [6, 70, -1, 5.0], [0, 73, 0, 5.0]], [[-4, 64, 2, 4.0], [4, 72, -1, 4.0]]][kind]
-	for stake: Array in stakes:
-		var top := Vector2(stake[0] + stake[2], -stake[1])
-		beam(canvas, Vector2(stake[0], 2), top, stake[3], TIMBER)
-		canvas.cloth(PackedVector2Array([top + Vector2(-stake[3], 1), top + Vector2(0.5, -8), top + Vector2(stake[3], 1)]), [TIMBER[0], TIMBER[2], TIMBER[3], ROPE[2]])
-	if kind == 1:
-		for y: int in [-18, -44]: # Demir kuşak: hafif vuruş seker
-			beam(canvas, Vector2(-11, y), Vector2(11, y - 1), 3.0, METAL)
-	else:
-		for y: int in [-14, -40]:
-			rope_tie(canvas, Vector2(0, y), 4.0, 6)
-		for i in 5: # Kurt yenikleri
-			canvas.dot(Vector2(-3 + noise(i, 2.0) * 8.0, -8 - i * 11), TIMBER[0])
-	if kind == 2: # Bez: göz yukarı, kırılacak yere gitsin
-		canvas.cloth(PackedVector2Array([Vector2(3, -62), Vector2(14, -58), Vector2(12, -46), Vector2(8, -50), Vector2(3, -54)]), [RED[0], RED[1], RED[2], RED[3]])
+	var stage := int(p.kind)
+	var tall: float = [66.0, 68.0, 70.0][stage]
+	var thick: float = [5.0, 12.0, 6.5][stage]
+	var lean: float = [3.0, -1.0, 2.0][stage]
+	for side: int in [-1, 1]:
+		canvas.capsule(Vector2(side * thick * 0.6, -5), Vector2(side * (thick + 4), 1), 3.6, 1.6, [BARK[0], BARK[1], BARK[2], BARK[3]])
+	_log(canvas, Vector2(0, 1), Vector2(lean, -tall), thick, thick * 0.82, [0.12, 0.3, 0.25][stage], stage * 5.0 + 1.0)
+	_splinters(canvas, Vector2(lean, -tall), thick * 0.8, Vector2.UP)
+	if stage == 0:
+		for i in 7: # Kurt yenikleri
+			canvas.dot(Vector2(-3 + noise(i, 2.0) * 6.0, -8 - i * 8), BARK[0])
+			canvas.dot(Vector2(-2 + noise(i, 2.0) * 6.0, -8 - i * 8), WOOD[1])
+	elif stage == 1:
+		for y: int in [-18, -36, -54]: # Budaklar: hafif vuruş seker
+			canvas.ellipse(Vector2(-4 + noise(y, 3.0) * 8.0, y), Vector2(5.4, 4.2), [BARK[0], BARK[2], BARK[3], BARK[4]])
+			canvas.dot(Vector2(-4 + noise(y, 3.0) * 8.0, y), BARK[0])
+	else: # Bez: göz yukarı, kırılacak yere gitsin
+		canvas.cloth(PackedVector2Array([Vector2(5, -62), Vector2(16, -58), Vector2(14, -46), Vector2(10, -50), Vector2(5, -54)]), [RED[0], RED[1], RED[2], RED[3]])
+	canvas.outline()

@@ -11,6 +11,8 @@ const TIP := 42.0 ## Ucun tepeden uzaklığı, px
 @export var gravity := 1100.0
 @export var max_drop := 420.0 ## Altında zemin bulunamazsa bu kadar düşer, px
 @export var debris_color := Color("4b4448")
+@export var crack_sound := &"stone_crack"
+@export var shatter_sound := &"stone_shatter"
 
 var state := State.HANGING
 
@@ -56,7 +58,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if state == State.HANGING and body is Player:
 		state = State.WARNING
 		_left = GameManager.warn_time(warn_time)
-		AudioManager.play_at(&"stone_crack", global_position)
+		AudioManager.play_at(crack_sound, global_position)
 		GameFeel.puff(get_parent(), global_position + Vector2(0, 6), -1, 3, 0.6)
 		GameFeel.puff(get_parent(), global_position + Vector2(0, 6), 1, 3, 0.6)
 
@@ -73,7 +75,7 @@ func _shatter() -> void:
 	state = State.BROKEN
 	rock.hide()
 	var at := global_position + Vector2(0, _floor)
-	AudioManager.play_at(&"stone_shatter", at)
+	AudioManager.play_at(shatter_sound, at)
 	GameFeel.shake(3.0)
 	GameFeel.spawn_dust(get_parent(), at, 1.1)
 	for side: int in [-1, 1]:
@@ -90,5 +92,5 @@ func cut_point(from: Vector2) -> Vector2:
 
 
 func cut() -> void:
-	AudioManager.play_at(&"stone_crack", global_position)
+	AudioManager.play_at(crack_sound, global_position)
 	_fall()

@@ -13,6 +13,7 @@ const HINT_TIME := 6.0 ## Hafif vuruş sekince ağır vuruş bu kadar hatırlat�
 @export var mortar := Color(0.16, 0.14, 0.18)
 
 @export var is_earth := false ## Taş örgü yerine kökle tutulmuş toprak göçüğü
+@export var pile: Texture2D ## Doluysa duvar yerine bu çizilir: yolu tıkayan yanık dal yığını
 @export var by_hand := true ## Kapalıysa silahla kırılmaz, yalnızca `open` yıkar
 
 var cracks := 0
@@ -40,6 +41,9 @@ func _ready() -> void:
 
 func _draw() -> void:
 	if is_broken:
+		return
+	if pile != null:
+		draw_texture(pile, Vector2(-pile.get_width() * 0.5, 8.0 - pile.get_height()))
 		return
 	if is_earth:
 		_draw_earth()
@@ -135,6 +139,6 @@ func _crumble(instant: bool) -> void:
 	hurtbox.set_deferred(&"monitorable", false)
 	queue_redraw()
 	if not instant:
-		AudioManager.play_at(&"stone_shatter", global_position)
+		AudioManager.play_at(&"plank_crack" if pile != null else &"stone_shatter", global_position)
 		for i in 3:
 			GameFeel.spawn_dust(get_parent(), global_position + Vector2(0, -i * size.y / 3.0), 1.2)

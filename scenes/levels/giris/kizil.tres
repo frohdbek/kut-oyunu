@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FloorLook" format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/floor_look.gd" id="1"]
-[ext_resource type="Resource" path="res://scenes/levels/atmosphere/oba.tres" id="air"]
+[ext_resource type="Resource" path="res://scenes/levels/atmosphere/giris_kizil.tres" id="air"]
 
 [resource]
 script = ExtResource("1")

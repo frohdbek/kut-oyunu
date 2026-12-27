@@ -9,6 +9,7 @@ const BACKDROPS: Array[GDScript] = [
 	preload("res://tools/environment/tamu_backdrop.gd"),
 	preload("res://tools/environment/steppe_backdrop.gd"),
 	preload("res://tools/environment/gun_batimi_ufuk.gd"),
+	preload("res://tools/environment/yangin_ufuk.gd"),
 	preload("res://tools/environment/bayterek_backdrop.gd"),
 	preload("res://tools/environment/front_layers.gd"),
 ]
