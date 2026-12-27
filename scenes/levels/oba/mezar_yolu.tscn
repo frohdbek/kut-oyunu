@@ -71,6 +71,7 @@
 [ext_resource type="Resource" path="res://data/breakables/as_kabi.tres" id="kir_as_kabi"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kormos/kormos.tscn" id="kormos"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/sigitci/sigitci.tscn" id="sigitci"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mezar/kuyu_derinligi.tscn" id="67_kuyu"]
 
 [node name="MezarYolu" type="Node2D" unique_id=379125551]
 script = ExtResource("1_mnrlh")
@@ -1125,6 +1126,10 @@ position = Vector2(1224, 1632)
 
 [node name="SarkanKokArena3" parent="." unique_id=601880947 instance=ExtResource("31_5e2m1")]
 position = Vector2(1448, 1632)
+
+[node name="KuyuDerinligi" parent="." instance=ExtResource("67_kuyu")]
+position = Vector2(1696, 992)
+ledges = PackedVector3Array(0, 32, 32, 128, 192, 176, 0, 64, 320, 128, 192, 464, 0, 64, 608, 128, 192, 752)
 
 [node name="CanKuyusu" parent="." unique_id=1624862241 instance=ExtResource("65_yxmuk")]
 position = Vector2(1696, 1888)

@@ -264,6 +264,44 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-164** Yoldaki mini bosslara da müzik yuvası.
 - [x] **OT-165** Domuz dövüşünde kameranın uzaklaşmasının (OT-125) önizlemesi.
 
+### KUT-hikaye-18 ve 19 notları
+
+**Kapanış**
+- [x] **OT-166** Kara Kuş → Erlik yolu 5 dakikaya çıksın, akılda kalan bir yer eklensin.
+- [x] **OT-167** Dönen canların kuyusu: Albastı'nın izleri, uzakta soluk canlar, derinlik; nereye zıplanacağı görünsün.
+- [ ] **OT-168** Domuz → Sarı Albastı ve Tepegöz → Kara Kuş yolları oynanarak ölçülsün.
+- [ ] **OT-169** Sağlamlık raporu: kapanış çökmesi, tek kayıtla üç son, zorluk tablosu, metin taraması.
+
+**1. Hatalar**
+- [ ] **OT-170** Sarı Albastı dönüştükten sonra ikinci atılışta takılıyor.
+- [ ] **OT-171** Ata binerken alp ters yöne gidiyor.
+- [ ] **OT-172** Nöbet ateşi önce görünsün, söz sonra gelsin.
+- [ ] **OT-173** Davul ve eşya isteyen bütün yerler: hangi tuş, hangi sekme, ne yapılacak, adım adım.
+
+**2. Giriş baştan**
+- [ ] **OT-174** Oba dağın eteğine gerçekten otursun.
+- [ ] **OT-175** Arka plan derinlikle aksın; oba sağda uzaklaşsın, ateş solda yaklaşsın.
+- [ ] **OT-176** Göçmen kuşlar gerçekçi olsun.
+- [ ] **OT-177** Nöbet yeri büyüsün ve zenginleşsin.
+- [ ] **OT-178** Sol uç sık, karanlık orman olsun; alp geri dönsün.
+- [ ] **OT-179** Gece aynı bozkırdan sağa dönülsün; engeller bozkırın parçası olsun.
+- [ ] **OT-180** Yarmak, Kut ve gelişim dersleri Oba'nın başına taşınsın.
+
+**3. Oba ve Albastı**
+- [ ] **OT-181** Bezirgan karanlık ve şüpheli olsun.
+- [ ] **OT-182** Albastı'nın gelişi adım adım kurulsun.
+
+**4. Ölüm ve dördüncü son**
+- [ ] **OT-183** Ölüm sayacı ve zorluğa göre sınır.
+- [ ] **OT-184** Her on ölümde görünür yara (katman, yalnızca görüntü).
+- [ ] **OT-185** Her on ölümde sayısız uyarı, son beşte açık uyarı.
+- [ ] **OT-186** Dördüncü son.
+- [ ] **OT-187** Son ağaca dönüş ve bedeli.
+
+**5. Yazı ve İngilizce**
+- [ ] **OT-188** Üç yazı takımı önerisi, oyun içi görüntüyle.
+- [ ] **OT-189** İngilizce.
+
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
 - Oyun şu an eşyaları ve yetenekleri denemeye yetecek kadar büyük değil
@@ -432,7 +470,7 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 | Sarı Albastı → Albastı | 3,5 dk | 5,3 dk | beşikler salonu, tırnaklı geçit, demirli oda, canların suyu, eşyalar koridoru, dönen canların kuyusu |
 | Albastı → Yelbegen | 4,5 dk | 5,1 dk | ay gölü, avcının evi |
 | Yelbegen → Tepegöz | 3,5–4,4 dk | 5,1–5,6 dk | peri pınarı, çobanın ocağı, sayım ağılı, devin sepeti |
-| Kara Kuş → Erlik | – | 3,5–4,0 dk | **uzatılmadı, 5 dakikanın altında** |
+| Kara Kuş → Erlik | 3,5–4,0 dk | 4,6–5,6 dk, ortalama 5,2 (altı koşu, OT-166) | alacak terazisi, kara denizin Abra'sı, kıyı, taşların salonu, son kefe |
 | Domuz → Sarı Albastı | tahmin 6,4 dk | ölçülmedi | – |
 | Tepegöz → Kara Kuş | tahmin 5,2 dk | ölçülmedi | – |
 
@@ -465,6 +503,8 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-161:** Düğüm çözülünce yavrunun boynundan kalkar, yavru doğrulup öter; ana yenilince geri gelmez.
 - **OT-163:** Etkileşim, zıplama ya da onay tuşu 0,9 saniye basılı tutulur. İzlenen sahne ayarlarda durur, yeni oyunda da çıkmaz. Kopuş tek istisna: kut kopmadan oyun ilerlemediği için ikinci oyunda sözsüz ve kısa oynar. Boss'un adının yazıldığı giriş, form geçişleri ve çukurdaki üç saniyelik ölüm geçilmez.
 - **OT-164:** Domuz, Sarı Albastı ve Ulu Arçura'nın yuvası vardı; Tuğrul, Temir Kan ve Yutpa'ya eklendi. Dosya konmazsa bu üçü bugünkü gibi müziksizdir.
+- **OT-166:** Adakların odasından ocağa giden geçidi kapı tutar; yol altından dolanır, kapı ocak yanından açılır. Altı koşunun biri 4,6 dakikada bitti: yolu ezbere bilen, hiç okumayan ve durmayan oyuncu 5 dakikanın altına inebilir. Kara suyun üstteki kuyuya fırlatması ve ölçüm oyuncusunun başa ışınlanması bu arada düzeldi. Hanın Erlik'e önce suret yolladığı küçük bir hikâye eklentisidir.
+- **OT-167:** Kuyunun duvarları taş örgüdür: tırnak yarıkları, saç, el izleri, oyuklarda patik, tarak, kundak. Uzakta soluk canlar yükselir; basamakların ucunda mum, sıradaki yere giden yolda kıvılcım izi vardır.
 - **Tepegöz'ün üçüncü kademesi** şimdiki gibi kaldı: dev diz çökünce açılır (kullanıcı onayı).
 
 ## Ertelenenler
