@@ -270,13 +270,13 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-166** Kara Kuş → Erlik yolu 5 dakikaya çıksın, akılda kalan bir yer eklensin.
 - [x] **OT-167** Dönen canların kuyusu: Albastı'nın izleri, uzakta soluk canlar, derinlik; nereye zıplanacağı görünsün.
 - [x] **OT-168** Domuz → Sarı Albastı ve Tepegöz → Kara Kuş yolları oynanarak ölçülsün.
-- [ ] **OT-169** Sağlamlık raporu: kapanış çökmesi, tek kayıtla üç son, zorluk tablosu, metin taraması.
+- [x] **OT-169** Sağlamlık raporu: kapanış çökmesi, tek kayıtla üç son, zorluk tablosu, metin taraması.
 
 **1. Hatalar**
-- [ ] **OT-170** Sarı Albastı dönüştükten sonra ikinci atılışta takılıyor.
-- [ ] **OT-171** Ata binerken alp ters yöne gidiyor.
-- [ ] **OT-172** Nöbet ateşi önce görünsün, söz sonra gelsin.
-- [ ] **OT-173** Davul ve eşya isteyen bütün yerler: hangi tuş, hangi sekme, ne yapılacak, adım adım.
+- [x] **OT-170** Sarı Albastı dönüştükten sonra ikinci atılışta takılıyor.
+- [x] **OT-171** Ata binerken alp ters yöne gidiyor.
+- [x] **OT-172** Nöbet ateşi önce görünsün, söz sonra gelsin.
+- [x] **OT-173** Davul ve eşya isteyen bütün yerler: hangi tuş, hangi sekme, ne yapılacak, adım adım.
 
 **2. Giriş baştan**
 - [ ] **OT-174** Oba dağın eteğine gerçekten otursun.

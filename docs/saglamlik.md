@@ -1,0 +1,59 @@
+# Sağlamlık raporu (OT-169)
+
+Yapılan ve yapılmayan. Son güncelleme: 27.12.2026.
+
+## 1. Kapanış çökmesi
+
+| | |
+|---|---|
+| Ne oluyordu | Oyun kapanırken bazen çöküyordu. En sık Tamu'da: pencereli 35 kapanışın 10'unda, penceresizde %3–10 |
+| Kayıt | Hiçbir denemede bozulmadı; kayıt çökmeden önce yazılmış oluyor |
+| Nerede | Oyunun kendi kodunda değil, motorun kapanırken kendini toparlamasında. Arka plan yüklemesi, ses ve sahnenin kendisi tek tek elendi. Düşmansız ve Erlik'in arenası olmadan 80 kapanışta hiç görülmedi |
+| Ne yapıldı | Kayıt ve ayarlar yazılınca oyun, motorun toparlanmasına girmeden kapanıyor (`ScreenFade.close_game`) |
+| Sonuç | Pencereli 40 kapanışta çökme yok, 40'ında da kayıt yerinde |
+| **Yapılmayan** | **Motorun içindeki kesin neden bulunmadı.** Çökme düzeltilmedi, o adımdan kaçınıldı |
+
+Daha önceki güvenceler duruyor: yükleme 25 saniyede bitmezse kesilir, kapanış 15 saniyeyi aşarsa bekçi kapatır, bozuk kayıt yedeğinden kurtarılır.
+
+## 2. Tek kayıtla baştan sona, üç son
+
+`tests/test_tek_kayit.gd` tek bir kayıtla Yeni Oyun'dan başlar, bütün bölgelerin geçitlerini tuşlarla yürür, bossları formlarıyla geçer, tanıkları toplar ve üç sonu da görür. Kayıt yedi kez diskten okunup karşılaştırılır. **Başarılı.**
+
+**Bu test neyi oynamaz:** Bölgelerin içini baştan sona yürümez, sıradan düşmanlarla dövüşmez. Bossların canını test düşürür. Yollar, bulmacalar ve boss savaşları ayrı testlerde ve yol ölçümünde oynanır. Yani "bir insan baştan sona oynadı" yerine geçmez.
+
+## 3. Zorluk
+
+Yollar aynı ölçüm oyuncusuyla üç zorlukta oynandı. Sayı, düşmanların bir yolda yitirttiği candır (iki deneme).
+
+| Yol | Kolay | Orta | Zor |
+|---|---|---|---|
+| Sarı Albastı → Albastı (tek deneme) | 12 | 72 (yarıda) | 170 |
+| Albastı → Yelbegen | 231 / 222 | 318 / 261 | 597 / 510 |
+| Yelbegen → Tepegöz | 230 / 230 | 381 / 429 | 378 / 458 |
+| Kara Kuş → Erlik | 148 / 240 | 245 / yarıda | 524 / 699 |
+
+Erlik, saldırıların %80'inden kaçan bir oyuncuyla:
+
+| | Kolay | Orta | Zor |
+|---|---|---|---|
+| Kazanma | 5 oyuncunun 5'i ilk denemede | 5'in 4'ü ilk, biri üçüncü denemede | 60 denemede 0 |
+| Süre | 58–98 sn | 83–114 sn | yok |
+
+- Zorluk istenen yönde artıyor. Yelbegen → Tepegöz yolunda Orta ile Zor birbirine yakın
+- **Zor Erlik serttir:** bütün saldırıları okuyan oyuncu yaklaşık üçte bir kazanıyor, %80'i okuyan hiç kazanamadı. Bu, istenen "en zor savaş" olabilir; sayıları değiştirmedim
+- İki Orta denemesi yarıda kaldı: ölçüm oyuncusu bir basamaktan düşüp dönemedi. Aynı yerleri öbür denemeler geçti
+- **Yapılmayan:** Sıradan bossların zorluk tablosu ayrı ayrı oynanmadı. Domuz → Sarı Albastı ve Tepegöz → Kara Kuş yolları yalnızca Zor'da ölçüldü
+
+## 4. Metin taraması
+
+`tools/metin_dokumu.js` oyundaki bütün sözleri döker. 988 söz (yaklaşık 39.600 harf) baştan sona okundu.
+
+- Elle yazılmış tuş adları kaldırıldı; oyuncu tuşu değiştirince söz de değişiyor
+- Düşen eşyanın adındaki Türkçe büyük harf hatası düzeltildi ("Çıçeğı" → "Çiçeği")
+- Tarkan'ın sözü ve mağaradaki duvar resmi, kılıcın kayada olmasına uyduruldu
+- Yazım, tırnak ve eşya adları birleştirildi; `tests/test_metin.gd` bunları artık denetliyor
+- **Yapılmayan:** Sözler bağlamında tek tek ekranda görülmedi, dökümden okundu. İngilizce daha yok
+
+## Benim ölçemediğim
+
+Sesleri duyamıyorum; seslerin yerinde çaldığını kodla denetliyorum, nasıl duyulduğunu değil.

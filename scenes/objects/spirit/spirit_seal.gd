@@ -12,6 +12,8 @@ const CLEAR_MARGIN := 16.0 ## Beden bu kadar yakınken perde üstüne kapanmaz, 
 @export var dormant_alpha := 0.3 ## Bedendeyken belli belirsiz görünür
 @export var needs_item: GoodsData ## Doluysa ruh düğümü ancak bu eşya heybedeyken çözer
 @export_multiline var refusal := "" ## Eşya yokken altyazıda beliren söz
+@export var lack := "" ## Eşya yokken adım kutusunda: ne gerek, nerede
+@export var ask_reach := Vector2(110, 90)
 @export var untie_time := 0.5
 @export var timer_color := Color(1.0, 0.68, 0.2)
 @export var timed_tint := Color(2.6, 1.0, 0.3) ## Süreli düğüm altın rengi görünür
@@ -26,6 +28,8 @@ var _hold_total := 1.0
 
 
 func _ready() -> void:
+	if needs_item != null:
+		add_to_group(&"item_asks")
 	visual.modulate.a = dormant_alpha
 	if hold_time > 0.0:
 		visual.modulate = Color(timed_tint, dormant_alpha)
@@ -70,6 +74,14 @@ func show_spirit(active: bool) -> void:
 
 func can_be_untied() -> bool:
 	return not is_untied
+
+
+func ask(player: Player) -> ItemAsk:
+	var away := (player.global_position - global_position).abs()
+	if is_untied or player.horse != null or away.x > ask_reach.x or away.y > ask_reach.y:
+		return null
+	var is_out := player.is_spirit_out()
+	return ItemAsk.of(needs_item, "Düğümün yanına uç. {light_attack}: çöz" if is_out else "{spirit}: ruhunu çıkar, düğümü ruh çözer", lack)
 
 
 func untie() -> void:

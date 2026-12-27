@@ -47,6 +47,7 @@ func _run() -> void:
 	await _until(func() -> bool: return _state() == "Stunned", 400)
 	_check("koşu yaralıyor", _player.health.current < _player.health.max_health)
 	_check("duvara toslayınca kılığı düşüyor", _state() == "Stunned" and not _boss.is_goat)
+	await _test_second_charge()
 	_boss.take_shape(true)
 	await _setup(110.0, "Hoof")
 	await _until(func() -> bool: return _state() == "Chase", 200)
@@ -71,6 +72,29 @@ func _run() -> void:
 	_save.delete_save()
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
+
+
+## Öfkeli teke duvardan döner ve bir daha koşar; ikinci koşu da öbür duvara kadar sürer (OT-170).
+func _test_second_charge() -> void:
+	_boss.take_shape(true)
+	_boss.is_enraged = true
+	await _setup(150.0, "Charge")
+	var farthest := -INF
+	var nearest := INF
+	var turns := 0
+	var facing: int = _boss.facing
+	for i in 700:
+		await physics_frame
+		_player.health.reset()
+		farthest = maxf(farthest, _boss.position.x)
+		nearest = minf(nearest, _boss.position.x)
+		if _boss.facing != facing:
+			facing = _boss.facing
+			turns += 1
+		if _state() != "Charge":
+			break
+	_boss.is_enraged = false
+	_check("öfkeli teke ikinci koşuda takılmıyor: %d dönüş, %d px" % [turns, farthest - nearest], turns == 1 and farthest - nearest > 600.0 and _state() == "Stunned")
 
 
 func _free_fight() -> void:

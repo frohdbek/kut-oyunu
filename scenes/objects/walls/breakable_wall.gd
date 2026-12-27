@@ -4,6 +4,7 @@ extends StaticBody2D
 ## hafif vuruş seker. `strength` kez çatlayınca yıkılır, ardındaki yol açılır ve kayda geçer.
 
 const FLAG := "duvar:"
+const HINT_TIME := 6.0 ## Hafif vuruş sekince ağır vuruş bu kadar hatırlatılır, sn
 
 @export var wall_id := "" ## Bölüm içinde benzersiz olmalı; kayıtta kullanılır
 @export var size := Vector2(16, 64) ## Duvarın boyu; alt kenarın ortası düğümün yeridir
@@ -16,11 +17,14 @@ const FLAG := "duvar:"
 var cracks := 0
 var is_broken := false
 
+var _bounced_at := -INF
+
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var shape: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
+	add_to_group(&"item_asks")
 	var rect := RectangleShape2D.new()
 	rect.size = size
 	shape.shape = rect
@@ -68,6 +72,7 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 	var strong := hit.attack.force != AttackData.Force.LIGHT or hit.attack.breaks_guard
 	strong = strong and by_hand
 	if not strong:
+		_bounced_at = Time.get_ticks_msec() / 1000.0 if by_hand else -INF
 		AudioManager.play_at(&"block_1", global_position + Vector2(0, -size.y * 0.5))
 		return Hurtbox.Result.BLOCKED
 	cracks += 1
@@ -79,6 +84,13 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		AudioManager.play_at(&"stone_crack", global_position)
 		queue_redraw()
 	return Hurtbox.Result.GUARD_BROKEN
+
+
+## Hafif vuruşu seken duvar ağır vuruş ister.
+func ask(_player: Player) -> ItemAsk:
+	if is_broken or Time.get_ticks_msec() / 1000.0 - _bounced_at > HINT_TIME:
+		return null
+	return ItemAsk.of(null, "Hafif vuruş sekiyor. {heavy_attack}: ağır vur", "")
 
 
 ## Başka bir şey (düşen kaya) yıkar.

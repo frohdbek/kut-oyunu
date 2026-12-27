@@ -4,6 +4,8 @@ extends Kindling
 ## Aynı `hearth_set` içindeki ocakların hepsi yanınca `bound` açılır (kapı, perde).
 
 const FLAG := "ocak:"
+const FIRE := preload("res://data/spells/alazlama.tres")
+const ASK_REACH := 90.0
 
 @export var hearth_id := "" ## Bütün oyunda benzersiz olmalı; kayıtta kullanılır
 @export var hearth_set := ""
@@ -12,9 +14,16 @@ const FLAG := "ocak:"
 
 func _ready() -> void:
 	add_to_group(&"cold_hearths")
+	add_to_group(&"item_asks")
 	lit_at_start = GameManager.has_flag(FLAG + hearth_id)
 	super()
 	_check_set.call_deferred(true)
+
+
+func ask(player: Player) -> ItemAsk:
+	if is_lit or player.global_position.distance_to(global_position) > ASK_REACH:
+		return null
+	return ItemAsk.of(FIRE, "{spell}: ocağın dibinde Alazlama yap", "Bu ocağı yalnız Alazlama yakar. Oba'nın ata odasında öğrenilir", "Bu ocağı Alazlama yakar.")
 
 
 func ignite() -> void:

@@ -55,6 +55,8 @@ func _on_taken() -> void:
 		level.hud.show_title(item.display_name)
 		var slot := GameManager.quick_slots.find(item.id) if item is ConsumableData else -1
 		level.hud.show_subtitle("Heybeye girdi.  {inventory}: " + ("Heybe" if item is ConsumableData or item is GoodsData else "Heybe'den kuşan") if slot == -1 else "Kemere girdi.  %d: Kullan" % (slot + 1))
+	if level != null:
+		level.guide.teach(item)
 	SaveManager.save_game()
 	AudioManager.play(&"level_up")
 	queue_free()

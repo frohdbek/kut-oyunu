@@ -34,3 +34,7 @@ func grant(player: Player) -> void:
 
 func equip_hint() -> String:
 	return "Heybe, Kam: yuvaya koy" if GameManager.knows_drum() else ""
+
+
+func taught() -> ItemData:
+	return spell

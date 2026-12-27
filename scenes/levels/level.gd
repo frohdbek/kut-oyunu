@@ -52,6 +52,7 @@ var _kut_pile: KutPile
 @onready var spawn_point: Marker2D = $SpawnPoint
 var heybe: Heybe
 var map_screen: MapScreen
+var guide := StepGuide.new() ## Eşya isteyen yerde sıradaki adım
 var drop_rng := RandomNumberGenerator.new() ## Düşmanların eşya düşürmesi
 var _region: Dictionary = {} ## Haritadaki bölge; haritada olmayan bölümde boş
 var _chunk := -1 ## Alp'in bulunduğu harita parçası
@@ -86,6 +87,8 @@ func _ready() -> void:
 	heybe = HEYBE.instantiate()
 	add_child(heybe)
 	heybe.bind(player)
+	guide.setup(self)
+	add_child(guide)
 	_region = MapScreen.WORLD.region_of(scene_file_path)
 	map_screen = MAP_SCREEN.instantiate()
 	add_child(map_screen)

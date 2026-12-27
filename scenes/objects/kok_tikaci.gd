@@ -6,6 +6,8 @@ extends StaticBody2D
 
 const FLAG := "kok:"
 const BEATS := 3
+const DRUM := preload("res://data/spells/davul.tres")
+const ASK_REACH := Vector2(150, 70) ## Bu kadar yakında ne yapılacağı adım adım gösterilir, px
 const CHUNK := WorldMap.CHUNK
 
 @export var plug_id := ""
@@ -31,6 +33,7 @@ var _shiver := 0.0
 
 func _ready() -> void:
 	add_to_group(&"drum_things")
+	add_to_group(&"item_asks")
 	if GameManager.has_flag(_flag()) or _was_below():
 		_finish()
 
@@ -58,6 +61,13 @@ func drum() -> void:
 		_drop(knot)
 	elif _loosened >= BEATS:
 		open()
+
+
+func ask(player: Player) -> ItemAsk:
+	var away := (player.global_position - global_position).abs()
+	if is_open or away.x > ASK_REACH.x or away.y > ASK_REACH.y:
+		return null
+	return ItemAsk.of(DRUM, "{spell} basılı tut: davul üç kez vursun", "Kökleri yalnız kam davulu açar. Davul doğuda: sağa git, taş dizisinin sonuna", "Kökler davulu duyar.")
 
 
 func open() -> void:

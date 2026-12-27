@@ -14,7 +14,15 @@ extends LoreSpot
 
 func _ready() -> void:
 	super()
+	add_to_group(&"item_asks")
 	_show_stone(GameManager.has_flag(flag))
+
+
+## Taşa bakan ama öbür yarısı olmayan alp'e nerede arayacağı söylenir.
+func ask(player: Player) -> ItemAsk:
+	if _next == 0 or needs.is_owned() or player.global_position.distance_to(global_position) > 60.0:
+		return null
+	return ItemAsk.of(needs, "", "Taşın öbür yarısı gerek. Oba'nın altında, kırık duvarın ardında")
 
 
 func _on_look() -> void:

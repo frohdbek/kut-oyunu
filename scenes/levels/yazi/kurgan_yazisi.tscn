@@ -254,6 +254,7 @@ position = Vector2(2960, 236)
 seal_id = "kurgan_kapagi"
 bound = NodePath("../Capstone")
 needs_item = ExtResource("demir_asa")
+lack = "Demir Asa gerek. Çok doğuda, Yer Ucu'nun tümseğinde"
 refusal = "Düğüm gevşedi, kaya oynamadı. Ruhun eline uzun bir demir gerek."
 
 [node name="SpiritEcho2" parent="." unique_id=1441104133 instance=ExtResource("23_hgsx4")]

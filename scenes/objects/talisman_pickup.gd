@@ -31,3 +31,7 @@ func grant(player: Player) -> void:
 
 func equip_hint() -> String:
 	return "Heybe'den tak"
+
+
+func taught() -> ItemData:
+	return talisman

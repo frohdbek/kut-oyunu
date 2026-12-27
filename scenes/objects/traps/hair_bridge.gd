@@ -6,6 +6,8 @@ extends StaticBody2D
 ## Düğümü (SpiritSeal) ruhla çözülürse örgü kalınlaşır, bir daha kopmaz (`open`).
 ## Düğüm köprünün ortasına, iki yakanın zemin hizasına konur.
 
+const ASK_REACH := Vector2(70, 40) ## Köprünün uçlarından bu kadar ötede uyarır, px
+
 enum Knit { HELD, CREAKING, BROKEN }
 
 @export var length := 192.0 ## İki yakanın arası, px
@@ -33,6 +35,7 @@ var _time := 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"item_asks")
 	var board := RectangleShape2D.new()
 	board.size = Vector2(length, 5)
 	shape.shape = board
@@ -67,6 +70,15 @@ func _physics_process(delta: float) -> void:
 				reset()
 				AudioManager.play_at(&"seal_tie", global_position)
 	queue_redraw()
+
+
+## Ağır zırhla gelene hafif zırhı nasıl giyeceği gösterilir; hafif zırhlıya nasıl geçeceği.
+func ask(player: Player) -> ItemAsk:
+	var away := (player.global_position - global_position).abs()
+	if is_braided or away.x > length * 0.5 + ASK_REACH.x or away.y > ASK_REACH.y:
+		return null
+	var light: ArmorData = player.armor if player.armor.weight <= holds else player.armors[0]
+	return ItemAsk.of(light, "Köprüde yavaş yürü: koşma, atlama", "", "Köprü bu zırhı taşımaz.")
 
 
 func carries(player: Player) -> bool:

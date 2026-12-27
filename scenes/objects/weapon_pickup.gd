@@ -15,3 +15,7 @@ func grant(player: Player) -> void:
 
 func equip_hint() -> String:
 	return "Heybe'den kuşan"
+
+
+func taught() -> ItemData:
+	return weapon

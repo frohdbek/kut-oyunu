@@ -37,6 +37,11 @@ func equip_hint() -> String:
 	return ""
 
 
+## Türünün ilki bulununca kuşanması adım adım öğretilen eşya (StepGuide).
+func taught() -> ItemData:
+	return null
+
+
 func _told() -> String:
 	return description if equip_hint().is_empty() else description.get_slice("{inventory}", 0).strip_edges() + "  {inventory}: " + equip_hint()
 
@@ -51,4 +56,5 @@ func _on_body_entered(body: Node2D) -> void:
 	hud.show_title(title)
 	hud.show_subtitle(_told().strip_edges())
 	AudioManager.play(&"level_up")
+	(owner as Level).guide.teach(taught())
 	queue_free()

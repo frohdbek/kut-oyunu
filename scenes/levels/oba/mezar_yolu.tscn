@@ -449,6 +449,7 @@ position = Vector2(1528, 464)
 seal_id = "mezar_kok"
 bound = NodePath("../KokDuvari")
 needs_item = ExtResource("36_2jl8h")
+lack = "Çalınan Can gerek. Albastı'nın elinde, batıdaki kuyunun dibinde"
 refusal = "Kök bırakmıyor. Çalınanı geri istiyor: can, Albastı'nın avucunda."
 
 [node name="YankiKok" parent="." unique_id=2143967843 instance=ExtResource("24_06myf")]
