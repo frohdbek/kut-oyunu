@@ -130,6 +130,26 @@ const SCENES := {
 		{at = 0.9, do = "burn_oba"},
 		{at = 1.4},
 	],
+	# Dördüncü son (OT-186): aynı gece, aynı kadraj. Ulumanın geldiği yerde ses yoktur.
+	birakilis = [
+		{at = 0.1, do = "silence_axe", look = Vector2(10, -58)},
+		{at = 2.4, do = "fell_tree"},
+		{at = 2.4, shake = 7.0},
+		{at = 1.2, line = "Kayın bir daha devrildi. Bu geceyi biliyorsun."},
+		{at = 4.0, do = "raise_kuts", sound = &"kut_goc"},
+		{at = 2.2, line = "Işıklar yine kalkıyor. Bu kez sıranı bekliyorsun."},
+		{at = 4.9, look = Vector2.ZERO},
+		{at = 0.9, do = "pull_kut", close = 1.0},
+		{at = 1.5, do = "tear_kut", sound = &"kut_rip", shake = 5.0},
+		{at = 1.3, line = "Kutun koptu. Kimse seni çağırmadı.", close = 0.35},
+		{at = 3.9, do = "hold_breath", look = Vector2(-10, -98)},
+		{at = 2.2, do = "cut_cord", sound = &"ip_kopma", shake = 2.5},
+		{at = 0.9, do = "rise_away", look = Vector2(-16, -150), close = 0.0},
+		{at = 4.2, do = "fall_empty", look = Vector2(10, -6)},
+		{at = 1.7, do = "show_asena"},
+		{at = 2.0, do = "howl_mute", close = 0.5},
+		{at = 3.4},
+	],
 	# İlk ölüm: çukurun dibi
 	gomulme = [
 		{at = 0.2, close = 0.7, sound = &"topragin_alti"},

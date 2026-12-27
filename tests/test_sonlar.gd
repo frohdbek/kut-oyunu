@@ -43,7 +43,7 @@ func _run() -> void:
 	_check("dökümden kökün dibine dönülüyor", current_scene.scene_file_path == KOK)
 	await _play(&"kam", ["Ben ödedim. Kalan sizindir."])
 	await _play(&"han", ["Bana verileni aldım."])
-	_check("üç son da görüldü", _ui.endings_seen.size() == 3 and "3 / 3" in _scene.get_node("%Seen").text)
+	_check("üç son da görüldü", _ui.endings_seen.size() == 3 and "3 / 4" in _scene.get_node("%Seen").text)
 	await _to("MenuButton", MENU)
 	_check("ana menüye dönülüyor, üç damga duruyor", current_scene.scene_file_path == MENU and current_scene.get_node("UI/Damgalar").visible)
 	_check("Devam Et kökün dibinden sürer", _save.has_save() and _game.current_level() == KOK)
@@ -56,7 +56,7 @@ func _run() -> void:
 	await _frames(130)
 	_check("görülmüş son atlandı", _scene.is_over and _scene.panel.visible)
 	await _frames(1500)
-	_check("atlanan sahne arkadan sürüp dökümü bozmuyor", _scene.panel.visible and _scene.get_node("%Seen").text.ends_with("3 / 3") and _scene.get_node("%Tally").text.count("Yenilenler") == 1)
+	_check("atlanan sahne arkadan sürüp dökümü bozmuyor", _scene.panel.visible and _scene.get_node("%Seen").text.ends_with("3 / 4") and _scene.get_node("%Tally").text.count("Yenilenler") == 1)
 
 	_save.delete_save()
 	DirAccess.remove_absolute("user://test_sonlar.cfg")

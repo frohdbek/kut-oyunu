@@ -11,6 +11,8 @@ func _ready() -> void:
 
 
 func save_game() -> void:
+	if GameManager.is_released: # Dördüncü son: kayıt son ağaçta durur
+		return
 	# Önce geçici dosyaya yazılır ki yarıda kesilen kayıt eskisini bozmasın.
 	var temp_path := save_path + ".tmp"
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
@@ -39,6 +41,7 @@ func _rescue() -> void:
 
 ## Kayıt yoksa veya okunamıyorsa yeni oyun başlatır ve false döner.
 func load_game() -> bool:
+	GameManager.is_released = false
 	_rescue()
 	if has_save():
 		var json := JSON.new()
@@ -53,6 +56,8 @@ func load_game() -> bool:
 
 ## Takılan yüklemede oyun yeniden açılırken yarım kalan geçiş: hedef bölüm ve alp'in oraya nasıl gireceği.
 func save_travel(level: String) -> void:
+	if GameManager.is_released:
+		return
 	save_game()
 	var file := FileAccess.open(save_path + ".gecis", FileAccess.WRITE)
 	if file != null:

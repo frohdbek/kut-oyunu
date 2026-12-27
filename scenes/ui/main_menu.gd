@@ -37,6 +37,8 @@ var _skips := false ## Zorluk seçilince giriş atlanacak
 
 
 func _ready() -> void:
+	if GameManager.is_released:
+		SaveManager.load_game()
 	var interrupted := SaveManager.take_travel()
 	if not interrupted.is_empty():
 		ScreenFade.change_scene.call_deferred(interrupted)

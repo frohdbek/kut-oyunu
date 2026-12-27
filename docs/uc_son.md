@@ -99,3 +99,13 @@ Kam sonunun yolu ondan geçer. Kısa konuşur, görev listesi vermez.
 1. **Han sonunda oyuncu uyarılsın mı?** Önerim: hayır, yalnızca Asena'nın geri çekilmesi uyarı olsun.
 2. **Kam sonunun şartları oyunda söylensin mi?** Önerim: açıkça değil; üçüncü karşılaşmada Yaşlı Kam eksiği sezdirir.
 3. **Alp'in bedeni Kam sonunda ölür mü?** Önerim: söylenmesin; taş alp'in elinin altındaki bez taze olsun.
+
+## Dördüncü son: Bırakılan (OT-183 – OT-187)
+- **Nasıl açılır:** Girişten sonraki ölümler sayılır. Sınır Zor 40, Orta 50, Kolay 60. Oyuncuya sayı söylenmez; ölüm ekranında ata ışıkları söner, alp yaralanır, Asena'nın sözü değişir, son beş ölümde uyarı açıktır.
+- **Sahne:** Girişteki kopuşun aynısı, aynı kadraj ve ışıkla; yalnızca uluma yoktur. Ardından sayılan taşlar ve yüzü boş taş.
+- **Sonrası:** Son ağaca dönülür. Taşınan Kut gider, en ağır yara kalır, sayaç 10 geri çekilir. Damgası ana menüdedir: kopan ip.
+- **Son söz seçenekleri** (oyunda şimdilik birincisi):
+  1. *"Toprak seni aldı. Tutan kalmadı."*
+  2. *"Biri seni bırakmıyordu. Bıraktı."*
+  3. *"Toprak bekledi. Eller yoruldu."*
+- **Kaynak:** Ataların kamı tutması kam sınavından gelir (`docs/kaynakca.md`); her ölümde yorulmaları ve bırakmaları `[UYDURMA]`.

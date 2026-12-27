@@ -62,6 +62,8 @@ Kökün dibinde üç şey vardır: çürüten kara düğüm, zincirli han, boş 
 - **Kam sonu, adları geri verir.** Alp suçun bütün tanıklarını bulmuş, andını içmiştir (Bölüm 6). Hanın zincirini çözer. Han ilk kez kendi ağzıyla söyler: *"Ben verdim."* Gizlenmeyen suç artık Erlik'in değildir. Boyun damgası boş taşa kazınır, adlar geri döner. Erlik hana sorduğunu ona da sorar: *"Ya sen, ya onlar."* Alp ilk kez **kendi adını söyler: "Kayın Alp. Ben."** Ruhu bedenine bağlayan ipi keser. Dizideki taşlar tek tek yatar, sayılanlar serbest kalır. Kesilen kayının yerinde yenisi büyür. *"Ben ödedim. Kalan sizindir."* Sonra genç kayının dibinde bir çocuk bir davul sesi duyar, başını çevirir, ekran kararır (Bölüm 5).
 - **Han sonu, tahta oturur.** Alp güç için kutunu verir ve alacaklının yerine geçer. Boş taş tahtının altına girer, sayım baştan başlar. Bozkurt geri geri çekilip kaybolur. *"Bana verileni aldım."*
 
+- **Dördüncü son, bırakılan.** Kökün dibinde seçilmez, ölerek gelinir. Alp'i her ölümde ataları geri çeker; her on ölümde biri susar. Hepsi susunca kopuş aynı gecede, aynı yerde bir daha yaşanır. Uluma gelmez, ip kopar, kutu ötekiler gibi göğe çekilir. Asena boş bedenin başında ulur, sesi çıkmaz. Yüzü boş taşa çentik atılır, yanından yeni bir boş taş çıkar: bir can daha sayılmıştır. *"Toprak seni aldı. Tutan kalmadı."* (Asena'nın ilk dirilişteki sözünün karşılığı: *"Toprak seni almadı. Biri seni bırakmıyor."*) Öbür üç sonu kapatmaz: oyuncu son ağacına dönebilir. Bedeli taşıdığı Kut ve kapanmayan yaralardır; geride tek ata kalır.
+
 **Bütün hikâye tek cümlede:** "Ya sen, ya onlar" sorusuna han "onlar" dedi ve halkını da taş diye saydı; alp ya bir taş daha diker, ya sayanın yerine oturur, ya da adları geri verir.
 
 ## 2. Üç sorunun çözümü

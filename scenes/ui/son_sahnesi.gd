@@ -1,8 +1,8 @@
 class_name SonSahnesi
 extends Node2D
-## Üç sonun kapanışı (docs/hikaye_son.md, Bölüm 1 ve 5). Kökün dibinde seçim yapılınca açılır; açılış sahnesi gibi
+## Dört sonun kapanışı (docs/hikaye_son.md, Bölüm 1 ve 5). Kökün dibinde seçim yapılınca açılır; açılış sahnesi gibi
 ## bölgelerin arka planlarından ve oyunun kendi çizimlerinden kurulur. Kayda dokunmaz: kayıt seçimden önceki anda,
-## kökün dibinde durur. Daha önce görülen son tuşla atlanır.
+## kökün dibinde (dördüncü sonda son ağaçta, bedeli ödenmiş) durur. Daha önce görülen son tuşla atlanır.
 
 const MAIN_MENU := "res://scenes/ui/main_menu.tscn"
 const BACKGROUNDS := "res://assets/backgrounds/"
@@ -13,8 +13,9 @@ const LINES := {
 	&"alp": "Borç gömülmez. Bekler.",
 	&"kam": "Ben ödedim. Kalan sizindir.",
 	&"han": "Bana verileni aldım.",
+	&"birakilan": "Toprak seni aldı. Tutan kalmadı.",
 }
-const TITLES := {&"alp": "Dikilen Taş", &"kam": "Kayın Alp", &"han": "Alacaklı"}
+const TITLES := {&"alp": "Dikilen Taş", &"kam": "Kayın Alp", &"han": "Alacaklı", &"birakilan": "Bırakılan"}
 const NIGHT := Color("0b0f1c")
 const DAWN := Color("2c3f2f")
 const DEEP := Color("150a0c")
@@ -45,6 +46,8 @@ func _ready() -> void:
 	was_seen = String(ending) in UI.endings_seen
 	line_panel.modulate.a = 0.0
 	panel.hide()
+	if ending == Tutanlar.ENDING and GameManager.is_released:
+		SaveManager.load_game() # Kopuş gecesi bellekteydi
 	hint_label.visible = was_seen
 	hint_label.text = UI.hint([["accept", "atla"]])
 	back_button.pressed.connect(_go_back)
@@ -143,6 +146,46 @@ func _play_han() -> void:
 			_say(LINES[&"han"])
 		await _wait(0.8)
 	await _wait(line_time - 0.6)
+
+
+## Sayılan taşların sonunda yüzü boş taş durur. Ona da bir çentik atılır, yanından yeni bir boş taş çıkar.
+func _play_birakilan() -> void:
+	AudioManager.play_ambience(load("res://assets/audio/ambience/yazi_gece.wav"))
+	_open_shot(["yazi_gece_sky", "yazi_gece_far", "yazi_gece_near"], NIGHT)
+	var row := Node2D.new()
+	_shot.add_child(row)
+	for i in 9:
+		var stone := _add(["balbal", "balbal_2", "balbal_3"][i % 3] if i < 6 else "balbal_damgali", Vector2(-190 + i * 48, GROUND + 2), Vector2(14, 41))
+		stone.reparent(row)
+	var blank := _add("balbal_bos", Vector2(258, GROUND + 2), Vector2(14, 41))
+	blank.reparent(row)
+	row.position.x = 190.0
+	await _wait(0.8)
+	create_tween().tween_property(row, "position:x", -18.0, 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await _wait(5.2)
+	var near := create_tween().set_parallel() # Boş taşa yaklaşılır; yer çizgisi yerinde kalır
+	var focus := Vector2(264, GROUND + 8)
+	near.tween_property(_shot, "scale", Vector2(2, 2), 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	near.tween_property(_shot, "position", -focus, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await _wait(2.8)
+	for i in 3: # Çentik: sayıldı
+		var notch := Line2D.new()
+		notch.width = 1.0
+		notch.default_color = Color("0a0810")
+		notch.points = PackedVector2Array([Vector2(-4 + i, -25), Vector2(0 + i, -26 + i % 2)])
+		notch.position = blank.position + Vector2(0, i * 1.0)
+		notch.z_index = 2
+		row.add_child(notch)
+		AudioManager.play(&"stone_crack")
+		await _wait(0.55)
+	await _wait(0.9)
+	var next := _add("balbal_bos", Vector2(306, GROUND + 46), Vector2(14, 41), &"", true)
+	next.reparent(row)
+	create_tween().tween_property(next, "position:y", GROUND + 2, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	AudioManager.play(&"boulder_roll")
+	await _wait(1.8)
+	_say(LINES[&"birakilan"])
+	await _wait(line_time + 1.8)
 
 
 func _fell(stone: Node2D, side: int) -> void:
@@ -247,13 +290,15 @@ func _show_tally() -> void:
 	var lines := VictoryScreen.summary()
 	for i in range(0, lines.size(), 2):
 		%Tally.text += ("" if i == 0 else "\n") + "     ".join(lines.slice(i, i + 2))
-	%Seen.text = "Görülen sonlar: %d / 3" % UI.endings_seen.size()
+	%Seen.text = "Görülen sonlar: %d / %d" % [UI.endings_seen.size(), SonDamgalari.ORDER.size()]
+	if ending == Tutanlar.ENDING:
+		back_button.text = "Son Ağaca Dön"
 	panel.show()
 	UI.pop_in(panel)
 	back_button.grab_focus()
 
 
-## Kayıt kökün dibinde, seçimden önceki andadır.
+## Kayıt kökün dibinde, seçimden önceki andadır; dördüncü sonda son ağaçtadır.
 func _go_back() -> void:
 	SaveManager.load_game()
 	ScreenFade.change_scene(GameManager.current_level())

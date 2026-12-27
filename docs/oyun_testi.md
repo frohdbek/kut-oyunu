@@ -292,11 +292,11 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-182** Albastı'nın gelişi adım adım kurulsun.
 
 **4. Ölüm ve dördüncü son**
-- [ ] **OT-183** Ölüm sayacı ve zorluğa göre sınır.
-- [ ] **OT-184** Her on ölümde görünür yara (katman, yalnızca görüntü).
-- [ ] **OT-185** Her on ölümde sayısız uyarı, son beşte açık uyarı.
-- [ ] **OT-186** Dördüncü son.
-- [ ] **OT-187** Son ağaca dönüş ve bedeli.
+- [x] **OT-183** Ölüm sayacı ve zorluğa göre sınır.
+- [x] **OT-184** Her on ölümde görünür yara (katman, yalnızca görüntü).
+- [x] **OT-185** Her on ölümde sayısız uyarı, son beşte açık uyarı.
+- [x] **OT-186** Dördüncü son.
+- [x] **OT-187** Son ağaca dönüş ve bedeli.
 
 **5. Yazı ve İngilizce**
 - [ ] **OT-188** Üç yazı takımı önerisi, oyun içi görüntüyle.

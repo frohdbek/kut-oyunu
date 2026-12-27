@@ -142,6 +142,12 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 - Ölünce tüm Kut ölüm yerine düşer; oyuncu son dinlendiği ağaçta dirilir
 - Ölüm yerine tekrar ulaşılırsa Kut geri alınır; yolda tekrar ölünürse kaybolur
 
+### Tutanlar: ölüm sayacı
+- `Tutanlar` (`scripts/story/tutanlar.gd`): alp'i ataları geri çeker, her on ölümde biri susar. Sınır `DifficultyData.deaths`: Zor 40, Orta 50, Kolay 60. Girişteki ölümler sayılmaz, eski kayıt sıfırdan başlar (`GameManager.deaths`). Zorluk değişince son açılmaz, beş uyarılı ölüm kalır (`death_floor`)
+- **Uyarı:** Sayı yazılmaz. Ölüm ekranında ata ışıkları (`AtaIsiklari`) durur, her onda biri söner; diriliş uzar, Asena'nın sıradaki sözü değişir (`asena_word`). Son beş ölümde uyarı açıktır
+- **Yaralar** (`Tutanlar.scar` → `character.gdshader` `scar`): ten solar, yüzde yarık, saçta ak, giyside delik, silahta çentik. Boya katmanıdır, yeni sayfa çizilmez; palet rengini tanır, alp'in ten, saç ya da çelik rengi değişirse gölgelendirici de değişmeli. Alp'i zayıflatmaz
+- **Dördüncü son** (`birakilan`): sınırdaki ölüm `Level._release` ile önce bedeli kaydeder (Kut gider, sayaç 10 geri, `scar_floor` 1), sonra Gözcü Sırtı'nda kopuşu yeniden oynatır (`GirisMetni.SCENES.birakilis`), `SonSahnesi` ile biter. Bu sırada `GameManager.is_released` açıktır, hiçbir şey kaydedilmez. `tests/test_olum.gd`
+
 ### Dinlenme Noktası: Kutsal Ağaç
 - Her bölgenin kendi dinlenme yeri vardır (Bonfire karşılığı); hepsi `SacredTree`, görünüşleri `scenes/objects/rest/` içinde `sacred_tree.tscn`'den türer, çizimleri `tools/environment/rest_places.gd`: Oba'da bez bağlı dilek ağacı, Mezar Yolu'nda ardıçlı mezar, Kurgan Yazısı'nda oba yığını, Kara Orman'da yuvalı kara çam, Tepegöz'ün Mağarası'nda kutlu pınar, Ak Yazı'da ak kayın, Bayterek'te altın kayın, Yer Ucu'nda demir kavak, Tamu'da Erlik'in ocağı. `tests/test_dunya.gd` her bölgenin kendine ait olduğunu denetler
 - Dinlenince: can ve şifa iksiri dolar, düşmanlar yeniden doğar, oyun kaydedilir

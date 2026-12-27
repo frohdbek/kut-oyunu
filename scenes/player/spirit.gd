@@ -29,6 +29,7 @@ var pose := Pose.NONE:
 		pose = value
 		_pose_time = 0.0
 
+var cord := 1.0 ## Bağın bedenden kalan payı; dördüncü sonda kopunca 0'a iner
 var _pose_time := 0.0
 var _time := 0.0
 var _facing := 1
@@ -94,6 +95,9 @@ func home() -> Vector2:
 
 
 func fly(delta: float) -> void:
+	if cord < 1.0: # Bağı kopan ruh kendi uçmaz
+		hold_still()
+		return
 	_rip_left -= delta
 	var wish := Vector2.ZERO
 	if _rip_left <= 0.0:
@@ -245,6 +249,9 @@ func _draw_cord() -> void:
 	var last := start
 	for i in range(1, count + 1):
 		var t := i / float(count)
+		if cord < 1.0 and t < 1.0 - cord + 0.02:
+			last = start.lerp(end, t).round()
+			continue
 		var sway := sin(t * 9.0 - _time * 6.0) * 4.0 * sin(t * PI)
 		var at := (start.lerp(end, t) + side * sway).round()
 		var color := cord_color

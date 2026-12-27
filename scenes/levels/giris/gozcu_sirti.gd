@@ -16,6 +16,7 @@ const WAKE_LINE := 203.0 ## Gün batımının kamerasında zeminin yeri, px
 const MAPS: Dictionary[String, float] = {"giris:harita2": 512.0, "giris:harita3": 1440.0} ## Harita uzadıkça çukurun kaydığı yol, px
 const BOULDER := preload("res://assets/sprites/stalactite_lit.tres")
 const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
+const SON := "res://scenes/ui/son_sahnesi.tscn"
 const ASENA := preload("res://scenes/npcs/asena.tscn")
 const NIGHT := "giris:uyku" ## Uyku ve uyanış (UI.has_scene)
 ## Geçilen sahnede de olması gerekenler: adım → karanlıkta yapılan hâli
@@ -31,6 +32,7 @@ const COLUMN := { ## Bölümün işaretli sütunları, karo
 ## Odaların başı: ağaca kadar ölen alp burada uyanır.
 const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(142, 21), Vector2(187, 22), Vector2(233, 22), Vector2(264, 22),
 		Vector2(274, 22), Vector2(309, 22), Vector2(339, 22)]
+const DUSUS_ROOM := 6 ## Kopuşun odası
 const PIT := Vector2(362, 33) ## Çöken yolun dibi: düşen Kut burada parlar
 
 @export var moods: Array[FloorLook] ## Gece, yanan ufuk
@@ -75,7 +77,9 @@ var _scene_tweens: Array[Tween] = []
 
 
 func _ready() -> void:
-	room = _saved_room()
+	if GameManager.is_released:
+		_relive()
+	room = _saved_room() if not GameManager.is_released else DUSUS_ROOM
 	_shift_old_kut()
 	spawn_point.global_position = ROOMS[room] * TILE
 	super()
@@ -97,6 +101,23 @@ func _ready() -> void:
 	_restore_progress()
 	_remember_dusk()
 	_hold_guard()
+	if GameManager.is_released:
+		pause_menu.process_mode = Node.PROCESS_MODE_DISABLED
+		await get_tree().process_frame
+		play_scene(&"birakilis")
+
+
+## Dördüncü son kopuşun gecesine döner: yalnızca bellekte, kayıt yazılmaz (GameManager.is_released).
+func _relive() -> void:
+	display_name = ""
+	for flag: String in [SCENE + "dusus", COLLAPSED, AWAKE]:
+		GameManager.clear_flag(flag)
+	GameManager.set_flag(SCENE + "manzara")
+	GameManager.armor_id = ""
+	GameManager.weapon_slots = ["", ""]
+	GameManager.active_slot = 0
+	GameManager.checkpoint_level = ""
+	GameManager.asena_word = ""
 
 
 ## Akşam bağlanan at gece yoktur: kazıkta kopuk ip kalmıştır. Yarım kalmış eski girişlerde akşam hiç yaşanmadı.
@@ -177,7 +198,7 @@ func _shift_old_kut() -> void:
 
 ## Yarım kalan oyuna dönünce geride kalanlar açık durur.
 func _restore_progress() -> void:
-	player.is_kut_bound = not _has_seen(&"dusus")
+	player.is_kut_bound = not _has_seen(&"dusus") and not GameManager.is_released # Bu kez alp yaralı hâliyledir
 	hud.get_node(^"TinBar").visible = not player.is_kut_bound
 	if _has_seen(&"dusus"):
 		vadi.fell(true)
@@ -589,8 +610,9 @@ func play_scene(id: StringName) -> void:
 	_scene_tweens.clear()
 	var seen := UI.has_scene(SCENE + id)
 	var beats: Array = GirisMetni.SCENES[&"dusus_kisa" if seen and id == &"dusus" else id]
-	var skip: SceneSkip = null if id == &"gomulme" else SceneSkip.attach(self) # Çukurdaki ölüm üç saniyedir, geçilmez
-	if skip != null and seen and id != &"dusus":
+	var is_last := id == &"birakilis"
+	var skip: SceneSkip = null if id == &"gomulme" or is_last and Tutanlar.ENDING not in UI.endings_seen else SceneSkip.attach(self) # Çukurdaki ölüm üç saniyedir, geçilmez
+	if skip != null and seen and id != &"dusus" and not is_last:
 		skip.is_skipped = true
 	for beat: Dictionary in beats:
 		if skip == null:
@@ -600,6 +622,8 @@ func play_scene(id: StringName) -> void:
 		if not is_inside_tree():
 			return
 		if skip != null and skip.is_skipped:
+			if is_last:
+				break
 			if QUICK.has(StringName(beat.get("do", ""))):
 				call(QUICK[StringName(beat.do)])
 			continue
@@ -617,6 +641,10 @@ func play_scene(id: StringName) -> void:
 					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		if beat.has("line"):
 			_say(beat.line, beat.get("speaker", false))
+	if is_last: # Taşların karesi son sahnesindedir
+		SonSahnesi.ending = Tutanlar.ENDING
+		ScreenFade.change_scene(SON)
+		return
 	if skip != null:
 		if skip.is_skipped:
 			_settle()
@@ -746,6 +774,52 @@ func tear_kut() -> void:
 	_drift = create_tween() # Öbür ışıkların ardından göğe
 	_drift.tween_property(player.spirit, "global_position", player.spirit.home() + Vector2(-26, -128), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	GameFeel.burst(self, player.spirit.home(), player.spirit.target_color)
+
+
+## Ulumanın geldiği yer: bu kez ses yok, ruh asılı kalır, bozkır susar.
+func hold_breath() -> void:
+	player.keep_spirit_out(true)
+	if _drift != null:
+		_drift.kill()
+	AudioManager.play_ambience(null)
+
+
+## Ruhu bedene bağlayan ip kopar, kopan uç bedenden yukarı çözülür.
+func cut_cord() -> void:
+	GameFeel.burst(self, player.spirit.home(), player.spirit.target_color)
+	create_tween().tween_property(player.spirit, "cord", 0.0, 1.5).from(0.98).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+## Tutan yok: alp'in kutu ötekiler gibi göğe çekilir, yükseldikçe bir ışığa döner.
+func rise_away() -> void:
+	AudioManager.play(&"kut_goc")
+	var spirit := player.spirit
+	var mote := Sprite2D.new()
+	mote.texture = KutGocu.LIGHT
+	mote.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	mote.modulate = Color(spirit.target_color, 0.0)
+	mote.scale = Vector2.ONE * 0.5
+	mote.z_index = 5
+	mote.position = spirit.global_position
+	add_child(mote)
+	var way := create_tween().set_parallel()
+	for node: Node2D in [spirit, mote]:
+		way.tween_property(node, "global_position", spirit.global_position + Vector2(-34, -330), 4.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	way.tween_property(spirit.sprite, "modulate:a", 0.0, 1.8).set_delay(1.0)
+	way.tween_property(mote, "modulate:a", 0.9, 1.4).set_delay(0.7)
+	way.tween_property(mote, "scale", Vector2.ONE * 0.16, 2.6).set_delay(1.8)
+
+
+## Boş beden yana devrilir; ruhun gördüğü gök rengi dünyadan çekilir.
+func fall_empty() -> void:
+	player.set_spirit_sight(false)
+	player.visual.play(&"Dead")
+	AudioManager.play_at(&"body_fall", player.global_position)
+
+
+## Asena başını kaldırıp ulur; sesi çıkmaz.
+func howl_mute() -> void:
+	_asena.sprite.play(&"Howl")
 
 
 func show_asena() -> void:

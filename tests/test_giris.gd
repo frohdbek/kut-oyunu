@@ -326,6 +326,8 @@ func _watch_lines() -> void:
 func _test_lines() -> void:
 	var lines: Array[String] = [GirisMetni.UYANIS, GirisMetni.YAY, GirisMetni.KIRIS, GirisMetni.AT_URKTU, "Unutmayan ağaca dokun."]
 	for id: StringName in GirisMetni.SCENES:
+		if id == &"birakilis": # Dördüncü sonda oynar; sözlerini test_olum ölçer
+			continue
 		for beat: Dictionary in GirisMetni.SCENES[id]:
 			if beat.has("line"):
 				lines.append(("— " if beat.has("speaker") else "") + beat.line)

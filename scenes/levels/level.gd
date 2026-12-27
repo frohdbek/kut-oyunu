@@ -182,6 +182,9 @@ func restart() -> void:
 	_reset_enemies()
 	_update_active_tree()
 	_place_kut_pile()
+	if tree != null and not GameManager.asena_word.is_empty():
+		tree.asena.say_next(GameManager.asena_word)
+		GameManager.asena_word = ""
 
 
 ## Atın çağrılabildiği bozkıra ilk gelişte tuşu gösterir: yaya alp yeri görüp yürümeye başlayınca, bir kez (OT-136).
@@ -412,11 +415,15 @@ func _on_kut_collected() -> void:
 
 
 func _on_player_died() -> void:
+	var word := Tutanlar.count()
+	if word == Tutanlar.RELEASED:
+		_release()
+		return
 	GameManager.drop_kut(scene_file_path, player.last_ground_position)
 	SaveManager.save_game()
 	AudioManager.stop_music()
 	AudioManager.play(&"player_death")
-	await death_screen.play()
+	await death_screen.play(word)
 	# Bu bölgede henüz dinlenilmediyse son ağaç başka bölgededir.
 	if _has_travelled and GameManager.current_level() != scene_file_path:
 		ScreenFade.change_scene(GameManager.current_level())
@@ -424,6 +431,18 @@ func _on_player_died() -> void:
 	restart()
 	AudioManager.play_music(music)
 	death_screen.finish()
+
+
+## Tutan kalmadı (OT-186): bedel ödenip kaydedilir, sonra kopuş girişteki yerinde bir daha yaşanır.
+func _release() -> void:
+	pause_menu.process_mode = Node.PROCESS_MODE_DISABLED
+	AudioManager.stop_music()
+	AudioManager.play(&"player_death")
+	await death_screen.play(Tutanlar.RELEASED)
+	Tutanlar.pay()
+	SaveManager.save_game()
+	GameManager.is_released = true
+	ScreenFade.change_scene(GameManager.GOZCU)
 
 
 ## Ölen düşman taşıdığı eşyayı olasılığına göre düşürür. Sahip olunan ya da zaten yerde duran eşya düşmez.
