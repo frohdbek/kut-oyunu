@@ -11,6 +11,8 @@ extends SceneTree
 ##   {"kil": ad, "cik": [[x, y]...]}  kıl köprüyü koşmadan geçer, düşerse `cik` ile çıkıp yeniden dener
 ##   {"kefe": ad, "cik": [x, y]}  terazinin kefesine çıkar, ruhu bırakıp yükselir ("mandal" varsa o arada çözer) · {"adak": ad} · {"taslar": ad}
 ##   {"abra": ad, "tahta": [[x, y]...], "cik": [x, y]}  Abra'nın sırtında geçer, dalınca tahtalara atlar
+##   {"at": ad, "x": sütun}  ata biner, sürer, iner · {"davul": ad}  kökleri kam davuluyla çözer
+##   {"cark": ad, "cik": [x, y]}  dönen yıldızla karşıya · {"bilge": ad}  Yayuçı'nın sorularını okuyup cevaplar
 ##   {"dinlen": ad}  ağaçta dinlenir: can ve kımız dolar
 ##   {"bekle": sn} · {"yer": ad}  bundan sonraki süre bu yere yazılır
 
@@ -28,6 +30,7 @@ var fight_frames := 0
 var puzzle_frames := 0
 var falls := 0 ## Can bitti: ölüm sayılır, olduğu yerden sürer
 var tries := 0 ## Tutmayan zıplayışlar
+var slips := 0 ## Düşüp önceki basamaktan sürülen (`yerinde`)
 var kills := 0
 var ignored := [] ## Yenilemeyip geçilenler
 var places := [] ## [ad, başladığı kare]
@@ -37,6 +40,8 @@ var _left := {} # Artık uğraşılmayan düşmanlar
 var _busy := false
 var _ground := Vector2.ZERO ## Son bastığı sağlam yer
 var _side := 1.0
+var _shunned := [] ## Kılıcın işlemediği, dövüşülmeyip geçilen türler (`kacin`)
+var _chasm := 26.0 ## Bundan derine düşen dipsiz yarığa düşmüştür, karo
 var _on_plank := false ## Çürük tahtadayken durup dövüşülmez
 
 
@@ -81,6 +86,8 @@ func _play(part: Dictionary) -> void:
 	player.respawn(_at(part.basla))
 	_ground = _at(part.basla)
 	_on_plank = false
+	_shunned = part.get("kacin", [])
+	_chasm = float(part.get("yarik", 26.0))
 	player.flask.refill()
 	await _wait(10, false)
 	var stops: Array = part.duraklar
@@ -93,9 +100,24 @@ func _play(part: Dictionary) -> void:
 			for step: Array in part.get("cikis", []): # Çukurun basamağı
 				if _at(step).distance_to(player.global_position) < 90.0 and _at(step).y < player.global_position.y - 8.0:
 					await _hop(step, false)
+			if part.get("yerinde", false) and i > 0: # Uzun tırmanış: önceki basamaktan sürer, düşüş ayrıca sayılır
+				backs += 1
+				slips += 1
+				if backs > 40:
+					stuck = "durağa varılamadı: %s, alp %s" % [stops[i], _cell()]
+					return
+				var k := i - 1
+				while k > 0 and (stops[k] is Dictionary or stops[k] is String):
+					k -= 1
+				player.respawn(_at(stops[k]) + Vector2(0, -2))
+				_ground = _at(stops[k])
+				_on_plank = false
+				await _wait(20)
+				i = k + 1
+				continue
 			var from := _behind(stops, i) # Düştü: en yakın önceki duraktan yeniden tırmanır
 			backs += 1
-			if backs > 10:
+			if backs > int(part.get("geri", 10)):
 				stuck = "durağa varılamadı: %s, alp %s" % [stops[i], _cell()]
 			i = from - 1
 		if stuck != "":
@@ -153,6 +175,14 @@ func _do(stop: Variant) -> void:
 			await _weigh(level.get_node(stop.kefe), stop)
 		elif stop.has("taslar"):
 			await _load_stones(level.get_node(stop.taslar))
+		elif stop.has("at"):
+			await _gallop(level.get_node(stop.at), float(stop.x) * 16.0)
+		elif stop.has("davul"):
+			await _drum(level.get_node(stop.davul))
+		elif stop.has("cark"):
+			await _wheel(level.get_node(stop.cark), stop.cik)
+		elif stop.has("bilge"):
+			await _answer(level.get_node(stop.bilge))
 		elif stop.has("adak"):
 			await _reach(level.get_node(stop.adak))
 			for i in 6:
@@ -240,7 +270,7 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 			held = 0
 			await _step()
 			continue
-		if _must_shelter() or _must_wait_moon():
+		if _must_shelter() or _must_wait_moon() or _is_unlit(stop):
 			_release()
 			await _step()
 			continue
@@ -264,7 +294,7 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 		var edge := grounded and not _floor_ahead(side)
 		_hold(&"move_left", side < 0 and absf(away.x) > 4.0)
 		_hold(&"move_right", side > 0 and absf(away.x) > 4.0)
-		var dash: bool = sprint and absf(away.x) > 70.0 or absf(away.x) > 90.0 and absf(away.y) < 20.0 and player.stamina.current > 30.0
+		var dash: bool = not (stop is String and &"is_lit" in level.get_node(stop)) and sprint and absf(away.x) > 70.0 or absf(away.x) > 90.0 and absf(away.y) < 20.0 and player.stamina.current > 30.0 and not (stop is String and &"is_lit" in level.get_node(stop))
 		_hold(&"roll", dash and i > 0 and not _in_storm()) # Kısa basış takladır: ateşin dibinden kaymasın
 		held -= 1
 		if grounded and held < -3 and (edge and absf(away.x) > 20.0 and away.y < 52.0 and (away.y < 20.0 or leaps < 2) or away.y < -8.0 and absf(away.x) < 24.0 or player.is_on_wall()):
@@ -283,6 +313,14 @@ func _hop(stop: Variant, sprint: bool) -> bool:
 		await _step()
 	_release()
 	return false
+
+
+## Sönük ay basamağının başında, kenarda bekler.
+func _is_unlit(stop: Variant) -> bool:
+	if not stop is String or not player.is_on_floor():
+		return false
+	var node: Node2D = level.get_node(stop)
+	return &"is_lit" in node and not node.is_lit and absf(node.global_position.x - player.global_position.x) > 24.0 and not _floor_ahead(signi(int(node.global_position.x - player.global_position.x)))
 
 
 ## Ay ısırıkken yansı yoktur: gölün başında ya da dalda durup bekler.
@@ -462,6 +500,111 @@ func _weigh(scale: Node2D, stop: Dictionary) -> void:
 
 
 ## Tavandaki taşları ruhla kefeye düşürür, kapının kalkmasını bekler.
+## Ata biner, hendeği ve basamağı zıplayarak `x` sütununa sürer, iner.
+func _gallop(horse: Node2D, x: float) -> void:
+	if not horse.visible or absf(horse.global_position.x - player.global_position.x) > 400.0: # Başka bozkırda ıslıkla gelir
+		await _tap(&"call_horse")
+		for i in 600:
+			await _step()
+			if horse.visible and absf(horse.global_position.x - player.global_position.x) < 40.0:
+				break
+		await _wait(30)
+	await _reach(horse)
+	for i in 20:
+		if player.horse != null:
+			break
+		await _press_interact()
+		await _wait(12)
+	if player.horse == null:
+		stuck = "ata binilemedi, alp %s" % _cell()
+		return
+	var side := signi(int(x - player.global_position.x))
+	var held := 0
+	for i in 60 * 60:
+		if (x - player.global_position.x) * side < 0.0 or player.horse == null:
+			break
+		_hold(&"move_right", side > 0)
+		_hold(&"move_left", side < 0)
+		held -= 1
+		if player.is_on_floor() and held < -3 and (player.is_on_wall() or not _floor_ahead(side)):
+			held = 20
+		_hold(&"jump", held > 0)
+		await _step()
+	_release()
+	await _wait(30)
+	for i in 10:
+		if player.horse == null:
+			break
+		await _press_interact()
+		await _wait(20)
+	_ground = player.global_position
+
+
+func _drum(plug: Node2D) -> void:
+	if not game.spell_slots.has("davul"): # Heybe'nin Kam sekmesinden yuvaya koymanın süresi
+		await _wait(480)
+		game.spell_slots[0] = "davul"
+		game.active_spell = 0
+	for i in 12:
+		if plug.is_open:
+			break
+		_hold(&"spell", true)
+		await _wait(150)
+		_hold(&"spell", false)
+		await _wait(60)
+	if not plug.is_open:
+		stuck = "kökler açılmadı, alp %s, Tin %.0f" % [_cell(), player.tin.current]
+	await _wait(60)
+
+
+## Demir Kazık'ın çevresinde dönen yıldız yaklaşınca atlar, karşıda iner; düşerse çarkın başına tırmanır.
+func _wheel(wheel: Node2D, out: Array) -> void:
+	var start := Vector2(player.global_position)
+	for attempt in 8:
+		var on: Node2D = null
+		for i in 1200:
+			await _step()
+			for step: Node2D in wheel.steps:
+				var away: Vector2 = step.global_position - player.global_position
+				if away.x < -50.0 and away.x > -100.0 and absf(away.y) < 34.0:
+					on = step
+			if on != null:
+				break
+		_on_plank = true
+		if on != null and await _hop(on, false):
+			for i in 1200:
+				await _step()
+				if not player.is_on_floor() or player.global_position.x < 56.8 * 16 and absf(player.global_position.y - 79 * 16) < 40.0:
+					break
+			if player.is_on_floor() and await _hop(out, true):
+				_on_plank = false
+				return
+		tries += 1
+		_on_plank = false
+		_release()
+		print("  çarktan düştü: %s, %.0f sn" % [_cell(), frames / 60.0])
+		player.respawn(start)
+		await _wait(300) # Yeniden tırmanışın payı
+	stuck = "çark geçilemedi, alp %s" % _cell()
+
+
+## Soruları okur (soru başına altı saniye), doğru cevabı seçer.
+func _answer(sage: Node2D) -> void:
+	await _reach(sage)
+	for i in 30:
+		if sage.menu.visible:
+			break
+		await _press_interact()
+		await _wait(20)
+	for answer: int in [1, 0, 2]:
+		await _wait(360)
+		if sage.menu.buttons().size() > answer:
+			sage.menu.choose(answer)
+	await _wait(120)
+	if not sage.is_passed():
+		stuck = "Yayuçı'nın kapısı açılmadı"
+
+
 func _load_stones(scale: Node2D) -> void:
 	var begin := frames
 	for attempt in 5:
@@ -857,7 +1000,7 @@ func _foe() -> Node2D:
 	var best: Node2D = null
 	var nearest := 170.0
 	for foe: Node2D in get_nodes_in_group(&"enemies"):
-		if foe.is_dead() or "arena" in foe or _left.get(foe.get_instance_id(), 0) > frames:
+		if foe.is_dead() or "arena" in foe or _shunned.any(func(kind: String) -> bool: return foe.scene_file_path.contains(kind)) or _left.get(foe.get_instance_id(), 0) > frames:
 			continue
 		if not foe.state_machine.current.name in [&"Idle", &"Rise"] and foe.global_position.distance_to(player.global_position) < nearest \
 				and absf(foe.global_position.y - player.global_position.y) < (110.0 if foe.has_method(&"is_solid") else 40.0):
@@ -950,6 +1093,9 @@ func _step() -> void:
 		if player.global_position.distance_to(_spot) > 500.0:
 			player.respawn(_spot)
 		_spot = player.global_position
+	if not is_instance_valid(player): # Bölüm değişiyor
+		await physics_frame
+		return
 	if player.health.current < 28.0 and not player.is_dead() and player.is_on_floor(): # Gerçek oyuncu burada ölürdü: sayılır, yol sürer
 		falls += 1
 		print("  can bitti: %s, %.0f sn" % [_cell(), frames / 60.0])
@@ -957,7 +1103,7 @@ func _step() -> void:
 		player.flask.refill()
 	if player.is_on_floor() and not _on_plank:
 		_ground = player.global_position
-	elif player.global_position.y > _ground.y + (13.0 if _on_plank else 26.0) * 16.0: # Dipsiz yarık
+	elif player.global_position.y > _ground.y + (13.0 if _on_plank else _chasm) * 16.0: # Dipsiz yarık
 		falls += 1
 		print("  yarığa düştü: %s, %.0f sn" % [_cell(), frames / 60.0])
 		player.respawn(_ground + Vector2(-_side * 24.0, -2))
@@ -1027,6 +1173,8 @@ func _report(road: String) -> void:
 	for i in places.size() - 1:
 		print("  %-34s %5.0f sn  (dövüş %3.0f, düşman %d)" % [places[i][0], (places[i + 1][1] - places[i][1]) / 60.0,
 				(places[i + 1][2] - places[i][2]) / 60.0, places[i + 1][3] - places[i][3]])
+	if slips > 0:
+		print("  düşüp önceki basamaktan sürdü: %d" % slips)
 	print("YOL %s%s: %.0f sn = %.1f dk | dövüş %.0f sn, bulmaca %.0f sn, düşman %d, can bitti %d, tutmayan %d%s%s" % [road, " (koşan)" if is_runner else "",
 			frames / 60.0, frames / 3600.0, fight_frames / 60.0, puzzle_frames / 60.0, kills, falls, tries,
 			", geçilen %s" % [ignored] if not ignored.is_empty() else "", " | TAKILDI: " + stuck if stuck != "" else ""])

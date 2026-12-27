@@ -269,7 +269,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 **Kapanış**
 - [x] **OT-166** Kara Kuş → Erlik yolu 5 dakikaya çıksın, akılda kalan bir yer eklensin.
 - [x] **OT-167** Dönen canların kuyusu: Albastı'nın izleri, uzakta soluk canlar, derinlik; nereye zıplanacağı görünsün.
-- [ ] **OT-168** Domuz → Sarı Albastı ve Tepegöz → Kara Kuş yolları oynanarak ölçülsün.
+- [x] **OT-168** Domuz → Sarı Albastı ve Tepegöz → Kara Kuş yolları oynanarak ölçülsün.
 - [ ] **OT-169** Sağlamlık raporu: kapanış çökmesi, tek kayıtla üç son, zorluk tablosu, metin taraması.
 
 **1. Hatalar**
@@ -471,8 +471,8 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 | Albastı → Yelbegen | 4,5 dk | 5,1 dk | ay gölü, avcının evi |
 | Yelbegen → Tepegöz | 3,5–4,4 dk | 5,1–5,6 dk | peri pınarı, çobanın ocağı, sayım ağılı, devin sepeti |
 | Kara Kuş → Erlik | 3,5–4,0 dk | 4,6–5,6 dk, ortalama 5,2 (altı koşu, OT-166) | alacak terazisi, kara denizin Abra'sı, kıyı, taşların salonu, son kefe |
-| Domuz → Sarı Albastı | tahmin 6,4 dk | ölçülmedi | – |
-| Tepegöz → Kara Kuş | tahmin 5,2 dk | ölçülmedi | – |
+| Domuz → Sarı Albastı | – | 7,5 dk (OT-168) | – |
+| Tepegöz → Kara Kuş | – | yaklaşık 6 dk; dövüşsüz alt sınır 3,9 dk (OT-168) | – |
 
   Deneme oyuncusunun canı bitince yerinde doldurulur (yol başına 1–5 kez).
 
@@ -504,6 +504,7 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-163:** Etkileşim, zıplama ya da onay tuşu 0,9 saniye basılı tutulur. İzlenen sahne ayarlarda durur, yeni oyunda da çıkmaz. Kopuş tek istisna: kut kopmadan oyun ilerlemediği için ikinci oyunda sözsüz ve kısa oynar. Boss'un adının yazıldığı giriş, form geçişleri ve çukurdaki üç saniyelik ölüm geçilmez.
 - **OT-164:** Domuz, Sarı Albastı ve Ulu Arçura'nın yuvası vardı; Tuğrul, Temir Kan ve Yutpa'ya eklendi. Dosya konmazsa bu üçü bugünkü gibi müziksizdir.
 - **OT-166:** Adakların odasından ocağa giden geçidi kapı tutar; yol altından dolanır, kapı ocak yanından açılır. Altı koşunun biri 4,6 dakikada bitti: yolu ezbere bilen, hiç okumayan ve durmayan oyuncu 5 dakikanın altına inebilir. Kara suyun üstteki kuyuya fırlatması ve ölçüm oyuncusunun başa ışınlanması bu arada düzeldi. Hanın Erlik'e önce suret yolladığı küçük bir hikâye eklentisidir.
+- **OT-168:** Domuz → Sarı Albastı üç parçada ölçüldü: domuzdan uykuya 1,0 dk (`test_gun_batimi`), Gözcü Sırtı 3,6 dk (`test_giris`; gölgelerle dövüş hariç), Oba, davul ve tünel 2,9 dk (`yol_olc -- domuz_oba`). Tepegöz → Kara Kuş kat kat oynatılıp toplandı: araç bulut ve ay basamaklarında çok düştüğü için baştan sona tek koşu bitmedi. Dövüşler yaklaşık 140 saniye.
 - **OT-167:** Kuyunun duvarları taş örgüdür: tırnak yarıkları, saç, el izleri, oyuklarda patik, tarak, kundak. Uzakta soluk canlar yükselir; basamakların ucunda mum, sıradaki yere giden yolda kıvılcım izi vardır.
 - **Tepegöz'ün üçüncü kademesi** şimdiki gibi kaldı: dev diz çökünce açılır (kullanıcı onayı).
 
