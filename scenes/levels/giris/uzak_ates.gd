@@ -13,19 +13,33 @@ extends Node2D
 @export var far_tint := Color(0.42, 0.3, 0.4)
 @export var smoke := Color(0.3, 0.2, 0.24, 0.42)
 
+@export var collapse_at := 128.0 ## Alp bu kadar yaklaşınca iskelet çöker, px
+
+const FELL := "giris:cadir_coktu"
+
 var _time := 0.0
+var _surge := 0.0 ## Çöküşün körüklediği alev, 1'den 0'a söner
 
 @onready var body: Node2D = $Govde
 @onready var spark: Sprite2D = $Uzak
+@onready var yurt: AnimatedSprite2D = $Govde/Yurt
+@onready var back: AlevKutlesi = $Govde/ArkaKutle
+@onready var roof: AlevKutlesi = $Govde/DamKutle
 @onready var _lights: Array[Node] = find_children("*", "YerAlevi")
 
 
 func _ready() -> void:
 	process_priority = 201 # Kameradan sonra
+	if GameManager.has_flag(FELL):
+		yurt.play(&"Yikik")
+		_settle(1.0)
 
 
 func _process(delta: float) -> void:
 	_time += delta
+	_surge = move_toward(_surge, 0.0, delta * 0.7)
+	back.strength = 1.0 + 0.55 * _surge
+	_watch_alp()
 	var camera := get_viewport().get_camera_2d()
 	if camera == null:
 		return
@@ -53,6 +67,33 @@ func _process(delta: float) -> void:
 	spark.modulate.a = lerpf(1.0, 0.62, share) * beat * seen # Yanında da gökyüzüne vuran kızıllık kalır
 	spark.scale = Vector2.ONE * lerpf(0.34, 1.9, pow(size, 1.2))
 	queue_redraw()
+
+
+## İskelet, alp yanına varırken gözünün önünde çöker; bir kez olur.
+func _watch_alp() -> void:
+	if yurt.animation != &"Idle":
+		return
+	var alp := get_tree().get_first_node_in_group(&"player") as Node2D
+	if alp == null or absf(alp.global_position.x - global_position.x) > collapse_at:
+		return
+	GameManager.set_flag(FELL)
+	yurt.play(&"Cok")
+	AudioManager.play_at(&"plank_crack", global_position)
+	await get_tree().create_timer(0.42, false, true).timeout
+	_surge = 1.0
+	AudioManager.play_at(&"wood_break", global_position)
+	AudioManager.play_at(&"log_fall", global_position)
+	GameFeel.shake(3.0)
+	GameFeel.spawn_particles(get_parent(), global_position + Vector2(4, -30), 1, Color(1.0, 0.55, 0.16), 26)
+	GameFeel.spawn_dust(get_parent(), global_position + Vector2(20, 0), 1.6)
+	create_tween().tween_method(_settle, 0.0, 1.0, 0.35)
+
+
+## Çatı inince üstündeki alev de iner; arkadaki kütle alçalır.
+func _settle(share: float) -> void:
+	roof.position.y = lerpf(-38.0, -16.0, share)
+	roof.height = lerpf(27.0, 13.0, share)
+	back.height = lerpf(92.0, 60.0, share)
 
 
 ## Uzaktan görünen duman sütunu: dibi kızıl, üstü is.

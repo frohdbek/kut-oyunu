@@ -17,7 +17,7 @@ const SIZES := { ## kare, ayak
 	aski = [Vector2i(72, 66), Vector2(36, 62)], aski_yanik = [Vector2i(72, 66), Vector2(36, 62)],
 	kazan = [Vector2i(44, 48), Vector2(22, 44)], kazan_devrik = [Vector2i(60, 32), Vector2(30, 28)],
 	yarali1 = [Vector2i(130, 304), Vector2(65, 296)], yarali2 = [Vector2i(130, 304), Vector2(65, 296)],
-	alev = [Vector2i(36, 46), Vector2(18, 44)], alev_buyuk = [Vector2i(56, 84), Vector2(28, 82)],
+	cadir = [Vector2i(148, 84), Vector2(70, 80)],
 	eyer = [Vector2i(56, 32), Vector2(28, 28)], eyer_yanik = [Vector2i(56, 32), Vector2(28, 28)], sac = [Vector2i(28, 48), Vector2(8, 46)],
 }
 
@@ -30,23 +30,22 @@ var kind := "devrik":
 
 func _init() -> void:
 	super()
+	rest.fall = 0.0
 	kind = "devrik"
 
 
 func animations() -> Dictionary:
-	return waves(8, 11.0) if kind.begins_with("alev") else super()
+	if kind != "cadir":
+		return super()
+	var falls := [0.0, 0.05, 0.02, 0.16, 0.4, 0.72, 1.0, 0.93, 1.0]
+	return {Idle = {fps = 1.0, loop = true, frames = [pose({fall = 0.0})]}, Yikik = {fps = 1.0, loop = true, frames = [pose({fall = 1.0})]},
+			Cok = {fps = 11.0, loop = false, frames = falls.map(func(fall: float) -> Dictionary: return pose({fall = fall}))}}
 
 
 func draw(canvas: Canvas, p: Dictionary) -> void:
 	match kind:
-		"alev":
-			flame(canvas, Vector2(-5, 0), Vector2(7, 19), p.wave)
-			flame(canvas, Vector2(5, 0), Vector2(8, 26), fposmod(p.wave + 0.4, 1.0))
-			return
-		"alev_buyuk":
-			flame(canvas, Vector2(-11, 0), Vector2(10, 34), fposmod(p.wave + 0.55, 1.0))
-			flame(canvas, Vector2(12, 0), Vector2(10, 38), fposmod(p.wave + 0.3, 1.0))
-			flame(canvas, Vector2(0, 0), Vector2(15, 56), p.wave)
+		"cadir":
+			_burning_yurt(canvas, p.fall)
 			return
 		"devrik": _fallen_giant(canvas)
 		"kovuk": _hollow_giant(canvas)
@@ -352,3 +351,70 @@ func _hair(canvas: Canvas) -> void:
 			var to := from + Vector2(sin(k * 0.4 + i) * 0.9 + 0.55, 2.6)
 			canvas.line(from, to, HAIR[2 if i % 3 == 0 else 1])
 			from = to
+
+
+## Alevin içinde kalan çadır: keçesi yanıp dökülmüş, kafesi ve çatı çubukları karaltı. Araları boştur, ardındaki alev
+## görünür. `fall` 0–1 çöküş: tepe çemberi içeri iner, sağ duvar dışarı açılır, çubuklar kırılır.
+func _burning_yurt(canvas: Canvas, fall: float) -> void:
+	var black := BURNT[0]
+	var edge := BURNT[2]
+	var crown := Vector2(3.0 + 9.0 * fall, -57.0 + 36.0 * fall)
+	var eave := func(x: float) -> Vector2:
+		var right := smoothstep(-10.0, 46.0, x)
+		return Vector2(x + right * 13.0 * fall, -27.0 - 2.0 * sin(x * 0.13) + (6.0 + 13.0 * right) * fall)
+	# Kafes duvar: çapraz çıtalar, yer yer eksik
+	for i in 12:
+		var x := -46.0 + i * 8.3
+		for way: float in [-1.0, 1.0]:
+			if noise(i * 3.0 + way, 2.0) < 0.2 + 0.12 * fall:
+				continue
+			var to: Vector2 = eave.call(clampf(x + way * 15.0, -46.0, 46.0))
+			canvas.line(Vector2(x, 0), to, black)
+			canvas.line(Vector2(x + 1, 0), to + Vector2(1, 0), edge if way > 0.0 else black)
+	for x: float in [-46.0, -13.0, 11.0, 46.0]: # Direkler ve kapı söveleri
+		canvas.capsule(Vector2(x, 0), eave.call(x), 1.7, 1.4, BURNT)
+	# Çatı çubukları
+	for i in 11:
+		var from: Vector2 = eave.call(-45.0 + i * 9.0)
+		var to := crown + Vector2(-9.0 + i * 1.8, 2.0)
+		var middle := from.lerp(to, 0.5) + Vector2((i - 5) * 0.7, -4.0 + 7.0 * fall)
+		if i in [3, 8]: # Kırık çubuk: ucu boşlukta
+			to = middle + Vector2(2.0, 5.0 + 9.0 * fall)
+		elif fall > 0.3 and i in [6, 9]:
+			to = middle + Vector2(-5.0, -11.0)
+		canvas.capsule(from, middle, 1.3, 1.1, BURNT)
+		canvas.capsule(middle, to, 1.1, 0.9, BURNT)
+	for i in 23: # Saçak kuşağı
+		canvas.capsule(eave.call(-46.0 + i * 4.0), eave.call(-42.0 + i * 4.0), 1.6, 1.6, BURNT)
+	canvas.capsule(crown + Vector2(-10, 1.0 - 4.0 * fall), crown + Vector2(10, 1.0 + 5.0 * fall), 2.2, 2.2, BURNT)
+	canvas.line(crown + Vector2(-6, -2), crown + Vector2(7, -5), edge)
+	canvas.line(crown + Vector2(-5, -5), crown + Vector2(8, -1), black)
+	# Yanıp dökülen keçe: solda duvarın yarısı, çatıda iki parça
+	_tatter(canvas, -49.0, -20.0, func(x: float) -> float: return (eave.call(x) as Vector2).y - 1.0, func(x: float) -> float: return -3.0 - 13.0 * _soft(x / 6.0, 0.0, 4.0), 1.0)
+	_tatter(canvas, 27.0, 47.0 + 11.0 * fall, func(x: float) -> float: return (eave.call(minf(x, 46.0)) as Vector2).y, func(x: float) -> float: return -14.0 - 10.0 * _soft(x / 5.0, 2.0, 8.0) + 9.0 * fall, 2.0)
+	_tatter(canvas, -44.0, -12.0, func(x: float) -> float: return lerpf((eave.call(-46.0) as Vector2).y, crown.y, pow((x + 46.0) / 50.0, 0.72)) - 3.0,
+			func(x: float) -> float: return lerpf((eave.call(-46.0) as Vector2).y, crown.y, pow((x + 46.0) / 50.0, 0.9)) + 5.0 + 8.0 * _soft(x / 7.0, 5.0, 3.0), 3.0)
+	for i in 5: # Dökülen çubuklar dipte yığılı
+		var x := 14.0 + i * 11.0 + 6.0 * fall
+		canvas.capsule(Vector2(x - 9.0, -1.0), Vector2(x + 7.0, -3.0 - noise(i, 6.0) * (4.0 + 9.0 * fall)), 1.4, 1.1, BURNT)
+	# Kor: kömürün kıyısında
+	for i in 60:
+		var at := Vector2(-48.0 + 100.0 * noise(i, 31.0), -56.0 * noise(i, 37.0))
+		for step in 2:
+			canvas.dot(at + Vector2(step, 0), EMBER[1 + int(noise(i, 41.0) > 0.7)], true)
+
+
+## Lime lime keçe: üstü `top`, altı `bottom` çizgisinde; kıyısı kor.
+func _tatter(canvas: Canvas, from: float, to: float, top: Callable, bottom: Callable, salt: float) -> void:
+	for i in int(to - from):
+		var x := from + i
+		var high: float = top.call(x)
+		var low: float = bottom.call(x) - 3.0 * noise(x, salt)
+		for y in range(floori(high), ceili(low) + 1):
+			var fold := 0.5 + 0.5 * sin(x * 0.7 + y * 0.12)
+			if _soft(x / 5.0, y / 5.0, salt + 6.0) > 0.76:
+				continue # Yanık delik
+			var tone: Color = BURNT[1 + int(fold > 0.55) + int(fold > 0.9)]
+			if y > low - 1.5:
+				tone = EMBER[2 if noise(x, salt + 2.0) > 0.6 else 1 if noise(x, salt + 2.0) > 0.25 else 0]
+			canvas.dot(Vector2(x, y), tone)

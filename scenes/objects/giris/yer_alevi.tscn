@@ -3,16 +3,13 @@
 [ext_resource type="Script" path="res://scenes/objects/giris/yer_alevi.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
-[ext_resource type="SpriteFrames" path="res://assets/sprites/yg_alev_frames.tres" id="frames"]
+[ext_resource type="Script" path="res://scenes/objects/giris/alev_kutlesi.gd" id="mass"]
 [ext_resource type="Shader" path="res://scenes/objects/world/sparks.gdshader" id="sparks"]
 [ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/ates.wav" id="fire"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="bright"]
-light_mode = 1
 
 [sub_resource type="ShaderMaterial" id="spark"]
 shader = ExtResource("sparks")
@@ -34,12 +31,8 @@ script = ExtResource("flicker")
 energy = 0.9
 reach = 2.4
 
-[node name="Sprite" type="AnimatedSprite2D" parent="."]
-material = SubResource("bright")
-sprite_frames = ExtResource("frames")
-animation = &"Idle"
-centered = false
-offset = Vector2(-18, -44)
+[node name="Alev" type="Node2D" parent="."]
+script = ExtResource("mass")
 
 [node name="Sparks" type="MeshInstance2D" parent="."]
 material = SubResource("spark")

@@ -1,12 +1,13 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/levels/giris/uzak_ates.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/burnt_yurt_lit.tres" id="yurt"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yg_cadir_frames.tres" id="yurt"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 [ext_resource type="PackedScene" path="res://scenes/objects/giris/orman_dekoru.tscn" id="dekor"]
 [ext_resource type="PackedScene" path="res://scenes/objects/giris/yer_alevi.tscn" id="alev"]
-[ext_resource type="Shader" path="res://scenes/objects/world/smoke.gdshader" id="smoke"]
-[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
+[ext_resource type="Shader" path="res://scenes/objects/giris/is_dumani.gdshader" id="smoke"]
+[ext_resource type="Script" path="res://scenes/objects/giris/alev_kutlesi.gd" id="mass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nokta.tres" id="dot"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
@@ -14,8 +15,10 @@ light_mode = 1
 
 [sub_resource type="ShaderMaterial" id="smoke"]
 shader = ExtResource("smoke")
-shader_parameter/tint = Color(0.3, 0.2, 0.22, 0.42)
-shader_parameter/rise = 150.0
+shader_parameter/size = Vector2(340, 250)
+shader_parameter/root = Vector2(110, 0)
+shader_parameter/mouth = 56.0
+shader_parameter/spread = 0.5
 
 [node name="YananCadir" type="Node2D"]
 z_index = -2
@@ -30,50 +33,60 @@ texture = ExtResource("light")
 
 [node name="Govde" type="Node2D" parent="."]
 
-[node name="Duman" type="MeshInstance2D" parent="Govde"]
+[node name="Duman" type="Sprite2D" parent="Govde"]
+z_index = -2
 material = SubResource("smoke")
-position = Vector2(0, -56)
-script = ExtResource("swarm")
-count = 16
-bounds = Rect2(-60, -180, 210, 200)
+position = Vector2(-110, -42)
+scale = Vector2(85, 62.5)
+texture = ExtResource("dot")
+centered = false
+offset = Vector2(0, -4)
 
 [node name="Arka" parent="Govde" instance=ExtResource("alev")]
-position = Vector2(-20, -18)
+position = Vector2(0, -14)
 is_big = true
 
-[node name="Arka2" parent="Govde" instance=ExtResource("alev")]
-position = Vector2(16, -30)
-has_glow = false
-is_big = true
+[node name="ArkaKutle" type="Node2D" parent="Govde"]
+z_index = -1
+script = ExtResource("mass")
+width = 112.0
+height = 92.0
+shoulder = 0.75
+seed = 3.0
 
-[node name="Yurt" type="Sprite2D" parent="Govde"]
-modulate = Color(0.5, 0.36, 0.36, 1)
-texture = ExtResource("yurt")
+[node name="Ic" type="Sprite2D" parent="Govde"]
+modulate = Color(1, 0.45, 0.13, 0.75)
+material = SubResource("add")
+position = Vector2(0, -26)
+scale = Vector2(0.8, 0.55)
+texture = ExtResource("light")
+
+[node name="Yurt" type="AnimatedSprite2D" parent="Govde"]
+sprite_frames = ExtResource("yurt")
+animation = &"Idle"
 centered = false
-offset = Vector2(-56, -79)
+offset = Vector2(-70, -80)
 
 [node name="On" parent="Govde" instance=ExtResource("alev")]
 z_index = 0
 position = Vector2(26, 0)
-is_big = true
-
-[node name="Dam" parent="Govde" instance=ExtResource("alev")]
-position = Vector2(-26, -44)
 has_glow = false
 
-[node name="Dam2" parent="Govde" instance=ExtResource("alev")]
-position = Vector2(14, -52)
-has_glow = false
+[node name="OnKutle" type="Node2D" parent="Govde"]
+position = Vector2(4, 1)
+script = ExtResource("mass")
+width = 104.0
+height = 21.0
+shoulder = 0.9
+seed = 8.0
 
-[node name="Kucuk2" parent="Govde" instance=ExtResource("alev")]
-z_index = 0
-position = Vector2(-10, 0)
-has_glow = false
-
-[node name="Kucuk" parent="Govde" instance=ExtResource("alev")]
-z_index = 0
-position = Vector2(-48, 0)
-has_glow = false
+[node name="DamKutle" type="Node2D" parent="Govde"]
+position = Vector2(-18, -38)
+script = ExtResource("mass")
+width = 46.0
+height = 27.0
+shoulder = 0.6
+seed = 12.0
 
 [node name="Aski" parent="Govde" instance=ExtResource("dekor")]
 z_index = 0

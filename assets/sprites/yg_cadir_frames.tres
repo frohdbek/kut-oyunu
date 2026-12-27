@@ -1,0 +1,99 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/yg_cadir.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/yg_cadir_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Yikik_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 84, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 168, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_1"]
+atlas = SubResource("lit")
+region = Rect2(148, 168, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_2"]
+atlas = SubResource("lit")
+region = Rect2(296, 168, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_3"]
+atlas = SubResource("lit")
+region = Rect2(444, 168, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_4"]
+atlas = SubResource("lit")
+region = Rect2(592, 168, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_5"]
+atlas = SubResource("lit")
+region = Rect2(740, 168, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_6"]
+atlas = SubResource("lit")
+region = Rect2(888, 168, 148, 84)
+
+[sub_resource type="AtlasTexture" id="Cok_7"]
+atlas = SubResource("lit")
+region = Rect2(1036, 168, 148, 84)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Yikik_0")
+}],
+"loop": true,
+"name": &"Yikik",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Cok_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Cok_6")
+}],
+"loop": false,
+"name": &"Cok",
+"speed": 11.0
+}]
