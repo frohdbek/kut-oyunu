@@ -104,8 +104,5 @@ Kam sonunun yolu ondan geçer. Kısa konuşur, görev listesi vermez.
 - **Nasıl açılır:** Girişten sonraki ölümler sayılır. Sınır Zor 40, Orta 50, Kolay 60. Oyuncuya sayı söylenmez; ölüm ekranında ata ışıkları söner, alp yaralanır, Asena'nın sözü değişir, son beş ölümde uyarı açıktır.
 - **Sahne:** Girişteki kopuşun aynısı, aynı kadraj ve ışıkla; yalnızca uluma yoktur. Ardından sayılan taşlar ve yüzü boş taş.
 - **Sonrası:** Son ağaca dönülür. Taşınan Kut gider, en ağır yara kalır, sayaç 10 geri çekilir. Damgası ana menüdedir: kopan ip.
-- **Son söz seçenekleri** (oyunda şimdilik birincisi):
-  1. *"Toprak seni aldı. Tutan kalmadı."*
-  2. *"Biri seni bırakmıyordu. Bıraktı."*
-  3. *"Toprak bekledi. Eller yoruldu."*
+- **Son söz** (seçildi): *"Toprak seni aldı. Tutan kalmadı."*
 - **Kaynak:** Ataların kamı tutması kam sınavından gelir (`docs/kaynakca.md`); her ölümde yorulmaları ve bırakmaları `[UYDURMA]`.

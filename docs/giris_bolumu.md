@@ -27,6 +27,25 @@ Bölüm **batıya, güneşe doğru** akar (sağdan sola): gözcü ateşi obanın
 
 > **5. turda değişenler (OT-128 – OT-134, 2026-12-26).** Aşağıdaki plan ilk hâlidir. İpucu artık engelden hemen önce çıkar. Balballar uyanmaz, yerlerinde uzaktan görülen üç gölge durur. Kayının devrilişi, obanın kutlarının göğe çekilişi, alp'in kutunun kopuşu ve yangın tek bir doruk sahnesindedir (köprüden sonra). Yayın adı Kırık Yay'dır. Oba'ya varış ayrı sahnedir.
 
+## Yeniden kuruluş 2 (OT-190 – OT-195, 2026-12-27)
+
+Harita: `docs/giris_haritasi.svg`. Soldan sağa: **kilitli orman → nöbet yeri → bozkır → alp'in çadırı → yanmış orman → yağmalanmış Oba**. Aşağıdaki odaların sırası ve dersleri aynıdır, engellerin görünüşü değişti.
+
+| Ders | Eskiden | Şimdi |
+|---|---|---|
+| Zıpla, in | Toprak basamak, iskele | Sökülmüş çam: kütük, kök tablası, gövde (`devrik_cam.tscn`) |
+| Takla, geri takla | Kaya geçidi, düşen kaya | Ağaçlara takılmış iki gövde; birinden kütük sarkar, öbüründen yanan parça düşer, dal yığınını yıkar |
+| Hafif, ağır, havadan | Üç kazık | Üç kuru ağaç: ince, budaklı, kovuk |
+| Blok, savuşturma | Taş köprü | İki dere yarığının arası |
+| Beden ve ruh | Taş kemer | İki yaşlı ağacın kovuğu (`kovuk_agac.tscn`) |
+| İlk ölüm | Tavandan kaya | Çöken dere kıyısı, üstüne yanan gövde |
+| At | Bozkır | Yakılıp ezilmiş geniş yol |
+
+- **Alp'in çadırı:** Akşam ocağı tüter, kazanı, eyeri, kaftanı yerindedir (`alp_cadiri.tscn`). Gece aynı yerde yanar (`yanan_cadir.tscn`, `UzakAtes`): kızıllığı ölü domuzdan sonra ufukta belirir, yaklaştıkça büyür. Yaya yol 63 saniyedir.
+- **Orman:** Akşam geçilmez (`OrmanSiniri`). Gece ortasından bir yarık açılmıştır; derinliğini `YanginOrmani` çizer, açıklıklarda (`clearings`) duman çekilir, ufuktaki oba görünür.
+- **Sol orman:** Hep kilitli. Girişindeki iki gövdede Mezar Yolu'ndaki tırnak izleri ve saç vardır; hiçbir yerde açıklanmaz.
+- **Kayıtlar:** `giris:harita4` eski kayıttaki yeri 330 sütun kaydırır; çadıra varan (`giris:cadir`) orada uyanır.
+
 ## Yeniden kuruluş (OT-174 – OT-180)
 
 - Gün batımında sola, geceden sonra sağa: iki bölüm aynı bozkırdır. Nöbet yeri yolun batı ucu, ardı geçilmez ormandır.

@@ -119,7 +119,13 @@ Han, adak, kayının önemi ve alp'in adı burada da anılmaz. Korlar için söz
 Sözler `GirisMetni.NOBET_YERI` ve `ORMAN` içindedir. Yarmak, Kut, güçlenme ve Kut'u geri alma ipuçları girişten çıktı,
 `scenes/levels/oba/oba_dersleri.gd` içindedir.
 
-## 6. Uygularken
+## 6. Çadır ve orman (OT-190 – OT-195)
+
+- Doğudaki sık orman, akşam: "Orman burada sık. Geçilmez." · "Oba ormanın ardında. Yol yok."
+- Yanan çadır, bakılınca: "Kazan devrilmiş. İçindeki daha soğumamış." · "Yedek kaftanın. Yarısı duruyor."
+- Yer değiştiği için bir iki sözcüğü değişenler: "**Ağaçların** arasında birileri duruyor. Obadan değiller." · "**Gövdeden** aşağı in" · "**Gövde** düşüyor!" · "Bu **gövdeyi** hafif vuruş kırmaz"
+
+## 7. Uygularken
 - Sözlerin çoğu tek dosyada: `scenes/levels/giris/giris_metni.gd`. Açılış `scenes/ui/intro.gd` içinde.
 - İki yerde küçük kod gerekir: ateşin başındaki ilk söz ve dirilişten sonra Asena'nın ikinci sözü. İkincisi yalnızca ilk ölümden sonra duyulur.
 - Kiriş artık köprüyü indiren son okla birlikte kopar: söz, ardından gelen düşüş sahnesiyle yarıda kesilmesin.

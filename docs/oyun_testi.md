@@ -299,6 +299,12 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-187** Son ağaca dönüş ve bedeli.
 
 **5. Yazı ve İngilizce**
+- [x] **OT-190** Alp'in kendi çadırı: oyun orada başlar.
+- [x] **OT-191** Sol ormanda tırnak izleri ve saç.
+- [x] **OT-192** Gece yaya dönüş, uzakta büyüyen kızıllık, yanan çadır.
+- [x] **OT-193** Sağ ormanın yarığı ve ormanın içindeki eğitim.
+- [x] **OT-194** Kopuş ormanın açıklığında; orman Oba'nın girişine çıkar.
+- [x] **OT-195** Ufuktaki obada okunur çadırlar, kapılardan ışık, ince duman.
 - [ ] **OT-188** Üç yazı takımı önerisi, oyun içi görüntüyle.
 - [ ] **OT-189** İngilizce.
 
