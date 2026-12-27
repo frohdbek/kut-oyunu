@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/ak_yurt_lit.tres" id="yurt"]
+[ext_resource type="PackedScene" path="res://scenes/objects/giris/orman_dekoru.tscn" id="dekor"]
+[ext_resource type="PackedScene" path="res://scenes/objects/giris/yer_alevi.tscn" id="alev"]
+[ext_resource type="Shader" path="res://scenes/objects/world/smoke.gdshader" id="smoke"]
+[ext_resource type="Script" path="res://scenes/objects/world/swarm.gd" id="swarm"]
+
+[sub_resource type="ShaderMaterial" id="smoke"]
+shader = ExtResource("smoke")
+shader_parameter/tint = Color(0.46, 0.34, 0.37, 0.42)
+shader_parameter/rise = 110.0
+
+[node name="AlpCadiri" type="Node2D"]
+z_index = -2
+
+[node name="Yurt" type="Sprite2D" parent="."]
+texture = ExtResource("yurt")
+centered = false
+offset = Vector2(-56, -73)
+
+[node name="Tunduk" type="MeshInstance2D" parent="."]
+material = SubResource("smoke")
+position = Vector2(0, -72)
+script = ExtResource("swarm")
+count = 9
+bounds = Rect2(-60, -140, 190, 160)
+
+[node name="Aski" parent="." instance=ExtResource("dekor")]
+z_index = 0
+position = Vector2(88, 0)
+kind = "aski"
+
+[node name="Ates" parent="." instance=ExtResource("alev")]
+z_index = 0
+position = Vector2(-82, 0)
+scale = Vector2(0.6, 0.5)
+
+[node name="Kazan" parent="." instance=ExtResource("dekor")]
+z_index = 0
+position = Vector2(-82, 0)
+kind = "kazan"
+
+[node name="Buhar" type="MeshInstance2D" parent="."]
+material = SubResource("smoke")
+position = Vector2(-82, -24)
+script = ExtResource("swarm")
+count = 6
+bounds = Rect2(-60, -140, 190, 160)
+
+[node name="Eyer" parent="." instance=ExtResource("dekor")]
+z_index = 1
+position = Vector2(-42, 1)
+kind = "eyer"

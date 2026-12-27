@@ -7,11 +7,11 @@ extends RefCounted
 const LESSONS := {
 	yuru = [0.3, "{move_left} {move_right}: Yürü"],
 	zipla = [0.0, "{jump}: Zıpla"],
-	in_asagi = [0.0, "{move_down} + {jump}: Tahtadan aşağı in"],
+	in_asagi = [0.0, "{move_down} + {jump}: Gövdeden aşağı in"],
 	takla = [0.0, "{roll}: Takla at. Yuvarlanırken kütük değmez"],
-	geri_takla = [0.0, "Kaya düşüyor! Geri yön + {roll}: Geri takla at"],
+	geri_takla = [0.0, "Gövde düşüyor! Geri yön + {roll}: Geri takla at"],
 	hafif = [0.0, "{light_attack}: Hafif saldırı"],
-	agir = [0.0, "{heavy_attack}: Ağır saldırı. Bu kazığı hafif vuruş kırmaz"],
+	agir = [0.0, "{heavy_attack}: Ağır saldırı. Bu gövdeyi hafif vuruş kırmaz"],
 	hava = [0.0, "{jump}, havadayken {light_attack}: Havadan vur"],
 	golge = [0.0, "{light_attack} üst üste: Üçüncü vuruş yere serer"],
 	dayaniklilik = [0.0, "Yeşil bar dayanıklılığın. Vurdukça azalır, bekleyince dolar"],
@@ -67,6 +67,12 @@ const NOBET_YERI: Dictionary[String, Array] = {
 	Cadir = ["Yatak soğuk. Eyer duruyor, at yok."],
 }
 const ORMAN: Array[String] = ["Ağaçlar sık. İçeride ışık yok.", "Orman yol vermiyor. Oba öbür yanda."] ## Batıdaki orman
+const DOGU_ORMANI: Array[String] = ["Orman burada sık. Geçilmez.", "Oba ormanın ardında. Yol yok."] ## Alp'in çadırının doğusu, akşam
+## Alp'in yanan çadırı: akşam gördüğü eşyalar
+const CADIR: Dictionary[String, Array] = {
+	CadirKazan = ["Kazan devrilmiş. İçindeki daha soğumamış."],
+	CadirAski = ["Yedek kaftanın. Yarısı duruyor."],
+}
 const NOBET := "Bu gece nöbet senin. Aşağıda oba uyuyor." ## İlk uyanış, bölümün adı silinince
 const UYANIS := "Nöbette uyuyakaldın. Aşağıda oba uyuyor." ## Gün batımından gelenin ilk sözü
 const YAY := "Kırık Yay. Üst kolu çatlak, iple sarılmış. Birkaç atış ya dayanır ya dayanmaz."
@@ -87,7 +93,7 @@ const SCENES := {
 	],
 	golgeler = [
 		{at = 0.1, look = Vector2(190, -10)},
-		{at = 1.5, line = "Taşların arasında birileri duruyor. Obadan değiller."},
+		{at = 1.5, line = "Ağaçların arasında birileri duruyor. Obadan değiller."},
 		{at = 3.0, look = Vector2.ZERO},
 		{at = 1.1},
 	],

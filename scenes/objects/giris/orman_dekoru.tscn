@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/giris/orman_dekoru.gd" id="1"]
+
+[node name="OrmanDekoru" type="Sprite2D"]
+z_index = -4
+script = ExtResource("1")

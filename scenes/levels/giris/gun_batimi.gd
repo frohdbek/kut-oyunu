@@ -13,7 +13,7 @@ const AT_BOAR := "giris:gb:domuz"
 const WIDTH := 1749.0 ## Haritanın eni, karo
 ## Obadan uzaklık, karo (sağ kenardan sola). `gun_batimi_ot93.js` ile aynıdır.
 const AT := {
-	basla = 24.0, suru = 92.0, sinir = 130.0, kos = 118.0, yoldas = 150.0, ayril = 268.0, hendek = 330.0, dere = 430.0, sirt = 560.0, sirt_son = 640.0,
+	basla = 24.0, suru = 52.0, sinir = 130.0, kos = 118.0, yoldas = 150.0, ayril = 268.0, hendek = 330.0, dere = 430.0, sirt = 560.0, sirt_son = 640.0,
 	talim = 712.0, talim_son = 806.0, yoldas2 = 822.0, ayril2 = 900.0, hendek2 = 858.0, hendek3 = 925.0, hendek4 = 941.0, urku = 1004.0,
 	sessiz = 1018.0, iz = 1064.0, uzak = 1100.0, uzak2 = 1158.0, uzak3 = 1194.0,
 	domuz = 1216.0, arena_son = 1310.0, yildiz = 1350.0, gecit = 1660.0, ates = 1741.5,

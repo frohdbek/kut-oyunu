@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/gb_orman_on.png" id="orman_on"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lore_spot.tscn" id="lore"]
+[ext_resource type="PackedScene" path="res://scenes/objects/giris/orman_dekoru.tscn" id="dekor"]
 
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
@@ -29,10 +30,20 @@ position = Vector2(-560, 28)
 texture = ExtResource("orman")
 centered = false
 
+[node name="Yarali1" parent="." instance=ExtResource("dekor")]
+position = Vector2(-92, 320)
+kind = "yarali1"
+
+[node name="Yarali2" parent="." instance=ExtResource("dekor")]
+position = Vector2(-164, 320)
+kind = "yarali2"
+
 [node name="OrmanOn" type="Sprite2D" parent="."]
 z_index = 8
 position = Vector2(-600, 40)
 texture = ExtResource("orman_on")
+region_enabled = true
+region_rect = Rect2(0, 0, 556, 300)
 centered = false
 
 [node name="Geri" type="Node2D" parent="."]

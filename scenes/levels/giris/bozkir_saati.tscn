@@ -63,42 +63,42 @@ offset = Vector2(-76, -137)
 
 [node name="Ocak1" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(-66, -1)
-scale = Vector2(0.16, 0.13)
+position = Vector2(-118, 44)
+scale = Vector2(0.13, 0.14)
 texture = ExtResource("isik")
 
 [node name="Ocak2" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(-34, -17)
-scale = Vector2(0.16, 0.13)
+position = Vector2(-66, 29)
+scale = Vector2(0.13, 0.14)
 texture = ExtResource("isik")
 
 [node name="Ocak3" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(12, -6)
-scale = Vector2(0.16, 0.13)
+position = Vector2(12, 28)
+scale = Vector2(0.13, 0.14)
 texture = ExtResource("isik")
 
 [node name="Ocak4" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(46, -18)
-scale = Vector2(0.22, 0.18)
+position = Vector2(68, 28)
+scale = Vector2(0.13, 0.14)
 texture = ExtResource("isik")
 
 [node name="Ocak5" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(68, -2)
-scale = Vector2(0.16, 0.13)
+position = Vector2(-34, 7)
+scale = Vector2(0.13, 0.14)
 texture = ExtResource("isik")
 
 [node name="Ocak6" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(110, -8)
-scale = Vector2(0.16, 0.13)
+position = Vector2(46, 6)
+scale = Vector2(0.13, 0.14)
 texture = ExtResource("isik")
 
 [node name="Ocak7" type="Sprite2D" parent="Oba/Lamps"]
 material = SubResource("add")
-position = Vector2(-118, 3)
-scale = Vector2(0.16, 0.13)
+position = Vector2(110, 35)
+scale = Vector2(0.13, 0.14)
 texture = ExtResource("isik")

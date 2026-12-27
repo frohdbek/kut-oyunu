@@ -128,6 +128,11 @@ static func _yurt(image: Image, foot: Vector2, half: float) -> void:
 				value += 0.45
 			elif -y > wall - 1.2:
 				value -= 1.3 # Kuşak
+			if half > 7.5: # Kenar çizgisi: çadır alacakaranlıkta da yamaçtan ayrılır
+				if absf(across) > 0.94 or across > 0.0 and y < int(-high) + 1:
+					value = 0.0
+				elif y < int(-high) + 2:
+					value = 3.2
 			image.set_pixelv(Vector2i(foot) + Vector2i(x, y), _shade(FELT, value, x + int(foot.x), y + int(foot.y)))
 	var door := maxi(int(half * 0.16), 1)
 	image.fill_rect(Rect2i(int(foot.x) - door, int(foot.y - wall * 0.8), door * 2, int(wall * 0.8) + 1), FELT[0])

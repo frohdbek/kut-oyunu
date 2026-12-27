@@ -21,6 +21,8 @@ extends Node2D
 @export var massif_shrink := 0.74
 @export var haze := Color(1.0, 0.9, 0.76) ## Uzaklık pusu; oba uzaklaştıkça ona karışır
 @export var smoke := Color(0.52, 0.45, 0.47, 0.5)
+@export var day_smoke := Color(0.4, 0.27, 0.3, 0.62) ## Aydınlık gökte duman koyu görünür
+@export var night_yurts := Color(0.5, 0.55, 0.86)
 @export var lamp := Color(1.0, 0.72, 0.36)
 
 var hour := 0.0 ## 0 ikindi sonu, 0.6 güneş ufka değer, 1 gece
@@ -44,11 +46,15 @@ var _time := 0.0
 @onready var kayin: CanvasItem = $Oba/Kayin
 @onready var lamps: Node2D = $Oba/Lamps
 
-const SMOKES: Array[Vector2] = [Vector2(-66, -16), Vector2(-34, -20), Vector2(12, -8), Vector2(46, -16), Vector2(84, -14)] ## Tüten ocaklar
+const SMOKES: Array[Vector2] = [Vector2(-118, 30), Vector2(-66, 12), Vector2(12, 10), Vector2(68, 13), Vector2(-34, -6), Vector2(46, -7), Vector2(110, 22)] ## Işığı yanan çadırların tündükleri
+
+var _marks := Node2D.new() ## Duman ve kapı ışıkları çadırların önünde çizilir
 
 
 func _ready() -> void:
 	process_priority = 200 # Kameradan sonra
+	add_child(_marks)
+	_marks.draw.connect(_draw_marks)
 
 
 func _process(delta: float) -> void:
@@ -71,13 +77,13 @@ func _process(delta: float) -> void:
 	massif.scale = Vector2.ONE * lerpf(1.0, massif_shrink, slide)
 	var tint := oba_tints.sample(hour)
 	var fog := haze * far.modulate
-	skirt.modulate = tint.darkened(0.3 * (1.0 - slide)).lerp(fog, slide * 0.26)
+	skirt.modulate = tint.darkened(0.3 * (1.0 - slide)).lerp(fog, slide * 0.26).lerp(night_yurts, 0.55 * smoothstep(0.8, 1.0, hour)) # Ak keçe ay ışığında seçilir
 	massif.modulate = tint.lerp(fog, 0.12 + slide * 0.14)
 	middle.modulate = near_tints.sample(hour)
 	var geese := _back.get_node_or_null(^"Geese") as CanvasItem
 	if geese != null: # Kuşlar karanlıkta konar
 		geese.modulate.a = 1.0 - smoothstep(0.72, 0.9, hour)
-	queue_redraw()
+	_marks.queue_redraw()
 	kayin.modulate = kayin_tints.sample(hour)
 	var lit := smoothstep(0.62, 0.86, hour)
 	var out := asleep * (lamps.get_child_count() - 1)
@@ -86,12 +92,16 @@ func _process(delta: float) -> void:
 		light.modulate = Color(lamp, lit * (1.0 - clampf(out - (i * 3 + 1) % 7, 0.0, 1.0)) * (0.8 if UI.is_calm() else 0.68 + 0.14 * sin(_time * (4.0 + i) + i * 2.1)))
 
 
-## Ocakların dumanı: eteğin üstünde ince ince yükselir, rüzgârla doğuya yatar.
-func _draw() -> void:
-	var tint := smoke * oba_tints.sample(hour).lerp(Color.WHITE, 0.4)
+## Her çadırın tündüğünden ince duman yükselir, rüzgârla doğuya yatar; akşam kapısından ocağının ışığı görünür.
+func _draw_marks() -> void:
+	for light: Sprite2D in lamps.get_children():
+		var size := maxf(oba.scale.x, 0.4)
+		var door := to_local(light.global_position)
+		_marks.draw_rect(Rect2((door + Vector2(-1.5, -1.5) * size), Vector2(3.0, 5.0) * size), Color(1.0, 0.86, 0.52, light.modulate.a * 1.2))
+	var tint := day_smoke.lerp(smoke * oba_tints.sample(hour).lerp(Color.WHITE, 0.4), smoothstep(0.35, 0.8, hour))
 	for i in SMOKES.size():
 		var root := to_local(oba.to_global(SMOKES[i]))
 		for j in 22:
 			var rise := fposmod(j / 22.0 + _time * 0.035 + i * 0.31, 1.0)
 			var at := root + Vector2(rise * rise * 26.0 + sin(rise * 7.0 + _time * 0.5 + i * 2.0) * 2.4 * rise, -rise * 58.0) * oba.scale.x
-			draw_rect(Rect2(at, Vector2(1.0 + rise * 2.0, 2.0) * maxf(oba.scale.x, 0.5)), Color(tint, smoke.a * (1.0 - rise) * smoothstep(0.0, 0.1, rise)))
+			_marks.draw_rect(Rect2(at, Vector2(1.0 + rise * 2.0, 2.0) * maxf(oba.scale.x, 0.5)), Color(tint, tint.a * (1.0 - rise) * smoothstep(0.0, 0.1, rise)))

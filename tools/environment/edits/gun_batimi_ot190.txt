@@ -1,0 +1,11 @@
+# OT-190: alp'in kendi çadırı bozkırın doğu ucunda, tek başına; doğusunda geçilmeyen sık orman. Yılkı çadırın yanında otlar
+remove AkCadir1
+remove AkCadir2
+remove AgilTugu
+remove AgilYayik
+remove AgilKova
+fill 1749 26 1774 39 #
+add AlpCadiri res://scenes/levels/giris/alp_cadiri.tscn 27724 416
+add DoguOrmani res://scenes/levels/giris/orman_siniri.tscn 27900 416
+move BozAt 27400 416
+set AtAlistirma range_to=27440.0
