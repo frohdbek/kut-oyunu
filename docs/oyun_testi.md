@@ -279,13 +279,13 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-173** Davul ve eşya isteyen bütün yerler: hangi tuş, hangi sekme, ne yapılacak, adım adım.
 
 **2. Giriş baştan**
-- [ ] **OT-174** Oba dağın eteğine gerçekten otursun.
-- [ ] **OT-175** Arka plan derinlikle aksın; oba sağda uzaklaşsın, ateş solda yaklaşsın.
-- [ ] **OT-176** Göçmen kuşlar gerçekçi olsun.
-- [ ] **OT-177** Nöbet yeri büyüsün ve zenginleşsin.
-- [ ] **OT-178** Sol uç sık, karanlık orman olsun; alp geri dönsün.
-- [ ] **OT-179** Gece aynı bozkırdan sağa dönülsün; engeller bozkırın parçası olsun.
-- [ ] **OT-180** Yarmak, Kut ve gelişim dersleri Oba'nın başına taşınsın.
+- [x] **OT-174** Oba dağın eteğine gerçekten otursun.
+- [x] **OT-175** Arka plan derinlikle aksın; oba sağda uzaklaşsın, ateş solda yaklaşsın.
+- [x] **OT-176** Göçmen kuşlar gerçekçi olsun.
+- [x] **OT-177** Nöbet yeri büyüsün ve zenginleşsin.
+- [x] **OT-178** Sol uç sık, karanlık orman olsun; alp geri dönsün.
+- [x] **OT-179** Gece aynı bozkırdan sağa dönülsün; engeller bozkırın parçası olsun.
+- [x] **OT-180** Yarmak, Kut ve gelişim dersleri Oba'nın başına taşınsın.
 
 **3. Oba ve Albastı**
 - [ ] **OT-181** Bezirgan karanlık ve şüpheli olsun.

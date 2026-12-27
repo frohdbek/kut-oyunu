@@ -19,6 +19,7 @@ const AT := {
 	domuz = 1216.0, arena_son = 1310.0, yildiz = 1350.0, gecit = 1660.0, ates = 1741.5,
 }
 const SIT := 28.0 ## Alp ateşin bu kadar doğusunda oturur, px; Gözcü Sırtı'nda da oradadır
+const ASLEEP := 0.62 ## Gece yanmayı sürdüren birkaç ocak obanın yerini gösterir
 const EMBERS := 0.4 ## Uyurken ateş bu kadar kısılır
 const HOURS: Array[Vector2] = [Vector2(24, 0.0), Vector2(130, 0.08), Vector2(560, 0.36), Vector2(640, 0.42), Vector2(1004, 0.6), Vector2(1200, 0.72), Vector2(1310, 0.74), Vector2(1600, 1.0)]
 
@@ -59,8 +60,8 @@ var _seen_moves := {}
 var _boar_hits := 0
 var _edge_told := -INF
 var _is_way_shown := false
-var _far_fire := UzakAtes.new()
 
+@onready var _far_fire: NobetYeri = $NobetYeri
 @onready var view: BozkirKamerasi = $Kamera
 @onready var clock: BozkirSaati = $Saat
 @onready var herd: YilkiSurusu = $Yilki
@@ -81,7 +82,7 @@ func _ready() -> void:
 	SceneBars.back_with_strip(line_label, bars[1])
 	player.is_kut_bound = true
 	player.ride_guard_bonus = 1
-	add_child(_far_fire)
+	_far_fire.strength = 0.0
 	arena.embers_shown.connect(_darken)
 	(arena.boss as YabanDomuzu).move_started.connect(func(move: StringName) -> void: _seen_moves[move] = _seen_moves.get(move, 0) + 1)
 	(arena.boss as YabanDomuzu).health.changed.connect(func(current: float, most: float) -> void: _boar_hits += int(current < most))
@@ -199,9 +200,6 @@ func _run_events() -> void:
 	if GameManager.has_flag(BOAR) and not _is_way_shown and not arena.is_blocked() and not arena.is_fighting:
 		_is_way_shown = true
 		_show_way()
-	_far_fire.share = clampf(inverse_lerp(AT.arena_son, AT.gecit, progress()), 0.0, 1.0)
-	if progress() > AT.gecit - 12.0:
-		_far_fire.strength = move_toward(_far_fire.strength, 0.0, 0.02)
 	_try_sleep()
 
 
@@ -243,7 +241,7 @@ func _show_way() -> void:
 	if turns:
 		look.tween_property(player.camera, "position:x", player.camera_rest.x - 96.0, 1.5)
 	look.tween_callback(_far_fire.appear)
-	look.tween_interval(UzakAtes.KINDLE_TIME + FIRE_SEEN)
+	look.tween_interval(NobetYeri.KINDLE_TIME + FIRE_SEEN)
 	look.tween_callback(_say.bind(GirisMetni.ATES_UZAK))
 	if turns:
 		look.tween_interval(2.2)
@@ -364,7 +362,7 @@ func _hand_over() -> void:
 ## Alp ateşin yanında attan inince at bağlanır, alp oturur, uyuyakalır. Gece aynı kamerada ilerler; at ürküp ipini koparır.
 ## Ekran hiç kararmaz: Gözcü Sırtı aynı yerin gecesidir ve son karenin altında açılır.
 func _try_sleep() -> void:
-	if _is_sleeping or absf(progress() - AT.ates) > 5.5 or not player.is_on_floor():
+	if _is_sleeping or absf(progress() - AT.ates) > 5.5 or player.guided != 0.0 or not player.is_on_floor():
 		return
 	if player.horse != null:
 		return
@@ -378,7 +376,6 @@ func _sleep() -> void:
 	hud.set_cinematic(true)
 	slide_bars(1.0)
 	ScreenFade.preload_scene(GameManager.GOZCU)
-	_far_fire.strength = 0.0
 	var peg: Node2D = $AtKazigi
 	horse.lead(peg.global_position.x + 26.0, 46.0, func() -> void:
 		horse._wait()
@@ -400,7 +397,7 @@ func _sleep() -> void:
 	# Ateş çöker, obanın ocakları tek tek söner, yıldızlar artar
 	var night := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	night.tween_property(self, "_hour_floor", 1.0, 4.0).from(clock.hour)
-	night.tween_property(clock, "asleep", 1.0, 6.5).set_delay(1.0)
+	night.tween_property(clock, "asleep", ASLEEP, 6.5).set_delay(1.0)
 	night.tween_property(fire.get_node(^"Glow"), "lit", EMBERS, 6.0).set_delay(1.0)
 	night.tween_property(fire.get_node(^"Sprite"), "scale", Vector2.ONE * (0.55 + EMBERS * 0.4), 6.0).set_delay(1.0)
 	await skip.wait(3.4)

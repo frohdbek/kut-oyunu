@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/giris/olu_domuz.gd" id="script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yaban_domuzu_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/yaban_domuzu_glow_frames.tres" id="glow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+light_mode = 1
+
+[node name="OluDomuz" type="Node2D"]
+z_index = -1
+script = ExtResource("script")
+
+[node name="Beden" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("frames")
+animation = &"Dead"
+centered = false
+offset = Vector2(-74, -100)
+
+[node name="Kor" type="AnimatedSprite2D" parent="."]
+material = SubResource("add")
+sprite_frames = ExtResource("glow")
+animation = &"Dead"
+centered = false
+offset = Vector2(-74, -100)
+
+[node name="Hale" type="Sprite2D" parent="."]
+modulate = Color(1, 0.4, 0.14, 0.2)
+texture_filter = 2
+material = SubResource("add")
+position = Vector2(0, -14)
+scale = Vector2(1.5, 0.7)
+texture = ExtResource("light")

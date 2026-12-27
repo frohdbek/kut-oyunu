@@ -27,7 +27,7 @@ const PEAKS := {
 	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
 	arcura_alert = -9.0, arcura_windup = -14.0, arcura_death = -9.0,
 	kazanci_alert = -11.0, kazanci_windup = -16.0, kazanci_death = -10.0, broth_pour = -9.0, broth_sizzle = -17.0,
-	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0,
+	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0, dal_kirilma = -11.0,
 	uzak_balta = -21.0, agac_devrilme = -8.0,
 	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
@@ -926,6 +926,17 @@ func plank_crack() -> Synth:
 	for at: float in [0.0, 0.13, 0.2, 0.42]:
 		s.noise(at, 0.09, 1500.0, 500.0, 1.4, 0.9, 0.001, 0.02)
 		s.tone(at, 0.08, 260.0, 140.0, 0.5, 0.001, 0.02)
+	return s
+
+
+## Ormanın içinde kırılan kuru dal: tek çatırtı, ardında ağaçların boğuk yankısı.
+func dal_kirilma() -> Synth:
+	var s := Synth.new(1.5)
+	s.noise(0.0, 0.05, 2600.0, 900.0, 1.6, 1.0, 0.001, 0.02)
+	s.tone(0.0, 0.09, 420.0, 170.0, 0.6, 0.001, 0.03)
+	s.noise(0.07, 0.04, 1800.0, 700.0, 1.4, 0.5, 0.001, 0.02)
+	for i in 4:
+		s.noise(0.19 + i * 0.14, 0.12, 700.0 - i * 110.0, 260.0, 1.2, 0.2 / (i + 1.0), 0.01, 0.08)
 	return s
 
 

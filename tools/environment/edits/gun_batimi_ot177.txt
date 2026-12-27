@@ -1,0 +1,10 @@
+# OT-177, 178, 179: nöbet yeri batıya açılır (ardı orman), kaya geçidi kalkar: ateşe dümdüz bozkırdan varılır.
+# İlk 140 sütun Gözcü Sırtı'nın başıyla karosu karosuna aynıdır (gecede devrilen çamın toprağı dışında).
+fill 0 4 2 19 .
+fill 50 4 84 19 .
+fill -30 20 -1 39 #
+fill 127 21 139 21 #
+add NobetYeri res://scenes/levels/giris/nobet_yeri.tscn 0 0
+add NobetCami res://scenes/objects/decor/dark_pine.tscn 632 320
+fill 44 16 44 19 |
+fill 48 16 48 19 |

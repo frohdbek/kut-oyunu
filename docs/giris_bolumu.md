@@ -27,6 +27,12 @@ Bölüm **batıya, güneşe doğru** akar (sağdan sola): gözcü ateşi obanın
 
 > **5. turda değişenler (OT-128 – OT-134, 2026-12-26).** Aşağıdaki plan ilk hâlidir. İpucu artık engelden hemen önce çıkar. Balballar uyanmaz, yerlerinde uzaktan görülen üç gölge durur. Kayının devrilişi, obanın kutlarının göğe çekilişi, alp'in kutunun kopuşu ve yangın tek bir doruk sahnesindedir (köprüden sonra). Yayın adı Kırık Yay'dır. Oba'ya varış ayrı sahnedir.
 
+## Yeniden kuruluş (OT-174 – OT-180)
+
+- Gün batımında sola, geceden sonra sağa: iki bölüm aynı bozkırdır. Nöbet yeri yolun batı ucu, ardı geçilmez ormandır.
+- Haritaya 90 sütun eklendi; aşağıdaki oda sütunları bunun öncesine aittir, güncel yerler `gozcu_sirti.gd` içindeki `COLUMN` ve `ROOMS`.
+- Yarmak, Kut, güçlenme ve Kut'u geri alma dersleri Oba'nın başına geçti. Girişteki ilk ölüm kaldı, Kut düşürmez.
+
 ## Kısaca
 
 - **Yer:** Yağmalanmış Oba'nın batısında, obayı gören bir sırt. Alp o gece gözcüdür.

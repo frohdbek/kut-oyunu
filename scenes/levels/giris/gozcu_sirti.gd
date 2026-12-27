@@ -13,8 +13,7 @@ const RETURNED := "giris:donus" ## Asena ilk dirilişte konuştu
 const SPIRIT_END := Vector2(-40, -34) ## Kopuşun sonunda ruhun bedene göre yeri, px
 const SIT := Vector2(148, 320) ## Alp'in ateşin başında oturduğu yer; gün batımında da oradadır, px
 const WAKE_LINE := 203.0 ## Gün batımının kamerasında zeminin yeri, px
-const MAP := "giris:harita2" ## Harita beşinci turda uzadı
-const MAP_SHIFT := 512.0 ## Çukurun kaydığı yol, px
+const MAPS: Dictionary[String, float] = {"giris:harita2": 512.0, "giris:harita3": 1440.0} ## Harita uzadıkça çukurun kaydığı yol, px
 const BOULDER := preload("res://assets/sprites/stalactite_lit.tres")
 const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
 const ASENA := preload("res://scenes/npcs/asena.tscn")
@@ -25,20 +24,19 @@ const QUICK: Dictionary[StringName, StringName] = {
 	&"fell_tree": &"fell_now", &"tear_kut": &"tear_kut", &"burn_oba": &"burn_now", &"stand_up": &"stand_up", &"greet_asena": &"greet_asena",
 }
 const COLUMN := { ## Bölümün işaretli sütunları, karo
-	iskele = 39.0, dar_gecit = 54.0, kutuk = 63.5, manzara = 91.0, kazik = 97.0, golge = 116.0, kopru = 144.5,
-	cadir = 173.0, yarik = 185.0, kiris = 208.0, dusus = 220.0, agac = 248.0, cukur = 265.0, duz = 288.0,
-	golgeler = 332.0, oba = 371.0, son = 390.0,
+	iskele = 39.0, bozkir = 54.0, dar_gecit = 144.0, kutuk = 153.5, manzara = 181.0, kazik = 187.0, golge = 206.0, kopru = 234.5,
+	cadir = 263.0, yarik = 275.0, kiris = 298.0, dusus = 310.0, agac = 338.0, cukur = 355.0, duz = 378.0,
+	golgeler = 422.0, oba = 461.0, son = 480.0,
 }
 ## Odaların başı: ağaca kadar ölen alp burada uyanır.
-const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(55, 21), Vector2(97, 22), Vector2(143, 22), Vector2(174, 22),
-		Vector2(184, 22), Vector2(219, 22), Vector2(249, 22)]
-const PIT := Vector2(272, 33) ## Çöken yolun dibi: düşen Kut burada parlar
+const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(142, 21), Vector2(187, 22), Vector2(233, 22), Vector2(264, 22),
+		Vector2(274, 22), Vector2(309, 22), Vector2(339, 22)]
+const PIT := Vector2(362, 33) ## Çöken yolun dibi: düşen Kut burada parlar
 
 @export var moods: Array[FloorLook] ## Gece, yanan ufuk
 @export var sky_tints: Array[Color] = [Color(0.8, 0.85, 1.0), Color(1.1, 0.62, 0.56)]
 @export var steppe_tints: Array[Color] = [Color(0.32, 0.45, 0.85), Color.WHITE] ## Yangından önce bozkırın yanıkları sönük
 @export var axe_every := 2.4 ## Vadiden gelen balta seslerinin arası, sn
-@export var pit_kut := 40 ## Kut'u kalmamış alp'e çukurda düşecek pay
 @export var log_width := 34.0 ## İlk kütüğün vuran boyu: takla rahat yetişsin, px
 @export var trap_damage := 16.0
 @export var slow_tempo := 0.7 ## İlk gölgelerin saldırı hızı
@@ -68,7 +66,6 @@ var _scene_tweens: Array[Tween] = []
 @onready var guard: Enemy = $KalkanliGolge1
 @onready var gate: ShortcutGate = $KopruKapisi
 @onready var scouts: Array[Enemy] = [$OncuGolge1, $OncuGolge2, $OncuGolge3]
-@onready var jar: Breakable = $GirisComlek
 @onready var pit: FalseGround = $CokenYol
 @onready var tip_layer: CanvasLayer = $Tip
 @onready var tip_box: Control = $Tip/Center/Box
@@ -107,7 +104,11 @@ func _remember_dusk() -> void:
 	if not GameManager.has_flag(GameManager.SLEPT):
 		$KopukIp.queue_free()
 		$KopukIpSozu.queue_free()
+		for id: NodePath in [^"IzSozu", ^"YilkiSozu", ^"DomuzSozu", ^"AksamIzi", ^"AksamIzi2", ^"YilkiIzi", ^"YilkiIzi2", ^"OluDomuz"]:
+			get_node(id).queue_free()
 		return
+	for spot: LoreSpot in [$IzSozu, $YilkiSozu, $DomuzSozu]:
+		spot.lines = PackedStringArray(GirisMetni.NOBET_YERI[spot.name])
 	$KopukIpSozu.lines = PackedStringArray(GirisMetni.KOPUK_IP)
 	taming.expect_rider()
 	if room == 0 and not GameManager.has_flag(AWAKE):
@@ -168,9 +169,10 @@ func _wake_up() -> void:
 
 ## Uzayan haritada eski kaydın düşmüş Kut'u çukurun yeni yerine taşınır.
 func _shift_old_kut() -> void:
-	if not GameManager.has_flag(MAP) and room > 0 and GameManager.dropped_level == scene_file_path:
-		GameManager.dropped_position.x += MAP_SHIFT
-	GameManager.set_flag(MAP)
+	for map in MAPS:
+		if not GameManager.has_flag(map) and room > 0 and GameManager.dropped_level == scene_file_path:
+			GameManager.dropped_position.x += MAPS[map]
+		GameManager.set_flag(map)
 
 
 ## Yarım kalan oyuna dönünce geride kalanlar açık durur.
@@ -312,12 +314,10 @@ func guard_free() -> void:
 	_hold_guard()
 
 
-## Yol ilk kez çökünce kaya alp'in üstüne iner: ölüm ve Kut'un geri alınışı burada öğrenilir.
+## Yol ilk kez çökünce kaya alp'in üstüne iner: ilk ölüm. Kut ve geri alınışı Oba'da öğrenilir.
 func _bury() -> void:
 	GameManager.set_flag(COLLAPSED)
 	pit.by_foot = false
-	if GameManager.kut < pit_kut:
-		GameManager.add_kut(pit_kut - GameManager.kut)
 	play_scene(&"gomulme")
 
 
@@ -425,6 +425,8 @@ func restart() -> void:
 func rest(tree: SacredTree) -> void:
 	super(tree)
 	_done[&"agac"] = true
+	_flash = &"dinlendin"
+	_flash_left = 3.5
 	_empty_flask()
 
 
@@ -470,10 +472,6 @@ func _watch_stamina(delta: float) -> void:
 		_done[&"dayaniklilik"] = true
 		_flash = &"dayaniklilik"
 		_flash_left = 4.5
-	if jar.is_broken and not _done.has(&"yarmak") and column() < COLUMN.cadir:
-		_done[&"yarmak"] = true
-		_flash = &"yarmak_ne"
-		_flash_left = 6.0
 	if player.state_machine.current.name == &"Block":
 		_block_time += delta
 
@@ -485,7 +483,7 @@ func _find_lesson() -> StringName:
 		return &"kimiz"
 	if x < COLUMN.iskele:
 		return &"yuru" if x < 14.0 else &"zipla" if x > COLUMN.iskele - 8.0 else &""
-	if x < COLUMN.dar_gecit:
+	if x < COLUMN.bozkir:
 		return &"in_asagi" if player.global_position.y < 16.0 * TILE else &""
 	if x < COLUMN.manzara:
 		if $TikacKaya.state == FallingStalactite.State.WARNING:
@@ -503,8 +501,6 @@ func _find_lesson() -> StringName:
 	if x < COLUMN.agac:
 		return _find_spirit_lesson(x)
 	if x < COLUMN.duz:
-		if GameManager.dropped_amount > 0 and GameManager.dropped_level == scene_file_path:
-			return &"kut_geri"
 		return &"agac" if x < COLUMN.cukur and x > COLUMN.agac + 2.5 and not _done.get(&"agac", false) and GameManager.checkpoint_level != scene_file_path else &""
 	if player.horse != null and taming.step == AtAlistirma.Step.RIDE:
 		return &"at_vur" if x > COLUMN.golgeler else &"at_dortnal"
@@ -520,9 +516,6 @@ func _find_post_lesson(x: float) -> StringName:
 		var gap := post.global_position.x / TILE - x
 		if not post.is_broken and gap > 0.0 and gap < 7.0:
 			return [&"hafif", &"agir", &"hava"][post.kind]
-	var is_near := absf(jar.global_position.x / TILE - x) < 6.0
-	if not jar.is_broken and is_near and not _done.has(&"yarmak") and scouts.all(func(enemy: Enemy) -> bool: return not is_instance_valid(enemy) or enemy.is_dead()):
-		return &"yarmak"
 	return &"golge" if scouts.any(func(enemy: Enemy) -> bool: return is_instance_valid(enemy) and not enemy.is_dead() and absf(enemy.global_position.x / TILE - x) < 7.0) else &""
 
 
@@ -554,7 +547,7 @@ func _find_spirit_lesson(x: float) -> StringName:
 		return &"ruh_don" if is_out else &""
 	if next_veil == 1:
 		return &"ruh_uc" if is_out else &"ruh_cik"
-	if x < 232.0:
+	if x < 322.0:
 		return &"ruh_don" if is_out else &""
 	return &"ruh_cik" if not is_out else &"ruh_uc" if shade.is_dead() else &"kopar"
 

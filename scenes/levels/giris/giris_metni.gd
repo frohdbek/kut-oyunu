@@ -18,8 +18,6 @@ const LESSONS := {
 	blok = [0.0, "{block} basılı: Kalkanla korun. Önden vuruş ona işlemez"],
 	savustur = [0.0, "{block}: Mızrak parladığı an bas, savuştur"],
 	bitir = [0.0, "{light_attack}: Sersemledi, şimdi vur"],
-	yarmak = [0.0, "{light_attack}: Çömleği kır"],
-	yarmak_ne = [0.0, "Tamgalı yarmak: boyunun gömdüğü para. Bezirgan bununla mal satar"],
 	kimiz = [0.0, "{heal}: Kımız iç, canın dolar. İçerken korunmasızsın"],
 	kemer = [0.2, "{quick_1}: Kemerdeki keçe külünü kullan, canın dolar"],
 	ip_duz = [0.2, "{light_attack}: Karşıdaki ipi düz okla kes"],
@@ -30,8 +28,8 @@ const LESSONS := {
 	ruh_don = [0.3, "{spirit}: Bedenine dön. Mavi bar bitince kendiliğinden dönersin"],
 	kopar = [0.1, "Ruhunla gölgeye uç, {light_attack}: Kutunu kopar"],
 	bitirici = [0.0, "Bedeninle gölgenin yanına git, {light_attack}: Bitir"],
-	agac = [0.0, "{interact}: Dinlen. Canın dolar, oyun kaydolur, Kut harcanır"],
-	kut_geri = [0.2, "Ölünce Kut düştüğün yerde kalır. Yeniden ölmeden git, al"],
+	agac = [0.0, "{interact}: Dinlen. Canın dolar, oyun kaydolur"],
+	dinlendin = [0.0, "Dinlendin. Oyun kaydoldu"],
 	at_yaklas = [0.2, "Ata yürüyerek yaklaş. Koşarsan kaçar"],
 	at_dugum = [0.2, "{spirit}: Ruhunu çıkar, atın düğümünü çöz"],
 	at_tanimaz = [0.1, "Boz At seni tanımadı. {spirit}: Ruhunu çıkar, düğümünü çöz"],
@@ -58,6 +56,17 @@ const ATES_UZAK := "Batıda gözcü ateşi göründü. Nöbet yerin orası." ## 
 const DOMUZ_KENAR := "Boz At ona sırtını dönmüyor."
 const KOPUK_IP: Array[String] = ["İp koparılmış. Kesilmemiş."] ## Gözcü ateşindeki kazık, o gece
 
+## Nöbet yerinde kalanlar (NobetYeri); hepsi yarım kalır.
+const NOBET_YERI: Dictionary[String, Array] = {
+	Centik = ["Her gece bir çentik. Sonuncusu yarım.", "Dipteki çentikler çok eski. Onları sayan kalmamış."],
+	Aski = ["Yaylık boş, kiriş kopuk. Yanında yarım yontulmuş bir yay kolu.", "Sahibi yayını onaracakmış. Dönmemiş."],
+	Ardic = ["Nöbete gelen bu ardıca bir bez bağlar. Seninki daha yok."],
+	IzSozu = ["Kendi nal izlerin. Akşam buradan geçtin."],
+	YilkiSozu = ["Yılkının izi. Hepsi koşmuş, hiçbiri dönmemiş."],
+	DomuzSozu = ["Soğumuş. Derisinin altındaki korlar sönmemiş."],
+	Cadir = ["Yatak soğuk. Eyer duruyor, at yok."],
+}
+const ORMAN: Array[String] = ["Ağaçlar sık. İçeride ışık yok.", "Orman yol vermiyor. Oba öbür yanda."] ## Batıdaki orman
 const NOBET := "Bu gece nöbet senin. Aşağıda oba uyuyor." ## İlk uyanış, bölümün adı silinince
 const UYANIS := "Nöbette uyuyakaldın. Aşağıda oba uyuyor." ## Gün batımından gelenin ilk sözü
 const YAY := "Kırık Yay. Üst kolu çatlak, iple sarılmış. Birkaç atış ya dayanır ya dayanmaz."

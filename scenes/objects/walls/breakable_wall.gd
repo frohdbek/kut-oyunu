@@ -12,6 +12,7 @@ const HINT_TIME := 6.0 ## Hafif vuruş sekince ağır vuruş bu kadar hatırlat�
 @export var stone := Color(0.36, 0.34, 0.38)
 @export var mortar := Color(0.16, 0.14, 0.18)
 
+@export var is_earth := false ## Taş örgü yerine kökle tutulmuş toprak göçüğü
 @export var by_hand := true ## Kapalıysa silahla kırılmaz, yalnızca `open` yıkar
 
 var cracks := 0
@@ -40,6 +41,9 @@ func _ready() -> void:
 func _draw() -> void:
 	if is_broken:
 		return
+	if is_earth:
+		_draw_earth()
+		return
 	var top := -size.y
 	var row := 0
 	var y := top
@@ -60,6 +64,30 @@ func _draw() -> void:
 		var from := Vector2(-3.0 + i * 3.0, top + 8.0 + i * 14.0)
 		draw_line(from, from + Vector2(5, 9), mortar, 1.0)
 		draw_line(from + Vector2(5, 9), from + Vector2(1, 17), mortar, 1.0)
+
+
+## Göçük: üst üste yığılmış toprak ve taş topakları, arasından geçen kökler. Dibe doğru genişler.
+func _draw_earth() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(size.y)
+	draw_rect(Rect2(-size.x * 0.5, -size.y, size.x, size.y), mortar)
+	var y := 0.0
+	while y < size.y:
+		var spread := size.x * lerpf(0.95, 0.5, y / size.y)
+		for i in 5:
+			var at := Vector2(rng.randf_range(-spread, spread), -y - rng.randf() * 5.0)
+			var radius := rng.randf_range(2.5, 6.5)
+			var tone := stone.darkened(rng.randf_range(0.0, 0.35))
+			draw_circle(at + Vector2(0, 1), radius, mortar)
+			draw_circle(at, radius - 1.0, tone)
+			draw_rect(Rect2((at + Vector2(-radius * 0.4, -radius * 0.6)).round(), Vector2(roundf(radius * 0.8), 1)), tone.lightened(0.18))
+		y += 5.0
+	for i in 5:
+		var from := Vector2(rng.randf_range(-size.x * 0.4, size.x * 0.4), -size.y)
+		for k in 6:
+			var to := from + Vector2(rng.randf_range(-5.0, 5.0), size.y * rng.randf_range(0.08, 0.17))
+			draw_line(from, to, Color(0.3, 0.21, 0.17), 2.0 if k < 3 else 1.0)
+			from = to
 
 
 func _flag() -> String:

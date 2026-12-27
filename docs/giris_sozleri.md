@@ -91,7 +91,7 @@ Bunlar ekranda ayrı bir kutuda çıkar ve hikâye anlatmaz. Kural: önce tuş, 
 | 2. perdenin gölgesi | Ruhunla gölgeye yaklaş, {light_attack}: Kutunu kopar | Ruhunla gölgeye uç, {light_attack}: Kutunu kopar |
 | Gölge kutsuz kalınca | Kutsuz kaldı. Bedeninle yanına git, {light_attack}: Bitir | Bedeninle gölgenin yanına git, {light_attack}: Bitir |
 | Yalnız ağaç | {interact}: Ağaçta dinlen. Can dolar, yol kaydolur, Kut güce döner | {interact}: Dinlen. Canın dolar, oyun kaydolur, Kut harcanır |
-| Dirildikten sonra | Kut'un düştüğün yerde kaldı. Bir daha ölmeden dokun | Ölünce Kut düştüğün yerde kalır. Yeniden ölmeden git, al |
+| Oba'da ilk ölümden sonra | Kut'un düştüğün yerde kaldı. Bir daha ölmeden dokun | Ölünce Kut düştüğün yerde kalır. Yeniden ölmeden git, al |
 | Boz At görününce | Koşma, vurma: Ata yürüyerek yaklaş | Ata yürüyerek yaklaş. Koşarsan kaçar |
 | At yaklaştırınca | Atın kutu düğümlü. {spirit}: Ruhunla çöz | {spirit}: Ruhunu çıkar, atın düğümünü çöz |
 | Düğüm çözülünce | {interact}: Bin | {interact}: Ata bin |
@@ -114,7 +114,12 @@ Han, adak, kayının önemi ve alp'in adı burada da anılmaz. Korlar için söz
 
 Öğretici yazılar `GirisMetni.SUNSET_LESSONS` içindedir. 10. odadaki "{move_right}: Dörtnal" yazısından hendek çıktı.
 
-## 5. Uygularken
+## 5. Nöbet yeri ve dönüş yolu (OT-177 – OT-180)
+
+Sözler `GirisMetni.NOBET_YERI` ve `ORMAN` içindedir. Yarmak, Kut, güçlenme ve Kut'u geri alma ipuçları girişten çıktı,
+`scenes/levels/oba/oba_dersleri.gd` içindedir.
+
+## 6. Uygularken
 - Sözlerin çoğu tek dosyada: `scenes/levels/giris/giris_metni.gd`. Açılış `scenes/ui/intro.gd` içinde.
 - İki yerde küçük kod gerekir: ateşin başındaki ilk söz ve dirilişten sonra Asena'nın ikinci sözü. İkincisi yalnızca ilk ölümden sonra duyulur.
 - Kiriş artık köprüyü indiren son okla birlikte kopar: söz, ardından gelen düşüş sahnesiyle yarıda kesilmesin.

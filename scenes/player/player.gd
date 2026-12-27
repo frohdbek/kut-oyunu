@@ -52,6 +52,7 @@ var facing := 1
 var is_invulnerable := false
 ## Heybe açıkken oyuncu tuşlara tepki vermez; oyun ise durmaz.
 var input_locked := false
+var guided := 0.0 ## Tuşlar kilitliyken bölümün alp'i yürüttüğü yön
 ## Kut bedenle bir: alp gök rengi yanar, ruhu ayrılmaz, Tin sürekli azalır (`unite`).
 var is_flung := false ## Fırlatıldı: yere değene kadar savrulur (`fling`)
 var is_united := false
@@ -284,7 +285,9 @@ func is_dead() -> bool:
 
 
 func move_input() -> float:
-	return 0.0 if input_locked or (swallowed_by != null and state_machine.current.name != &"Spirit") else Input.get_axis(&"move_left", &"move_right")
+	if input_locked:
+		return guided
+	return 0.0 if (swallowed_by != null and state_machine.current.name != &"Spirit") else Input.get_axis(&"move_left", &"move_right")
 
 
 func apply_gravity(delta: float) -> void:
