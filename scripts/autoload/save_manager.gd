@@ -98,6 +98,11 @@ func save_travel(level: String) -> void:
 		file.store_string(JSON.stringify({level = level, travel = GameManager.travel_to_dict()}))
 
 
+## Oyun, takılan bir yüklemenin ardından kendini yeniden mi açtı?
+func has_travel() -> bool:
+	return FileAccess.file_exists(save_path + ".gecis")
+
+
 ## Yarım kalan geçiş varsa kaydı yükler, geçişi kurar ve hedef bölümü verir; yoksa boş döner. Bir kez kullanılır.
 func take_travel() -> String:
 	var path := save_path + ".gecis"

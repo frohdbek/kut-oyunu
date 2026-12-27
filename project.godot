@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="KUT"
-run/main_scene="res://scenes/ui/main_menu.tscn"
+run/main_scene="res://scenes/ui/studio_logo.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.0784314, 0.0666667, 0.0588235, 1)
+boot_splash/show_image=false
 
 [autoload]
 
@@ -280,7 +282,7 @@ ui_tab_next={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.051, 0.063, 0.122, 1)
+environment/defaults/default_clear_color=Color(0.0784314, 0.0666667, 0.0588235, 1)
 
 [shader_globals]
 

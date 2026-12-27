@@ -13,6 +13,8 @@ const WARM: Array[String] = [
 	"res://scenes/objects/tamu/terazi.gd", "res://scenes/objects/tamu/tas_kefesi.gd", "res://scenes/bosses/yelbegen/moon_fire.gd",
 	"res://scenes/bosses/tepegoz/tepegoz.gd", "res://scenes/bosses/yaban_domuzu/yaban_domuzu.gd", "res://scenes/enemies/kulakli/kulakli.gd",
 ]
+## Oyunun boş zemini. Projedeki renk stüdyo logosunun zeminidir: pencere yüklenirken de o renkte durur, logo ondan belirir.
+const CLEAR := Color(0.051, 0.063, 0.122)
 
 @export var duration := 0.35
 @export var sweep_duration := 0.45
@@ -52,6 +54,7 @@ func _ready() -> void:
 	for path in WARM:
 		load(path)
 	_intro = load("res://scenes/ui/boss_intro.gd")
+	get_tree().scene_changed.connect(RenderingServer.set_default_clear_color.bind(CLEAR), CONNECT_ONE_SHOT) # Logodan sonraki ilk sahne
 
 
 ## Pencere kapatıldı: bölüm kaydını aynı bildirimde yazar, ertelenen kapanış ondan sonra gelir.

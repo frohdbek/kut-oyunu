@@ -3,6 +3,7 @@
 ![KUT ana menüsü](docs/gorsel/ana_menu.jpg)
 
 **Türk ve Altay mitolojisinden doğan, 2D pixel art bir souls-like.**
+Bir **Kuzgan Works** oyunu.
 
 Hayat Ağacı Bayterek'in kökü çürüyor. Bir gece obanın kutlu kayını devrilir, oba yanar, genç bir alpin kutu bedeninden kopar. Kutu gitmiştir ama soluğu durur. Bir bozkurdun ardından bozkıra düşer: önce göğe, sonra yerin altına.
 
@@ -56,3 +57,5 @@ Yazı tipleri New Rocker, Fira Sans Condensed ve Alegreya'dır (SIL Open Font Li
 Mitolojik unsurların kaynakları [docs/kaynakca.md](docs/kaynakca.md) içindedir.
 
 > **Uyarı:** `docs/` klasöründeki tasarım belgeleri hikâyeyi ve sonları açıkça anlatır.
+
+© 2026 Kuzgan Works

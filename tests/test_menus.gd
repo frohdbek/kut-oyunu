@@ -24,7 +24,7 @@ func _run() -> void:
 	_save.delete_save()
 	_save.load_game()
 
-	_check("oyun ana menüyle açılıyor", ProjectSettings.get_setting("application/run/main_scene") == MENU)
+	_check("oyun stüdyo logosuyla açılıyor", ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/ui/studio_logo.tscn")
 	_fade.change_scene(MENU)
 	await _scene_ready()
 	root.get_node("UI").intro_seen = false # Autoload kendi ayar dosyasını ilk karede okur; ondan sonra sıfırlanır

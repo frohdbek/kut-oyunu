@@ -30,6 +30,7 @@ func _run() -> void:
 	level.hud.show_subtitle("…")
 	await _frames(3)
 
+	await root.get_node("ScreenFade")._wait_running() # İlk karede başlayan komşu yüklemesi bitsin: aynı anda elle yükleyince motor ara sıra kilitleniyordu
 	var count := 0
 	var texts := {}
 	for path in _scenes(LEVELS) + _scenes("res://scenes/npcs") + _scenes("res://scenes/bosses"):
