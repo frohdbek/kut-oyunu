@@ -13,11 +13,14 @@ const FLAG := "res://scenes/levels/oba/yagmalanmis_oba.tscn:albasti" ## BossAren
 @export var end_sound := &"" ## Yolun sonunda bir kez
 @export var dim_reach := 110.0 ## Ateşler bu kadar yakındayken kısılır, px
 @export var dust := true
+@export_range(0.0, 1.0) var shadow := 0.0 ## Doluysa duvardan gölgesi de geçer (OT-182): bu, en koyu hâli
+@export var shadow_length := 1.3 ## Yolun sonunda gölgenin boyu, bedenin katı
 @export var line := "" ## Doluysa altyazı
 
 var _progress := -1.0
 var _sound_left := 0.0
 var _dust_left := 0.0
+var _shadow: DuvarGolgesi
 var _dimmed: Dictionary[FlickerLight, float] = {}
 
 
@@ -36,6 +39,7 @@ func _physics_process(delta: float) -> void:
 			_begin()
 		return
 	_progress += delta / time
+	_cast_shadow(minf(_progress, 1.0))
 	var at := to_global(_along(minf(_progress, 1.0)))
 	_sound_left -= delta
 	if _sound_left <= 0.0 and sound != &"":
@@ -60,8 +64,27 @@ func _physics_process(delta: float) -> void:
 func _begin() -> void:
 	_progress = 0.0
 	GameFeel.shake(1.2)
+	if shadow > 0.0:
+		_shadow = DuvarGolgesi.new()
+		_shadow.wall = 0.95
+		add_child(_shadow)
+		_shadow.play(&"Chase_move")
 	if not line.is_empty():
 		(owner as Level).hud.show_subtitle(line)
+
+
+## Gölge yol boyunca yürür, ortada en koyudur; yolun sonunda uzayıp erir.
+func _cast_shadow(t: float) -> void:
+	if _shadow == null:
+		return
+	var at := _along(t)
+	_shadow.look = -1 if route[route.size() - 1].x < route[0].x else 1
+	_shadow.position = Vector2(at.x, 0.0)
+	_shadow.length = lerpf(0.75, shadow_length, t)
+	_shadow.strength = shadow * smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(0.78, 1.0, t))
+	if t >= 1.0:
+		_shadow.queue_free()
+		_shadow = null
 
 
 ## Ateşler ağır ağır eski hâline döner.

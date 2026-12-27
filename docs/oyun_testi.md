@@ -288,8 +288,8 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-180** Yarmak, Kut ve gelişim dersleri Oba'nın başına taşınsın.
 
 **3. Oba ve Albastı**
-- [ ] **OT-181** Bezirgan karanlık ve şüpheli olsun.
-- [ ] **OT-182** Albastı'nın gelişi adım adım kurulsun.
+- [x] **OT-181** Bezirgan karanlık ve şüpheli olsun.
+- [x] **OT-182** Albastı'nın gelişi adım adım kurulsun.
 
 **4. Ölüm ve dördüncü son**
 - [ ] **OT-183** Ölüm sayacı ve zorluğa göre sınır.

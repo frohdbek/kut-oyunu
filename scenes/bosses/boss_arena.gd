@@ -30,6 +30,7 @@ const SCREEN := Vector2(480, 270)
 const INTRO_SCENE := "res://scenes/ui/boss_intro.tscn"
 
 var is_fighting := false
+var silent_prelude := false ## İlk girişte müzik `prelude` bitene dek susar
 var intro: BossIntro
 var tunes: BossMusic ## Formların müzik yuvaları
 
@@ -173,15 +174,22 @@ func _on_trigger_entered(body: Node2D) -> void:
 
 ## Kapı kapandıktan sonrası: müzik, giriş, can barı. Kendi açılışı olan arena önüne ekler (Yelbegen).
 func _begin(body: Player) -> void:
-	tunes.start()
+	var seen := GameManager.has_flag(intro_flag())
+	var is_silent := silent_prelude and not seen and not GameManager.skip_boss_intros
+	if not is_silent:
+		tunes.start()
 	if not GameManager.skip_boss_intros:
-		var seen := GameManager.has_flag(intro_flag())
 		GameManager.set_flag(intro_flag())
 		if not seen:
 			await prelude(body)
 			if not is_inside_tree() or not is_fighting:
 				return
+			if is_silent:
+				tunes.start()
+		var before := intro
 		intro = _new_intro()
+		if is_instance_valid(before) and before.is_blocking(): # Gelişi süren sahnenin şeritleri kalkmadan bağlanır
+			intro.take_over(before)
 		add_child(intro)
 		intro.boss_height = intro_height
 		intro.play(boss, body, intro_runes, boss.stats.display_name, intro_epithet, not seen, intro_time)

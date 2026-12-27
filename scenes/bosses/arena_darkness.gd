@@ -53,7 +53,8 @@ func _collect_lights() -> void:
 		_lights.append(_make_light(player.hurtbox.global_position, player_radius))
 	for brazier: Node2D in braziers.get_children():
 		if _lights.size() < MAX_LIGHTS:
-			_lights.append(_make_light(brazier.global_position + flame_offset, brazier_radius))
+			var glow := brazier.get_node_or_null(^"Glow") as FlickerLight # Sönen ateş çevresini aydınlatmaz
+			_lights.append(_make_light(brazier.global_position + flame_offset, brazier_radius * maxf(glow.lit if glow != null else 1.0, 0.01)))
 
 
 func _make_light(at: Vector2, radius: float) -> Vector3:

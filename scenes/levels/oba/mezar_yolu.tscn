@@ -67,11 +67,11 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/mezar/sac_sagnagi.tscn" id="64_wbn5v"]
 [ext_resource type="PackedScene" path="res://scenes/objects/mezar/can_kuyusu.tscn" id="65_yxmuk"]
 [ext_resource type="PackedScene" path="res://scenes/objects/mezar/yukselen_can.tscn" id="66_i7ydv"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mezar/kuyu_derinligi.tscn" id="67_kuyu"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/calinan_can_frames.tres" id="can_frames"]
 [ext_resource type="Resource" path="res://data/breakables/as_kabi.tres" id="kir_as_kabi"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/kormos/kormos.tscn" id="kormos"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/sigitci/sigitci.tscn" id="sigitci"]
-[ext_resource type="PackedScene" path="res://scenes/objects/mezar/kuyu_derinligi.tscn" id="67_kuyu"]
 
 [node name="MezarYolu" type="Node2D" unique_id=379125551]
 script = ExtResource("1_mnrlh")
@@ -449,8 +449,8 @@ position = Vector2(1528, 464)
 seal_id = "mezar_kok"
 bound = NodePath("../KokDuvari")
 needs_item = ExtResource("36_2jl8h")
-lack = "Çalınan Can gerek. Albastı'nın elinde, batıdaki kuyunun dibinde"
 refusal = "Kök bırakmıyor. Çalınanı geri istiyor: can, Albastı'nın avucunda."
+lack = "Çalınan Can gerek. Albastı'nın elinde, batıdaki kuyunun dibinde"
 
 [node name="YankiKok" parent="." unique_id=2143967843 instance=ExtResource("24_06myf")]
 position = Vector2(1376, 462)
@@ -869,6 +869,8 @@ zone = Rect2(-60, -90, 120, 100)
 route = PackedVector2Array(110, -88, -60, -92, -250, -88)
 time = 3.0
 end_sound = &"al_gulus"
+shadow = 0.9
+shadow_length = 1.25
 
 [node name="MangalGecit1" parent="." unique_id=1747277313 instance=ExtResource("26_qyaay")]
 position = Vector2(1448, 1264)
@@ -1108,6 +1110,7 @@ sound_every = 1.3
 position = Vector2(616, 1888)
 route = PackedVector2Array(-60, -100, 90, -100, 220, -96)
 end_sound = &"al_gulus"
+shadow = 0.9
 
 [node name="Sagnak" parent="." unique_id=2051169565 node_paths=PackedStringArray("fires") instance=ExtResource("64_wbn5v")]
 position = Vector2(128, 1888)
@@ -1128,7 +1131,7 @@ position = Vector2(1224, 1632)
 [node name="SarkanKokArena3" parent="." unique_id=601880947 instance=ExtResource("31_5e2m1")]
 position = Vector2(1448, 1632)
 
-[node name="KuyuDerinligi" parent="." instance=ExtResource("67_kuyu")]
+[node name="KuyuDerinligi" parent="." unique_id=24815827 instance=ExtResource("67_kuyu")]
 position = Vector2(1696, 992)
 ledges = PackedVector3Array(0, 32, 32, 128, 192, 176, 0, 64, 320, 128, 192, 464, 0, 64, 608, 128, 192, 752)
 
@@ -1187,6 +1190,26 @@ flag = "mezar:donen_canlar"
 [node name="YankiKuyu" parent="." unique_id=655795533 instance=ExtResource("24_06myf")]
 position = Vector2(1864, 1136)
 line = "Biri durdu, elimi tuttu. Sonra o da gitti."
+
+[node name="IzAtes" parent="." unique_id=943576468 instance=ExtResource("51_xrqka")]
+position = Vector2(440, 592)
+zone = Rect2(-40, -70, 80, 80)
+route = PackedVector2Array(130, -66, 0, -70, -190, -66)
+time = 2.6
+sound = &"sac_cekil"
+sound_every = 1.0
+dim_reach = 150.0
+
+[node name="IzGolge" parent="." unique_id=1185023029 instance=ExtResource("51_xrqka")]
+position = Vector2(200, 752)
+zone = Rect2(-60, -90, 110, 100)
+route = PackedVector2Array(-70, -84, 60, -88, 200, -84)
+time = 3.4
+sound = &"al_soluk"
+sound_every = 1.7
+dim_reach = 60.0
+shadow = 0.9
+shadow_length = 1.15
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=861207454]
 position = Vector2(112, 224)

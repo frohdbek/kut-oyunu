@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/bosses/boss_farewell.gd" id="farewell"]
-[ext_resource type="Script" path="res://scenes/bosses/boss_arena.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/bosses/albasti/albasti_arena.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/objects/animated_prop.gd" id="prop"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/fog_gate_frames.tres" id="frames"]
 

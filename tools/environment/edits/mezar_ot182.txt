@@ -1,0 +1,7 @@
+# OT-182: Albastı'nın gelişi yolda adım adım: önce ateşler kısılır, sonra duvarda gölgesi, sonra ninni, saç, soluk
+add IzAtes res://scenes/objects/mezar/albasti_izi.tscn 440 592 zone=Rect2(-40,-70,80,80) route=PackedVector2Array(130,-66,0,-70,-190,-66) time=2.6 sound=&"sac_cekil" sound_every=1.0 dim_reach=150.0
+add IzGolge res://scenes/objects/mezar/albasti_izi.tscn 200 752 zone=Rect2(-60,-90,110,100) route=PackedVector2Array(-70,-84,60,-88,200,-84) time=3.4 sound=&"al_soluk" sound_every=1.7 dim_reach=60.0 shadow=0.9 shadow_length=1.15
+set IzGecit shadow=0.9
+set IzGecit shadow_length=1.25
+set IzDip2 shadow=0.9
+set IzDip2 shadow_length=1.3
