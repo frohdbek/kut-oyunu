@@ -17,16 +17,18 @@ Klavye ya da gamepad ile oynanır. Oyunun dili Türkçedir.
 ## Oyunda ne var?
 
 - **Bedeninden ayrıl.** Ruhunu çıkar, bedeninin geçemediği yerlerden geç, düşmanın kutunu kopar. Ruhun dışarıdayken bedenin savunmasızdır.
-- **Zor ama okunan dövüş.** Takla, savuşturma, dayanıklılık. Her saldırı önce kendini belli eder.
-- **Mitolojiden gelen bosslar.** Albastı, Yelbegen, Tepegöz, Kara Kuş ve Erlik Han.
+- **Zor ama okunan dövüş.** Takla, savuşturma, dayanıklılık. Her saldırı önce kendini belli eder. Kolay, Orta ve Zor arasında oyun içinde geçebilirsin.
+- **Mitolojiden gelen bosslar.** Albastı, Yelbegen, Tepegöz, Kara Kuş ve Erlik Han. Hiçbiri aynı yolla yenilmez.
 - **Kam büyüleri.** Davulunu bul, alazı, yeli ve bozkurdu çağır.
-- **Boz At.** Bölgelerin arasındaki bozkırı dörtnala geç.
-- **Az söz, çok iz.** Hikâye yazıtlarda, taşlarda ve eşyalarda saklıdır. Üç ayrı sona varır.
+- **Boz At.** Gün batımında yılkıyla koş, bölgelerin arasındaki bozkırı dörtnala geç, at sırtında dövüş.
+- **Bakarak çözülen yerler.** Ay gölü, peri pınarı, kıl köprüler, kara deniz.
+- **Az söz, çok iz.** Hikâye yazıtlarda, taşlarda ve eşyalarda saklıdır. Birden çok sona varır.
 
 | | |
 |---|---|
-| ![Albastı ile savaş](docs/gorsel/albasti.jpg) | ![Tepegöz ile savaş](docs/gorsel/tepegoz.jpg) |
-| ![Boz At ile Ak Yazı](docs/gorsel/ak_yazi.jpg) | ![Kara Kuş ile savaş](docs/gorsel/kara_kus.jpg) |
+| ![Gün batımında dörtnal](docs/gorsel/gun_batimi.jpg) | ![Yanan çadır](docs/gorsel/yanan_cadir.jpg) |
+| ![Albastı ile savaş](docs/gorsel/albasti.jpg) | ![Yelbegen ile savaş](docs/gorsel/yelbegen.jpg) |
+| ![Tepegöz ile savaş](docs/gorsel/tepegoz.jpg) | ![Kara Kuş ile savaş](docs/gorsel/kara_kus.jpg) |
 
 ## Temel tuşlar
 
@@ -38,13 +40,18 @@ Klavye ya da gamepad ile oynanır. Oyunun dili Türkçedir.
 | Blok, savuştur | L | LB |
 | Kımız iç | R | RB |
 | Ruhunu ayır, geri dön | Q | LT |
-| Etkileşim | E | Yukarı ok |
+| Büyü yap / değiştir | C / V | RT / Sol ok |
+| Etkileşim, ata bin | E | Yukarı ok |
+| Atı çağır | H | Aşağı ok |
+| Heybe / harita | I / M | Select / Sağ çubuğa bas |
 
 Bütün tuşlar Ayarlar'dan değiştirilebilir.
 
 ## Kaynak koddan çalıştırma
 
 Oyun [Godot](https://godotengine.org) 4.7 ile yapıldı. Depoyu indir, `project.godot` dosyasını Godot'da aç, çalıştır. Çizimler, sesler ve müzik `tools/` içindeki betiklerle üretilir.
+
+Yazı tipleri New Rocker, Fira Sans Condensed ve Alegreya'dır (SIL Open Font License, metinleri `assets/fonts/kut/` içinde).
 
 Mitolojik unsurların kaynakları [docs/kaynakca.md](docs/kaynakca.md) içindedir.
 

@@ -386,6 +386,7 @@ func _yel() -> void:
 func _boss(path: String, arena_name: String, frames: int, prepare := Callable(), start_x := 110.0, reach := 60.0) -> void:
 	_game.new_game()
 	_game.leave_giris()
+	_game.set_flag(ORMAN + ":ulu_arcura") # Yelbegen, bekçisi yenilince gelir
 	await _open(path)
 	for enemy in get_nodes_in_group(&"enemies"):
 		if enemy.name != &"Boss":
