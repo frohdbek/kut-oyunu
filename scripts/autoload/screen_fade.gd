@@ -5,19 +5,31 @@ extends CanvasLayer
 ## gidiş yönünde silinir. Bölüm önceden `preload_scene` ile arka planda yüklenmişse bekleme olmaz.
 
 const SWEEP_SHADER := preload("res://scenes/ui/sweep.gdshader")
+## İçinden sahne `preload` eden betikler. Motor bunları ilk kez arka planda derlerken yüzde beş ile on arasında kilitleniyor
+## ve bölüm hiç açılmıyordu; açılışta bir kez derlenen betikte kilitlenme görülmedi. Eksik kalanı tests/test_yukleme.gd bulur.
+const WARM: Array[String] = [
+	"res://scenes/levels/level.gd", "res://scenes/levels/giris/gozcu_sirti.gd", "res://scenes/levels/giris/gun_batimi.gd",
+	"res://scenes/levels/giris/ilk_gece.gd", "res://scenes/objects/giris/at_alistirma.gd", "res://scenes/objects/world/water.gd",
+	"res://scenes/objects/tamu/terazi.gd", "res://scenes/objects/tamu/tas_kefesi.gd", "res://scenes/bosses/yelbegen/moon_fire.gd",
+	"res://scenes/bosses/tepegoz/tepegoz.gd", "res://scenes/bosses/yaban_domuzu/yaban_domuzu.gd", "res://scenes/enemies/kulakli/kulakli.gd",
+]
 
 @export var duration := 0.35
 @export var sweep_duration := 0.45
-@export var load_timeout := 25.0 ## Arka plandaki yükleme bundan uzun sürerse bölüm baştan, doğrudan yüklenir, sn
+@export var stall_timeout := 10.0 ## Arka plandaki yükleme bu kadar süre hiç ilerlemezse takılmıştır, sn
 @export var exit_timeout := 15.0 ## Kapanışta süren yükleme bu kadar beklenir; bitmezse oyun zorla kapanır, sn
 
 var is_busy := false
+var relaunch: Callable = _relaunch ## Takılan yüklemenin ardından oyunu yeniden açar; test araya girer
 
 var _is_closed := false ## Kapanışta süren yüklemeler bitti
 
 var _black := ColorRect.new()
 var _shot := TextureRect.new()
 var _requested: Dictionary[String, bool] = {} ## Yol → hâlâ isteniyor mu
+var _started: Dictionary[String, bool] = {} ## Arka plana verilmiş yollar
+var _running := "" ## Aynı anda tek bölüm yüklenir; öbürleri sırasını bekler
+var _intro: Resource ## Boss girişinin betiği elde tutulur: savaş başlarken ana iş parçacığında derlenmesin
 
 
 func _ready() -> void:
@@ -37,6 +49,9 @@ func _ready() -> void:
 	_shot.material = material
 	_shot.hide()
 	add_child(_shot)
+	for path in WARM:
+		load(path)
+	_intro = load("res://scenes/ui/boss_intro.gd")
 
 
 ## Pencere kapatıldı: bölüm kaydını aynı bildirimde yazar, ertelenen kapanış ondan sonra gelir.
@@ -54,23 +69,42 @@ func close_game() -> void:
 ## Oyun kapanırken arka planda süren yükleme yarıda kesilmesin diye bitmesi beklenir.
 ## Yükleme takılırsa oyun kapanmadan asılı kalmaz: kayıt bu noktadan önce yazılmıştır, bekçi oyunu kapatır.
 func _exit_tree() -> void:
-	if _requested.is_empty():
+	if _started.is_empty():
 		return
 	var guard := Thread.new()
 	guard.start(_guard_exit.bind(Time.get_ticks_msec() + int(exit_timeout * 1000.0)))
-	for path: String in _requested:
+	for path: String in _started:
 		ResourceLoader.load_threaded_get(path)
-	_requested.clear()
+	_started.clear()
 	_is_closed = true
 	guard.wait_to_finish()
 
 
 ## İstenmeyen yükleme bitince alınıp bırakılır; alınmayan sonuç bütün çizimleriyle bellekte kalırdı.
 func _process(_delta: float) -> void:
+	if _is_running():
+		return
 	for path: String in _requested.keys():
-		if not _requested[path] and ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			ResourceLoader.load_threaded_get(path)
+		if not _requested[path]:
+			if _started.has(path):
+				ResourceLoader.load_threaded_get(path)
+				_started.erase(path)
 			_requested.erase(path)
+	_start_next()
+
+
+## Sıradaki istenen bölümün yüklemesini başlatır.
+func _start_next() -> void:
+	if is_busy or _is_running():
+		return
+	for path: String in _requested:
+		if _requested[path] and not _started.has(path):
+			if ResourceLoader.load_threaded_request(path) == OK:
+				_started[path] = true
+				_running = path
+			else:
+				_requested.erase(path)
+			return
 
 
 func _guard_exit(deadline: int) -> void:
@@ -93,8 +127,8 @@ func preload_scene(path: String) -> void:
 		return
 	if path.is_empty() or ResourceLoader.has_cached(path):
 		return
-	if ResourceLoader.load_threaded_request(path) == OK:
-		_requested[path] = true
+	_requested[path] = true
+	_start_next()
 
 
 ## Alp geçitten uzaklaştı: bölüm artık bellekte beklemez.
@@ -189,22 +223,49 @@ func _switch(path: String) -> void:
 		push_error("Sahne açılamadı: %s (%s)" % [path, error_string(error)])
 
 
-## Önceden istenmişse arka plandaki yüklemeyi alır (bitmediyse `load_timeout` kadar bekler), yoksa hemen yükler.
+## Bölümü verir. Önce süren yükleme beklenir: ana iş parçacığı ile arka plan aynı anda betik derlerse ikisi de kilitlenir.
+## Takılan yükleme motorun derleyici kilidini de tutar: aynı oyunda hiçbir bölüm açılamaz, oyun yeniden başlatılır.
 func _take(path: String) -> PackedScene:
 	if _requested.has(path):
 		_requested[path] = true
-		var deadline := Time.get_ticks_msec() + int(load_timeout * 1000.0)
-		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			if Time.get_ticks_msec() >= deadline:
-				push_warning("Arka plan yüklemesi bitmedi, bölüm baştan yükleniyor: " + path)
-				# Takılan yüklemeye dokunmaz: parçaları da önbellekten değil diskten okur
-				return ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE_DEEP) as PackedScene
-			await get_tree().process_frame
-		_requested.erase(path)
+	if not await _wait_running():
+		push_warning("Arka plan yüklemesi takıldı, oyun yeniden açılıyor: " + path)
+		SaveManager.save_travel(path)
+		relaunch.call()
+		return null
+	var is_started := _started.has(path)
+	_requested.erase(path)
+	_started.erase(path)
+	if is_started:
 		var loaded := ResourceLoader.load_threaded_get(path)
 		if loaded is PackedScene:
 			return loaded
 	return load(path) as PackedScene
+
+
+## Süren yükleme bitene kadar bekler; `stall_timeout` boyunca hiç ilerlemezse false döner.
+func _wait_running() -> bool:
+	var progress := []
+	var last := -1.0
+	var moved_at := Time.get_ticks_msec()
+	while _is_running(progress):
+		if progress[0] != last:
+			last = progress[0]
+			moved_at = Time.get_ticks_msec()
+		elif Time.get_ticks_msec() - moved_at >= int(stall_timeout * 1000.0):
+			return false
+		await get_tree().process_frame
+	return true
+
+
+func _is_running(progress: Array = []) -> bool:
+	return not _running.is_empty() and ResourceLoader.load_threaded_get_status(_running, progress) == ResourceLoader.THREAD_LOAD_IN_PROGRESS
+
+
+## Kayıt ve geçiş yazıldı: yeni oyun ana menüye uğramadan geçidin öbür yanından sürer.
+func _relaunch() -> void:
+	OS.create_process(OS.get_executable_path(), OS.get_cmdline_args())
+	close_game()
 
 
 func _fade_to(alpha: float) -> void:

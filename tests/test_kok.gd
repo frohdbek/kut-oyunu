@@ -302,6 +302,9 @@ func _until(condition: Callable, limit := 400) -> void:
 		if condition.call():
 			return
 		await physics_frame
+	var deadline := Time.get_ticks_msec() + 20000 # Süren geçiş yüklemeyi gerçek zamanda bekler
+	while _fade.is_busy and not condition.call() and Time.get_ticks_msec() < deadline:
+		await physics_frame
 
 
 func _said() -> String:

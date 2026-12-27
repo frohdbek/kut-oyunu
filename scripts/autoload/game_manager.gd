@@ -182,6 +182,15 @@ func start_travel(exit_id: String, health: float, flasks: int, mounted := false)
 	travel_speed = 0.0
 
 
+func travel_to_dict() -> Dictionary:
+	return {exit = travel_exit, post = travel_post, health = travel_health, flasks = travel_flasks, mounted = travel_mounted}
+
+
+func travel_from_dict(data: Dictionary) -> void:
+	start_travel(str(data.get("exit", "")), float(data.get("health", 0.0)), int(data.get("flasks", 0)), bool(data.get("mounted", false)))
+	travel_post = str(data.get("post", ""))
+
+
 ## Kazıktan kazığa yolculuk: can ve kımız geldiği gibi kalır, alp hedef kazıkta atının yanında belirir.
 ## Kazıklar arası yolculuk atla yapılır: alp varılan kazığın yanında atının üstünde belirir.
 func start_post_travel(post_id: String, health: float, flasks: int) -> void:

@@ -51,6 +51,27 @@ func load_game() -> bool:
 	return false
 
 
+## Takılan yüklemede oyun yeniden açılırken yarım kalan geçiş: hedef bölüm ve alp'in oraya nasıl gireceği.
+func save_travel(level: String) -> void:
+	save_game()
+	var file := FileAccess.open(save_path + ".gecis", FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify({level = level, travel = GameManager.travel_to_dict()}))
+
+
+## Yarım kalan geçiş varsa kaydı yükler, geçişi kurar ve hedef bölümü verir; yoksa boş döner. Bir kez kullanılır.
+func take_travel() -> String:
+	var path := save_path + ".gecis"
+	if not FileAccess.file_exists(path):
+		return ""
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	DirAccess.remove_absolute(path)
+	if not data is Dictionary or not ResourceLoader.exists(str(data.get("level", ""))) or not load_game():
+		return ""
+	GameManager.travel_from_dict(data.get("travel", {}))
+	return data.level
+
+
 func has_save() -> bool:
 	return FileAccess.file_exists(save_path)
 

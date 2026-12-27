@@ -37,6 +37,9 @@ var _skips := false ## Zorluk seçilince giriş atlanacak
 
 
 func _ready() -> void:
+	var interrupted := SaveManager.take_travel()
+	if not interrupted.is_empty():
+		ScreenFade.change_scene.call_deferred(interrupted)
 	AudioManager.play_music(music)
 	AudioManager.play_ambience(ambience)
 	AudioManager.set_echo(false)

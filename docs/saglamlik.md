@@ -13,7 +13,21 @@ Yapılan ve yapılmayan. Son güncelleme: 27.12.2026.
 | Sonuç | Pencereli 40 kapanışta çökme yok, 40'ında da kayıt yerinde |
 | **Yapılmayan** | **Motorun içindeki kesin neden bulunmadı.** Çökme düzeltilmedi, o adımdan kaçınıldı |
 
-Daha önceki güvenceler duruyor: yükleme 25 saniyede bitmezse kesilir, kapanış 15 saniyeyi aşarsa bekçi kapatır, bozuk kayıt yedeğinden kurtarılır.
+Paketteki oyun gerçek pencereyle 12 kez açılıp kapatıldı: 12'si de temiz kapandı. 11'i bölüm içindeydi ve kaydını yazdı; birinde tuş menüye ulaşmadı, oyun menüden kapandı.
+
+Kapanış 15 saniyeyi aşarsa bekçi kapatır, bozuk kayıt geçici dosyadan kurtarılır.
+
+### Bölüm geçişinde donma
+
+Tek kayıt testi yük altında koşarken bulundu; oyuncuda da olabilirdi.
+
+| | |
+|---|---|
+| Ne oluyordu | Komşu bölüm arka planda yüklenirken motor kilitleniyor, eski yedek yol da aynı kilide takılıp oyunu donduruyordu |
+| Neden | İçinden sahne yükleyen bir betik arka planda ilk kez derlenirken kilitlenme oluyor. Ana iş parçacığı aynı anda betik derlerse de oluyor |
+| Sıklık | Kısa denemede 40 açılışın 4'ü; Tamu'ya kadar oynanan testte yaklaşık 20 koşunun 1–2'si |
+| Ne yapıldı | Bu betikler açılışta bir kez derleniyor (`ScreenFade.WARM`, açılışa yaklaşık 1–2 saniye ekler); aynı anda tek bölüm yükleniyor |
+| Yine de takılırsa | 10 saniye hiç ilerlemeyen yüklemede oyun kaydeder, kendini yeniden açar ve alp geçidin öbür yanından sürer |
 
 ## 2. Tek kayıtla baştan sona, üç son
 

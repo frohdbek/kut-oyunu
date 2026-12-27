@@ -1,5 +1,5 @@
 extends SceneTree
-## Bölüm yüklemesinin sağlamlığı: arka plandaki yükleme zamanında yetişmezse geçiş yine tamamlanır,
+## Bölüm yüklemesinin sağlamlığı: arka plandaki yükleme takılırsa oyun kaydedip yeniden açılır ve geçiş yarım kalmaz,
 ## kayıt sırasında zorla kapatılan oyunun kaydı bozulmaz.
 
 const YER_UCU := "res://scenes/levels/yer_ucu/yer_ucu.tscn"
@@ -16,19 +16,47 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	await process_frame # Autoload'lar hazır olsun
 	var fade: Node = root.get_node("ScreenFade")
 	var save: Node = root.get_node("SaveManager")
 	var game: Node = root.get_node("GameManager")
 	save.save_path = "user://test_yukleme.json"
 	game.new_game()
-	# Zaman aşımı: yükleme daha sürerken süre biter
-	fade.load_timeout = 0.0
+	# İçinden sahne yükleyen her betik açılışta derlenmiş olmalı
+	var cold: Array[String] = []
+	_find_nested("res://scenes/", cold)
+	cold = cold.filter(func(path: String) -> bool: return path not in fade.WARM)
+	_check("içinden sahne yükleyen betikler önden derleniyor %s" % [cold], cold.is_empty())
+	# Takılma: yükleme ilerlemeden süre biter; oyun kaydeder ve yeniden açılmayı ister
+	var calls := [0]
+	fade.relaunch = func() -> void: calls[0] += 1
+	fade.stall_timeout = 0.0
+	game.kut = 321
+	game.start_travel("bayterek_yerucu", 41.0, 2, false)
+	game.travel_exit = "kus_yerucu"
 	fade.preload_scene(YER_UCU)
 	await fade.change_scene(YER_UCU)
-	_check("yetişmeyen yüklemede bölüm yine açılıyor", current_scene != null and current_scene.scene_file_path == YER_UCU)
-	_check("geçiş bitince tuşlar açık", not fade.is_busy and not paused)
+	_check("takılan yüklemede oyun yeniden açılıyor", calls[0] == 1)
+	_check("tuşlar açık kalıyor", not fade.is_busy and not paused)
+	game.new_game()
+	fade.stall_timeout = 10.0
+	fade.relaunch = Callable()
+	change_scene_to_file("res://scenes/ui/main_menu.tscn") # Yeniden açılan oyun
+	var limit_at := Time.get_ticks_msec() + 25000
+	while Time.get_ticks_msec() < limit_at:
+		await process_frame
+		if current_scene != null and current_scene.scene_file_path == YER_UCU and not fade.is_busy:
+			break
+	_check("oyun geçidin öbür yanından sürüyor", current_scene != null and current_scene.scene_file_path == YER_UCU and game.kut == 321)
+	var alp: Node2D = current_scene.player if current_scene != null and "player" in current_scene else null
+	var gate: Node2D = null
+	for one: Node2D in get_nodes_in_group(&"level_exits"):
+		if one.exit_id == "kus_yerucu":
+			gate = one
+	_check("alp kapıda, canı geldiği gibi", alp != null and gate != null and alp.global_position.distance_to(gate.global_position + gate.arrival_offset) < 80.0 and is_equal_approx(alp.health.current, 41.0))
+	_check("yarım geçiş bir kez kullanılıyor", save.take_travel() == "")
 	# Olağan yol
-	fade.load_timeout = 25.0
+	fade.preload_scene("res://scenes/levels/tamu/tamu.tscn") # Süren başka yükleme varken yola çıkılır (kazık yolu)
 	fade.preload_scene(KURGAN)
 	await fade.change_scene(KURGAN)
 	_check("olağan arka plan yüklemesi çalışıyor", current_scene != null and current_scene.scene_file_path == KURGAN)
@@ -57,6 +85,14 @@ func _run() -> void:
 	_check("silinen kayıt geri gelmiyor", not save.load_game())
 	print("SONUÇ: %s" % ("BAŞARILI" if _failed == 0 else "%d HATA" % _failed))
 	quit(mini(_failed, 1))
+
+
+func _find_nested(folder: String, found: Array[String]) -> void:
+	for name in DirAccess.get_directories_at(folder):
+		_find_nested(folder + name + "/", found)
+	for name in DirAccess.get_files_at(folder):
+		if name.ends_with(".gd") and RegEx.create_from_string("preload\\(\"res://[^\"]*\\.tscn\"\\)").search(FileAccess.get_file_as_string(folder + name)) != null:
+			found.append(folder + name)
 
 
 func _write_forever() -> void:
