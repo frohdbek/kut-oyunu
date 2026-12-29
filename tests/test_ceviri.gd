@@ -34,6 +34,8 @@ func _initialize() -> void:
 	for start: String in SECRETS:
 		var pattern := RegEx.create_from_string("(?i)" + SECRETS[start])
 		_check("kapalı kalıyor: %s" % start, pattern.search(_find(start)) == null and not _find(start).is_empty())
+	var named := _english.values().filter(func(text: String) -> bool: return "kayın" in text.replace("Kayın Alp", ""))
+	_check("kayın yalnız iki yerde bu adla geçer, öbürlerinde birch", named.size() == 2 and named.has(_find("Obanın kayını devrildi.")) and named.has(_find("Bu kayına bez bağlardık.")))
 	print("SONUÇ: %s" % ("BAŞARILI" if _failures == 0 else "%d HATA" % _failures))
 	quit(_failures)
 

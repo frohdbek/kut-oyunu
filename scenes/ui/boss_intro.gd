@@ -33,6 +33,10 @@ var _camera_target := Vector2.ZERO
 @onready var epithet: Label = $Card/Box/Epithet
 
 
+func _ready() -> void:
+	add_to_group(UI.CARDS)
+
+
 ## Ardı ardına iki sahne: eski sahne sessizce çekilir, şeritler yerinde kalır, arayüz arada görünmez.
 func take_over(old: BossIntro) -> void:
 	_follows = old.is_blocking()

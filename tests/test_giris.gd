@@ -100,6 +100,8 @@ func _test_night_walk() -> void:
 		sizes.append(tent.spark.scale.x * tent.body.modulate.a if column < 385.0 else tent.body.scale.x * 3.0)
 	await _pilot.walk(1, func() -> bool: return _x() > 404.0, 600)
 	physics_frame.disconnect(count)
+	await _pilot.walk(1, func() -> bool: return _x() > 420.5, 300)
+	_check("yanan çadırın yanındaki keçe külü kemerde", _game.quick_slots.has("kece_kulu"))
 	_check("yaya dönüş 60–75 sn (%.0f)" % (ticks[0] / 60.0), ticks[0] > 55 * 60 and ticks[0] < 75 * 60)
 	_check("kızıl ışık önce yok, sonra büyüyor %s" % [sizes], sizes[0] < 0.05 and sizes[1] > 0.0 and sizes[2] > sizes[1] and sizes[3] > sizes[2])
 	await _pilot.walk(1, func() -> bool: return _x() > 409.0, 300)
@@ -200,7 +202,6 @@ func _test_guard() -> void:
 	_check("tulum doldu", _p.flask.charges == _p.flask.max_charges)
 	_check("yaralıya kımız ipucu", _level._find_lesson() == &"kimiz")
 	await _pilot.walk(1, func() -> bool: return _x() > 601.2, 200)
-	_check("keçe külü kemerde", _game.quick_slots.has("kece_kulu"))
 	_p.health.heal(500.0)
 
 
@@ -343,7 +344,7 @@ func _watch_lines() -> void:
 
 
 func _test_lines() -> void:
-	var lines: Array[String] = [GirisMetni.UYANIS, GirisMetni.YAY, GirisMetni.KIRIS, GirisMetni.AT_URKTU, "Unutmayan ağaca dokun."]
+	var lines: Array[String] = [GirisMetni.UYANIS, "Yaraya basılır, kanı durdurur. Kemerde durur.", "Boyun azığından bir tulum. Ağaçta dolar.", GirisMetni.YAY, GirisMetni.KIRIS, GirisMetni.AT_URKTU, "Unutmayan ağaca dokun."]
 	for id: StringName in GirisMetni.SCENES:
 		if id == &"birakilis": # Dördüncü sonda oynar; sözlerini test_olum ölçer
 			continue

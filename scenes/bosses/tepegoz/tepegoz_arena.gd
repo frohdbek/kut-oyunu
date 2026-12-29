@@ -100,7 +100,7 @@ func ask_name() -> void:
 			return
 		hint(beat[0])
 		if beat[1] > 0.0:
-			await get_tree().create_timer(beat[1], false).timeout
+			await get_tree().create_timer(UI.read_time(HINTS[beat[0]], beat[1]), false).timeout
 			if not is_inside_tree():
 				return
 

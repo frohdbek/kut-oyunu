@@ -16,7 +16,7 @@ const WAKE_LINE := 203.0 ## Gün batımının kamerasında zeminin yeri, px
 const TENT := "giris:cadir" ## Alp yanan çadırına vardı: yarım kalan gece oradan sürer
 const MAPS: Dictionary[String, float] = {"giris:harita2": 512.0, "giris:harita3": 1440.0, "giris:harita4": 5280.0} ## Harita uzadıkça çukurun kaydığı yol, px
 const BURNING_LOG := preload("res://assets/sprites/yg_tomruk_lit.tres")
-const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
+const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag", &"ip_duz", &"ip_capraz", &"ip_yukari"] ## Hikâye sözünü beklemeyen ipuçları
 const SON := "res://scenes/ui/son_sahnesi.tscn"
 const ASENA := preload("res://scenes/npcs/asena.tscn")
 const NIGHT := "giris:uyku" ## Uyku ve uyanış (UI.has_scene)
@@ -88,10 +88,11 @@ func _ready() -> void:
 	spawn_point.global_position = (TENT_SPOT if room == 0 and GameManager.has_flag(TENT) and not GameManager.is_released else ROOMS[room]) * TILE
 	super()
 	tip_box.modulate.a = 0.0
+	tip_box.get_parent().add_to_group(UI.TIPS)
 	SceneBars.back_with_strip(asena_line, bars[1])
 	guard.died.connect(func(_enemy: Enemy) -> void: gate.open())
 	bridge.lowered.connect(_on_bridge_lowered)
-	bow.taken.connect(func() -> void: hud.show_subtitle(GirisMetni.YAY))
+	bow.taken.connect(func() -> void: hud.queue_subtitle(GirisMetni.YAY))
 	player.quick_used.connect(func(_slot: int, is_used: bool) -> void: _done[&"kemer"] = _done.get(&"kemer", false) or is_used)
 	for trap: Hazard in [$Kutuk.hazard, $TikacKaya.hazard]: # Öğrenen alp bir hatada ölmesin
 		trap.attack = trap.attack.duplicate()
@@ -481,7 +482,7 @@ func _on_bridge_lowered() -> void:
 	if player.borrowed == bow.bow: # Son ok yayı da götürür
 		bow.spend()
 		AudioManager.play_at(&"plank_crack", player.global_position)
-		_say(GirisMetni.KIRIS, false)
+		hud.queue_subtitle(GirisMetni.KIRIS) # Yayın kendi sözü okunuyorsa ardından
 
 
 ## Bölümün sonu: alp yanan kapıdan içeri yürür, Oba'nın varış sahnesi (ObaVaris) açılır. Dönüş yoktur.
@@ -720,6 +721,7 @@ func _slide_bars(share: float) -> void:
 
 
 func _say(line: String, is_speech: bool) -> void:
+	hud.clear_subtitle() # İki söz aynı yerdedir; hikâyeninki öne geçer
 	asena_line.text = ("— " if is_speech else "") + tr(line)
 	asena_line.theme_type_variation = &"SpeakerLabel" if is_speech else &"SpeechLabel"
 	if _line_tween != null:

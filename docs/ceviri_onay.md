@@ -1,6 +1,8 @@
 # İngilizce son onay: her bölgeden 10 söz
 
-Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/ceviri_terimleri.md` içindedir.
+> Onaylandı; istenen düzeltmeler işlendi.
+
+Bütün çeviri `assets/ceviri/en.po`, terimler ve karara bağlanan sözler `docs/ceviri_terimleri.md` içindedir.
 
 ## Giriş (Gün batımı ve Gözcü Sırtı)
 
@@ -12,7 +14,7 @@ Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/cevir
 | Dipteki çentikler çok eski. Onları sayan kalmamış. | The lowest notches are very old. No one is left who counted them. |
 | Soğumuş. Derisinin altındaki korlar sönmemiş. | It has gone cold. The embers under its hide have not gone out. |
 | Aşağıda biri ağaç kesiyor. Gecenin bu vaktinde. | Someone is felling a tree below. At this hour of the night. |
-| Obanın kayını devrildi. O ağaca kimse balta vurmazdı. | The birch of the camp has fallen. No one would have put an axe to that tree. |
+| Obanın kayını devrildi. O ağaca kimse balta vurmazdı. | The kayın, the birch of the camp, has fallen. No one would have put an axe to that tree. |
 | Obadan ışıklar kalkıyor. Uyuyanların kutu göğe çekiliyor. | Lights are rising from the camp. The kuts of the sleeping are drawn to the sky. |
 | Kutun koptu. Biri seni adınla çağırdı, adını duyamadın. | Your kut is torn away. Someone called you by name. You could not hear the name. |
 | Toprak seni almadı. Biri seni bırakmıyor. | The earth did not take you. Someone will not let you go. |
@@ -25,8 +27,8 @@ Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/cevir
 | Seni çağıran düşman değil. Ataların. | It is no enemy that calls you. It is your ancestors. |
 | Biz bedenimizi bıraktık, yol bize açıldı. Düğümü çöz, bedenin de gelsin. | We left our bodies, and the road opened to us. Untie the knot, let your body come too. |
 | Kesik bir kayın. Kütüğe bağlanan bezler solmuş. | A felled birch. The cloths tied to its stump have faded. |
-| Balta tek seferde inmemiş. Kesen, kayından korkarak kesmiş. | The axe did not fall only once. Whoever cut it was afraid of the birch. |
-| Bu kayına bez bağlardık. Kim kesti, kime verdi? | We used to tie cloth to this birch. Who felled it? To whom was it given? |
+| Balta tek seferde inmemiş. Kesen, kayından korkarak kesmiş. | It took more than one stroke. Whoever cut it was afraid of the birch. |
+| Bu kayına bez bağlardık. Kim kesti, kime verdi? | We used to tie cloth to this kayın. Who felled it? To whom was it given? |
 | Doğuda, taş dizisinin sonunda bir kam yatar. Davulu yanındadır. | In the east, at the end of the row of stones, lies a kam, one who walks between the worlds. The drum is beside him. |
 | Umay'ın bıraktığı boşlukta | In the Place Umay Left Empty |
 | «Aldıklarım bunlar. Obandakileri ben almadım.» | “These are the ones I took. Those of the camp, I did not take.” |
@@ -57,7 +59,7 @@ Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/cevir
 | Dizinin sonunda bir taş daha. Çukuru kazılmış, yüzü boş. | One more stone at the end of the row. Its pit is dug, its face is blank. |
 | Taşı diken han düşmanlarını saymış. Neyi verdiğini yazmamış. | The khan who raised the stone counted his foes. What he gave, he did not write. |
 | Biz onun düşmanıydık. Şimdi taşız, kapısında bekliyoruz. Kapıdan kimse geçmiyor. | We were his foes. Now we are stones, waiting at his door. No one passes through that door. |
-| Ata basınca kaçılmaz. Kaçan delirir, dönen kam olur. | When an ancestor presses down on you, there is no fleeing. Who flees goes mad. Who turns back becomes a kam. |
+| Ata basınca kaçılmaz. Kaçan delirir, dönen kam olur. | When an ancestor's spirit presses down on you, there is no fleeing. Who flees goes mad. Who turns back becomes a kam. |
 | Davul ölmüş bir atanın izniyle alınır. Bu davul seni bekliyor. | A drum is taken by leave of a dead ancestor. This drum is waiting for you. |
 | Babam ölüleri sayar, ben yaşayanları. Seni üç kez saydım. | My father counts the dead, I count the living. Three times I have counted you. |
 | Davulum sende. Eli tanıdı, ses verdi. Ben seni o sesten buldum. | You have my drum. It knew the hand and gave its voice. By that voice I found you. |
@@ -66,7 +68,7 @@ Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/cevir
 
 | Türkçe | English |
 |---|---|
-| Umay bu topraktan elini çekti. Al karısı o boşlukta doğdu. | Umay drew back her hand from this ground. The al-wife was born in the place she left empty. |
+| Umay bu topraktan elini çekti. Al karısı o boşlukta doğdu. | Umay drew back her hand from this ground. Albastı was born in the place she left empty. |
 | Ülgen ayın yarasını sarardı. Artık saramıyor; yedi baş bunu biliyor. | Ülgen, lord of the sky, used to bind the wounds of the moon. He no longer can, and the seven heads know it. |
 | Yedi ağız, tek soluk. Dikenin düğümü kökündedir, kökü aşağıda. | Seven mouths, one breath. The knot of the thorn is in its root, and its root is below. |
 | Kaçanı gördüm. Kendi saçını yoldu, ateşe girdi. Sen dön. | I saw the one who fled. He tore out his own hair and walked into the fire. You, turn back. |
@@ -88,7 +90,7 @@ Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/cevir
 | Çoban kepeneğini attı, periyi tuttu. Suç bu suda başladı. | The shepherd threw his cloak and caught the peri. The crime began in this water. |
 | Han da taşları böyle sayardı: dokunur, adını sormazdı. | The khan counted the stones like this too: he touched them and never asked their names. |
 | Çobanın suçu, perinin oğlu | A Shepherd's Crime, a Peri's Son |
-| «Adını de. Alp erden adını saklamak ayıptır.» | “Say your name. To hide one's name from an alp is shame.” |
+| «Adını de. Alp erden adını saklamak ayıptır.» | “Say your name. Between alp and alp, to hide one's name is shame.” |
 | Ona her gün iki can verdiler. Verenler yaşadı. | Every day they gave him two lives. The givers lived. |
 | Senin obandan kimse kalmadı. Veren nerede? | No one is left of your camp. Where is the giver? |
 
@@ -117,7 +119,7 @@ Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/cevir
 | Kimin kalıntısısın, kimin torunusun? Kanatlıların uçmadığı bu yere nasıl geldin? | Whose remnant are you, whose grandchild? How did you come to this place where no wing flies? |
 | Soyunu bildin, suçu da bildin. Geç. Yukarıda bunu senden duymak istemeyecek. | You knew your lineage, and you knew the crime. Pass. Above, she will not want to hear it from you. |
 | Dokuz kertik çıktın. Kamlar burada soluklanır, sonra göğe ad sorar. | You have climbed nine notches. Here the kams catch their breath, then ask the sky for a name. |
-| Güneş kimseye kızmaz. Gölgesini satan yanar. | The sun is angry with no one. Who sells his shade burns. |
+| Güneş kimseye kızmaz. Gölgesini satan yanar. | The sun is angry with no one. Who sells his shadow burns. |
 | Kuş yukarıda bekliyor. Seni değil, hanını. | The bird waits above. Not for you. For your khan. |
 | «Düğümü boyun bağladı, sen çözdün. Suçu sende aramam.» | “Your clan tied the knot, you untied it. I will not look for the crime in you.” |
 | «Ama kök hâlâ çekiliyor. Öbür ucunu tutan kim?» | “But the root is still being pulled. Who holds the other end?” |
@@ -160,7 +162,7 @@ Bütün çeviri `assets/ceviri/en.po`, terimler ve emin olunmayanlar `docs/cevir
 | Seni buraya ilk ben getirmedim. Atalarını buradan ben çıkarmıştım. | I was not the first to bring you here. It was I who led your ancestors out of this place. |
 | Kayın Alp. Ben. | Kayın Alp. I am he. |
 | Ben verdim. | It was I who gave. |
-| Kesileni görmeden kesene gidiyorsun. | You go to the one who felled before you have seen what was felled. |
+| Kesileni görmeden kesene gidiyorsun. | You seek the one who cut, and have not yet seen what was cut. |
 | Seni kim çağırdı? Davulun sahibine sormadın mı? | Who called you? Did you not ask the owner of the drum? |
 | Borç gömülmez. Bekler. | A debt is not buried. It waits. |
 | Ben ödedim. Kalan sizindir. | I have paid. What remains is yours. |

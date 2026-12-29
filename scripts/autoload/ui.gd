@@ -38,6 +38,11 @@ var intro_seen := false ## Açılış sahnesi bir kez görülünce bir daha gös
 const KEY_TEXT := &"key_texts" ## Yazısında {eylem} geçen etiketlerin grubu
 const WORLD_TEXT := 1 << 1 ## Dünyaya yazılan etiketlerin görünürlük katmanı: ara sahnede hepsi birden gizlenir
 
+## Üstte beliren ipucu kutuları bu gruptadır; menü, boss'un adı ya da ara sahne açıkken hepsi birden gizlenir.
+const TIPS := &"tips"
+const CARDS := &"boss_cards" ## Ekrandaki boss adı (BossIntro)
+
+var _in_scene := false
 var _tweens: Dictionary[Control, Tween] = {}
 
 
@@ -48,6 +53,13 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	Keys.changed.connect(_refresh_keys)
 	device_changed.connect(_refresh_keys)
+
+
+## Kutunun kendi belirme kıpırtısına dokunmaz; menü kapanınca ipucu yerinden sürer.
+func _process(_delta: float) -> void:
+	var shown := not (_in_scene or get_tree().paused or get_tree().get_first_node_in_group(CARDS) != null)
+	for tip: CanvasItem in get_tree().get_nodes_in_group(TIPS):
+		tip.visible = shown
 
 
 func _input(event: InputEvent) -> void:
@@ -219,6 +231,7 @@ func load_settings() -> void:
 # Fareyle üstüne gelinen düğme seçilir; böylece seçili öğe hep tektir ve hep bellidir.
 ## Ara sahne oynuyor mu? Dünyadaki öğretici yazılar ve "E: Bak" gibi ipuçları o sırada çizilmez.
 func show_world_text(shown: bool) -> void:
+	_in_scene = not shown
 	get_tree().root.set_canvas_cull_mask_bit(1, shown)
 
 

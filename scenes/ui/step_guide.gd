@@ -47,6 +47,7 @@ func _ready() -> void:
 	row.add_child(_label)
 	_box.add_child(row)
 	add_child(_box)
+	_box.add_to_group(UI.TIPS)
 
 
 ## Yeni bulunan eşya: türünün ilkiyse kuşanana kadar adımları göster.

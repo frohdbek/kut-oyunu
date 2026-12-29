@@ -45,7 +45,7 @@ func _greet() -> void:
 			return
 		level.hud.show_subtitle(line)
 		AudioManager.play_at(&"terazi_tin", global_position)
-		await get_tree().create_timer(greet_time, false).timeout
+		await get_tree().create_timer(UI.read_time(line, greet_time - 0.8) + 0.8, false).timeout
 		if not is_inside_tree():
 			return
 

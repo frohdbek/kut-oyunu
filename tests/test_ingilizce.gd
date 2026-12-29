@@ -39,6 +39,7 @@ func _run() -> void:
 	_test_keys()
 	await _test_main_menu()
 	await _test_level()
+	await _test_tips()
 	await _test_endings()
 	_ui.set_language("tr")
 	_check("Türkçeye dönünce sözler eskisi gibi", _ui.fill("{jump}: Zıpla") == "Space: Zıpla" and _ui.title_case("KUTUN SAVRULDU") == "Kutun Savruldu")
@@ -178,6 +179,82 @@ func _test_level() -> void:
 	level.map_screen.close()
 	await _subtitles(level)
 	await _boss_names(level)
+
+
+## İpucu kutusu menünün, boss adının ve ara sahnenin üstüne binmez; iki dilde de. Kapanınca geri gelir.
+func _test_tips() -> void:
+	var level := current_scene
+	level.player.input_locked = false
+	var note := _source("Kut: ölenden")
+	var shop: Node = load("res://scenes/npcs/bezirgan/bezirgan.tscn").instantiate()
+	var smith: Node = load("res://scenes/npcs/tarkan/tarkan.tscn").instantiate()
+	var weaver: Node = load("res://scenes/npcs/yayuci/yayuci.tscn").instantiate()
+	for keeper: Node in [shop, smith, weaver]:
+		level.add_child(keeper)
+	for lesson: Node in level.find_children("*", "Node", true, false):
+		if "jar_reach" in lesson:
+			lesson.process_mode = Node.PROCESS_MODE_DISABLED
+	var menus := {
+		bezirgan_ipucu = [shop.menu.open.bind(shop), shop.menu.close],
+		demirci_ipucu = [smith.menu.open.bind(smith, level.player), smith.menu.close],
+		yayuci_ipucu = [weaver.menu.open.bind(weaver.questions), weaver.menu.close],
+		dinlenme_ipucu = [level.rest_menu.open.bind(level.player), level.rest_menu.close],
+		harita_ipucu = [level.map_screen.open, level.map_screen.close],
+		duraklat_ipucu = [level.pause_menu.open, level.pause_menu.close],
+	}
+	for language: String in ["tr", "en"]:
+		_ui.set_language(language)
+		level.hud.hide_title()
+		level.guide.note = note
+		var box: Control = level.guide._box
+		await _frames(40)
+		_check("%s: ipucu oyunda görünüyor: %s" % [language, level.guide._label.text], box.is_visible_in_tree() and box.modulate.a > 0.9 and level.guide._label.text == _ui.fill(note))
+		for id: String in menus:
+			menus[id][0].call()
+			await process_frame
+			_check("%s: %s menünün üstünde değil" % [language, id], paused and not box.is_visible_in_tree())
+			if not _shots.is_empty():
+				await _frames(20)
+				await RenderingServer.frame_post_draw
+				root.get_texture().get_image().save_png("%s/%s_%s.png" % [_shots, id, language])
+			menus[id][1].call()
+			await _frames(3)
+			_check("%s: %s kapanınca ipucu geri geliyor" % [language, id], not paused and box.is_visible_in_tree())
+		for full: bool in [false, true]:
+			var intro: Node = load("res://scenes/ui/boss_intro.tscn").instantiate()
+			level.add_child(intro)
+			intro.play(level.player, level.player, null, "Albastı", "Umay'ın bıraktığı boşlukta", full, 0.6)
+			await process_frame
+			_check("%s: boss adında ipucu gizli (%s giriş)" % [language, "tam" if full else "kısa"], not box.is_visible_in_tree())
+			await intro.tree_exited
+			await _frames(3)
+			_check("%s: boss adından sonra ipucu geri geliyor" % language, box.is_visible_in_tree())
+		level.hud.set_cinematic(true)
+		await process_frame
+		_check("%s: ara sahnede ipucu gizli" % language, not box.is_visible_in_tree())
+		level.hud.set_cinematic(false)
+		await _frames(2)
+	level.guide.note = ""
+	await _test_queue(level.hud)
+
+
+## Art arda alınan eşyaların sözleri sırayla, okunacak kadar kalır; başka bir söz sırayı boşaltır.
+func _test_queue(hud: Node) -> void:
+	var label: Label = hud.subtitle_label
+	var first := _source("Boyun azığından bir tulum")
+	var second := _source("Yaraya basılır, kanı durdurur")
+	hud.subtitle_label.hide()
+	hud.queue_subtitle(first)
+	await _frames(30)
+	hud.queue_subtitle(second)
+	hud.queue_subtitle(first)
+	await _frames(120)
+	_check("ilk eşyanın sözü silinmiyor", label.text == first)
+	await _frames(300)
+	_check("ikincinin sözü ardından geliyor", label.text == second and label.visible)
+	hud.show_subtitle(second)
+	await _frames(480)
+	_check("yeni söz bekleyenleri boşaltıyor", not label.visible)
 
 
 ## Haritada her yer görülmüş, her ağaç bilinir olsun.
@@ -342,6 +419,16 @@ func _boss_names(level: Node) -> void:
 				await _look("boss_%d" % count, intro)
 	_check("boss adları ölçüldü (%d)" % count, count >= 6)
 	intro.queue_free()
+	for file in DirAccess.get_files_at("res://data/enemies"): # Can barının yanındaki ad tokanın altına girmesin
+		var stats: Resource = load("res://data/enemies/" + file)
+		if stats.get(&"display_name") != null:
+			_one_line("can barındaki ad", tr(stats.display_name), 0, level.hud.boss_name.size.x, level.hud.boss_name)
+	var bar_health: Node = load("res://scripts/components/health_component.gd").new()
+	bar_health.max_health = 100.0
+	level.add_child(bar_health)
+	level.hud.show_boss("Azılı Domuz", bar_health)
+	await _look("can_bari", level.hud)
+	level.hud.boss_panel.hide()
 	for region: Dictionary in load("res://data/world_map.tres").regions:
 		level.hud.show_title(region.name)
 		await _look("", level.hud)
@@ -357,7 +444,12 @@ func _test_endings() -> void:
 		if current_scene != null:
 			current_scene.free()
 		root.add_child(scene)
-		await _frames(2)
+		for i in 1800: # Söz kendi sahnesinde, ekrandayken
+			await process_frame
+			if scene.line_panel.modulate.a > 0.99:
+				break
+		_check("son %s: söz sahnesinde görünüyor: %s" % [ending, scene.line_label.text], scene.line_panel.modulate.a > 0.99 and not scene.is_over)
+		await _look("son_%s_soz" % ending, scene.line_panel)
 		scene._show_tally()
 		await _frames(130)
 		await _look("son_%s" % ending, scene.get_node("%Center"))

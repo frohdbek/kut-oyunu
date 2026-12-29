@@ -79,6 +79,7 @@ func _ready() -> void:
 	super()
 	start_music()
 	tip_box.modulate.a = 0.0
+	tip_box.get_parent().add_to_group(UI.TIPS)
 	SceneBars.back_with_strip(line_label, bars[1])
 	player.is_kut_bound = true
 	player.ride_guard_bonus = 1

@@ -54,7 +54,7 @@ func _on_body_entered(body: Node2D) -> void:
 	SaveManager.save_game()
 	var hud := (owner as Level).hud
 	hud.show_title(title)
-	hud.show_subtitle(_told().strip_edges())
+	hud.queue_subtitle(_told().strip_edges())
 	AudioManager.play(&"level_up")
 	(owner as Level).guide.teach(taught())
 	queue_free()

@@ -13,6 +13,7 @@ static var _in_scene: HUD ## Ara sahneyi son açan arayüz
 
 var _title_tween: Tween
 var _subtitle_tween: Tween
+var _waiting := PackedStringArray() ## Art arda alınan eşyaların sırasını bekleyen sözleri
 var _blind_tween: Tween
 var _blindfold: TextureRect
 
@@ -108,11 +109,40 @@ func hide_title() -> void:
 
 
 func show_subtitle(text: String) -> void:
+	_waiting.clear()
+	_write_subtitle(text)
+
+
+func clear_subtitle() -> void:
+	_waiting.clear()
+	if _subtitle_tween != null:
+		_subtitle_tween.kill()
+	subtitle_label.hide()
+
+
+## Yerden alınan eşyanın sözü: ekranda okunan bir söz varsa onu silmez, ardından yazılır.
+func queue_subtitle(text: String) -> void:
+	if subtitle_label.visible:
+		_waiting.append(text)
+	else:
+		show_subtitle(text)
+
+
+func _write_subtitle(text: String) -> void:
 	# Boss'un can barı açıkken söz onun üstüne çıkar.
 	var rise := 12.0 if boss_panel.visible else 0.0
 	subtitle_label.offset_top = -46.0 - rise
 	subtitle_label.offset_bottom = -14.0 - rise
 	_subtitle_tween = _fade_text(subtitle_label, text, UI.read_time(text, subtitle_hold), _subtitle_tween)
+	_subtitle_tween.tween_callback(_next_subtitle)
+
+
+func _next_subtitle() -> void:
+	if _waiting.is_empty():
+		return
+	var text := _waiting[0]
+	_waiting.remove_at(0)
+	_write_subtitle(text)
 
 
 func show_boss(display_name: String, health: HealthComponent) -> void:
@@ -120,6 +150,7 @@ func show_boss(display_name: String, health: HealthComponent) -> void:
 	if not health.changed.is_connected(boss_bar.set_value):
 		health.changed.connect(boss_bar.set_value)
 	boss_bar.set_value(health.current, health.max_health)
+	_waiting.clear()
 	subtitle_label.hide() # Aynı yerdedir; boss'un adını örtmesin.
 	boss_panel.show()
 
@@ -130,6 +161,7 @@ func set_cinematic(active: bool) -> void:
 	visible = not active
 	if active:
 		_in_scene = self
+		_waiting.clear()
 	UI.show_world_text(not active)
 
 

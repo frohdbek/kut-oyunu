@@ -46,8 +46,10 @@ func play(at: Level) -> void:
 	var trees := get_tree().get_nodes_in_group(&"sacred_trees")
 	for tree: SacredTree in trees: # Asena'nın sözü manzaradan sonra duyulsun
 		tree.asena.monitoring = false
+	var stay := UI.read_time(vista.line, GLIDE * 0.5 + HOLD - 4.5)
+	var hold := HOLD + stay - (GLIDE * 0.5 + HOLD - 4.5) # Uzun çeviride manzara da o kadar uzar
 	player.input_locked = true
-	player.shelter(GLIDE + HOLD + BACK + 1.5)
+	player.shelter(GLIDE + hold + BACK + 1.5)
 	level.hud.set_cinematic(true)
 	var bars := SceneBars.new()
 	add_child(bars)
@@ -61,15 +63,15 @@ func play(at: Level) -> void:
 	add_child(rig)
 	var sign := UzakIz.new()
 	sign.kind = vista.sign
-	sign.life = GLIDE * 0.5 + HOLD
+	sign.life = GLIDE * 0.5 + hold
 	level.add_child(sign)
 	rig.glide(vista.aim, GLIDE)
 	await skip.wait(GLIDE * 0.5)
 	sign.open()
 	bars.say_title(level.display_name, 2.4)
 	await skip.wait(3.5) # Ad silinir, söz onun yerine gelir
-	bars.say(vista.line, GLIDE * 0.5 + HOLD - 4.5)
-	await skip.wait(GLIDE * 0.5 + HOLD - 3.5)
+	bars.say(vista.line, stay)
+	await skip.wait(GLIDE * 0.5 + hold - 3.5)
 	rig.glide(player.global_position + player.camera_rest, BACK)
 	await skip.wait(BACK)
 	rig.queue_free()

@@ -8,7 +8,7 @@
 
 - Kısa, ağır, destansı. Kelime kelime çevrilmez, kısaltma (don't, it's) kullanılmaz.
 - Türkçesi kapalı bırakıyorsa İngilizcesi de kapalı bırakır. Kesen, veren, satan için cinsiyet belli olmadıkça *he* yazılmaz: *whoever*, *the one who*.
-- **Kayın Alp** adının içindeki "kayın" (birch) İngilizcede açıklanmaz. Obanın ağacı her yerde *birch* diye geçer; bağı kuran oyuncudur.
+- **Kayın:** Obanın ağacı iki yerde *kayın* adıyla geçer: ilk devrildiği an ("The kayın, the birch of the camp, has fallen.") ve kütüğün başındaki bez sözü. Öbür her yerde *birch*. **Kayın Alp** adının yanında hiçbir açıklama yoktur; bağı kuran oyuncudur. Test ikisini de denetler.
 - Can bağı olan **kut** küçük, toplanan para olan **Kut** büyük harfle yazılır, Türkçesindeki gibi.
 - Boss adları, yaratık adları ve Boz At çevrilmez. «…» yerine “…” kullanılır.
 
@@ -33,7 +33,7 @@
 | Ülgen | ülgen | Ülgen | ülgen | |
 | Erlik | erlik | Erlik | erlik | |
 | Albastı | albastı | Albastı | albastı | |
-| al karısı | al karısı | the al-wife | al-wife | |
+| al karısı | al karısı | Albastı | albastı | |
 | Yelbegen | yelbegen | Yelbegen | yelbegen | |
 | Tepegöz | tepegöz | Tepegöz | tepegöz | |
 | Kara Kuş | kara kuş | Kara Kuş | kara kuş | |
@@ -50,7 +50,7 @@
 | soluk | soluk, soluğu, soluğun | breath | breath | |
 | can | can, canın, canı, canımı, canım | life | life, live | al karısı lohusanın |
 | kök | kök, kökü, kökün, köke, kökler, köklerin, kökleri | root | root | |
-| kayın | kayın, kayını, kayına, kayından, kayınından, kayınını | birch | birch | kayın alp |
+| kayın | kayın, kayını, kayına, kayından, kayınından, kayınını | birch | birch, kayın | kayın alp |
 | dal | dallarında, dalların, dala | bough | bough | |
 | düğüm | düğüm, düğümü, düğümün, düğümünü, düğüme | knot | knot | |
 | düğümü çözmek | düğümü çöz, düğümünü çöz | untie | untie | |
@@ -71,7 +71,7 @@
 | yılkı | yılkı, yılkının | herd | herd | |
 | orman | orman, ormanda, ormanın, ormandan | wood | wood | |
 | kütük | kütük, kütüğü | log | log | |
-| gölge | gölge, gölgeye, gölgenin, gölgeden, gölgesini | shade | shade | |
+| gölge | gölge, gölgeye, gölgenin, gölgeden, gölgesini | shade | shade | gölgesini satan |
 | suret | suret* | likeness | likeness | |
 | kefe | kefe, kefede, kefeye, kefeyi | pan | pan | |
 | yiğit | yiğit, yiğide, yiğidin, yiğitlerin, yiğitleri | brave | brave | |
@@ -91,7 +91,7 @@
 | zırh | zırh, zırhı | armor | armor | |
 | kılıç | kılıç, kılıcı, kılıcın, kılıçla, kılıcını, kılıçtan | sword | sword | kılıç kesmesin |
 | mızrak | mızrak, mızrağın | spear | spear | |
-| balta | balta, baltayı, baltanın, baltası | axe | axe | |
+| balta | balta, baltayı, baltanın, baltası | axe | axe | balta tek seferde |
 | yay | yay, yayını, yayı | bow | bow | |
 | ok | ok, oku, okun, okları, okunu | arrow | arrow | sağ ok, sol ok |
 | dayanıklılık | dayanıklılı* | stamina | stamina | |
@@ -125,19 +125,19 @@ Ayrı sözlük ya da parantez yoktur; anlam, kelimenin oyuncunun karşısına il
 | Kara Kuş | Ağacın tepesindeki göz | The Eye Atop the Tree |
 | Erlik | Alacaklı | The Creditor |
 
-## Emin olunmayan sözler
+## Karara bağlanan sözler
 
 Kitaptan gelen ya da Türkçesinde iki anlam taşıyan sözler. Kaynaklar `docs/kaynakca.md` içindedir.
 
-1. **Kayın Alp.** Ad çevrilmediği için kayın ağacı ile Kayın Alp arasındaki bağ İngilizcede duyulmaz. Bilerek açıklanmadı.
-2. **"Adını de. Alp erden adını saklamak ayıptır."** (Dede Korkut, Basat ile Tepegöz) → "To hide one's name from an alp is shame." Kitaptaki söz hem saklayanı hem kendisinden saklananı er sayar; İngilizcede yalnız ikincisi kaldı.
-3. **"Gök bana da hakan demişti."** (Erlik, Altay yaratılış anlatısı) → "The sky called me khagan too." Boyun hanından (*khan*) ayrılsın diye *khagan* dendi; halk ile boy arasındaki fark (*people / clan*) da buna bağlıdır.
-4. **"Ata basınca kaçılmaz."** (İnan, kamlığın gelişi) → "When an ancestor presses down on you…" "Basmak" ruhun insana çökmesidir. İngiliz okur bunu bedene binen ağırlık sanabilir; yazıttaki "the sky did not press down" ile aynı fiil bilerek korundu.
-5. **"Gök basmadı, yer delinmedi."** (Orhun) → "The sky did not press down, the earth did not split." *Delinmek* için *split* seçildi; yazıt çevirilerinde *pierced* de geçer.
-6. **"Kimin kalıntısısın, kimin torunusun?"** (Yayuçı) → "Whose remnant are you, whose grandchild?" *Kalıntı* burada soydan artakalan demektir; *remnant* daha karanlık durur.
-7. **"Al karısı"** → "the al-wife". İngilizcede yerleşik karşılığı yoktur. İlk geçişte Albastı "the demon of the childbed" diye tanıtılır.
-8. **"Eskiler ataya töz derdi. Töz, kök demektir."** → "Töz means root." Oyundaki kök ile töz arasındaki bağ yalnız bu sözle kurulur.
-9. **"Oğuz'un yayı buyururdu, okları elçi olup giderdi."** → "The bow of the Oğuz commands, its arrow is an envoy." Heybe'ye sığması için kısaldı.
-10. **"Her kamın bir ana-hayvanı vardır."** → "mother-beast". *Animal mother* de denebilir.
-11. **"Tın soluk demektir, rüzgâr demektir."** (Yel Soluğu) → "Tın means breath, and it means wind." Oyuncu tın'ı Oba'da soluk olarak öğrenir; rüzgâr anlamı ilk burada açılır.
-12. **"Öksüzün anası, yoksulun atası olacağım."** (kam andı, İnan) → "a mother to the orphan / a father to the poor". *Ata* burada *father* oldu, öbür yerlerde *ancestor*dır.
+1. **"Alp erden adını saklamak ayıptır."** (Dede Korkut) → "Between alp and alp, to hide one's name is shame." Saklayan da, kendisinden saklanan da alptır.
+2. **"Ata basınca kaçılmaz."** (İnan) → "When an ancestor's spirit presses down on you, there is no fleeing."
+3. **"Al karısı"** → "Albastı". İkisi aynı varlıktır, ayrı bir İngilizce ad konmadı.
+4. **"Balta tek seferde inmemiş."** → "It took more than one stroke." Kesenin kim olduğu söylenmez.
+5. **"Gölgesini satan yanar."** → "Who sells his shadow burns." Sığınılan gölge ve Kara Gölge *shade*, insanın kendi gölgesi *shadow*.
+6. **"Kesileni görmeden kesene gidiyorsun."** → "You seek the one who cut, and have not yet seen what was cut."
+7. **"Gök bana da hakan demişti."** → *khagan*; boyun hanı *khan*.
+8. **"Gök basmadı, yer delinmedi."** (Orhun) → "The sky did not press down, the earth did not split."
+9. **"Kimin kalıntısısın?"** → *remnant*.
+10. **"Töz, kök demektir."** → "Töz means root."
+11. **"Tın soluk demektir, rüzgâr demektir."** → *tın* çevrilmez.
+12. **"Yoksulun atası olacağım."** (kam andı, İnan) → *father*; öbür yerlerde *ata* = *ancestor*.
