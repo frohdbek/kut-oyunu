@@ -30,7 +30,14 @@ func _ready() -> void:
 
 
 func total() -> float:
-	return line_time * lines.size() + 0.8
+	var sum := 0.8
+	for i in lines.size():
+		sum += line_seconds(i)
+	return sum
+
+
+func line_seconds(index: int) -> float:
+	return UI.read_time(lines[index], line_time)
 
 
 func open(at: Vector2) -> void:

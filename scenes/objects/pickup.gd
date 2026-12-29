@@ -43,7 +43,7 @@ func taught() -> ItemData:
 
 
 func _told() -> String:
-	return description if equip_hint().is_empty() else description.get_slice("{inventory}", 0).strip_edges() + "  {inventory}: " + equip_hint()
+	return description if equip_hint().is_empty() else tr(description).get_slice("{inventory}", 0).strip_edges() + "  {inventory}: " + tr(equip_hint())
 
 
 func _on_body_entered(body: Node2D) -> void:

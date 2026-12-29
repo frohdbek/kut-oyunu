@@ -34,6 +34,7 @@ func _ready() -> void:
 	reset_button.pressed.connect(_reset_keys)
 	Keys.changed.connect(_show_keys)
 	UI.device_changed.connect(_show_hint)
+	UI.language_changed.connect(_show_keys)
 
 
 func _process(delta: float) -> void:

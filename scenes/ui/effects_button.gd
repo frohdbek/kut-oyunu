@@ -8,6 +8,7 @@ const NAMES: Array[String] = ["Düşük", "Orta", "Yüksek"]
 func _ready() -> void:
 	pressed.connect(_on_pressed)
 	GraphicsSettings.changed.connect(_refresh)
+	UI.language_changed.connect(_refresh)
 	_refresh()
 
 
@@ -29,4 +30,4 @@ func _choose(level: int) -> void:
 
 
 func _refresh() -> void:
-	text = "Efektler:  ‹ %s ›" % NAMES[GraphicsSettings.effects]
+	text = tr("Efektler:  ‹ %s ›") % tr(NAMES[GraphicsSettings.effects])

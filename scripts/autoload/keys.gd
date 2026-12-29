@@ -108,7 +108,7 @@ func events_of(action: String, device: Device) -> Array[InputEvent]:
 func label(action: String, device: Device = Device.KEYBOARD) -> String:
 	var events := events_of(action, device)
 	if events.is_empty():
-		return "%s + %s" % [label("block", device), CHORDS[action]] if device == Device.PAD and action in CHORDS else "-"
+		return "%s + %s" % [label("block", device), tr(CHORDS[action])] if device == Device.PAD and action in CHORDS else "-"
 	return _name(events[0])
 
 
@@ -145,14 +145,14 @@ func _put(action: String, device: Device, events: Array) -> void:
 
 func _name(event: InputEvent) -> String:
 	if event is InputEventJoypadButton:
-		return PAD_NAMES.get(event.button_index, "Tuş %d" % event.button_index)
+		return tr(PAD_NAMES[event.button_index]) if event.button_index in PAD_NAMES else tr("Tuş %d") % event.button_index
 	if event is InputEventJoypadMotion:
-		return AXIS_NAMES.get(_encode(event).substr(1), "Eksen")
+		return tr(AXIS_NAMES.get(_encode(event).substr(1), "Eksen"))
 	if event is InputEventMouseButton:
-		return MOUSE_NAMES.get(event.button_index, "Fare %d" % event.button_index)
+		return tr(MOUSE_NAMES[event.button_index]) if event.button_index in MOUSE_NAMES else tr("Fare %d") % event.button_index
 	var code: Key = event.physical_keycode
 	if code in KEY_NAMES:
-		return KEY_NAMES[code]
+		return tr(KEY_NAMES[code])
 	var shown := DisplayServer.keyboard_get_keycode_from_physical(code) if DisplayServer.get_name() != "headless" else code
 	return OS.get_keycode_string(shown if shown != KEY_NONE else code)
 

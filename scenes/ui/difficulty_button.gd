@@ -7,6 +7,7 @@ func _ready() -> void:
 	pressed.connect(func() -> void: GameManager.set_difficulty(posmod(GameManager.difficulty + 1, GameManager.RULES.size())))
 	GameManager.difficulty_changed.connect(func(_health: float) -> void: refresh())
 	visibility_changed.connect(refresh)
+	UI.language_changed.connect(refresh)
 	refresh()
 
 
@@ -19,4 +20,4 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func refresh() -> void:
-	text = "Zorluk:  ‹ %s ›" % GameManager.rules().display_name
+	text = tr("Zorluk:  ‹ %s ›") % tr(GameManager.rules().display_name)

@@ -62,20 +62,20 @@ func _buy(item: ConsumableData, button: Button) -> void:
 	button.grab_focus()
 	if _merchant.buy(item):
 		AudioManager.play(&"kut_recover")
-		info_label.text = "%s alındı, %d yarmak verdin." % [item.display_name, _merchant.price_of(item)]
+		info_label.text = tr("%s alındı, %d yarmak verdin.") % [tr(item.display_name), _merchant.price_of(item)]
 	else:
 		AudioManager.play(&"ui_back")
-		info_label.text = "Heyben dolu." if not item.can_drop() else "Yarmağın yetmiyor: %d ister." % _merchant.price_of(item)
+		info_label.text = "Heyben dolu." if not item.can_drop() else tr("Yarmağın yetmiyor: %d ister.") % _merchant.price_of(item)
 	_refresh()
 
 
 func _describe(item: ConsumableData) -> void:
-	info_label.text = item.description.get_slice("\n", 0)
+	info_label.text = tr(item.description).get_slice("\n", 0)
 
 
 func _refresh() -> void:
-	kut_label.text = "Tamgalı yarmak  %d" % GameManager.goods_count(GameManager.COIN)
+	kut_label.text = tr("Tamgalı yarmak  %d") % GameManager.goods_count(GameManager.COIN)
 	for i in _buttons.size():
 		var item: ConsumableData = _merchant.stock[i]
-		_buttons[i].text = "%s   %d yarmak   (%d/%d)" % [item.display_name + (" ×%d" % item.bundle if item.bundle > 1 else ""), _merchant.price_of(item), item.count(), item.max_carry]
+		_buttons[i].text = tr("%s   %d yarmak   (%d/%d)") % [tr(item.display_name) + (" ×%d" % item.bundle if item.bundle > 1 else ""), _merchant.price_of(item), item.count(), item.max_carry]
 		_buttons[i].self_modulate = Color.WHITE if _merchant.can_afford(item) and item.can_drop() else UNAFFORDABLE

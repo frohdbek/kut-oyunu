@@ -254,7 +254,7 @@ func _say_farewell() -> void:
 			scene.skip())
 	intro.play(farewell, player, null, "", farewell.lines[0], true, farewell.total())
 	for i in range(1, farewell.lines.size()):
-		await skip.wait(farewell.line_time)
+		await skip.wait(farewell.line_seconds(i - 1))
 		if is_instance_valid(intro) and intro.is_blocking():
 			intro.caption(farewell.lines[i])
 	if is_instance_valid(intro) and intro.is_blocking():

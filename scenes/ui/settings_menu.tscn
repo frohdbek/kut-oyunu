@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scenes/ui/fullscreen_button.gd" id="4"]
 [ext_resource type="Script" path="res://scenes/ui/shake_slider.gd" id="5"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="6"]
+[ext_resource type="Script" path="res://scenes/ui/language_button.gd" id="7"]
 
 [node name="SettingsMenu" type="CanvasLayer"]
 process_mode = 3
@@ -179,6 +180,11 @@ script = ExtResource("5")
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("4")
+
+[node name="LanguageButton" type="Button" parent="Center/Panel/Body/Pages/DisplayPage"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("7")
 
 [node name="Note" type="Label" parent="Center/Panel/Body/Pages/DisplayPage"]
 layout_mode = 2

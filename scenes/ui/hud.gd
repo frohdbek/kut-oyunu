@@ -50,6 +50,7 @@ func bind(player: Player) -> void:
 	player.weapon_changed.connect(_show_weapon.bind(player).unbind(1))
 	player.arrows_changed.connect(_show_weapon.bind(player).unbind(1))
 	GameManager.goods_changed.connect(_show_weapon.bind(player))
+	UI.language_changed.connect(_show_weapon.bind(player))
 	_show_weapon(player)
 	GameManager.goods_changed.connect(_show_coins)
 	_show_coins()
@@ -111,7 +112,7 @@ func show_subtitle(text: String) -> void:
 	var rise := 12.0 if boss_panel.visible else 0.0
 	subtitle_label.offset_top = -46.0 - rise
 	subtitle_label.offset_bottom = -14.0 - rise
-	_subtitle_tween = _fade_text(subtitle_label, text, subtitle_hold, _subtitle_tween)
+	_subtitle_tween = _fade_text(subtitle_label, text, UI.read_time(text, subtitle_hold), _subtitle_tween)
 
 
 func show_boss(display_name: String, health: HealthComponent) -> void:
@@ -188,9 +189,9 @@ func _show_coins() -> void:
 ## Tek silah varken adını göstermeye gerek yok.
 func _show_weapon(player: Player) -> void:
 	weapon_label.visible = player.owned_weapons().size() > 1 or player.borrowed != null
-	weapon_label.text = player.weapon.display_name
+	weapon_label.text = tr(player.weapon.display_name)
 	if player.weapon.light_combo[0].projectile != null:
-		weapon_label.text += "   Ok %d" % player.arrows
+		weapon_label.text += tr("   Ok %d") % player.arrows
 
 
 func _show_bar(current: float, maximum: float, bar: StatBar) -> void:

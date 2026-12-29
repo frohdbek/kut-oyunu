@@ -513,5 +513,5 @@ func _say(line: String) -> void:
 	line_label.position.y = SceneBars.SCREEN.y - SceneBars.BOTTOM - (22.0 if arena.is_fighting and hud.visible else 0.0) # Dövüşte domuzun can barının üstünde
 	var tween := create_tween()
 	tween.tween_property(line_label, "modulate:a", 1.0, 0.5)
-	tween.tween_interval(maxf(2.6, line.length() / read_speed))
+	tween.tween_interval(maxf(2.6, tr(line).length() / read_speed))
 	tween.tween_property(line_label, "modulate:a", 0.0, 0.5)

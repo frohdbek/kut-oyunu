@@ -54,7 +54,7 @@ func _on_attribute_pressed(attribute: StringName) -> void:
 func _refresh() -> void:
 	var cost := GameManager.level_up_cost()
 	var progression := GameManager.PROGRESSION
-	kut_label.text = "Kut: %d     Bedel: %d" % [GameManager.kut, cost]
+	kut_label.text = tr("Kut: %d     Bedel: %d") % [GameManager.kut, cost]
 	_show_row(GameManager.VITALITY, "Can",
 			_player.health.max_health, progression.health_per_level)
 	_show_row(GameManager.STRENGTH, "Güç (hasar %)",
@@ -66,5 +66,5 @@ func _refresh() -> void:
 
 
 func _show_row(attribute: StringName, title: String, value: float, step: float) -> void:
-	buttons[attribute].text = "%s  Sv %d:  %d > %d" % [
-		title, GameManager.levels[attribute] + 1, roundi(value), roundi(value + step)]
+	buttons[attribute].text = tr("%s  Sv %d:  %d > %d") % [
+		tr(title), GameManager.levels[attribute] + 1, roundi(value), roundi(value + step)]

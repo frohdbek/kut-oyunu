@@ -32,6 +32,7 @@ var shot_index := -1
 var is_done := false
 
 var _shot: Node2D
+var _length := 0.0 ## Bu karenin süresi, sn
 var _elapsed := 0.0
 
 @onready var stage: Node2D = $Stage
@@ -53,11 +54,11 @@ func _process(delta: float) -> void:
 		return
 	_elapsed += delta
 	if _shot != null and not UI.is_calm():
-		var t := _elapsed / shot_time
+		var t := _elapsed / _length
 		for layer: Node2D in _shot.get_children():
 			if layer.has_meta(&"drift"):
 				layer.position.x = layer.get_meta(&"base_x") - float(layer.get_meta(&"drift")) * drift * t
-	if _elapsed >= shot_time:
+	if _elapsed >= _length:
 		_next_shot()
 
 
@@ -84,10 +85,12 @@ func skip() -> void:
 func _next_shot() -> void:
 	shot_index += 1
 	_elapsed = 0.0
+	_length = shot_time
 	if shot_index >= SHOTS.size():
 		skip()
 		return
 	var old := _shot
+	_length = UI.read_time(SHOTS[shot_index].line, shot_time - line_delay - 1.0) + line_delay + 1.0 # Uzun çeviride kare de uzar
 	_shot = _build(SHOTS[shot_index])
 	stage.add_child(_shot)
 	AudioManager.play(&"intro_drum")
@@ -143,7 +146,7 @@ func _figure(frames_path: String, animation: StringName, at: Vector2, foot: Vect
 
 
 func _show_line(shot: Dictionary) -> void:
-	line_label.text = ("— " if shot.get("speaker", false) else "") + String(shot.line)
+	line_label.text = ("— " if shot.get("speaker", false) else "") + tr(shot.line)
 	line_label.theme_type_variation = &"SpeakerLabel" if shot.get("speaker", false) else &"SpeechLabel"
 	if UI.is_calm():
 		line_panel.modulate.a = 1.0
@@ -152,7 +155,7 @@ func _show_line(shot: Dictionary) -> void:
 	var tween := create_tween()
 	tween.tween_interval(line_delay)
 	tween.tween_property(line_panel, "modulate:a", 1.0, 0.8)
-	tween.tween_interval(shot_time - line_delay - 1.8)
+	tween.tween_interval(_length - line_delay - 1.8)
 	tween.tween_property(line_panel, "modulate:a", 0.0, 0.6)
 
 

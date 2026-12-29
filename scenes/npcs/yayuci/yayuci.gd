@@ -127,7 +127,7 @@ func _on_finished(right: bool) -> void:
 
 func _say(words: String) -> void:
 	if owner is Level and not words.is_empty():
-		(owner as Level).hud.show_subtitle("%s: %s" % [NAME, words])
+		(owner as Level).hud.show_subtitle("%s: %s" % [tr(NAME), tr(words)])
 
 
 ## İplikler kirişten göğe çıkıp söner. Kızılı kirişten alp'in göğsüne sarkar.

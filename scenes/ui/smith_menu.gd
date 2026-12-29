@@ -84,7 +84,7 @@ func buttons() -> Array[Button]:
 func _upgrade(weapon: WeaponData, button: Button) -> void:
 	if _smith.upgrade(weapon, _player):
 		AudioManager.play(&"hit_heavy")
-		info_label.text = "%s artık +%d." % [weapon.display_name, GameManager.weapon_level(weapon.id)]
+		info_label.text = tr("%s artık +%d.") % [tr(weapon.display_name), GameManager.weapon_level(weapon.id)]
 	else:
 		AudioManager.play(&"ui_back")
 		var cost := _smith.cost_of(weapon, _player)
@@ -99,9 +99,9 @@ func _upgrade(weapon: WeaponData, button: Button) -> void:
 
 
 func _refresh() -> void:
-	stock_label.text = "Kut  %d     Kara polad  %d" % [GameManager.kut, GameManager.goods_count(TarkanUsta.POLAD)]
+	stock_label.text = tr("Kut  %d     Kara polad  %d") % [GameManager.kut, GameManager.goods_count(TarkanUsta.POLAD)]
 	for i in _buttons.size():
 		var weapon := _weapons[i]
 		var level := GameManager.weapon_level(weapon.id)
 		var cost := _smith.cost_of(weapon, _player)
-		_buttons[i].text = "%s +%d  %s" % [weapon.display_name, level, "en üst" if cost < 0 else "→ +%d  %d Kut" % [level + 1, cost]]
+		_buttons[i].text = "%s +%d  %s" % [tr(weapon.display_name), level, tr("en üst") if cost < 0 else tr("→ +%d  %d Kut") % [level + 1, cost]]

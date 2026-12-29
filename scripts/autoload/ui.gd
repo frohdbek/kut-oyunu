@@ -3,10 +3,15 @@ extends Node
 ## fareyle üstüne gelinen düğmenin seçilmesi ve açılış sahnesinin görülüp görülmediği.
 
 signal device_changed
+signal language_changed ## Tuş ipuçları device_changed ile de yenilenir
 
 enum Device { KEYBOARD, PAD }
 
 const SECTION := "progress"
+const LANGUAGE_SECTION := "language"
+const LANGUAGES: Array[String] = ["tr", "en"] ## Türkçe metin kodda ve sahnelerde durur, anahtar odur; İngilizcesi assets/ceviri/en.po
+const READ_SPEED := 18.0 ## Çevirinin okunma süresi: saniyede harf
+const LANGUAGE_NAMES := {tr = "Türkçe", en = "English"}
 
 ## İpucu adı → [klavye, gamepad]. Menülerin altındaki satırlar bunlarla yazılır.
 const KEYS := {
@@ -22,6 +27,7 @@ const KEYS := {
 @export var open_time := 0.16 ## Panelin belirme süresi, sn
 @export var open_slide := 6.0 ## Belirirken aşağıdan kaydığı yol, px
 
+var language := "tr"
 var device := Device.KEYBOARD
 var settings_path := "user://settings.cfg"
 var giris_seen := false ## Giriş bölümü bir kez bitti: Yeni Oyun'da atlanabilir
@@ -38,6 +44,7 @@ var _tweens: Dictionary[Control, Tween] = {}
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
+	_load_language()
 	get_tree().node_added.connect(_on_node_added)
 	Keys.changed.connect(_refresh_keys)
 	device_changed.connect(_refresh_keys)
@@ -54,8 +61,48 @@ func _input(event: InputEvent) -> void:
 		device_changed.emit()
 
 
+## İlk açılış: Windows Türkçeyse Türkçe, değilse İngilizce. Dil seçeneğinden önceki sürümle oynamış olan Türkçe kalır.
+static func first_language(system: String, has_played: bool) -> String:
+	return "tr" if has_played or system == "tr" else "en"
+
+
+func set_language(code: String) -> void:
+	if code not in LANGUAGES:
+		return
+	_apply_language(code)
+	_mark("locale", code, LANGUAGE_SECTION)
+
+
+func _apply_language(code: String) -> void:
+	language = code
+	TranslationServer.set_locale(code)
+	language_changed.emit()
+	device_changed.emit()
+
+
+func _load_language() -> void:
+	if get_tree().get_script() != null: # Test ve araçlar (-s) Türkçe sözlerle çalışır; İngilizceyi kendileri seçer
+		_apply_language("tr")
+		return
+	var file := ConfigFile.new()
+	var has_played := SafeConfig.read(file, settings_path) == OK
+	var saved := str(file.get_value(LANGUAGE_SECTION, "locale", "")) if has_played else ""
+	if saved in LANGUAGES:
+		_apply_language(saved)
+	else:
+		set_language(first_language(OS.get_locale_language(), has_played or FileAccess.file_exists(SaveManager.save_path)))
+
+
+## Sözün ekranda kalışı: süreler Türkçesine göre yazılıdır, çevirisi uzunsa uzar.
+func read_time(text: String, at_least: float) -> float:
+	return at_least if language == "tr" else maxf(at_least, tr(text).length() / READ_SPEED + 0.3)
+
+
 ## Gotik başlık yazısı bütünüyle büyük harfle okunmaz: "KARA ORMAN" → "Kara Orman". Türkçe I / İ korunur.
 func title_case(text: String) -> String:
+	var translated := tr(text)
+	if language != "tr" and translated != text:
+		return translated # Çeviri zaten başlık yazımındadır
 	var words := text.replace("İ", "i").replace("I", "ı").to_lower().split(" ")
 	for i in words.size():
 		if words[i] != "":
@@ -68,8 +115,13 @@ func title_case(text: String) -> String:
 func hint(pairs: Array) -> String:
 	var parts: Array[String] = []
 	for pair: Array in pairs:
-		parts.append("%s  %s" % [KEYS[pair[0]][device] if pair[0] in KEYS else key(pair[0]), pair[1]])
+		parts.append("%s  %s" % [menu_key(pair[0]) if pair[0] in KEYS else key(pair[0]), tr(pair[1])])
 	return "     ".join(parts)
+
+
+## Menü tuşunun son kullanılan cihazdaki adı.
+func menu_key(id: String) -> String:
+	return tr(KEYS[id][device])
 
 
 ## Oyun eyleminin, son kullanılan cihazdaki tuşu.
@@ -77,9 +129,9 @@ func key(action: String) -> String:
 	return Keys.label(action, device as Keys.Device)
 
 
-## Yazıdaki {eylem} yerlerine o anki cihazın tuşunu koyar.
+## Yazıyı seçili dile çevirir, {eylem} yerlerine o anki cihazın tuşunu koyar.
 func fill(text: String) -> String:
-	return Keys.fill(text, device as Keys.Device)
+	return Keys.fill(tr(text), device as Keys.Device)
 
 
 ## Etiketin yazısı; {eylem} geçiyorsa tuş ya da cihaz değişince kendiliğinden yenilenir.
@@ -87,7 +139,7 @@ func write(label: Label, text: String) -> void:
 	label.set_meta(KEY_TEXT, text)
 	if text.contains("{"):
 		label.add_to_group(KEY_TEXT)
-	label.text = fill(text)
+	label.text = fill(text) if text.contains("{") else text # Tuşsuz yazıyı etiket kendisi çevirir
 
 
 func _refresh_keys() -> void:
@@ -146,10 +198,10 @@ func has_scene(id: String) -> bool:
 	return id in scenes_seen
 
 
-func _mark(key: String, value: Variant = true) -> void:
+func _mark(key: String, value: Variant = true, section := SECTION) -> void:
 	var file := ConfigFile.new()
 	SafeConfig.read(file, settings_path) # Öbür bölümler korunur.
-	file.set_value(SECTION, key, value)
+	file.set_value(section, key, value)
 	var error := SafeConfig.save(file, settings_path)
 	if error != OK:
 		push_error("Ayarlar yazılamadı: %s" % error_string(error))

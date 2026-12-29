@@ -49,8 +49,8 @@ func _physics_process(delta: float) -> void:
 	if not _queue.is_empty():
 		if _wait <= 0.0:
 			_say(_queue[0])
+			_wait = UI.read_time(_queue[0], line_time)
 			_queue.remove_at(0)
-			_wait = line_time
 			if _queue.is_empty() and _done.is_valid():
 				_done.call()
 				_done = Callable()

@@ -39,6 +39,7 @@ func _ready() -> void:
 	for i in tab_row.get_child_count():
 		(tab_row.get_child(i) as Button).pressed.connect(show_tab.bind(i))
 	UI.device_changed.connect(func() -> void: hint_label.text = _default_hint())
+	UI.language_changed.connect(_refresh)
 
 
 func bind(player: Player) -> void:
@@ -143,7 +144,7 @@ func use_selected() -> void:
 		return
 	if not _player.can_interact():
 		var kind := "Silah" if item is WeaponData else "Zırh" if item is ArmorData else "Büyü" if item is SpellData else "Takı"
-		_show_hint("%s ancak dururken değişir" % kind)
+		_show_hint(tr("%s ancak dururken değişir") % tr(kind))
 		return
 	if item is TalismanData:
 		_toggle_talisman(item)
@@ -164,7 +165,7 @@ func _consume(item: ConsumableData) -> void:
 		_show_hint("Ancak dururken kullanılır")
 		return
 	if item.use(_player):
-		_show_hint("%s kullanıldı" % item.display_name)
+		_show_hint(tr("%s kullanıldı") % tr(item.display_name))
 		_refresh()
 
 
@@ -346,20 +347,20 @@ func _status(item: ItemData) -> String:
 	if item is WeaponData:
 		var slot := GameManager.weapon_slots.find(item.id)
 		if item == _player.weapon:
-			return "Elde  ·  %s. yuva" % SLOT_MARKS[slot]
-		return "%s. yuvada" % SLOT_MARKS[slot] if slot != -1 else "Heybede"
+			return tr("Elde  ·  %s. yuva") % SLOT_MARKS[slot]
+		return tr("%s. yuvada") % SLOT_MARKS[slot] if slot != -1 else "Heybede"
 	if item is ArmorData:
 		return "Giyili" if item == _player.armor else "Heybede"
 	if item is SpellData:
 		var at := GameManager.spell_slots.find(item.id)
 		if not GameManager.knows_drum():
 			return "Öğrenildi  ·  davulun yok"
-		return "Takılı  ·  %s. yuva" % SLOT_MARKS[at] if at != -1 else "Öğrenildi"
+		return tr("Takılı  ·  %s. yuva") % SLOT_MARKS[at] if at != -1 else "Öğrenildi"
 	if item is TalismanData:
 		var worn := GameManager.talisman_slots.find(item.id)
-		return "Takılı  ·  %s. yuva" % SLOT_MARKS[worn] if worn != -1 else "Heybede"
+		return tr("Takılı  ·  %s. yuva") % SLOT_MARKS[worn] if worn != -1 else "Heybede"
 	var amount := item.amount_text(_player)
-	return "Sayı: %s" % amount if not amount.is_empty() else ""
+	return tr("Sayı: %s") % amount if not amount.is_empty() else ""
 
 
 func _stats(item: ItemData) -> String:
@@ -367,73 +368,73 @@ func _stats(item: ItemData) -> String:
 		return _talisman_stats(item)
 	if item is ArmorData:
 		var armor := item as ArmorData
-		var worn := "Savunma %d%%\n%s" % [roundi(armor.defense * 100.0), ArmorData.WEIGHT_NAMES[armor.weight]]
+		var worn := tr("Savunma %d%%\n%s") % [roundi(armor.defense * 100.0), tr(ArmorData.WEIGHT_NAMES[armor.weight])]
 		if armor.spell_cost_cut > 0.0:
-			worn += "\nBüyü bedeli -%d%%" % roundi(armor.spell_cost_cut * 100.0)
+			worn += tr("\nBüyü bedeli -%d%%") % roundi(armor.spell_cost_cut * 100.0)
 		if armor.spirit_drain_cut > 0.0:
-			worn += "\nRuh Tin'i %d%% yavaş harcar" % roundi(armor.spirit_drain_cut * 100.0)
+			worn += tr("\nRuh Tin'i %d%% yavaş harcar") % roundi(armor.spirit_drain_cut * 100.0)
 		return worn
 	if item is ConsumableData:
 		return _consumable_stats(item)
 	if item is SpellData:
-		return "Tin %d     Bekleme %d sn" % [roundi(_player.spell_cost(item)), roundi(item.cooldown)]
+		return tr("Tin %d     Bekleme %d sn") % [roundi(_player.spell_cost(item)), roundi(item.cooldown)]
 	if item is not WeaponData:
 		return ""
 	var weapon := item as WeaponData
 	var level := GameManager.weapon_level(weapon.id)
 	var power := _player.hitbox.power / _player.weapon_power() * (1.0 + level * _player.stats.upgrade_damage)
-	var lines := ("Kademe +%d\n" % level if level > 0 else "") + "Hafif %d   Ağır %d" % [
+	var lines := (tr("Kademe +%d\n") % level if level > 0 else "") + tr("Hafif %d   Ağır %d") % [
 		roundi(weapon.light_combo[0].damage * power), roundi(weapon.heavy_attack.damage * power)]
 	if weapon.light_combo[0].projectile != null:
-		lines += "\nOk %d, bezirgan satar" % _player.arrows
+		lines += tr("\nOk %d, bezirgan satar") % _player.arrows
 	if weapon.all_attacks().any(func(attack: AttackData) -> bool: return attack != null and attack.breaks_guard):
-		lines += "\nKalkan yarar"
+		lines += tr("\nKalkan yarar")
 	return lines
 
 
 func _consumable_stats(item: ConsumableData) -> String:
 	var parts: Array[String] = []
 	if item.heal > 0.0:
-		parts.append("Can +%d" % roundi(item.heal))
+		parts.append(tr("Can +%d") % roundi(item.heal))
 	if item.heal_over > 0.0:
-		parts.append("Can +%d, %d sn" % [roundi(item.heal_over), roundi(item.heal_time)])
+		parts.append(tr("Can +%d, %d sn") % [roundi(item.heal_over), roundi(item.heal_time)])
 	if item.tin > 0.0:
-		parts.append("Tin +%d" % roundi(item.tin))
+		parts.append(tr("Tin +%d") % roundi(item.tin))
 	if item.stamina > 0.0:
-		parts.append("Dayanıklılık +%d" % roundi(item.stamina))
+		parts.append(tr("Dayanıklılık +%d") % roundi(item.stamina))
 	if item.stamina_boost > 1.0:
-		parts.append("Dayanıklılık dolumu +%d%%, %d sn" % [roundi((item.stamina_boost - 1.0) * 100.0), roundi(item.boost_time)])
+		parts.append(tr("Dayanıklılık dolumu +%d%%, %d sn") % [roundi((item.stamina_boost - 1.0) * 100.0), roundi(item.boost_time)])
 	if item.power_boost > 1.0:
-		parts.append("Hasar +%d%%, %d sn" % [roundi((item.power_boost - 1.0) * 100.0), roundi(item.boost_time)])
+		parts.append(tr("Hasar +%d%%, %d sn") % [roundi((item.power_boost - 1.0) * 100.0), roundi(item.boost_time)])
 	return "\n".join(parts)
 
 
 func _talisman_stats(talisman: TalismanData) -> String:
 	var parts: Array[String] = []
 	if talisman.weapon_defense > 0.0:
-		parts.append("Silaha ve oka %d%%" % roundi(talisman.weapon_defense * 100.0))
+		parts.append(tr("Silaha ve oka %d%%") % roundi(talisman.weapon_defense * 100.0))
 	if talisman.empty_body_defense > 0.0:
-		parts.append("Ruhsuz beden %d%%" % roundi(talisman.empty_body_defense * 100.0))
+		parts.append(tr("Ruhsuz beden %d%%") % roundi(talisman.empty_body_defense * 100.0))
 	if talisman.critical_bonus > 0.0:
-		parts.append("Kritik +%d%%" % roundi(talisman.critical_bonus / _player.weapon.critical_multiplier * 100.0))
+		parts.append(tr("Kritik +%d%%") % roundi(talisman.critical_bonus / _player.weapon.critical_multiplier * 100.0))
 	if talisman.kill_tin > 0.0:
-		parts.append("Öldürünce Tin +%d" % roundi(talisman.kill_tin))
+		parts.append(tr("Öldürünce Tin +%d") % roundi(talisman.kill_tin))
 	if talisman.stealth > 0.0:
-		parts.append("Fark edilme -%d%%" % roundi(talisman.stealth * 100.0))
+		parts.append(tr("Fark edilme -%d%%") % roundi(talisman.stealth * 100.0))
 	if talisman.tether_bonus > 0.0:
-		parts.append("Ruh ipi +%d%%" % roundi(talisman.tether_bonus * 100.0))
+		parts.append(tr("Ruh ipi +%d%%") % roundi(talisman.tether_bonus * 100.0))
 	if talisman.knot_hold_bonus > 0.0:
-		parts.append("Düğüm süresi +%d%%" % roundi(talisman.knot_hold_bonus * 100.0))
+		parts.append(tr("Düğüm süresi +%d%%") % roundi(talisman.knot_hold_bonus * 100.0))
 	if talisman.spirit_drain_cut > 0.0:
-		parts.append("Ruh Tin'i %d%% yavaş harcar" % roundi(talisman.spirit_drain_cut * 100.0))
+		parts.append(tr("Ruh Tin'i %d%% yavaş harcar") % roundi(talisman.spirit_drain_cut * 100.0))
 	if talisman.spirit_foe_defense > 0.0:
-		parts.append("Ruhani yaratıklara %d%%" % roundi(talisman.spirit_foe_defense * 100.0))
+		parts.append(tr("Ruhani yaratıklara %d%%") % roundi(talisman.spirit_foe_defense * 100.0))
 	if talisman.poison_resist > 0.0:
-		parts.append("Zehre %d%%" % roundi(talisman.poison_resist * 100.0))
+		parts.append(tr("Zehre %d%%") % roundi(talisman.poison_resist * 100.0))
 	if talisman.spell_cost_cut > 0.0:
-		parts.append("Büyü bedeli -%d%%" % roundi(talisman.spell_cost_cut * 100.0))
+		parts.append(tr("Büyü bedeli -%d%%") % roundi(talisman.spell_cost_cut * 100.0))
 	if talisman.seals_spirit:
-		parts.append("Ruh çıkamaz")
+		parts.append(tr("Ruh çıkamaz"))
 	return "\n".join(parts)
 
 

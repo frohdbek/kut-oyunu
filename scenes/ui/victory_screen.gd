@@ -56,10 +56,10 @@ static func summary() -> PackedStringArray:
 		if GameManager.flags.keys().any(func(flag: String) -> bool: return flag.ends_with(".tscn:" + id)):
 			beaten += 1
 	return PackedStringArray([
-		"Yenilenler: %d / %d" % [beaten, BOSSES],
-		"Ata tılsımları: %d" % GameManager.count_flags(GameManager.TIN_RELIC),
-		"Öğrenilen büyüler: %d" % GameManager.count_flags(GameManager.SPELL),
-		"Taşınan Kut: %d" % GameManager.kut,
+		TranslationServer.translate("Yenilenler: %d / %d") % [beaten, BOSSES],
+		TranslationServer.translate("Ata tılsımları: %d") % GameManager.count_flags(GameManager.TIN_RELIC),
+		TranslationServer.translate("Öğrenilen büyüler: %d") % GameManager.count_flags(GameManager.SPELL),
+		TranslationServer.translate("Taşınan Kut: %d") % GameManager.kut,
 	])
 
 

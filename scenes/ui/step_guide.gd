@@ -97,7 +97,7 @@ func _find_step() -> Array:
 	if step.is_empty() and ask.item is SpellData:
 		step = _spell_step(ask.item)
 	if not _heybe.visible and not fits and _player.horse == null:
-		step = (ask.why + " " + step).strip_edges()
+		step = (tr(ask.why) + " " + tr(step)).strip_edges()
 	return [ask.item, step if not step.is_empty() else ask.use]
 
 
@@ -113,22 +113,22 @@ func _equip_step(item: ItemData) -> String:
 	if not _heybe.visible:
 		return "" if _is_ready(item) else "{inventory}: Heybe'yi aç"
 	if _is_ready(item):
-		return "%s: Heybe'yi kapat" % UI.KEYS.back[UI.device]
+		return tr("%s: Heybe'yi kapat") % UI.menu_key("back")
 	var tab := _tab(item)
 	if _heybe.tab != tab:
-		return "%s: %s sekmesine geç" % [UI.KEYS.tab[UI.device], Heybe.TAB_NAMES[tab]]
+		return tr("%s: %s sekmesine geç") % [UI.menu_key("tab"), tr(Heybe.TAB_NAMES[tab])]
 	if _heybe.selected() != item:
 		var is_full := item is SpellData and not GameManager.spell_slots.has("") or item is TalismanData and not GameManager.talisman_slots.has("")
 		if is_full and _heybe.selected() != null and _is_ready(_heybe.selected()):
-			return "Yuvalar dolu. %s: bunu çıkar, yer açılsın" % UI.KEYS.accept[UI.device]
-		return "%s: %s satırına gel" % [UI.KEYS.move[UI.device], item.display_name]
-	return "%s: %s" % [UI.KEYS.accept[UI.device], "giy" if item is ArmorData else "kuşan" if item is WeaponData else "yuvaya tak"]
+			return tr("Yuvalar dolu. %s: bunu çıkar, yer açılsın") % UI.menu_key("accept")
+		return tr("%s: %s satırına gel") % [UI.menu_key("move"), tr(item.display_name)]
+	return "%s: %s" % [UI.menu_key("accept"), tr("giy" if item is ArmorData else "kuşan" if item is WeaponData else "yuvaya tak")]
 
 
 ## Yuvadaki büyü elde değilse öne getirilir; Tin ve bekleme de söylenir.
 func _spell_step(item: SpellData) -> String:
 	if _player.spell != item:
-		return "{switch_spell}: %s öne gelene kadar bas" % item.display_name
+		return tr("{switch_spell}: %s öne gelene kadar bas") % tr(item.display_name)
 	if _player.state_machine.current.name != &"Cast" and _player.tin.current < _player.spell_cost(item) * maxi(item.beats, 1):
 		return "Tin yetmiyor. Bekle, kendiliğinden dolar"
 	return ""

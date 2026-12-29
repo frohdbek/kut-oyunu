@@ -720,14 +720,14 @@ func _slide_bars(share: float) -> void:
 
 
 func _say(line: String, is_speech: bool) -> void:
-	asena_line.text = ("— " if is_speech else "") + line
+	asena_line.text = ("— " if is_speech else "") + tr(line)
 	asena_line.theme_type_variation = &"SpeakerLabel" if is_speech else &"SpeechLabel"
 	if _line_tween != null:
 		_line_tween.kill()
 	var tween := create_tween()
 	_line_tween = tween
 	tween.tween_property(asena_line, "modulate:a", 1.0, 0.5)
-	tween.tween_interval(maxf(2.4, line.length() / read_speed))
+	tween.tween_interval(maxf(2.4, tr(line).length() / read_speed))
 	tween.tween_property(asena_line, "modulate:a", 0.0, 0.5)
 
 

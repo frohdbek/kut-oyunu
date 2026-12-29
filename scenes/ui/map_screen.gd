@@ -154,7 +154,7 @@ func _collect(road: Array[String]) -> Array[Dictionary]:
 		for id: String in region.trees:
 			if WorldMap.chunk_of(region.trees[id] - Vector2(0, 1)) in seen:
 				var is_last: bool = GameManager.checkpoint_level == region.level and GameManager.checkpoint_tree == id
-				add.call("tree", region.trees[id], "%s: %s" % [region.name, region.tree_names[id]],
+				add.call("tree", region.trees[id], "%s: %s" % [tr(region.name), tr(region.tree_names[id])],
 						"Son dinlendiğin kutsal ağaç" if is_last else "Kutsal ağaç", not is_road)
 		for id: String in region.posts:
 			if GameManager.has_flag(GameManager.POST + id):
@@ -164,11 +164,11 @@ func _collect(road: Array[String]) -> Array[Dictionary]:
 		if not region.boss.is_empty():
 			var flag := "%s:%s" % [region.boss.level, region.boss.id]
 			if GameManager.has_flag(flag) or GameManager.has_flag("giris:" + flag):
-				add.call("boss", region.boss.at, "%s: %s" % [region.name, BOSSES[region.boss.id]],
+				add.call("boss", region.boss.at, "%s: %s" % [tr(region.name), tr(BOSSES[region.boss.id])],
 						"Yenildi" if GameManager.has_flag(flag) else "Seni bekliyor", not is_road)
 		if GameManager.dropped_amount > 0 and GameManager.dropped_level == region.level:
-			add.call("kut", GameManager.dropped_position / 16.0, "%s: Düşen Kut" % region.name,
-					"%d Kut burada, seni bekliyor" % GameManager.dropped_amount, not is_road)
+			add.call("kut", GameManager.dropped_position / 16.0, tr("%s: Düşen Kut") % tr(region.name),
+					tr("%d Kut burada, seni bekliyor") % GameManager.dropped_amount, not is_road)
 		if region.level == _level:
 			add.call("alp", _player.global_position / 16.0, region.name, "Buradasın", not is_road)
 	return marks

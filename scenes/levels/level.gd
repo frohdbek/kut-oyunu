@@ -467,7 +467,7 @@ func _on_unity_refused(reason: String) -> void:
 
 
 func _on_spell_refused(spell: SpellData) -> void:
-	hud.show_subtitle("%s için Tin yetmiyor." % spell.display_name)
+	hud.show_subtitle(tr("%s için Tin yetmiyor.") % tr(spell.display_name))
 	AudioManager.play(&"ui_move")
 
 
@@ -477,10 +477,10 @@ func _on_spell_locked() -> void:
 
 
 func _on_spell_silenced(by: Node) -> void:
-	hud.show_subtitle("%s yakında: davul kirlendi, büyü susuyor." % by.stats.display_name)
+	hud.show_subtitle(tr("%s yakında: davul kirlendi, büyü susuyor.") % tr(by.stats.display_name))
 	AudioManager.play(&"ui_move")
 
 
 func _on_spirit_refused(talisman: TalismanData) -> void:
-	hud.show_subtitle("%s kutunu bedene kapatıyor." % talisman.display_name)
+	hud.show_subtitle(tr("%s kutunu bedene kapatıyor.") % tr(talisman.display_name))
 	AudioManager.play(&"ui_move")

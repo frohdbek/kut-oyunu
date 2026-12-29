@@ -1,0 +1,4138 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: KUT\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: scenes/bosses/albasti/albasti_arena.tscn
+msgid "ALBASTI YENİLDİ"
+msgstr "Albastı Is Slain"
+
+#: scenes/bosses/albasti/albasti_arena.tscn
+msgid "Umay'ın bıraktığı boşlukta"
+msgstr "In the Place Umay Left Empty"
+
+#: scenes/bosses/albasti/albasti_arena.tscn
+msgid "«Aldıklarım bunlar. Obandakileri ben almadım.»"
+msgstr "“These are the ones I took. Those of the camp, I did not take.”"
+
+#: scenes/bosses/albasti/albasti_arena.tscn
+msgid "«Bir gecede bunca kutu kim ister?»"
+msgstr "“Who wants so many kuts in a single night?”"
+
+#: scenes/bosses/albasti/albasti_stats.gd
+msgid "Kılıç içinden geçiyor. Kutunu ruh koparırsa ete kemiğe bürünür."
+msgstr "The sword passes through her. If your spirit tears her kut loose, she takes on flesh and bone."
+
+#: scenes/bosses/erlik/erlik_arena.tscn
+msgid "ERLİK HAN DİZ ÇÖKTÜ"
+msgstr "Erlik Han Has Knelt"
+
+#: scenes/bosses/erlik/erlik_arena.tscn
+msgid "Alacaklı"
+msgstr "The Creditor"
+
+#: scenes/bosses/erlik/erlik_arena.tscn
+msgid "«Ya sen, ya onlar» dedi. Ne dediğimi sorma."
+msgstr "“Either you or them,” he said. Do not ask what I answered."
+
+#: scenes/bosses/erlik/erlik_han.tscn
+msgid "{interact}: Dinle"
+msgstr "{interact}: Listen"
+
+#: scenes/bosses/erlik/erlik_han.tscn
+msgid "«Beni yendin. Alacağımı yenemedin.»"
+msgstr "“You have beaten me. You have not beaten what is owed.”"
+
+#: scenes/bosses/erlik/erlik_han.tscn
+msgid "«Gök bana da hakan demişti. Halk istedim, vermedi. Sizinki kendi geldi.»"
+msgstr "“The sky called me khagan too. I asked for a people; it gave none. Yours came on its own.”"
+
+#: scenes/bosses/erlik/erlik_shift.gd
+msgid "Kutun bedeninle bir oldu. {unity}: birleş, ayrıl. Birken Tin akar."
+msgstr "Your kut and your body are one. {unity}: join them, part them. While joined, tın drains."
+
+#: scenes/bosses/erlik/erlik_stats.gd
+msgid "Kılıç hanın kutuna çarpıyor. Onu Erlik'ten ruhun sökebilir."
+msgstr "The sword strikes the khan's kut. Your spirit can tear it from Erlik."
+
+#: scenes/bosses/erlik/erlik_stats.gd
+msgid "Kılıç işlemiyor. Kutun bedeninle birken vur."
+msgstr "The sword does nothing. Strike while your kut and body are one."
+
+#: scenes/bosses/kara_kus/kara_kus_arena.gd
+msgid "Ana gökteyken kılıç az keser. Yavrunun düğümünü ruhun çözsün, yanına iner."
+msgstr "While the mother is in the sky, the sword bites little. Let your spirit undo her chick's knot; she will come down to it."
+
+#: scenes/bosses/kara_kus/kara_kus_arena.gd
+msgid "Hayal dallara ruhun dokunsun: bir süre bedenini taşırlar."
+msgstr "Let your spirit touch the phantom boughs: for a while they will bear your body."
+
+#: scenes/bosses/kara_kus/kara_kus_arena.gd
+msgid "Gök tutuldu, tüyüne kılıç geçmez. Düğüm ikiye bölündü: iki yavru da çözülmeli."
+msgstr "The sky is eclipsed, no sword pierces her feathers. The knot is split in two: both chicks must be untied."
+
+#: scenes/bosses/kara_kus/kara_kus_arena.gd
+msgid "Yarısı çözüldü. Bağlanmadan öbür yavruya yetiş."
+msgstr "Half is untied. Reach the other chick before it binds again."
+
+#: scenes/bosses/kara_kus/kara_kus_arena.gd
+msgid "Kılıç işlemiyor. İki yavrunun düğümü de çözük olmalı."
+msgstr "The sword does nothing. The knots of both chicks must be untied."
+
+#: scenes/bosses/kara_kus/kara_kus_arena.gd
+msgid "Yavruların boynunda kara düğüm. Ucu ananın yüreğinde."
+msgstr "A black knot at the chicks' necks. Its end is in the mother's heart."
+
+#: scenes/bosses/kara_kus/kara_kus_arena.tscn
+msgid "KARA KUŞ YATIŞTI"
+msgstr "Kara Kuş Is at Rest"
+
+#: scenes/bosses/kara_kus/kara_kus_arena.tscn
+msgid "Ağacın tepesindeki göz"
+msgstr "The Eye Atop the Tree"
+
+#: scenes/bosses/kara_kus/kara_kus_arena.tscn
+msgid "«Düğümü boyun bağladı, sen çözdün. Suçu sende aramam.»"
+msgstr "“Your clan tied the knot, you untied it. I will not look for the crime in you.”"
+
+#: scenes/bosses/kara_kus/kara_kus_arena.tscn
+msgid "«Ama kök hâlâ çekiliyor. Öbür ucunu tutan kim?»"
+msgstr "“But the root is still being pulled. Who holds the other end?”"
+
+#: scenes/bosses/sari_albasti/sari_albasti_stats.gd
+msgid "Dokunma bana, yiğit. Bir daha kimseye yaklaşmam."
+msgstr "Do not touch me, brave one. I will go near no one again."
+
+#: scenes/bosses/sari_albasti/sari_albasti_stats.gd
+msgid "Post kılıcı tutuyor. Kılığı ruh koparır, duvar da düşürür."
+msgstr "The pelt stops the sword. Your spirit can tear off the guise; a wall can knock it off too."
+
+#: scenes/bosses/sari_albasti/sari_arena.tscn
+msgid "SARI ALBASTI KAÇTI"
+msgstr "Sarı Albastı Has Fled"
+
+#: scenes/bosses/sari_albasti/sari_arena.tscn
+msgid "Kız kılığında, teke huyunda"
+msgstr "A Maiden's Guise, a Goat's Temper"
+
+#: scenes/bosses/sari_albasti/sari_arena.tscn
+msgid "«Kapıyı ben açmadım. Kayın kesildi, Umay gitti; eşik boştu.»"
+msgstr "“I did not open the door. The birch was felled, Umay went; the threshold stood empty.”"
+
+#: scenes/bosses/sari_albasti/sari_arena.tscn
+msgid "«Aşağıdaki benden beter. Bir can saklıyor. Kimin, ona sor.»"
+msgstr "“The one below is worse than I. She is hiding a life. Whose, ask her.”"
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Avucunda kaldın. Yüzük burnunun dibinde: ruhun koparsın."
+msgstr "You are caught in his palm. The ring is right before you: let your spirit tear it off."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Dev suya eğildi. Ocakta şiş akkor: kap, gözünü dağla."
+msgstr "The giant bent to the water. A spit glows in the hearth: seize it, sear his eye."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "«Adını de. Alp erden adını saklamak ayıptır.»"
+msgstr "“Say your name. To hide one's name from an alp is shame.”"
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Kayada kınsız bir kılıç. Üç bağından biri gevşedi: ruhun çözer."
+msgstr "An unsheathed sword in the rock. One of its three ties has loosened: your spirit can undo it."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Dev görmüyor. Kılıcın ikinci bağı da gevşedi."
+msgstr "The giant is blind. The sword's second tie has loosened too."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Kılıç kımıldadı. İki bağ kaldı."
+msgstr "The sword stirred. Two ties remain."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Kılıç uyanıyor. Son bağ dev diz çökünce gevşer."
+msgstr "The sword is waking. The last tie loosens when the giant kneels."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Ölmüyor. Kayadaki kınsız kılıç titredi: bağını ruhun çözsün."
+msgstr "He will not die. The unsheathed sword in the rock trembled: let your spirit undo its tie."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.gd
+msgid "Kılıç kınını buldu: kutunu. Ruhun artık keser: {heavy_attack}."
+msgstr "The sword found its sheath: your kut. Now your spirit can cut: {heavy_attack}."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.tscn
+msgid "TEPEGÖZ YENİLDİ"
+msgstr "Tepegöz Is Slain"
+
+#: scenes/bosses/tepegoz/tepegoz_arena.tscn
+msgid "Çobanın suçu, perinin oğlu"
+msgstr "A Shepherd's Crime, a Peri's Son"
+
+#: scenes/bosses/tepegoz/tepegoz_arena.tscn
+msgid "{interact}: Kızgın şişi kap"
+msgstr "{interact}: Seize the red-hot spit"
+
+#: scenes/bosses/tepegoz/tepegoz_arena.tscn
+msgid "{light_attack}: Gözünü dağla"
+msgstr "{light_attack}: Sear his eye"
+
+#: scenes/bosses/tepegoz/tepegoz_arena.tscn
+msgid "{heavy_attack}: Başını kes"
+msgstr "{heavy_attack}: Cut off his head"
+
+#: scenes/bosses/tepegoz/tepegoz_arena.tscn
+msgid "Ona her gün iki can verdiler. Verenler yaşadı."
+msgstr "Every day they gave him two lives. The givers lived."
+
+#: scenes/bosses/tepegoz/tepegoz_arena.tscn
+msgid "Senin obandan kimse kalmadı. Veren nerede?"
+msgstr "No one is left of your camp. Where is the giver?"
+
+#: scenes/bosses/yaban_domuzu/domuz_arenasi.tscn
+msgid "Yılkı ondan kaçar"
+msgstr "The Herd Flees from Him"
+
+#: scenes/bosses/yelbegen/yelbegen_arena.tscn
+msgid "YELBEGEN YENİLDİ"
+msgstr "Yelbegen Is Slain"
+
+#: scenes/bosses/yelbegen/yelbegen_arena.tscn
+msgid "Ayı yiyen yedi baş"
+msgstr "The Seven-Headed Moon-Eater"
+
+#: scenes/bosses/yelbegen/yelbegen_arena.tscn
+msgid "Ay yerine döndü. Işığı toprağa indi, kök kara."
+msgstr "The moon is back in its place. Its light reached the ground, and the root is black."
+
+#: scenes/bosses/yelbegen/yelbegen_arena.tscn
+msgid "Kesilen ağacın kökü kurur, çürümez. Bunu aşağıdan çeken kim?"
+msgstr "The root of a felled tree dries, it does not rot. Who is pulling this one from below?"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "BAYTEREK'İN DALLARI"
+msgstr "The Boughs of Bayterek"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Dokuz kertik çıktın. Kamlar burada soluklanır, sonra göğe ad sorar."
+msgstr "You have climbed nine notches. Here the kams catch their breath, then ask the sky for a name."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Yayuçı dokur. Kopan ipliği o da bağlayamaz."
+msgstr "Yayuçı weaves. A broken thread, not even she can tie."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Cevabı bende arama. Aşağıda, ölülerin dilinde."
+msgstr "Do not seek the answer in me. It is below, on the tongues of the dead."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "KARTAL TÜYÜ"
+msgstr "Eagle Feather"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Dibinde kara bir düğüm.  {inventory}: Heybe"
+msgstr "A black knot at its base.  {inventory}: Saddlebag"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "YADA TAŞI"
+msgstr "Yada Stone"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Yağmur taşı.  {inventory}: Heybe"
+msgstr "The rain stone.  {inventory}: Saddlebag"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Buradan öte gölgeden gölgeye. Işık da yakar, karanlık gibi."
+msgstr "From here on, from shade to shade. Light burns too, as the dark does."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Yuvada bir ana var. Yavrularının boynundaki düğümü boyun bağladı."
+msgstr "There is a mother in the nest. The knot at her chicks' necks was tied by your clan."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "O düğümü el çözmez, ruh çözer. Ana yavrusunu ağlatmaz, iner."
+msgstr "No hand unties that knot; a spirit does. A mother will not let her chick cry. She will come down."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Işık burada yakar. Gölgeden gölgeye."
+msgstr "The light burns here. From shade to shade."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "BÖRİ ÇAĞRISI"
+msgstr "Call of the Wolf"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Soyunu bildin; o da seni.  {inventory}: Heybe, Kam"
+msgstr "You knew your lineage, and it knew you.  {inventory}: Saddlebag, Kam"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "ATA TILSIMI"
+msgstr "Ancestor Talisman"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Ayın önünü açan bir kamdan kalma. Tin arttı."
+msgstr "Left by a kam who cleared the face of the moon. Your tın has grown."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "KARA POLAD"
+msgstr "Black Steel"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Yelin sakladığı demir.  {inventory}: Heybe"
+msgstr "Iron the wind was hiding.  {inventory}: Saddlebag"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "ARDIÇ TÜTSÜSÜ"
+msgstr "Juniper Incense"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Kertiğe sıkıştırılmış.  {inventory}: Heybe"
+msgstr "Wedged into the notch.  {inventory}: Saddlebag"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "DAĞ ÇİÇEĞİ MERHEMİ"
+msgstr "Mountain Salve"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Bulutun ıslattığı bez içinde.  {inventory}: Heybe"
+msgstr "In a cloth the cloud has wetted.  {inventory}: Saddlebag"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "KURUT"
+msgstr "Kurut"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Kazın önüne bırakılmış.  {inventory}: Heybe"
+msgstr "Left before the goose.  {inventory}: Saddlebag"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "KAK ET"
+msgstr "Dried Meat"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Ay ışığında kurumuş.  {inventory}: Heybe"
+msgstr "Dried in moonlight.  {inventory}: Saddlebag"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Doğmadan önce hepimiz bu dalların arasında kuştuk. Kimimiz inmek istemedi."
+msgstr "Before we were born, we were all birds among these boughs. Some of us did not want to come down."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Boyumuzu mağarada bir kurt emzirdi. Gök gürleyince çocuklar hâlâ ona sığınır."
+msgstr "A wolf nursed our clan in a cave. When the sky thunders, the children still run to her."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Kayını düşman kesmedi. Borcu olan kesti; kendi hanımız."
+msgstr "No enemy felled the birch. A debtor did: our own khan."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Gök bu demirin çevresinde döner. Çakan usta bile gevşediğini söylüyor."
+msgstr "The sky turns around this iron. Even the master who drove it says it has come loose."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Ay her gece biraz daha yeniyor. Ülgen sarıyor, yetişemiyor."
+msgstr "Each night a little more of the moon is eaten. Ülgen binds it, and cannot keep up."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Güneş kimseye kızmaz. Gölgesini satan yanar."
+msgstr "The sun is angry with no one. Who sells his shade burns."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Kuş yukarıda bekliyor. Seni değil, hanını."
+msgstr "The bird waits above. Not for you. For your khan."
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "YEL SOLUĞU"
+msgstr "Breath of the Wind"
+
+#: scenes/levels/bayterek/bayterek_dallari.tscn
+msgid "Kuşun dinen fırtınası.  {inventory}: Heybe, Kam"
+msgstr "The bird's storm, now still.  {inventory}: Saddlebag, Kam"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_left} {move_right}: Yürü"
+msgstr "{move_left} {move_right}: Walk"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{jump}: Zıpla"
+msgstr "{jump}: Jump"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_down} + {jump}: Gövdeden aşağı in"
+msgstr "{move_down} + {jump}: Drop down from the log"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{roll}: Takla at. Yuvarlanırken kütük değmez"
+msgstr "{roll}: Roll. The log cannot touch you mid-roll"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Gövde düşüyor! Geri yön + {roll}: Geri takla at"
+msgstr "The trunk is falling! Backward + {roll}: Roll back"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{light_attack}: Hafif saldırı"
+msgstr "{light_attack}: Light attack"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{heavy_attack}: Ağır saldırı. Bu gövdeyi hafif vuruş kırmaz"
+msgstr "{heavy_attack}: Heavy attack. A light blow will not break this trunk"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{jump}, havadayken {light_attack}: Havadan vur"
+msgstr "{jump}, then {light_attack} in the air: Strike from above"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{light_attack} üst üste: Üçüncü vuruş yere serer"
+msgstr "{light_attack} again and again: The third blow knocks down"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Yeşil bar dayanıklılığın. Vurdukça azalır, bekleyince dolar"
+msgstr "The green bar is your stamina. Blows drain it, waiting fills it"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{block} basılı: Kalkanla korun. Önden vuruş ona işlemez"
+msgstr "Hold {block}: Guard with your shield. Blows from the front do no harm"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{block}: Mızrak parladığı an bas, savuştur"
+msgstr "{block}: Press as the spear flashes to parry"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{light_attack}: Sersemledi, şimdi vur"
+msgstr "{light_attack}: It is reeling. Strike now"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{heal}: Kımız iç, canın dolar. İçerken korunmasızsın"
+msgstr "{heal}: Drink kımız to restore your life. You are open while you drink"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{quick_1}: Kemerdeki keçe külünü kullan, canın dolar"
+msgstr "{quick_1}: Use the felt ash on your belt to restore your life"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{light_attack}: Karşıdaki ipi düz okla kes"
+msgstr "{light_attack}: Cut the cord ahead with a straight arrow"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_up} + ileri + {light_attack}: Çapraz ok at"
+msgstr "{move_up} + forward + {light_attack}: Shoot a slanting arrow"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_up} + {heavy_attack} basılı: Yayı ger, sonra bırak. Kalın ip böyle kopar"
+msgstr "{move_up} + hold {heavy_attack}: Draw the bow, then let go. It snaps thick cord"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Ruhunla düğüme uç, {light_attack}: Çöz"
+msgstr "Fly your spirit to the knot, {light_attack}: Untie it"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{spirit}: Ruhunu çıkar. Bedenin geçemediği perdeden ruhun geçer"
+msgstr "{spirit}: Send out your spirit. It passes the veil your body cannot"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{spirit}: Bedenine dön. Mavi bar bitince kendiliğinden dönersin"
+msgstr "{spirit}: Return to your body. When the blue bar ends, you return on your own"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Ruhunla gölgeye uç, {light_attack}: Kutunu kopar"
+msgstr "Fly your spirit to the shade, {light_attack}: Tear its kut loose"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Bedeninle gölgenin yanına git, {light_attack}: Bitir"
+msgstr "Walk your body up to the shade, {light_attack}: Finish it"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{interact}: Dinlen. Canın dolar, oyun kaydolur"
+msgstr "{interact}: Rest. Your life is restored, the game is saved"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Dinlendin. Oyun kaydoldu"
+msgstr "You have rested. The game is saved"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Ata yürüyerek yaklaş. Koşarsan kaçar"
+msgstr "Walk up to the horse. If you run, he flees"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{spirit}: Ruhunu çıkar, atın düğümünü çöz"
+msgstr "{spirit}: Send out your spirit, untie the horse's knot"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Boz At seni tanımadı. {spirit}: Ruhunu çıkar, düğümünü çöz"
+msgstr "Boz At does not know you. {spirit}: Send out your spirit, untie his knot"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{interact}: Ata bin"
+msgstr "{interact}: Mount"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_left}: Sola asıl!"
+msgstr "{move_left}: Lean left!"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_right}: Sağa asıl!"
+msgstr "{move_right}: Lean right!"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_right}: Dörtnal"
+msgstr "{move_right}: Gallop"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{light_attack}: At üstünde vur. Hızlandıkça ağırlaşır"
+msgstr "{light_attack}: Strike from the saddle. The faster, the heavier"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Boz At yılkının içinde. Önce onu al"
+msgstr "Boz At is among the herd. Take him first"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{move_left} basılı: Güneşe doğru sür"
+msgstr "Hold {move_left}: Ride toward the sun"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{jump}: Hendeğin üstünden atla"
+msgstr "{jump}: Leap the ditch"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{light_attack}: Geçerken vur. Hızlandıkça ağırlaşır"
+msgstr "{light_attack}: Strike as you pass. The faster, the heavier"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Üstüne sür, {light_attack}: Vur ve geç. Sonra dön"
+msgstr "Ride at him, {light_attack}: Strike and pass. Then turn"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{jump}: Üstünden atla"
+msgstr "{jump}: Leap over him"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{interact}: Ata bin. Domuz yayaya gelmez"
+msgstr "{interact}: Mount. The boar will not come at a man on foot"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "{interact}: Attan in, atını bağla"
+msgstr "{interact}: Dismount, tie your horse"
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Bu gece nöbet sende. Gün batmadan gözcü ateşine var."
+msgstr "The watch is yours tonight. Reach the watch fire before the sun sets."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Batıda gözcü ateşi göründü. Nöbet yerin orası."
+msgstr "The watch fire shows in the west. That is your post for the night."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Boz At ona sırtını dönmüyor."
+msgstr "Boz At will not turn his back on it."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "İp koparılmış. Kesilmemiş."
+msgstr "The cord was torn. It was not cut."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Her gece bir çentik. Sonuncusu yarım."
+msgstr "A notch for every night. The last one is half made."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Dipteki çentikler çok eski. Onları sayan kalmamış."
+msgstr "The lowest notches are very old. No one is left who counted them."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Yaylık boş, kiriş kopuk. Yanında yarım yontulmuş bir yay kolu."
+msgstr "The bow rack is empty, the string snapped. Beside it, a bow limb half carved."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Sahibi yayını onaracakmış. Dönmemiş."
+msgstr "Its owner meant to mend the bow. They did not return."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Nöbete gelen bu ardıca bir bez bağlar. Seninki daha yok."
+msgstr "Whoever comes to keep watch ties a cloth to this juniper. Yours is not there yet."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kendi nal izlerin. Akşam buradan geçtin."
+msgstr "Your own hoofprints. You passed here at dusk."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Yılkının izi. Hepsi koşmuş, hiçbiri dönmemiş."
+msgstr "Tracks of the herd. All of them ran, none came back."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Soğumuş. Derisinin altındaki korlar sönmemiş."
+msgstr "It has gone cold. The embers under its hide have not gone out."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Yatak soğuk. Eyer duruyor, at yok."
+msgstr "The bed is cold. The saddle is here, the horse is gone."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Ağaçlar sık. İçeride ışık yok."
+msgstr "The trees stand close. There is no light within."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Orman yol vermiyor. Oba öbür yanda."
+msgstr "The wood gives no road. The camp is on the other side."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Orman burada sık. Geçilmez."
+msgstr "The wood is thick here. There is no passing."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Oba ormanın ardında. Yol yok."
+msgstr "The camp lies behind the wood. There is no road."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kazan devrilmiş. İçindeki daha soğumamış."
+msgstr "The cauldron is overturned. What was in it is still warm."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Yedek kaftanın. Yarısı duruyor."
+msgstr "Your spare kaftan. Half of it remains."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Bu gece nöbet senin. Aşağıda oba uyuyor."
+msgstr "The watch is yours tonight. Below, the camp is asleep."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Nöbette uyuyakaldın. Aşağıda oba uyuyor."
+msgstr "You fell asleep on watch. Below, the camp is asleep."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kırık Yay. Üst kolu çatlak, iple sarılmış. Birkaç atış ya dayanır ya dayanmaz."
+msgstr "Broken Bow. Its upper limb is cracked and bound with cord. It may last a few shots, or not."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kırık Yay ikiye ayrıldı."
+msgstr "The Broken Bow split in two."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Sadağın dibinde birkaç ok kalmış."
+msgstr "A few arrows are left at the bottom of the quiver."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Toprak seni almadı. Biri seni bırakmıyor."
+msgstr "The earth did not take you. Someone will not let you go."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "At ateşe yaklaşmadı. Doğuya kaçtı."
+msgstr "The horse would not go near the fire. He fled east."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Aşağıda biri ağaç kesiyor. Gecenin bu vaktinde."
+msgstr "Someone is felling a tree below. At this hour of the night."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Ağaçların arasında birileri duruyor. Obadan değiller."
+msgstr "There are figures standing among the trees. They are not of the camp."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Obanın kayını devrildi. O ağaca kimse balta vurmazdı."
+msgstr "The birch of the camp has fallen. No one would have put an axe to that tree."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Obadan ışıklar kalkıyor. Uyuyanların kutu göğe çekiliyor."
+msgstr "Lights are rising from the camp. The kuts of the sleeping are drawn to the sky."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kutun koptu. Biri seni adınla çağırdı, adını duyamadın."
+msgstr "Your kut is torn away. Someone called you by name. You could not hear the name."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kalk. Bedenin orada, sen buradasın."
+msgstr "Rise. Your body is there. You are here."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kayın bir daha devrildi. Bu geceyi biliyorsun."
+msgstr "The birch has fallen once more. You know this night."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Işıklar yine kalkıyor. Bu kez sıranı bekliyorsun."
+msgstr "The lights are rising again. This time you await your turn."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kutun koptu. Kimse seni çağırmadı."
+msgstr "Your kut is torn away. No one called you."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Ateş geçip gitmiş. Ses yok."
+msgstr "The fire has come and gone. There is no sound."
+
+#: scenes/levels/giris/giris_metni.gd
+msgid "Kapılar açık. Obadan kimse yok."
+msgstr "The doors stand open. There is no one in the camp."
+
+#: scenes/levels/giris/gozcu_sirti.tscn
+msgid "GÖZCÜ SIRTI"
+msgstr "Watcher's Ridge"
+
+#: scenes/levels/giris/gozcu_sirti.tscn
+msgid "Keçe Külü"
+msgstr "Felt Ash"
+
+#: scenes/levels/giris/gozcu_sirti.tscn
+msgid "Yaraya basılır, kanı durdurur. Kemerde durur."
+msgstr "Pressed on a wound, it stops the blood. It hangs on your belt."
+
+#: scenes/levels/giris/gozcu_sirti.tscn
+msgid "Unutmayan ağaca dokun."
+msgstr "Touch the tree that does not forget."
+
+#: scenes/levels/giris/gozcu_sirti.tscn
+msgid "Devrik ağaç yolu tıkıyor"
+msgstr "The fallen tree blocks the road"
+
+#: scenes/levels/ilk_varis.gd
+msgid "Kandilleri biri söndürüyor. Yürüyerek değil."
+msgstr "Someone is putting out the lamps. Not on foot."
+
+#: scenes/levels/ilk_varis.gd
+msgid "Taşları biri saymış. Sonuncusunun ışığı yok."
+msgstr "Someone has counted the stones. The last one has no light."
+
+#: scenes/levels/ilk_varis.gd
+msgid "Yedi çift göz, tek bir gövde."
+msgstr "Seven pairs of eyes, a single body."
+
+#: scenes/levels/ilk_varis.gd
+msgid "Dağ uyuyor. Gözü uyumuyor."
+msgstr "The mountain sleeps. Its eye does not."
+
+#: scenes/levels/ilk_varis.gd
+msgid "Işık köke iniyor. Geri çıkmıyor."
+msgstr "The light goes down to the root. It does not come back."
+
+#: scenes/levels/ilk_varis.gd
+msgid "Yukarıda biri, geleni çoktan gördü."
+msgstr "Someone above saw you coming long ago."
+
+#: scenes/levels/ilk_varis.gd
+msgid "Yer burada bitiyor. Altında bir şey soluyor."
+msgstr "Here the earth ends. Something is breathing beneath it."
+
+#: scenes/levels/ilk_varis.gd
+msgid "Burada kimse kovalanmaz. Beklenir."
+msgstr "No one is chased here. They are awaited."
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "Taht boş. Kutu bedeniyle bir olmayan oturamaz.  {unity}"
+msgstr "The throne is empty. None may sit whose kut and body are not one.  {unity}"
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "Adını bilmediğin borcu ödeyemezsin."
+msgstr "You cannot pay a debt whose name you do not know."
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "Borcu veren daha konuşmadı."
+msgstr "The one who gave the debt has not yet spoken."
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "Ya sen, ya onlar."
+msgstr "Either you or them."
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "{heavy_attack} basılı tut: ruhunu bedenine bağlayan ipi kes"
+msgstr "Hold {heavy_attack}: cut the cord that ties your spirit to your body"
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "{spirit} ile ruhunu çıkar, {heavy_attack} basılı tut: ipi kes"
+msgstr "{spirit}: send out your spirit, hold {heavy_attack}: cut the cord"
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "Kayın Alp. Ben."
+msgstr "Kayın Alp. I am he."
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "Seni buraya ilk ben getirmedim. Atalarını buradan ben çıkarmıştım."
+msgstr "I was not the first to bring you here. It was I who led your ancestors out of this place."
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "Taş, taht, ip. Üçü de senin elinde. Acele etme."
+msgstr "Stone, throne, cord. All three are in your hands. Do not hurry."
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "{interact} basılı tut: Taşı düğümün üstüne dik"
+msgstr "Hold {interact}: Raise the stone over the knot"
+
+#: scenes/levels/kok/kokun_dibi.gd
+msgid "{interact} basılı tut: Tahta otur"
+msgstr "Hold {interact}: Sit on the throne"
+
+#: scenes/levels/kok/kokun_dibi.tscn
+msgid "KÖKÜN DİBİ"
+msgstr "Foot of the Root"
+
+#: scenes/levels/kok/kok_han.gd
+msgid "Ben verdim."
+msgstr "It was I who gave."
+
+#: scenes/levels/level.gd
+msgid "Büyü yuvan boş.  {inventory}: Heybe'nin Kam sekmesi"
+msgstr "No spell in your slot.  {inventory}: Kam page of the saddlebag"
+
+#: scenes/levels/level.gd
+msgid "Boz At ıslığını duyar.  {call_horse}: atı çağır"
+msgstr "Boz At hears your whistle.  {call_horse}: call the horse"
+
+#: scenes/levels/level.gd
+msgid "Peşinde düşman varken yola çıkılmaz."
+msgstr "You cannot take the road with a foe behind you."
+
+#: scenes/levels/level.gd
+msgid "%s için Tin yetmiyor."
+msgstr "Not enough tın for %s."
+
+#: scenes/levels/level.gd
+msgid "Davulun yok: davulsuz kam büyü yapamaz."
+msgstr "You have no drum: without a drum, a kam casts no spell."
+
+#: scenes/levels/level.gd
+msgid "%s yakında: davul kirlendi, büyü susuyor."
+msgstr "%s is near: the drum is fouled, the spell falls silent."
+
+#: scenes/levels/level.gd
+msgid "%s kutunu bedene kapatıyor."
+msgstr "%s locks your kut in your body."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "TEPEGÖZ'ÜN MAĞARASI"
+msgstr "Tepegöz's Cave"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Burada çobanlar yaşardı. Koyunu sayan bir göz vardı; şimdi onu yiyen bir göz var."
+msgstr "Shepherds lived here. There was an eye that counted the sheep; now there is an eye that eats them."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Mağarada taş da avlanır alp. Tavan çatırdarsa durma."
+msgstr "In the cave even stone hunts, alp. If the roof cracks, do not stop."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Ağılın kuyusu aşağı iner, ama kapısı içeriden açılır."
+msgstr "The well in the fold goes down, but its door opens from within."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Tepegöz'ün perisi ona yüzük taktı. Ok da kılıç da derisine işlemez."
+msgstr "Tepegöz's peri put a ring on him. Neither arrow nor sword goes through his hide."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Gözü tektir ama iki dünyayı görür. Kutunu ona gösterme."
+msgstr "He has one eye, but it sees two worlds. Do not show him your kut."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Yarıktan beden geçmez. Taşı bağlayan düğüm öte yanda."
+msgstr "No body passes the cleft. The knot that ties the stone is on the other side."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Bir çobanın suçu Oğuz'a dev doğurdu. Bir hanın suçu ne doğurur?"
+msgstr "One shepherd's crime bore the Oğuz a giant. What does one khan's crime bear?"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Taşın ardında unutulmuş bir soluk. Kutun bedeninden daha uzun ayrı kalır."
+msgstr "A breath forgotten behind the stone. Your kut can stay longer from your body."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Bu yarığa beden sığmaz. Kut sığar."
+msgstr "No body fits this cleft. A kut does."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Aşağıda tek göz uyur. Uyandırırsan, gözünü ondan ayırma."
+msgstr "One eye sleeps below. If you wake him, do not take your eye off his."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Çobanın bıraktığı çömlek. Heybeye girdi.  {inventory}: Heybe"
+msgstr "A jar the shepherd left. It is in your saddlebag.  {inventory}: Saddlebag"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "DOKUZ DÜĞÜMLÜ BÖRK"
+msgstr "Nine-Knotted Cap"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Düğümler uzun tutar.  {inventory}: Heybe"
+msgstr "Knots hold longer.  {inventory}: Saddlebag"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "KAZAN KULPU"
+msgstr "Cauldron Handle"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Dokuz kulptan biri.  {inventory}: Heybe"
+msgstr "One of the nine handles.  {inventory}: Saddlebag"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Demirci ister.  {inventory}: Heybe"
+msgstr "The smith wants it.  {inventory}: Saddlebag"
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Duvarda iki sıra çentik. Biri koyunların, öbürü insanların."
+msgstr "Two rows of notches on the wall. One for the sheep, the other for the people."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Koyun sırası daha uzun. İnsan sırası daha derin kazınmış."
+msgstr "The row of the sheep is longer. The row of the people is cut deeper."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Bir çoban değneği. Sürüsünü buraya saklamış, kapıyı içeriden örmüş."
+msgstr "A shepherd's staff. He hid his flock here and walled the door from within."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Sürü kurtulmuş mu, belli değil. Çoban çıkmamış."
+msgstr "Whether the flock was saved, no one can tell. The shepherd did not come out."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Her gün sayıldık. Sayanın karnı doymadı."
+msgstr "Every day we were counted. The belly of the one who counted was never full."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Suyun ağzına çoban kepeneği gerilmiş. Altında biri soluk alıyor gibi."
+msgstr "A shepherd's cloak is stretched over the mouth of the water. Something seems to breathe under it."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Keçenin kıvrımında tül kalmış. Dokuması insan işi değil."
+msgstr "A scrap of gauze is caught in the fold of the felt. No human hand wove it."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Çoban kepeneğini attı, periyi tuttu. Suç bu suda başladı."
+msgstr "The shepherd threw his cloak and caught the peri. The crime began in this water."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Dev uyurken de sayar. Sayan göz değil, el."
+msgstr "The giant counts even in his sleep. It is not the eye that counts, but the hand."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Çoban burada ısınırdı. Suçunu da burada sakladı."
+msgstr "The shepherd warmed himself here. He hid his crime here too."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Yatağa sepetle çıkılır. İçine giren sayılmıştır."
+msgstr "You go up to the bed by basket. Who gets in has been counted."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Beş koyun, üstlerinde bir el. Birinin ayakları insan ayağı."
+msgstr "Five sheep, a hand above them. One of them has human feet."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Çizen sağ çıkmış. Nasıl çıktığını da çizmiş."
+msgstr "Whoever drew it came out alive, and drew how."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Eli yüne değdi mi saydı demektir. Kimi saydığına bakmaz."
+msgstr "If his hand touches wool, he has counted. Whom he counts, he does not look."
+
+#: scenes/levels/magara/tepegoz_magarasi.tscn
+msgid "Han da taşları böyle sayardı: dokunur, adını sormazdı."
+msgstr "The khan counted the stones like this too: he touched them and never asked their names."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "MEZAR YOLU"
+msgstr "The Grave Road"
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Ölünün yol azığı.  {inventory}: Heybe"
+msgstr "The dead one's food for the road.  {inventory}: Saddlebag"
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Beşiğin yanında duruyordu.  {inventory}: Heybe"
+msgstr "It stood beside the cradle.  {inventory}: Saddlebag"
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Bu yol ölüler içindi. Sen dirisin, yine de bizimle yürüyorsun."
+msgstr "This road was for the dead. You are alive, and still you walk with us."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Oğlumu yanıma koydular. Umay elini çekeli uyumuyor."
+msgstr "They laid my son beside me. Since Umay, who guards the newborn, drew back her hand, he does not sleep."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Davulumu parçalayıp köke astılar, beni dibine yatırdılar. Kök çürüyor, duyuyorum."
+msgstr "They broke my drum and hung it on the root, and laid me at its foot. The root is rotting. I hear it."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Sarısı kaçar, karası kaçmaz. Aşağıda duran odur."
+msgstr "The yellow one flees, the black one does not. She is the one who waits below."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Üç yüzü var. Sonuncusuna demir değmez, kutun değer."
+msgstr "She has three faces. Iron does not touch the last one; your kut does."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Al karısı ateşten korkar. Ocaklı kamın alazı onu da yakar."
+msgstr "The al-wife fears fire. The cleansing fire of a kam with a hearth burns her too."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "ÇALINAN CAN"
+msgstr "Stolen Life"
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Kök düğümünü ruhunla çöz.  {inventory}: Heybe"
+msgstr "Untie the root's knot with your spirit.  {inventory}: Saddlebag"
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Kök bırakmıyor. Çalınanı geri istiyor: can, Albastı'nın avucunda."
+msgstr "The root will not let go. It wants back what was stolen: a life, in Albastı's palm."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Çalınan Can gerek. Albastı'nın elinde, batıdaki kuyunun dibinde"
+msgstr "The Stolen Life is needed. Albastı holds it, at the bottom of the west well"
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Canımı aldı, aşağı indirdi. Kuyu salonun batı ucunda. Canım dönmeden kök bırakmaz."
+msgstr "She took my life and carried it down. The well is at the west end of the hall. Until it returns, the root will not let go."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Dizi burada bitmiş. Çukurlar bitmemiş."
+msgstr "The row ends here. The pits do not."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Toprağı taze, taşı yok. Kimin için kazıldığı yazmıyor."
+msgstr "The earth is fresh, there is no stone. It does not say for whom it was dug."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Taşlar tükendi. Kazma sesi durmadı."
+msgstr "The stones ran out. The sound of digging did not stop."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Her taşın dibinde bir çentik var. Son çentik taze."
+msgstr "There is a notch at the foot of each stone. The last notch is fresh."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Burada yatanlar çoktan ölmüş. Sayan ölmemiş."
+msgstr "Those who lie here died long ago. The one who counts has not died."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Bizi bir kez gömdüler, iki kez saydılar."
+msgstr "Once they buried us, twice they counted us."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Küçük bir taş. Çentiği parmakla silinmiş."
+msgstr "A small stone. Its notch was rubbed out with a finger."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Biri onu sayıdan saklamış."
+msgstr "Someone hid it from the count."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Beşiklerin içi boş, bezleri ılık."
+msgstr "The cradles are empty, their cloths are warm."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Boncukları tek tek kopmuş. Koruyan el çekilince ip de tutmamış."
+msgstr "The beads have come off one by one. When the guarding hand drew back, the cord did not hold either."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Ninniyi ana söyler. Burada söyleyen ana değil."
+msgstr "A mother sings the lullaby. What sings here is no mother."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Kızgın demirle dağlanmış bir eşik. Demirci girince ardından bağlamış."
+msgstr "A threshold seared with hot iron. When the smith went in, it was tied behind him."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Düğümü geride, tırnakların altında. Çözülünce uzun durmaz."
+msgstr "Its knot is back there, under the claw marks. Once untied, it does not stay so for long."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Demirin asılı olduğu yere giremez. Burada soluklan."
+msgstr "She cannot enter where iron hangs. Catch your breath here."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Aldığı canı suya atar. Su saklar, ateş gösterir."
+msgstr "The life she takes she throws in the water. Water hides, fire shows."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Aşağıda kendi sesini duyarsan durma. Seninki değildir."
+msgstr "If you hear your own voice below, do not stop. It is not yours."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Duvara çekiçle kazınmış: «Demirci geldi!»"
+msgstr "Hammered into the wall: “The smith has come!”"
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Yedi kez yazılmış, her biri bir öncekinden alçakta. Sonuncusu bir çocuk boyunda."
+msgstr "Written seven times, each lower than the last. The final one is at a child's height."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Suyun dibinde bir şey atıyor. Balık değil."
+msgstr "Something is beating at the bottom of the water. It is not a fish."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Almış, buraya atmış. Çanaklar boş, yakan olmamış."
+msgstr "She took it and threw it here. The bowls are empty; no one ever lit them."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Ardında bıraktığın ışık da yürür. Çağır, gelsin."
+msgstr "The light you leave behind can walk too. Call it, and it will come."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Patikler eşlenmiş, küçükten büyüğe asılmış."
+msgstr "Small boots, paired, hung from smallest to largest."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Atmamış. Tek tek saymış."
+msgstr "She did not throw them away. She counted them one by one."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Hiçbirinde toz yok. En eskisi, kayının kesildiği yıldan."
+msgstr "There is no dust on any of them. The oldest is from the year the birch was felled."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Dizinin ucunda boş bir ilmek duruyor."
+msgstr "At the end of the row hangs an empty loop."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Kuyu ısınmış. Işıklar yukarı gidiyor, hiçbiri dönüp bakmıyor."
+msgstr "The well has warmed. The lights are going up; not one turns to look."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Sayıları çok. Obanın ocaklarından da çok."
+msgstr "They are many. More than the hearths of the camp."
+
+#: scenes/levels/oba/mezar_yolu.tscn
+msgid "Biri durdu, elimi tuttu. Sonra o da gitti."
+msgstr "One stopped and held my hand. Then it went too."
+
+#: scenes/levels/oba/oba_dersleri.gd
+msgid "{light_attack}: Küpü kır"
+msgstr "{light_attack}: Break the jar"
+
+#: scenes/levels/oba/oba_dersleri.gd
+msgid "Tamgalı yarmak: boyunun gömdüğü para. Bezirgan bununla mal satar"
+msgstr "Yarmak: coin stamped with your clan's mark, its tamga. The merchant sells for it"
+
+#: scenes/levels/oba/oba_dersleri.gd
+msgid "Kut: ölenden sana geçen can payı. Sağ üstte birikir"
+msgstr "Kut: the share of life that passes to you from the dead. It gathers at top right"
+
+#: scenes/levels/oba/oba_dersleri.gd
+msgid "Kut'un yetiyor. Ağaca dön, {interact}: Dinlen ve güçlen"
+msgstr "You have enough Kut. Go back to the tree, {interact}: Rest and grow stronger"
+
+#: scenes/levels/oba/oba_dersleri.gd
+msgid "Ölünce Kut düştüğün yerde kalır. Yeniden ölmeden git, al"
+msgstr "When you die, your Kut stays where you fell. Go and take it before you die again"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "YAĞMALANMIŞ OBA"
+msgstr "The Plundered Camp"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Kutun gitti, tının duruyor. Soluğu olan ölmez, alp. Yalnızca eksilir."
+msgstr "Your kut is gone, but your tın, your breath, remains. What breathes does not die, alp. It only wanes."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Seni çağıran düşman değil. Ataların."
+msgstr "It is no enemy that calls you. It is your ancestors."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Baştaki kuyunun duvarında bir perde var. Bedenin geçemez, kutun geçer."
+msgstr "There is a veil in the wall of the first well. Your body cannot pass it; your kut can."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Bez bağlanan ağaç unutmaz. Dinlen; düşersen seni geri çağırır."
+msgstr "A tree with cloth tied to it does not forget. Rest; if you fall, it will call you back."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Obanın kutunu çalan, eski mezarın dibinde uyuyor."
+msgstr "The one who stole the kut of the camp sleeps at the bottom of the old grave."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Kuyunun ağzını kökler tuttu. Kök demiri duymaz, davulu duyar."
+msgstr "Roots hold the mouth of the well. A root does not hear iron. It hears a drum."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Doğuda, taş dizisinin sonunda bir kam yatar. Davulu yanındadır."
+msgstr "In the east, at the end of the row of stones, lies a kam, one who walks between the worlds. The drum is beside him."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Sürü, yalnız olanı kovalar. Kurtlar sıçramadan önce çöker."
+msgstr "The pack hunts whoever is alone. Wolves crouch before they leap."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Albastı ışıkta görünür. Karanlıkta gözlerini ara."
+msgstr "Albastı, the demon of the childbed, shows in the light. In the dark, look for her eyes."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "{spirit}: Ruhunu ayır / bedene dön\n{move_up} {move_left} {move_down} {move_right}: Uç\n{light_attack}: Kut kopar, düğüm çöz, bitir"
+msgstr "{spirit}: Send out your spirit / return to your body\n{move_up} {move_left} {move_down} {move_right}: Fly\n{light_attack}: Tear kut, untie knots, finish"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Biz bedenimizi bıraktık, yol bize açıldı. Düğümü çöz, bedenin de gelsin."
+msgstr "We left our bodies, and the road opened to us. Untie the knot, let your body come too."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Kalkan bedeni korur, kutu değil. Önce kutunu kopar."
+msgstr "A shield guards the body, not the kut. Tear its kut loose first."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Atalarının nefesi. Kutun bedeninden daha uzun ayrı kalır."
+msgstr "The breath of your ancestors. Your kut can stay longer from your body."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Kesik bir kayın. Kütüğe bağlanan bezler solmuş."
+msgstr "A felled birch. The cloths tied to its stump have faded."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Balta tek seferde inmemiş. Kesen, kayından korkarak kesmiş."
+msgstr "The axe did not fall only once. Whoever cut it was afraid of the birch."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Bu kayına bez bağlardık. Kim kesti, kime verdi?"
+msgstr "We used to tie cloth to this birch. Who felled it? To whom was it given?"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Taş üstüne taş. Geçen her yolcu bir taş bırakmış; sonuncusu çok eski."
+msgstr "Stone upon stone. Every traveler who passed left one; the last is very old."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "KEÇE KÜLÜ"
+msgstr "Felt Ash"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Yanmış çadırın keçesi. Heybeye girdi.  {inventory}: Heybe"
+msgstr "Felt of a burned tent. It is in your saddlebag.  {inventory}: Saddlebag"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "ALAZLAMA"
+msgstr "Cleansing Fire"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Ateşle arıtma.  {inventory}: Heybe, Kam"
+msgstr "Purging by flame.  {inventory}: Saddlebag, Kam"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "KIZIL ŞERİT"
+msgstr "Red Ribbon"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Ruhani yaratıklar az yaralar.  {inventory}: Heybe"
+msgstr "Spirit-born foes wound you less.  {inventory}: Saddlebag"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Balballar burada dizilmemiş, gömülmüş. Yüzleri duvara dönük."
+msgstr "Here the balbals were not raised in a row but buried. Their faces are turned to the wall."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Hanın ilk öldürdüğü beyin taşı en başta. Boynunda kırık bir tamga."
+msgstr "First stands the stone of the first bey the khan killed. At its neck, a broken tamga."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "KUT ÇEKME"
+msgstr "Drawing of Kut"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Kopan kut boşa gitmez.  {inventory}: Heybe, Kam"
+msgstr "Torn kut is not wasted.  {inventory}: Saddlebag, Kam"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "BALBAL TAŞI PARÇASI"
+msgstr "Balbal Shard"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Gömülen satırın yarısı.  {inventory}: Heybe"
+msgstr "Half of the buried line.  {inventory}: Saddlebag"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Ocağın hakkı verildi. Alev dindi, ısısı kaldı."
+msgstr "The hearth has been given its due. The flame sank, its warmth stayed."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Tuğun ucu doğuya bakıyor. Boy bu yoldan sefere çıkardı."
+msgstr "The tip of the war banner points east. By this road the clan rode out to war."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Giden atların izi derin. Dönenlerin izi yok."
+msgstr "The tracks of the horses that left are deep. Of those that returned, there are none."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Kökler kuyunun ağzını tutmuş. Demir işlemiyor."
+msgstr "Roots hold the mouth of the well. Iron does nothing to them."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Bir sese kulak kabartır gibiler. Altlarından davul atışı geliyor."
+msgstr "They seem to listen for a sound. From beneath them comes the beat of a drum."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "KUTAS"
+msgstr "Kutas"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Yiğitlerin işareti. {inventory}: Heybe"
+msgstr "The mark of the brave. {inventory}: Saddlebag"
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Bağlama kazığı boş. Yuları dişle koparılmış."
+msgstr "The hitching post is empty. The halter was bitten through."
+
+#: scenes/levels/oba/yagmalanmis_oba.tscn
+msgid "Toynak izleri gün doğusuna, Kurgan Yazısı'na gidiyor."
+msgstr "The hoofprints lead toward the sunrise, to the Kurgan Plain."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "KARA ORMAN"
+msgstr "The Black Wood"
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Orman da pusu kurar alp. Yere bak, dişi olan toprak vardır."
+msgstr "The wood lays ambushes too, alp. Watch the ground; there is earth with teeth."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "İlk kuyunun solunda kökler uyur. Elin uyandıramaz, kutun uyandırır."
+msgstr "Left of the first well, roots are sleeping. Your hand cannot wake them. Your kut can."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Her kütük ölü değildir. Kovuğunda göz arama, bulursan geç kalmışsındır."
+msgstr "Not every log is dead. Do not look for eyes in its hollow; if you find them, you are too late."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Sallanan kütüğü kalkan durdurmaz. Nefesini say, sonra geç."
+msgstr "No shield stops a swinging log. Count your breath, then pass."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Umay bu topraktan elini çekti. Al karısı o boşlukta doğdu."
+msgstr "Umay drew back her hand from this ground. The al-wife was born in the place she left empty."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Köklerin altından geçen, kapıyı içeriden açar."
+msgstr "Who passes beneath the roots opens the door from within."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "İp bağlayan düğümü de bırakır. Kütüğü kılıçla değil, kutunla çöz."
+msgstr "Where a cord is tied, a knot is left. Free the log with your kut, not with your sword."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Dikenlerin ardında yedi baş uyuyor. Dikeni kesemezsin, çözebilirsin."
+msgstr "Behind the thorns seven heads are sleeping. You cannot cut the thorn; you can untie it."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Ülgen ayın yarasını sarardı. Artık saramıyor; yedi baş bunu biliyor."
+msgstr "Ülgen, lord of the sky, used to bind the wounds of the moon. He no longer can, and the seven heads know it."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Yelbegen'in derisi kılıcı yer. Soluğu ağızdan ağza gezer; onu kutunla kopar."
+msgstr "Yelbegen's hide eats the sword. His breath goes from mouth to mouth; tear it out with your kut."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Başlarını göğe kaldırınca ayı yutar. Bırakma, soluğu o an açıktadır."
+msgstr "When he lifts his heads to the sky, he swallows the moon. Do not let him; his breath is bare then."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Yedi baş düşerse yol dağa açılır. Orada çoban yurdu vardı, şimdi kemik var."
+msgstr "If the seven heads fall, the road opens to the mountain. There was a shepherds' camp there. Now there is bone."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Kökler eli tanımaz, kutu tanır. Düğümü çöz, sana uzansınlar."
+msgstr "Roots do not know a hand, they know a kut. Untie the knot, let them reach for you."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Altın düğüm geride kaldı, çözülse de geri bağlanır. Önce yolunu temizle, sonra koş."
+msgstr "The golden knot is behind you; untied, it still binds again. Clear your road first, then run."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Yedi ağız, tek soluk. Dikenin düğümü kökündedir, kökü aşağıda."
+msgstr "Seven mouths, one breath. The knot of the thorn is in its root, and its root is below."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Köklerin sakladığı nefes. Kutun bedeninden daha uzun ayrı kalır."
+msgstr "The breath the roots were hiding. Your kut can stay longer from your body."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "ABA TÖZ"
+msgstr "Aba Töz"
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Ayı tözü korur.  {inventory}: Heybe, Kam"
+msgstr "The bear töz guards you.  {inventory}: Saddlebag, Kam"
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "GEYİK BOYNUZU TOKMAK"
+msgstr "Antler Drumstick"
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Büyüler ucuzlar.  {inventory}: Heybe"
+msgstr "Spells cost less.  {inventory}: Saddlebag"
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Ulu kütüğün dibinde birikmiş ardıç.  {inventory}: Heybe"
+msgstr "Juniper gathered at the foot of the great log.  {inventory}: Saddlebag"
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Kaçanı gördüm. Kendi saçını yoldu, ateşe girdi. Sen dön."
+msgstr "I saw the one who fled. He tore out his own hair and walked into the fire. You, turn back."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Kök dediğin ağacın dibi değildir. Kök, senden öncekilerdir."
+msgstr "What you call a root is not the foot of a tree. Your root is those who came before you."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Yerin bittiği yerde bir mağara var. Ağzında bekliyorum."
+msgstr "Where the earth ends there is a cave. I am waiting at its mouth."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Seni tanımıyorum. Önce mezarımın başına git, davulumun sesini duyayım."
+msgstr "I do not know you. Go first to my grave, and let me hear the voice of my drum."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Yerin bittiği yerde, mağaranın ağzındayım."
+msgstr "Where the earth ends, I am at the mouth of the cave."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Ak bir kök. Obanın kayınından buraya kadar uzanmış."
+msgstr "A white root. It has reached here all the way from the birch of the camp."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Ucu kurumuş. Kesildiği gün, burada da duyulmuş."
+msgstr "Its tip has dried. The day the birch was felled, it was heard here too."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Üstte orman susar. Altta kök konuşur."
+msgstr "Above, the wood is silent. Below, the root speaks."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Suyun içinde bir düğüm yanıyor. Suyun üstünde yok."
+msgstr "A knot burns in the water. Above the water there is none."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Dibe inmene gerek yok: su altta ne gösterirse, üstte de odur."
+msgstr "No need to go to the bottom: what the water shows below is also above."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Dal karanlıkta yok, suda var."
+msgstr "The bough is not in the dark. It is in the water."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Ay ısırılınca suda da kalmıyor. Biraz bekleyince geri geliyor."
+msgstr "When the moon is bitten, it leaves the water too. Wait a little, and it returns."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Ay her ay yaralanırdı, Ülgen sarardı. Bu yarayı saran yok."
+msgstr "Each month the moon was wounded and Ülgen bound it. This wound no one binds."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Avcı ayı sayardı. Ay bitince saymaktan vazgeçti."
+msgstr "The hunter counted the moon. When the moon ran out, he gave up counting."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Yedi boyun, bir soluk. Ruhun onu görür."
+msgstr "Seven necks, one breath. Your spirit sees it."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Uyuyor. Sen uyanık gir."
+msgstr "He is asleep. Go in awake."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Her ay için bir çentik. Sonuncusu yarım: o ay yarım kalmış."
+msgstr "A notch for each moon. The last is half made: that moon was left a half."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Altına yedi küçük çizgi atılmış. Avcı boyunları saymış, dönüp gelmemiş."
+msgstr "Seven small lines are scratched beneath. The hunter counted the necks, and did not come back."
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "MUSKA"
+msgstr "Amulet"
+
+#: scenes/levels/orman/kara_orman.tscn
+msgid "Boş beden korunur. {inventory}: Heybe"
+msgstr "An empty body is guarded. {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "TAMU"
+msgstr "Tamu"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Baltayı ben getirdim. Kayına vuramadım. Han elimden aldı."
+msgstr "I brought the axe. I could not strike the birch. The khan took it from my hand."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Adadı, bekledim. Günü geldi, sordum. Seçti."
+msgstr "He pledged, I waited. The day came, I asked. He chose."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "ARBAĞ"
+msgstr "Arbağ"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Zehir çok az işler.  {inventory}: Heybe"
+msgstr "Poison does you little harm.  {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Burada ağaç yok. Erlik'in ocağı söner mi hiç? Isın, geç."
+msgstr "No tree grows in Tamu, the land below. But when does Erlik's hearth go out? Warm yourself, then pass."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kıl köprü ağır geçeni de koşanı da taşımaz. Yavaş bas."
+msgstr "The hair bridge bears neither the heavy nor the one who runs. Tread slowly."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Düğümü çözülen kıl kopmaz. Elinle değil, ruhunla."
+msgstr "Hair whose knot is untied does not snap. Not with your hand, with your spirit."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Ötesi otağ. Borcunu soracak, sen de kimin borcu olduğunu sor."
+msgstr "Beyond is the great tent. He will ask for your debt; ask him whose debt it is."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Beş ateş yakar, hiçbiri ısıtmaz."
+msgstr "Five fires burn, and none gives warmth."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kapının ocakları soğuk"
+msgstr "The hearths of the door are cold"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Bir kam buraya kadar taşımış.  {inventory}: Heybe"
+msgstr "A kam carried it this far.  {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Yanmamış. Yakacak vakti olmamış.  {inventory}: Heybe"
+msgstr "Unburned. There was no time to burn it.  {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Suyun ortasında, birinin azığı.  {inventory}: Heybe"
+msgstr "In the middle of the water, someone's food for the road.  {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Demirhanenin isinden uzakta.  {inventory}: Heybe"
+msgstr "Away from the soot of the forge.  {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Yukarıdan kalmış azık.  {inventory}: Heybe"
+msgstr "Food left from the world above.  {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Yutpa'nın yuttuğu kamın tılsımı. Tin arttı."
+msgstr "The talisman of a kam whom Yutpa swallowed. Your tın has grown."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "KAM ÇINGIRAĞI"
+msgstr "Kam's Bell"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Ruhun yolda oyalanmaz.  {inventory}: Heybe"
+msgstr "Your spirit does not linger on the road.  {inventory}: Saddlebag"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Dokuz köprünün sekizini geçtim. Dokuzuncusunda günahım ağır geldi."
+msgstr "Of the nine bridges I crossed eight. On the ninth, my sin weighed too much."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Her vuruşta bir yaratık. Durdurmak için önce ona iş vermemek gerekirdi."
+msgstr "With every blow, a creature. To stop him, one should first have given him no work."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Su değil bu. Gizlenen her suç buraya damlar."
+msgstr "This is not water. Every hidden crime drips down here."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Bizi dikip saydılar. Düşmanı bitti, sayısı bitmedi."
+msgstr "They planted us and counted us. The foes ran out. The counting did not."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kuyunun dibinde adaklar durur. Han oraya kadar indi, dönerken yalnızdı."
+msgstr "At the bottom of the well stand the pledged. The khan came down this far. He went back alone."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Burada kuzgun uçmaz. Ateşini yanında getirmeyen yolunu bulamaz."
+msgstr "No raven flies here. Who does not bring their own fire cannot find the road."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Eskiler ataya töz derdi. Töz, kök demektir. Han ağacı değil, bizi adadı."
+msgstr "The old ones called an ancestor töz. Töz means root. It was not a tree the khan pledged. It was us."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Son taşlarda ad yok. Hepsinde aynı damga: koçboynuzu."
+msgstr "The last stones bear no name. The same mark is on them all: ram's horns."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kenarına kazınmış: «Yenecek düşman kalmadı. Yine de saydım.»"
+msgstr "Scratched on the edge: “No foe was left to beat. Still I counted.”"
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kapı öbür yandan sürgülü."
+msgstr "The door is barred from the other side."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Han buradan inmemiş. Batıda bir kuyu var, adaklar oradan inmiş."
+msgstr "The khan did not go down this way. There is a well in the west; the pledged went down by it."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kapı öteden sürgülü. Zemindeki kuyudan zincir sesi geliyor."
+msgstr "The door is barred from beyond. From the well in the floor comes the sound of a chain."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Duvara çentik atılmış. Her çentik bir can, hepsi aynı elden."
+msgstr "Notches are cut in the wall. Each notch a life, all by one hand."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Son çentik yarım kalmış. Ödeyen çekip gitmiş."
+msgstr "The last notch is half made. Whoever was paying got up and left."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kutu içinde olan ağırdır. Boş beden tüy kadar çeker."
+msgstr "Heavy is the one whose kut is within. An empty body weighs as much as a feather."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Karşı kefede hanın kılıcı duruyor. Çok ağır, ama han değil."
+msgstr "In the other pan lies the khan's sword. Very heavy, but it is not the khan."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Alacaklı kılıcı tartmış, geri koymuş."
+msgstr "The creditor weighed the sword and put it back."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Avuç içi kadar suretler. Her birinin yüzü başka."
+msgstr "Likenesses no larger than a palm. Each has a different face."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Han önce bunları yollamış. Alacaklı sahtesini almamış."
+msgstr "The khan sent these first. The creditor did not take the false ones."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Abra hem onundur hem bizim. Önüne bir şey koyanı boğmaz."
+msgstr "Abra is both his and ours. It does not drown one who sets something before it."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Abra durdu. Tavanda asılı kalan hakkına bakıyor."
+msgstr "Abra has stopped. It is looking at its due, still hanging from the roof."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Suret battı. Suyun dibinde bir şey döndü."
+msgstr "The likeness sank. At the bottom of the water something turned."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Boyumuzun saçını bunlara örmüş. Suya atmaya eli varmamış."
+msgstr "He wove our clan's hair into these. He did not have the heart to throw them in the water."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kefe yere zincirli. Zincir doğudaki duvarın içine giriyor."
+msgstr "The pan is chained to the floor. The chain runs into the east wall."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Su seni tanıdı. Bir daha sormaz."
+msgstr "The water knows you now. It will not ask again."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Son kefe yukarı çıkar. Zincirlemişler, kimse kalkmasın diye. Zincirin ucu doğuda."
+msgstr "The last pan goes up. They chained it so that no one would rise. The end of the chain is in the east."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Tartılan sen değilsin. Yine de üstüne çık."
+msgstr "It is not you who is weighed. Step onto it all the same."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Bir kefede obanın taşları. Öbürüne han çıkacakmış."
+msgstr "In one pan, the stones of the camp. The khan was to step into the other."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Çıkmamış. Kefeyi de zincirlemiş, kimse tartılmasın diye."
+msgstr "He did not. He chained the pan too, so that no one would be weighed."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Tavandaki taşlarda boyunun damgası var."
+msgstr "The stones on the roof bear your clan's mark."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Kefeye inseler kapı kalkardı. Kimse indirmemiş."
+msgstr "If they came down into the pan, the door would rise. No one brought them down."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Taşlar burada yontulmuş. Yongaları hâlâ yerde."
+msgstr "The stones were carved here. The chips are still on the floor."
+
+#: scenes/levels/tamu/tamu.tscn
+msgid "Köşede bir taş daha var. Yontmaya başlamış, bırakmış."
+msgstr "There is one more stone in the corner. Someone began to carve it, and stopped."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "AK YAZI"
+msgstr "The White Plain"
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Atlı geçer, yaya kalır. Hendeği kazan, sırta çıkanı istememiş."
+msgstr "A rider passes, one on foot stays. Whoever dug the ditch wanted no one on the ridge."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "KIRIK TAMGA"
+msgstr "Broken Tamga"
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Boyun damgası. Buradakiler göçerken onu ocakta bırakmış."
+msgstr "The clan's mark. The people here left it in the hearth when they moved on."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Sisten çıktık, sise döndük. Ağaç bizi tanımadı."
+msgstr "We came out of the mist, we went back to the mist. The tree did not know us."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Bayterek'in dibindesin. Kökler kapıyı tutuyor; yol dallardan iner."
+msgstr "You are at the foot of Bayterek. Roots hold the door; the road comes down from the boughs."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Sis kalkınca tepesini görürsün. Kara Kuş orada yuva yapar."
+msgstr "When the mist lifts, you will see its top. Kara Kuş nests there."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Damgasını bırakan oba bir şeyden kaçmıştır. Ne olduğunu boyuna sor."
+msgstr "A camp that leaves its mark behind has fled from something. Ask your clan what it was."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Kökler taş kapıyı sarmış. Arasından insan geçecek kadar aralık kalmış."
+msgstr "Roots have wrapped the stone door. Between them there is a gap wide enough for one person."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Bezler köklere bağlanmış, hepsi solmuş. Biri yeni gibi."
+msgstr "Cloths are tied to the roots, all of them faded. One looks new."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Kamlar göğe bu kapıdan girer, ağacın içinden çıkardı."
+msgstr "By this door the kams entered the sky, and climbed up inside the tree."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Kervan burada konmuş, ocağı küllemiş. Saçı köze düşünce alev bir an doğruldu."
+msgstr "A caravan rested here and banked its hearth with ash. When the libation fell on the embers, the flame stood up for a moment."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Küçük bir kurgan. Ölünün yanına bakır bir ayna koymuşlar."
+msgstr "A small kurgan. They laid a copper mirror beside the dead."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Tamganın sahibi burada yatıyor. Obasını göçürüp geri dönmüş, ölmüş."
+msgstr "The owner of the tamga lies here. He moved his camp away, came back, and died."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Yanında tek bir ok. Sapında hanın buyruğu kazılı: boyunu topla, batıya getir. Ok atılmamış."
+msgstr "Beside him a single arrow, the khan's command cut in its shaft: gather your clan, bring it west. It was never shot."
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "BAKIR AYNA"
+msgstr "Copper Mirror"
+
+#: scenes/levels/yazi/ak_yazi.tscn
+msgid "Ruhun ipi uzar.  {inventory}: Heybe"
+msgstr "The cord of your spirit grows longer.  {inventory}: Saddlebag"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "KURGAN YAZISI"
+msgstr "The Kurgan Plain"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Ata basınca kaçılmaz. Kaçan delirir, dönen kam olur."
+msgstr "When an ancestor presses down on you, there is no fleeing. Who flees goes mad. Who turns back becomes a kam."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Taşta yontulmuş harfler: «Gök basmadı, yer delinmedi. İli ben tuttum, töreyi ben koydum.»"
+msgstr "Letters carved in the stone: “The sky did not press down, the earth did not split. I held the realm. I set the law.”"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "«Düşmanımı yendim, balbal dizdim. Adağımı adadım, günü gelince veririm.»"
+msgstr "“I beat my foes and raised balbals, a stone for each. I have pledged my pledge. When its day comes, I will give it.”"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Altına sonradan bir ad kazılmış, sonra silinmiş. Silinen yer taze. Bir damganın izi kalmış."
+msgstr "Beneath it a name was carved later, then scraped away. The scraping is fresh. The trace of a mark remains."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Dizinin sonunda bir taş daha. Çukuru kazılmış, yüzü boş."
+msgstr "One more stone at the end of the row. Its pit is dug, its face is blank."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Biz onun düşmanıydık. Şimdi taşız, kapısında bekliyoruz. Kapıdan kimse geçmiyor."
+msgstr "We were his foes. Now we are stones, waiting at his door. No one passes through that door."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Gökteki ak yol kazların yoludur. Onlar da Bayterek'e gider."
+msgstr "The white road in the sky is the road of the geese. They too are going to Bayterek."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Yılkı yalnızı sever. Atınla yanlarından geçersen seninle koşarlar."
+msgstr "The herd loves the lone one. Ride past them, and they will run with you."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Kazıklar atın yoludur. Bağladığın her kazık seni ötekine götürür."
+msgstr "The posts are your horse's road. Each post you tie carries you to the next."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Taşı diken han düşmanlarını saymış. Neyi verdiğini yazmamış."
+msgstr "The khan who raised the stone counted his foes. What he gave, he did not write."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Demir Asa gerek. Çok doğuda, Yer Ucu'nun tümseğinde"
+msgstr "The Iron Staff is needed. Far to the east, on the mound at Earth's End"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Düğüm gevşedi, kaya oynamadı. Ruhun eline uzun bir demir gerek."
+msgstr "The knot loosened, the rock did not move. Your spirit's hand needs a long iron."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Kurganın kapağını taş tutmaz, düğüm tutar. Bedenin çözemez."
+msgstr "No stone holds the lid of the kurgan. A knot does. Your body cannot untie it."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "YELE BAĞI"
+msgstr "Mane Tie"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Atının yelesinden bir tutam, kızıl bezle bağlı. Atlıyken ilk vuruşta düşmezsin."
+msgstr "A lock of your horse's mane, bound with red cloth. In the saddle, the first blow does not unhorse you."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Atımı yanıma gömdüler, yelesini başucuma bağladılar. Yolda yalnız kalmayayım diye."
+msgstr "They buried my horse beside me and tied his mane by my head. So that I would not be alone on the road."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Göç ettik, ocağı söndürmeden. Arkamıza bakmadık."
+msgstr "We moved on without putting out the hearth. We did not look back."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Okluğundan bir ok. Balballar bakmaz; bakan hanın kendisiydi."
+msgstr "An arrow from your quiver. Balbals do not look; the one who looked was the khan himself."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Kımız köze değince tısladı. Ocak bu obadan göçenleri anıyor."
+msgstr "The kımız hissed as it touched the embers. The hearth remembers those who moved on from this camp."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Ölüleri burada yakmışlar. Külün arasında yanmamış bir at kemiği."
+msgstr "Here they burned their dead. Among the ash, a horse bone that did not burn."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Eskiler ölüsünü yakardı. Sonra bu âdeti bıraktılar."
+msgstr "The old ones burned their dead. Later they left off the custom."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Taş üstüne taş. Yığının dibinde atların nal izleri."
+msgstr "Stone upon stone. Hoofprints at the foot of the cairn."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Bir kamın mezarı. Davulunun sapına ölmüş bir kamın yüzü oyulmuş."
+msgstr "The grave of a kam. The face of a dead kam is carved on the handle of the drum."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Davul ölmüş bir atanın izniyle alınır. Bu davul seni bekliyor."
+msgstr "A drum is taken by leave of a dead ancestor. This drum is waiting for you."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "KAM DAVULU"
+msgstr "Kam's Drum"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "{spell}: büyü yap  ·  {switch_spell}: sıradaki büyü"
+msgstr "{spell}: cast a spell  ·  {switch_spell}: next spell"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Kaya kuyunun ağzına düğümle oturtulmuş. Kenarında uzun bir demirin dayandığı ezik var."
+msgstr "The rock was set in the mouth of the well with a knot. On its edge is a dent where a long iron once leaned."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Düğümü ruh çözer, ama kayayı bir demir kaldırır. O demir burada değil; yerin bittiği yere götürülmüş."
+msgstr "A spirit unties the knot, but iron lifts the rock. That iron is not here; it was taken to where the earth ends."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Atla birlikte konmuş.  {inventory}: Heybe"
+msgstr "Laid here with the horse.  {inventory}: Saddlebag"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Düşenin azığı.  {inventory}: Heybe"
+msgstr "The food of one who fell.  {inventory}: Saddlebag"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "KARA TİLKİ BÖRKÜ"
+msgstr "Black Fox Cap"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Seni geç fark ederler.  {inventory}: Heybe"
+msgstr "They notice you later.  {inventory}: Saddlebag"
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Atımı eyeriyle yanıma koydular. Yol uzun, dediler, yaya gitme."
+msgstr "They laid my horse beside me, saddle and all. The road is long, they said, do not go on foot."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Tilki kaçtı, ben koştum. Atımdan inmiştim."
+msgstr "The fox fled, I ran. I had come down from my horse."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Babam ölüleri sayar, ben yaşayanları. Seni üç kez saydım."
+msgstr "My father counts the dead, I count the living. Three times I have counted you."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Davulum sende. Eli tanıdı, ses verdi. Ben seni o sesten buldum."
+msgstr "You have my drum. It knew the hand and gave its voice. By that voice I found you."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Seni çağıran düşman değil. Atan çağırdı, ben yalnızca yolu bilirim."
+msgstr "It is no enemy that calls you. Your ancestor called; I only know the road."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Ormanda köklerin altına in. Orada yine konuşuruz."
+msgstr "Go down beneath the roots in the wood. There we will speak again."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Davulum mezarımın yanında. Al, vur. Eli tanırsa ses verir."
+msgstr "My drum is beside my grave. Take it, strike it. If it knows the hand, it gives its voice."
+
+#: scenes/levels/yazi/kurgan_yazisi.tscn
+msgid "Köklerin altına in. Kara Orman'da, perdenin ardında."
+msgstr "Go down beneath the roots. In the Black Wood, behind the veil."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "YER UCU"
+msgstr "Earth's End"
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Ata bizi buradan çıkardı. Dağı eritip yolu açtık; geri dönen olmadı."
+msgstr "The ancestor led us out from here. We melted the mountain and opened the road. No one came back."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Kuş seni kökün yanına bıraktı. Burası yerin bittiği yer."
+msgstr "The bird set you down beside the root. This is where the earth ends."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Doğuda uçurumun dibinde ilk çıktığımız mağara var. Seni oraya götürüyorum."
+msgstr "In the east, at the foot of the cliff, is the cave we first came out of. I am taking you there."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Kara Alp burada bekçiydi. Bekçisi gidince yer karardı."
+msgstr "Kara Alp was the watchman here. When its watchman went, the earth grew dark."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Han bizi adadı. Biz gitmedik."
+msgstr "The khan pledged us away. We did not go."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Kök onun elinde, uçlarını biz tutuyoruz. Teker teker koptular."
+msgstr "The root is in his hand; we hold its ends. One by one they tore."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Son tuttuğumuz sensin."
+msgstr "You are the last one we held."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Şimdi ardımdan söyle."
+msgstr "Now say it after me."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Davulumun başına dönmedin. Hanın taşlarının ucunda, mezarımdayım."
+msgstr "You did not go back to my drum. I am at my grave, at the end of the khan's stones."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Ormanda, köklerin altında bekledim. Gelmedin."
+msgstr "I waited in the wood, beneath the roots. You did not come."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Eksiğin kalmadı. İn. Adını da orada bulursun."
+msgstr "You lack nothing now. Go down. You will find your name there too."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Öksüzün anası olacağım."
+msgstr "I will be a mother to the orphan."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Yoksulun atası olacağım."
+msgstr "I will be a father to the poor."
+
+#: scenes/levels/yer_ucu/yer_ucu.tscn
+msgid "Adını bildiğimi unutmayacağım."
+msgstr "I will not forget the one whose name I know."
+
+#: scenes/npcs/bezirgan/bezirgan.gd
+msgid "{interact}: Alışveriş"
+msgstr "{interact}: Trade"
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Kut almam. Kut satılmaz. Hanın sattı, gördün ne oldu."
+msgstr "I take no Kut. Kut is not for sale. Your khan sold it; you saw what came of that."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Duman üç günlük yoldan görünür, alp. Gördüm, yükümü boşalttım, geldim."
+msgstr "Smoke shows from three days' road away, alp. I saw it, emptied my load, and came."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Yağma bitince gelirim. Ölü pazarlık etmez."
+msgstr "I come when the plunder is over. The dead do not haggle."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Yüzün ak, gözün kızıl. Seni de onlardan sandım. Çizmene bakıyordum."
+msgstr "Your face is white, your eyes are red. I took you for one of them. I was looking at your boots."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Kut almam. Kut satılmaz."
+msgstr "I take no Kut. Kut is not for sale."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Çizmenin sahibi artık yürümüyor. Örgüyü sorma, o satılık değil."
+msgstr "The owner of the boots no longer walks. Do not ask about the braid; that one is not for sale."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Boyunun tamgasını taşıyan yarmak getir. Kaçarken çömleğe, sandığa gömdüler. Kır, bul."
+msgstr "Bring me yarmak with your clan's tamga. They buried it in jars and chests as they fled. Break them, find it."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Han kervandan vergi alırdı. Şimdi alan yok, veren de yok."
+msgstr "The khan took a tax from the caravan. Now there is no one to take it, and no one to give."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Bezirgana güvenme derler. Doğrudur. Ben de sana güvenmiyorum."
+msgstr "Never trust a merchant, they say. It is true. I do not trust you either."
+
+#: scenes/npcs/bezirgan/bezirgan.tscn
+msgid "Okun ucu demir, sapı kayın. Han bunlardan bin tane aldı, hangi boya yolladığını sormadım."
+msgstr "The arrow has an iron head and a birch shaft. The khan bought a thousand. To which clans he sent them, I did not ask."
+
+#: scenes/npcs/tarkan/tarkan.gd
+msgid "{interact}: Örse yaklaş"
+msgstr "{interact}: Approach the anvil"
+
+#: scenes/npcs/tarkan/tarkan.tscn
+msgid "Kam ile demirci bir yuvadandır, derlerdi. Ben dövdüm, o ruhları bağladı."
+msgstr "Kam and smith come from one nest, they used to say. I forged; the kam bound the spirits."
+
+#: scenes/npcs/tarkan/tarkan.tscn
+msgid "Devin yatağında, kayaya gömülü kılıç benim işim. Kınsız bıraktım."
+msgstr "The sword in the rock, in the giant's bed, is my work. I left it unsheathed."
+
+#: scenes/npcs/tarkan/tarkan.tscn
+msgid "Kara polad getir. Kut'u da getir; ocak boş yanmaz."
+msgstr "Bring black steel. Bring Kut too; a hearth does not burn on nothing."
+
+#: scenes/npcs/tilki/siyah_tilki.tscn
+msgid "Kürkün içinden bir ses: «Avcı değilsen kılıcını indir. Bağım toprakta, demir kesmez.»"
+msgstr "A voice from within the pelt: “If you are no hunter, lower your sword. My tie is in the earth; iron does not cut it.”"
+
+#: scenes/npcs/tilki/siyah_tilki.tscn
+msgid "«Bir bağ gitti. Babam doğuya iki kazık daha çaktı.»"
+msgstr "“One tie is gone. My father drove two more posts to the east.”"
+
+#: scenes/npcs/tilki/siyah_tilki.tscn
+msgid "«Beni bu kürke dikti. Yiğitleri yer altına ben çağırayım diye.»"
+msgstr "“He sewed me into this pelt. So that I would call the brave down under the earth.”"
+
+#: scenes/npcs/tilki/siyah_tilki.tscn
+msgid "Kara kürk yere düştü, kızın ruhu göğe çıktı. Doğudaki tümseğin tepesi çöktü: inin ağzı açık."
+msgstr "The black pelt fell to the ground, the maiden's spirit rose to the sky. The top of the east mound fell in: the den is open."
+
+#: scenes/npcs/yasli_kam/yasli_kam.gd
+msgid "{interact}: Andı yinele"
+msgstr "{interact}: Repeat the oath"
+
+#: scenes/npcs/yayuci/yayuci.gd
+msgid "Yayuçı"
+msgstr "Yayuçı"
+
+#: scenes/npcs/yayuci/yayuci.gd
+msgid "Göğün beşinci katında soyları dokur"
+msgstr "In the Fifth Sky She Weaves the Lineages"
+
+#: scenes/npcs/yayuci/yayuci.gd
+msgid "{interact}: Konuş"
+msgstr "{interact}: Speak"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Doğmadan önce neredeydin?"
+msgstr "Where were you before you were born?"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Erlik'in ocağında, bir kor"
+msgstr "In Erlik's hearth, an ember"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Bu dalların arasında, bir kuş"
+msgstr "Among these boughs, a bird"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Bozkırda, bir taşın altında"
+msgstr "On the steppe, under a stone"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Boyunu kim emzirdi?"
+msgstr "Who nursed your clan?"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Mağaradaki kurt"
+msgstr "The wolf in the cave"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Yuvadaki kartal"
+msgstr "The eagle in the nest"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Sudaki ak kaz"
+msgstr "The white goose on the water"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Kayını kim kesti?"
+msgstr "Who felled the birch?"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Alacaklı olan"
+msgstr "The creditor"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Gökten inen"
+msgstr "One who came down from the sky"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Borçlu olan, kendi hanın"
+msgstr "The debtor, your own khan"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Kimin kalıntısısın, kimin torunusun? Kanatlıların uçmadığı bu yere nasıl geldin?"
+msgstr "Whose remnant are you, whose grandchild? How did you come to this place where no wing flies?"
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Soyunu bilmeyen buradan geçmez. Dinlen, ölülerini dinle, sonra gel."
+msgstr "Who does not know their lineage does not pass here. Rest, listen to your dead, then come."
+
+#: scenes/npcs/yayuci/yayuci.tscn
+msgid "Soyunu bildin, suçu da bildin. Geç. Yukarıda bunu senden duymak istemeyecek."
+msgstr "You knew your lineage, and you knew the crime. Pass. Above, she will not want to hear it from you."
+
+#: scenes/objects/armor_pickup.gd
+msgid "Heybe'den giy"
+msgstr "Put it on from the saddlebag"
+
+#: scenes/objects/asili_elbise.tscn
+msgid "KAM ELBİSESİ"
+msgstr "Kam's Robe"
+
+#: scenes/objects/asili_elbise.tscn
+msgid "Dalda asılı bekliyordu. Çıngırakları sen yaklaşınca sustu.\nHafif, büyücünün elbisesi."
+msgstr "It hung waiting on the bough. As you came near, its bells fell silent.\nLight; the robe of a spell-caster."
+
+#: scenes/objects/bayterek/cloud_gate.tscn
+msgid "Bulut dokunmuş gibi sık"
+msgstr "The cloud is as thick as woven cloth"
+
+#: scenes/objects/breakables/breakable.gd
+msgid "Kırıkların arasında bir yudum kımız kalmış."
+msgstr "Among the shards, one sip of kımız was left."
+
+#: scenes/objects/decor/tepegoz_resmi.tscn
+msgid "Aşı boyası, parmakla sürülmüş. Üç resim, üç adam. Hiçbiri geri dönüp dördüncüyü çizmemiş."
+msgstr "Ochre, drawn with a finger. Three pictures, three men. None came back to draw a fourth."
+
+#: scenes/objects/decor/tepegoz_resmi.tscn
+msgid "İlkinde ocaktaki şiş. İkincisinde suya eğilen göz."
+msgstr "In the first, the spit in the hearth. In the second, the eye bent to the water."
+
+#: scenes/objects/decor/tepegoz_resmi.tscn
+msgid "Sonuncusunda kılıç, kayasından kendi inmiş."
+msgstr "In the last, the sword has come down from its rock on its own."
+
+#: scenes/objects/decor/tepegoz_resmi.tscn
+msgid "{interact}: Duvardaki resme bak"
+msgstr "{interact}: Look at the picture on the wall"
+
+#: scenes/objects/devrik_kayin_gate.tscn
+msgid "{interact}: Devrik kayını it"
+msgstr "{interact}: Push the fallen birch"
+
+#: scenes/objects/devrik_kayin_gate.tscn
+msgid "Kökü dikili; ormandan itilir"
+msgstr "Its root still stands; it can be pushed from the wood"
+
+#: scenes/objects/fallen_kuyak.tscn
+msgid "DEMİR KUYAK"
+msgstr "Iron Kuyak"
+
+#: scenes/objects/fallen_kuyak.tscn
+msgid "Mağaraya inen savaşçı burada kaldı, zırhı kaldı.\nAğırdır: takla kısalır."
+msgstr "The warrior who went down into the cave stayed here, and so did the armor.\nHeavy: your roll grows short."
+
+#: scenes/objects/fallen_yay.tscn
+msgid "TEKE BOYNUZU YAY"
+msgstr "Goat-Horn Bow"
+
+#: scenes/objects/fallen_yay.tscn
+msgid "Ölünün göğsünde duruyordu. Uzaktan vurur, attan da atılır. Okunu bezirgan satar."
+msgstr "It lay on the breast of the dead. Strikes from afar, from horseback too. The merchant sells its arrows."
+
+#: scenes/objects/giris/odunc_yay.gd
+msgid "Kırık Yay"
+msgstr "Broken Bow"
+
+#: scenes/objects/giris/tulum_pickup.tscn
+msgid "Kımız Tulumu"
+msgstr "Skin of Kımız"
+
+#: scenes/objects/giris/tulum_pickup.tscn
+msgid "Boyun azığından bir tulum. Ağaçta dolar."
+msgstr "From your clan's stores, a skin of kımız, fermented mare's milk. It fills at the tree."
+
+#: scenes/objects/horse/hitching_post.gd
+msgid "Kurgan Yazısı: Oba yolu"
+msgstr "Kurgan Plain: Road to the Camp"
+
+#: scenes/objects/horse/hitching_post.gd
+msgid "Kurgan Yazısı: Balbal dizisi"
+msgstr "Kurgan Plain: Row of Balbals"
+
+#: scenes/objects/horse/hitching_post.gd
+msgid "Ak Yazı: Dağın ardı"
+msgstr "White Plain: Behind the Mountain"
+
+#: scenes/objects/horse/hitching_post.gd
+msgid "Ak Yazı: Bayterek'in dibi"
+msgstr "White Plain: Foot of Bayterek"
+
+#: scenes/objects/horse/hitching_post.gd
+msgid "Yer Ucu: Kökün yanı"
+msgstr "Earth's End: Beside the Root"
+
+#: scenes/objects/horse/hitching_post.tscn
+msgid "{interact}: Yola çık"
+msgstr "{interact}: Take the road"
+
+#: scenes/objects/horse/horse.tscn
+msgid "{interact}: Bin"
+msgstr "{interact}: Mount"
+
+#: scenes/objects/item_drop.gd
+msgid "Heybeye girdi.  {inventory}: "
+msgstr "It is in your saddlebag.  {inventory}: "
+
+#: scenes/objects/item_drop.gd
+msgid "Heybe'den kuşan"
+msgstr "Equip from the saddlebag"
+
+#: scenes/objects/item_drop.gd
+msgid "Kemere girdi.  %d: Kullan"
+msgstr "It is on your belt.  %d: Use"
+
+#: scenes/objects/item_drop.tscn
+msgid "{interact}: Al"
+msgstr "{interact}: Take"
+
+#: scenes/objects/kirik_yazit.gd
+msgid "Taşın öbür yarısı gerek. Oba'nın altında, kırık duvarın ardında"
+msgstr "The other half of the stone is needed. Beneath the camp, behind the broken wall"
+
+#: scenes/objects/kirik_yazit.tscn
+msgid "KIRIK YAZIT BİRLEŞTİ"
+msgstr "The Broken Inscription Is Joined"
+
+#: scenes/objects/kirik_yazit.tscn
+msgid "İki parça birbirine oturdu. Satır bütün."
+msgstr "The two halves settled into one another. The line is whole."
+
+#: scenes/objects/kirik_yazit.tscn
+msgid "«Kökü adadım, kutu adadım. Karşılığında yer yüzünde düşmanım kalmadı.»"
+msgstr "“I pledged the root, I pledged the kut. In return, no foe of mine is left upon the earth.”"
+
+#: scenes/objects/kirik_yazit.tscn
+msgid "Ortadan bölünmüş bir taş. Satırların yalnızca başı var: «Kök…, kut… Yer yüzünde…»"
+msgstr "A stone split down the middle. Only the heads of the lines remain: “The root… the kut… upon the earth…”"
+
+#: scenes/objects/kirik_yazit.tscn
+msgid "Öbür yarısı burada değil."
+msgstr "Its other half is not here."
+
+#: scenes/objects/kok_tikaci.gd
+msgid "{spell} basılı tut: davul üç kez vursun"
+msgstr "Hold {spell}: let the drum beat three times"
+
+#: scenes/objects/kok_tikaci.gd
+msgid "Kökleri yalnız kam davulu açar. Davul doğuda: sağa git, taş dizisinin sonuna"
+msgstr "Only a kam's drum opens the roots. Go right, to the east: it lies where the row of stones ends"
+
+#: scenes/objects/kok_tikaci.gd
+msgid "Kökler davulu duyar."
+msgstr "The roots hear the drum."
+
+#: scenes/objects/kurgan_kapi_gate.tscn
+msgid "{interact}: Kapı taşını sür"
+msgstr "{interact}: Slide the door stone"
+
+#: scenes/objects/kurgan_kapi_gate.tscn
+msgid "{interact}: Kapı taşına bak"
+msgstr "{interact}: Look at the door stone"
+
+#: scenes/objects/kurgan_kapi_gate.tscn
+msgid "Kurganın kapı taşı. İçeriden sürgülenmiş: ölü dışarı çıkmasın diye."
+msgstr "The door stone of the kurgan. Barred from within: so that the dead would not come out."
+
+#: scenes/objects/kurgan_kapi_gate.tscn
+msgid "Taşa bir kurt tamgası kazınmış; yarısını biri kazıyıp silmiş."
+msgstr "A wolf tamga is cut in the stone; someone has scraped half of it away."
+
+#: scenes/objects/kurgan_kapi_gate.tscn
+msgid "Taşın ardından toprak kokusu ve ince bir soğuk sızıyor."
+msgstr "From behind the stone seep the smell of earth and a thin cold."
+
+#: scenes/objects/lever.gd
+msgid "Kol kıpırdamıyor. Öbür yanda bir şey onu tutuyor."
+msgstr "The lever will not move. Something on the other side is holding it."
+
+#: scenes/objects/lever.gd
+msgid "{interact}: Kolu çek"
+msgstr "{interact}: Pull the lever"
+
+#: scenes/objects/lore_spot.gd
+msgid "{interact}: Bak"
+msgstr "{interact}: Look"
+
+#: scenes/objects/magara/sayim_agili.gd
+msgid "Sayı tutmadı. Baştan sayıyor."
+msgstr "The count was off. He is counting from the start."
+
+#: scenes/objects/magara/sayim_agili.gd
+msgid "El inince koyunların arasında dur."
+msgstr "When the hand comes down, stand among the sheep."
+
+#: scenes/objects/mezar/ninni_salonu.gd
+msgid "Ninni sürerken yürü. Kesilince kıpırdama."
+msgstr "Walk while the lullaby lasts. When it stops, do not stir."
+
+#: scenes/objects/mezar/sac_sagnagi.gd
+msgid "Soluğu duyulunca ateşin dibine sokul."
+msgstr "When you hear her breath, press close to the foot of the fire."
+
+#: scenes/objects/mezar/sac_taragi.gd
+msgid "{interact}: Tarağı çek"
+msgstr "{interact}: Pull the comb"
+
+#: scenes/objects/ocak/cold_hearth.gd
+msgid "{spell}: ocağın dibinde Alazlama yap"
+msgstr "{spell}: cast Cleansing Fire at the foot of the hearth"
+
+#: scenes/objects/ocak/cold_hearth.gd
+msgid "Bu ocağı yalnız Alazlama yakar. Oba'nın ata odasında öğrenilir"
+msgstr "Only Cleansing Fire lights this hearth. It is learned in the ancestors' chamber under the camp"
+
+#: scenes/objects/ocak/cold_hearth.gd
+msgid "Bu ocağı Alazlama yakar."
+msgstr "Cleansing Fire lights this hearth."
+
+#: scenes/objects/ocak/ocak.tscn
+msgid "{interact}: Isın"
+msgstr "{interact}: Warm yourself"
+
+#: scenes/objects/offering.gd
+msgid "{interact}: Taş koy"
+msgstr "{interact}: Lay a stone"
+
+#: scenes/objects/offering.gd
+msgid "{interact}: Ok bırak"
+msgstr "{interact}: Leave an arrow"
+
+#: scenes/objects/offering.gd
+msgid "{interact}: Saçı saç"
+msgstr "{interact}: Pour the libation"
+
+#: scenes/objects/offering.gd
+msgid "{interact}: Bez bağla"
+msgstr "{interact}: Tie a cloth"
+
+#: scenes/objects/offering.gd
+msgid "{interact}: Sureti suya bırak"
+msgstr "{interact}: Give the likeness to the water"
+
+#: scenes/objects/offering.gd
+msgid "Tulum boş."
+msgstr "The skin is empty."
+
+#: scenes/objects/orman/gol_sozu.tscn
+msgid "Dala değil, suya bak"
+msgstr "Look at the water, not at the bough"
+
+#: scenes/objects/planted_axe.tscn
+msgid "ALP BALTASI"
+msgstr "Alp's Axe"
+
+#: scenes/objects/planted_axe.tscn
+msgid "Kütüğe saplı; sahibi ormanda yatmıyor. Yavaştır ama kalkanı yarar."
+msgstr "Stuck in a stump; its owner does not lie in the wood. Slow, but it splits shields."
+
+#: scenes/objects/planted_comak.tscn
+msgid "ÇOBAN ÇOMAĞI"
+msgstr "Shepherd's Cudgel"
+
+#: scenes/objects/planted_comak.tscn
+msgid "Çobanın mezarına saplı. Dev onu yedi, çomağı bekledi. Kısa, hızlı, duruşu kırar."
+msgstr "Planted on the shepherd's grave. The giant ate him; the cudgel waited. Short, quick, breaks a stance."
+
+#: scenes/objects/planted_gurz.tscn
+msgid "ALTI KANATLI GÜRZ"
+msgstr "Six-Winged Mace"
+
+#: scenes/objects/planted_gurz.tscn
+msgid "Ad kazanan yiğidin seçtiği demir. Ağır, kalkan yarar."
+msgstr "The iron a brave youth chose on winning his name. Heavy, splits shields."
+
+#: scenes/objects/planted_spear.tscn
+msgid "ALP MIZRAĞI"
+msgstr "Alp's Spear"
+
+#: scenes/objects/planted_spear.tscn
+msgid "Deve karşı çıkan bir alpın kemiklerine saplı. Uzaktan dürter; üçüncü dürtüş yere serer."
+msgstr "Stuck in the bones of an alp who stood against the giant. Thrusts from afar; the third knocks down."
+
+#: scenes/objects/sacred_tree.tscn
+msgid "{interact}: Dinlen"
+msgstr "{interact}: Rest"
+
+#: scenes/objects/shortcut_gate.gd
+msgid "{interact}: Kapıyı aç"
+msgstr "{interact}: Open the door"
+
+#: scenes/objects/shortcut_gate.gd
+msgid "Bu taraftan açılmıyor"
+msgstr "It does not open from this side"
+
+#: scenes/objects/shortcut_gate.gd
+msgid "Bir kolla kalkıyor olmalı"
+msgstr "A lever must raise it"
+
+#: scenes/objects/spell_pickup.gd
+msgid "Öğrendin, ama davulun yok. Davulsuz kam büyü yapamaz."
+msgstr "You learned it, but you have no drum. Without a drum, a kam casts no spell."
+
+#: scenes/objects/spell_pickup.gd
+msgid "Heybe, Kam: yuvaya koy"
+msgstr "Saddlebag, Kam: put it in a slot"
+
+#: scenes/objects/spirit/spirit_seal.gd
+msgid "Düğümün yanına uç. {light_attack}: çöz"
+msgstr "Fly up to the knot. {light_attack}: untie it"
+
+#: scenes/objects/spirit/spirit_seal.gd
+msgid "{spirit}: ruhunu çıkar, düğümü ruh çözer"
+msgstr "{spirit}: send out your spirit; a spirit unties the knot"
+
+#: scenes/objects/talisman_pickup.gd
+msgid "Heybe'den tak"
+msgstr "Wear it from the saddlebag"
+
+#: scenes/objects/traps/hair_bridge.gd
+msgid "Köprüde yavaş yürü: koşma, atlama"
+msgstr "Walk slowly on the bridge: do not run, do not jump"
+
+#: scenes/objects/traps/hair_bridge.gd
+msgid "Köprü bu zırhı taşımaz."
+msgstr "The bridge will not bear this armor."
+
+#: scenes/objects/walls/breakable_wall.gd
+msgid "Hafif vuruş sekiyor. {heavy_attack}: ağır vur"
+msgstr "Light blows bounce off. {heavy_attack}: strike heavily"
+
+#: scenes/player/player.gd
+msgid "Kutun bedeninle bir: ruh ayrılmaz."
+msgstr "Your kut and body are one: the spirit cannot part."
+
+#: scenes/player/player.gd
+msgid "Birlik için Tin yetmiyor."
+msgstr "Not enough tın to become one."
+
+#: scenes/player/player.gd
+msgid "At bu yola giremez."
+msgstr "The horse cannot take this road."
+
+#: scenes/ui/death_screen.tscn
+msgid "Kutun Savruldu"
+msgstr "Your Kut Is Scattered"
+
+#: scenes/ui/difficulty_button.gd
+msgid "Zorluk:  ‹ %s ›"
+msgstr "Difficulty:  ‹ %s ›"
+
+#: scenes/ui/effects_button.gd
+msgid "Düşük"
+msgstr "Low"
+
+#: scenes/ui/effects_button.gd
+msgid "Yüksek"
+msgstr "High"
+
+#: scenes/ui/effects_button.gd
+msgid "Efektler:  ‹ %s ›"
+msgstr "Effects:  ‹ %s ›"
+
+#: scenes/ui/fullscreen_button.gd
+msgid "Tam ekran:  %s"
+msgstr "Fullscreen:  %s"
+
+#: scenes/ui/fullscreen_button.gd
+msgid "Açık"
+msgstr "On"
+
+#: scenes/ui/fullscreen_button.gd
+msgid "Kapalı"
+msgstr "Off"
+
+#: scenes/ui/heybe.gd
+msgid "Zırhlar"
+msgstr "Armor"
+
+#: scenes/ui/heybe.gd
+msgid "Takılar"
+msgstr "Charms"
+
+#: scenes/ui/heybe.gd
+msgid "Eşyalar"
+msgstr "Goods"
+
+#: scenes/ui/heybe.gd
+msgid "Büyü"
+msgstr "Spell"
+
+#: scenes/ui/heybe.gd
+msgid "Takı"
+msgstr "Charm"
+
+#: scenes/ui/heybe.gd
+msgid "%s ancak dururken değişir"
+msgstr "%s can be changed only while standing still"
+
+#: scenes/ui/heybe.gd
+msgid "Ancak dururken kullanılır"
+msgstr "Can be used only while standing still"
+
+#: scenes/ui/heybe.gd
+msgid "%s kullanıldı"
+msgstr "%s used"
+
+#: scenes/ui/heybe.gd
+msgid "Kemere yalnızca kullanılan eşya girer"
+msgstr "Only things you can use go on the belt"
+
+#: scenes/ui/heybe.gd
+msgid "Kemer dolu; 1-4 ile yuvayı seç ya da birini çıkar"
+msgstr "The belt is full; pick a slot with 1-4, or take something off"
+
+#: scenes/ui/heybe.gd
+msgid "İki takı yuvası dolu; önce birini çıkar"
+msgstr "Both charm slots are full; take one off first"
+
+#: scenes/ui/heybe.gd
+msgid "Üç büyü yuvası dolu; önce birini çıkar"
+msgstr "All three spell slots are full; take one out first"
+
+#: scenes/ui/heybe.gd
+msgid "Heybenin bu gözü boş."
+msgstr "This pocket of the saddlebag is empty."
+
+#: scenes/ui/heybe.gd
+msgid "Elde  ·  %s. yuva"
+msgstr "In hand  ·  slot %s"
+
+#: scenes/ui/heybe.gd
+msgid "%s. yuvada"
+msgstr "In slot %s"
+
+#: scenes/ui/heybe.gd
+msgid "Öğrenildi  ·  davulun yok"
+msgstr "Learned  ·  you have no drum"
+
+#: scenes/ui/heybe.gd
+msgid "Takılı  ·  %s. yuva"
+msgstr "Worn  ·  slot %s"
+
+#: scenes/ui/heybe.gd
+msgid "Öğrenildi"
+msgstr "Learned"
+
+#: scenes/ui/heybe.gd
+msgid "Sayı: %s"
+msgstr "Count: %s"
+
+#: scenes/ui/heybe.gd
+msgid "Savunma %d%%\n%s"
+msgstr "Defense %d%%\n%s"
+
+#: scenes/ui/heybe.gd
+msgid "\nBüyü bedeli -%d%%"
+msgstr "\nSpell cost -%d%%"
+
+#: scenes/ui/heybe.gd
+msgid "\nRuh Tin'i %d%% yavaş harcar"
+msgstr "\nSpirit spends tın %d%% slower"
+
+#: scenes/ui/heybe.gd
+msgid "Tin %d     Bekleme %d sn"
+msgstr "Tın %d     Wait %d s"
+
+#: scenes/ui/heybe.gd
+msgid "Kademe +%d\n"
+msgstr "Tier +%d\n"
+
+#: scenes/ui/heybe.gd
+msgid "Hafif %d   Ağır %d"
+msgstr "Light %d   Heavy %d"
+
+#: scenes/ui/heybe.gd
+msgid "\nOk %d, bezirgan satar"
+msgstr "\nArrows %d, sold by the merchant"
+
+#: scenes/ui/heybe.gd
+msgid "\nKalkan yarar"
+msgstr "\nSplits shields"
+
+#: scenes/ui/heybe.gd
+msgid "Can +%d"
+msgstr "Life +%d"
+
+#: scenes/ui/heybe.gd
+msgid "Can +%d, %d sn"
+msgstr "Life +%d, %d s"
+
+#: scenes/ui/heybe.gd
+msgid "Tin +%d"
+msgstr "Tın +%d"
+
+#: scenes/ui/heybe.gd
+msgid "Dayanıklılık +%d"
+msgstr "Stamina +%d"
+
+#: scenes/ui/heybe.gd
+msgid "Dayanıklılık dolumu +%d%%, %d sn"
+msgstr "Stamina recovery +%d%%, %d s"
+
+#: scenes/ui/heybe.gd
+msgid "Hasar +%d%%, %d sn"
+msgstr "Damage +%d%%, %d s"
+
+#: scenes/ui/heybe.gd
+msgid "Silaha ve oka %d%%"
+msgstr "Weapons and arrows %d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Ruhsuz beden %d%%"
+msgstr "Body without spirit %d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Kritik +%d%%"
+msgstr "Critical +%d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Öldürünce Tin +%d"
+msgstr "Tın +%d per kill"
+
+#: scenes/ui/heybe.gd
+msgid "Fark edilme -%d%%"
+msgstr "Notice range -%d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Ruh ipi +%d%%"
+msgstr "Spirit cord +%d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Düğüm süresi +%d%%"
+msgstr "Knots stay untied +%d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Ruh Tin'i %d%% yavaş harcar"
+msgstr "Spirit spends tın %d%% slower"
+
+#: scenes/ui/heybe.gd
+msgid "Ruhani yaratıklara %d%%"
+msgstr "Spirit-born foes %d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Zehre %d%%"
+msgstr "Poison %d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Büyü bedeli -%d%%"
+msgstr "Spell cost -%d%%"
+
+#: scenes/ui/heybe.gd
+msgid "Ruh çıkamaz"
+msgstr "Spirit cannot leave"
+
+#: scenes/ui/heybe.gd
+msgid "kuşan"
+msgstr "equip"
+
+#: scenes/ui/heybe.gd
+msgid "tak / çıkar"
+msgstr "wear / take off"
+
+#: scenes/ui/heybe.gd
+msgid "kemere koy / çıkar"
+msgstr "put on belt / take off"
+
+#: scenes/ui/heybe.tscn
+msgid "Silahlar"
+msgstr "Weapons"
+
+#: scenes/ui/heybe.tscn
+msgid "Kam"
+msgstr "Kam"
+
+#: scenes/ui/heybe.tscn
+msgid "Kemer"
+msgstr "Belt"
+
+#: scenes/ui/hud.gd
+msgid "   Ok %d"
+msgstr "   Arrows %d"
+
+#: scenes/ui/intro.gd
+msgid "Bayterek'in dallarında kutlar doğar."
+msgstr "In the boughs of Bayterek, the Tree of Life, every kut is born: the soul that binds us to life."
+
+#: scenes/ui/intro.gd
+msgid "Kökü çürüyor. Kutlar birer birer düşüyor."
+msgstr "Its root is rotting. One by one, the kuts are falling."
+
+#: scenes/ui/main_menu.gd
+msgid "Eski kaydın silinecek."
+msgstr "Your old journey will be erased."
+
+#: scenes/ui/main_menu.gd
+msgid "Kut'un da, yolun da geri gelmez."
+msgstr "Neither your Kut nor your road will return."
+
+#: scenes/ui/main_menu.gd
+msgid "Vazgeç"
+msgstr "Turn Back"
+
+#: scenes/ui/main_menu.gd
+msgid "Sil ve Baştan Başla"
+msgstr "Erase and Begin Anew"
+
+#: scenes/ui/main_menu.gd
+msgid "O akşamı ve geceyi biliyorsun."
+msgstr "You know that dusk, and that night."
+
+#: scenes/ui/main_menu.gd
+msgid "Atlarsan Oba'nın önünde uyanırsın. Tulumun dolu, at seni tanır."
+msgstr "Skip them and you wake before the camp. Your kımız is full, the horse knows you."
+
+#: scenes/ui/main_menu.gd
+msgid "Baştan Oyna"
+msgstr "Play from the Start"
+
+#: scenes/ui/main_menu.gd
+msgid "Girişi Atla"
+msgstr "Skip the Opening"
+
+#: scenes/ui/main_menu.gd
+msgid "seç"
+msgstr "choose"
+
+#: scenes/ui/main_menu.tscn
+msgid "Devam Et"
+msgstr "Continue"
+
+#: scenes/ui/main_menu.tscn
+msgid "Yeni Oyun"
+msgstr "New Game"
+
+#: scenes/ui/main_menu.tscn
+msgid "Ayarlar"
+msgstr "Settings"
+
+#: scenes/ui/main_menu.tscn
+msgid "Çıkış"
+msgstr "Quit"
+
+#: scenes/ui/main_menu.tscn
+msgid "Yolun zorluğu"
+msgstr "The hardship of your road"
+
+#: scenes/ui/main_menu.tscn
+msgid "Sonra duraklatma menüsünden değişir."
+msgstr "It can be changed later in the pause menu."
+
+#: scenes/ui/map_screen.gd
+msgid "Sarı Albastı"
+msgstr "Sarı Albastı"
+
+#: scenes/ui/map_screen.gd
+msgid "Albastı"
+msgstr "Albastı"
+
+#: scenes/ui/map_screen.gd
+msgid "Tepegöz"
+msgstr "Tepegöz"
+
+#: scenes/ui/map_screen.gd
+msgid "Kara Kuş"
+msgstr "Kara Kuş"
+
+#: scenes/ui/map_screen.gd
+msgid "Erlik Han"
+msgstr "Erlik Han"
+
+#: scenes/ui/map_screen.gd
+msgid "Kazık Yolu"
+msgstr "The Post Road"
+
+#: scenes/ui/map_screen.gd
+msgid "Son dinlendiğin kutsal ağaç"
+msgstr "The sacred tree where you last rested"
+
+#: scenes/ui/map_screen.gd
+msgid "Kutsal ağaç"
+msgstr "Sacred tree"
+
+#: scenes/ui/map_screen.gd
+msgid "Atınla bu kazığa var"
+msgstr "Ride to this post"
+
+#: scenes/ui/map_screen.gd
+msgid "Bağlı kazık. Yola bir kazığın başından çıkılır"
+msgstr "A tied post. The road is taken from the foot of a post"
+
+#: scenes/ui/map_screen.gd
+msgid "Seni bekliyor"
+msgstr "Waiting for you"
+
+#: scenes/ui/map_screen.gd
+msgid "%s: Düşen Kut"
+msgstr "%s: Fallen Kut"
+
+#: scenes/ui/map_screen.gd
+msgid "%d Kut burada, seni bekliyor"
+msgstr "%d Kut lies here, waiting for you"
+
+#: scenes/ui/map_screen.gd
+msgid "Buradasın"
+msgstr "You are here"
+
+#: scenes/ui/map_screen.gd
+msgid "kazık seç"
+msgstr "choose post"
+
+#: scenes/ui/map_screen.gd
+msgid "yola çık"
+msgstr "take the road"
+
+#: scenes/ui/map_screen.gd
+msgid "bölge"
+msgstr "region"
+
+#: scenes/ui/map_screen.tscn
+msgid "Harita"
+msgstr "Map"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Duraklatıldı"
+msgstr "Paused"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Zorluk"
+msgstr "Difficulty"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Kaydet ve Ana Menüye Dön"
+msgstr "Save and Return to Main Menu"
+
+#: scenes/ui/pause_menu.tscn
+msgid "Dönünce son kutsal ağaçta\nuyanırsın, Kut'un sende kalır."
+msgstr "You will wake at the last sacred tree.\nYour Kut stays with you."
+
+#: scenes/ui/rest_menu.gd
+msgid "Kut: %d     Bedel: %d"
+msgstr "Kut: %d     Cost: %d"
+
+#: scenes/ui/rest_menu.gd
+msgid "Güç (hasar %)"
+msgstr "Strength (damage %)"
+
+#: scenes/ui/rest_menu.gd
+msgid "Dayanıklılık"
+msgstr "Stamina"
+
+#: scenes/ui/rest_menu.gd
+msgid "%s  Sv %d:  %d > %d"
+msgstr "%s  Lv %d:  %d > %d"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Kutsal Ağaç"
+msgstr "Sacred Tree"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Can"
+msgstr "Life"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Güç"
+msgstr "Strength"
+
+#: scenes/ui/rest_menu.tscn
+msgid "Kalk"
+msgstr "Rise"
+
+#: scenes/ui/scene_skip.gd
+msgid "{interact} basılı tut: Geç"
+msgstr "Hold {interact}: Skip"
+
+#: scenes/ui/settings_menu.gd
+msgid "tuşa bas..."
+msgstr "press a key..."
+
+#: scenes/ui/settings_menu.gd
+msgid "Yeni tuşa bas     Esc  vazgeç"
+msgstr "Press the new key     Esc  cancel"
+
+#: scenes/ui/settings_menu.gd
+msgid "tuşu değiştir"
+msgstr "change key"
+
+#: scenes/ui/settings_menu.gd
+msgid "değiştir"
+msgstr "change"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Ses"
+msgstr "Sound"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Kontroller"
+msgstr "Controls"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Müzik"
+msgstr "Music"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Bütün sesler"
+msgstr "All sounds"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Ortam"
+msgstr "Ambience"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Dünya"
+msgstr "World"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Sarsıntı"
+msgstr "Screen Shake"
+
+#: scenes/ui/settings_menu.tscn
+msgid "Düşük efektte ışıma, sis ve menü kıpırtıları kapanır."
+msgstr "On Low, glow, mist and menu motion are turned off."
+
+#: scenes/ui/settings_menu.tscn
+msgid "Bütün tuşları varsayılana döndür"
+msgstr "Return all keys to default"
+
+#: scenes/ui/shop_menu.gd
+msgid "%s alındı, %d yarmak verdin."
+msgstr "%s bought. You gave %d yarmak."
+
+#: scenes/ui/shop_menu.gd
+msgid "Heyben dolu."
+msgstr "Your saddlebag is full."
+
+#: scenes/ui/shop_menu.gd
+msgid "Yarmağın yetmiyor: %d ister."
+msgstr "Not enough yarmak: it costs %d."
+
+#: scenes/ui/shop_menu.gd
+msgid "Tamgalı yarmak  %d"
+msgstr "Tamga-stamped yarmak  %d"
+
+#: scenes/ui/shop_menu.gd
+msgid "%s   %d yarmak   (%d/%d)"
+msgstr "%s   %d yarmak   (%d/%d)"
+
+#: scenes/ui/shop_menu.tscn
+msgid "Bezirgan"
+msgstr "Merchant"
+
+#: scenes/ui/shop_menu.tscn
+msgid "Ayrıl"
+msgstr "Leave"
+
+#: scenes/ui/smith_menu.gd
+msgid "Her kademe Kut ve bir kara polad ister."
+msgstr "Each tier takes Kut and one black steel."
+
+#: scenes/ui/smith_menu.gd
+msgid "%s artık +%d."
+msgstr "%s is now +%d."
+
+#: scenes/ui/smith_menu.gd
+msgid "Bundan iyisini dövemem."
+msgstr "I cannot forge it better than this."
+
+#: scenes/ui/smith_menu.gd
+msgid "Kara polad getir."
+msgstr "Bring black steel."
+
+#: scenes/ui/smith_menu.gd
+msgid "Kut'un yetmiyor."
+msgstr "Not enough Kut."
+
+#: scenes/ui/smith_menu.gd
+msgid "Kut  %d     Kara polad  %d"
+msgstr "Kut  %d     Black steel  %d"
+
+#: scenes/ui/smith_menu.gd
+msgid "en üst"
+msgstr "highest"
+
+#: scenes/ui/smith_menu.gd
+msgid "→ +%d  %d Kut"
+msgstr "→ +%d  %d Kut"
+
+#: scenes/ui/smith_menu.tscn
+msgid "Örs"
+msgstr "Anvil"
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Borç gömülmez. Bekler."
+msgstr "A debt is not buried. It waits."
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Ben ödedim. Kalan sizindir."
+msgstr "I have paid. What remains is yours."
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Bana verileni aldım."
+msgstr "I took what was given to me."
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Toprak seni aldı. Tutan kalmadı."
+msgstr "The earth has taken you. No one is left to hold you."
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Dikilen Taş"
+msgstr "The Raised Stone"
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Kayın Alp"
+msgstr "Kayın Alp"
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Bırakılan"
+msgstr "The One Let Go"
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Görülen sonlar: %d / %d"
+msgstr "Endings seen: %d / %d"
+
+#: scenes/ui/son_sahnesi.gd
+msgid "Son Ağaca Dön"
+msgstr "Return to the Last Tree"
+
+#: scenes/ui/son_sahnesi.tscn
+msgid "Kökün Dibine Dön"
+msgstr "Return to the Foot of the Root"
+
+#: scenes/ui/son_sahnesi.tscn
+msgid "Ana Menüye Dön"
+msgstr "Return to Main Menu"
+
+#: scenes/ui/spell_wheel.gd
+msgid "%d Tin  ·  %d sn"
+msgstr "%d tın  ·  %d s"
+
+#: scenes/ui/status_row.gd
+msgid "Ağırlaştın"
+msgstr "Weighed down"
+
+#: scenes/ui/status_row.gd
+msgid "Göz oyuldu"
+msgstr "Eye gouged"
+
+#: scenes/ui/status_row.gd
+msgid "Aba Töz"
+msgstr "Aba Töz"
+
+#: scenes/ui/status_row.gd
+msgid "Can doluyor"
+msgstr "Life returning"
+
+#: scenes/ui/status_row.gd
+msgid "Soluğun açık"
+msgstr "Deep breath"
+
+#: scenes/ui/status_row.gd
+msgid "Güçlendin"
+msgstr "Strengthened"
+
+#: scenes/ui/step_guide.gd
+msgid "{interact}: önce attan in"
+msgstr "{interact}: dismount first"
+
+#: scenes/ui/step_guide.gd
+msgid "{inventory}: Heybe'yi aç"
+msgstr "{inventory}: Open the saddlebag"
+
+#: scenes/ui/step_guide.gd
+msgid "%s: Heybe'yi kapat"
+msgstr "%s: Close the saddlebag"
+
+#: scenes/ui/step_guide.gd
+msgid "%s: %s sekmesine geç"
+msgstr "%s: Go to the %s page"
+
+#: scenes/ui/step_guide.gd
+msgid "Yuvalar dolu. %s: bunu çıkar, yer açılsın"
+msgstr "Slots are full. %s: take this out to make room"
+
+#: scenes/ui/step_guide.gd
+msgid "%s: %s satırına gel"
+msgstr "%s: Go down to %s"
+
+#: scenes/ui/step_guide.gd
+msgid "yuvaya tak"
+msgstr "put in a slot"
+
+#: scenes/ui/step_guide.gd
+msgid "{switch_spell}: %s öne gelene kadar bas"
+msgstr "{switch_spell}: Press until %s comes first"
+
+#: scenes/ui/step_guide.gd
+msgid "Tin yetmiyor. Bekle, kendiliğinden dolar"
+msgstr "Not enough tın. Wait, it fills on its own"
+
+#: scenes/ui/victory_screen.gd
+msgid "Yenilenler: %d / %d"
+msgstr "Slain: %d / %d"
+
+#: scenes/ui/victory_screen.gd
+msgid "Ata tılsımları: %d"
+msgstr "Ancestor talismans: %d"
+
+#: scenes/ui/victory_screen.gd
+msgid "Öğrenilen büyüler: %d"
+msgstr "Spells learned: %d"
+
+#: scenes/ui/victory_screen.gd
+msgid "Taşınan Kut: %d"
+msgstr "Kut carried: %d"
+
+#: scenes/ui/victory_screen.tscn
+msgid "Erlik Han Diz Çöktü"
+msgstr "Erlik Han Has Knelt"
+
+#: scenes/ui/victory_screen.tscn
+msgid "Kutun bedeninde. Ama alacak silinmedi, kök hâlâ onun elinde."
+msgstr "Your kut is in your body. But the debt is not erased, and the root is still in his hand."
+
+#: scenes/ui/victory_screen.tscn
+msgid "Tahtın ardında bir yarık açıldı. Borcu kim ödeyecek?"
+msgstr "Behind the throne a cleft has opened. Who will pay the debt?"
+
+#: scenes/ui/victory_screen.tscn
+msgid "Tamu'da Kal"
+msgstr "Stay in Tamu"
+
+#: scripts/autoload/keys.gd
+msgid "Sola yürü"
+msgstr "Walk left"
+
+#: scripts/autoload/keys.gd
+msgid "Sağa yürü"
+msgstr "Walk right"
+
+#: scripts/autoload/keys.gd
+msgid "Yukarı bak, uç"
+msgstr "Look up, fly"
+
+#: scripts/autoload/keys.gd
+msgid "Aşağı bak, in"
+msgstr "Look down, drop"
+
+#: scripts/autoload/keys.gd
+msgid "Zıpla"
+msgstr "Jump"
+
+#: scripts/autoload/keys.gd
+msgid "Takla (tut: koş)"
+msgstr "Roll (hold: run)"
+
+#: scripts/autoload/keys.gd
+msgid "Hafif saldırı"
+msgstr "Light attack"
+
+#: scripts/autoload/keys.gd
+msgid "Ağır saldırı"
+msgstr "Heavy attack"
+
+#: scripts/autoload/keys.gd
+msgid "Blok, savuşturma"
+msgstr "Block, parry"
+
+#: scripts/autoload/keys.gd
+msgid "Kımız iç"
+msgstr "Drink kımız"
+
+#: scripts/autoload/keys.gd
+msgid "Ruhunu ayır"
+msgstr "Send out spirit"
+
+#: scripts/autoload/keys.gd
+msgid "Kut birliği"
+msgstr "Union of kut"
+
+#: scripts/autoload/keys.gd
+msgid "Etkileşim"
+msgstr "Interact"
+
+#: scripts/autoload/keys.gd
+msgid "Silah değiştir"
+msgstr "Switch weapon"
+
+#: scripts/autoload/keys.gd
+msgid "Büyü yap"
+msgstr "Cast spell"
+
+#: scripts/autoload/keys.gd
+msgid "Büyü değiştir"
+msgstr "Switch spell"
+
+#: scripts/autoload/keys.gd
+msgid "Kemer 1"
+msgstr "Belt 1"
+
+#: scripts/autoload/keys.gd
+msgid "Kemer 2"
+msgstr "Belt 2"
+
+#: scripts/autoload/keys.gd
+msgid "Kemer 3"
+msgstr "Belt 3"
+
+#: scripts/autoload/keys.gd
+msgid "Kemer 4"
+msgstr "Belt 4"
+
+#: scripts/autoload/keys.gd
+msgid "Atı çağır"
+msgstr "Call horse"
+
+#: scripts/autoload/keys.gd
+msgid "Yukarı ok"
+msgstr "Up arrow"
+
+#: scripts/autoload/keys.gd
+msgid "Sağ ok"
+msgstr "Right arrow"
+
+#: scripts/autoload/keys.gd
+msgid "Aşağı ok"
+msgstr "Down arrow"
+
+#: scripts/autoload/keys.gd
+msgid "Sol ok"
+msgstr "Left arrow"
+
+#: scripts/autoload/keys.gd
+msgid "Sol çubuğa bas"
+msgstr "Press left stick"
+
+#: scripts/autoload/keys.gd
+msgid "Sağ çubuğa bas"
+msgstr "Press right stick"
+
+#: scripts/autoload/keys.gd
+msgid "Sol çubuk sola"
+msgstr "Left stick left"
+
+#: scripts/autoload/keys.gd
+msgid "Sol çubuk sağa"
+msgstr "Left stick right"
+
+#: scripts/autoload/keys.gd
+msgid "Sol çubuk yukarı"
+msgstr "Left stick up"
+
+#: scripts/autoload/keys.gd
+msgid "Sol çubuk aşağı"
+msgstr "Left stick down"
+
+#: scripts/autoload/keys.gd
+msgid "Sağ çubuk sola"
+msgstr "Right stick left"
+
+#: scripts/autoload/keys.gd
+msgid "Sağ çubuk sağa"
+msgstr "Right stick right"
+
+#: scripts/autoload/keys.gd
+msgid "Sağ çubuk yukarı"
+msgstr "Right stick up"
+
+#: scripts/autoload/keys.gd
+msgid "Sağ çubuk aşağı"
+msgstr "Right stick down"
+
+#: scripts/autoload/keys.gd
+msgid "Sol tık"
+msgstr "Left click"
+
+#: scripts/autoload/keys.gd
+msgid "Sağ tık"
+msgstr "Right click"
+
+#: scripts/autoload/keys.gd
+msgid "Orta tık"
+msgstr "Middle click"
+
+#: scripts/autoload/keys.gd
+msgid "Fare 4"
+msgstr "Mouse 4"
+
+#: scripts/autoload/keys.gd
+msgid "Fare 5"
+msgstr "Mouse 5"
+
+#: scripts/autoload/keys.gd
+msgid "Tuş %d"
+msgstr "Button %d"
+
+#: scripts/autoload/keys.gd
+msgid "Fare %d"
+msgstr "Mouse %d"
+
+#: scripts/autoload/ui.gd
+msgid "Yön"
+msgstr "D-pad"
+
+#: scripts/items/armor_data.gd
+msgid "Ağır"
+msgstr "Heavy"
+
+#: scripts/story/taniklar.gd
+msgid "Kesileni görmeden kesene gidiyorsun."
+msgstr "You go to the one who felled before you have seen what was felled."
+
+#: scripts/story/taniklar.gd
+msgid "Obanın kayınını sorma bana."
+msgstr "Do not ask me about the birch of the camp."
+
+#: scripts/story/taniklar.gd
+msgid "Han kendini taşa yazdırdı. Okumadın."
+msgstr "The khan had himself written in stone. You did not read it."
+
+#: scripts/story/taniklar.gd
+msgid "Yazıtımı okuyan oldu mu? Olmasın."
+msgstr "Did anyone read my inscription? Let no one read it."
+
+#: scripts/story/taniklar.gd
+msgid "Göçenler ocakta bir şey bıraktı. Senindi."
+msgstr "Those who moved on left something in the hearth. It was yours."
+
+#: scripts/story/taniklar.gd
+msgid "Göçenler unuttu beni. Ocakları soğumuştur."
+msgstr "Those who moved on forgot me. Their hearths have long gone cold."
+
+#: scripts/story/taniklar.gd
+msgid "İlk öldürdüğü beyin yanında bir taş gömülü. Duvar kalın değil."
+msgstr "A stone is buried beside the first bey he killed. The wall is not thick."
+
+#: scripts/story/taniklar.gd
+msgid "O taşı ikiye böldürdüm. Biri beyin yanında, biri adakların."
+msgstr "I had that stone split in two. One half lies by the bey, one by the pledged."
+
+#: scripts/story/taniklar.gd
+msgid "Adakların odasında son taşlara bakma."
+msgstr "In the chamber of the pledged, do not look at the last stones."
+
+#: scripts/story/taniklar.gd
+msgid "Seni kim çağırdı? Davulun sahibine sormadın mı?"
+msgstr "Who called you? Did you not ask the owner of the drum?"
+
+#: scripts/story/tutanlar.gd
+msgid "Seni tutan seslerden biri sustu."
+msgstr "One of the voices that hold you fell silent."
+
+#: scripts/story/tutanlar.gd
+msgid "Bir ses daha sustu. Dönüşün uzadı."
+msgstr "One more voice fell silent. Your return took longer."
+
+#: scripts/story/tutanlar.gd
+msgid "Bir ses daha sustu. Ötekiler yorgun."
+msgstr "One more voice fell silent. The others are weary."
+
+#: scripts/story/tutanlar.gd
+msgid "Bir ses daha sustu. Duyduğun, az kaldı."
+msgstr "One more voice fell silent. Few are left that you hear."
+
+#: scripts/story/tutanlar.gd
+msgid "Seslerin çoğu sustu."
+msgstr "Most of the voices are silent."
+
+#: scripts/story/tutanlar.gd
+msgid "Tek bir ses kaldı."
+msgstr "A single voice remains."
+
+#: scripts/story/tutanlar.gd
+msgid "Seni tutan son ses de yoruluyor. Düşmeye devam edersen bırakacak."
+msgstr "Even the last voice that holds you is tiring. If you keep falling, it will let you go."
+
+#: scripts/story/tutanlar.gd
+msgid "Bir daha düşersen tutan kalmayacak."
+msgstr "If you fall once more, no one will be left to hold you."
+
+#: scripts/story/tutanlar.gd
+msgid "Tutan kalmadı."
+msgstr "No one is left to hold you."
+
+#: scripts/story/tutanlar.gd
+msgid "Geride tek bir ata kaldı. O da bırakırsa ben yetmem, alp."
+msgstr "Only one ancestor is left. If that one lets go, I am not enough, alp."
+
+#: scripts/story/tutanlar.gd
+msgid "Elleri titriyor. Düşme artık. Ağaca yakın yürü."
+msgstr "Their hands are trembling. Fall no more. Walk close to the tree."
+
+#: scripts/story/tutanlar.gd
+msgid "Bu kez seni çeken el bir eksikti."
+msgstr "This time, one hand fewer pulled you back."
+
+#: scripts/story/tutanlar.gd
+msgid "Saçına ak düşmüş. Her dönüş onlardan bir şey alıyor."
+msgstr "White has fallen in your hair. Each return takes something from them."
+
+#: scripts/story/tutanlar.gd
+msgid "Atalarını dinliyorum. Az ses var."
+msgstr "I am listening to your ancestors. There are few voices."
+
+#: scripts/story/tutanlar.gd
+msgid "Seni getiren iz soğuyor."
+msgstr "The trail that brings you is growing cold."
+
+#: scripts/story/tutanlar.gd
+msgid "Çoğu sustu. Bekleyenler yorgun."
+msgstr "Most are silent. Those who wait are weary."
+
+#: data/armors/abasi.tres
+msgid "Keçe Aba"
+msgstr "Felt Cloak"
+
+#: data/armors/abasi.tres
+msgid "Abası okçunun sırtından düşen kalın keçe aba. Ok keçeye girer ama ete varmaz.\n\nHafiftir. Ok ve fırlatılanlara karşı ayrıca korur."
+msgstr "A thick felt cloak fallen from the back of an Abası archer. The arrow enters the felt but does not reach the flesh.\n\nLight. Guards further against arrows and thrown things."
+
+#: data/armors/golge_zirhi.tres
+msgid "Gölge Zırhı"
+msgstr "Shade's Armor"
+
+#: data/armors/golge_zirhi.tres
+msgid "Kutu çalınmış bir kalkanlının zırhı. Bir hanın zaferinde düştü, balbal taşı dikildi; kutu o taşla birlikte hizmete gitti. Sahibi ruhsuz yürürken bile sırtından çıkarmadı.\n\nOrta ağırlık. Giyen, kut koparmaya daha az Tin harcar."
+msgstr "The armor of a shield-bearer whose kut was stolen. He fell to a khan's victory and a balbal, his stone, was raised; his kut went into service with it. Even walking without a spirit, he never took it off.\n\nMiddling weight. The wearer spends less tın to tear a kut loose."
+
+#: data/armors/kaftan.tres
+msgid "Yırtık Kaftan"
+msgstr "Torn Kaftan"
+
+#: data/armors/kaftan.tres
+msgid "Obada dikilmiş, obayla yanmış. Yarısı etekte kaldı, yarısı yaraya sargı oldu.\n\nHafiftir; takla atan bedeni tutmaz."
+msgstr "Sewn in the camp, burned with the camp. Half still hangs as a skirt, half went to bind the wound.\n\nLight; it does not hold back a rolling body."
+
+#: data/armors/kam_elbisesi.tres
+msgid "Kam Elbisesi"
+msgstr "Kam's Robe"
+
+#: data/armors/kam_elbisesi.tres
+msgid "Manyak: deriden biçilmiş kam elbisesi. Belinde göğün dokuz kızı sayılan dokuz kukla, omuzlarında çıngıraklar. Kimin için dikildiğini elbise bilir; sana uydu.\n\nHafif, az korur. Büyüler daha az Tin ister, dışarıdaki ruh Tin'i yavaş harcar."
+msgstr "The manyak: a kam's robe cut from hide. At its waist nine dolls, held to be the nine daughters of the sky; at its shoulders, bells. The robe knows for whom it was sewn. It fits you.\n\nLight, guards little. Spells cost less tın, and the spirit abroad spends tın slowly."
+
+#: data/armors/kuyak.tres
+msgid "Demir Kuyak"
+msgstr "Iron Kuyak"
+
+#: data/armors/kuyak.tres
+msgid "Deri kayışla birbirine bağlanmış sıra sıra demir pullar. Bir savaşçı bunu giyip mağaraya inmiş, çıkamamış.\n\nAğırdır: takla kısalır, daha çok soluk ister."
+msgstr "Row upon row of iron scales tied with hide straps. A warrior wore it down into the cave and could not come out.\n\nHeavy: your roll grows short and asks more breath."
+
+#: data/difficulty/kolay.tres
+msgid "Kolay"
+msgstr "Easy"
+
+#: data/difficulty/kolay.tres
+msgid "Vuruşlar az yaralar, her saldırı uzun uyarır.\nYolu ve hikâyeyi görmek isteyene."
+msgstr "Blows wound little, every attack warns long.\nFor those who would see the road and the story."
+
+#: data/difficulty/orta.tres
+msgid "Orta"
+msgstr "Medium"
+
+#: data/difficulty/orta.tres
+msgid "Uyarılar biraz daha uzundur.\nHata affedilir, ama unutulmaz."
+msgstr "Warnings last a little longer.\nA mistake is forgiven, but not forgotten."
+
+#: data/difficulty/zor.tres
+msgid "Zor"
+msgstr "Hard"
+
+#: data/difficulty/zor.tres
+msgid "Oyunun asıl hâli.\nUyarı kısa, vuruş ağırdır."
+msgstr "The game as it was meant to be.\nThe warning is short, the blow is heavy."
+
+#: data/enemies/abasi_okcu.tres
+msgid "Abası Okçu"
+msgstr "Abası Archer"
+
+#: data/enemies/abirga.tres
+msgid "Abırga"
+msgstr "Abırga"
+
+#: data/enemies/aldaci.tres
+msgid "Aldaçı"
+msgstr "Aldaçı"
+
+#: data/enemies/arcura.tres
+msgid "Arçura"
+msgstr "Arçura"
+
+#: data/enemies/asci_basi.tres
+msgid "Aşçıbaşı"
+msgstr "The Head Cook"
+
+#: data/enemies/balbal_beyi.tres
+msgid "Balbal Beyi"
+msgstr "The Balbal Bey"
+
+#: data/enemies/gok_dilli.tres
+msgid "Gök Dilli"
+msgstr "Blue-Tongue"
+
+#: data/enemies/golge_klon.tres
+msgid "Gölge Klon"
+msgstr "Shade Double"
+
+#: data/enemies/hollotuk.tres
+msgid "Hollotuk"
+msgstr "Hollotuk"
+
+#: data/enemies/kalkanli_golge.tres
+msgid "Kalkanlı Gölge"
+msgstr "Shield Shade"
+
+#: data/enemies/kara_golge.tres
+msgid "Kara Gölge"
+msgstr "Black Shade"
+
+#: data/enemies/kara_kiz.tres
+msgid "Kara Kız"
+msgstr "Black Maiden"
+
+#: data/enemies/kara_kurt.tres
+msgid "Kara Kurt"
+msgstr "Black Wolf"
+
+#: data/enemies/kazanci.tres
+msgid "Kazancı"
+msgstr "Cauldron-Keeper"
+
+#: data/enemies/kordoy.tres
+msgid "Kordoy"
+msgstr "Kordoy"
+
+#: data/enemies/kormos.tres
+msgid "Körmös"
+msgstr "Körmös"
+
+#: data/enemies/kulakli.tres
+msgid "Kulaklı"
+msgstr "The Eared One"
+
+#: data/enemies/kuzgun.tres
+msgid "Kuzgun"
+msgstr "Raven"
+
+#: data/enemies/ocak_iyesi.tres
+msgid "Azgın Ocak İyesi"
+msgstr "Raging Hearth Spirit"
+
+#: data/enemies/ors_kurbagasi.tres
+msgid "Örs Kurbağası"
+msgstr "Anvil Toad"
+
+#: data/enemies/pura.tres
+msgid "Pura"
+msgstr "Pura"
+
+#: data/enemies/sapanci.tres
+msgid "Sapancı"
+msgstr "Slinger"
+
+#: data/enemies/sigitci.tres
+msgid "Sıgıtçı"
+msgstr "Sıgıtçı"
+
+#: data/enemies/suyla.tres
+msgid "Suyla Kırığı"
+msgstr "Shard of Suyla"
+
+#: data/enemies/temir_kan.tres
+msgid "Temir Kan"
+msgstr "Temir Kan"
+
+#: data/enemies/tiyin.tres
+msgid "Kara Tiyin"
+msgstr "Black Tiyin"
+
+#: data/enemies/tugrul.tres
+msgid "Tuğrul"
+msgstr "Tuğrul"
+
+#: data/enemies/ulu_arcura.tres
+msgid "Ulu Arçura"
+msgstr "The Great Arçura"
+
+#: data/enemies/uzut.tres
+msgid "Üzüt"
+msgstr "Üzüt"
+
+#: data/enemies/yaban_domuzu.tres
+msgid "Azılı Domuz"
+msgstr "The Tusked Boar"
+
+#: data/enemies/yek.tres
+msgid "Yek"
+msgstr "Yek"
+
+#: data/enemies/yelbegen.tres
+msgid "Yelbegen"
+msgstr "Yelbegen"
+
+#: data/enemies/yutpa.tres
+msgid "Yutpa"
+msgstr "Yutpa"
+
+#: data/items/ardic.tres
+msgid "Ardıç Tütsüsü"
+msgstr "Juniper Incense"
+
+#: data/items/ardic.tres
+msgid "Kurumuş ardıç dalı. Kam davulunu çalmadan önce ardıçla tütsüler, kötü ruhları dağıtır.\n\nDumanını soluyanın ruhu toparlanır."
+msgstr "A dried juniper bough. Before beating the drum, a kam smokes it with juniper and scatters the evil spirits.\n\nWho breathes the smoke gathers their spirit again."
+
+#: data/items/ata_tilsimi.tres
+msgid "Ata Tılsımı"
+msgstr "Ancestor Talisman"
+
+#: data/items/ata_tilsimi.tres
+msgid "Altın halkada gök taşı. Kam soyunun atalarından kalan bir kut parçası. Onlar da bedenlerini bırakıp yol bulmuştu.\n\nHer tılsım Tin'i kalıcı olarak artırır."
+msgstr "A sky-blue stone in a ring of gold. A piece of kut left by the ancestors of the kam line. They too left their bodies and found the road.\n\nEach talisman raises your tın for good."
+
+#: data/items/balbal_tasi.tres
+msgid "Balbal Taşı Parçası"
+msgstr "Balbal Shard"
+
+#: data/items/balbal_tasi.tres
+msgid "Hanın gömdürdüğü taşın yarısı. Yazı sağdan sola okunur: öldürdüğü beylerin adları, sonra bir satır daha. Satırın başı kırıkta kalmış.\n\n«…ü adadım, …u adadım. Karşılığında…»\n\nTaşın yüzü duvara dönüktü."
+msgstr "Half of the stone the khan had buried. The writing runs from right to left: the names of the beys he killed, then one more line. The head of that line was lost in the break.\n\n“…I pledged the …, I pledged the …. In return…”\n\nThe face of the stone was turned to the wall."
+
+#: data/items/balbal_tasi_tam.tres
+msgid "Hanın Kırık Yazıtı"
+msgstr "The Khan's Broken Inscription"
+
+#: data/items/balbal_tasi_tam.tres
+msgid "İki yarısı birleşti. Biri ilk beyin yanına gömülmüştü, biri adakların arasında duruyordu.\n\n«Kökü adadım, kutu adadım. Karşılığında yer yüzünde düşmanım kalmadı.»\n\nKimin kökü olduğu yazmıyor."
+msgstr "Its two halves are joined. One was buried beside the first bey, one stood among the pledged.\n\n“I pledged the root, I pledged the kut. In return, no foe of mine is left upon the earth.”\n\nIt does not say whose root it was."
+
+#: data/items/balli_talkan.tres
+msgid "Ballı Talkan"
+msgstr "Honeyed Talkan"
+
+#: data/items/balli_talkan.tres
+msgid "Yağda kavrulmuş un, balla yoğrulmuş. Kervancı bunu kuşağında taşır, atından inmeden yer.\n\nYiyenin gücü o an yerine gelir. Kervan bir daha geçmeyeceği için bezirgandan başkasında yoktur."
+msgstr "Flour roasted in fat and kneaded with honey. The caravaner carries it in his sash and eats without leaving the saddle.\n\nStrength returns at once to the one who eats it. No caravan will pass again, so none but the merchant has it."
+
+#: data/items/calinan_can.tres
+msgid "Çalınan Can"
+msgstr "Stolen Life"
+
+#: data/items/calinan_can.tres
+msgid "Albastı'nın avucunda sıktığı can, sıcak ve kırmızı. Al karısı lohusanın canını alır, suya götürür. Yakalanınca yerine koymak zorundadır.\n\nMezar yolunda bir ana yatar, kökler onun yasını tutup yolu kapadı. Beden bu canı taşıyamaz, ruh taşır: düğüme dokundur, kök bıraksın."
+msgstr "The life Albastı clenched in her palm, warm and red. The al-wife takes the life of a woman in childbed and carries it to the water. When she is caught, she must put it back.\n\nA mother lies on the Grave Road; the roots mourned her and closed the way. A body cannot carry this life, a spirit can: touch it to the knot, and let the root let go."
+
+#: data/items/demir_asa.tres
+msgid "Demir Asa"
+msgstr "Iron Staff"
+
+#: data/items/demir_asa.tres
+msgid "İlk kamın uzun demiri. Kesik baş onun ucunda bütün dünyayı seyretmişti. Beden kaldıramaz, ruha ağır gelmez.\n\nUcu ezik: eskiden bir kurganın ağzındaki kayaya dayanmış. Kara gecenin yazısında, düğümlü taş hâlâ kaldıranını bekler."
+msgstr "The long iron of the first kam. From its tip a severed head once looked upon the whole world. A body cannot lift it; to a spirit it is not heavy.\n\nIts tip is dented: it once leaned against the rock in the mouth of a kurgan. On the plain of black night, the knotted stone still waits for the one who will lift it."
+
+#: data/items/kak_et.tres
+msgid "Kak Et"
+msgstr "Dried Meat"
+
+#: data/items/kak_et.tres
+msgid "Güneşte ve rüzgârda kurutulmuş et. Akına çıkan atlı terkisine bağlar, at üstünde yer.\n\nKolu bir süre ağırlaştırır."
+msgstr "Meat dried in sun and wind. The rider on a raid ties it behind the saddle and eats on horseback.\n\nFor a while it makes your arm heavier."
+
+#: data/items/kara_polad.tres
+msgid "Kara Polad"
+msgstr "Black Steel"
+
+#: data/items/kara_polad.tres
+msgid "Kara çelik külçesi. Kılıcın ağzını yalnızca bununla yeniden döverler.\n\nDemirci ister: her kademeye bir külçe."
+msgstr "An ingot of dark steel. Nothing else will forge a sword's edge anew.\n\nThe smith wants it: one ingot for each tier."
+
+#: data/items/kartal_tuyu.tres
+msgid "Kartal Tüyü"
+msgstr "Eagle Feather"
+
+#: data/items/kartal_tuyu.tres
+msgid "Tuğrul'un kanadından düşen uzun tüy. Eskiler kartal adına and içer, andı bozanı kartalın gözü bulur derdi.\n\nTüyün dibinde kara bir düğüm var. Kuş bekçiliği andla yapıyordu; andı kim bozdu?"
+msgstr "A long feather fallen from the wing of Tuğrul. The old ones swore oaths by the eagle, and said the eagle's eye finds whoever breaks one.\n\nThere is a black knot at the feather's base. The bird kept watch by an oath. Who broke it?"
+
+#: data/items/kazan_kulpu.tres
+msgid "Kazan Kulpu"
+msgstr "Cauldron Handle"
+
+#: data/items/kazan_kulpu.tres
+msgid "Kutlu kazanın dokuz kulpundan biri. Kazanın kulpunu tutan toplulukta yer alır; boylar kulplarına göre sıralanırdı.\n\nAşçıbaşı bunu dev için kopardı. Kazanın başında artık hiçbir boyun yeri yok."
+msgstr "One of the nine handles of the blessed cauldron. Who holds a handle has a place among the people; the clans were ranked by their handles.\n\nThe Head Cook tore it off for the giant. No clan has a place at the cauldron now."
+
+#: data/items/kece_kulu.tres
+msgid "Yanmış çadırın keçesinden kalan kül. Çoban yarasına keçe külü basıp kanını durdurmuş.\n\nAz ama hemen iyileştirir."
+msgstr "Ash left from the felt of a burned tent. The shepherd pressed felt ash on his wound and stopped the blood.\n\nHeals little, but at once."
+
+#: data/items/kimiz.tres
+msgid "Kısrak sütünden mayalanmış kımız. Bir yudumu yarayı kapatır.\n\nKutsal ağaçta dinlenince tulum yeniden dolar."
+msgstr "Kımız, fermented from mare's milk. One sip closes a wound.\n\nRest at a sacred tree and the skin fills again."
+
+#: data/items/kirik_tamga.tres
+msgid "Kırık Tamga"
+msgstr "Broken Tamga"
+
+#: data/items/kirik_tamga.tres
+msgid "Boyun damgası, sapı kırık bir demir. Ucu koçboynuzu. Hanın yazıtında silinen adın yerinde de bu iz var.\n\nIssız obanın ocağında bulundu. Buradakiler hanın adağından sonra göçmüş, damgayı bırakmışlar. O boydan sayılmak istememişler."
+msgstr "The mark of the clan, an iron with a broken handle. Its tip is a pair of ram's horns. The same trace is left where the name was scraped from the khan's inscription.\n\nFound in the hearth of the deserted camp. After the khan's pledge its people moved on and left the mark behind. They did not want to be counted among that clan."
+
+#: data/items/kurut.tres
+msgid "Kurut"
+msgstr "Kurut"
+
+#: data/items/kurut.tres
+msgid "Kurutulmuş yoğurt topağı. Ordunun kış azığıdır; ağırlığı yok, bozulmaz.\n\nYiyenin soluğu çabuk toplanır."
+msgstr "A lump of dried yogurt. The army's food in winter; it has no weight and does not spoil.\n\nWho eats it soon regains their breath."
+
+#: data/items/merhem.tres
+msgid "Dağ Çiçeği Merhemi"
+msgstr "Mountain Salve"
+
+#: data/items/merhem.tres
+msgid "Dağ çiçeği, ana sütüyle ezilmiş. Boğaç Han'ın anası oğlunun yarasına böyle bir merhem koymuş.\n\nYarayı yavaş yavaş kapatır."
+msgstr "Mountain flowers crushed in mother's milk. Boğaç Han's mother laid such a salve on her son's wound.\n\nIt closes the wound little by little."
+
+#: data/items/ok.tres
+msgid "Ok"
+msgstr "Arrow"
+
+#: data/items/ok.tres
+msgid "Kayın sapı, kartal teleği, demir temren. Yay buyurur, ok gider: eskiler elçiye de ok derdi.\n\nYalnızca yayla atılır. Ağaçta dolmaz; bezirgan demetle satar."
+msgstr "Birch shaft, eagle fletching, iron head. The bow commands, the arrow goes: the old ones called an envoy an arrow too.\n\nShot only with a bow. It does not refill at a tree; the merchant sells it by the bundle."
+
+#: data/items/yada_tasi.tres
+msgid "Yada Taşı"
+msgstr "Yada Stone"
+
+#: data/items/yada_tasi.tres
+msgid "Kara Kuş'un yuvasında, yavruların altında bulunan yağmur taşı. Yatçı onu suya batırıp okur, gökten yağmur ve kar indirir.\n\nYuvadaki yavrular üşümesin diye mi saklanmış? Ana, kara düğümü çözeni yargılamadı."
+msgstr "The rain stone, found beneath the chicks in Kara Kuş's nest. The yatçı dips it in water and chants, and brings down rain and snow from the sky.\n\nWas it hidden so the chicks in the nest would not be cold? The mother did not judge the one who untied the black knot."
+
+#: data/items/yarmak.tres
+msgid "Tamgalı Yarmak"
+msgstr "Tamga-Stamped Yarmak"
+
+#: data/items/yarmak.tres
+msgid "Üstünde boyun tamgası basılı bakır para. Han adağını adayınca sezenler göçtü; giden, geri dönerim diye yarmağını çömleğe, beşiğe, mezara gömdü. Dönen olmadı.\n\nBezirgan Kut almaz, bunu alır. Kırılan eşyanın içinden çıkar, ölünce düşmez."
+msgstr "A copper coin stamped with the clan's tamga. When the khan made his pledge, those who sensed it moved on, burying their yarmak in jar, cradle and grave, meaning to come back. No one came back.\n\nThe merchant takes no Kut, he takes this. It is found in things you break, and is not dropped when you die."
+
+#: data/spells/aba_toz.tres
+msgid "Ayı tözü. Keçeden ya da deriden yapılıp çadırda saklanır, sahibini korur; ona da yağ ve kımız sürülür.\n\nAyı ardında dikilir, üç darbeyi seninle taşır: canın az gider, sendelemezsin. Her darbede pençesi vurana iner. On iki saniye bekler."
+msgstr "The bear töz. Made of felt or hide and kept in the tent, it guards its owner; it too is given fat and kımız.\n\nA bear rises behind you and bears three blows with you: you lose little life and do not stagger. At each blow its claw falls on the one who struck. It waits twelve seconds."
+
+#: data/spells/alazlama.tres
+msgid "Alazlama"
+msgstr "Cleansing Fire"
+
+#: data/spells/alazlama.tres
+msgid "Yağlı paçavrayı yakıp hastanın, evin, sürünün çevresinde dolaştırmak: ateşle arıtma. Kötü ruh ateşten kaçar; al karısı ateşten korkar.\n\nÇevrede dört saniye yanan ateş çemberi. Üstünden geçen yanar; ruhani yaratık içeri giremez, çok yanar."
+msgstr "To light an oiled rag and carry it around the sick, the home, the flock: purging by flame. Evil spirits flee from fire; the al-wife fears fire.\n\nA ring of fire burns around you for four seconds. Who crosses it burns; the spirit-born cannot enter, and burn far more."
+
+#: data/spells/bori_cagrisi.tres
+msgid "Böri Çağrısı"
+msgstr "Call of the Wolf"
+
+#: data/spells/bori_cagrisi.tres
+msgid "Her kamın bir ana-hayvanı vardır; o ölürse kam da ölür. Seninki çoktan yanında yürüyor.\n\nAsena'nın gölgesi altı saniye yanında kalır, en yakın düşmana üç kez atılır; sonuncusu yere serer."
+msgstr "Every kam has a mother-beast; if it dies, the kam dies too. Yours has long been walking beside you.\n\nAsena's shadow stays at your side for six seconds and leaps three times at the nearest foe; the last leap knocks down."
+
+#: data/spells/davul.tres
+msgid "Davul"
+msgstr "Drum"
+
+#: data/spells/davul.tres
+msgid "Kam davulu kamın atıdır; onunla göğe çıkar, onunla kötü ruhu kovar. Kasnağı ardıçla tütsülenir, derisine ata ruhları bağlanır.\n\n{spell} basılı tutulursa üç kez vurur, her vuruş 12 Tin: ilki sarsar, ikincisi kalkanı düşürür, üçüncüsü yere serer."
+msgstr "The drum is the kam's horse; on it the kam rises to the sky, with it drives out evil spirits. Its frame is smoked with juniper, and ancestor spirits are bound to its skin.\n\nHold {spell} and it beats three times, 12 tın a beat: the first shakes, the second drops the shield, the third knocks down."
+
+#: data/spells/kut_cekme.tres
+msgid "Kut Çekme"
+msgstr "Drawing of Kut"
+
+#: data/spells/kut_cekme.tres
+msgid "Kurbanın kutu yakalanır, kam onu ekmeğe katıp halka dağıtır. Kopan kut boşa gitmez.\n\n{spell} basılı tutuldukça kutu kopmuş düşmanlardan can akar; kıpırdarsan iplik kopar. Yorgun düşmandan da az gelir. Bitirici vuruşu harcar."
+msgstr "The kut of the offering is caught; the kam mixes it into bread and shares it among the people. Torn kut is not wasted.\n\nHold {spell} and life flows from foes whose kut is torn; if you stir, the thread snaps. A little comes from weary foes too. It uses up the finishing blow."
+
+#: data/spells/yel_solugu.tres
+msgid "Yel Soluğu"
+msgstr "Breath of the Wind"
+
+#: data/spells/yel_solugu.tres
+msgid "Tın soluk demektir, rüzgâr demektir. Kara Kuş kanadını indirdi, fırtınası dindi. Son yeli alp'in soluğuna karıştı.\n\nYerde yürüyen dar bir hortum. Önüne çıkanı taşır, duvara çarpanı ezer, okları geri çevirir."
+msgstr "Tın means breath, and it means wind. Kara Kuş has lowered her wing, her storm is still. Her last wind mingled with the alp's breath.\n\nA narrow whirlwind that walks the ground. It carries off what it meets, crushes what it drives into a wall, and turns arrows back."
+
+#: data/talismans/arbag.tres
+msgid "Arbağ"
+msgstr "Arbağ"
+
+#: data/talismans/arbag.tres
+msgid "İçinde sedef otu, ağzında kızıl ip. Arbavcı yılanı da böceği de adıyla çağırır, «çık» der, zehir çıkar.\n\nZehir çok az işler ve çabuk geçer. Örsten doğanın zehri de bir zehirdir."
+msgstr "Wild rue within, red cord at its mouth. The arbavcı calls the snake and the insect by name, says “come out”, and the poison comes out.\n\nPoison does you very little harm and soon passes. The poison of what is born from an anvil is still a poison."
+
+#: data/talismans/bakir_ayna.tres
+msgid "Bakır Ayna"
+msgstr "Copper Mirror"
+
+#: data/talismans/bakir_ayna.tres
+msgid "Ölünün yanına konan bakır ayna. Karanlıkta yol alan ruha ışık olsun diye mezara bırakılır.\n\nRuhun ipi daha uzağa uzanır."
+msgstr "A copper mirror laid beside the dead. It is left in the grave to be a light for the spirit on its road in the dark.\n\nThe cord of your spirit reaches farther."
+
+#: data/talismans/dokuz_dugum.tres
+msgid "Dokuz Düğümlü Börk"
+msgstr "Nine-Knotted Cap"
+
+#: data/talismans/dokuz_dugum.tres
+msgid "Kam külahı; dokuz düğümün her biri bir yardımcı ruhu bağlar.\n\nÇözülen düğümler daha uzun açık kalır, ruh dışarıda Tin'i yavaş harcar."
+msgstr "A kam's cap; each of its nine knots binds a helper spirit.\n\nKnots you untie stay open longer, and the spirit abroad spends tın slowly."
+
+#: data/talismans/geyik_tokmak.tres
+msgid "Geyik Boynuzu Tokmak"
+msgstr "Antler Drumstick"
+
+#: data/talismans/geyik_tokmak.tres
+msgid "Davul tokmağı sığın boynuzundan yontulur. Davulun kasnağı ise baltanın hiç değmediği, kendi kendine kuruyan bir ağaçtan.\n\nBüyüler daha az Tin ister."
+msgstr "The drumstick is carved from a stag's antler. The frame of the drum is from a tree no axe has touched, one that dried on its own.\n\nSpells cost less tın."
+
+#: data/talismans/kam_cingiragi.tres
+msgid "Kam Çıngırağı"
+msgstr "Kam's Bell"
+
+#: data/talismans/kam_cingiragi.tres
+msgid "Kam elbisesinin eteğinden kopmuş bakır çıngırak. Kam nereye giderse ruhlar sesinden tanır, yolunu keserlerse geri çağırır.\n\nRuhun dışarıdayken Tin dörtte bir yavaş gider, bedenin beşte bir az yaralanır."
+msgstr "A copper bell torn from the hem of a kam's robe. Wherever the kam goes, spirits know the sound; if they bar the road, it calls the kam back.\n\nWhile your spirit is abroad, tın drains a quarter slower and your body is wounded a fifth less."
+
+#: data/talismans/kara_tilki_borku.tres
+msgid "Kara Tilki Börkü"
+msgstr "Black Fox Cap"
+
+#: data/talismans/kara_tilki_borku.tres
+msgid "Yeraltı hanının kızının bıraktığı kara kürkten. Karanlıkta giyenin yalnız gözleri görünür. Bir yiğit bu tilkiyi avlamaya çıkmış; kayada bir kapı açılmış, atıyla içeri girmiş.\n\nDüşmanlar seni yarıya yakın mesafeden, geç fark eder."
+msgstr "From the black pelt left by the daughter of the khan under the earth. In the dark only the wearer's eyes are seen. A brave man once set out to hunt this fox; a door opened in the rock, and he rode in.\n\nFoes notice you late, from little more than half the distance."
+
+#: data/talismans/kizil_serit.tres
+msgid "Kızıl Şerit"
+msgstr "Red Ribbon"
+
+#: data/talismans/kizil_serit.tres
+msgid "Lohusanın döşeğine, ıdığın yelesine bağlanan kızıl şerit. Al karısı kırmızıdan korkar.\n\nAlbastı ve gölge klonları gibi ruhani yaratıklar daha az yaralar."
+msgstr "The red ribbon tied to the bed of a woman in childbed, and to the mane of the ıdık, the horse set free for the spirits. The al-wife fears red.\n\nSpirit-born foes such as Albastı and her shade doubles wound you less."
+
+#: data/talismans/kutas.tres
+msgid "Kutas"
+msgstr "Kutas"
+
+#: data/talismans/kutas.tres
+msgid "Yak kuyruğundan kutas. Yiğitlik eden alplara verilirdi; gözcü kulesinin tepesinde, sahibini bekleyen mızrağın ucundan sarkıyordu.\n\nKritik ve bitirici vuruşlar daha çok yaralar. Öldürülen her düşman Tin doldurur."
+msgstr "A kutas of yak tail. It was given to alps who had done brave deeds; it hung from the tip of a spear that waited for its owner atop the watchtower.\n\nCritical and finishing blows wound more. Each foe you kill restores tın."
+
+#: data/talismans/muska.tres
+msgid "Muska"
+msgstr "Amulet"
+
+#: data/talismans/muska.tres
+msgid "Kamın dua yazıp keçeye sardığı bitig. Cini, şeytanı bedenden uzak tutsun diye.\n\nRuh dışarıdayken boş kalan beden daha az yaralanır."
+msgstr "A bitig: a prayer written by a kam and wrapped in felt. To keep jinn and devil away from the body.\n\nWhile your spirit is abroad, the empty body is wounded less."
+
+#: data/talismans/peri_yuzugu.tres
+msgid "Peri Yüzüğü"
+msgstr "Peri Ring"
+
+#: data/talismans/peri_yuzugu.tres
+msgid "Peri anasının, oğlu Tepegöz'ün parmağına taktığı yüzük. Ona ok batmasın, kılıç kesmesin diye.\n\nSilah ve ok daha az yaralar. Ama yüzük kutu bedene kapatır: takılıyken ruh bedenden çıkamaz."
+msgstr "Set on Tepegöz's finger by his peri mother, that no arrow pierce him and no blade cut him.\n\nWeapons and arrows wound you less. But the ring locks the kut in the body: while it is worn, the spirit cannot leave."
+
+#: data/talismans/yele_bagi.tres
+msgid "Yele Bağı"
+msgstr "Mane Tie"
+
+#: data/talismans/yele_bagi.tres
+msgid "Ak boz bir atın yelesinden örülmüş, kızıl bezle düğümlenmiş kıl. Bez bulamayan yolcu, kutlu ağaca atının kılını bağlardı. Bu bağı ağaçtan değil, bir kurganın dibinden aldın.\n\nAtlıyken ilk vuruşta attan düşmezsin, yalnızca sendelersin. Dinlenince yeniden tutar."
+msgstr "Hair braided from the mane of a white-grey horse, knotted with red cloth. A traveler who had no cloth would tie his horse's hair to the blessed tree. You took this tie not from a tree, but from the foot of a kurgan.\n\nIn the saddle, the first blow does not unhorse you, it only makes you sway. Rest, and it holds again."
+
+#: data/weapons/axe.tres
+msgid "Balta"
+msgstr "Axe"
+
+#: data/weapons/axe.tres
+msgid "Kara Orman'da, kurtların yatağının ötesinde bir kütüğe saplı kalmış savaş baltası. Ağırdır, yavaş iner; kalkanı yarar, vurduğunu sendeletir.\n\nSahibi ormanda yatmıyordu. Baltayı biri saplamış, sonra gitmiş."
+msgstr "A war axe left stuck in a stump in the Black Wood, beyond the wolves' lair. Heavy, it falls slowly; it splits shields and staggers what it strikes.\n\nIts owner did not lie in the wood. Someone planted the axe there, then left."
+
+#: data/weapons/comak.tres
+msgid "Çomak"
+msgstr "Cudgel"
+
+#: data/weapons/comak.tres
+msgid "Çobanın eğri başlı ardıç çomağı. Vurmayı bilen yiğide çomak, ok ve kılıçtan iyidir, derlerdi.\n\nKısa ve hızlıdır, kesmez, ezer: her vuruşu duruşu kırar, ağır vuruşu kalkanı sarsar."
+msgstr "The shepherd's crook-headed juniper cudgel. For a brave man who knows how to strike, they used to say, a cudgel is better than arrow and sword.\n\nShort and quick, it does not cut, it crushes: every blow breaks a stance, and the heavy blow shakes a shield."
+
+#: data/weapons/gurz.tres
+msgid "Altı Kanatlı Gürz"
+msgstr "Six-Winged Mace"
+
+#: data/weapons/gurz.tres
+msgid "Bir bey oğlu ad kazandığı gün boz aygırı, ak kirişli yayı ve bu altı kanatlı gürzü seçmişti. Yay çözüldü, aygır öldü; demir kaldı.\n\nAğır ve yavaştır. Her vuruşu kalkanı yarar, üçüncüsü yere serer."
+msgstr "On the day he won his name, a bey's son chose a grey stallion, a white-stringed bow and this six-winged mace. The bow came unstrung, the stallion died; the iron remained.\n\nHeavy and slow. Every blow splits shields, and the third knocks down."
+
+#: data/weapons/kizgin_sis.tres
+msgid "Kızgın Şiş"
+msgstr "Red-Hot Spit"
+
+#: data/weapons/kizgin_sis.tres
+msgid "Tepegöz'ün koyun çevirdiği şiş. Ucu akkor."
+msgstr "The spit on which Tepegöz turned his sheep. Its tip glows white."
+
+#: data/weapons/spear.tres
+msgid "Mızrak"
+msgstr "Spear"
+
+#: data/weapons/spear.tres
+msgid "Ucuna kızıl bez bağlanmış uzun mızrak. Tepegöz'e karşı çıkan Oğuz alplarından biri onu elinden bırakmadı; dev alpı yedi, mızrak kemiklerinin arasında kaldı.\n\nUzaktan, hızlı dürter. Kılıçtan az yaralar, ama düşman yaklaşmadan vurur."
+msgstr "A long spear with red cloth tied to its tip. One of the Oğuz alps who stood against Tepegöz never let it go; the giant ate the alp, and the spear stayed among his bones.\n\nThrusts quickly and from afar. It wounds less than the sword, but strikes before the foe comes near."
+
+#: data/weapons/sword.tres
+msgid "Kılıç"
+msgstr "Sword"
+
+#: data/weapons/sword.tres
+msgid "Alp'in eğri kılıcı. Ne hafif ne ağır, ne uzun ne kısa.\n\nKutu bedeninden kopan alp onu bırakmadı; el, ruhtan önce kabzayı tanır."
+msgstr "The curved sword of an alp, a young warrior of the steppe. Neither light nor heavy, neither long nor short.\n\nThe alp whose kut was torn from his body did not let it go; the hand knows the hilt before the spirit does."
+
+#: data/weapons/yay.tres
+msgid "Yay"
+msgstr "Bow"
+
+#: data/weapons/yay.tres
+msgid "Teke boynuzundan yay, ak kirişli. Kabzasına boyun tamgası kazınmış, sonra bıçakla silinmiş.\n\nOğuz'un yayı buyururdu, okları elçi olup giderdi. Han da boylara ok yolladı: kurbana gelin. Bu yayın sahibi oku atmadı, obasını gece göçürdü. Dönüp kendi kurganına yattı, yayı göğsüne bastı ki kimse onunla çağırmasın.\n\nUzaktan vurur, attan da atılır. Okunu bezirgan satar."
+msgstr "White-stringed; a clan's tamga scraped from its grip.\n\nThe bow of the Oğuz commands, its arrow is an envoy. The khan sent arrows to the clans: come to the sacrifice. This bow's owner did not shoot his; he moved his camp by night, came back and lay down in his kurgan, the bow on his breast, that no one might call with it.\n\nStrikes from afar, from horseback too. The merchant sells its arrows."
+
+#: arayüz
+msgid "Silah"
+msgstr "Weapon"
+
+#: arayüz
+msgid "Zırh"
+msgstr "Armor"
+
+#: arayüz
+msgid "sekme"
+msgstr "page"
+
+#: arayüz
+msgid "kapat"
+msgstr "close"
+
+#: arayüz
+msgid "kullan"
+msgstr "use"
+
+#: arayüz
+msgid "atla"
+msgstr "skip"
+
+#: arayüz
+msgid "geri"
+msgstr "back"
+
+#: arayüz
+msgid "kal"
+msgstr "stay"
+
+#: arayüz
+msgid "gez"
+msgstr "look around"
+
+#: arayüz
+msgid "giy"
+msgstr "put on"
+
+#: arayüz
+msgid "onayla"
+msgstr "confirm"
+
+#: arayüz
+msgid "Eylem"
+msgstr "Action"
+
+#: arayüz
+msgid "Klavye"
+msgstr "Keyboard"
+
+#: arayüz
+msgid "Gamepad"
+msgstr "Gamepad"
+
+#: arayüz
+msgid "Duraklat"
+msgstr "Pause"
+
+#: arayüz
+msgid "Heybe"
+msgstr "Saddlebag"
+
+#: arayüz
+msgid "Heybede"
+msgstr "In the saddlebag"
+
+#: arayüz
+msgid "Giyili"
+msgstr "Worn"
+
+#: arayüz
+msgid "Yenildi"
+msgstr "Slain"
+
+#: arayüz
+msgid "Zehir"
+msgstr "Poison"
+
+#: arayüz
+msgid "Hafif"
+msgstr "Light"
+
+#: arayüz
+msgid "Görüntü"
+msgstr "Display"
+
+#: arayüz
+msgid "Eşya"
+msgstr "Goods"
+
+#: arayüz
+msgid "Gözcü Sırtı"
+msgstr "Watcher's Ridge"
+
+#: arayüz
+msgid "Yağmalanmış Oba"
+msgstr "The Plundered Camp"
+
+#: arayüz
+msgid "Mezar Yolu"
+msgstr "The Grave Road"
+
+#: arayüz
+msgid "Kurgan Yazısı"
+msgstr "The Kurgan Plain"
+
+#: arayüz
+msgid "Kara Orman"
+msgstr "The Black Wood"
+
+#: arayüz
+msgid "Tepegöz'ün Mağarası"
+msgstr "Tepegöz's Cave"
+
+#: arayüz
+msgid "Ak Yazı"
+msgstr "The White Plain"
+
+#: arayüz
+msgid "Bayterek'in Dalları"
+msgstr "The Boughs of Bayterek"
+
+#: arayüz
+msgid "Yer Ucu"
+msgstr "Earth's End"
+
+#: arayüz
+msgid "Tamu"
+msgstr "Tamu"
+
+#: arayüz
+msgid "Yalnız ağaç"
+msgstr "Lone tree"
+
+#: arayüz
+msgid "Bozkırın başı"
+msgstr "Edge of the steppe"
+
+#: arayüz
+msgid "Oba'nın girişi"
+msgstr "Mouth of the camp"
+
+#: arayüz
+msgid "Demirli oda"
+msgstr "The iron chamber"
+
+#: arayüz
+msgid "Mezarın dibi"
+msgstr "Bottom of the grave"
+
+#: arayüz
+msgid "Balbal dizisi"
+msgstr "Row of balbals"
+
+#: arayüz
+msgid "Avcının evi"
+msgstr "The hunter's house"
+
+#: arayüz
+msgid "Orman ağzı"
+msgstr "Mouth of the wood"
+
+#: arayüz
+msgid "Orman içi"
+msgstr "Deep in the wood"
+
+#: arayüz
+msgid "Çobanın ağılı"
+msgstr "The shepherd's fold"
+
+#: arayüz
+msgid "Mağaranın derini"
+msgstr "Depths of the cave"
+
+#: arayüz
+msgid "Çobanın ocağı"
+msgstr "The shepherd's hearth"
+
+#: arayüz
+msgid "Bayterek'in dibi"
+msgstr "Foot of Bayterek"
+
+#: arayüz
+msgid "Göğün beşinci katı"
+msgstr "The fifth sky"
+
+#: arayüz
+msgid "Güneş dalı"
+msgstr "The sun bough"
+
+#: arayüz
+msgid "Kökün yanı"
+msgstr "Beside the root"
+
+#: arayüz
+msgid "Kara denizin kıyısı"
+msgstr "Shore of the black sea"
+
+#: arayüz
+msgid "Erlik'in ocağı"
+msgstr "Erlik's hearth"
+
+#: arayüz
+msgid "Otağın önü"
+msgstr "Before the great tent"
+
+#: arayüz
+msgid "Bozkır"
+msgstr "The Steppe"
+
+#: arayüz
+msgid "Kökün Dibi"
+msgstr "Foot of the Root"

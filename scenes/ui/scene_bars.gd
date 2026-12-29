@@ -47,7 +47,7 @@ func close() -> void:
 ## Söz belirir, okunacak kadar kalır, söner. `stay` verilmezse sözün boyuna göre.
 func say(text: String, stay := 0.0) -> void:
 	line.text = text
-	_show(line, stay if stay > 0.0 else maxf(2.4, text.length() / READ_SPEED))
+	_show(line, stay if stay > 0.0 else maxf(2.4, tr(text).length() / READ_SPEED))
 
 
 func say_title(text: String, stay: float) -> void:

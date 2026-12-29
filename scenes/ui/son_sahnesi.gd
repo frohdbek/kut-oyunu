@@ -290,7 +290,7 @@ func _show_tally() -> void:
 	var lines := VictoryScreen.summary()
 	for i in range(0, lines.size(), 2):
 		%Tally.text += ("" if i == 0 else "\n") + "     ".join(lines.slice(i, i + 2))
-	%Seen.text = "Görülen sonlar: %d / %d" % [UI.endings_seen.size(), SonDamgalari.ORDER.size()]
+	%Seen.text = tr("Görülen sonlar: %d / %d") % [UI.endings_seen.size(), SonDamgalari.ORDER.size()]
 	if ending == Tutanlar.ENDING:
 		back_button.text = "Son Ağaca Dön"
 	panel.show()

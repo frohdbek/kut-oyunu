@@ -6,6 +6,7 @@ extends Button
 func _ready() -> void:
 	pressed.connect(_toggle)
 	GraphicsSettings.changed.connect(_refresh)
+	UI.language_changed.connect(_refresh)
 	_refresh()
 
 
@@ -22,4 +23,4 @@ func _toggle() -> void:
 
 
 func _refresh() -> void:
-	text = "Tam ekran:  %s" % ("Açık" if GraphicsSettings.fullscreen else "Kapalı")
+	text = tr("Tam ekran:  %s") % tr("Açık" if GraphicsSettings.fullscreen else "Kapalı")

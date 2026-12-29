@@ -104,7 +104,8 @@ func _draw_name(region: Dictionary) -> void:
 	var from := WorldMap.to_map(region, Vector2(region.rect.position)).x
 	var to: float = from + region.rect.size.x * WorldMap.SCALE
 	var font := get_theme_default_font()
-	var width := font.get_string_size(region.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
+	var title := tr(region.name)
+	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
 	var left := maxf(from, _scroll)
 	var right := minf(to, _scroll + size.x)
 	if right - left < minf(width, to - from) * 0.6:
@@ -112,7 +113,7 @@ func _draw_name(region: Dictionary) -> void:
 	var at := Vector2(roundf(clampf((left + right - width) * 0.5, _scroll + 2.0, maxf(_scroll + size.x - width - 2.0, _scroll + 2.0))), size.y - 3.0)
 	if region.is_under:
 		at.y = WorldMap.to_map(region, Vector2(region.rect.end)).y + 8.0
-	draw_string(font, at, region.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, (region.color as Color).lightened(0.3))
+	draw_string(font, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, (region.color as Color).lightened(0.3))
 
 
 ## Bölgeleri bağlayan yollar; öbür ucu gezilmemiş yolun ağzında soru işareti durur.

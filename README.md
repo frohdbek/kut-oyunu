@@ -13,7 +13,7 @@ Hayat Ağacı Bayterek'in kökü çürüyor. Bir gece obanın kutlu kayını dev
 2. `KUT.exe`'yi çalıştır. `KUT.pck` ile aynı klasörde durmalı.
 3. Oyun imzalı olmadığı için Windows uyarı gösterebilir: **Ek bilgi → Yine de çalıştır**.
 
-Klavye ya da gamepad ile oynanır. Oyunun dili Türkçedir.
+Klavye ya da gamepad ile oynanır. Oyun Türkçe ve İngilizcedir; dil Ayarlar'ın Görüntü sekmesinden değişir.
 
 ## Oyunda ne var?
 
