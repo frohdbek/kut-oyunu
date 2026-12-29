@@ -31,6 +31,7 @@ func _run() -> void:
 	await _test_seen()
 	await _test_view()
 	await _test_road()
+	await _test_names()
 	await _close()
 	_test_saves()
 	await _open(OBA)
@@ -146,6 +147,61 @@ func _test_road() -> void:
 	await _frames(2)
 	_check("A seçilen kazığa yolluyor", _chosen == "ak_bati" and not _map.visible)
 	paused = false
+
+
+## Bütün yerler gezilmişken her seçimde, iki dilde: seçilen işaret bütün görünür, adlar kendi şeridindedir, birbirine ve işaretlere binmez.
+func _test_names() -> void:
+	var ui: Node = root.get_node("UI")
+	var before: Dictionary = _game.seen.duplicate(true)
+	ui.settings_path = "user://test_harita.cfg"
+	var world: Resource = load(DATA)
+	for region: Dictionary in world.regions:
+		var seen := {}
+		for id: String in region.trees:
+			for chunk: int in load(MAP_SCRIPT).chunks_around(region.trees[id]):
+				seen[chunk] = true
+		for at: Vector2 in region.exits.values():
+			seen[load(MAP_SCRIPT).chunk_of(at)] = true
+		_game.seen[region.id] = seen
+	for language: String in ["en", "tr"]:
+		ui.set_language(language)
+		_map.open()
+		await _frames(3)
+		var canvas: Control = _map.canvas
+		var font: Font = canvas.get_theme_default_font()
+		var bad: Array[String] = []
+		var shown := {}
+		for i in canvas.stops.size():
+			_map.select(i)
+			canvas.snap()
+			await _frames(1)
+			if not canvas._is_whole(canvas.marks[canvas.stops[i]]):
+				bad.append("%s kesik" % _map.title_label.text)
+			var boxes: Array[Rect2] = []
+			var named: Dictionary = canvas.name_boxes()
+			if not named.has(canvas.marks[canvas.stops[i]].region) and not canvas._is_under(canvas.marks[canvas.stops[i]].region):
+				bad.append("%s: kendi bölgesinin adı yok" % _map.title_label.text)
+			for region: Dictionary in world.regions:
+				var box: Rect2 = named.get(region.id, Rect2())
+				if box.has_area():
+					shown[region.id] = true
+					if box.position.x < 0.0 or box.end.x > canvas.size.x or boxes.any(func(other: Rect2) -> bool: return other.intersects(box)):
+						bad.append("%s: %s" % [_map.title_label.text, tr(region.name)])
+					boxes.append(box)
+				elif region.is_under:
+					var at: Vector2 = canvas._under_name(region)
+					if at.y - canvas._scroll.y < canvas.size.y:
+						shown[region.id] = true
+					var under := Rect2(at - Vector2(0, 8), Vector2(font.get_string_size(tr(region.name), HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x, 10))
+					for mark: Dictionary in canvas.marks:
+						if canvas._mark_rect(mark).intersects(under):
+							bad.append("%s adının üstünde %s" % [tr(region.name), mark.title])
+		_check("%s: %d işarette adlar açık, üst üste binen yok %s" % [language, canvas.stops.size(), bad], bad.is_empty() and canvas.stops.size() > 20)
+		_check("%s: bütün bölgelerin adı görünüyor (%d)" % [language, shown.size()], shown.size() == world.regions.size())
+		_check("ad şeridi haritanın altında", canvas.names.get_global_rect().position.y >= canvas.get_global_rect().end.y)
+		_map.close()
+	DirAccess.remove_absolute(ui.settings_path)
+	_game.seen.assign(before)
 
 
 func _test_saves() -> void:

@@ -212,6 +212,9 @@ func _test_bow() -> void:
 	_check("ödünç yay elde, heybede değil", _p.borrowed != null and not _game.has_flag("weapon:yay") and _p.arrows == 10)
 	_check("ödünç yayla da kopmamış alp", _p.visual.sprite.sprite_frames == load("res://assets/sprites/alp_yay_once_frames.tres"))
 	var ropes: Array = _level.bridge.ropes
+	_check("yayın sözü sürerken tuş ipucu yok", _level.hud.subtitle_label.visible and not str(_level._shown).begins_with("ip_"))
+	await _until(func() -> bool: return _level._shown == &"ip_duz", 900)
+	_check("yayın sözü bitince tuş ipucu geliyor", _level._shown == &"ip_duz" and not _level.hud.subtitle_label.visible and _told.get(GirisMetni.YAY, 0.0) > 4.0)
 	await _press(&"light_attack", 3)
 	await _frames(80)
 	_check("düz ok ilk ipi kesiyor", ropes[0].is_cut)

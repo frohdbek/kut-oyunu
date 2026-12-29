@@ -6,7 +6,7 @@ extends BossArena
 @export var hush := Color(0.36, 0.42, 0.6) ## Ateşler sönünce otağın rengi
 @export var fall_time := 2.0 ## Hanın diz çöküşü
 @export var dim_every := 0.36
-@export var word_time := 3.6
+@export var word_time := 5.6 ## Son sözü en az 5 saniye okunur
 @export var rift_time := 3.4
 
 const SCENE := "veda:erlik_han"

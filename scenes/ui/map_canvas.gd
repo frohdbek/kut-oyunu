@@ -16,6 +16,8 @@ const GOLD := Color("f6d36e")
 const ROAD := Color("8c7f6e")
 const ROAD_DIP := 14.0 ## Uzun yollar bölgelerin altından bu kadar aşağıdan geçer, px
 const MARGIN := 30.0 ## Haritanın iki ucunda kalan boşluk, px
+const NAME_SIZE := 9
+const UNDER_NAME := 8.0 ## Yeraltı yolunun adı çiziminin bu kadar altındadır, px
 
 @export var scroll_speed := 9.0 ## 1/sn
 
@@ -23,16 +25,23 @@ var world: WorldMap
 var marks: Array[Dictionary] = [] ## {kind, at, title, note, is_stop, region, post}
 var stops: Array[int] = [] ## Seçilebilen işaretler, batıdan doğuya
 var selected := 0 ## stops içindeki yer
-var _scroll := 0.0
+var _scroll := Vector2.ZERO
 var _images: Dictionary[String, Texture2D] = {}
 var _chunks: Dictionary[String, Array] = {}
+
+@onready var names: Control = $"../Names" ## Bölge adlarının şeridi: haritadan ayrıdır, hiçbir işaret üstüne binmez
+
+
+func _ready() -> void:
+	names.draw.connect(_draw_names)
 
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
-	_scroll = _wanted_scroll() if UI.is_calm() else lerpf(_scroll, _wanted_scroll(), 1.0 - exp(-scroll_speed * delta))
+	_scroll = _wanted_scroll() if UI.is_calm() else _scroll.lerp(_wanted_scroll(), 1.0 - exp(-scroll_speed * delta))
 	queue_redraw()
+	names.queue_redraw()
 
 
 func show_map(map: WorldMap, new_marks: Array[Dictionary]) -> void:
@@ -58,27 +67,45 @@ func is_seen(region: Dictionary, tile: Vector2) -> bool:
 	return WorldMap.chunk_of(tile - Vector2(0, 1)) in _chunks[region.id]
 
 
-func _wanted_scroll() -> float:
+## Seçilen işaret yatayda ortaya gelir; dikeyde harita yalnızca derindeki yerler için iner.
+func _wanted_scroll() -> Vector2:
 	if stops.is_empty():
-		return 0.0
+		return Vector2.ZERO
+	var at: Vector2 = marks[stops[selected]].at
+	var depth := maxf(_depth() - size.y, 0.0)
+	var down := depth if _is_under(marks[stops[selected]].region) else clampf(at.y - size.y * 0.75, 0.0, depth) # Yeraltı yolunun adı dibindedir
 	var last: Dictionary = world.regions.back()
 	var width: float = WorldMap.to_map(last, Vector2(last.rect.end)).x
-	return clampf(marks[stops[selected]].at.x - size.x * 0.5, -MARGIN, maxf(width + MARGIN - size.x, -MARGIN))
+	return Vector2(clampf(at.x - size.x * 0.5, -MARGIN, maxf(width + MARGIN - size.x, -MARGIN)), down)
+
+
+func _is_under(id: String) -> bool:
+	return world.regions.any(func(region: Dictionary) -> bool: return region.id == id and region.is_under)
+
+
+## Haritanın en derin yeri, px.
+func _depth() -> float:
+	var depth := 0.0
+	for region in world.regions:
+		depth = maxf(depth, WorldMap.to_map(region, Vector2(region.rect.end)).y + (UNDER_NAME + 3.0 if region.is_under else 0.0))
+	return depth
 
 
 func _draw() -> void:
 	if world == null:
 		return
-	draw_set_transform(Vector2(-roundf(_scroll), 0.0))
+	draw_set_transform(-_scroll.round())
 	_draw_roads()
 	for region in world.regions:
 		_draw_region(region)
-		_draw_name(region)
+		if region.is_under and is_known(region):
+			var spot := _under_name(region)
+			draw_string(get_theme_default_font(), spot, tr(region.name), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_SIZE, _name_color(region))
 	for mark in marks:
-		if not mark.is_stop:
+		if not mark.is_stop and _is_whole(mark):
 			_draw_mark(mark, 0.4)
 	for mark in marks:
-		if mark.is_stop:
+		if mark.is_stop and _is_whole(mark):
 			_draw_mark(mark, 1.0)
 	if not stops.is_empty():
 		_draw_selection(marks[stops[selected]])
@@ -97,23 +124,63 @@ func _draw_region(region: Dictionary) -> void:
 			draw_texture_rect_region(image, Rect2(origin + part.position, part.size), part)
 
 
-## Ad, bölgenin ekranda görünen parçasının altında ortalanır; sığmayan görünmez. Yeraltı yolunun adı kendi çiziminin dibindedir.
-func _draw_name(region: Dictionary) -> void:
-	if not is_known(region):
+## Kenarda yarısı kesilen işaret çizilmez; yerini kenardaki ok söyler.
+func _is_whole(mark: Dictionary) -> bool:
+	var box := _mark_rect(mark)
+	return box.position.y >= roundf(_scroll.y) and box.end.y <= roundf(_scroll.y) + size.y
+
+
+func _name_color(region: Dictionary) -> Color:
+	return (region.color as Color).lightened(0.3)
+
+
+## Yeraltı yolunun adı kendi çiziminin dibinde, ortadadır.
+func _under_name(region: Dictionary) -> Vector2:
+	var from := WorldMap.to_map(region, Vector2(region.rect.position)).x
+	var width := get_theme_default_font().get_string_size(tr(region.name), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_SIZE).x
+	return Vector2(roundf(from + (region.rect.size.x * WorldMap.SCALE - width) * 0.5), WorldMap.to_map(region, Vector2(region.rect.end)).y + UNDER_NAME)
+
+
+func _draw_names() -> void:
+	if world == null:
 		return
+	var boxes := name_boxes()
+	for region in world.regions:
+		if boxes.has(region.id):
+			var box := boxes[region.id]
+			names.draw_string(get_theme_default_font(), Vector2(box.position.x, names.size.y - 3.0), tr(region.name), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_SIZE, _name_color(region))
+
+
+## Şeritte yazılan adlar. Kenarda daralan bölgenin adı komşusununkine binecekse yazılmaz.
+func name_boxes() -> Dictionary[String, Rect2]:
+	var boxes: Dictionary[String, Rect2] = {}
+	var last := ""
+	for region in world.regions:
+		var box := _name_box(region)
+		if not box.has_area():
+			continue
+		if not last.is_empty() and boxes[last].grow(3.0).intersects(box):
+			if box.end.x > size.x * 0.5:
+				continue
+			boxes.erase(last)
+		boxes[region.id] = box
+		last = region.id
+	return boxes
+
+
+## Adın şeritteki yeri: bölgenin ekranda görünen parçasının altında ortalanır; sığmayan ve kapalı olan boş döner.
+func _name_box(region: Dictionary) -> Rect2:
+	if region.is_under or not is_known(region):
+		return Rect2()
 	var from := WorldMap.to_map(region, Vector2(region.rect.position)).x
 	var to: float = from + region.rect.size.x * WorldMap.SCALE
 	var font := get_theme_default_font()
-	var title := tr(region.name)
-	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
-	var left := maxf(from, _scroll)
-	var right := minf(to, _scroll + size.x)
+	var width := font.get_string_size(tr(region.name), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_SIZE).x
+	var left := maxf(from - _scroll.x, 0.0)
+	var right := minf(to - _scroll.x, size.x)
 	if right - left < minf(width, to - from) * 0.6:
-		return
-	var at := Vector2(roundf(clampf((left + right - width) * 0.5, _scroll + 2.0, maxf(_scroll + size.x - width - 2.0, _scroll + 2.0))), size.y - 3.0)
-	if region.is_under:
-		at.y = WorldMap.to_map(region, Vector2(region.rect.end)).y + 8.0
-	draw_string(font, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, (region.color as Color).lightened(0.3))
+		return Rect2()
+	return Rect2(roundf(clampf((left + right - width) * 0.5, 2.0, maxf(size.x - width - 2.0, 2.0))), 0.0, width, names.size.y)
 
 
 ## Bölgeleri bağlayan yollar; öbür ucu gezilmemiş yolun ağzında soru işareti durur.
@@ -173,19 +240,26 @@ func _draw_selection(mark: Dictionary) -> void:
 func _draw_edges() -> void:
 	for side: int in [-1, 1]:
 		var is_hidden := stops.any(func(i: int) -> bool:
-			var x: float = marks[i].at.x - _scroll
+			var x: float = marks[i].at.x - _scroll.x
 			return x < 0.0 if side < 0 else x > size.x)
 		if is_hidden:
 			var tip := Vector2(3.0 if side < 0 else size.x - 3.0, size.y * 0.5)
 			draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-side * 5, -5), tip + Vector2(-side * 5, 5)]), GOLD)
+	for i in stops: # Yukarıda ya da derinde kalan işaretin hizasında ok
+		var spot := _mark_rect(marks[i]).get_center() - _scroll
+		if _is_whole(marks[i]) or spot.x < 8.0 or spot.x > size.x - 8.0:
+			continue
+		var down := 1.0 if spot.y > size.y * 0.5 else -1.0
+		var tip := Vector2(roundf(spot.x), size.y - 1.0 if down > 0.0 else 1.0)
+		draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-4, -down * 4), tip + Vector2(4, -down * 4)]), GOLD)
 
 
 func _gui_input(event: InputEvent) -> void:
 	if not event is InputEventMouse:
 		return
-	var at: Vector2 = event.position + Vector2(roundf(_scroll), 0.0)
+	var at: Vector2 = event.position + _scroll.round()
 	for i in stops.size():
-		if not _mark_rect(marks[stops[i]]).grow(2.0).has_point(at):
+		if not _is_whole(marks[stops[i]]) or not _mark_rect(marks[stops[i]]).grow(2.0).has_point(at):
 			continue
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			clicked.emit(i)

@@ -108,9 +108,9 @@ func hide_title() -> void:
 	title_label.hide()
 
 
-func show_subtitle(text: String) -> void:
+func show_subtitle(text: String, hold := subtitle_hold) -> void:
 	_waiting.clear()
-	_write_subtitle(text)
+	_write_subtitle(text, hold)
 
 
 func clear_subtitle() -> void:
@@ -128,12 +128,12 @@ func queue_subtitle(text: String) -> void:
 		show_subtitle(text)
 
 
-func _write_subtitle(text: String) -> void:
+func _write_subtitle(text: String, hold := subtitle_hold) -> void:
 	# Boss'un can barı açıkken söz onun üstüne çıkar.
 	var rise := 12.0 if boss_panel.visible else 0.0
 	subtitle_label.offset_top = -46.0 - rise
 	subtitle_label.offset_bottom = -14.0 - rise
-	_subtitle_tween = _fade_text(subtitle_label, text, UI.read_time(text, subtitle_hold), _subtitle_tween)
+	_subtitle_tween = _fade_text(subtitle_label, text, UI.read_time(text, hold), _subtitle_tween)
 	_subtitle_tween.tween_callback(_next_subtitle)
 
 

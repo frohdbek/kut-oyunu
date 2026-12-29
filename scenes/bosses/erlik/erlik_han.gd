@@ -123,7 +123,7 @@ func last_word() -> String:
 ## Yenilince son sözü; sonra E ile yine konuşur. Sahne sözü kendi yazdıysa (`ErlikArena`) yalnızca konuşma açılır.
 func speak_beaten(aloud := true) -> void:
 	if aloud:
-		_say(last_word())
+		(arena.owner as Level).hud.show_subtitle(last_word(), 5.0)
 	talk.look.enabled = true
 
 
