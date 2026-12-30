@@ -162,6 +162,20 @@ func _test_stalactite() -> void:
 	_check("koşarak altından kurtulunuyor", stone.state == BROKEN
 			and _player.health.current == full)
 	call_group(&"traps", &"reset")
+	# Demir Kuyak'tan önceki sarkıt Kazancı'yı değil yürüyeni vurur (OT-202)
+	stone = _level.get_node("Stalactite2")
+	var cook: Node = _level.get_node("Kazanci4")
+	var cook_life: float = cook.health.current
+	_player.respawn(Vector2(stone.position.x - 140, 576))
+	await _frames(10)
+	full = _player.health.current
+	_key(KEY_D, true)
+	await _until(func() -> bool: return stone.state == BROKEN, 160)
+	_key(KEY_D, false)
+	_check("kuyaktan önceki sarkıt yürüyeni vuruyor, düşmanı değil", stone.state == BROKEN
+			and _player.health.current < full and cook.health.current == cook_life)
+	call_group(&"traps", &"reset")
+	_player.health.heal(_player.health.max_health)
 
 
 func _test_crack() -> void:

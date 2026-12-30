@@ -208,7 +208,7 @@ position = Vector2(408, 384)
 position = Vector2(2128, 448)
 
 [node name="Stalactite2" parent="." unique_id=2128128055 instance=ExtResource("12_ntyd0")]
-position = Vector2(2400, 448)
+position = Vector2(2256, 448)
 
 [node name="Stalactite3" parent="." unique_id=584541816 instance=ExtResource("12_ntyd0")]
 position = Vector2(2800, 768)
@@ -365,7 +365,7 @@ description = "Düğümler uzun tutar.  {inventory}: Heybe"
 position = Vector2(2720, 672)
 
 [node name="Kazanci4" parent="." unique_id=1767175234 instance=ExtResource("kazanci")]
-position = Vector2(2400, 624)
+position = Vector2(2456, 624)
 
 [node name="AsciBasi" parent="." unique_id=456935572 instance=ExtResource("36_hp02a")]
 position = Vector2(2848, 864)
