@@ -20,6 +20,8 @@ const NIGHT := Color("0b0f1c")
 const DAWN := Color("2c3f2f")
 const DEEP := Color("150a0c")
 
+const BOSSES: Array[String] = ["sari_albasti", "albasti", "yelbegen", "tepegoz", "kara_kus", "erlik_han"]
+
 static var ending := &"kam" ## Kökün dibi seçimden sonra yazar
 
 @export var blend_time := 1.2
@@ -276,6 +278,20 @@ func _wait(duration: float) -> void:
 
 # ---- Döküm ----
 
+## Yolculuğun dökümü: yalnızca kayıtta olanlar.
+static func summary() -> PackedStringArray:
+	var beaten := 0
+	for id in BOSSES:
+		if GameManager.flags.keys().any(func(flag: String) -> bool: return flag.ends_with(".tscn:" + id)):
+			beaten += 1
+	return PackedStringArray([
+		TranslationServer.translate("Yenilenler: %d / %d") % [beaten, BOSSES.size()],
+		TranslationServer.translate("Ata tılsımları: %d") % GameManager.count_flags(GameManager.TIN_RELIC),
+		TranslationServer.translate("Öğrenilen büyüler: %d") % GameManager.count_flags(GameManager.SPELL),
+		TranslationServer.translate("Taşınan Kut: %d") % GameManager.kut,
+	])
+
+
 func _show_tally() -> void:
 	if is_over:
 		return
@@ -287,7 +303,7 @@ func _show_tally() -> void:
 	line_panel.hide()
 	%Title.text = TITLES[ending]
 	%Quote.text = LINES[ending]
-	var lines := VictoryScreen.summary()
+	var lines := summary()
 	for i in range(0, lines.size(), 2):
 		%Tally.text += ("" if i == 0 else "\n") + "     ".join(lines.slice(i, i + 2))
 	%Seen.text = tr("Görülen sonlar: %d / %d") % [UI.endings_seen.size(), SonDamgalari.ORDER.size()]

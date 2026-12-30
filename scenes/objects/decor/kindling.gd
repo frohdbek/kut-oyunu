@@ -1,7 +1,7 @@
 class_name Kindling
 extends Node2D
 ## Yakılıp söndürülebilen ateş (mangal, ocak): hale ve ışık (`FlickerLight`), alev çizimi ve kıvılcımlar birlikte.
-## Sönükken alev çizimi kararır, ışık ve kıvılcım yoktur. Boss arenaları savaşla yakar (Erlik'in otağı).
+## Sönükken alev çizilmez, çanak kararır; ışık ve kıvılcım yoktur. Boss arenaları savaşla yakar (Erlik'in otağı).
 
 @export var lit_at_start := true
 @export var kindle_time := 0.5 ## Alevin büyüme süresi, sn
@@ -24,6 +24,7 @@ func set_lit(lit: bool, instant := false) -> void:
 	var tween := create_tween().set_parallel()
 	tween.tween_property(glow, "lit", 1.0 if lit else 0.0, time)
 	tween.tween_property(sprite, "modulate", Color.WHITE if lit else unlit_tint, time)
+	tween.tween_property(sprite, "material:shader_parameter/snuff", 0.0 if lit else 1.0, time)
 	if embers != null:
 		embers.visible = lit
 	if lit and not instant:

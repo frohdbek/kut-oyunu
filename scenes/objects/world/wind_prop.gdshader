@@ -10,6 +10,8 @@ uniform float low = 0.0; // Salınım bu yükseklikte başlar
 uniform float high = 60.0; // burada tamamlanır
 uniform vec2 bend = vec2(2.0, 1.5); // Tam esintide kayma, px
 uniform float ripple = 0.09; // Nesnenin içinde dalgalanma; büyükse parçalar ayrı oynar
+uniform float snuff = 0.0; // Ateş: 1 iken bu yükseklikten yukarısı (alev) çizilmez
+uniform float snuff_from = 30.0;
 
 varying vec2 v_world;
 varying vec4 v_color;
@@ -36,6 +38,9 @@ void fragment() {
 	}
 	vec2 uv = (cell + px + 0.5) * TEXTURE_PIXEL_SIZE;
 	COLOR = any(lessThan(px, vec2(0.0))) || any(greaterThanEqual(px, frame)) ? vec4(0.0) : texture(TEXTURE, uv) * v_color;
+	if (snuff > 0.0 && foot.y - px.y > mix(frame.y, snuff_from, snuff)) {
+		COLOR.a = 0.0;
+	}
 	vec2 bump = texture(NORMAL_TEXTURE, uv).xy * vec2(2.0, -2.0) - vec2(1.0, -1.0);
 	NORMAL = vec3(bump, sqrt(max(0.0, 1.0 - dot(bump, bump))));
 }

@@ -13,6 +13,7 @@
 blend_mode = 1
 
 [sub_resource type="ShaderMaterial" id="wind"]
+resource_local_to_scene = true
 shader = ExtResource("wind")
 shader_parameter/frame = Vector2(48, 72)
 shader_parameter/foot = Vector2(24, 70)
@@ -21,6 +22,8 @@ shader_parameter/low = 30.0
 shader_parameter/high = 62.0
 shader_parameter/bend = Vector2(5, 0)
 shader_parameter/ripple = 0.05
+shader_parameter/snuff = 0.0
+shader_parameter/snuff_from = 30.0
 
 [sub_resource type="ShaderMaterial" id="spark"]
 shader = ExtResource("sparks")

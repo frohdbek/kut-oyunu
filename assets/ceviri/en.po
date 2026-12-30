@@ -3081,37 +3081,21 @@ msgstr "{switch_spell}: Press until %s comes first"
 msgid "Tin yetmiyor. Bekle, kendiliğinden dolar"
 msgstr "Not enough tın. Wait, it fills on its own"
 
-#: scenes/ui/victory_screen.gd
+#: scenes/ui/son_sahnesi.gd
 msgid "Yenilenler: %d / %d"
 msgstr "Slain: %d / %d"
 
-#: scenes/ui/victory_screen.gd
+#: scenes/ui/son_sahnesi.gd
 msgid "Ata tılsımları: %d"
 msgstr "Ancestor talismans: %d"
 
-#: scenes/ui/victory_screen.gd
+#: scenes/ui/son_sahnesi.gd
 msgid "Öğrenilen büyüler: %d"
 msgstr "Spells learned: %d"
 
-#: scenes/ui/victory_screen.gd
+#: scenes/ui/son_sahnesi.gd
 msgid "Taşınan Kut: %d"
 msgstr "Kut carried: %d"
-
-#: scenes/ui/victory_screen.tscn
-msgid "Erlik Han Diz Çöktü"
-msgstr "Erlik Han Has Knelt"
-
-#: scenes/ui/victory_screen.tscn
-msgid "Kutun bedeninde. Ama alacak silinmedi, kök hâlâ onun elinde."
-msgstr "Your kut is in your body. But the debt is not erased, and the root is still in his hand."
-
-#: scenes/ui/victory_screen.tscn
-msgid "Tahtın ardında bir yarık açıldı. Borcu kim ödeyecek?"
-msgstr "Behind the throne a cleft has opened. Who will pay the debt?"
-
-#: scenes/ui/victory_screen.tscn
-msgid "Tamu'da Kal"
-msgstr "Stay in Tamu"
 
 #: scripts/autoload/keys.gd
 msgid "Sola yürü"

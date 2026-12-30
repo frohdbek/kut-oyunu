@@ -17,8 +17,6 @@ extends Node2D
 @export var ground_line := 0.0 ## Uzun bosslarda zeminin ekrandaki en yüksek yeri, üstten px: kamera ondan aşağı inmez, baş kesilmez. 0 kapalı
 @export var needs_footing := true ## Savaş ve giriş ancak alp arenanın zeminine basınca başlar
 @export var holds_reward := false ## Yerdeki ödül boss ölünce değil, veda bitince belirir (Pickup)
-@export var victory_scene: PackedScene ## Doluysa zafer yazısından sonra açılan ekran (Erlik Han)
-@export var victory_wait := 4.5 ## Zafer yazısı ile ekranın arası, sn
 @export_group("Giriş")
 @export var intro_runes: Texture2D ## Boss'un adı Göktürk harfleriyle (tools/ui/build_runes.gd)
 @export var intro_epithet := "" ## Adın altındaki kısa söz
@@ -39,7 +37,6 @@ var tunes: BossMusic ## Formların müzik yuvaları
 
 var is_parting := false ## Boss öldü, vedası daha bitmedi
 
-var _is_victory_shown := false
 var _limit_rest := 0 ## Savaştan önceki kamera sınırı
 var _limit := 0.0
 
@@ -225,9 +222,6 @@ func _on_boss_died(_enemy: Enemy) -> void:
 		_announce()
 	# Bölüm aynı sinyalde Kut ödülünü ekler; kayıt ondan sonra yazılsın.
 	SaveManager.save_game.call_deferred()
-	_is_victory_shown = false
-	if victory_scene != null and not GameManager.skip_boss_intros:
-		get_tree().create_timer(victory_wait, false).timeout.connect(show_victory)
 
 
 ## Arenaya zıplayarak giren alp tetikten çıkmış olabilir: tabanın üstündeyse inişi beklenir.
@@ -286,15 +280,6 @@ func _say_farewell() -> void:
 func _announce() -> void:
 	_hud().show_title(victory_text)
 	AudioManager.play(&"victory")
-
-
-func show_victory() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if _is_victory_shown:
-		return
-	if is_inside_tree() and not ScreenFade.is_busy and player != null and not player.is_dead():
-		_is_victory_shown = true
-		add_child(victory_scene.instantiate())
 
 
 func _end_fight() -> void:

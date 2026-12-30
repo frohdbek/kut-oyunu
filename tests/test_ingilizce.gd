@@ -455,12 +455,6 @@ func _test_endings() -> void:
 		await _look("son_%s" % ending, scene.get_node("%Center"))
 		scene.queue_free()
 		await _frames(2)
-	var victory: Node = load("res://scenes/ui/victory_screen.tscn").instantiate()
-	root.add_child(victory)
-	await _frames(90)
-	await _look("zafer", victory)
-	paused = false
-	victory.queue_free()
 	var death: Node = load("res://scenes/ui/death_screen.tscn").instantiate()
 	root.add_child(death)
 	await _frames(2)

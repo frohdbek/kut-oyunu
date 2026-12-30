@@ -27,7 +27,7 @@ const PEAKS := {
 	kurt_alert = -11.0, kurt_windup = -14.0, kurt_death = -10.0,
 	arcura_alert = -9.0, arcura_windup = -14.0, arcura_death = -9.0,
 	kazanci_alert = -11.0, kazanci_windup = -16.0, kazanci_death = -10.0, broth_pour = -9.0, broth_sizzle = -17.0,
-	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, plank_crack = -10.0, dal_kirilma = -11.0,
+	trap_snap = -6.0, log_creak = -18.0, log_fall = -6.0, root_grow = -10.0, yarik_soluk_1 = -13.0, yarik_soluk_2 = -14.0, plank_crack = -10.0, dal_kirilma = -11.0,
 	uzak_balta = -21.0, agac_devrilme = -8.0,
 	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
@@ -920,6 +920,24 @@ func root_grow() -> Synth:
 	_creak(s, 0.2, 0.8, 0.5)
 	s.noise(0.0, 1.2, 180.0, 520.0, 1.4, 0.6, 0.5, 0.2)
 	s.drum(1.1, 0.5, 58.0, 0.12)
+	return s
+
+
+## Otağın ardındaki yarık: dipten gelen uzun soluk, üstünde gerilen köklerin çıtırtısı.
+func yarik_soluk_1() -> Synth: return _rift_sigh(71, 1.0, [0.15, 0.55, 0.62, 1.9])
+func yarik_soluk_2() -> Synth: return _rift_sigh(72, 0.86, [0.4, 1.3, 1.42, 2.3])
+
+
+func _rift_sigh(random_seed: int, pitch: float, cracks: Array) -> Synth:
+	var s := Synth.new(3.6, false, random_seed)
+	s.noise(0.0, 1.3, 240.0 * pitch, 560.0 * pitch, 1.5, 0.55, 0.7, 0.3) # Alır
+	s.noise(1.35, 1.7, 520.0 * pitch, 170.0 * pitch, 1.3, 0.9, 0.3, 0.7) # Verir
+	s.tone(1.35, 1.6, 74.0 * pitch, 52.0 * pitch, 0.3, 0.3, 0.6)
+	_creak(s, 0.1, 0.7, 0.3)
+	for at: float in cracks:
+		s.noise(at, 0.06, 1700.0 * pitch, 600.0, 1.6, 0.5, 0.001, 0.016)
+		s.tone(at, 0.07, 300.0 * pitch, 150.0, 0.3, 0.001, 0.02)
+	s.reverb(0.4, 2.0)
 	return s
 
 

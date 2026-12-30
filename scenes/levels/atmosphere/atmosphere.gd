@@ -5,6 +5,7 @@ extends Node2D
 ## Efekt düzeyi Düşük iken tam ekran örtülerin hepsi kapanır.
 
 const MARGIN := 48.0 ## Sarsıntıda kenar açılmasın diye pay, px
+const CHILL := Color(0.47, 0.46, 0.5)
 const MIST_RISE := 5.0 ## Sis zeminden kaç karo yükselir
 
 @export var surface: AtmosphereData
@@ -20,6 +21,10 @@ var depth := 0.0: ## 0 yüzey, 1 yeraltı
 var blend := 1.0: ## Kat değişirken önceki havadan yenisine geçiş
 	set(value):
 		blend = value
+		_apply()
+var chill := 0.0: ## 1 iken renk ayarı soğur: ateşi sönmüş otağda mavi ışık kızıla karışmasın
+	set(value):
+		chill = value
 		_apply()
 var rim_color: Color
 var rim_strength: float
@@ -78,6 +83,10 @@ func set_deep(is_deep: bool, duration: float) -> void:
 	_tween.tween_property(self, "depth", 1.0 if is_deep else 0.0, duration)
 
 
+func set_chill(amount: float, duration: float) -> void:
+	create_tween().tween_property(self, "chill", amount, duration)
+
+
 ## Yüzeyin havasını yumuşakça değiştirir (katlı bölüm).
 func set_surface(data: AtmosphereData, moon: Color, duration: float) -> void:
 	_before = surface
@@ -116,6 +125,8 @@ func _apply() -> void:
 	var target := deep if deep != null else surface
 	for field in _fields:
 		var value: Variant = lerp(_on_surface(field), target.get(field), depth)
+		if chill > 0.0 and field in [&"shadow_tint", &"light_tint"]:
+			value = lerp(value, CHILL, chill)
 		for veil in veils:
 			_set_uniform(veil, field, value)
 	rim_color = moon_color.lerp(deep_rim_color, depth)

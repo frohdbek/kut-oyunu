@@ -190,8 +190,6 @@ func _beat(id: String) -> void:
 	await _frames(200)
 	paused = false
 	_check("%s: yenildi, kayda geçti" % id, arena.is_defeated() and FileAccess.get_file_as_string(_save.save_path).contains(arena.boss_id))
-	for screen: Node in root.find_children("*", "VictoryScreen", true, false):
-		screen.queue_free()
 
 
 func _through_forms(erlik: Node) -> void:

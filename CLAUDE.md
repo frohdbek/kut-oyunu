@@ -485,8 +485,9 @@ Her düşmanın saldırısından önce net bir **hazırlık animasyonu (telegrap
 - `tests/test_erlik_savas.gd` savaşı tuşlarla oynar ve kazanılabildiğini denetler; sayı değişince çalıştır
 - Hanın sözü zaferden sonra yanından her geçişte yeniden duyulur; zinciri otağda değil kökün dibinde çözülür
 - **Ölmez, diz çöker** (`erlik_yield.gd`): dağılmaz, otağında kalır (`Boss.stays_beaten`), "Beni yendin. Alacağımı yenemedin." der, E ile yine konuşur; hanın kutu zincirine döner
-- **Yenilgiden sonra** (`ErlikArena._play_end`, basılı tutunca geçilir): kılıcı düşer (`Yield`, sonra `Yielded`), ateşler sönerken otağ soğur, son sözü alt şeritte çıkar, tahtın ardında yarık (`OtagYarigi`) açılır
-- Kayda geçer (`erlik_han`), ardından **zafer ekranı** açılır (`VictoryScreen`, `BossArena.victory_scene`): sönmüş otağda diz çökmüş han ile yarığa bakan alp, yolculuğun dökümü, Tamu'da Kal, Ana Menüye Dön. Oyun kökün dibinde üç sonla biter
+- **Yenilgiden sonra** (`ErlikArena._play_end`, basılı tutunca geçilir): kılıcı düşer (`Yield`, sonra `Yielded`), son sözü alt şeritte çıkar, ateşler söner, otağ soğur (`Atmosphere.set_chill`), sessizlik olur, tahtın ardında yarık (`OtagYarigi`) açılır; kamera ona bakar, ışık dalgasıyla alp'e döner ve kontrol hemen gelir. Menü, düğme, döküm ve yazılı ipucu yoktur
+- **Yarık yolu gösterir:** yere yayılan soluk mavi ışık, geçide çekilen toz, soluk ve kök çıtırtısı (`yarik_soluk`). Otağda `nudge_after` (35 sn) oyalanana ışık bir kez daha atar (`pulse`). Yarık hep açık kalır, kayıttan dönünce de; otağ alp içindeyken soğuktur
+- Kayda geçer (`erlik_han`). Oyun kökün dibinde üç sonla biter; döküm (`SonSahnesi.summary`) ve "Ana Menüye Dön" yalnızca sonların ardındadır
 
 ## 7. Karakterler
 

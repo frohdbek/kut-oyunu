@@ -153,12 +153,49 @@ func _test_erlik() -> void:
 	_check("yarık açık, han konuşur", arena.rift.amount > 0.0 and arena.boss.talk.look.enabled)
 	_free_and_seen(level, "Erlik")
 	await _frames(110)
-	var screens := 0
-	for child in arena.get_children():
-		screens += int(child.scene_file_path.contains("victory"))
-	_check("zafer ekranı bir kez açıldı", screens == 1, screens)
-	paused = false
+	_check("menü açılmıyor, oyun sürüyor", not paused and arena.get_children().all(func(n: Node) -> bool: return not n is CanvasLayer))
 	await _close(level)
+	# Bütünüyle izlenince: önce söz, sonra ateşler, sonra yarık; ardından kontrol, yürüyünce kökün dibi
+	_new_game()
+	_game.skip_boss_intros = true
+	level = await _open("res://scenes/levels/tamu/tamu.tscn")
+	arena = get_first_node_in_group(&"boss_arenas")
+	level.player.shelter(4.0)
+	level.player.respawn(arena.get_node("Trigger").global_position)
+	await _frames(140)
+	_game.skip_boss_intros = false
+	arena.boss.die()
+	var fires: Array[Node] = arena.get_node("Fires").get_children()
+	var said := false
+	var ordered := true
+	var frames := 0
+	await _frames(5)
+	while level.player.input_locked and frames < 1500:
+		frames += 1
+		await physics_frame
+		var text: String = arena.intro.epithet.text if is_instance_valid(arena.intro) else ""
+		said = said or "Alacağımı yenemedin" in text
+		var burning := fires.any(func(fire: Node) -> bool: return fire.is_lit)
+		ordered = ordered and (said or burning) and not (arena.rift.amount > 0.0 and burning)
+	_check("söz, sönen ateşler, yarık sırayla; kontrol %.1f sn sonra döndü" % (frames / 60.0), said and ordered and frames > 600 and frames < 1080)
+	_check("yarık açık, menü yok, kayıtta", arena.rift.amount == 1.0 and not paused and root.get_node("SaveManager").has_save())
+	level.player.respawn(arena.global_position + Vector2(860, 0))
+	var fade: Node = root.get_node("ScreenFade")
+	Input.action_press(&"move_right")
+	for i in 400:
+		if fade.is_busy:
+			break
+		await physics_frame
+	Input.action_release(&"move_right")
+	_check("yarıktan geçiliyor", fade.is_busy)
+	for i in 600:
+		await process_frame
+		if not fade.is_busy and current_scene != null and current_scene.scene_file_path.ends_with("kokun_dibi.tscn"):
+			break
+	_check("kökün dibine iniliyor", current_scene != null and current_scene.scene_file_path.ends_with("kokun_dibi.tscn"))
+	paused = false
+	if current_scene != null:
+		await _close(current_scene)
 
 
 func _free_and_seen(level: Node2D, name: String) -> void:
