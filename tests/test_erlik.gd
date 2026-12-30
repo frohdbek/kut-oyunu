@@ -200,6 +200,9 @@ func _run() -> void:
 	_check("kayıttan dönünce yarık açık, otağın ateşleri sönük", arena.rift.amount == 1.0 and arena.rift.visible and not arena.get_node("Fires/Brazier7").is_lit and not arena.get_node("Fires/Brazier2").is_lit)
 	_check("menü açılmıyor, oyun durmuyor", not paused and arena.get_children().all(func(n: Node) -> bool: return not n is CanvasLayer))
 	_check("otağ soğuk", level.atmosphere.chill > 0.9)
+	var crack: Sprite2D = arena.rift.crack
+	_check("yarık tavandan yere iniyor, tahtın ardında, tünele uzanıyor", crack.texture.get_height() >= arena.rift.tall and arena.rift.z_index < level.get_node("Taht").z_index
+			and crack.offset.x + crack.texture.get_width() >= arena.rift.tunnel and crack.material.get_shader_parameter(&"amount") == 1.0)
 	arena.rift.nudge_after = arena.rift._waited + 0.2
 	await _frames(60)
 	_check("oyalanınca ışık bir kez daha atıyor", arena.rift.has_nudged and arena.rift._wave < 1.0 and arena.rift.wave.lit > 0.0)

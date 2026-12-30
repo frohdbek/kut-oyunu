@@ -135,11 +135,17 @@ func _test_intro() -> void:
 	_fade.change_scene(INTRO)
 	await _scene_ready()
 	var intro: Node = current_scene
-	_check("açılış ilk kareyle başlıyor", intro.shot_index == 0 and not intro.is_done)
+	_check("açılış ilk kareyle başlıyor, dallarda kut yok", intro.shot_index == 0 and not intro.is_done and intro._kut(0).z < 0.1)
+	await _frames(int(intro._length * 60.0) - 40)
+	_check("kutların hepsi doğdu", range(intro.TIPS.size()).all(func(i: int) -> bool: return intro._kut(i).z > 0.95))
+	await _frames(60)
+	await _frames(int((intro._length - intro._elapsed) * 60.0) - 50)
+	_check("kamera köke indi, dallardaki kutlar düştü, kök çürüyor", intro.shot_index == 1 and intro.view > intro.GROUND and range(intro.TIPS.size()).all(func(i: int) -> bool: return intro._kut(i).y > intro.GROUND)
+			and intro.roots.material.get_shader_parameter(&"rot") > 0.8)
 	_graphics.effects = 0
-	await _frames(int(intro.shot_time * 60.0) + 10)
+	await _frames(3)
 	_check("kareler kendiliğinden ilerliyor", intro.shot_index == 1)
-	_check("düşük efektte kareler arası geçiş yok", intro._shot.modulate.a == 1.0)
+	_check("düşük efektte kamera kaymıyor", intro.view == intro.SHOTS[1].to and intro.line_panel.modulate.a == 1.0)
 	_graphics.effects = 2
 	await _pad(JOY_BUTTON_A)
 	await _scene_ready()

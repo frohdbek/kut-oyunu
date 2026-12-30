@@ -2,13 +2,34 @@
 
 [ext_resource type="Script" path="res://scenes/ui/intro.gd" id="1"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="amb"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/acilis_dogus.wav" id="birth"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/acilis_dusus.wav" id="fall"]
 [ext_resource type="Texture2D" path="res://assets/ui/frames/divider.png" id="divider"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/yazi_gece_sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/yazi_gece_far.png" id="far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/yazi_gece_near.png" id="near"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/acilis_arka.png" id="back"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/acilis_agac.png" id="tree"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/acilis_toprak.png" id="soil"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/acilis_kok.png" id="roots"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/acilis_kok_curuk.png" id="rotten"]
+[ext_resource type="Shader" path="res://scenes/ui/intro_kok.gdshader" id="rot"]
+
+[sub_resource type="CanvasItemMaterial" id="add"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="roots"]
+shader = ExtResource("rot")
+shader_parameter/rotten = ExtResource("rotten")
+shader_parameter/rot = 0.0
+shader_parameter/top = 0.61
 
 [sub_resource type="StyleBoxEmpty" id="no_strip"]
 
 [node name="Intro" type="Node2D"]
 script = ExtResource("1")
 ambience = ExtResource("amb")
+voices = Array[AudioStream]([ExtResource("birth"), ExtResource("fall")])
 
 [node name="Black" type="CanvasLayer" parent="."]
 layer = -10
@@ -20,6 +41,52 @@ anchor_bottom = 1.0
 color = Color(0.02, 0.02, 0.04, 1)
 
 [node name="Stage" type="Node2D" parent="."]
+
+[node name="Sky" type="Sprite2D" parent="Stage"]
+texture_filter = 1
+texture = ExtResource("sky")
+centered = false
+
+[node name="Far" type="Sprite2D" parent="Stage"]
+texture_filter = 1
+texture = ExtResource("far")
+centered = false
+metadata/near = 0.5
+
+[node name="Near" type="Sprite2D" parent="Stage"]
+texture_filter = 1
+texture = ExtResource("near")
+centered = false
+metadata/near = 0.8
+
+[node name="Back" type="Sprite2D" parent="Stage"]
+texture_filter = 1
+texture = ExtResource("back")
+centered = false
+
+[node name="Tree" type="Node2D" parent="Stage"]
+
+[node name="Soil" type="Sprite2D" parent="Stage/Tree"]
+texture_filter = 1
+texture = ExtResource("soil")
+centered = false
+
+[node name="Roots" type="Sprite2D" parent="Stage/Tree"]
+texture_filter = 1
+texture = ExtResource("roots")
+centered = false
+material = SubResource("roots")
+
+[node name="Wood" type="Sprite2D" parent="Stage/Tree"]
+texture_filter = 1
+texture = ExtResource("tree")
+centered = false
+
+[node name="Lights" type="Node2D" parent="Stage"]
+material = SubResource("add")
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"World"
 
 [node name="UI" type="CanvasLayer" parent="."]
 

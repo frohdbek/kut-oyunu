@@ -42,7 +42,7 @@ const PEAKS := {
 	tepegoz_roar = -3.0, tepegoz_windup = -12.0, tepegoz_slam = -3.0, tepegoz_snatch = -8.0, tepegoz_scream = -4.0,
 	ring_glance = -9.0, yutpa_gulp = -4.0, yutpa_spit = -6.0, tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
 	gate = -8.0, arena_door = -7.0, title = -10.0, victory = -6.0,
-	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0,
+	ui_move = -21.0, ui_select = -15.0, ui_back = -18.0, ui_tab = -17.0, ui_open = -16.0, intro_drum = -8.0, acilis_dogus = -13.0, acilis_dusus = -11.0,
 	pot_break = -10.0, bone_break = -11.0, wood_break = -10.0, mushroom_pop = -14.0,
 	feather_whistle = -10.0, kara_kus_cry = -4.0, yavru_cik = -12.0, thunder = -5.0,
 	suyla_alert = -9.0, suyla_chime = -14.0, suyla_gaze = -10.0, suyla_ray = -8.0, suyla_death = -8.0,
@@ -1957,6 +1957,38 @@ func intro_drum() -> Synth:
 	s.drum(0.0, 1.0, 48.0, 0.5)
 	s.rattle(0.02, 0.2, 0.3)
 	s.reverb(0.6, 1.8)
+	return s
+
+
+## Dallarda doğan kutlar: her biri açılırken ince bir çan; sıraları intro.gd `_kut` ile aynıdır.
+func acilis_dogus() -> Synth:
+	var s := Synth.new(7.0, false, 71)
+	var scale := [293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0]
+	for i in 22:
+		var at := 0.5 + fposmod(i * 0.618, 1.0) * 2.6
+		var pitch: float = scale[(i * 5) % scale.size()]
+		s.tone(at, 2.2, pitch, pitch, 0.13, 0.12, 0.55, [[1.0, 1.0], [2.0, 0.35], [3.0, 0.12]])
+	s.tone(0.0, 6.4, 73.4, 73.4, 0.35, 1.6, 2.4, [[1.0, 1.0], [2.0, 0.6], [3.0, 0.25]])
+	s.tone(0.6, 5.6, 110.0, 110.0, 0.2, 1.8, 2.2, [[1.0, 1.0], [2.0, 0.4]])
+	s.noise(0.0, 6.4, 900.0, 2200.0, 1.2, 0.08, 2.6, 2.2) # Yapraklar
+	s.reverb(0.7, 2.6)
+	return s
+
+
+## Çürüyen kök, düşen kutlar: inen notalar seyrekleşir, kök çıtırdar, sonuncusu tek başına söner.
+func acilis_dusus() -> Synth:
+	var s := Synth.new(9.0, false, 72)
+	var scale := [784.0, 659.3, 587.3, 523.3, 440.0, 392.0, 329.6, 293.7]
+	for i in 16:
+		var at := 0.3 + pow(i / 15.0, 0.85) * 5.0
+		var pitch: float = scale[(i * 3) % scale.size()]
+		s.tone(at, 1.6, pitch, pitch * 0.62, 0.13 - i * 0.004, 0.06, 0.6, [[1.0, 1.0], [2.0, 0.3]])
+	s.tone(0.0, 8.0, 65.4, 49.0, 0.45, 2.0, 2.0, [[1.0, 1.0], [2.0, 0.7], [3.0, 0.4], [4.0, 0.2]])
+	for at: float in [1.6, 2.5, 3.1, 3.9, 4.6, 5.5]:
+		_creak(s, at, 0.6, 0.35)
+		s.noise(at + 0.3, 0.06, 1500.0, 500.0, 1.6, 0.4, 0.001, 0.016)
+	s.tone(6.1, 1.7, 293.7, 146.8, 0.4, 0.05, 0.7, [[1.0, 1.0], [2.0, 0.25]])
+	s.reverb(0.7, 2.6)
 	return s
 
 

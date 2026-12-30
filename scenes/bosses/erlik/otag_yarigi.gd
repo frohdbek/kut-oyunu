@@ -1,11 +1,11 @@
 class_name OtagYarigi
 extends Node2D
 ## Erlik'in tahtının ardındaki yarık: han diz çökünce açılır, içinden kökün dibinin soğuk ışığı sızar.
+## Çatlağın çizimi `Crack` (tools/environment/otag_yarigi.gd), açılışı `otag_yarigi.gdshader`: tavandan yere yürür, sonra açılır.
 ## `amount` 0 kapalı, 1 bütünüyle açık. Açıkken yolu kendi gösterir: ışık yere yayılır, toz geçide çekilir, içeriden
 ## kök çıtırtısı ve soluk gelir. Yakınında oyalanan alp'e ışık bir kez daha dalga dalga gelir (`pulse`).
 
-@export var tall := 132.0
-@export var wide := 30.0
+@export var tall := 288.0 ## Tavandan yere, px
 @export var light := Color(0.36, 0.86, 0.9)
 @export var amount := 0.0
 
@@ -19,6 +19,9 @@ extends Node2D
 
 const NEAR := 900.0 ## Alp bu kadar yakınken süre sayılır, px
 const MOTES := 34
+const DUST := 16
+const RUBBLE := 16
+const STONE := Color(0.2, 0.22, 0.3)
 
 var has_nudged := false
 
@@ -26,8 +29,10 @@ var _time := 0.0
 var _sigh_left := 1.6
 var _waited := 0.0
 var _wave := 1.0 ## 0 yarıkta, 1 sönmüş
+var _open_time := 99.0 ## Açılmaya başlayalı, sn
 var _player: Player
 
+@onready var crack: Sprite2D = $Crack
 @onready var glow: FlickerLight = $Glow
 @onready var wave: FlickerLight = $Wave
 @onready var mouth: FlickerLight = $Mouth ## Geçidin ağzındaki ışık: yol tahtın yanından oraya iner
@@ -36,6 +41,7 @@ var _player: Player
 
 func _process(delta: float) -> void:
 	_time += delta
+	_open_time += delta
 	visible = amount > 0.0
 	var swell := _swell()
 	glow.lit = minf(amount * (0.8 + 0.6 * swell), 1.0)
@@ -45,14 +51,21 @@ func _process(delta: float) -> void:
 	wave.position.x = -wave_reach * _wave
 	if not visible:
 		return
+	(crack.material as ShaderMaterial).set_shader_parameter(&"amount", amount)
+	(crack.material as ShaderMaterial).set_shader_parameter(&"swell", swell)
 	queue_redraw()
 	if amount >= 1.0:
 		_call(delta)
 
 
 func open(time: float) -> void:
+	AudioManager.play_at(&"stone_crack", global_position + Vector2(0, -160))
 	AudioManager.play_at(&"root_grow", global_position)
-	create_tween().tween_property(self, "amount", 1.0, 0.0 if UI.is_calm() else time).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if UI.is_calm():
+		amount = 1.0
+		return
+	_open_time = 0.0
+	create_tween().tween_property(self, "amount", 1.0, time)
 
 
 ## Işık yarıkta kabarır, yerden alp'e doğru yürüyüp söner.
@@ -92,25 +105,17 @@ func _draw() -> void:
 	if amount <= 0.0:
 		return
 	_draw_path()
-	var girth := wide * (1.0 + 0.22 * _swell())
-	for layer: Array in [[1.0, Color(0.01, 0.02, 0.04)], [0.74, Color(light.darkened(0.55), 1.0)], [0.42, light.darkened(0.15)], [0.14, light.lightened(0.45)]]:
-		var left := PackedVector2Array()
-		var right := PackedVector2Array()
-		for i in 13: # Kaya dümdüz yarılmaz: iki kıyı da kırık kırık iner
-			var t := i / 12.0
-			var y := -tall * (0.5 + (t - 0.5) * minf(amount * 1.3, 1.0))
-			var bend := sin(i * 1.1) * 4.0 + sin(i * 2.9) * 1.6
-			var half: float = girth * 0.5 * amount * layer[0] * pow(sin(clampf(t * 0.86 + 0.12, 0.0, 1.0) * PI), 0.7) * (0.85 + 0.2 * absf(sin(i * 3.7)))
-			left.append(Vector2(bend - half, y).round())
-			right.append(Vector2(bend + half, y).round())
-		right.reverse()
-		left.append_array(right)
-		if left.size() > 3 and wide * amount * layer[0] > 2.0:
-			draw_colored_polygon(left, layer[1])
-	for i in 14: # Aşağıdan yükselen toz
-		var life := fposmod(_time * 0.22 + i * 0.137, 1.0)
-		var at := Vector2(sin(i * 4.1 + _time) * wide * (0.4 + life * 0.9), -tall * (0.05 + life * 0.95))
-		draw_rect(Rect2(at.round(), Vector2.ONE * (2.0 if i % 3 == 0 else 1.0)), Color(light.lightened(0.4), sin(life * PI) * amount))
+	for i in DUST: # Çatlaktan süzülen toz, açılırken dökülen kırık taş
+		var life := fposmod(_time * (0.1 + 0.04 * fposmod(i * 0.31, 1.0)) + i * 0.137, 1.0)
+		var at := Vector2(6.0 + life * 26.0 + sin(i * 4.1 + _time * 0.6) * 9.0, -tall * (1.0 - life * 0.9))
+		draw_rect(Rect2(at.round(), Vector2.ONE), Color(light.lightened(0.4), sin(life * PI) * 0.8 * amount))
+	for i in RUBBLE:
+		var fall := _open_time - 0.12 * i
+		var from := -tall * (0.35 + 0.6 * fposmod(i * 0.43, 1.0))
+		var drop := from + 260.0 * fall * fall
+		if fall > 0.0 and drop < 0.0:
+			var size := 1.0 + i % 3
+			draw_rect(Rect2((Vector2(14.0 + sin(i * 5.3) * 24.0 + fall * sin(i * 2.1) * 20.0, drop)).round(), Vector2(size, size)), STONE)
 
 
 ## Yere yayılan ışık ve geçide çekilen toz: yön buradan okunur.

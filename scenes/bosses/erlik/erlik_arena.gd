@@ -68,7 +68,7 @@ func _kindle(lit: bool, instant := false) -> void:
 
 func _play_end(player: Player) -> void:
 	var fires: Array[Node] = $Fires.get_children()
-	var total := fall_time + fires.size() * dim_every + word_time + hush_time + rift_time + return_time + 1.0 # Pay: sahneyi kendisi bitirir
+	var total := fall_time + fires.size() * dim_every + word_time + hush_time + rift_time + look_time + return_time + 1.0 # Pay: sahneyi kendisi bitirir
 	player.shelter(total)
 	intro = _new_intro()
 	add_child(intro)
@@ -100,7 +100,8 @@ func _play_end(player: Player) -> void:
 	if not skip.is_skipped:
 		GameFeel.shake(3.0)
 		GameFeel.rumble(Vector2(0.4, 0.6), 1.2)
-	rift.open(1.8)
+	await skip.wait(look_time * 0.6) # Kamera varsın: çatlağın yürüyüşü görülsün
+	rift.open(2.0)
 	await skip.wait(rift_time)
 	rift.pulse()
 	if is_instance_valid(intro):

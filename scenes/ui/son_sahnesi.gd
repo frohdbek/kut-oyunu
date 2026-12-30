@@ -1,6 +1,6 @@
 class_name SonSahnesi
 extends Node2D
-## Dört sonun kapanışı (docs/hikaye_son.md, Bölüm 1 ve 5). Kökün dibinde seçim yapılınca açılır; açılış sahnesi gibi
+## Dört sonun kapanışı (docs/hikaye_son.md, Bölüm 1 ve 5). Kökün dibinde seçim yapılınca açılır;
 ## bölgelerin arka planlarından ve oyunun kendi çizimlerinden kurulur. Kayda dokunmaz: kayıt seçimden önceki anda,
 ## kökün dibinde (dördüncü sonda son ağaçta, bedeli ödenmiş) durur. Daha önce görülen son tuşla atlanır.
 

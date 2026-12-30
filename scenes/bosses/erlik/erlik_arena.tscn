@@ -19,6 +19,16 @@
 [ext_resource type="Script" path="res://scenes/objects/flicker_light.gd" id="flicker"]
 [ext_resource type="Texture2D" path="res://assets/sprites/light.png" id="light"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/otag_yarigi.png" id="crack"]
+[ext_resource type="Texture2D" path="res://assets/sprites/otag_yarigi_yol.png" id="crack_path"]
+[ext_resource type="Shader" path="res://scenes/bosses/erlik/otag_yarigi.gdshader" id="crack_shader"]
+
+[sub_resource type="ShaderMaterial" id="crack"]
+shader = ExtResource("crack_shader")
+shader_parameter/path = ExtResource("crack_path")
+shader_parameter/amount = 1.0
+shader_parameter/swell = 0.0
+
 [sub_resource type="CanvasItemMaterial" id="add"]
 blend_mode = 1
 
@@ -51,20 +61,26 @@ z_index = -4
 material = SubResource("unlit")
 position = Vector2(902, 0)
 script = ExtResource("rift")
-tall = 178.0
-wide = 44.0
 light = Color(0.3, 0.62, 0.95, 1)
 
+[node name="Crack" type="Sprite2D" parent="Rift"]
+show_behind_parent = true
+texture_filter = 1
+material = SubResource("crack")
+texture = ExtResource("crack")
+centered = false
+offset = Vector2(-130, -290)
+
 [node name="Glow" type="Sprite2D" parent="Rift"]
-modulate = Color(0.22, 0.5, 0.85, 0.55)
+modulate = Color(0.3, 0.46, 0.66, 0.2)
 material = SubResource("add")
-position = Vector2(0, -90)
-scale = Vector2(3.2, 3.4)
+position = Vector2(34, -70)
+scale = Vector2(2.6, 2.6)
 texture = ExtResource("light")
 script = ExtResource("flicker")
 flicker = 0.1
 speed = 2.0
-energy = 1.3
+energy = 0.9
 
 [node name="Wave" type="Sprite2D" parent="Rift"]
 modulate = Color(0.28, 0.56, 0.95, 0.75)
@@ -78,7 +94,7 @@ energy = 1.2
 lit = 0.0
 
 [node name="Mouth" type="Sprite2D" parent="Rift"]
-modulate = Color(0.22, 0.5, 0.9, 0.7)
+modulate = Color(0.3, 0.46, 0.66, 0.14)
 material = SubResource("add")
 position = Vector2(140, -30)
 scale = Vector2(2.4, 1.3)
