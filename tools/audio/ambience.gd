@@ -2,7 +2,7 @@ extends RefCounted
 ## Döngülü ortam sesleri. Sessizliğe yakın: rüzgâr, ateş, uzak sesler.
 
 const Synth := preload("res://tools/audio/synth.gd")
-const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0, yazi_gece = -20.0, yazi_sabah = -20.0, gun_batimi = -20.0, dag = -20.0, magara = -19.0}
+const PEAKS := {bozkir = -20.0, kurgan = -20.0, orman = -20.0, ates = -20.0, yazi_gece = -20.0, yazi_sabah = -20.0, gun_batimi = -20.0, dag = -20.0, magara = -19.0, perde_ugultu = -12.0}
 
 
 func build(id: String) -> Synth:
@@ -174,4 +174,12 @@ func magara() -> Synth:
 		for i in 7:
 			s.noise(at + i * 0.11 + s.rng.randf() * 0.06, 0.05, 900.0 - i * 60.0, 400.0, 2.0, 0.07, 0.001, 0.02)
 	s.reverb(0.85, 3.4)
+	return s
+
+
+## Ruh perdesinin sürekli uğultusu: cam gibi üst tınılar, altta hömey demi. Döngüdür.
+func perde_ugultu() -> Synth:
+	var s := Synth.new(4.0, true, 431)
+	for part: Array in [[146.75, 0.5, 0.25], [220.25, 0.36, 0.5], [440.5, 0.2, 0.75], [587.25, 0.12, 1.25]]:
+		s.tone(0.0, 4.0, part[0], part[0], part[1], 0.0001, 100000.0, [[1.0, 1.0], [2.0, 0.25], [3.0, 0.1]])
 	return s

@@ -34,6 +34,7 @@ const PEAKS := {
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0, yarmak = -16.0, sigit = -9.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
 	unity_on = -8.0, unity_off = -13.0, kut_stretch = -8.0, kut_snap = -4.0, erlik_roar = -7.0, erlik_whip = -8.0,
+	perde_gecis = -9.0, perde_dokun = -19.0,
 	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
 	derin_soluk = -11.0, surukle = -9.0, orman_yer = -7.0, dev_adim = -7.0, yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
 	yelbegen_devour = -6.0, yelbegen_gulp = -6.0, yelbegen_kneel = -5.0, yelbegen_death = -3.0,
@@ -1672,6 +1673,24 @@ func spirit_return() -> Synth:
 	s.noise(0.0, 0.35, 2600.0, 320.0, 2.0, 0.8, 0.04, 0.12)
 	s.drum(0.12, 0.7, 64.0, 0.16)
 	s.reverb(0.3, 0.6)
+	return s
+
+
+## Ruh perdeden geçer: hava içe çekilir, zar üç halkada çınlayarak açılır.
+func perde_gecis() -> Synth:
+	var s := Synth.new(1.9, false, 432)
+	s.noise(0.0, 0.5, 500.0, 3400.0, 2.4, 0.5, 0.12, 0.3)
+	s.voice(0.0, 0.9, [146.8, 220.0, 196.0], [[[500.0, 900.0], 5.0, 0.5], [[1500.0, 2300.0], 18.0, 1.0]], 0.5, 0.12, 0.6, 0.004, 0.05)
+	for i in 3:
+		s.pluck(0.06 + i * 0.17, [587.0, 880.0, 1174.0][i], 0.6 - i * 0.12, 1.3, 0.35)
+	s.reverb(0.6, 1.7)
+	return s
+
+
+func perde_dokun() -> Synth:
+	var s := Synth.new(0.8, false, 433)
+	s.tone(0.0, 0.6, 220.0, 196.0, 0.6, 0.01, 0.4, [[1.0, 1.0], [2.7, 0.4], [4.1, 0.2]])
+	s.reverb(0.4, 0.8)
 	return s
 
 

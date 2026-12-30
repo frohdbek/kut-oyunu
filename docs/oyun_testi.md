@@ -333,7 +333,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 **4. Giriş**
 - [x] **OT-210** Domuz tarlayı eşelerken görülsün.
 - [x] **OT-211** Nöbet yerine ve obaya virajı dönmüş gibi geçiş.
-- [ ] **OT-212** Ruh duvarları sihirli geçit olsun.
+- [x] **OT-212** Ruh duvarları sihirli geçit olsun.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
@@ -547,7 +547,7 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-198:** İzlenen sahneler artık ayarlarda tutulmaz, yalnızca kayıttadır. Açılış sahnesi de her Yeni Oyun'da oynar (tek basış geçer)
 - **OT-199:** İki ayrı takılma vardı: savuşturulan ay süzülüşünden sonra gece açık kalıyordu, bir de sersemleyen kuş süresi dolduğunda aynı anda yine çöküp hiç kalkmıyordu
 - **OT-201:** Batıda ak kabuklu duvar ve kök kapısı, gövdenin iki yanındaki açıklıkta yapraklı kök kemeri, doğuda duvar
-- **OT-203:** Altın yıldız savuşturulur, gümüş yıldız yalnızca kalkanla tutulur, kızıl yalnızca taklayla kaçılır. Domuz at üstünde dövüşülür: kızılı orada zıplayarak aşılır. Aşçıbaşı'nın çevirmesi 0,42 yerine 0,24 sn sürer (takla kurtarsın)
+- **OT-203:** Altın yıldız savuşturulur, buz mavisi yıldız yalnızca kalkanla tutulur, kızıl yalnızca taklayla kaçılır. Domuz at üstünde dövüşülür: kızılı orada zıplayarak aşılır. Aşçıbaşı'nın çevirmesi 0,42 yerine 0,24 sn sürer (takla kurtarsın)
 - **OT-204:** Tam isabet, kılıcın ağır vuruşu 42 iken. Boss ve mini boss'a büyünün %70'i işler; Alazlama ruhani yaratığı 4 yerine 1,6 kat yakar (temel hasarı dört kat arttı)
 
 | Büyü | Önce | Sonra | Ağır vuruşa oranı |
@@ -563,3 +563,7 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 
 - **OT-206:** Albastı 1,3 katı (`albasti_iri.gd`, kare 240×220, ayak (120, 182)), Yelbegen 1,15 katı (kare 268×214, ayak (120, 206)). Piksel büyütülmedi: şekiller büyük çizildi, yüz ve başlar yeniden çizildi. Vuruş alanları, erişim, işaretler ve parıltılar aynı oranda büyüdü. Yelbegen'in arenasında zemin ekranda yükseldi (`ground_line`), Albastı'nın karanlığında ateşlerin ışığı 78'den 92 piksele çıktı. Gölge klonları, Sarı Albastı ve ocak iyesi eski boylarında kaldı
 - **OT-207:** Ulu Arçura'nın kendi girişi (adı, "Ormanın eski iyesi", doğruluşu, can barı). Canı %30'a inince orman susar, yedi çift göz açılır (`DerinKaralti`), üç boyun onu çamların ardına çeker; şölen yalnızca gölge, sallanan çam ve sestir. Sessizlikten sonra Yelbegen sağdan çamları devirerek koşar, kükrer, adı yazılır. Sağda kaya duvar olduğu için kayanın ardından, çamların arasından öne doğru koşar. Gökten iniş kalktı. Gelişi basılı tutunca geçilir, ad girişleri geçilmez. `tests/test_yelbegen_gelis.gd`
+- **OT-208 – OT-209:** Kılıç sahnesinde demir ruhun elinde çözülür. Gözcü Sırtı'nda ve Oba'da ayrı müzik olmadığı için müzik değil ortam sesi ağır ağır değişir
+- **OT-210:** Tarla yalnızca görüntüdür, dövüşü değiştirmez. Ölü domuz gece aynı tarlada yatar
+- **OT-211:** Dönemeçte ay ve yıldızlar yerinde kalır, dağlar ve sırtlar döner. Oba yansımaya geçmez, yine doğudadır: dönüş yolu orasıdır
+- **OT-212:** Bütün `SpiritVeil` perdeleri aynı geçittir; Demirci perdesi kendi turuncusunda kalır
