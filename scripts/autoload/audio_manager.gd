@@ -125,11 +125,12 @@ func set_music_intensity(active: bool) -> void:
 			db_to_linear(layer_db) if active else 0.0, intensity_fade)
 
 
-func play_ambience(stream: AudioStream) -> void:
+## `seconds` verilirse ses o kadar sürede değişir (yangından Oba'ya).
+func play_ambience(stream: AudioStream, seconds := fade) -> void:
 	if stream == ambience:
 		return
 	ambience = stream
-	_ambience_player = _crossfade(_ambience_player, stream, AMBIENCE)
+	_ambience_player = _crossfade(_ambience_player, stream, AMBIENCE, seconds)
 
 
 ## Ağır darbede müzik ve ortam bir an çekilir; darbe öne çıkar.
@@ -214,10 +215,10 @@ func _free_voice(voices: Array) -> Node:
 	return chosen
 
 
-func _crossfade(old: AudioStreamPlayer, stream: AudioStream, bus: StringName) -> AudioStreamPlayer:
+func _crossfade(old: AudioStreamPlayer, stream: AudioStream, bus: StringName, seconds := fade) -> AudioStreamPlayer:
 	if old != null:
 		var tween := create_tween()
-		tween.tween_property(old, "volume_linear", 0.0, fade)
+		tween.tween_property(old, "volume_linear", 0.0, seconds)
 		tween.tween_callback(old.queue_free)
 	if stream == null:
 		return null
@@ -227,7 +228,7 @@ func _crossfade(old: AudioStreamPlayer, stream: AudioStream, bus: StringName) ->
 	player.volume_linear = 0.0
 	add_child(player)
 	player.play()
-	create_tween().tween_property(player, "volume_linear", 1.0, fade)
+	create_tween().tween_property(player, "volume_linear", 1.0, seconds)
 	return player
 
 

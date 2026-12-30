@@ -23,6 +23,7 @@ extends Node2D
 @export var near_from := 4800.0 ## Öndeki tepenin ardından yükselmeye başladığı ve yerine oturduğu x, px
 @export var near_to := 5760.0
 @export var near_depth := 128.0 ## Başta tepenin bu kadar altındadır, px
+@export var near_leave := Vector2(12500, 13000) ## Bu aralıkta oba biraz daha büyür, doğuya kayıp ekrandan çıkar, px
 @export var near_hill: Node2D ## Obanın ardından yükseldiği karaltı tepe
 @export var hill_scroll := 0.09
 @export var hill_horizon := 58.0 ## Tepenin sırtı ekran ortasından bu kadar aşağıda, px
@@ -60,10 +61,14 @@ func _process(delta: float) -> void:
 	oba.modulate.a = 1.0 - smoothstep(0.0, 0.5, share)
 	if near != null:
 		near.visible = share > 0.0
-		near.global_position = center + Vector2((near_anchor - center.x) * near_scroll, near_horizon + (1.0 - share) * near_depth)
+		var leaving := smoothstep(near_leave.x, near_leave.y, center.x)
+		var slide := leaving * leaving * 520.0
+		near.scale = Vector2.ONE * (1.0 + leaving * 0.25)
+		near.visible = near.visible and leaving < 1.0
+		near.global_position = center + Vector2((near_anchor - center.x) * near_scroll + slide, near_horizon + (1.0 - share) * near_depth)
 		near_hill.visible = center.x > near_from - 300.0
-		near_hill.modulate.a = smoothstep(near_from - 300.0, near_from, center.x)
-		near_hill.global_position = center + Vector2((near_anchor - center.x) * hill_scroll, hill_horizon)
+		near_hill.modulate.a = smoothstep(near_from - 300.0, near_from, center.x) * (1.0 - smoothstep(0.5, 1.0, leaving))
+		near_hill.global_position = center + Vector2((near_anchor - center.x) * hill_scroll + slide * 0.6, hill_horizon)
 	_marks.global_position = oba.global_position
 	_marks.modulate.a = oba.modulate.a
 	_marks.queue_redraw()

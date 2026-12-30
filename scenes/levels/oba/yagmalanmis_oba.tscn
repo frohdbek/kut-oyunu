@@ -1,5 +1,7 @@
 [gd_scene format=4]
 
+[ext_resource type="Resource" path="res://scenes/levels/giris/kul.tres" id="kul"]
+[ext_resource type="Resource" path="res://scenes/levels/oba/oba_gecesi.tres" id="gecesi"]
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_nuy0i"]
 [ext_resource type="PackedScene" path="res://scenes/levels/oba/oba_background.tscn" id="2_viome"]
 [ext_resource type="TileSet" path="res://assets/tiles/oba_tileset.tres" id="3_0g3sr"]
@@ -659,6 +661,8 @@ position = Vector2(576, 880)
 
 [node name="Varis" type="Node" parent="." unique_id=509352273]
 script = ExtResource("varis")
+ash = ExtResource("kul")
+night = ExtResource("gecesi")
 
 [node name="KokNotu" parent="." unique_id=2009072710 instance=ExtResource("lore_at")]
 position = Vector2(2580, 320)

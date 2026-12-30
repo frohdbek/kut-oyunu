@@ -1,13 +1,19 @@
 class_name ObaVaris
 extends Node
-## Girişten gelen alp'in Oba'ya varışı: kamera yanmış çadırların üstünden, dumanın içinden yürüyen alp'e iner.
+## Girişten gelen alp'in Oba'ya varışı (OT-209). İlk kare Gözcü Sırtı'nın son karesiyle aynıdır: alp tuğun dibinde durur, iki
+## bölüm birbirine erir. Kamera önden gidip yanmış çadırları gösterir, alp'e döner. Kül seyrelir, kızıl yavaşça geceye döner.
 ## Basılı tutunca geçilir. Yalnızca Gözcü Sırtı'ndan yürüyerek gelince oynar.
 
 const FLAG := "giris:varis" ## Gözcü Sırtı koyar, burada silinir
+const SHIFT := 12864.0 ## Gözcü Sırtı'nın sonu bu kadar doğudadır (edits/giris_ot209.txt), px
+const GATE_X := 464.0 ## İlk karede kameranın baktığı yer, px
+const ENTER_X := -166.0 ## Alp'in o kareye göre yeri, px
 
-@export var from_x := 128.0 ## Alp'in girdiği yer, px
 @export var pan := Vector2(620, -34) ## Kameranın başladığı yer, alp'in duracağı yere göre
 @export var walk_speed := 78.0
+@export var cool_time := 11.0 ## Kızılın geceye dönmesi, sn
+@export var ash: FloorLook ## Gözcü Sırtı'nın sonundaki ışık
+@export var night: FloorLook ## Oba'nın kendi ışığı
 
 @onready var level: Level = owner
 
@@ -21,7 +27,9 @@ func _ready() -> void:
 
 func _play() -> void:
 	var player := level.player
+	var ground := level.spawn_point.global_position.y
 	var stand := level.spawn_point.global_position
+	var gate := Vector2(GATE_X, ground)
 	var bars := SceneBars.new()
 	add_child(bars)
 	bars.open(true)
@@ -31,31 +39,33 @@ func _play() -> void:
 		tree.asena.monitoring = false
 	player.input_locked = true
 	player.set_physics_process(false)
-	player.global_position = Vector2(from_x, stand.y)
+	player.global_position = gate + Vector2(ENTER_X, 0)
 	player.facing = 1
 	player.visual.set_facing(1)
+	player.visual.play(&"Idle")
 	player.camera.position_smoothing_enabled = false
 	var rig := RemoteCamera.new()
-	rig.setup(player, stand + pan)
+	rig.setup(player, gate + Player.CAMERA_REST)
 	add_child(rig)
-	AudioManager.play(&"oba_varis")
+	_match_horizon()
 	_cool_sky()
 	var skip := SceneSkip.attach(self)
-	await skip.wait(1.0)
-	if not UI.is_calm():
-		rig.glide(stand + pan * Vector2(0.45, 0.6), 4.2)
-		await skip.wait(4.2)
+	await skip.wait(2.2) # İki bölüm birbirine erirken kimse kıpırdamaz
 	bars.say(GirisMetni.VARIS[0])
-	rig.glide(stand + Player.CAMERA_REST, 5.4)
-	await skip.wait(1.9)
+	if not UI.is_calm(): # Göz önden gider: obanın içi
+		rig.glide(stand + pan, 4.6)
+		await skip.wait(5.4)
+	rig.glide(stand + Player.CAMERA_REST, 3.8)
+	await skip.wait(2.4)
 	player.visual.play(&"Run")
 	var walk := create_tween()
-	walk.tween_property(player, "global_position:x", stand.x, (stand.x - from_x) / walk_speed)
-	await skip.wait((stand.x - from_x) / walk_speed)
+	var time := absf(stand.x - player.global_position.x) / walk_speed
+	walk.tween_property(player, "global_position:x", stand.x, time)
+	await skip.wait(time)
 	walk.kill()
 	player.global_position.x = stand.x
 	player.visual.play(&"Idle")
-	await skip.wait(1.6)
+	await skip.wait(0.8)
 	bars.say(GirisMetni.VARIS[1])
 	await skip.wait(3.4)
 	rig.queue_free()
@@ -75,50 +85,51 @@ func _play() -> void:
 	bars.close()
 
 
-## Göz yangından karanlığa alışır: kızıl, kaydırma boyunca söner; külün son korları yelle geçer.
+## Ufuk da aynı yerde kalır: yinelenen sırtlar, Gözcü Sırtı'nın son karesindeki yerlerine kaydırılır.
+func _match_horizon() -> void:
+	for layer: Node in level.get_node(^"Background").get_children():
+		if layer is Parallax2D:
+			layer.scroll_offset.x = -fposmod(layer.scroll_scale.x * SHIFT, layer.repeat_size.x)
+
+
+## Göz yangından geceye alışır: ışık külün renginden Oba'nın gecesine döner, kül seyrelip diner.
 func _cool_sky() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 1
-	var glare := ColorRect.new()
-	glare.size = Vector2(480, 270)
-	glare.color = Color(0.9, 0.26, 0.1, 0.2)
-	glare.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	glare.material = CanvasItemMaterial.new()
-	glare.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	layer.add_child(glare)
-	var embers := CPUParticles2D.new()
-	embers.position = Vector2(-10, 200)
-	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	embers.emission_rect_extents = Vector2(20, 90)
-	embers.amount = 26 if UI.is_calm() else 70
-	embers.lifetime = 5.0
-	embers.preprocess = 4.0
-	embers.direction = Vector2(1, -0.35)
-	embers.spread = 14.0
-	embers.gravity = Vector2(0, -6)
-	embers.initial_velocity_min = 60.0
-	embers.initial_velocity_max = 130.0
-	embers.color = Color(1.0, 0.55, 0.2)
-	layer.add_child(embers)
-	add_child(layer)
+	level.set_floor_light(ash, 0.01)
+	var sky: CanvasItem = level.get_node(^"Background/SkyLayer/Sky")
+	sky.modulate = Color(1.05, 0.84, 0.86)
+	var fall := KulYagmuru.new()
+	fall.amount = 1.0
+	level.add_child(fall)
+	await get_tree().create_timer(1.8, false).timeout
+	level.set_floor_light(night, cool_time)
 	var cooling := create_tween()
-	cooling.tween_property(glare, "color:a", 0.0, 8.0).set_trans(Tween.TRANS_SINE)
-	cooling.tween_callback(func() -> void: embers.emitting = false)
-	cooling.tween_interval(5.0)
-	cooling.tween_callback(layer.queue_free)
+	cooling.tween_property(sky, "modulate", Color.WHITE, cool_time)
+	cooling.parallel().tween_property(fall, "amount", 0.0, cool_time * 2.2)
+	cooling.tween_callback(fall.queue_free)
 
 
 ## Sahnenin kamera taşıyıcısı: alp yürürken kamera ondan bağımsız kayar.
 class RemoteCamera extends Node:
 	var at := Vector2.ZERO
 	var _player: Player
+	var _drags := [true, true] ## Alp'i izleyen kameranın payı; sahnede tam bakılan yerde durur
 
 	func setup(player: Player, from: Vector2) -> void:
 		_player = player
 		at = from
 		process_physics_priority = 200
 		_physics_process(0.0)
+		player.camera.is_steady = true
+		_drags = [player.camera.drag_horizontal_enabled, player.camera.drag_vertical_enabled]
+		player.camera.drag_horizontal_enabled = false
+		player.camera.drag_vertical_enabled = false
 		player.camera.reset_smoothing()
+
+	func _exit_tree() -> void:
+		if is_instance_valid(_player):
+			_player.camera.is_steady = false
+			_player.camera.drag_horizontal_enabled = _drags[0]
+			_player.camera.drag_vertical_enabled = _drags[1]
 
 	func glide(to: Vector2, seconds: float) -> void:
 		var tween := create_tween()

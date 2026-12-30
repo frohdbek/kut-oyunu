@@ -1,0 +1,11 @@
+# OT-209: Gözcü Sırtı'nın sonu Oba'nın girişiyle aynı kuruludur; iki bölüm bu karede birbirine erir (GozcuSirti._finish, ObaVaris).
+# Oba'daki x + 12864 = buradaki x. Biri değişirse öbürü de değişmeli.
+stretch 830 26
+move ObaSuru2 13056 480
+add OnBalbal res://scenes/objects/decor/balbal.tscn 13112 480 pick=6
+add OnTug res://scenes/objects/decor/tug.tscn 13136 480
+add OnCadir res://scenes/objects/decor/burnt_yurt.tscn 13296 480
+add OnAgac res://scenes/objects/giris/dilek_agaci.tscn 13408 480
+add OnAtes res://scenes/objects/decor/campfire.tscn 13520 480
+add OnSur res://scenes/objects/decor/palisade.tscn 13568 480
+add OnSu res://scenes/objects/world/water.tscn 13256 480 size=Vector2(74,11) is_puddle=true deep=Color(0.014,0.018,0.05,1) tint=Color(0.72,0.78,0.98,1) shine=Color(0.5,0.6,0.86,1)

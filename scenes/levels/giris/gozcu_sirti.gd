@@ -27,7 +27,7 @@ const QUICK: Dictionary[StringName, StringName] = {
 const COLUMN := { ## Bölümün işaretli sütunları, karo
 	cadir_yani = 404.0, orman = 426.0, iskele = 453.0, bozkir = 468.0, dar_gecit = 474.0, kutuk = 483.5, manzara = 511.0, kazik = 517.0,
 	golge = 536.0, kopru = 564.5, cadir = 593.0, yarik = 605.0, kiris = 628.0, dusus = 640.0, agac = 668.0, cukur = 685.0, duz = 708.0,
-	golgeler = 752.0, oba = 791.0, son = 810.0,
+	golgeler = 752.0, kul = 744.0, oba = 791.0, son = 810.0,
 }
 ## Odaların başı: ağaca kadar ölen alp burada uyanır.
 const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(472, 21), Vector2(517, 22), Vector2(563, 22), Vector2(594, 22),
@@ -36,9 +36,12 @@ const DUSUS_ROOM := 6 ## Kopuşun odası
 const TENT_SPOT := Vector2(400, 21)
 const PIT := Vector2(692, 33) ## Çöken yolun dibi: düşen Kut burada parlar
 
-@export var moods: Array[FloorLook] ## Gece, yanan ufuk, yanan orman
-@export var sky_tints: Array[Color] = [Color(0.8, 0.85, 1.0), Color(1.1, 0.62, 0.56), Color(0.86, 0.72, 0.84)]
-@export var steppe_tints: Array[Color] = [Color(0.32, 0.45, 0.85), Color.WHITE, Color(0.36, 0.42, 0.74)] ## Yangından önce bozkırın yanıkları sönük
+@export var moods: Array[FloorLook] ## Gece, yanan ufuk, yanan orman, kül
+@export var sky_tints: Array[Color] = [Color(0.8, 0.85, 1.0), Color(1.1, 0.62, 0.56), Color(0.86, 0.72, 0.84), Color(1.05, 0.84, 0.86)]
+@export var steppe_tints: Array[Color] = [Color(0.32, 0.45, 0.85), Color.WHITE, Color(0.36, 0.42, 0.74), Color.WHITE] ## Yangından önce bozkırın yanıkları sönük
+@export var ash_time := 11.0 ## Ormandan çıkınca kızılın küle dönmesi, sn
+@export var ash_ambience: AudioStream ## Oba'nın sesi; yangının sesi yerini buna bırakır
+@export var gate_view := Vector2(13328, 480) ## Son karede kameranın baktığı yer, zemin; Oba'nın ilk karesiyle aynı
 @export var axe_every := 2.4 ## Vadiden gelen balta seslerinin arası, sn
 @export var log_width := 34.0 ## İlk kütüğün vuran boyu: takla rahat yetişsin, px
 @export var trap_damage := 16.0
@@ -50,6 +53,7 @@ var room := 0
 var is_scene_playing := false
 
 var _mood := -1
+var _ash := KulYagmuru.new()
 
 var _done: Dictionary[StringName, bool] = {}
 var _lesson := &""
@@ -217,6 +221,7 @@ func _restore_progress() -> void:
 		pit.by_foot = false
 		pit.open(true)
 	_set_mood(_mood_here(), 0.0)
+	add_child(_ash)
 
 
 func _physics_process(delta: float) -> void:
@@ -244,7 +249,7 @@ func _is_telling() -> bool:
 
 
 func _mood_here() -> int:
-	return 1 if _has_seen(&"dusus") else 2 if column() > COLUMN.orman else 0
+	return (3 if column() > COLUMN.kul else 1) if _has_seen(&"dusus") else 2 if column() > COLUMN.orman else 0
 
 
 ## Saat değişir: ışık, hava ve göğün rengi.
@@ -286,8 +291,11 @@ func _play_axe(delta: float) -> void:
 
 func _run_events() -> void:
 	var x := column()
-	if _mood != 1 and _mood != _mood_here():
-		_set_mood(_mood_here(), 3.0)
+	if (_mood != 1 or _has_seen(&"dusus")) and _mood != _mood_here():
+		_set_mood(_mood_here(), 3.0 if _mood_here() != 3 and _mood != 3 else ash_time)
+		if _mood == 3:
+			AudioManager.play_ambience(ash_ambience, ash_time)
+	_ash.amount = smoothstep(COLUMN.duz + 22.0, COLUMN.oba, x)
 	if x > COLUMN.cadir_yani and not GameManager.has_flag(TENT):
 		GameManager.set_flag(TENT)
 		if room == 0:
@@ -304,7 +312,7 @@ func _run_events() -> void:
 		_bury()
 	elif x > COLUMN.oba and taming.step != AtAlistirma.Step.GONE:
 		_say(GirisMetni.AT_URKTU, false)
-		taming.bolt((COLUMN.son + 30.0) * TILE)
+		taming.bolt((COLUMN.son + 48.0) * TILE)
 	elif x > COLUMN.son and not _is_telling():
 		_finish()
 	if player.borrowed == bow.bow and player.arrows <= 0 and not bridge.is_down and get_tree().get_nodes_in_group(&"projectiles").is_empty():
@@ -494,13 +502,24 @@ func _finish() -> void:
 	player.facing = 1
 	player.visual.set_facing(1)
 	player.visual.play(&"Run")
-	create_tween().tween_property(player, "global_position:x", player.global_position.x + 150.0, 1.9)
-	await get_tree().create_timer(1.5, false).timeout
+	# Kamera alp'in önüne geçer: kapı, tuğ ve dilek ağacı görünür
+	var rig := ObaVaris.RemoteCamera.new()
+	rig.setup(player, player.camera.get_screen_center_position())
+	add_child(rig)
+	rig.glide(gate_view + Player.CAMERA_REST, 3.0)
+	AudioManager.play_ambience(ash_ambience, 3.0)
+	AudioManager.play(&"oba_varis")
+	var goal := gate_view.x + ObaVaris.ENTER_X
+	var walk := create_tween()
+	walk.tween_property(player, "global_position:x", goal, absf(goal - player.global_position.x) / 92.0)
+	await walk.finished
+	player.visual.play(&"Idle")
+	await get_tree().create_timer(1.0, false).timeout
 	GameManager.leave_giris()
 	GameManager.set_flag(ObaVaris.FLAG)
 	UI.mark_giris_seen()
 	SaveManager.save_game()
-	ScreenFade.change_scene(GameManager.OBA)
+	ScreenFade.melt_scene(GameManager.OBA, 0.4 if UI.is_calm() else 1.6)
 
 
 # --- İpuçları -------------------------------------------------------------------------------------------------------

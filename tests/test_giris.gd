@@ -330,11 +330,16 @@ func _test_horse() -> void:
 	_check("sırttan yanan oba görünüyor", near.visible and near.z_index < hill.z_index)
 	await _ride(func() -> bool: return taming.step == 5, 600)
 	_check("Oba'nın ateşinde at ürküyor, alp iniyor", _p.horse == null)
+	var ends := {}
+	for pair: Array in [["OnBalbal", "Balbal1"], ["OnTug", "Tug1"], ["OnCadir", "BurntYurt1"], ["OnAgac", "TreeEntrance"], ["OnAtes", "Campfire1"], ["OnSur", "Palisade1"], ["OnSu", "Puddle1"]]:
+		ends[pair[1]] = _level.get_node(pair[0]).position
 	_game.goods["ok"] = 4
 	var oba: String = _game.OBA
 	await _until(func() -> bool: return current_scene != null and current_scene.scene_file_path == oba, 1500)
 	Input.action_release(&"move_right")
 	await _frames(20)
+	_check("Gözcü Sırtı'nın son karesi Oba'nın ilk karesiyle aynı kurulu (OT-209)", ends.keys().all(func(id: String) -> bool:
+			return ends[id] - current_scene.get_node(id).position == Vector2(12864, 160)))
 	_check("bölüm Oba'ya açılıyor", current_scene != null and current_scene.scene_file_path == oba)
 	await _until(func() -> bool: return not current_scene.player.input_locked, 1500)
 	_check("varış sahnesi bitti, bir daha oynamaz", not current_scene.player.input_locked and not _game.has_flag("giris:varis"))

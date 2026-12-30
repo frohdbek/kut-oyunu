@@ -14,6 +14,7 @@ const CLOSE_FRAME := Vector2(0, -30) ## Yakın çekimde ekranın ortası, alp'in
 var close_up := 0.0 ## Kısa sahnede alp'e yaklaşma payı, 0–1; kamera nerede olursa olsun alp'i ortalar
 var close_spot := Vector2.INF ## Verilirse yakın çekim alp yerine bu noktayı ortalar (kılıcın sahnesi)
 var wide := 0.0 ## Uzaklaşma payı, 0–1 (geniş arenalar)
+var is_steady := false ## Sahnede kamera yürünen yöne kaymaz
 var _look := 0.0
 
 @onready var _player: Player = owner
@@ -41,7 +42,7 @@ func half_view() -> Vector2:
 
 
 func _wanted_look() -> float:
-	if _player.state_machine.current.name == &"Spirit" or _player.is_dead():
+	if is_steady or _player.state_machine.current.name == &"Spirit" or _player.is_dead():
 		return 0.0
 	var is_moving := absf(_player.velocity.x) > _player.stats.move_speed * 0.5
 	var wish := signf(_player.velocity.x) * look_ahead if is_moving else _look
