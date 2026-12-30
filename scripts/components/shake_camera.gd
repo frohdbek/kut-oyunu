@@ -12,6 +12,7 @@ const WIDE := 0.74
 const CLOSE_FRAME := Vector2(0, -30) ## Yakın çekimde ekranın ortası, alp'in ayağına göre
 
 var close_up := 0.0 ## Kısa sahnede alp'e yaklaşma payı, 0–1; kamera nerede olursa olsun alp'i ortalar
+var close_spot := Vector2.INF ## Verilirse yakın çekim alp yerine bu noktayı ortalar (kılıcın sahnesi)
 var wide := 0.0 ## Uzaklaşma payı, 0–1 (geniş arenalar)
 var _look := 0.0
 
@@ -23,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	var center := get_screen_center_position() - offset
 	offset = GameFeel.shake_offset + Vector2(_inside_limits(_look), 0)
 	if close_up > 0.0:
-		offset = GameFeel.shake_offset + (_player.global_position + CLOSE_FRAME - center) * close_up
+		offset = GameFeel.shake_offset + ((_player.global_position + CLOSE_FRAME if close_spot == Vector2.INF else close_spot) - center) * close_up
 	zoom = Vector2.ONE * (lerpf(1.0, CLOSE_ZOOM, close_up) * lerpf(1.0, wide_zoom(), wide) + GameFeel.zoom_punch)
 
 

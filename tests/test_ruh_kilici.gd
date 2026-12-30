@@ -28,7 +28,8 @@ func _run() -> void:
 	_game.set_flag(_game.TALISMAN + "peri_yuzugu")
 	_check("eski kayıtta Tepegöz yenilmişse kılıç var", _player.spirit.has_blade())
 	await _frames(4)
-	_check("kılıç ruhun elinde görünüyor", _player.spirit.blade.visible)
+	_check("kılıç ruhun elinde görünüyor", _player.spirit.sprite.sprite_frames == _player.spirit.armed_frames)
+	_check("kılıç ayrı bir çizim değil, savuruşun kareleri de kılıçlı (OT-208)", not _player.spirit.has_node("Blade") and _player.spirit.armed_frames.has_animation(&"Cut_active"))
 
 	var log: Node2D = load("res://scenes/objects/traps/swinging_log.tscn").instantiate()
 	var spike: Node2D = load("res://scenes/objects/traps/stalactite.tscn").instantiate()

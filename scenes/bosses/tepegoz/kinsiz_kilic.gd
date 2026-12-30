@@ -2,20 +2,24 @@ class_name KinsizKilic
 extends Node2D
 ## Tepegöz'ün ölümünü getiren kınsız kılıç (Dede Korkut), arenanın ortasında kayaya gömülü (OT-144). Peri anası onu üç bağla
 ## duvara bağlamış. Her bağ devin bir formunda gevşer; ruh çözdükçe kılıç kayadan biraz daha çıkar, ışığı devi sersemletir.
-## Üçüncüsü çözülünce ara sahne: kılıç kayadan sıyrılır, ruha uçar, kuta geçer (`GameManager.SPIRIT_BLADE`). Başı ruh keser;
+## Üçüncüsü çözülünce ara sahne: kılıç kayadan sıyrılır, ruhun eline oturur, demiri kuta çözülür (`GameManager.SPIRIT_BLADE`). Başı ruh keser;
 ## o sırada beden vurulmaz, Tin azalmaz, ruh geri dönmez (`PlayerSpirit.is_kept`).
 
 enum Mode { BOUND, FREEING, CARRIED, SEVERING, GONE }
 
 const INTRO_SCENE := "res://scenes/ui/boss_intro.tscn" ## O an yüklenir (BossArena._new_intro)
+const MELT := preload("res://scenes/bosses/tepegoz/demir_cozulur.gdshader")
+const GRIP_IN_ART := Vector2(56, 22) ## Kabzanın kayadan çıkan kılıcın karesindeki yeri
 const GUARD_HEIGHT := 24.0 ## Bağsızken balçağın yarıktan yüksekliği, px
 const PULL := 7.0 ## Her bağda kılıcın çıktığı pay, px (duvardaki_kilic.gd `SHOWN`)
 
 @export var behead_range := 96.0 ## Ruh, dev bu kadar yakınken başını keser, px
 @export var tremble_time := 1.1 ## Son bağ çözülünce kayanın sarsılması, sn
 @export var rise_time := 0.7 ## Kayadan sıyrılıp havada durması, sn
-@export var flight_time := 0.5 ## Ruha uçuşu, sn
-@export var merge_time := 1.3 ## Ruhun kılıcı kaldırıp beklemesi, sn
+@export var flight_time := 0.8 ## Ruhun ellerine süzülüşü, sn
+@export var grip_time := 0.45 ## Ruh demiri tutar, kılıç gök rengine döner, sn
+@export var melt_time := 1.25 ## Demir kabzadan uca kuta çözülür, ruhun boyuna iner, sn
+@export var merge_time := 1.1 ## Ruhun kılıcı kaldırıp beklemesi, sn
 @export var raise_time := 0.55 ## Baş kesilmeden önce kılıcın kalkması, sn
 @export var light_color := Color(0.62, 0.9, 1.0)
 
@@ -27,6 +31,7 @@ var _form := 0
 var _attempt := 0 ## Savaş yeniden kurulunca yarım kalan sahne sürmez
 var _flying: AnimatedSprite2D
 var _intro: BossIntro
+var _zooming: Tween
 var _glint := 0.0
 
 @onready var blade: AnimatedSprite2D = $Blade
@@ -71,6 +76,10 @@ func restore() -> void:
 		_player.spirit.carries_blade = false
 		_player.spirit.pose = Spirit.Pose.NONE
 		_keep_player(false)
+	if _zooming != null and is_instance_valid(_player):
+		_zooming.kill()
+		_player.camera.set(&"close_up", 0.0)
+		_player.camera.set(&"close_spot", Vector2.INF)
 	_player = null
 	if is_instance_valid(_flying):
 		_flying.queue_free()
@@ -125,12 +134,19 @@ func _free_blade() -> void:
 		blade.play(&"Bos")
 		_take()
 		return
-	var total := tremble_time + rise_time + flight_time + merge_time
+	var total := tremble_time + rise_time + flight_time + grip_time + melt_time + merge_time
 	_intro = (load(INTRO_SCENE) as PackedScene).instantiate()
 	get_parent().add_child(_intro)
-	_intro.focus = Vector2(0, -20)
+	_intro.focus = Vector2(0, -34)
 	_intro.holds = true
 	_intro.play(self, _player, null, "", "", true, total)
+	# Ruh kılıcın yanına yükselir
+	var spirit := _player.spirit
+	var side := 1 if global_position.x >= spirit.global_position.x else -1
+	spirit.face(side)
+	create_tween().tween_property(spirit, "global_position", global_position + Vector2(-side * 50.0, -16.0), tremble_time) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_look_close(1.0, tremble_time)
 	AudioManager.play_at(&"sword_wake", global_position)
 	for i in 4:
 		_crumble(5 + i * 3)
@@ -151,35 +167,109 @@ func _free_blade() -> void:
 	get_parent().add_child(_flying)
 	_flying.global_position = global_position + Vector2(0, -30)
 	var rise := create_tween()
-	rise.tween_property(_flying, "global_position:y", global_position.y - 58.0, rise_time * 0.7) \
+	rise.tween_property(_flying, "global_position:y", global_position.y - 44.0, rise_time * 0.7) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await _wait(rise_time)
 	if mine != _attempt: return
-	# Ruha uçar; yaklaştıkça demiri erir, kut kalır
-	AudioManager.play_at(&"swing_heavy", _flying.global_position)
-	var spirit := _player.spirit
+	# Ruh ellerini uzatır; kılıç döner, ucu göğe bakarak avucuna oturur
 	var from := _flying.global_position
-	var turn := signf(spirit.global_position.x - from.x)
+	spirit.pose = Spirit.Pose.TAKE
+	var hand := spirit.global_position + Vector2(side * Spirit.GRASP.x, Spirit.GRASP.y)
+	# Dönüş artık kabzanın çevresindedir
+	_flying.offset = -GRIP_IN_ART
+	_flying.position += GRIP_IN_ART - Vector2(56, 58)
+	from = _flying.global_position
+	AudioManager.play_at(&"swing_heavy", from)
 	var flight := create_tween()
 	flight.tween_method(func(t: float) -> void:
 			if not is_instance_valid(_flying): return
-			var bow := Vector2(0, -34.0 * sin(t * PI))
-			_flying.global_position = from.lerp(spirit.global_position, t) + bow
-			_flying.rotation = turn * t * TAU
-			_flying.scale = Vector2.ONE * lerpf(1.0, 0.6, t)
-			_flying.modulate = Color.WHITE.lerp(Color(1.4, 2.2, 3.0, 0.8), t)
-			, 0.0, 1.0, flight_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			_flying.global_position = from.lerp(hand, t) + Vector2(0, -26.0 * sin(t * PI))
+			_flying.rotation = -side * (PI - deg_to_rad(4.0)) * smoothstep(0.1, 1.0, t)
+			, 0.0, 1.0, flight_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await _wait(flight_time)
 	if mine != _attempt: return
+	# Kavrar: kapanan elin ağırlığı, demir soğur
+	_flying.stop()
+	_flying.z_index = spirit.z_index + 1
+	var iron := ShaderMaterial.new()
+	iron.shader = MELT
+	iron.set_shader_parameter(&"cold", 0.0)
+	iron.set_shader_parameter(&"gone", 0.0)
+	_flying.material = iron
+	GameFeel.hit_stop(5)
+	GameFeel.shake(3.0)
+	for turn: int in [-1, 1]:
+		GameFeel.spawn_particles(get_parent(), hand, turn, light_color, 8)
+	AudioManager.play_at(&"equip", hand)
+	AudioManager.play_at(&"sword_wake", hand)
+	create_tween().tween_property(iron, "shader_parameter/cold", 1.0, grip_time)
+	await _wait(grip_time)
+	if mine != _attempt: return
+	# Çözülür: demirin altından ruhun kendi kılıcı çıkar
+	mode = Mode.CARRIED
+	spirit.carries_blade = true
+	spirit.pose = Spirit.Pose.GRIP
+	AudioManager.play_at(&"kut_goc", hand)
+	var melt := create_tween()
+	melt.tween_method(func(t: float) -> void:
+			if not is_instance_valid(_flying): return
+			_flying.scale = Vector2.ONE * lerpf(1.0, 0.6, smoothstep(0.0, 0.55, t))
+			iron.set_shader_parameter(&"gone", smoothstep(0.12, 1.0, t))
+			, 0.0, 1.0, melt_time)
+	for i in 10:
+		var front := hand + Vector2(side * 2.0, -44.0 * i / 9.0)
+		GameFeel.spawn_particles(get_parent(), front, [-1, 1][i % 2], light_color, 3)
+		await _wait(melt_time / 10.0)
+		if mine != _attempt: return
 	_flying.queue_free()
-	_take()
+	# Kaldırır: kılıç artık onun parçasıdır, ışığı onunla atar
 	spirit.pose = Spirit.Pose.RAISED
 	GameFeel.moment(6.0)
 	AudioManager.play_at(&"sword_kut", spirit.global_position)
-	GameFeel.burst(get_parent(), spirit.global_position + Vector2(0, -10), light_color)
-	await _wait(merge_time)
+	_draw_ring(hand + Vector2(-side * 2.0, -40.0))
+	await _wait(merge_time * 0.6)
+	if mine != _attempt: return
+	_look_close(0.0, merge_time * 0.4)
+	await _wait(merge_time * 0.4)
 	if mine != _attempt: return
 	spirit.pose = Spirit.Pose.NONE
+
+
+## Kamera kayaya ve ruha yaklaşır, sahne biterken geri çekilir.
+func _look_close(amount: float, time: float) -> void:
+	var camera := _player.camera as ShakeCamera
+	if camera == null or UI.is_calm():
+		return
+	if _zooming != null:
+		_zooming.kill()
+	camera.close_spot = global_position + Vector2(0, -34)
+	_zooming = create_tween()
+	_zooming.tween_property(camera, "close_up", amount, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if amount <= 0.0:
+		_zooming.tween_callback(func() -> void: camera.close_spot = Vector2.INF)
+
+
+## Kut kılıca yerleşti: gök renginde iki halka açılır, sönerken incelir.
+func _draw_ring(at: Vector2) -> void:
+	for i in 2:
+		var ring := Line2D.new()
+		ring.closed = true
+		for k in 28:
+			ring.add_point(Vector2.from_angle(k * TAU / 28.0) * 10.0)
+		ring.default_color = Color(light_color * 1.5, 0.0)
+		ring.width = 0.6
+		ring.z_index = 12
+		get_parent().add_child(ring)
+		ring.global_position = at
+		var open := ring.create_tween()
+		open.tween_interval(i * 0.16)
+		open.tween_callback(func() -> void: ring.default_color.a = 0.9)
+		open.tween_property(ring, "scale", Vector2.ONE * (7.0 - i * 2.0), 0.75).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+		open.parallel().tween_property(ring, "default_color:a", 0.0, 0.75)
+		open.parallel().tween_property(ring, "width", 0.12, 0.75)
+		open.tween_callback(ring.queue_free)
+	for turn: int in [-1, 1, -1, 1]:
+		GameFeel.spawn_particles(get_parent(), at, turn, light_color, 7)
 
 
 ## Kılıç artık ruhun.

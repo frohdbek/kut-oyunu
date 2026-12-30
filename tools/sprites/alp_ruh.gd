@@ -45,10 +45,20 @@ func render(p: Dictionary) -> Image:
 		for x in range(4, frame_size.x - 4):
 			var color := solid.get_pixel(x - shift, y)
 			# Aşağı indikçe pikseller seyrelir.
-			if color.a == 0.0 or fposmod(x * 0.618 + y * 0.382 + p.wave, 1.0) < depth * 0.85:
+			if color.a == 0.0 or _keeps(color) or fposmod(x * 0.618 + y * 0.382 + p.wave, 1.0) < depth * 0.85:
 				continue
 			image.set_pixel(x, y, _ghost(color, depth))
+	for y in frame_size.y:
+		for x in frame_size.x:
+			var color := solid.get_pixel(x, y)
+			if color.a > 0.0 and _keeps(color):
+				image.set_pixel(x, y, Color(color, 0.95))
 	return image
+
+
+## Ruhla birlikte dağılmayan renkler (alp_ruh_kilic.gd).
+func _keeps(_color: Color) -> bool:
+	return false
 
 
 func _ghost(color: Color, depth: float) -> Color:

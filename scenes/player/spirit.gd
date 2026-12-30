@@ -3,8 +3,14 @@ extends CharacterBody2D
 ## Alp'in bedeninden ayrılan kutu. Uçar, ruh perdelerinden geçer; duvarlardan geçemez.
 ## Ne zaman çıkıp döneceğine oyuncunun Spirit durumu karar verir.
 
-## Ara sahnede ruhun duruşu: NONE oyuncuda, STILL kıpırtısız, RAISED kılıcı göğe kaldırmış, SWING biçiyor (KinsizKilic).
-enum Pose { NONE, STILL, RAISED, SWING }
+## Ara sahnede ruhun duruşu: NONE oyuncuda, STILL kıpırtısız, TAKE ellerini kılıca uzatmış, GRIP iki eliyle önünde tutuyor,
+## RAISED göğe kaldırmış, SWING biçiyor (KinsizKilic).
+enum Pose { NONE, STILL, TAKE, GRIP, RAISED, SWING }
+
+const POSES: Dictionary[Pose, StringName] = {Pose.STILL: &"Idle", Pose.TAKE: &"Take", Pose.GRIP: &"Grip", Pose.RAISED: &"Raised", Pose.SWING: &"Cut_active"}
+const FOOT := Vector2(48, 76) ## Çizimlerin ayak noktası; ruhun yeri bunun 28 px üstüdür
+const ARMED_FOOT := Vector2(68, 104)
+const GRASP := Vector2(9, 0) ## GRIP duruşunda kabzanın yeri
 
 const CORD_STEP := 7.0
 
@@ -15,6 +21,7 @@ const CORD_STEP := 7.0
 @export var reach := 42.0 ## Kut koparma ve mühür çözme mesafesi, px
 @export var rip_time := 0.32 ## Koparırken yerinde durma süresi, sn
 @export var blade_attack: AttackData ## Ruh kılıcının vuruşu
+@export var armed_frames: SpriteFrames ## Kılıç elindeyken bütün kareler (alp_ruh_kilic.gd)
 @export var cut_reach := 40.0 ## Kılıç bu kadar yakındaki ipi, dikeni, sarkıtı keser, px
 @export var chest := Vector2(0, -24) ## Bağın bedendeki yeri
 @export var cord_color := Color(0.55, 0.85, 1.0, 0.75)
@@ -27,10 +34,10 @@ var carries_blade := false ## Kınsız kılıcı kayasından aldı; Tepegöz öl
 var pose := Pose.NONE:
 	set(value):
 		pose = value
-		_pose_time = 0.0
+		if is_node_ready():
+			_dress()
 
 var cord := 1.0 ## Bağın bedenden kalan payı; dördüncü sonda kopunca 0'a iner
-var _pose_time := 0.0
 var _time := 0.0
 var _facing := 1
 var _rip_left := 0.0
@@ -39,15 +46,14 @@ var _drag := Vector2.ZERO ## Bu karede ruhu çeken kuvvet (Kara Kız)
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var body: Player = owner
 @onready var hitbox: Hitbox = $BladeHit
-@onready var blade: AnimatedSprite2D = $Blade
+@onready var _bare_frames: SpriteFrames = sprite.sprite_frames
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	_pose_time += delta
 	if visible:
 		queue_redraw()
-		_place_blade()
+		_dress()
 
 
 func _draw() -> void:
@@ -76,7 +82,8 @@ func hold_still() -> void:
 	velocity = Vector2.ZERO
 	target = null
 	hitbox.cancel()
-	sprite.play(&"Rip" if pose == Pose.RAISED or pose == Pose.SWING else &"Idle")
+	_dress()
+	sprite.play(POSES.get(pose, &"Idle"))
 
 
 func face(direction: int) -> void:
@@ -118,7 +125,9 @@ func fly(delta: float) -> void:
 	if not is_zero_approx(wish.x):
 		sprite.flip_h = wish.x < 0.0
 		_facing = 1 if wish.x > 0.0 else -1
-	if _rip_left <= 0.0:
+	if hitbox.phase != Hitbox.Phase.IDLE:
+		_show_cut()
+	elif _rip_left <= 0.0:
 		sprite.play(&"Fly" if wish.length() > 0.2 else &"Idle")
 	target = _find_target()
 
@@ -208,35 +217,36 @@ func _is_clear(to: Vector2) -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
-func _place_blade() -> void:
-	blade.visible = has_blade()
-	if not blade.visible:
+## Kılıç ayrı bir çizim değildir: elindeyken ruhun bütün kareleri kılıçlı sayfadan gelir.
+func _dress() -> void:
+	var wanted := armed_frames if has_blade() or pose == Pose.TAKE or pose == Pose.GRIP else _bare_frames
+	if sprite.sprite_frames == wanted:
 		return
-	var angle := -0.7 + sin(_time * 3.0) * 0.06 # Omzunda taşır
-	match hitbox.phase:
-		Hitbox.Phase.WINDUP:
-			angle = lerpf(-0.7, -1.5, hitbox.progress())
-		Hitbox.Phase.ACTIVE:
-			angle = lerpf(-1.5, 2.2, ease(hitbox.progress(), 0.5))
-		Hitbox.Phase.RECOVERY:
-			angle = lerpf(2.2, -0.7, hitbox.progress())
-	match pose:
-		Pose.RAISED:
-			angle = lerpf(-0.7, 0.12, ease(minf(_pose_time * 3.0, 1.0), 0.4)) + sin(_time * 22.0) * 0.02
-		Pose.SWING:
-			angle = lerpf(-0.9, 2.5, ease(minf(_pose_time * 7.0, 1.0), 0.4))
-	blade.position = Vector2(_facing * 9.0, -7.0 if pose == Pose.RAISED else 0.0)
-	blade.rotation = (angle + PI) * _facing # Çizimde uç aşağıdadır
+	var id := sprite.animation
+	var at := sprite.frame
+	sprite.sprite_frames = wanted
+	sprite.offset = Vector2(0, 28) - (ARMED_FOOT if wanted == armed_frames else FOOT)
+	sprite.play(id if wanted.has_animation(id) else &"Idle")
+	sprite.frame = at
+
+
+## Savuruşun karesi vuruşun evresini izler.
+func _show_cut() -> void:
+	var id: StringName = {Hitbox.Phase.WINDUP: &"Cut_windup", Hitbox.Phase.ACTIVE: &"Cut_active", Hitbox.Phase.RECOVERY: &"Cut_recovery"}[hitbox.phase]
+	if sprite.animation != id:
+		sprite.play(id)
+		sprite.pause()
+	sprite.frame = mini(int(hitbox.progress() * sprite.sprite_frames.get_frame_count(id)), sprite.sprite_frames.get_frame_count(id) - 1)
 
 
 func _draw_slash() -> void:
-	if hitbox.phase != Hitbox.Phase.ACTIVE and hitbox.phase != Hitbox.Phase.RECOVERY:
+	if pose != Pose.NONE or hitbox.phase != Hitbox.Phase.ACTIVE and hitbox.phase != Hitbox.Phase.RECOVERY:
 		return
 	var fade := 1.0 if hitbox.phase == Hitbox.Phase.ACTIVE else 1.0 - hitbox.progress()
 	var points := PackedVector2Array()
 	for i in 15:
 		var turn := lerpf(-1.5, 2.2, i / 14.0)
-		points.append(Vector2(_facing * 9.0, 0.0) + Vector2(sin(turn) * _facing, -cos(turn)) * 32.0)
+		points.append(Vector2(_facing * 8.0, -2.0) + Vector2(sin(turn) * _facing, -cos(turn)) * 37.0)
 	for i in 14:
 		draw_line(points[i], points[i + 1], Color(target_color, fade * (0.15 + 0.75 * i / 14.0)), 1.0 + 3.0 * sin(i / 14.0 * PI))
 

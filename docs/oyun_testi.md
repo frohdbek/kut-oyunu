@@ -327,7 +327,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 
 **3. Sahneler**
 - [x] **OT-207** Ulu Arçura'nın kendi girişi, Yelbegen'in ormandan gelişi.
-- [ ] **OT-208** Kınsız Kılıç ruhun eline otursun, kısa ara sahne.
+- [x] **OT-208** Kınsız Kılıç ruhun eline otursun, kısa ara sahne.
 - [ ] **OT-209** Yangın ormanından Oba'ya yumuşak geçiş.
 
 **4. Giriş**

@@ -105,7 +105,7 @@ func _shown() -> String:
 func _cached_alps() -> int:
 	var count := 0
 	for file in ResourceLoader.list_directory("res://assets/sprites/"):
-		if file.begins_with("alp_") and file.ends_with("_frames.tres") and file != "alp_ruh_frames.tres":
+		if file.begins_with("alp_") and file.ends_with("_frames.tres") and not file.begins_with("alp_ruh"):
 			count += int(ResourceLoader.has_cached("res://assets/sprites/" + file))
 	return count
 

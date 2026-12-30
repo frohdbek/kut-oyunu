@@ -25,6 +25,7 @@ var _characters := {
 	alp_uzun = "res://tools/sprites/alp_uzun.gd",
 	alp_uzun_once = "res://tools/sprites/alp_uzun_once.gd",
 	alp_ruh = "res://tools/sprites/alp_ruh.gd",
+	alp_ruh_kilic = "res://tools/sprites/alp_ruh_kilic.gd",
 	kara_golge = "res://tools/sprites/kara_golge.gd",
 	kalkanli_golge = "res://tools/sprites/kalkanli_golge.gd",
 	abasi_okcu = "res://tools/sprites/abasi_okcu.gd",
