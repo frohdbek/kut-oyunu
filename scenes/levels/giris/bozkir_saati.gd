@@ -31,6 +31,8 @@ var backdrop: Node ## Boşsa bölümün kendi arka planı; Gözcü Sırtı'nın 
 var asleep := 0.0 ## Oba uykuya daldıkça ocaklar söner, 0–1
 var distance := 0.0 ## Alp'in obadan uzaklığı, 0–1
 
+var bend := Viraj.new() ## Nöbet yerine varmadan yol döner; ufuk yansısına döner, oba yeniden doğuda belirir
+
 var _time := 0.0
 
 @onready var _back: Node = backdrop if backdrop != null else owner.get_node(^"Background")
@@ -48,13 +50,19 @@ var _time := 0.0
 
 const SMOKES: Array[Vector2] = [Vector2(-118, 30), Vector2(-66, 12), Vector2(12, 10), Vector2(68, 13), Vector2(-34, -6), Vector2(46, -7), Vector2(110, 22)] ## Işığı yanan çadırların tündükleri
 
+var _mirror: Sprite2D ## Dağın dönemeçten sonraki yansıması
 var _marks := Node2D.new() ## Duman ve kapı ışıkları çadırların önünde çizilir
 
 
 func _ready() -> void:
 	process_priority = 200 # Kameradan sonra
+	add_child(bend)
+	bend.setup(_back, NobetYeri.BEND.x, NobetYeri.BEND.y, ["Far", "Near", "Middle"])
 	add_child(_marks)
 	_marks.draw.connect(_draw_marks)
+	_mirror = massif.duplicate()
+	_mirror.flip_h = true
+	massif.add_sibling(_mirror)
 
 
 func _process(delta: float) -> void:
@@ -71,14 +79,19 @@ func _process(delta: float) -> void:
 		return
 	var slide := slide_share * (1.0 - exp(-distance * length / oba_slide)) + (1.0 - slide_share) * distance
 	var middle_of_view := camera.get_screen_center_position()
-	oba.global_position = middle_of_view + oba_from.lerp(oba_to, slide)
+	var swing := Vector2((float(bend.turn > 0.74) - bend.turn) * Viraj.SWEEP, 0.0) # Batıdan çıkan oba, dönemecin sonunda yeniden doğudan gelir
+	oba.global_position = middle_of_view + oba_from.lerp(oba_to, slide) + swing
 	oba.scale = Vector2.ONE * lerpf(1.0, oba_shrink, slide)
-	massif.global_position = middle_of_view + massif_from.lerp(massif_to, slide)
+	massif.global_position = middle_of_view + massif_from.lerp(massif_to, slide) - Vector2(bend.turn * Viraj.SWEEP, 0.0)
+	_mirror.visible = bend.turn > 0.0 # Dağ geniştir: eskisi soldan çıkarken yansıması sağdan girer
+	_mirror.global_position = massif.global_position + Vector2(Viraj.SWEEP, 0.0)
+	_mirror.scale = massif.scale
 	massif.scale = Vector2.ONE * lerpf(1.0, massif_shrink, slide)
 	var tint := oba_tints.sample(hour)
 	var fog := haze * far.modulate
 	skirt.modulate = tint.darkened(0.3 * (1.0 - slide)).lerp(fog, slide * 0.26).lerp(night_yurts, 0.55 * smoothstep(0.8, 1.0, hour)) # Ak keçe ay ışığında seçilir
 	massif.modulate = tint.lerp(fog, 0.12 + slide * 0.14)
+	_mirror.modulate = massif.modulate
 	middle.modulate = near_tints.sample(hour)
 	var geese := _back.get_node_or_null(^"Geese") as CanvasItem
 	if geese != null: # Kuşlar karanlıkta konar

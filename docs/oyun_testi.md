@@ -332,7 +332,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 
 **4. Giriş**
 - [x] **OT-210** Domuz tarlayı eşelerken görülsün.
-- [ ] **OT-211** Nöbet yerine ve obaya virajı dönmüş gibi geçiş.
+- [x] **OT-211** Nöbet yerine ve obaya virajı dönmüş gibi geçiş.
 - [ ] **OT-212** Ruh duvarları sihirli geçit olsun.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)

@@ -23,13 +23,15 @@ extends Node2D
 @export var near_from := 4800.0 ## Öndeki tepenin ardından yükselmeye başladığı ve yerine oturduğu x, px
 @export var near_to := 5760.0
 @export var near_depth := 128.0 ## Başta tepenin bu kadar altındadır, px
-@export var near_leave := Vector2(12500, 13000) ## Bu aralıkta oba biraz daha büyür, doğuya kayıp ekrandan çıkar, px
+@export var near_leave := Vector2(12420, 13040) ## Yolun dönemeci: oba biraz daha büyür, ufukla birlikte doğuya kayıp ekrandan çıkar, px
 @export var near_hill: Node2D ## Obanın ardından yükseldiği karaltı tepe
 @export var hill_scroll := 0.09
 @export var hill_horizon := 58.0 ## Tepenin sırtı ekran ortasından bu kadar aşağıda, px
 
 var lit := 1.0 ## Ocakların ışığı; kutları çekilince söner
 var burning := 0.0 ## 0 ocak ışıkları, 1 yangın
+
+var bend := Viraj.new() ## Dönemece kadar ufuk yansımadır, Oba'nın kapısında kendisidir
 
 var _time := 0.0
 var _marks := Node2D.new()
@@ -46,6 +48,8 @@ func _ready() -> void:
 	add_child(_marks)
 	_marks.draw.connect(_draw_marks)
 	add_child(_souls)
+	add_child(bend)
+	bend.setup(owner.get_node(^"Background"), near_leave.y, near_leave.x, ["Mountains", "Ridge", "Steppe"])
 
 
 func _process(delta: float) -> void:
@@ -61,8 +65,8 @@ func _process(delta: float) -> void:
 	oba.modulate.a = 1.0 - smoothstep(0.0, 0.5, share)
 	if near != null:
 		near.visible = share > 0.0
-		var leaving := smoothstep(near_leave.x, near_leave.y, center.x)
-		var slide := leaving * leaving * 520.0
+		var leaving := 1.0 - bend.turn
+		var slide := leaving * Viraj.SWEEP
 		near.scale = Vector2.ONE * (1.0 + leaving * 0.25)
 		near.visible = near.visible and leaving < 1.0
 		near.global_position = center + Vector2((near_anchor - center.x) * near_scroll + slide, near_horizon + (1.0 - share) * near_depth)

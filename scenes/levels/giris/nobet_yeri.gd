@@ -2,16 +2,16 @@ class_name NobetYeri
 extends Node2D
 ## Gözcünün nöbet yeri: kule, çadır, çentikli direk, bezli ardıç, yay askısı ve batısındaki geçilmez orman.
 ## Gün batımının sonunda da Gözcü Sırtı'nın başında da aynı yerde durur, düğümün yeri bölümün (0, 0) noktasıdır.
-## Uzaktan bakınca ufukta küçük durur; alp yaklaştıkça büyür, yolun kıyısına iner ve ateşe varınca kendi yerine oturur.
+## Uzaktan bakınca ufukta küçük durur; alp yaklaştıkça biraz büyür. Dönemeçte (`BEND`) ufukla birlikte sola kayıp ekrandan çıkar,
+## yol döndükten sonra gerçeği yolun üstünde karşısına çıkar (OT-211).
 
 const FIRE := Vector2(120, 320)
+const BEND := Vector2(2700, 1000) ## Yolun dönemeci, ekranın ortası, px
 const KINDLE_TIME := 2.2 ## Uzaktan görülen ateşin tutuşması, sn
 
-@export var near := 140.0 ## Ateş ekranın ortasına bu kadar yakınken her şey kendi yerindedir, px
-@export var span := 30.0 ## Uzaklaştıkça ateşin ekranda daha ne kadar kayacağı, px
+@export var far_x := -168.0 ## Ufuktaki ateşin ekran ortasından uzaklığı, px
 @export var depth := 1100.0 ## Küçülmenin hızı: bu kadar ötede yarı boyda, px
 @export var horizon := 41.0 ## Ufkun ekran ortasından aşağıda oluşu, px
-@export var crest := 47.0 ## Yolun ardındaki sırtın üstü, ekran ortasından aşağıda, px
 @export var far_tint := Color(0.5, 0.42, 0.56)
 @export var smoke := Color(0.62, 0.58, 0.68, 0.3)
 @export var turn_at := -176.0 ## Ormana bu kadar sokulan alp döner, px
@@ -55,11 +55,10 @@ func _process(delta: float) -> void:
 	var gap := center.x - FIRE.x
 	var size := 1.0
 	var at := FIRE
-	if gap > near:
-		size = 1.0 / (1.0 + (gap - near) / depth)
-		at.x = center.x - near - span * (1.0 - exp(-(gap - near) / span))
-		at.y = center.y + lerpf(horizon, crest, minf(size / 0.6, 1.0)) # Uzakta ufkun sırtında, yaklaşınca yolun kıyısında
-		at.y = lerpf(at.y, FIRE.y, smoothstep(0.6, 1.0, size))
+	var turn := Viraj.share(center.x, BEND.x, BEND.y)
+	if turn < 0.5:
+		size = 1.0 / (1.0 + gap / depth) * (1.0 + turn * 0.6)
+		at = center + Vector2(far_x - turn * Viraj.SWEEP, horizon)
 	var place := Transform2D(0.0, Vector2.ONE * size, 0.0, at - FIRE * size)
 	var is_far := size < 0.6
 	var tint := far_tint.lerp(Color.WHITE, smoothstep(0.15, 0.95, size))
