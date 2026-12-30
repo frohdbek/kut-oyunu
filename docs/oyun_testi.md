@@ -308,7 +308,32 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-188** Yazı: başlık New Rocker, menü ve eşya açıklaması Fira Sans Condensed, konuşma Alegreya (B, konuşması A).
 - [x] **OT-196** Yanan çadır ve orman ateşleri tek kütle alev; içeriden ışık, kara duman, çöken iskelet.
 - [x] **OT-197** Yarıda kesilen kayıt: eski kodda 120 ölümün 26'sında kayıt gidiyordu, yenisinde 0. Ayar dosyası da korunuyor.
-- [ ] **OT-189** İngilizce.
+- [x] **OT-189** İngilizce.
+
+## 33. OYNAYIŞ NOTLARI (6. tur, KUT-hikaye-29)
+
+**1. Hatalar**
+- [ ] **OT-198** İzlenen sahne kayda bağlı olsun, Yeni Oyun'da hepsi yeniden çıksın.
+- [ ] **OT-199** Kara Kuş'un üçüncü formu: blok ya da savuşturmadan sonra vurulamayan kuş.
+- [ ] **OT-200** Kırık Yay bir kez alınsın, F ile geri gelsin, köprüden sonra tamamen gitsin.
+- [ ] **OT-201** Bayterek'in girişine duvar ve görünür geçit.
+- [ ] **OT-202** Demir Kuyak'tan önceki sarkıt düşmanın değil oyuncunun üstüne düşsün.
+
+**2. Dövüş**
+- [ ] **OT-203** Boss ve mini bossların kırmızı saldırısı bloklanmasın, takla kurtarsın; küçük atışlar kırmızı parlamasın.
+- [ ] **OT-204** Büyüler güçlensin.
+- [ ] **OT-205** Alp'in geri savrulması üç kademe olsun.
+- [ ] **OT-206** Albastı %30, Yelbegen %15 büyüsün.
+
+**3. Sahneler**
+- [ ] **OT-207** Ulu Arçura'nın kendi girişi, Yelbegen'in ormandan gelişi.
+- [ ] **OT-208** Kınsız Kılıç ruhun eline otursun, kısa ara sahne.
+- [ ] **OT-209** Yangın ormanından Oba'ya yumuşak geçiş.
+
+**4. Giriş**
+- [ ] **OT-210** Domuz tarlayı eşelerken görülsün.
+- [ ] **OT-211** Nöbet yerine ve obaya virajı dönmüş gibi geçiş.
+- [ ] **OT-212** Ruh duvarları sihirli geçit olsun.
 
 ## SONRAYA KALANLAR (yapma, sadece listeye ekle)
 
