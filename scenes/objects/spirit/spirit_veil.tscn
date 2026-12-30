@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/objects/spirit/spirit_veil.gd" id="1"]
 
 [node name="SpiritVeil" type="StaticBody2D"]
-z_index = 2
+z_index = -1
 collision_layer = 32
 collision_mask = 0
 script = ExtResource("1")

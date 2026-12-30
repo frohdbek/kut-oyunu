@@ -1,6 +1,7 @@
 [gd_scene format=4]
 
 [ext_resource type="Script" path="res://scenes/levels/level.gd" id="1_mnrlh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/perde_kemeri_ulu_lit.tres" id="kemer_ulu"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="2_la4vg"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/kurgan.wav" id="3_o8v4x"]
 [ext_resource type="PackedScene" path="res://scenes/levels/tamu/tamu_background.tscn" id="4_v0uf7"]
@@ -861,7 +862,12 @@ load_image = "res://assets/sprites/terazi_kilic_lit.tres"
 
 [node name="TeraziPerdesi" parent="." unique_id=516907126 instance=ExtResource("57_yso5o")]
 position = Vector2(128, 1872)
-size = Vector2(10, 96)
+size = Vector2(46, 96)
+glow = 0.2
+arch = ExtResource("kemer_ulu")
+arch_foot = Vector2(56, 126)
+opening = Vector2(19, 84)
+crown = 28.0
 
 [node name="TeraziDugumu" parent="." unique_id=1931845913 node_paths=PackedStringArray("bound") instance=ExtResource("15_1hjn6")]
 position = Vector2(320, 1824)
