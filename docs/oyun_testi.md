@@ -321,7 +321,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 
 **2. Dövüş**
 - [x] **OT-203** Boss ve mini bossların kırmızı saldırısı bloklanmasın, takla kurtarsın; küçük atışlar kırmızı parlamasın.
-- [ ] **OT-204** Büyüler güçlensin.
+- [x] **OT-204** Büyüler güçlensin.
 - [ ] **OT-205** Alp'in geri savrulması üç kademe olsun.
 - [ ] **OT-206** Albastı %30, Yelbegen %15 büyüsün.
 
@@ -542,3 +542,20 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **Tepegöz'ün üçüncü kademesi** şimdiki gibi kaldı: dev diz çökünce açılır (kullanıcı onayı).
 
 ## Ertelenenler
+
+## Kararlar (6. tur)
+- **OT-198:** İzlenen sahneler artık ayarlarda tutulmaz, yalnızca kayıttadır. Açılış sahnesi de her Yeni Oyun'da oynar (tek basış geçer)
+- **OT-199:** İki ayrı takılma vardı: savuşturulan ay süzülüşünden sonra gece açık kalıyordu, bir de sersemleyen kuş süresi dolduğunda aynı anda yine çöküp hiç kalkmıyordu
+- **OT-201:** Batıda ak kabuklu duvar ve kök kapısı, gövdenin iki yanındaki açıklıkta yapraklı kök kemeri, doğuda duvar
+- **OT-203:** Altın yıldız savuşturulur, gümüş yıldız yalnızca kalkanla tutulur, kızıl yalnızca taklayla kaçılır. Domuz at üstünde dövüşülür: kızılı orada zıplayarak aşılır. Aşçıbaşı'nın çevirmesi 0,42 yerine 0,24 sn sürer (takla kurtarsın)
+- **OT-204:** Tam isabet, kılıcın ağır vuruşu 42 iken. Boss ve mini boss'a büyünün %70'i işler; Alazlama ruhani yaratığı 4 yerine 1,6 kat yakar (temel hasarı dört kat arttı)
+
+| Büyü | Önce | Sonra | Ağır vuruşa oranı |
+|---|---|---|---|
+| Alazlama | 18 | 78 | 1,86 |
+| Böri Çağrısı | 36 | 98 | 2,33 |
+| Davul (üç vuruş) | 7 | 40 | 0,95 |
+| Yel Soluğu | 1 | 18 | 0,43 |
+| Yel Soluğu, duvara çarpınca | 11 | 46 | 1,10 |
+| Aba Töz (üç pençe) | 24 | 60 | 1,43 |
+| Kut Çekme | 23 | 23 | can çeker, vurmaz |

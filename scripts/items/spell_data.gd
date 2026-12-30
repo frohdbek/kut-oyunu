@@ -101,6 +101,6 @@ func _strike_around(player: Player, blow: AttackData, beat := 0) -> void:
 		if not _reaches(player, enemy.hurtbox.global_position):
 			continue
 		var side := 1 if enemy.hurtbox.global_position.x >= player.global_position.x else -1
-		SpellEffect.strike_with(player, enemy, blow, side, spirit_bonus if enemy.stats.is_spirit else 1.0)
+		SpellEffect.strike_with(player, enemy, blow, side, spirit_bonus if enemy.stats.is_spirit and enemy is not Boss else 1.0)
 		if effect == Effect.DRUM and beat < 2:
 			enemy.rattle(beat == 1)

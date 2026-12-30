@@ -53,7 +53,7 @@ func tick(delta: float) -> void:
 		var side := 1 if away.x >= 0.0 else -1
 		if absf(absf(away.x) - spell.radius) <= EDGE + enemy.body_size().x * 0.5 and _burnt.get(enemy.get_instance_id(), 0.0) <= age:
 			_burnt[enemy.get_instance_id()] = age + spell.tick_time
-			strike(enemy, spell.follow_attacks[0], side, spell.spirit_bonus if enemy.stats.is_spirit else 1.0)
+			strike(enemy, spell.follow_attacks[0], side, spell.spirit_bonus if enemy.stats.is_spirit and enemy is not Boss else 1.0)
 		if enemy.stats.is_spirit and enemy is not Boss and not enemy.is_dead() and absf(away.x) < spell.radius + EDGE:
 			enemy.move_and_collide(Vector2(side * PUSH_SPEED * delta, 0.0))
 	if not is_calm() and randf() < delta * 14.0:

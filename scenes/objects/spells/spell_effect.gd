@@ -3,6 +3,7 @@ extends Node2D
 ## Kam yeteneklerinin dünyadaki etkisinin tabanı: düşman arar, vurur, kendi ışığını yakar, sönerek gider.
 ## Donmada ve ağır çekimde durur (`tick`). Karanlık bölümde de görünsün diye ortam renginin tersiyle parlar (`shine`).
 
+const BOSS_SHARE := 0.7 ## Boss'a büyünün bu kadarı işler: savaş yalnız büyüyle bitmesin
 const LIGHT := preload("res://assets/sprites/light.png")
 
 var player: Player
@@ -52,7 +53,7 @@ func strike(enemy: Enemy, attack: AttackData, direction: int, bonus := 1.0) -> H
 static func strike_with(by: Player, enemy: Enemy, attack: AttackData, direction: int, bonus := 1.0) -> Hurtbox.Result:
 	var hit := HitInfo.new()
 	hit.attack = attack
-	hit.damage = attack.damage * by.hitbox.power * bonus
+	hit.damage = attack.damage * by.hitbox.power * bonus * (BOSS_SHARE if enemy is Boss or not enemy.once_id.is_empty() else 1.0)
 	hit.direction = direction
 	var result := enemy.hurtbox.receive(hit)
 	if result != Hurtbox.Result.IGNORED:
