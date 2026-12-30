@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/giris/alp_cadiri.tscn" id="38_45r7w"]
 [ext_resource type="PackedScene" path="res://scenes/levels/giris/orman_siniri.tscn" id="39_o48d3"]
 [ext_resource type="PackedScene" path="res://scenes/objects/world/bozkir_kuslari.tscn" id="39_p2kn8"]
+[ext_resource type="PackedScene" path="res://scenes/objects/giris/tarla.tscn" id="40_3uxep"]
 [ext_resource type="PackedScene" path="res://scenes/levels/giris/nobet_yeri.tscn" id="40_o48d3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="50_55f7u"]
 [ext_resource type="PackedScene" path="res://scenes/ui/rest_menu.tscn" id="52_v4m6a"]
@@ -454,6 +455,11 @@ position = Vector2(27724, 416)
 
 [node name="DoguOrmani" parent="." unique_id=468219723 instance=ExtResource("39_o48d3")]
 position = Vector2(27900, 416)
+
+[node name="Tarla" parent="." unique_id=1290334722 instance=ExtResource("40_3uxep")]
+position = Vector2(7440, 416)
+pits = Array[float]([502.0, 628.0, 742.0, 858.0])
+trampled = Vector2(430, 930)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1251259889]
 position = Vector2(27600, 416)

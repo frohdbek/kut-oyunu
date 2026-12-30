@@ -5,13 +5,16 @@ extends BossArena
 
 signal embers_shown
 
+const HEAVE := 6 ## `Kaz` hareketinde burnun toprağı savurduğu kare
+const CLODS: Array[Color] = [Color("4a2e26"), Color("6d4733"), Color("8f6345"), Color("b98a62")]
+
 
 @export var hush := 1.7 ## Yıkıldıktan bu kadar sonra kamera ona döner, sn
 @export var watch := 5.2 ## Korlara bakılan süre, sn
 
 @export_group("Belirişi")
 @export var approach := 2.6 ## Kameranın domuza kayışı, sn
-@export var shade := Color(0.42, 0.38, 0.46) ## Kazarken karaltıdır
+@export var shade := Color(0.74, 0.7, 0.76) ## Kazarken gölgededir, ne yaptığı seçilir
 
 var _is_staging := false
 
@@ -23,7 +26,27 @@ func _ready() -> void:
 			boss.visual.play(&"Kaz")
 			boss.facing = -1
 			boss.visual.set_facing(-1)
-			boss.visual.sprite.modulate = shade).call_deferred()
+			boss.visual.sprite.modulate = shade
+			boss.visual.sprite.frame_changed.connect(_fling_soil)).call_deferred()
+
+
+## Eşeleyen burun toprağı ileri ve sırtının üstünden geriye savurur.
+func _fling_soil() -> void:
+	var sprite: AnimatedSprite2D = boss.visual.sprite
+	if sprite.animation != &"Kaz" or sprite.frame not in [2, HEAVE]:
+		return
+	var nose: Vector2 = boss.global_position + Vector2(boss.facing * 44.0, -4)
+	var field := GameFeel.debris(self)
+	if field == null:
+		return
+	if sprite.frame == 2: # Burun dalar
+		field.shards(nose, boss.facing, CLODS, 4)
+		return
+	field.shards(nose + Vector2(0, -8), boss.facing, CLODS, 16, 1.7)
+	field.shards(nose + Vector2(0, -12), -boss.facing, CLODS, 10, 1.9)
+	GameFeel.puff(self, nose, boss.facing, 9, 1.4)
+	GameFeel.puff(self, nose, -boss.facing, 5, 1.2)
+	AudioManager.play_at(&"domuz_dig", nose)
 
 
 ## Kamera ve domuz sessizce tanışır: karaltı toprağı kazar, durur, doğrulur, döner, iki ağır adım atar.
@@ -42,11 +65,8 @@ func prelude(player: Player) -> void:
 	var calm := UI.is_calm()
 	var look := hog.global_position + Vector2(0, -50) - player.global_position
 	create_tween().tween_property(player.camera, "position", look, 0.0 if calm else approach).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	for i in 3:
-		await _wait(1.0)
-		if not is_fighting: return
-		AudioManager.play_at(&"domuz_dig", hog.global_position)
-		GameFeel.spawn_dust(self, hog.global_position + Vector2(-34, 0), 0.8)
+	await _wait(approach + 2.4) # Burnuyla iki kez savurur; ne yaptığı görülsün
+	if not is_fighting: return
 	hog.visual.play(&"Dur") # Kazma kesilir: duydu
 	await _wait(1.5)
 	if not is_fighting: return

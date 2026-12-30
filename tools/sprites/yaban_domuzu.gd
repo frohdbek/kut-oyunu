@@ -157,13 +157,18 @@ func animations() -> Dictionary:
 	var gallop := _walk(6, 15.0, 9.0, charge, true)
 	# Giriş: başı toprağın içinde kazar, durur, doğrulup kılını kabartır, dişini gösterir
 	var root_in := pose({body = Vector2(1, -27), pitch = 15.0, head = Vector2(27, 17), nod = 52.0, front_near = Vector2(15, 0), front_far = Vector2(24, 0)})
-	var root_up := pose({body = Vector2(-1, -29), pitch = 11.0, head = Vector2(30, 11), nod = 34.0, wave = 0.5, tail = 0.8}, root_in)
+	# Burun toprağa girer, ileri sürülür, silkerek savurur (`DomuzArenasi.HEAVE` o karede toprak atar), çiğner, yeniden dalar
+	var plow := pose({body = Vector2(4, -27), head = Vector2(32, 16), nod = 45.0, front_near = Vector2(11, 0), wave = 0.2}, root_in)
+	var plow_far := pose({body = Vector2(8, -28), pitch = 12.0, head = Vector2(35, 14), nod = 36.0, front_near = Vector2(8, 0), wave = 0.35, tail = 0.5}, root_in)
+	var fling := pose({body = Vector2(3, -31), pitch = 3.0, head = Vector2(35, 1), nod = -14.0, gape = 0.25, wave = 0.5, tail = 1.0, hackle = 0.35}, root_in)
+	var shake := pose({head = Vector2(33, 4), nod = 14.0, wave = 0.6, tail = 0.4}, fling)
+	var chew := pose({body = Vector2(1, -30), pitch = 7.0, head = Vector2(31, 9), nod = 26.0, gape = 0.45, wave = 0.75}, root_in)
 	var still := pose({head = Vector2(29, 12), nod = 40.0, wave = 0.2}, root_in)
 	var rise := pose({body = Vector2(-2, -34), pitch = -3.0, head = Vector2(31, -5), nod = 6.0, hackle = 0.7})
 	var tall := pose({body = Vector2(-2, -36), pitch = -6.0, head = Vector2(31, -9), nod = -4.0, hackle = 1.0, wave = 0.4})
 	var snarl := pose({gape = 0.75, nod = 8.0, head = Vector2(33, -4), wave = 0.6, hackle = 1.25}, tall)
 	return {
-		Kaz = {fps = 5.0, loop = true, frames = [root_in, root_up, root_in, pose({head = Vector2(28, 14), nod = 44.0, wave = 0.7}, root_in)]},
+		Kaz = {fps = 7.0, loop = true, frames = [root_in, plow, plow_far, fling, pose({nod = -2.0, head = Vector2(36, 2)}, fling), shake, pose({nod = 4.0}, shake), chew, pose({gape = 0.05, nod = 29.0}, chew), chew, pose({gape = 0.1, head = Vector2(29, 13), nod = 40.0}, chew)]},
 		Dur = {fps = 2.0, loop = true, frames = [still, pose({body = still.body + Vector2(0, 0.7), wave = 0.35}, still)]},
 		Dogrul = {fps = 5.0, loop = false, frames = [still, blend(still, rise, 0.3), blend(still, rise, 0.65), rise, tall, tall]},
 		Hirla = {fps = 9.0, loop = true, frames = [snarl, pose({body = snarl.body + Vector2(0, 0.8), gape = 0.9, wave = 0.75}, snarl), pose({nod = 10.0, wave = 0.9}, snarl)]},

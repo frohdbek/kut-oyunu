@@ -71,6 +71,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/yg_siper_lit.tres" id="77_usr2m"]
 [ext_resource type="PackedScene" path="res://scenes/objects/decor/balbal.tscn" id="80_fllff"]
 [ext_resource type="PackedScene" path="res://scenes/objects/giris/dilek_agaci.tscn" id="81_ijs6f"]
+[ext_resource type="PackedScene" path="res://scenes/objects/giris/tarla.tscn" id="82_ijs6f"]
 [ext_resource type="Script" path="res://scenes/objects/giris/at_alistirma.gd" id="alistirma"]
 [ext_resource type="Script" path="res://scenes/levels/floor_look.gd" id="bakis"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/bozkir.wav" id="bozkir_sesi"]
@@ -971,6 +972,12 @@ is_puddle = true
 deep = Color(0.014, 0.018, 0.05, 1)
 tint = Color(0.72, 0.78, 0.98, 1)
 shine = Color(0.5, 0.6, 0.86, 1)
+
+[node name="Tarla" parent="." unique_id=1494173007 instance=ExtResource("82_ijs6f")]
+position = Vector2(1568, 336)
+length = 480.0
+pits = Array[float]([66.0, 150.0, 330.0])
+trampled = Vector2(-10, 410)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=450624702]
 position = Vector2(160, 320)

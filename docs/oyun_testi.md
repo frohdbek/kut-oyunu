@@ -331,7 +331,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-209** Yangın ormanından Oba'ya yumuşak geçiş.
 
 **4. Giriş**
-- [ ] **OT-210** Domuz tarlayı eşelerken görülsün.
+- [x] **OT-210** Domuz tarlayı eşelerken görülsün.
 - [ ] **OT-211** Nöbet yerine ve obaya virajı dönmüş gibi geçiş.
 - [ ] **OT-212** Ruh duvarları sihirli geçit olsun.
 

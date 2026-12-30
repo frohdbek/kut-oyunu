@@ -95,13 +95,13 @@ func spray(at: Vector2, direction: int, color: Color, amount: int, power: float)
 
 
 ## Kırılan nesnenin parçaları: savrulur, yerde seker, bir süre kalıp söner.
-func shards(at: Vector2, direction: int, colors: Array[Color], amount: int) -> void:
+func shards(at: Vector2, direction: int, colors: Array[Color], amount: int, power := 1.0) -> void:
 	for i in amount:
 		var bit := _add(Kind.SHARD, at + Vector2(randf_range(-8, 8), randf_range(-6, 4)), colors.pick_random())
 		if bit == null:
 			return
-		bit.speed = Vector2(direction * randf_range(-20.0, 120.0), randf_range(-170.0, -30.0))
-		bit.size = [2.0, 3.0, 3.0, 4.0].pick_random()
+		bit.speed = Vector2(direction * randf_range(-20.0, 120.0), randf_range(-170.0, -30.0)) * power
+		bit.size = [2.0, 3.0, 3.0, 4.0].pick_random() * sqrt(power)
 		bit.life = randf_range(2.0, 3.5)
 
 
