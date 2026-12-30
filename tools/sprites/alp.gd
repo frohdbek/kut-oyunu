@@ -305,16 +305,21 @@ func _launched() -> Array:
 		hip = Vector2(-3, -4.5), lean = -98.0, head = -14.0, near_foot = Vector2(13, -9), far_foot = Vector2(15, -14), near_toe = -20.0, far_toe = -20.0,
 		hand = Vector2(-7, -5), far_hand = Vector2(8, -8), blade = 262.0, grounded = true, no_shield = true, sway = -6.0, whip = -6.0,
 	})
-	return [
+	var frames := [
 		flying,
 		pose({hip = Vector2(-5, -23), lean = -22.0, head = 10.0, near_foot = Vector2(12, -18), far_foot = Vector2(15, -22), hand = Vector2(11, -6), far_hand = Vector2(12, -8), blade = 40.0, sway = -6.0}, flying),
 		pose({hip = Vector2(-5, -18), lean = -66.0, head = 4.0, near_foot = Vector2(13, -21), far_foot = Vector2(15, -26), hand = Vector2(8, -10), far_hand = Vector2(10, -11), blade = 20.0, sway = -6.0}, flying),
 		down,
 		pose({near_foot = Vector2(8, -19), far_foot = Vector2(11, -22), head = 8.0, hand = Vector2(-9, -2), far_hand = Vector2(2, -11)}, down), # Çarpmanın sekmesi: bacaklar havaya
 		pose({hip = Vector2(-4, -5.0), lean = -70.0, head = 26.0, near_foot = Vector2(10, -4), far_foot = Vector2(13, -1), hand = Vector2(-8, 4), far_hand = Vector2(8, 2), blade = 200.0, sway = 1.0}, down),
-		pose({hip = Vector2(-4, -6.5), lean = -18.0, head = 22.0, near_foot = Vector2(5, 0), far_foot = Vector2(11, 0), near_toe = 0.0, far_toe = 0.0, hand = Vector2(-6, 10), far_hand = Vector2(8, 5), blade = 150.0, sway = 4.0}, down),
+		pose({hip = Vector2(-4, -6.5), lean = -18.0, head = 22.0, near_foot = Vector2(5, 0), far_foot = Vector2(11, 0), near_toe = 0.0, far_toe = 0.0, hand = Vector2(-6, 10), far_hand = Vector2(8, 5), blade = 142.0, sway = 2.0}, down),
 		_crouched(),
 	]
+	var room := [0, 0, 2, 8, 11, 8, 6, 0] # Yatan bedenin saçı ve silahı karenin arka kenarına sığsın
+	for i in frames.size():
+		for part: String in ["hip", "near_foot", "far_foot"]:
+			frames[i][part] += Vector2(room[i], 0)
+	return frames
 
 
 ## Savrulmadan sonra: tek diz yerde, eli dizinde.

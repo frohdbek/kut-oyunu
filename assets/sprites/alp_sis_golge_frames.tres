@@ -244,17 +244,17 @@ margin = Rect2(1, 19, 26, 21)
 
 [sub_resource type="AtlasTexture" id="kare_47"]
 atlas = SubResource("lit")
-region = Rect2(2950, 286, 46, 49)
+region = Rect2(2949, 286, 46, 49)
 margin = Rect2(27, 31, 50, 31)
 
 [sub_resource type="AtlasTexture" id="kare_48"]
 atlas = SubResource("lit")
-region = Rect2(2996, 286, 46, 49)
+region = Rect2(2995, 286, 46, 49)
 margin = Rect2(27, 31, 50, 31)
 
 [sub_resource type="AtlasTexture" id="kare_49"]
 atlas = SubResource("lit")
-region = Rect2(401, 299, 44, 33)
+region = Rect2(409, 299, 44, 33)
 margin = Rect2(33, 47, 52, 47)
 
 [sub_resource type="AtlasTexture" id="kare_50"]
@@ -264,17 +264,17 @@ margin = Rect2(34, 47, 55, 47)
 
 [sub_resource type="AtlasTexture" id="kare_51"]
 atlas = SubResource("lit")
-region = Rect2(1107, 293, 33, 33)
+region = Rect2(253, 300, 33, 33)
 margin = Rect2(36, 47, 63, 47)
 
 [sub_resource type="AtlasTexture" id="kare_52"]
 atlas = SubResource("lit")
-region = Rect2(748, 295, 34, 36)
+region = Rect2(614, 297, 34, 36)
 margin = Rect2(31, 44, 62, 44)
 
 [sub_resource type="AtlasTexture" id="kare_53"]
 atlas = SubResource("lit")
-region = Rect2(364, 299, 37, 35)
+region = Rect2(372, 299, 37, 35)
 margin = Rect2(28, 45, 59, 45)
 
 [sub_resource type="AtlasTexture" id="kare_54"]
@@ -284,22 +284,22 @@ margin = Rect2(25, 47, 57, 47)
 
 [sub_resource type="AtlasTexture" id="kare_55"]
 atlas = SubResource("lit")
-region = Rect2(445, 299, 44, 33)
+region = Rect2(453, 299, 44, 33)
 margin = Rect2(23, 47, 52, 47)
 
 [sub_resource type="AtlasTexture" id="kare_56"]
 atlas = SubResource("lit")
-region = Rect2(580, 297, 41, 36)
+region = Rect2(573, 297, 41, 36)
 margin = Rect2(25, 44, 55, 44)
 
 [sub_resource type="AtlasTexture" id="kare_57"]
 atlas = SubResource("lit")
-region = Rect2(714, 295, 34, 38)
+region = Rect2(649, 295, 34, 38)
 margin = Rect2(31, 42, 62, 42)
 
 [sub_resource type="AtlasTexture" id="kare_58"]
 atlas = SubResource("lit")
-region = Rect2(3177, 286, 34, 43)
+region = Rect2(3176, 286, 34, 43)
 margin = Rect2(35, 37, 62, 37)
 
 [sub_resource type="AtlasTexture" id="kare_59"]
@@ -309,7 +309,7 @@ margin = Rect2(35, 40, 59, 40)
 
 [sub_resource type="AtlasTexture" id="kare_60"]
 atlas = SubResource("lit")
-region = Rect2(1000, 293, 37, 40)
+region = Rect2(940, 293, 37, 40)
 margin = Rect2(35, 40, 59, 40)
 
 [sub_resource type="AtlasTexture" id="kare_61"]
@@ -1669,7 +1669,7 @@ margin = Rect2(24, 26, 40, 26)
 
 [sub_resource type="AtlasTexture" id="kare_332"]
 atlas = SubResource("lit")
-region = Rect2(3116, 286, 61, 48)
+region = Rect2(3115, 286, 61, 48)
 margin = Rect2(35, 21, 35, 32)
 
 [sub_resource type="AtlasTexture" id="kare_333"]
@@ -1685,57 +1685,57 @@ margin = Rect2(24, 3, 42, 17)
 [sub_resource type="AtlasTexture" id="kare_335"]
 atlas = SubResource("lit")
 region = Rect2(1306, 0, 53, 70)
-margin = Rect2(20, 2, 43, 10)
+margin = Rect2(21, 2, 43, 10)
 
 [sub_resource type="AtlasTexture" id="kare_336"]
 atlas = SubResource("lit")
 region = Rect2(400, 0, 56, 77)
-margin = Rect2(17, 3, 40, 3)
+margin = Rect2(19, 3, 40, 3)
 
 [sub_resource type="AtlasTexture" id="kare_337"]
 atlas = SubResource("lit")
 region = Rect2(456, 0, 56, 77)
-margin = Rect2(17, 3, 40, 3)
+margin = Rect2(19, 3, 40, 3)
 
 [sub_resource type="AtlasTexture" id="kare_338"]
 atlas = SubResource("lit")
-region = Rect2(291, 299, 73, 35)
-margin = Rect2(0, 45, 23, 45)
+region = Rect2(291, 299, 81, 36)
+margin = Rect2(0, 44, 15, 44)
 
 [sub_resource type="AtlasTexture" id="kare_339"]
 atlas = SubResource("lit")
-region = Rect2(929, 293, 71, 40)
-margin = Rect2(0, 40, 25, 40)
+region = Rect2(977, 293, 81, 39)
+margin = Rect2(0, 41, 15, 41)
 
 [sub_resource type="AtlasTexture" id="kare_340"]
 atlas = SubResource("lit")
-region = Rect2(860, 293, 69, 41)
-margin = Rect2(0, 39, 27, 39)
+region = Rect2(860, 293, 80, 40)
+margin = Rect2(0, 40, 16, 40)
 
 [sub_resource type="AtlasTexture" id="kare_341"]
 atlas = SubResource("lit")
-region = Rect2(649, 295, 65, 38)
-margin = Rect2(5, 42, 31, 42)
+region = Rect2(507, 297, 66, 37)
+margin = Rect2(14, 43, 30, 43)
 
 [sub_resource type="AtlasTexture" id="kare_342"]
 atlas = SubResource("lit")
-region = Rect2(1037, 293, 70, 39)
-margin = Rect2(1, 41, 26, 41)
+region = Rect2(1058, 293, 67, 39)
+margin = Rect2(12, 41, 29, 41)
 
 [sub_resource type="AtlasTexture" id="kare_343"]
 atlas = SubResource("lit")
-region = Rect2(1215, 292, 70, 44)
-margin = Rect2(0, 36, 26, 36)
+region = Rect2(1215, 292, 64, 44)
+margin = Rect2(13, 36, 32, 36)
 
 [sub_resource type="AtlasTexture" id="kare_344"]
 atlas = SubResource("lit")
 region = Rect2(1289, 290, 69, 47)
-margin = Rect2(0, 33, 27, 33)
+margin = Rect2(6, 33, 27, 33)
 
 [sub_resource type="AtlasTexture" id="kare_345"]
 atlas = SubResource("lit")
-region = Rect2(2827, 286, 67, 49)
-margin = Rect2(0, 31, 29, 31)
+region = Rect2(2827, 286, 66, 49)
+margin = Rect2(4, 31, 30, 31)
 
 [sub_resource type="AtlasTexture" id="kare_346"]
 atlas = SubResource("lit")
@@ -1754,7 +1754,7 @@ margin = Rect2(24, 30, 36, 30)
 
 [sub_resource type="AtlasTexture" id="kare_349"]
 atlas = SubResource("lit")
-region = Rect2(2894, 286, 56, 49)
+region = Rect2(2893, 286, 56, 49)
 margin = Rect2(28, 31, 40, 31)
 
 [sub_resource type="AtlasTexture" id="kare_350"]
@@ -1814,7 +1814,7 @@ margin = Rect2(20, 30, 20, 30)
 
 [sub_resource type="AtlasTexture" id="kare_361"]
 atlas = SubResource("lit")
-region = Rect2(3042, 286, 74, 48)
+region = Rect2(3041, 286, 74, 48)
 margin = Rect2(22, 32, 22, 32)
 
 [sub_resource type="AtlasTexture" id="kare_362"]
@@ -1834,7 +1834,7 @@ margin = Rect2(22, 38, 22, 38)
 
 [sub_resource type="AtlasTexture" id="kare_365"]
 atlas = SubResource("lit")
-region = Rect2(507, 297, 73, 37)
+region = Rect2(683, 295, 73, 37)
 margin = Rect2(23, 43, 23, 43)
 
 [sub_resource type="AtlasTexture" id="kare_366"]
