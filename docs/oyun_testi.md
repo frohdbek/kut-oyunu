@@ -326,7 +326,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-206** Albastı %30, Yelbegen %15 büyüsün.
 
 **3. Sahneler**
-- [ ] **OT-207** Ulu Arçura'nın kendi girişi, Yelbegen'in ormandan gelişi.
+- [x] **OT-207** Ulu Arçura'nın kendi girişi, Yelbegen'in ormandan gelişi.
 - [ ] **OT-208** Kınsız Kılıç ruhun eline otursun, kısa ara sahne.
 - [ ] **OT-209** Yangın ormanından Oba'ya yumuşak geçiş.
 
@@ -562,3 +562,4 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-205:** Kontrol üç kademede de 0,35 sn'de döner (öncekiyle aynı). En ağırda doğrulmanın sonu yalnızca görüntüdür, alp kıpırdayınca kesilir. Ağır vuruşta alp vurana döner
 
 - **OT-206:** Albastı 1,3 katı (`albasti_iri.gd`, kare 240×220, ayak (120, 182)), Yelbegen 1,15 katı (kare 268×214, ayak (120, 206)). Piksel büyütülmedi: şekiller büyük çizildi, yüz ve başlar yeniden çizildi. Vuruş alanları, erişim, işaretler ve parıltılar aynı oranda büyüdü. Yelbegen'in arenasında zemin ekranda yükseldi (`ground_line`), Albastı'nın karanlığında ateşlerin ışığı 78'den 92 piksele çıktı. Gölge klonları, Sarı Albastı ve ocak iyesi eski boylarında kaldı
+- **OT-207:** Ulu Arçura'nın kendi girişi (adı, "Ormanın eski iyesi", doğruluşu, can barı). Canı %30'a inince orman susar, yedi çift göz açılır (`DerinKaralti`), üç boyun onu çamların ardına çeker; şölen yalnızca gölge, sallanan çam ve sestir. Sessizlikten sonra Yelbegen sağdan çamları devirerek koşar, kükrer, adı yazılır. Sağda kaya duvar olduğu için kayanın ardından, çamların arasından öne doğru koşar. Gökten iniş kalktı. Gelişi basılı tutunca geçilir, ad girişleri geçilmez. `tests/test_yelbegen_gelis.gd`

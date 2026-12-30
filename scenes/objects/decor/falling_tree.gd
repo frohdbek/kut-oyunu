@@ -31,6 +31,17 @@ func fall(direction: int, delay := 0.0) -> void:
 	_tween.parallel().tween_property(self, "modulate", fallen_shade, 0.5)
 
 
+## Ardındaki bir şey gövdeye çarpar: kısa bir yaylanma, ağaç yerinde kalır. Derece.
+func sway(angle: float, time: float) -> void:
+	if is_fallen or UI.is_calm():
+		return
+	if _tween != null:
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "rotation_degrees", angle, time * 0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "rotation_degrees", 0.0, time * 0.65).set_trans(Tween.TRANS_SINE)
+
+
 func stand() -> void:
 	if not is_fallen:
 		return

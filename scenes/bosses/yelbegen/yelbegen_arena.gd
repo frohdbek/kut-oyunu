@@ -1,24 +1,31 @@
 class_name YelbegenArena
 extends BossArena
-## Yelbegen'in açıklığı. İlk gelişte önünde Ulu Arçura bekler (OT-140): canı azalınca yer sarsılır, Yelbegen
-## tepesine iner, onu topuzuyla ormana savurur ve asıl savaş başlar. Ulu Arçura bir kez yenilir; sonra Yelbegen
-## arenasında uyur, ölen oyuncu doğrudan onunla karşılaşır.
+## Yelbegen'in açıklığı. İlk gelişte önünde Ulu Arçura bekler (OT-140); kendi girişi ve can barı vardır. Canı azalınca orman
+## susar, derinde yedi çift göz açılır: Yelbegen karanlıktan uzanır, onu ağaçların ardına çeker ve yer (OT-207). Sessizlik.
+## Sonra sağdan, çamları devirerek koşup gelir, kükrer, adı yazılır. Ulu Arçura bir kez yenilir; sonra Yelbegen arenasında
+## uyur, ölen oyuncu doğrudan onunla karşılaşır.
 
 @export var herald: UluArcura ## Yelbegen'den önce dövüşülen iye
 @export_range(0.0, 1.0) var herald_ratio := 0.3 ## Canı bu orana inince Yelbegen gelir
 
-@export_group("İniş")
-@export var omen := 2.3 ## İlk sarsıntı ile inişin arası, sn
-@export var drop_height := 460.0
-@export var drop_time := 0.36
-@export var pin_time := 1.25 ## Ulu Arçura'nın üstünde durduğu süre
-@export var flight := Vector2(180, -34) ## Savrulan gövdenin uçtuğu yer ve yayın doruğu, px
-@export var flight_time := 1.05
+@export var herald_runes: Texture2D
+@export var herald_epithet := ""
 
-var _is_landing := false
+@export_group("Geliş")
+@export var hush_time := 1.5 ## Orman susar, sn
+@export var eye_time := 0.3 ## Bir çift gözden öbürüne, sn
+@export var stare_time := 0.9
+@export var drag_time := 0.85
+@export var feast_time := 2.7
+@export var silence_time := 1.5
+@export var rush_time := 1.35 ## Ağaçların arasından açıklığa, sn
+@export var rush_from := 90.0 ## Koşunun başladığı yer, arenanın sağ kenarından öteye, px
+
+var _is_coming := false
 var _attempt := 0 ## Yarım kalan savaşın bekleyen sahnesi yeni savaşta uyanmasın
-var _shadow: Polygon2D
-var _flying: Sprite2D
+var _skip: SceneSkip
+var _deep: DerinKaralti
+var _body: Sprite2D ## Karanlığa çekilen gövde
 var _herald_music: AudioStream ## Ulu Arçura'nın müzik yuvası; boşsa savaşı müziksizdir
 
 
@@ -41,138 +48,274 @@ func has_herald() -> bool:
 
 func reset() -> void:
 	super()
-	_is_landing = false
-	for prop: Node in [_shadow, _flying]:
+	_is_coming = false
+	for prop: Node in [_deep, _body, _skip]:
 		if is_instance_valid(prop):
 			prop.queue_free()
+	if boss != null and is_instance_valid(boss):
+		boss.z_index = 0
 	if has_herald():
 		_hide_boss.call_deferred()
 
 
 ## Kapı kapandı. Ulu Arçura yaşıyorsa önce onun savaşı.
 func _begin(player: Player) -> void:
-	var came_down := false
 	_attempt += 1
 	var mine := _attempt
-	if has_herald():
-		_hud().show_boss(herald.stats.display_name, herald.health)
-		herald.wake()
-		if _herald_music != null:
-			AudioManager.play_music(_herald_music)
-		await herald.yielded
-		if not is_inside_tree() or not is_fighting or mine != _attempt:
-			return
-		await _descend(player)
-		if not is_inside_tree() or not is_fighting:
-			return
-		came_down = true
-		boss.is_intangible = false
-		boss.set_physics_process(true)
-		AudioManager.play_at(&"yelbegen_roar", boss.global_position)
-		GameFeel.shake(5.0)
+	if not has_herald():
+		await super(player)
+		return
+	await _greet_herald(player)
+	if not _is_on(mine):
+		return
+	_hud().show_boss(herald.stats.display_name, herald.health)
+	herald.wake()
+	if herald.state_machine.current.name == &"Rise": # Girişte doğrulmuştu, yeniden çömelmez
+		herald.state_machine.transition_to(&"Chase")
+	await herald.yielded
+	if not _is_on(mine):
+		return
+	await _arrive(player)
+	if not _is_on(mine):
+		return
+	if is_instance_valid(intro) and GameManager.has_flag(intro_flag()):
+		intro.skip()
+	_roar()
 	await super(player)
-	if came_down and is_fighting and is_instance_valid(boss):
+	if _is_on(mine) and is_instance_valid(boss):
 		boss.state_machine.transition_to(&"Chase")
 
 
-func _descend(player: Player) -> void:
-	_is_landing = true
-	AudioManager.stop_music() # Yelbegen'in gelişi sessizlikte duyulur
+func _is_on(attempt: int) -> bool:
+	return is_inside_tree() and is_fighting and attempt == _attempt
+
+
+## Ulu Arçura'nın kendi girişi: köklerinin arasından doğrulur, adı yazılır. Sonraki gelişlerde kısa ad bandı.
+func _greet_herald(player: Player) -> void:
+	if _herald_music != null:
+		AudioManager.play_music(_herald_music)
+	if GameManager.skip_boss_intros:
+		return
+	var flag := "giris:%s" % herald.defeat_flag()
+	var is_first := not GameManager.has_flag(flag)
+	GameManager.set_flag(flag)
+	intro = _new_intro()
+	add_child(intro)
+	intro.focus = Vector2(-24, -72)
+	intro.play(herald, player, herald_runes, herald.stats.display_name, herald_epithet, is_first, intro_time)
+	if not is_first:
+		return
+	player.shelter(intro_time + 0.4)
+	herald.set_physics_process(false)
+	herald.facing = 1 if player.global_position.x > herald.global_position.x else -1
+	herald.visual.set_facing(herald.facing)
+	herald.visual.play(&"Rise")
+	AudioManager.play_at(&"root_grow", herald.global_position)
+	GameFeel.spawn_dust(self, herald.global_position, 1.6)
+	GameFeel.shake(2.5)
+	get_tree().create_timer(1.1, false).timeout.connect(func() -> void:
+		if is_fighting and is_instance_valid(intro) and intro.is_blocking():
+			AudioManager.play_at(&"arcura_alert", herald.global_position)
+			_shed_leaves(herald.global_position + Vector2(0, -60), 14)
+			GameFeel.shake(3.5))
+	await intro.finished
+	herald.set_physics_process(true)
+
+
+## Gözler, boyunlar, şölen, sessizlik, koşu. Basılı tutunca geçilir; sonunda dev açıklıkta, alp'in karşısındadır.
+func _arrive(player: Player) -> void:
+	_is_coming = true
+	AudioManager.stop_music()
 	for flying: Node in get_tree().get_nodes_in_group(&"projectiles"):
 		flying.queue_free()
 	_hud().hide_boss()
-	var side := 1 if herald.global_position.x >= player.global_position.x else -1
-	var at := Vector2(clamp_x(herald.global_position.x, 90.0), global_position.y)
-	var total := omen + drop_time + pin_time + flight_time + 1.0
-	player.shelter(total + 0.4)
+	var right := clamp_x(INF, 0.0)
+	var goal := Vector2(clampf(player.global_position.x + 170.0, right - 250.0, right - 120.0), global_position.y)
 	if GameManager.skip_boss_intros:
 		_cast_out()
-		_show_boss(at)
+		_show_boss(goal)
+		_is_coming = false
 		return
+	var total := 2.0 + hush_time + eye_time * 7.0 + stare_time + drag_time + feast_time + silence_time + rush_time + 6.0
+	player.shelter(total)
 	herald.face_down()
+	var place := Vector2(clamp_x(herald.global_position.x + 34.0, 170.0), global_position.y)
 	intro = _new_intro()
 	add_child(intro)
-	intro.focus = Vector2(side * 24.0, -78)
+	intro.focus = Vector2(-20, -92)
 	intro.holds = true
-	intro.play(_mark(at), player, null, "", "", true, total)
-	# Yaklaşan ağırlık: her sarsıntı bir öncekinden sert, gölge büyür
-	_shadow = Polygon2D.new()
-	var rim := PackedVector2Array()
-	for i in 20:
-		rim.append(Vector2(cos(i * TAU / 20.0) * 62.0, sin(i * TAU / 20.0) * 5.0))
-	_shadow.polygon = rim
-	_shadow.color = Color(0.0, 0.0, 0.02, 0.0)
-	_shadow.z_index = 1
-	add_child(_shadow)
-	_shadow.global_position = at
+	intro.play(_mark(place), player, null, "", "", true, total)
+	_skip = SceneSkip.attach(self)
+	_deep = DerinKaralti.new()
+	add_child(_deep)
+	_deep.global_position = place
+	_deep.prey = herald.global_position + Vector2(0, -40) - place
+	await _hush(place)
+	if _is_coming:
+		await _grab(place)
+	if _is_coming:
+		await _feast(place)
+	if _is_coming:
+		await _rush(player, goal)
+	if not _is_coming:
+		return
+	_is_coming = false
+	if _skip.is_skipped:
+		player.end_shelter()
+	_skip.done()
+
+
+## Kuşlar kalkar, sonra bütün sesler kesilir. Karanlıkta gözler bir bir açılır.
+func _hush(place: Vector2) -> void:
+	AudioManager.play_at(&"birds_flush", place + Vector2(60, -120))
+	AudioManager.duck(-60.0, hush_time + eye_time * 7.0 + stare_time + drag_time + feast_time + silence_time + 1.5)
+	_grow(&"shroud", 1.0, hush_time)
+	await _skip.wait(hush_time)
+	if not _is_coming: return
+	AudioManager.play_at(&"derin_soluk", place + Vector2(0, -120))
+	_grow(&"rise", 1.0, eye_time * 6.0)
+	_grow(&"opened", 7.0, eye_time * 7.0)
+	await _skip.wait(eye_time * 7.0)
+	if not _is_coming: return
+	# Ulu Arçura arkasındakini sezer: döner, geri çekilemez
+	herald.facing = 1
+	herald.visual.set_facing(1)
+	herald.visual.play(&"Hurt")
+	AudioManager.play_at(&"arcura_windup", herald.global_position)
+	await _skip.wait(stare_time)
+
+
+## Üç boyun aynı anda uzanır, ısırır, gövdeyi çamların ardına sürükler.
+func _grab(place: Vector2) -> void:
+	_deep.is_near = true
+	AudioManager.play_at(&"yelbegen_windup", place)
+	_grow(&"reach", 1.0, 0.24, Tween.EASE_IN)
+	await _skip.wait(0.24)
+	if not _is_coming: return
+	_deep.is_shut = true
+	AudioManager.play_at(&"yelbegen_bite", herald.global_position)
+	AudioManager.play_at(&"arcura_death", herald.global_position)
+	GameFeel.moment(7.0)
+	_shed_leaves(herald.global_position + Vector2(0, -40), 24)
+	_take_body()
+	var from := _body.global_position
+	var jolt := create_tween()
+	for i in 6: # Tutunur, çekiştirilir
+		jolt.tween_property(_body, "global_position", from + Vector2(4 if i % 2 == 0 else -2, -3 if i % 2 == 0 else 0), 0.075)
+	jolt.set_parallel()
+	await _skip.wait(0.5)
+	jolt.kill()
+	if not _is_coming: return
+	AudioManager.play_at(&"surukle", from)
+	GameFeel.shake(4.0)
+	var pull := func(t: float) -> void:
+		if not is_instance_valid(_body) or not is_instance_valid(_deep): return
+		_body.global_position = from.lerp(place + Vector2(8, -46), t) + Vector2(0, -26.0 * sin(t * PI))
+		_body.rotation = 0.5 * t
+		_body.scale = Vector2.ONE * lerpf(1.0, 0.72, t)
+		_body.modulate = Color.WHITE.lerp(Color(0.05, 0.07, 0.09), smoothstep(0.15, 0.85, t))
+		_deep.prey = _body.global_position + Vector2(0, 6) - place
+		if t > 0.42: # Çamların ardına geçti
+			_body.z_index = -4
+			_deep.is_near = false
+	create_tween().tween_method(pull, 0.0, 1.0, drag_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	for i in 3:
-		await _wait(omen / 3.0 - (0.0 if i < 2 else 0.1))
-		if not _is_landing: return
-		AudioManager.play_at(&"yelbegen_kneel", at + Vector2(-side * 200.0, 0))
-		GameFeel.shake(2.5 + i * 2.0)
-		GameFeel.spawn_dust(self, at + Vector2(side * (30.0 - i * 40.0), 0), 0.5 + i * 0.3)
-		if i == 0:
-			AudioManager.play_at(&"birds_flush", at)
-			var grow := create_tween().set_parallel()
-			_shadow.scale = Vector2(0.25, 0.6)
-			grow.tween_property(_shadow, "scale", Vector2.ONE, omen * 0.75).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-			grow.tween_property(_shadow, "color:a", 0.62, omen * 0.75)
-	# Tepesine iner
-	_show_boss(at - Vector2(0, drop_height))
+		GameFeel.spawn_dust(self, Vector2(from.x + i * 14.0, global_position.y), 1.3)
+		await _skip.wait(drag_time / 3.0)
+		if not _is_coming: return
+
+
+## Kan görünmez: yalnızca inip kalkan başlar, sallanan çamlar, dökülen yapraklar ve ses.
+func _feast(place: Vector2) -> void:
+	if is_instance_valid(_body):
+		create_tween().tween_property(_body, "modulate:a", 0.0, 0.25)
+	_cast_out()
+	_grow(&"reach", 0.0, 0.3)
+	_grow(&"feast", 1.0, 0.4)
+	AudioManager.play_at(&"orman_yer", place)
+	var bites := 6
+	for i in bites:
+		for tree: FallingTree in _near_trees(place.x, 190.0):
+			tree.sway([-1, 1][i % 2] * randf_range(1.0, 2.2), feast_time / bites)
+		_shed_leaves(place + Vector2([-50, 40, 0][i % 3], -120), 8)
+		GameFeel.shake(2.2 if i % 2 == 0 else 1.2)
+		await _skip.wait(feast_time / bites)
+		if not _is_coming: return
+	# Başlar kalkar, hepsi birden alp'e bakar, gözler birlikte kapanır
+	_grow(&"feast", 0.0, 0.3)
+	await _skip.wait(1.0)
+	if not _is_coming: return
+	_grow(&"lids", 1.0, 0.12)
+	_grow(&"rise", 0.0, 0.8)
+	await _skip.wait(silence_time)
+
+
+## Adımlar yaklaşır; kaya ağzının ardından, çamların arasından öne koşar, geçtiği çamlar devrilir.
+func _rush(player: Player, goal: Vector2) -> void:
+	var edge := Vector2(clamp_x(INF, 0.0) + rush_from, global_position.y)
+	if is_instance_valid(intro):
+		intro.look_to(Vector2(goal.x + 10.0, global_position.y - 92.0), 1.0)
+	for i in 4:
+		AudioManager.play_at(&"dev_adim", edge + Vector2(200.0 - i * 60.0, 0))
+		GameFeel.shake(1.2 + i * 0.9)
+		await _skip.wait(0.36 - i * 0.03)
+		if not _is_coming: return
+	_grow(&"shroud", 0.0, rush_time)
+	_show_boss(edge)
 	boss.is_intangible = true
 	boss.set_physics_process(false)
-	boss.facing = side
-	boss.visual.set_facing(side)
-	boss.visual.play(&"crush_windup")
-	AudioManager.play_at(&"yelbegen_windup", at)
-	var drop := create_tween()
-	drop.tween_property(boss, "global_position:y", at.y, drop_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	await drop.finished
-	if not _is_landing: return
-	_shadow.queue_free()
-	boss.visual.play(&"crush_recovery")
-	herald.visual.play(&"Dead")
-	herald.visual.sprite.frame = herald.visual.sprite.sprite_frames.get_frame_count(&"Dead") / 2 # Ayağa kalkmadan ezilir
-	herald.global_position = at + Vector2(side * 34.0, 0)
-	GameFeel.moment(9.0)
-	GameFeel.slam(self, at, 9.0)
-	GameFeel.spawn_dust(self, at + Vector2(-46, 0), 2.4)
-	GameFeel.spawn_dust(self, at + Vector2(46, 0), 2.4)
-	AudioManager.play_at(&"yelbegen_pound", at)
-	AudioManager.play_at(&"arcura_death", at)
-	_shed_leaves(at, 22)
-	if absf(player.global_position.x - at.x) < 150.0:
-		player.fling(Vector2(-side * 210.0, -170.0), 0.7)
-	await _wait(pin_time * 0.55)
-	if not _is_landing: return
-	# Topuzunu geri alır, gövdeyi ormanın içine savurur
-	boss.visual.play(&"sweep_windup")
-	AudioManager.play_at(&"yelbegen_windup", at)
-	await _wait(pin_time * 0.45)
-	if not _is_landing: return
-	boss.visual.play(&"sweep_active")
-	AudioManager.play_at(&"yelbegen_pound", at)
-	GameFeel.moment(7.0)
-	_shed_leaves(at + Vector2(side * 30.0, -30), 16)
-	_throw_away(side)
-	_cast_out()
-	await _wait(0.45)
-	if not _is_landing: return
-	boss.visual.play(&"sweep_recovery")
-	await _wait(flight_time - 0.45)
-	if not _is_landing: return
-	AudioManager.play_at(&"log_fall", at + Vector2(side * 260.0, 0))
-	AudioManager.play_at(&"birds_flush", at + Vector2(side * 260.0, 0))
-	GameFeel.shake(3.0)
-	await _wait(0.45)
-	if not _is_landing: return
-	boss.facing = -side
-	boss.visual.set_facing(-side)
-	boss.visual.play(&"Chase")
-	await _wait(0.45)
-	if is_instance_valid(intro):
-		intro.skip()
-	_is_landing = false
+	boss.facing = -1
+	boss.visual.set_facing(-1)
+	boss.visual.play(&"charge_active")
+	boss.z_index = -4
+	var felled: Array[FallingTree] = []
+	var run := func(t: float) -> void:
+		if not _is_coming: return
+		var near := smoothstep(0.1, 0.62, t)
+		boss.global_position = Vector2(lerpf(edge.x, goal.x, t), goal.y - 9.0 * (1.0 - near))
+		boss.visual.size_scale = lerpf(0.72, 1.0, near)
+		boss.visual.modulate = Color(0.1, 0.13, 0.17).lerp(Color.WHITE, near)
+		boss.z_index = -4 if t < 0.5 else 0
+		for tree: FallingTree in _near_trees(boss.global_position.x - 80.0, 40.0):
+			if tree not in felled and tree.global_position.x > goal.x - 40.0:
+				felled.append(tree)
+				tree.fall(-1 if tree.global_position.x > goal.x + 60.0 else 1)
+				_shed_leaves(tree.global_position + Vector2(0, -110), 18)
+		if absf(player.global_position.x - boss.global_position.x) < 70.0 and not player.is_flung:
+			player.fling(Vector2(-230.0, -170.0), 0.6)
+	create_tween().tween_method(run, 0.0, 1.0, rush_time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	for i in 4:
+		AudioManager.play_at(&"dev_adim", boss.global_position)
+		GameFeel.shake(4.5)
+		GameFeel.spawn_dust(self, boss.global_position + Vector2(30, 0), 1.4)
+		await _skip.wait(rush_time / 4.0)
+		if not _is_coming: return
+	if _skip.is_skipped:
+		run.call(1.0)
+		for tree: FallingTree in _near_trees(edge.x, edge.x - goal.x + 40.0):
+			tree.fall(-1)
+	_deep.queue_free()
+	boss.global_position = goal
+	boss.visual.size_scale = 1.0
+	boss.visual.modulate = Color.WHITE
+	boss.z_index = 0
+	AudioManager.play_at(&"yelbegen_pound", goal)
+	GameFeel.slam(self, goal, 7.0)
+	for i in 3:
+		GameFeel.spawn_dust(self, goal + Vector2(-30.0 - i * 22.0, 0), 2.0)
+	boss.is_intangible = false
+
+
+## Kükreyen dev; adı bu sırada yazılır.
+func _roar() -> void:
+	if GameManager.skip_boss_intros:
+		return
+	boss.visual.play(&"PhaseShift")
+	boss.visual.sprite.frame = 10
+	AudioManager.play_at(&"yelbegen_roar", boss.global_position)
+	GameFeel.shake(6.0)
+	GameFeel.rumble(Vector2(0.7, 1.0), 0.9)
+	_shed_leaves(boss.global_position + Vector2(-40, -100), 20)
 
 
 ## Ulu Arçura yenilmiş sayılır: Kut'u ve ödülleri oyuncunundur.
@@ -182,31 +325,28 @@ func _cast_out() -> void:
 	herald.reset()
 
 
-## Gövde ormanın derinine uçar: küçülür, döner, kararır, ağaçların ardında kaybolur.
-func _throw_away(side: int) -> void:
+## Gövdenin o andaki görüntüsü; asıl düşman gizlenir.
+func _take_body() -> void:
 	var sheet := herald.visual.sprite
-	_flying = Sprite2D.new()
-	_flying.texture = sheet.sprite_frames.get_frame_texture(sheet.animation, sheet.frame)
-	_flying.scale = Vector2(herald.facing, 1)
-	_flying.z_index = 2
-	add_child(_flying)
-	var from := herald.global_position + Vector2(0, -70)
-	_flying.global_position = from
-	var body := _flying
-	var tween := create_tween().set_parallel()
-	tween.tween_method(func(t: float) -> void:
-		if is_instance_valid(body):
-			body.global_position = from + Vector2(side * flight.x * t, flight.y * sin(t * PI) + 26.0 * t)
-			if t > 0.4:
-				body.z_index = -7, 0.0, 1.0, flight_time)
-	tween.tween_property(body, "rotation", side * TAU * 1.15, flight_time)
-	tween.tween_property(body, "scale", Vector2(herald.facing, 1) * 0.3, flight_time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	tween.tween_property(body, "modulate", Color(0.3, 0.38, 0.42), flight_time).set_ease(Tween.EASE_IN)
-	tween.chain().tween_callback(func() -> void:
-		if is_instance_valid(body):
-			GameFeel.spawn_dust(self, body.global_position + Vector2(0, 24), 1.2)
-			_shed_leaves(body.global_position + Vector2(0, 40), 10)
-			body.queue_free())
+	_body = Sprite2D.new()
+	_body.texture = sheet.sprite_frames.get_frame_texture(sheet.animation, sheet.frame)
+	_body.flip_h = herald.facing < 0
+	_body.z_index = 1
+	add_child(_body)
+	_body.global_position = herald.global_position + sheet.offset * Vector2(herald.facing, 1) + _body.texture.get_size() * 0.5 * Vector2(herald.facing, 1)
+	herald.hide()
+
+
+func _near_trees(x: float, reach: float) -> Array[FallingTree]:
+	var found: Array[FallingTree] = []
+	for tree: FallingTree in get_tree().get_nodes_in_group(&"falling_trees"):
+		if absf(tree.global_position.x - x) <= reach:
+			found.append(tree)
+	return found
+
+
+func _grow(value: StringName, to: float, time: float, ease := Tween.EASE_IN_OUT) -> void:
+	_deep.create_tween().tween_property(_deep, NodePath(value), to, time).set_ease(ease).set_trans(Tween.TRANS_SINE)
 
 
 func _shed_leaves(at: Vector2, amount: int) -> void:
@@ -220,7 +360,7 @@ func _mark(at: Vector2) -> Node2D:
 	var mark := Node2D.new()
 	add_child(mark)
 	mark.global_position = at
-	get_tree().create_timer(12.0).timeout.connect(mark.queue_free)
+	get_tree().create_timer(24.0).timeout.connect(mark.queue_free)
 	return mark
 
 
@@ -236,7 +376,3 @@ func _show_boss(at: Vector2) -> void:
 	boss.is_intangible = false
 	boss.set_physics_process(true)
 	boss.show()
-
-
-func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false).timeout

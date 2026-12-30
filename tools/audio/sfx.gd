@@ -35,7 +35,7 @@ const PEAKS := {
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
 	unity_on = -8.0, unity_off = -13.0, kut_stretch = -8.0, kut_snap = -4.0, erlik_roar = -7.0, erlik_whip = -8.0,
 	spirit_leave = -11.0, spirit_return = -14.0, kut_rip = -6.0, seal_untie = -9.0, seal_tie = -11.0,
-	yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
+	derin_soluk = -11.0, surukle = -9.0, orman_yer = -7.0, dev_adim = -7.0, yelbegen_roar = -3.0, yelbegen_windup = -12.0, yelbegen_bite = -8.0, yelbegen_pound = -3.0,
 	yelbegen_devour = -6.0, yelbegen_gulp = -6.0, yelbegen_kneel = -5.0, yelbegen_death = -3.0,
 	tepegoz_roar = -3.0, tepegoz_windup = -12.0, tepegoz_slam = -3.0, tepegoz_snatch = -8.0, tepegoz_scream = -4.0,
 	ring_glance = -9.0, yutpa_gulp = -4.0, yutpa_spit = -6.0, tepegoz_blind = -3.0, tepegoz_wash = -12.0, tepegoz_kneel = -5.0, tepegoz_death = -3.0,
@@ -1447,6 +1447,52 @@ func yelbegen_devour() -> Synth:
 	s.noise(0.0, 3.3, 240.0, 2400.0, 2.2, 0.8, 2.6, 0.2)
 	_throats(s, 0.0, 3.2, [48.0, 58.0, 78.0], 0.6)
 	s.reverb(0.4, 2.0)
+	return s
+
+
+## Karanlıkta yedi boğazın birlikte aldığı soluk.
+func derin_soluk() -> Synth:
+	var s := Synth.new(3.4)
+	_throats(s, 0.5, 2.2, [41.0, 47.0, 58.0], 0.45)
+	for i in 7:
+		s.noise(0.1 + i * 0.27, 0.7, 260.0 + i * 40.0, 620.0, 1.6, 0.35, 0.3, 0.25)
+	s.reverb(0.5, 2.4)
+	return s
+
+
+## Ağır bir gövde köklerini kopararak sürüklenir.
+func surukle() -> Synth:
+	var s := Synth.new(1.6)
+	s.noise(0.0, 1.0, 380.0, 170.0, 1.0, 0.9, 0.05, 0.25)
+	for i in 8:
+		s.noise(0.06 + i * 0.11, 0.05, 1500.0 - i * 110.0, 600.0, 1.6, 0.55, 0.002, 0.02)
+	_creak(s, 0.1, 0.5, 0.4)
+	s.drum(0.95, 0.8, 48.0, 0.22)
+	s.reverb(0.35, 1.4)
+	return s
+
+
+## Ağaçların ardında çatırdayan odun, kapanan çeneler, yutkunma: yalnızca duyulur.
+func orman_yer() -> Synth:
+	var s := Synth.new(3.4)
+	for i in 6:
+		var at := 0.1 + i * 0.44
+		for k in 4:
+			s.noise(at + k * 0.03, 0.05, 1300.0 - k * 170.0, 480.0, 1.3, 0.8 - k * 0.12, 0.002, 0.02)
+		s.drum(at + 0.02, 0.55, 62.0 - i * 2.0, 0.14)
+		if i % 2 == 1:
+			s.tone(at + 0.22, 0.22, 150.0, 58.0, 0.5, 0.02, 0.08)
+	_throats(s, 0.2, 2.6, [44.0, 57.0], 0.3)
+	s.reverb(0.45, 1.8)
+	return s
+
+
+## Koşan devin tek adımı: toprağın altından gelen gümbürtü.
+func dev_adim() -> Synth:
+	var s := Synth.new(0.8)
+	s.drum(0.0, 1.0, 42.0, 0.22)
+	s.noise(0.0, 0.2, 480.0, 140.0, 1.0, 0.7, 0.002, 0.07)
+	s.noise(0.05, 0.3, 1400.0, 700.0, 1.4, 0.12, 0.02, 0.1)
 	return s
 
 

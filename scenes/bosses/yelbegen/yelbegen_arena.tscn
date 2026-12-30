@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/music/yelbegen_ofke.wav" id="rage"]
 
 [ext_resource type="Texture2D" path="res://assets/ui/runes/yelbegen.png" id="intro_runes"]
+[ext_resource type="Texture2D" path="res://assets/ui/runes/ulu_arcura.png" id="ulu_runes"]
 [sub_resource type="RectangleShape2D" id="door"]
 size = Vector2(14, 80)
 
@@ -31,6 +32,8 @@ boss_id = "yelbegen"
 victory_text = "YELBEGEN YENİLDİ"
 intro_runes = ExtResource("intro_runes")
 intro_epithet = "Ayı yiyen yedi baş"
+herald_runes = ExtResource("ulu_runes")
+herald_epithet = "Ormanın eski iyesi"
 bounds = Rect2(0, -384, 640, 384)
 ground_line = 226.0
 darkness_strength = 0.86

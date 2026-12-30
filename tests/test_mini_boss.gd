@@ -71,6 +71,9 @@ func _test_ulu_arcura() -> void:
 		if ulu.is_buried():
 			break
 		await physics_frame
+	for spike: Node in get_nodes_in_group(&"projectiles"): # Önceki kökler ölçümü bozmasın
+		spike.queue_free()
+	_player.health.reset()
 	_check("toprağa gömülüyor, gömülüyken vurulamıyor", ulu.is_buried() and not ulu.can_be_ripped())
 	for i in 200:
 		if _player.health.current < _player.health.max_health:
