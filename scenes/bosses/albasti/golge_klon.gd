@@ -7,6 +7,7 @@ extends Enemy
 @export var ghost_alpha := 0.55 ## Bedendeyken saydamlık
 @export var ripple_time := 0.35 ## Silah geçince dalgalanma süresi, sn
 
+var lit_height := 33.0 ## ArenaDarkness: ateşin aydınlattığı yeri, ayaktan yukarı
 var _ripple: Tween
 var _ready_done := false
 

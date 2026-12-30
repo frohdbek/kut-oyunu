@@ -29,7 +29,7 @@ extends EnemyStats
 @export var phase_two_far_moves: Dictionary[StringName, float] = {&"Chase": 0.4, &"Slam": 1.4, &"Teleport": 1.2, &"Lash": 1.8}
 @export var phase_two_slams := 2 ## Yere çakılma üst üste bu kadar yapılır
 @export var phase_two_combo: Array[AttackData] = []
-@export var phase_shift_time := 2.2
+@export var phase_shift_times := Vector2(4.2, 5.0) ## Dönüşüm sahneleri: 1 → 2, 2 → 3; sn
 @export var clone_scene: PackedScene
 @export var clone_count := 2
 @export var clone_distance := 130.0
@@ -57,5 +57,5 @@ extends EnemyStats
 @export_range(0.0, 1.0) var solid_limit := 0.13 ## Ya da canının bu kadarını yitirince süre dolmadan hayalete döner
 @export var solid_time := 5.5 ## Kutu koparılınca ete kemiğe büründüğü süre; bitince yine hayalet olur, sn
 @export var fade_time := 0.9 ## Yeniden hayalete dönüşü, sn
-@export var ghost_color := Color(0.62, 0.86, 1.25, 0.5) ## Hayaletin boyası; ruh çıkınca saydamlığı gider
+@export var ghost_color := Color(0.85, 1.3, 1.9, 0.56) ## Hayaletin boyası; ruh çıkınca saydamlığı gider
 @export_multiline var ghost_hint := "Kılıç içinden geçiyor. Kutunu ruh koparırsa ete kemiğe bürünür."

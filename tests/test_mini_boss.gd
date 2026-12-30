@@ -61,6 +61,11 @@ func _test_ulu_arcura() -> void:
 	hurt = _player.health.current < before
 	_check("duran alp'i kök yaralıyor", hurt)
 	_player.health.reset()
+	var crack: Node = ulu.get_node("Visual/KorYarik")
+	var narrow: float = crack.goal()
+	ulu.health.current = ulu.health.max_health * 0.4
+	_check("göğsündeki yarık canı azaldıkça açılıyor (%.2f → %.2f)" % [narrow, crack.goal()], narrow < 0.4 and crack.goal() > 0.8)
+	ulu.health.reset()
 	ulu._burrow_left = 0.0
 	_player.respawn(ulu.global_position + Vector2(-110, -2))
 	for i in 600:

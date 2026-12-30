@@ -31,6 +31,7 @@ const PEAKS := {
 	uzak_balta = -21.0, agac_devrilme = -8.0,
 	stone_crack = -12.0, stone_shatter = -5.0, boulder_roll = -6.0,
 	albasti_scream = -4.0, albasti_windup = -13.0, albasti_rise = -10.0, albasti_slam = -2.0,
+	kemik_kirilma = -5.0, giysi_yirtik = -9.0, albasti_yarilma = -8.0, sac_kabarma = -8.0, yumak_cozulme = -9.0, can_kurtulur = -17.0,
 	albasti_vanish = -11.0, albasti_summon = -8.0, albasti_death = -4.0, klon_vanish = -13.0, yarmak = -16.0, sigit = -9.0,
 	kut = -18.0, kut_recover = -9.0, rest = -8.0, level_up = -8.0, asena = -15.0,
 	unity_on = -8.0, unity_off = -13.0, kut_stretch = -8.0, kut_snap = -4.0, erlik_roar = -7.0, erlik_whip = -8.0,
@@ -983,6 +984,71 @@ func albasti_vanish() -> Synth:
 	var s := Synth.new(0.6)
 	s.noise(0.0, 0.28, 600.0, 3600.0, 3.0, 1.0, 0.2, 0.05)
 	s.noise(0.25, 0.3, 3600.0, 500.0, 3.0, 1.0, 0.02, 0.1)
+	return s
+
+
+## Dönüşüm: eklem yerinden çıkar. Islak bir çıtırtı, tok kırılma, ardından ufak kıymıklar.
+func kemik_kirilma() -> Synth:
+	var s := Synth.new(0.7)
+	for i in 4:
+		s.noise(i * 0.028, 0.03, 2600.0 - i * 300.0, 1100.0, 1.6, 0.5 + i * 0.12, 0.001, 0.008)
+	s.noise(0.12, 0.09, 1900.0, 420.0, 1.1, 1.3, 0.001, 0.022)
+	s.tone(0.12, 0.13, 210.0, 92.0, 1.0, 0.001, 0.035)
+	s.tone(0.125, 0.06, 760.0, 560.0, 0.5, 0.001, 0.014)
+	for i in 5:
+		s.noise(0.2 + i * 0.045 + fposmod(i * 0.61, 1.0) * 0.03, 0.03, 1500.0 - i * 130.0, 700.0, 1.6, 0.34 - i * 0.05, 0.001, 0.009)
+	s.squash(1.8)
+	s.reverb(0.22, 0.7)
+	return s
+
+
+func giysi_yirtik() -> Synth:
+	var s := Synth.new(0.8)
+	for i in 14:
+		s.noise(i * 0.026 + fposmod(i * 0.37, 1.0) * 0.012, 0.05, 1500.0 + i * 160.0, 900.0 + i * 90.0, 1.0, 0.5 + 0.4 * sin(i * 0.7), 0.002, 0.016)
+	s.noise(0.36, 0.3, 2600.0, 500.0, 1.0, 0.5, 0.004, 0.07)
+	return s
+
+
+## Bedeni kendi kendine kırılırken boğazından çıkan inilti; kesik kesik yükselir.
+func albasti_yarilma() -> Synth:
+	var s := Synth.new(2.1)
+	for detune: float in [1.0, 1.06]:
+		s.voice(0.0, 0.55, [150.0 * detune, 190.0 * detune, 140.0 * detune], [[[600.0, 900.0], 4.0, 1.0], [[2300.0], 6.0, 0.3]], 0.9, 0.08, 0.2, 0.09, 0.6)
+		s.voice(0.62, 0.5, [190.0 * detune, 260.0 * detune, 170.0 * detune], [[[700.0, 1100.0], 4.0, 1.0], [[2500.0], 6.0, 0.4]], 0.9, 0.04, 0.2, 0.11, 0.6)
+		s.voice(1.2, 0.7, [240.0 * detune, 380.0 * detune, 150.0 * detune], [[[800.0, 1400.0, 700.0], 4.0, 1.0], [[2800.0], 6.0, 0.5]], 0.9, 0.04, 0.3, 0.13, 0.6)
+	s.reverb(0.4, 1.4)
+	return s
+
+
+## Saç kabarır: ipek gibi yükselen hışırtı, altında ağır bir uğultu; sonunda gergin urgan sesi.
+func sac_kabarma() -> Synth:
+	var s := Synth.new(2.2)
+	s.noise(0.0, 1.7, 300.0, 2600.0, 1.4, 0.7, 0.9, 0.3)
+	s.voice(0.1, 1.7, [62.0, 74.0, 98.0], [[[300.0, 700.0], 5.0, 1.0], [[1500.0, 2400.0], 9.0, 0.6]], 1.0, 0.5, 0.4, 0.02, 0.2)
+	for i in 9:
+		s.noise(0.25 + i * 0.15, 0.09, 900.0 + i * 130.0, 1500.0 + i * 150.0, 5.0, 0.3 + i * 0.03, 0.02, 0.03)
+	s.reverb(0.5, 1.6)
+	return s
+
+
+## Yumak çözülür: gevşeyen teller, altında sönen tek bir ninni sesi.
+func yumak_cozulme() -> Synth:
+	var s := Synth.new(4.0)
+	for i in 16:
+		s.noise(0.2 + i * 0.17 - i * i * 0.002, 0.14, 2100.0 - i * 90.0, 700.0, 2.4, 0.34 - i * 0.012, 0.02, 0.05)
+	s.voice(0.7, 2.6, [294.0, 330.0, 294.0, 262.0, 220.0], [[[600.0, 800.0, 500.0], 6.0, 1.0], [[2400.0], 8.0, 0.2]], 0.5, 0.4, 1.2, 0.03, 0.25)
+	s.reverb(0.6, 2.2)
+	return s
+
+
+## Bir can saçtan kurtulur: ince, uzak bir çınlama.
+func can_kurtulur() -> Synth:
+	var s := Synth.new(1.3)
+	s.tone(0.0, 1.1, 880.0, 884.0, 0.6, 0.004, 0.32)
+	s.tone(0.03, 0.9, 1320.0, 1326.0, 0.3, 0.004, 0.22)
+	s.noise(0.0, 0.5, 1800.0, 4200.0, 2.0, 0.12, 0.1, 0.12)
+	s.reverb(0.5, 1.6)
 	return s
 
 

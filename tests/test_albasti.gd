@@ -120,6 +120,7 @@ func _test_slam() -> void:
 func _test_slam_poses() -> void:
 	await _setup(150.0, "Slam")
 	_boss.phase = 2
+	_boss.show_form(2)
 	var sprite: AnimatedSprite2D = _boss.visual.sprite
 	var seen: Array[StringName] = []
 	var eyes_match := true
@@ -131,6 +132,7 @@ func _test_slam_poses() -> void:
 		eyes_seen = eyes_seen or _boss.eye_glow.visible
 		eyes_match = eyes_match and _boss.eye_glow.animation == sprite.animation
 	_boss.phase = 1
+	_boss.show_form(1)
 	seen.erase(&"Chase")
 	seen.erase(&"Chase_move")
 	_check("çakılma pozları sırayla oynuyor %s" % [seen], seen == [&"slam_windup", &"Slam_rise",
@@ -158,8 +160,12 @@ func _test_phase_two() -> void:
 	await _tap(KEY_J)
 	await _frames(20)
 	_check("üçte bir can gidince form 2", _boss.phase == 2 and _state() == "PhaseShift")
+	_check("ilk çizim kambur", _boss.shown_form == 1)
+	_check("dönüşürken alp yaralanmıyor", _player._hurt_protection_left > 3.0)
 	_boss.set_physics_process(true)
 	await _until(func() -> bool: return get_node_count_in_group(&"boss_minions") > 0)
+	_check("dört ayak üstünde: çizim ve alçak vuruş alanı", _boss.shown_form == 2 and _boss.hurt_shape.shape.size.y < 90.0
+			and _boss.hurt_shape.shape.size.x > 100.0)
 	_check("klonlar çağrılıyor", get_node_count_in_group(&"boss_minions") == 2)
 	await _until(func() -> bool: return _arena.darkness.strength >= 1.0)
 	_check("arena kararıyor", is_equal_approx(_arena.darkness.strength, 1.0))
@@ -174,6 +180,18 @@ func _test_phase_two() -> void:
 	await _frames(3)
 	_check("karanlıkta görünmüyor, ateş başında görünüyor (%.2f / %.2f)" % [dark, _boss.visual.visibility],
 			dark < 0.1 and _boss.visual.visibility > 0.8)
+
+
+	# Alçak gövde: yerden savrulan kılıç üstünden boşa geçmez
+	for gap: float in [40.0, 62.0]:
+		_boss.global_position = _player.global_position + Vector2(gap, 0.0)
+		_boss.facing = -1
+		_player.facing = 1
+		await _frames(3)
+		var before: float = _boss.health.current
+		await _tap(KEY_J)
+		await _frames(30)
+		_check("kılıç dört ayaklıya değiyor (%d px)" % gap, _boss.health.current < before)
 
 
 func _test_clone() -> void:
@@ -212,7 +230,8 @@ func _test_form_three() -> void:
 	await _frames(20)
 	_check("son üçte birde form 3'e geçiyor", _boss.phase == 3 and _state() == "PhaseShift")
 	_boss.set_physics_process(true)
-	await _until(func() -> bool: return _state() == "Chase", 300)
+	await _until(func() -> bool: return _state() == "Chase", 420)
+	_check("saçtan yükselen: çizim değişti", _boss.shown_form == 3 and _boss.visual.outline.a > 0.0)
 	_check("hayalete dönüşüyor, klonlar gidiyor", _boss.is_ghost and _boss._clones.is_empty())
 	await _frames(25)
 	_check("hayalet yarı saydam", _boss.visual.modulate.a < 0.6)
@@ -246,6 +265,7 @@ func _test_player_death() -> void:
 	_check("ölünce savaş sıfırlanıyor", not _arena.is_fighting and _state() == "Idle"
 			and _boss.phase == 1 and _boss.health.current == _boss.health.max_health
 			and not _level.hud.boss_panel.visible)
+	_check("form çizimi başa dönüyor", _boss.shown_form == 1 and _boss.lights.shown > 0)
 	_check("karanlık ve klonlar gidiyor", _arena.darkness.strength <= 0.0
 			and get_node_count_in_group(&"boss_minions") == 0)
 
@@ -308,7 +328,7 @@ func _test_victory() -> void:
 	_check("boss ölüyor ve Kut veriyor", _boss.is_dead() and _game.kut == kut + _boss.stats.kut_reward)
 	_check("zaferle savaş bitiyor", not _arena.is_fighting and not _level.hud.boss_panel.visible
 			and _level.hud.title_label.visible)
-	await _frames(200)
+	await _frames(280)
 	_level.restart()
 	await _frames(5)
 	_check("yenilen boss dirilmiyor", _boss.is_dead() and not _boss.visible)

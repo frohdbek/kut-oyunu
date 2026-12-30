@@ -21,8 +21,11 @@ func _process(_delta: float) -> void:
 	visible = strength > 0.0
 	_collect_lights()
 	for character in get_tree().get_nodes_in_group(&"hidden_in_dark"):
-		var light := light_at(character.hurtbox.global_position)
+		var light := light_at(character.global_position - Vector2(0, character.lit_height))
 		character.visual.visibility = 1.0 - strength * (1.0 - light)
+		var shade = character.get(&"shade") # Form geçişinde Albastı'yı ateşin dibinde de örter
+		if shade != null:
+			character.visual.visibility *= 1.0 - shade
 	if visible:
 		var shader_material := material as ShaderMaterial
 		shader_material.set_shader_parameter("strength", strength)

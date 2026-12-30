@@ -1,23 +1,45 @@
 class_name Albasti
 extends Boss
+## Üç formun çizimi ve vuruş alanı ayrıdır (AlbastiForm): kambur, dört ayak, saçtan yükselen.
 ## Form 1: pençe kombosu, yere çakılma, ışınlanma.
 ## Form 2: arena kararır, yalnızca ışıkta görünür ve gölge klonları çağırır; saçını yere vurur, üst üste çakılır.
 ## Form 3: kendisi hayalet olur: kılıç içinden geçer, arenayı boydan boya süzülür. Ruh kutunu koparınca diz çöker,
 ## ete kemiğe bürünür ve yalnızca o sürede kılıçla yaralanır; süre bitince yine hayalete döner.
 
+const FORMS := "res://data/enemies/albasti_form_%d.tres"
+const GHOST_EDGE := Color(0.55, 0.92, 1.0, 0.55) ## Hayaletin soğuk kenarı
+const SOLID_EDGE := Color(1.0, 0.72, 0.3, 0.9) ## Kılıca açıkken sıcak kenar
+const SOLID_WARN := 1.4 ## Açıklığın son bu kadarında kenar yanıp söner, sn
+
 var phase := 1
+var shown_form := 0 ## Çizimi görünen form; geçişin ortasında `phase`e yetişir
+var lit_height := 60.0 ## Ateşin aydınlattığı yeri, ayaktan yukarı; form değişince aydınlanma payı değişmez
+var shade := 0.0 ## Form geçişinde karanlık gövdeyi örter (ArenaDarkness)
 var is_casting := false
 var is_ghost := false
 var solid_damage := 0.0 ## Bu açıklıkta yediği hasar; `solid_limit` dolunca yine hayalet olur
 var solid_left := 0.0 ## Form 3'te kılıca açık kaldığı süre
 
 var _hinted := false
+var _look: AlbastiForm
+var _hurt := RectangleShape2D.new()
+var _body := RectangleShape2D.new()
+var _asked := "" ## Arka planda yüklenen form
 var _ripple: Tween
 var _clones: Array[Enemy] = []
 var _clone_cooldown_left := 0.0
 
 @onready var eye_glow: AnimatedSprite2D = $EyeGlow
 @onready var slam_marker: Node2D = $SlamMarker
+@onready var lights: CanIsiklari = $Visual/CanIsiklari
+@onready var hurt_shape: CollisionShape2D = $Hurtbox/CollisionShape2D
+
+
+func _ready() -> void:
+	hurt_shape.shape = _hurt
+	($CollisionShape2D as CollisionShape2D).shape = _body
+	show_form(1)
+	super()
 
 
 func _physics_process(delta: float) -> void:
@@ -27,12 +49,73 @@ func _physics_process(delta: float) -> void:
 		solid_left -= delta
 		if solid_left <= 0.0 and state_machine.current.name not in [&"Fade", &"PhaseShift", &"Dead"]:
 			state_machine.transition_to(&"Fade")
+	hurt_shape.position.x = _look.hurt.get_center().x * facing
+	_paint_edge()
 	# Karanlıkta görünmese de saldırı hazırlığında gözleri parlar. Göz katmanı gövdeyle aynı kareyi gösterir.
 	eye_glow.visible = phase >= 2 and (hitbox.phase == Hitbox.Phase.WINDUP or is_casting)
 	eye_glow.modulate.a = 1.0 - visual.dissolve
 	eye_glow.scale = visual.sprite.scale * Vector2(facing, 1)
 	eye_glow.animation = visual.sprite.animation
 	eye_glow.frame = visual.sprite.frame
+	eye_glow.queue_redraw()
+	if arena != null and arena.is_fighting and not is_dead() and state_machine.current.name != &"PhaseShift":
+		lights.settle(_form_share())
+
+
+## Bu formdaki canın kalan payı: 1 formun başı, 0 sonu.
+func _form_share() -> float:
+	var own := boss_stats()
+	var tops: Array[float] = [1.0, own.phase_two_ratio, own.phase_three_ratio, 0.0]
+	return inverse_lerp(tops[phase], tops[phase - 1], health.current / health.max_health)
+
+
+func points() -> AlbastiNoktalari:
+	return _look.points if _look != null else null
+
+
+## Formun çizimi, vurulan alanı, yol kesen bedeni ve gölgesi birlikte değişir. Sıradaki form arka planda yüklenir.
+func show_form(number: int) -> void:
+	if number != shown_form:
+		shown_form = number
+		_look = load(FORMS % number)
+		visual.set_frames(_look.frames)
+		eye_glow.sprite_frames = _look.frames
+		var paint := eye_glow.material as ShaderMaterial
+		paint.set_shader_parameter(&"eye", _look.shine[0])
+		paint.set_shader_parameter(&"mouth", _look.shine[1])
+	_hurt.size = _look.hurt.size
+	hurtbox.position.y = _look.hurt.get_center().y
+	hurt_shape.position = Vector2(_look.hurt.get_center().x * facing, 0)
+	_body.size = _look.body
+	$CollisionShape2D.position.y = -_look.body.y * 0.5
+	$Shadow.half_width = _look.shadow
+	_ask(number + 1)
+
+
+## Tek seferde bir form istenir; yüklenen, geçişte `show_form` alana kadar bellekte bekler.
+func _ask(number: int) -> void:
+	if number > form_count() or arena == null or not arena.is_fighting or _asked == FORMS % number:
+		return
+	_asked = FORMS % number
+	ResourceLoader.load_threaded_request(_asked)
+
+
+func wake() -> void:
+	super()
+	_ask(shown_form + 1)
+
+
+## Hayalet soğuk, kılıca açık beden sıcak kenarlıdır; açıklık biterken kenar yanıp söner.
+func _paint_edge() -> void:
+	if phase < 3 or is_dead() or state_machine.current.name == &"PhaseShift":
+		visual.outline = Color(GHOST_EDGE, 0.0)
+	elif is_ghost:
+		visual.outline = GHOST_EDGE
+	else:
+		var blink := 1.0 if solid_left > SOLID_WARN else 0.35 + 0.65 * absf(sin(solid_left * 9.0))
+		visual.outline = Color(SOLID_EDGE, SOLID_EDGE.a * blink)
+	if state_machine.current.name != &"PhaseShift" and not is_dead():
+		lights.strength = move_toward(lights.strength, 1.0 if phase < 3 else 1.4 if is_ghost else 0.55, 0.04)
 
 
 func form() -> int:
@@ -119,9 +202,7 @@ func enter_form() -> void:
 		arena.set_darkness(true)
 		return
 	_clear_clones()
-	become_ghost()
 	arena.darkness.fade_to(boss_stats().phase_three_darkness)
-	GameFeel.burst(arena, hurtbox.global_position, Color(0.55, 0.8, 1.0))
 
 
 func blocks_body() -> bool:
@@ -164,6 +245,10 @@ func reset() -> void:
 	if arena == null or arena.is_defeated():
 		return
 	phase = 1
+	shade = 0.0
+	_asked = ""
+	show_form(1)
+	lights.reset()
 	is_casting = false
 	_make_solid()
 	_hinted = false

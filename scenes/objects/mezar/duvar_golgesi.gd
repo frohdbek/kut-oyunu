@@ -4,7 +4,7 @@ extends AnimatedSprite2D
 ## Düğümün yeri gölgenin yerdeki ayağıdır. `strength` koyuluğu, `length` boyunu verir.
 
 const FRAMES := "res://assets/sprites/albasti_frames.tres"
-const FOOT := Vector2(120, 182)
+const FOOT := Vector2(165, 186)
 const TONE := Color(0.02, 0.01, 0.04)
 
 @export_range(0.0, 1.0) var strength := 0.0

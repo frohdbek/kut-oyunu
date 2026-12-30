@@ -17,7 +17,7 @@
 [ext_resource type="Script" path="res://scenes/bosses/albasti/states/klon_dead.gd" id="Dead"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(22, 66)
+size = Vector2(46, 46)
 
 [node name="GolgeKlon" type="CharacterBody2D" groups=["boss_minions", "hidden_in_dark"]]
 collision_layer = 4
@@ -29,10 +29,10 @@ stats = ExtResource("stats")
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
 script = ExtResource("shadow_script")
-half_width = 14.0
+half_width = 30.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -33)
+position = Vector2(0, -23)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -48,10 +48,10 @@ stunned_tint = Color(1.35, 1.2, 0.85, 1)
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-72, -108)
+offset = Vector2(-88, -118)
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -33)
+position = Vector2(0, -23)
 collision_layer = 16
 collision_mask = 0
 monitoring = false

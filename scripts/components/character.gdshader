@@ -19,6 +19,8 @@ uniform vec2 rim_side = vec2(0.55, 1.0); // Işığın yandan ve üstten payı; 
 uniform float kut = 0.0; // Kutuyla birleşen alp: gök rengi, ışıltılı (PlayerVisual.unity)
 uniform vec3 kut_color = vec3(0.55, 0.85, 1.0);
 uniform float scar = 0.0; // Alp'in yaraları (Tutanlar.scar): solgun ten, yüzde yarık, saçta ak, giyside yırtık, silahta çentik
+uniform float ember = -1.0; // Ulu Arçura'nın göğsündeki kor yarık: 0 kapalı, 1 ağzına kadar açık; eksiyse yoktur (KorYarik)
+uniform vec3 ember_gain = vec3(1.0);
 uniform float foot_shade = 0.22; // Ayağa inen koyuluk: karakter yere otursun
 
 varying flat float mirror;
@@ -117,6 +119,18 @@ void fragment() {
 	rim += (1.0 - SOLID(vec2(0.0, -2.0))) * up * rim_side.y * 0.45;
 	c.rgb += rim_color.rgb * rim * rim_strength * mix(1.0, 0.35, smoothstep(0.5, 1.0, cell.y));
 
+	if (ember >= 0.0 && c.a > 0.5) {
+		vec3 t = RAW(vec2(0.0)); // İçten dışa beş katman: #ffd071 #ff9a3d #d2461d #8c2413 #6d1711 (ulu_arcura.gd CRACK)
+		float layer = is_ink(t, vec3(1.0, 0.816, 0.443)) ? 0.0 : is_ink(t, vec3(1.0, 0.604, 0.239)) ? 1.0 : is_ink(t, vec3(0.824, 0.275, 0.114)) ? 2.0
+				: is_ink(t, vec3(0.549, 0.141, 0.075)) ? 3.0 : is_ink(t, vec3(0.427, 0.090, 0.067)) ? 4.0 : -1.0;
+		if (layer >= 0.0) {
+			float wide = ember * 5.0;
+			float heat = clamp((wide - layer) / max(wide, 1.0), 0.0, 1.0);
+			vec3 glow = heat > 0.9 ? mix(vec3(1.0, 0.5, 0.15), vec3(1.0, 0.78, 0.38), ember) : heat > 0.7 ? vec3(0.95, 0.4, 0.1) : heat > 0.45 ? vec3(0.72, 0.17, 0.06) : heat > 0.2 ? vec3(0.4, 0.07, 0.04) : vec3(0.2, 0.04, 0.03);
+			bool burns = layer < wide;
+			c.rgb = burns ? glow * min(mix(vec3(1.0), ember_gain, 0.5), vec3(1.9)) * body.rgb : layer < 0.5 ? vec3(0.05, 0.03, 0.03) : mod(layer, 2.0) < 0.5 ? vec3(0.17, 0.13, 0.11) * body.rgb : vec3(0.27, 0.21, 0.165) * body.rgb;
+		}
+	}
 	if (kut > 0.0) {
 		float light = dot(c.rgb, vec3(0.35, 0.45, 0.2));
 		float row = floor(cell.y * whole.y);

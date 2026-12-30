@@ -21,11 +21,16 @@ extends BossArena
 @export var rush_time := 1.35 ## Ağaçların arasından açıklığa, sn
 @export var rush_from := 90.0 ## Koşunun başladığı yer, arenanın sağ kenarından öteye, px
 
+const GRIP := Vector2(-6, -70) ## Dişlerin geçtiği yer, Ulu Arçura'nın ayağına göre
+const LIGHT := preload("res://assets/sprites/light.png")
+const HEART := Vector2(4, 4) ## Göğsündeki kor, dişlerin yerine göre
+
 var _is_coming := false
 var _attempt := 0 ## Yarım kalan savaşın bekleyen sahnesi yeni savaşta uyanmasın
 var _skip: SceneSkip
 var _deep: DerinKaralti
-var _body: Sprite2D ## Karanlığa çekilen gövde
+var _body: AnimatedSprite2D ## Karanlığa çekilen gövde; dişlerin arasında çırpınır
+var _ember: FlickerLight ## Göğsündeki kor; karanlıkta en son o görünür
 var _herald_music: AudioStream ## Ulu Arçura'nın müzik yuvası; boşsa savaşı müziksizdir
 
 
@@ -49,7 +54,7 @@ func has_herald() -> bool:
 func reset() -> void:
 	super()
 	_is_coming = false
-	for prop: Node in [_deep, _body, _skip]:
+	for prop: Node in [_deep, _body, _ember, _skip]:
 		if is_instance_valid(prop):
 			prop.queue_free()
 	if boss != null and is_instance_valid(boss):
@@ -149,7 +154,7 @@ func _arrive(player: Player) -> void:
 	_deep = DerinKaralti.new()
 	add_child(_deep)
 	_deep.global_position = place
-	_deep.prey = herald.global_position + Vector2(0, -40) - place
+	_deep.prey = herald.global_position + GRIP - place
 	await _hush(place)
 	if _is_coming:
 		await _grab(place)
@@ -180,7 +185,7 @@ func _hush(place: Vector2) -> void:
 	# Ulu Arçura arkasındakini sezer: döner, geri çekilemez
 	herald.facing = 1
 	herald.visual.set_facing(1)
-	herald.visual.play(&"Hurt")
+	herald.visual.play(&"Dread")
 	AudioManager.play_at(&"arcura_windup", herald.global_position)
 	await _skip.wait(stare_time)
 
@@ -212,10 +217,11 @@ func _grab(place: Vector2) -> void:
 	GameFeel.shake(4.0)
 	var pull := func(t: float) -> void:
 		if not is_instance_valid(_body) or not is_instance_valid(_deep): return
-		_body.global_position = from.lerp(place + Vector2(8, -46), t) + Vector2(0, -26.0 * sin(t * PI))
+		_body.global_position = from.lerp(place + Vector2(8, -64), t) + Vector2(0, -26.0 * sin(t * PI))
 		_body.rotation = 0.5 * t
 		_body.scale = Vector2.ONE * lerpf(1.0, 0.72, t)
 		_body.modulate = Color.WHITE.lerp(Color(0.05, 0.07, 0.09), smoothstep(0.15, 0.85, t))
+		_ember.global_position = _body.global_position + (HEART * _body.scale).rotated(_body.rotation)
 		_deep.prey = grip + (_body.global_position - from)
 		if t > 0.42: # Çamların ardına geçti
 			_body.z_index = -4
@@ -231,6 +237,8 @@ func _grab(place: Vector2) -> void:
 func _feast(place: Vector2) -> void:
 	if is_instance_valid(_body):
 		create_tween().tween_property(_body, "modulate:a", 0.0, 0.25)
+	if is_instance_valid(_ember): # Kor karanlıkta bir an daha yanar, bir ısırıkta söner
+		create_tween().tween_property(_ember, "lit", 0.0, 0.12).set_delay(0.75)
 	_cast_out()
 	_grow(&"reach", 0.0, 0.3)
 	_grow(&"feast", 1.0, 0.4)
@@ -329,13 +337,26 @@ func _cast_out() -> void:
 
 ## Gövdenin o andaki görüntüsü; asıl düşman gizlenir.
 func _take_body() -> void:
-	var sheet := herald.visual.sprite
-	_body = Sprite2D.new()
-	_body.texture = sheet.sprite_frames.get_frame_texture(sheet.animation, sheet.frame)
-	_body.flip_h = herald.facing < 0
+	var sheet := herald.visual.sprite as AnimatedSprite2D
+	_body = AnimatedSprite2D.new()
+	_body.sprite_frames = sheet.sprite_frames
+	_body.centered = false
+	_body.offset = sheet.offset - GRIP
+	_body.material = sheet.material
 	_body.z_index = 1
 	add_child(_body)
-	_body.global_position = herald.global_position + sheet.offset * Vector2(herald.facing, 1) + _body.texture.get_size() * 0.5 * Vector2(herald.facing, 1)
+	_body.global_position = herald.global_position + GRIP
+	_body.play(&"Caught")
+	_ember = FlickerLight.new()
+	_ember.texture = LIGHT
+	_ember.scale = Vector2.ONE * 0.38
+	_ember.material = CanvasItemMaterial.new()
+	(_ember.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_ember.modulate = Color(1.0, 0.36, 0.08, 0.32)
+	_ember.energy = 0.45
+	_ember.z_index = 1
+	add_child(_ember)
+	_ember.global_position = _body.global_position + HEART
 	herald.hide()
 
 
@@ -355,7 +376,7 @@ func _shed_leaves(at: Vector2, amount: int) -> void:
 	var field := GameFeel.debris(self)
 	if field != null:
 		for side: int in [-1, 1]:
-			field.spray(at + Vector2(0, -50), side, Color(0.62, 0.16, 0.08), amount / 2, 1.0)
+			field.spray(at + Vector2(0, -50), side, [Color(0.34, 0.5, 0.2), Color(0.42, 0.31, 0.22)][int(side > 0)], amount / 2, 1.0)
 
 
 func _mark(at: Vector2) -> Node2D:

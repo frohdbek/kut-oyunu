@@ -7,7 +7,7 @@ const KARA_GOLGE := "res://scenes/enemies/kara_golge/kara_golge.tscn"
 const ENEMIES := ["kara_golge", "kalkanli_golge", "abasi_okcu", "sapanci", "kara_kurt", "arcura", "ulu_arcura"]
 const BOSS_SCENES := "res://scenes/bosses/albasti/"
 ## Havada oynayanlar; saç ve etek ayak noktasının altına sarkabilir.
-const AIRBORNE: Array[StringName] = [&"Slam_rise", &"Slam_hover", &"Slam_drop"]
+const AIRBORNE: Array[StringName] = [&"Slam_rise", &"Slam_hover", &"Slam_drop", &"dash_active"]
 const LEVEL := "res://scenes/levels/test_level.tscn"
 const PHASES := ["_windup", "_active", "_recovery"]
 
@@ -44,7 +44,9 @@ func _run() -> void:
 	var boss: Node = load(BOSS_SCENES + "albasti.tscn").instantiate()
 	var boss_attacks: Array[AttackData] = boss.stats.combo + boss.stats.phase_two_combo
 	boss_attacks.append(boss.stats.slam_attack)
-	_check_coverage("albasti", boss, boss_attacks, ["Attack", "Slam", "Lash", "Dash"])
+	for form in [1, 2, 3]:
+		boss.get_node("Visual/Sprite").sprite_frames = load("res://data/enemies/albasti_form_%d.tres" % form).frames
+		_check_coverage("albasti, form %d" % form, boss, boss_attacks, ["Attack", "Slam", "Lash", "Dash"] + (["Fade", "Summon"] if form == 1 else ["Fade"] if form == 2 else ["Summon"]) + ["PhaseShift"])
 	boss.free()
 	var giant: Node = load("res://scenes/bosses/yelbegen/yelbegen.tscn").instantiate()
 	var giant_attacks: Array[AttackData] = giant.stats.combo.duplicate()

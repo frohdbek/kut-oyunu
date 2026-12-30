@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AlbastiForm" format=3]
+
+[ext_resource type="Script" path="res://scenes/bosses/albasti/albasti_form.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/albasti_dort_frames.tres" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/albasti_noktalar_2.tres" id="4"]
+
+[resource]
+script = ExtResource("1")
+frames = ExtResource("2")
+shine = PackedColorArray(0.9098, 0.3333, 0.2275, 1, 0.8784, 0.2706, 0.1725, 1)
+points = ExtResource("4")
+body = Vector2(50, 74)
+hurt = Rect2(-54, -80, 122, 80)
+shadow = 56.0
