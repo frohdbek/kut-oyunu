@@ -57,6 +57,7 @@ var _characters := {
 	yelbegen = "res://tools/sprites/yelbegen.gd",
 	yelbegen_yarali = "res://tools/sprites/yelbegen_yarali.gd",
 	kesik_bas = "res://tools/sprites/kesik_bas.gd",
+	karanlik_bas = "res://tools/environment/karanlik_bas.gd",
 	asena = "res://tools/sprites/asena.gd",
 	at = "res://tools/sprites/at.gd",
 	kazanci = "res://tools/sprites/kazanci.gd",

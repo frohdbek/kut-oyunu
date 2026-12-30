@@ -1,0 +1,59 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/karanlik_bas.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/karanlik_bas_n.png" id="normal"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("sheet")
+normal_texture = ExtResource("normal")
+
+[sub_resource type="AtlasTexture" id="Shut_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 0, 84, 76)
+
+[sub_resource type="AtlasTexture" id="Open_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 76, 84, 76)
+
+[sub_resource type="AtlasTexture" id="Wide_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 152, 84, 76)
+
+[sub_resource type="AtlasTexture" id="Bite_0"]
+atlas = SubResource("lit")
+region = Rect2(0, 228, 84, 76)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Shut_0")
+}],
+"loop": true,
+"name": &"Shut",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Open_0")
+}],
+"loop": true,
+"name": &"Open",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Wide_0")
+}],
+"loop": true,
+"name": &"Wide",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Bite_0")
+}],
+"loop": true,
+"name": &"Bite",
+"speed": 1.0
+}]

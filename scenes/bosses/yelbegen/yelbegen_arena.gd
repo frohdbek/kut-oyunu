@@ -185,12 +185,12 @@ func _hush(place: Vector2) -> void:
 	await _skip.wait(stare_time)
 
 
-## Üç boyun aynı anda uzanır, ısırır, gövdeyi çamların ardına sürükler.
+## Üç ağız açılıp uzanır, dişler geçer, gövdeyi çamların ardına çeker.
 func _grab(place: Vector2) -> void:
 	_deep.is_near = true
 	AudioManager.play_at(&"yelbegen_windup", place)
-	_grow(&"reach", 1.0, 0.24, Tween.EASE_IN)
-	await _skip.wait(0.24)
+	_grow(&"reach", 1.0, 0.34, Tween.EASE_IN)
+	await _skip.wait(0.34)
 	if not _is_coming: return
 	_deep.is_shut = true
 	AudioManager.play_at(&"yelbegen_bite", herald.global_position)
@@ -199,9 +199,11 @@ func _grab(place: Vector2) -> void:
 	_shed_leaves(herald.global_position + Vector2(0, -40), 24)
 	_take_body()
 	var from := _body.global_position
+	var grip := _deep.prey
 	var jolt := create_tween()
 	for i in 6: # Tutunur, çekiştirilir
-		jolt.tween_property(_body, "global_position", from + Vector2(4 if i % 2 == 0 else -2, -3 if i % 2 == 0 else 0), 0.075)
+		jolt.tween_property(_body, "global_position", from + Vector2(5 if i % 2 == 0 else -2, -4 if i % 2 == 0 else 0), 0.075)
+		jolt.parallel().tween_property(_deep, "prey", grip + Vector2(5 if i % 2 == 0 else -2, -4 if i % 2 == 0 else 0), 0.075)
 	jolt.set_parallel()
 	await _skip.wait(0.5)
 	jolt.kill()
@@ -214,10 +216,10 @@ func _grab(place: Vector2) -> void:
 		_body.rotation = 0.5 * t
 		_body.scale = Vector2.ONE * lerpf(1.0, 0.72, t)
 		_body.modulate = Color.WHITE.lerp(Color(0.05, 0.07, 0.09), smoothstep(0.15, 0.85, t))
-		_deep.prey = _body.global_position + Vector2(0, 6) - place
+		_deep.prey = grip + (_body.global_position - from)
 		if t > 0.42: # Çamların ardına geçti
 			_body.z_index = -4
-			_deep.is_near = false
+			_deep.front_z = -4
 	create_tween().tween_method(pull, 0.0, 1.0, drag_time).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	for i in 3:
 		GameFeel.spawn_dust(self, Vector2(from.x + i * 14.0, global_position.y), 1.3)

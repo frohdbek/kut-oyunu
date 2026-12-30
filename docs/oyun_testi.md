@@ -567,3 +567,5 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 - **OT-210:** Tarla yalnızca görüntüdür, dövüşü değiştirmez. Ölü domuz gece aynı tarlada yatar
 - **OT-211:** Dönemeçte ay ve yıldızlar yerinde kalır, dağlar ve sırtlar döner. Oba yansımaya geçmez, yine doğudadır: dönüş yolu orasıdır
 - **OT-212:** Bütün `SpiritVeil` perdeleri aynı geçittir; Demirci perdesi kendi turuncusunda kalır
+- **OT-213:** Ruh geçidi köklerden bir kemerin içindedir (`perde_kemeri.gd`), çarpışması kemerin genişliğindedir. Açılınca kemer boş kalır. Tamu'daki terazinin geçidi daha yüksek bir kemer kullanır
+- **OT-214:** Karanlıktaki yedi baş kendi çizimiyle görünür (`karanlik_bas.gd`): kaş, çene, diş, boynuz. Arçura'yı üç ağız sırtından, omzundan ve kolundan ısırıp çeker; boynun yalnızca ucu avın önündedir. Kapma 0,1 sn uzadı ki açılan ağız okunsun
