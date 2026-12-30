@@ -201,6 +201,8 @@ func _rewards() -> void:
 	_stand(Vector2(18, 112))
 	await _frames(20)
 	_player.facing = 1
+	foe.health.max_health = 400.0 # Üç atılışa dayansın: serilmesi görülecek
+	foe.health.current = 400.0
 	var before: float = foe.health.current
 	load("res://data/spells/bori_cagrisi.tres").cast(_player)
 	var fell := false

@@ -99,6 +99,9 @@ func _test_heavy(light_damage: float, light_roll: Vector2) -> void:
 
 
 func _test_heybe() -> void:
+	# Zırhın çizimi arka planda gelir, süresi bilgisayara bağlıdır: o arada kimse alp'i vurmasın.
+	for enemy in get_nodes_in_group("enemies"):
+		enemy.process_mode = Node.PROCESS_MODE_DISABLED
 	var heybe: Node = _level.heybe
 	await _tap(KEY_I)
 	heybe.show_tab(1)
