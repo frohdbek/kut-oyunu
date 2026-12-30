@@ -118,6 +118,10 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		visual.set_facing(facing)
 		return
+	if _kneel_from >= 0.0: # Süresi dolup kalktı: düğümler bağlanmazsa aynı anda yine çökerdi (OT-199)
+		_kneel_from = -1.0
+		if phase == 3 and arena is KaraKusArena:
+			(arena as KaraKusArena).retie_chicks()
 	if phase == 3 and can_descend() and arena is KaraKusArena and (arena as KaraKusArena).both_loose():
 		descend()
 		return
@@ -138,7 +142,6 @@ func _physics_process(delta: float) -> void:
 			_blaze(delta)
 		Mode.MOON:
 			_moon(delta)
-	_kneel_from = -1.0
 	global_position.y = minf(global_position.y, arena.global_position.y - SKIM)
 	_path.queue_redraw()
 	visual.set_facing(facing)
@@ -258,7 +261,10 @@ func _on_hit_resolved(result: Hurtbox.Result) -> void:
 		super(result)
 		return
 	hitbox.cancel()
-	mode = Mode.HOVER
+	_settle() # Süzülüş savuşturulduysa gece de kapanır
+	is_intangible = false
+	visual.visibility = 1.0
+	_passes_left = 0
 	_dives_left = 0
 	visual.flash()
 	_cooldown_left = 1.6
