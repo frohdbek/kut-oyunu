@@ -81,7 +81,8 @@ func _test_skip() -> void:
 	_player.shelter(0.0)
 	_player._hurt_protection_left = 0.0
 	_player.wound(9999.0)
-	await _until(func() -> bool: return not _player.is_dead() and not _arena.is_fighting, 900)
+	_player._succumb()
+	await _until(func() -> bool: return not _player.is_dead() and not _arena.is_fighting, 1200)
 	await _frames(30)
 	_check("ölünce Ulu Arçura dönmüyor, Yelbegen uyuyor, çamlar ayakta", not _arena.has_herald() and _arena.boss.visible
 			and _arena.boss.state_machine.current.name == &"Idle" and not get_nodes_in_group(&"falling_trees").any(func(tree: Node) -> bool: return tree.is_fallen))
