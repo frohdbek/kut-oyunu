@@ -316,7 +316,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [ ] **OT-198** İzlenen sahne kayda bağlı olsun, Yeni Oyun'da hepsi yeniden çıksın.
 - [x] **OT-199** Kara Kuş'un üçüncü formu: blok ya da savuşturmadan sonra vurulamayan kuş.
 - [x] **OT-200** Kırık Yay bir kez alınsın, F ile geri gelsin, köprüden sonra tamamen gitsin.
-- [ ] **OT-201** Bayterek'in girişine duvar ve görünür geçit.
+- [x] **OT-201** Bayterek'in girişine duvar ve görünür geçit.
 - [ ] **OT-202** Demir Kuyak'tan önceki sarkıt düşmanın değil oyuncunun üstüne düşsün.
 
 **2. Dövüş**

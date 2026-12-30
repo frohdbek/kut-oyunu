@@ -1,0 +1,12 @@
+# OT-201: Dallar'ın girişi: batıda ak kabuklu duvar ve kök kapısı, gövdenin iki yanında kök kemeri
+fill 0 120 5 158 S
+fill 0 159 5 163 w
+fill 6 159 7 163 w
+fill 6 146 7 158 S
+fill 104 120 109 163 S
+fill 30 159 33 159 S
+fill 64 159 67 159 S
+add KokKapisi res://scenes/objects/decor/root_gate.tscn 124 2624
+add GovdeKemeriBati res://scenes/objects/decor/kok_kemeri.tscn 508 2624
+add GovdeKemeriDogu res://scenes/objects/decor/kok_kemeri.tscn 1060 2624
+set ExitToYazi arrival_offset=Vector2(152,0) mouth_length=24.0 mouth_height=80.0

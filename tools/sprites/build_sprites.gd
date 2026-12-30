@@ -288,6 +288,7 @@ var _variants := {
 	kor_kozalak = ["res://tools/environment/bayterek_yuva.gd", "kozalak"],
 	abirga_yumak = ["res://tools/environment/bayterek_yuva.gd", "yumak"],
 	abirga_deri = ["res://tools/environment/bayterek_yuva.gd", "deri"],
+	kok_kemer = ["res://tools/environment/root_gate.gd", "kemer"],
 	asili_kutuk = ["res://tools/environment/bayterek_props.gd", "asili"],
 	bulut_basamak = ["res://tools/environment/bayterek_props.gd", "bulut_basamak"],
 	yildiz_basamak = ["res://tools/environment/bayterek_props.gd", "yildiz_basamak"],
