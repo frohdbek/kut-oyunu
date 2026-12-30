@@ -4,7 +4,7 @@ extends Resource
 
 enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 
-## Uyarı: altın savuşturulur, gümüş yalnızca kalkanla tutulur, kızıldan yalnızca takla kurtarır (OT-203).
+## Uyarı: altın savuşturulur, buz mavisi yalnızca kalkanla tutulur, kızıldan yalnızca takla kurtarır (OT-203).
 enum Warning { PARRY, BLOCK, ROLL }
 
 @export_group("Zamanlama")

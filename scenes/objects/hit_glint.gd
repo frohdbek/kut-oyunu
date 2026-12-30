@@ -1,13 +1,14 @@
 class_name HitGlint
 extends Node2D
-## Vuruştan hemen önce silahta veya gözde çakan uyarı. Altın dört kollu yıldız savuşturulur, gümüş olanı yalnızca
+## Vuruştan hemen önce silahta veya gözde çakan uyarı. Altın dört kollu yıldız savuşturulur, buz mavisi olanı yalnızca
 ## kalkanla tutulur; kızıl, halkalı ve daha uzun olanı ikisini de dinlemez: takla atılmalı.
 
 const SHADER := preload("res://scenes/objects/hit_spark.gdshader")
 
-@export var safe_color := Color(0.98, 0.84, 0.5)
-@export var block_color := Color(0.62, 0.8, 0.96)
+@export var safe_color := Color(1.0, 0.66, 0.14)
+@export var block_color := Color(0.3, 0.56, 1.0)
 @export var danger_color := Color(1.0, 0.12, 0.08)
+@export_range(0.0, 1.0) var core_white := 0.45
 @export var safe_time := 0.2
 @export var danger_time := 0.34
 @export var safe_reach := 8.0
@@ -52,8 +53,9 @@ func play(warning: AttackData.Warning, size := 1.0) -> void:
 	_material.set_shader_parameter(&"cross_arm", 1.0)
 	_material.set_shader_parameter(&"ring", 1.5 if danger else 0.0)
 	_material.set_shader_parameter(&"rays", 0.0)
-	_material.set_shader_parameter(&"color", danger_color if danger else block_color if warning == AttackData.Warning.BLOCK else safe_color)
-	_material.set_shader_parameter(&"core", Color(1.0, 0.78, 0.68) if danger else Color(1.0, 0.99, 0.94))
+	var color := danger_color if danger else block_color if warning == AttackData.Warning.BLOCK else safe_color
+	_material.set_shader_parameter(&"color", color)
+	_material.set_shader_parameter(&"core", color.lerp(Color.WHITE, core_white)) # Çekirdek de renginde: altın ile mavi karışmasın
 	show()
 	queue_redraw()
 
