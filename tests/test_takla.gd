@@ -129,6 +129,19 @@ func _fight(id: String) -> void:
 				_foe.state_machine.transition_to(StringName(move[0]))
 				for j in 190:
 					await _think(arena)
+	if id in ["albasti", "ulu_arcura"]: # Bu ikisi de seyrek gelir, bot birkaç kez deneyebilsin
+		var rare := "albasti_lash" if id == "albasti" else "ulu_arcura_root"
+		for i in 20:
+			if _dodged(rare) >= 2:
+				break
+			_missing = [rare]
+			if id == "albasti":
+				_foe.state_machine.transition_to(&"Lash")
+			else:
+				_foe._combo.assign([_foe.root_attack])
+				_foe.state_machine.transition_to(&"Attack")
+			for j in 170:
+				await _think(arena)
 	if id == "temir_kan": # Çokmar uzaktakine atılır; bot çoğu zaman dibindedir, burada araya mesafe konur
 		for i in 14:
 			if _dodged("temir_kan_throw") >= 2:

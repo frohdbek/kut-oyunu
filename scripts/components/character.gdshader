@@ -21,12 +21,14 @@ uniform vec3 kut_color = vec3(0.55, 0.85, 1.0);
 uniform float scar = 0.0; // Alp'in yaraları (Tutanlar.scar): solgun ten, yüzde yarık, saçta ak, giyside yırtık, silahta çentik
 uniform float ember = -1.0; // Ulu Arçura'nın göğsündeki kor yarık: 0 kapalı, 1 ağzına kadar açık; eksiyse yoktur (KorYarik)
 uniform vec3 ember_gain = vec3(1.0);
+uniform float melt = 0.0; // Yere akan beden: yassılır, her sütunu kendi hızıyla aşağı kayar; zeminin altı görünmez (AlbastiVisual)
+uniform float fade = 0.0; // Sönen beden: renk soğuyup kararır
 uniform float foot_shade = 0.22; // Ayağa inen koyuluk: karakter yere otursun
 
 varying flat float mirror;
 varying vec2 place; // Tam karenin içindeki yer, px
 
-#define SOLID(shift) (texture(TEXTURE, UV + (shift) * TEXTURE_PIXEL_SIZE).a * inside(UV + (shift) * TEXTURE_PIXEL_SIZE, REGION_RECT))
+#define SOLID(shift) (texture(TEXTURE, spot + (shift) * TEXTURE_PIXEL_SIZE).a * inside(spot + (shift) * TEXTURE_PIXEL_SIZE, REGION_RECT))
 
 float inside(vec2 uv, vec4 region) {
 	vec2 low = step(region.xy, uv);
@@ -45,7 +47,7 @@ float noise(vec2 p) {
 			mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-#define RAW(shift) texture(TEXTURE, UV + (shift) * TEXTURE_PIXEL_SIZE).rgb
+#define RAW(shift) texture(TEXTURE, spot + (shift) * TEXTURE_PIXEL_SIZE).rgb
 
 bool is_ink(vec3 t, vec3 ink) {
 	return all(lessThan(abs(t - ink), vec3(0.012)));
@@ -70,6 +72,14 @@ void vertex() {
 
 void fragment() {
 	vec4 c = COLOR;
+	vec2 spot = UV; // Çizimde bakılan yer
+	if (melt > 0.0) {
+		float col = floor(place.x);
+		float slow = noise(vec2(col / 19.0, 3.0)) * 0.8 + noise(vec2(col / 6.0, 8.0)) * 0.2;
+		float high = max(-frame.y - floor(place.y), 0.0); // Ayaktan yukarı; gövde hem yassılır hem akar
+		spot.y -= floor(high * melt * 1.7 + max(melt * 1.5 - slow * 0.5, 0.0) * 80.0) * TEXTURE_PIXEL_SIZE.y;
+		c = texture(TEXTURE, spot) * inside(spot, REGION_RECT);
+	}
 	vec2 whole = frame.z > 0.0 ? frame.zw : REGION_RECT.zw / TEXTURE_PIXEL_SIZE;
 	vec2 cell = frame.z > 0.0 ? place / whole : (UV - REGION_RECT.xy) / REGION_RECT.zw;
 	float up = SOLID(vec2(0.0, -1.0));
@@ -119,6 +129,10 @@ void fragment() {
 	rim += (1.0 - SOLID(vec2(0.0, -2.0))) * up * rim_side.y * 0.45;
 	c.rgb += rim_color.rgb * rim * rim_strength * mix(1.0, 0.35, smoothstep(0.5, 1.0, cell.y));
 
+	if (fade > 0.0) {
+		float grey = dot(c.rgb, vec3(0.3, 0.5, 0.2));
+		c.rgb = mix(c.rgb, vec3(grey) * vec3(0.3, 0.36, 0.42), fade * 0.92);
+	}
 	if (ember >= 0.0 && c.a > 0.5) {
 		vec3 t = RAW(vec2(0.0)); // İçten dışa beş katman: #ffd071 #ff9a3d #d2461d #8c2413 #6d1711 (ulu_arcura.gd CRACK)
 		float layer = is_ink(t, vec3(1.0, 0.816, 0.443)) ? 0.0 : is_ink(t, vec3(1.0, 0.604, 0.239)) ? 1.0 : is_ink(t, vec3(0.824, 0.275, 0.114)) ? 2.0

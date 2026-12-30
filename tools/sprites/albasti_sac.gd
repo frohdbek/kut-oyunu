@@ -161,6 +161,7 @@ func animations() -> Dictionary:
 	var hung := pose({hip = Vector2(-8, -58), chest = Vector2(20, -58), face = Vector2(14, 10), tilt = 82.0, hand = Vector2(16, -34), grip = 182.0, far_hand = Vector2(34, -44), far_grip = 178.0, knot = 0.8, puff = 1.0, whip = Vector2(-84, -110), coil = Vector2(-90, -64)})
 	# Ölüm: yumak çözülür, saç onu bırakır
 	var letting := pose({hip = Vector2(-8, -44), chest = Vector2(4, -62), face = Vector2(21, -14), tilt = -20.0, jaw = 0.4, hand = Vector2(24, -34), far_hand = Vector2(46, -44), knot = 0.5, whip = Vector2(-92, -30), coil = Vector2(-80, -26), whip_w = 0.7})
+	var undone := pose({hip = Vector2(-9, -40), chest = Vector2(8, -58), tilt = -6.0, knot = 0.0, puff = 1.2, whip = Vector2(-94, -12), coil = Vector2(-76, -12), whip_w = 0.55}, letting)
 	var gone := pose({hip = Vector2(-12, -14), chest = Vector2(46, -32), face = Vector2(24, 13), tilt = 70.0, jaw = 0.0, hand = Vector2(30, -9), far_hand = Vector2(66, -9), splay = 0.4, knot = 0.0, puff = 1.4, whip = Vector2(-96, -3), coil = Vector2(-62, -5), whip_w = 0.4})
 
 	return {
@@ -194,5 +195,5 @@ func animations() -> Dictionary:
 		Shift_in = _once(_tween(heap, heap, 6) + _tween(heap, swell, 5, 1.8) + _shiver(swell, 2, 0.6) + _tween(swell, hung, 5, 1.4) + _tween(hung, hung, 2) + _tween(hung, calling, 1, 1.0) + _shiver(calling, 6, 1.0) + _tween(calling, stalk, 2), 9.0),
 		Hurt = _once([struck, pose({hip = struck.hip + Vector2(-2, 1)}, struck)] + _tween(struck, kneeling, 3) + _tween(kneeling, stalk, 2), 8.0),
 		Stunned = {fps = 6.0, loop = true, frames = waving(kneeling, 6, 1.0)},
-		Dead = _once(_tween(struck, letting, 4) + _shiver(letting, 4, 0.5) + _tween(letting, gone, 9, 1.4) + _tween(gone, gone, 3), 7.0),
+		Dead = _once(_tween(struck, letting, 3) + _tween(letting, undone, 6) + _shiver(undone, 2, 0.5) + _tween(undone, gone, 8, 1.4) + _tween(gone, gone, 3), 6.5),
 	}

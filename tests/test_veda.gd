@@ -55,11 +55,15 @@ func _run() -> void:
 		var seen := false
 		var title_early := false
 		var hurt := false
+		var prize: Node2D = level.get_node("CalinanCan") if id == "albasti" else null
+		var prize_early := false
 		var hit: RefCounted = load("res://scripts/combat/hit_info.gd").new()
 		hit.attack = load("res://data/attacks/boss_grab.tres") if ResourceLoader.exists("res://data/attacks/boss_grab.tres") else load("res://data/attacks/abirga_lash.tres")
 		hit.damage = 10.0
-		for i in 720:
+		for i in 840:
 			await physics_frame
+			if prize != null and is_instance_valid(prize) and prize.visible and (not seen or arena.boss.visible or arena.is_parting):
+				prize_early = true
 			if farewell.visible:
 				seen = true
 				if arena.intro != null and is_instance_valid(arena.intro) and arena.intro.is_blocking():
@@ -72,6 +76,8 @@ func _run() -> void:
 		_check(id + ": sahnede yara almadı", not hurt)
 		_check(id + ": zafer yazısı sahneden önce çıkmadı", not title_early)
 		_check(id + ": alp yeniden oynuyor", not player.input_locked and not paused)
+		if prize != null:
+			_check("Çalınan Can beden kaybolup veda bitince beliriyor", not prize_early and (not is_instance_valid(prize) or prize.visible))
 		if id == "kara_kus":
 			_check("Kara Kuş yuvada kaldı", is_instance_valid(arena.boss) and arena.boss.visible)
 		level.queue_free()

@@ -16,6 +16,8 @@ var _time := 0.0
 var _free: Array[Dictionary] = [] ## Kurtulanlar: yeri (dünya), yaşı, salınımı
 var _queue := 0.0
 var _releasing := false
+var _every := 0.24 ## Ölümde iki canın arası, sn
+var _held := 1 ## Ölürken yumakta kalmış canlar
 
 @onready var boss: Albasti = owner
 
@@ -54,6 +56,13 @@ func gather() -> void:
 func release_all() -> void:
 	_releasing = true
 	_queue = 0.7
+	_every = clampf(1.8 / maxi(mini(shown, boss.points().count), 1), 0.2, 0.6)
+	_held = maxi(mini(shown, boss.points().count), 1)
+
+
+## Ölümde yumaktan çıkmış canların payı.
+func gone_share() -> float:
+	return 1.0 - clampf(shown / float(_held), 0.0, 1.0)
 
 
 func _let_go(index: int) -> void:
@@ -78,7 +87,7 @@ func _process(delta: float) -> void:
 			if shown > 0:
 				shown -= 1
 				_let_go(shown)
-				_queue = 0.24
+				_queue = _every
 			else:
 				_releasing = false
 	for life in _free:

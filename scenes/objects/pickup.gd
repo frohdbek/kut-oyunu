@@ -19,9 +19,18 @@ func _ready() -> void:
 
 
 func _on_flag_set(flag_name: String) -> void:
-	if flag_name == needs_flag:
-		visible = true
-		monitoring = true
+	if flag_name != needs_flag:
+		return
+	for arena: BossArena in get_tree().get_nodes_in_group(&"boss_arenas"):
+		if arena.is_parting and arena.is_beaten_by(flag_name): # Boss'un bedeni ve vedası bitmeden ödül belirmez
+			await arena.parted
+			if not is_inside_tree():
+				return
+			modulate.a = 0.0
+			visible = true
+			await create_tween().tween_property(self, "modulate:a", 1.0, 0.0 if UI.is_calm() else 0.8).finished
+	visible = true
+	monitoring = true
 
 
 func flag() -> String:

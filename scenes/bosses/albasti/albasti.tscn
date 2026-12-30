@@ -26,6 +26,12 @@
 [ext_resource type="Script" path="res://scenes/enemies/states/enemy_stunned.gd" id="Stunned"]
 [ext_resource type="Script" path="res://scenes/bosses/albasti/states/albasti_dead.gd" id="Dead"]
 
+[ext_resource type="Script" path="res://scenes/bosses/albasti/albasti_yuz.gd" id="face_script"]
+[ext_resource type="Shader" path="res://scenes/bosses/albasti/albasti_yuz.gdshader" id="face_shader"]
+
+[sub_resource type="ShaderMaterial" id="face"]
+shader = ExtResource("face_shader")
+
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(38, 112)
 
@@ -94,6 +100,13 @@ enabled = false
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("health")
+
+[node name="YuzIsigi" type="AnimatedSprite2D" parent="."]
+visible = false
+material = SubResource("face")
+centered = false
+offset = Vector2(-165, -186)
+script = ExtResource("face_script")
 
 [node name="EyeGlow" type="AnimatedSprite2D" parent="."]
 visible = false

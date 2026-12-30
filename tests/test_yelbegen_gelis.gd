@@ -105,6 +105,7 @@ func _enter() -> void:
 	_ulu = _level.get_node("UluArcura")
 	_player.respawn(_arena.get_node("Trigger").global_position)
 	await _until(func() -> bool: return is_instance_valid(_arena.intro), 200)
+	_check("havadan giren alp yere basınca giriş başlıyor", _player.is_on_floor())
 	await _frames(5)
 
 

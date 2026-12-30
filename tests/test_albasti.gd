@@ -328,7 +328,7 @@ func _test_victory() -> void:
 	_check("boss ölüyor ve Kut veriyor", _boss.is_dead() and _game.kut == kut + _boss.stats.kut_reward)
 	_check("zaferle savaş bitiyor", not _arena.is_fighting and not _level.hud.boss_panel.visible
 			and _level.hud.title_label.visible)
-	await _frames(280)
+	await _frames(340)
 	_level.restart()
 	await _frames(5)
 	_check("yenilen boss dirilmiyor", _boss.is_dead() and not _boss.visible)

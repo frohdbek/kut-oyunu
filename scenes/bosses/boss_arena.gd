@@ -15,7 +15,8 @@ extends Node2D
 @export var kindle_every := 0.18 ## Savaş başlayınca arenadaki ateşler (`arena_fires`) kapıdan öteye sırayla tutuşur, sn
 @export var camera_lift := 0.0 ## Savaşta kamera bu kadar yukarı bakar (havada dövüşen boss)
 @export var ground_line := 0.0 ## Uzun bosslarda zeminin ekrandaki en yüksek yeri, üstten px: kamera ondan aşağı inmez, baş kesilmez. 0 kapalı
-@export var needs_footing := false ## Savaş ancak alp arenanın zeminine basınca başlar
+@export var needs_footing := true ## Savaş ve giriş ancak alp arenanın zeminine basınca başlar
+@export var holds_reward := false ## Yerdeki ödül boss ölünce değil, veda bitince belirir (Pickup)
 @export var victory_scene: PackedScene ## Doluysa zafer yazısından sonra açılan ekran (Erlik Han)
 @export var victory_wait := 4.5 ## Zafer yazısı ile ekranın arası, sn
 @export_group("Giriş")
@@ -26,6 +27,8 @@ extends Node2D
 
 @export var shift_focus := Vector2(0, -60) ## Form değişiminde kameranın baktığı yer, boss'un ayağına göre
 
+signal parted ## Boss'un vedası bitti ya da oynamadı
+
 const SCREEN := Vector2(480, 270)
 const INTRO_SCENE := "res://scenes/ui/boss_intro.tscn"
 
@@ -33,6 +36,8 @@ var is_fighting := false
 var silent_prelude := false ## İlk girişte müzik `prelude` bitene dek susar
 var intro: BossIntro
 var tunes: BossMusic ## Formların müzik yuvaları
+
+var is_parting := false ## Boss öldü, vedası daha bitmedi
 
 var _is_victory_shown := false
 var _limit_rest := 0 ## Savaştan önceki kamera sınırı
@@ -97,6 +102,7 @@ func _process(delta: float) -> void:
 func reset() -> void:
 	if is_instance_valid(intro):
 		intro.skip()
+	_part()
 	if is_fighting:
 		_end_fight()
 
@@ -159,7 +165,7 @@ func _on_trigger_entered(body: Node2D) -> void:
 	# Tabanın altından tırmanan ya da havadan geçen beden savaşı başlatmaz: önce arenaya basmalı.
 	while body.global_position.y > global_position.y + 2.0 or (needs_footing and not body.is_on_floor()):
 		await get_tree().physics_frame
-		if not is_inside_tree() or not is_instance_valid(body) or not trigger.overlaps_body(body):
+		if not is_inside_tree() or not is_instance_valid(body) or not (trigger.overlaps_body(body) or _is_above_floor(body)):
 			return
 	if is_fighting or body.is_dead() or is_defeated() or not is_instance_valid(boss):
 		return
@@ -206,6 +212,7 @@ func _begin(body: Player) -> void:
 
 
 func _on_boss_died(_enemy: Enemy) -> void:
+	is_parting = holds_reward and farewell != null and not GameManager.skip_boss_intros
 	GameManager.set_flag(_flag())
 	_end_fight()
 	tunes.play_end()
@@ -223,12 +230,29 @@ func _on_boss_died(_enemy: Enemy) -> void:
 		get_tree().create_timer(victory_wait, false).timeout.connect(show_victory)
 
 
+## Arenaya zıplayarak giren alp tetikten çıkmış olabilir: tabanın üstündeyse inişi beklenir.
+func _is_above_floor(body: Node2D) -> bool:
+	return needs_footing and Rect2(global_position + bounds.position, bounds.size).grow(2.0).has_point(body.global_position)
+
+
+func _part() -> void:
+	if is_parting:
+		is_parting = false
+		parted.emit()
+
+
+## `flag_name` ile yenilen boss'un arenası.
+func is_beaten_by(flag_name: String) -> bool:
+	return _flag() == flag_name
+
+
 ## Sessizlik: iz belirir, iki söz okunur; basılı tutunca geçilir. Alp o sırada yaralanmaz; ölmüşse sahne oynamaz.
 func _say_farewell() -> void:
 	var place := Vector2(clamp_x(boss.global_position.x, SCREEN.x * 0.5), global_position.y)
 	await get_tree().create_timer(farewell.wait, false).timeout
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or player.is_dead() or not is_inside_tree():
+		_part()
 		return
 	player.shelter(farewell.total() + 0.6)
 	var before := intro
@@ -256,6 +280,7 @@ func _say_farewell() -> void:
 	if is_inside_tree():
 		skip.done()
 		_announce()
+		_part()
 
 
 func _announce() -> void:

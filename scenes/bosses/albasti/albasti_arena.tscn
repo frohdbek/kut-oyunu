@@ -34,6 +34,7 @@ intro_runes = ExtResource("intro_runes")
 intro_epithet = "Umay'ın bıraktığı boşlukta"
 music = ExtResource("music")
 rage_music = ExtResource("rage")
+holds_reward = true
 bounds = Rect2(0, -256, 832, 256)
 
 [node name="Braziers" type="Node2D" parent="."]
@@ -114,6 +115,6 @@ braziers = NodePath("../Braziers")
 script = ExtResource("farewell")
 sign = 1
 lines = PackedStringArray("«Aldıklarım bunlar. Obandakileri ben almadım.»", "«Bir gecede bunca kutu kim ister?»")
-wait = 3.9
+wait = 4.3
 sound = &"kut_goc"
 tone = Color(1, 0.88, 0.62, 1)
