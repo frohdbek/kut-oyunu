@@ -322,7 +322,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 **2. Dövüş**
 - [x] **OT-203** Boss ve mini bossların kırmızı saldırısı bloklanmasın, takla kurtarsın; küçük atışlar kırmızı parlamasın.
 - [x] **OT-204** Büyüler güçlensin.
-- [ ] **OT-205** Alp'in geri savrulması üç kademe olsun.
+- [x] **OT-205** Alp'in geri savrulması üç kademe olsun.
 - [ ] **OT-206** Albastı %30, Yelbegen %15 büyüsün.
 
 **3. Sahneler**
@@ -559,3 +559,4 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 | Yel Soluğu, duvara çarpınca | 11 | 46 | 1,10 |
 | Aba Töz (üç pençe) | 24 | 60 | 1,43 |
 | Kut Çekme | 23 | 23 | can çeker, vurmaz |
+- **OT-205:** Kontrol üç kademede de 0,35 sn'de döner (öncekiyle aynı). En ağırda doğrulmanın sonu yalnızca görüntüdür, alp kıpırdayınca kesilir. Ağır vuruşta alp vurana döner

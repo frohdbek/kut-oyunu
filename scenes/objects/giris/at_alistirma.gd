@@ -193,6 +193,7 @@ func _throw(side: int) -> void:
 	_player.dismount()
 	_player.velocity = Vector2(side * 120.0, -120.0)
 	_player.stagger_duration = 0.7
+	_player.visual.hurt_pose = &"Hurt_launch"
 	_player.state_machine.transition_to(&"Hurt")
 
 

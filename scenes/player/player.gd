@@ -63,6 +63,7 @@ var swallowed_by: Node2D = null ## Yutpa'nın karnındaysa: beden yalnızca ruhu
 ## Ağır saldırının şarj oranı, 0–1.
 var charge := 0.0
 var aim := Vector2.RIGHT ## Okun gideceği yön (read_aim)
+var is_launched := false ## En ağır vuruş alp'i yerden kopardı; değince çarpar
 ## Hurt durumunun süresi; normal vuruş ve blok kırılması farklıdır.
 var stagger_duration := 0.0
 
@@ -276,6 +277,7 @@ func _land_hard(ratio: float) -> void:
 	health.take_damage(health.max_health * ratio)
 	velocity = Vector2.ZERO
 	stagger_duration = stats.fall_stagger
+	visual.hurt_pose = &"Hurt_heavy"
 	AudioManager.play_at(&"body_fall", global_position)
 	AudioManager.play_at(&"hurt", global_position)
 	GameFeel.shake(2.0 + 4.0 * ratio)
@@ -841,6 +843,8 @@ func _fall_from_horse(hit: HitInfo) -> Hurtbox.Result:
 	wound(hit.damage * armor_ratio(hit) * talisman_ratio(hit, false))
 	visual.take_hit(hit)
 	AudioManager.play_at(&"hurt", global_position)
+	facing = -hit.direction
+	visual.hurt_pose = &"Hurt_launch"
 	velocity = Vector2(hit.direction * stats.ride_fall_knockback, -120.0)
 	_hurt_protection_left = stats.hurt_protection
 	stagger_duration = stats.ride_fall_duration
@@ -1003,12 +1007,26 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return Hurtbox.Result.HIT
 	visual.take_hit(hit)
 	AudioManager.play_at(&"hurt", global_position)
+	_reel(hit.direction, hit.attack.force, hit.attack.spares_footing)
 	velocity.x = hit.direction * hit.attack.knockback
 	_footing_left = 0.6 if hit.attack.spares_footing else 0.0
 	_hurt_protection_left = stats.hurt_protection
 	stagger_duration = stats.hurt_duration
 	state_machine.transition_to(&"Dead" if is_dead() else &"Hurt")
 	return Hurtbox.Result.HIT
+
+
+## Savrulmanın kademesi: hafifte sarsılır, ağırda vurana dönüp ayakları kayar, en ağırda yerden kopar. Süre hepsinde aynıdır.
+func _reel(direction: int, force: AttackData.Force, keeps_ground := false) -> void:
+	is_launched = false
+	if force == AttackData.Force.LIGHT or state_machine.current.name == &"Spirit":
+		visual.hurt_pose = &"Hurt" if direction != facing else &"Hurt_back"
+		return
+	facing = -direction
+	visual.hurt_pose = &"Hurt_heavy" if force == AttackData.Force.HEAVY else &"Hurt_launch"
+	if force == AttackData.Force.LAUNCH and is_on_floor() and not keeps_ground and not is_dead():
+		velocity.y = -stats.launch_hop
+		is_launched = true
 
 
 ## Dar dalda savrulan alp ucuna gelince durur; havadaysa olağan düşer.
@@ -1034,6 +1052,7 @@ func shove(direction: int, speed: float, duration: float) -> void:
 	if is_dead() or horse != null:
 		return
 	stagger_duration = duration
+	_reel(direction, AttackData.Force.HEAVY)
 	state_machine.transition_to(&"Hurt")
 	velocity = Vector2(direction * speed, -speed * 0.35)
 
@@ -1043,6 +1062,10 @@ func fling(speed: Vector2, duration: float) -> void:
 	if is_dead() or horse != null:
 		return
 	stagger_duration = duration
+	is_launched = false
+	visual.hurt_pose = &"Hurt_launch"
+	if not is_zero_approx(speed.x):
+		facing = -signi(int(speed.x))
 	state_machine.transition_to(&"Hurt")
 	is_flung = true
 	velocity = speed
@@ -1075,6 +1098,7 @@ func _block_hit(hit: HitInfo) -> Hurtbox.Result:
 	if stamina.is_empty():
 		stagger_duration = stats.guard_break_duration
 		AudioManager.play_at(&"guard_break", global_position)
+		visual.hurt_pose = &"Hurt_heavy"
 		state_machine.transition_to(&"Hurt")
 	return Hurtbox.Result.BLOCKED
 

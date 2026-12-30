@@ -83,7 +83,8 @@ extends Resource
 @export var air_power := 1.45 ## Havadan vuruşun hasar çarpanı
 @export var unity_buffer_time := 0.5 ## Birlik tuşu erken basılsa da bu kadar bekler, sn
 @export var air_hit_lift := 120.0 ## Havadaki vuruş isabet edince yukarı itme hızı
-@export var hurt_duration := 0.35
+@export var hurt_duration := 0.35 ## Alp'in kontrolü bu kadar gider; üç kademede de aynı
+@export var launch_hop := 65.0 ## En ağır vuruşun yerden koparma hızı, px/sn
 @export var hurt_protection := 0.6 ## Vurulduktan sonra yeniden vurulamama süresi, sn
 
 @export_group("Ruh")

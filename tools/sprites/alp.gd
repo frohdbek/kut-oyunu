@@ -233,11 +233,11 @@ func animations() -> Dictionary:
 		Cast_yel_solugu = {fps = 10.0, loop = false, frames = _cast_breath()},
 		Cast_bori_cagrisi = {fps = 10.0, loop = false, frames = _cast_howl()},
 		Spirit = {fps = 10.0, loop = false, frames = _kneel()},
-		Hurt = {fps = 12.0, loop = false, frames = [
-			pose({hip = Vector2(-2, -18.5), lean = -20.0, head = -14.0, near_foot = Vector2(-8, 0), far_foot = Vector2(6, 0), hand = Vector2(5, 8), far_hand = Vector2(9, 4), blade = 100.0, sway = -3.0}),
-			pose({hip = Vector2(-3, -17.5), lean = -14.0, head = -4.0, near_foot = Vector2(-9, 0), far_foot = Vector2(6, 0), hand = Vector2(4, 10), far_hand = Vector2(8, 7), blade = 120.0, sway = -2.0}),
-			pose({hip = Vector2(-2, -17.0), lean = 10.0, head = 14.0, near_foot = Vector2(-9, 0), far_foot = Vector2(6, 0), hand = Vector2(3, 12), far_hand = Vector2(3, 11), blade = 135.0}),
-		]},
+		Hurt = {fps = 14.0, loop = false, frames = _jolted()},
+		Hurt_back = {fps = 14.0, loop = false, frames = _jolted_forward()},
+		Hurt_heavy = {fps = 17.0, loop = false, frames = _skidding()},
+		Hurt_launch = {fps = 24.0, loop = false, frames = _launched()},
+		Rise = {fps = 15.0, loop = false, frames = _rising()},
 		Dead = {fps = 9.0, loop = false, frames = _dead()},
 		Ride = {fps = 4.0, loop = true, frames = _ride_idle()},
 		Ride_move = {fps = 14.0, loop = true, frames = _ride_gallop()},
@@ -254,6 +254,83 @@ func animations() -> Dictionary:
 			_seat(),
 		]},
 	}
+
+
+# --- Yaralanma ------------------------------------------------------------
+# Darbeyi önce göğüs alır; baş bir kare, saç ve kumaş (`sway`, eksisi öne savrulur) iki kare gecikir, sonra geri döner.
+
+## Hafif: ayak yerinde kalır, omuz geri çekilir, baş ardından gelir.
+func _jolted() -> Array:
+	var struck := pose({hip = Vector2(-2, -18.5), lean = -26.0, head = 26.0, near_foot = Vector2(-7, 0), far_foot = Vector2(6, 0), hand = Vector2(7, 7), far_hand = Vector2(10, 3), blade = 96.0, sway = 1.0, whip = -5.0})
+	return [
+		struck,
+		pose({hip = Vector2(-3, -17.5), lean = -34.0, head = -10.0, hand = Vector2(3, 9), far_hand = Vector2(8, 6), blade = 112.0, sway = -3.0}, struck),
+		pose({hip = Vector2(-3, -17), lean = -20.0, head = -30.0, hand = Vector2(1, 11), far_hand = Vector2(5, 9), blade = 128.0, sway = -4.5}, struck),
+		pose({hip = Vector2(-1, -18), lean = 8.0, head = 8.0, hand = Vector2(3, 12), far_hand = Vector2(3, 11), blade = 134.0, sway = 2.0}, struck),
+		pose({hip = Vector2(0, -19), lean = 5.0, head = 3.0, hand = Vector2(5, 11), blade = 124.0, sway = 0.8}, struck),
+	]
+
+
+## Arkadan hafif: göğüs öne fırlar, baş geride kalır.
+func _jolted_forward() -> Array:
+	var struck := pose({hip = Vector2(2, -18.5), lean = 16.0, head = -22.0, near_foot = Vector2(-6, 0), far_foot = Vector2(8, 0), hand = Vector2(-5, 9), far_hand = Vector2(-2, 9), blade = 150.0, sway = 2.0, whip = -5.0})
+	return [
+		struck,
+		pose({hip = Vector2(3, -17.5), lean = 28.0, head = 2.0, hand = Vector2(2, 11), far_hand = Vector2(8, 7), blade = 130.0, sway = 5.0}, struck),
+		pose({hip = Vector2(3, -17), lean = 26.0, head = 20.0, hand = Vector2(6, 11), far_hand = Vector2(8, 8), blade = 122.0, sway = 1.0}, struck),
+		pose({hip = Vector2(1, -18.5), lean = 12.0, head = 6.0, hand = Vector2(5, 11), far_hand = Vector2(5, 10), blade = 124.0, sway = -1.5}, struck),
+	]
+
+
+## Ağır: gövde kırılır, iki ayak yerde sürüklenir, öne kapanıp durur.
+func _skidding() -> Array:
+	var folded := pose({hip = Vector2(-6, -18), lean = 36.0, head = 26.0, near_foot = Vector2(-5, 0), far_foot = Vector2(7, 0), far_toe = -10.0, hand = Vector2(10, 3), far_hand = Vector2(12, 1), blade = 80.0, sway = -2.0, whip = -6.0})
+	return [
+		folded,
+		pose({hip = Vector2(-7, -16.5), lean = -36.0, head = -6.0, near_foot = Vector2(-12, 0), far_foot = Vector2(9, 0), far_toe = -26.0, hand = Vector2(8, -1), far_hand = Vector2(12, -3), blade = 62.0, sway = -5.0}, folded),
+		pose({hip = Vector2(-6, -14.5), lean = -26.0, head = -30.0, near_foot = Vector2(-14, 0), near_toe = 20.0, far_foot = Vector2(10, 0), far_toe = -22.0, hand = Vector2(4, 8), far_hand = Vector2(11, 3), blade = 100.0, sway = -6.0}, folded),
+		pose({hip = Vector2(-4, -12.0), lean = 38.0, head = 12.0, near_foot = Vector2(-14, 0), near_toe = 30.0, far_foot = Vector2(9, 0), hand = Vector2(4, 11), far_hand = Vector2(9, 9), blade = 124.0, sway = 1.0}, folded),
+		pose({hip = Vector2(-3, -12.5), lean = 42.0, head = 16.0, near_foot = Vector2(-13, 0), near_toe = 24.0, far_foot = Vector2(8, 0), hand = Vector2(4, 12), far_hand = Vector2(8, 10), blade = 128.0, sway = 3.5}, folded),
+		pose({hip = Vector2(-1, -16.5), lean = 16.0, head = 4.0, near_foot = Vector2(-9, 0), far_foot = Vector2(7, 0), hand = Vector2(4, 12), far_hand = Vector2(5, 11), blade = 126.0, sway = 1.0}, folded),
+	]
+
+
+## En ağır: karnından katlanıp yerden kopar, sırtüstü çarpar, bacakları savrulur, dizinin üstüne yuvarlanır.
+func _launched() -> Array:
+	var flying := pose({
+		hip = Vector2(-4, -22), lean = 30.0, head = 24.0, near_foot = Vector2(8, -12), far_foot = Vector2(12, -15), near_toe = 20.0, far_toe = 10.0,
+		hand = Vector2(12, 4), far_hand = Vector2(13, 1), blade = 70.0, airborne = true, no_shield = true, sway = -3.0, whip = -6.0,
+	})
+	var down := pose({
+		hip = Vector2(-3, -4.5), lean = -98.0, head = -14.0, near_foot = Vector2(13, -9), far_foot = Vector2(15, -14), near_toe = -20.0, far_toe = -20.0,
+		hand = Vector2(-7, -5), far_hand = Vector2(8, -8), blade = 262.0, grounded = true, no_shield = true, sway = -6.0, whip = -6.0,
+	})
+	return [
+		flying,
+		pose({hip = Vector2(-5, -23), lean = -22.0, head = 10.0, near_foot = Vector2(12, -18), far_foot = Vector2(15, -22), hand = Vector2(11, -6), far_hand = Vector2(12, -8), blade = 40.0, sway = -6.0}, flying),
+		pose({hip = Vector2(-5, -18), lean = -66.0, head = 4.0, near_foot = Vector2(13, -21), far_foot = Vector2(15, -26), hand = Vector2(8, -10), far_hand = Vector2(10, -11), blade = 20.0, sway = -6.0}, flying),
+		down,
+		pose({near_foot = Vector2(8, -19), far_foot = Vector2(11, -22), head = 8.0, hand = Vector2(-9, -2), far_hand = Vector2(2, -11)}, down), # Çarpmanın sekmesi: bacaklar havaya
+		pose({hip = Vector2(-4, -5.0), lean = -70.0, head = 26.0, near_foot = Vector2(10, -4), far_foot = Vector2(13, -1), hand = Vector2(-8, 4), far_hand = Vector2(8, 2), blade = 200.0, sway = 1.0}, down),
+		pose({hip = Vector2(-4, -6.5), lean = -18.0, head = 22.0, near_foot = Vector2(5, 0), far_foot = Vector2(11, 0), near_toe = 0.0, far_toe = 0.0, hand = Vector2(-6, 10), far_hand = Vector2(8, 5), blade = 150.0, sway = 4.0}, down),
+		_crouched(),
+	]
+
+
+## Savrulmadan sonra: tek diz yerde, eli dizinde.
+func _crouched() -> Dictionary:
+	return pose({hip = Vector2(-3, -10.5), lean = 28.0, head = 14.0, near_foot = Vector2(-9, -1), near_toe = 45.0, far_foot = Vector2(7, 0), hand = Vector2(3, 12), far_hand = Vector2(8, 7), blade = 118.0, no_shield = true, grounded = true, sway = 2.5, whip = -6.0})
+
+
+## Dizden doğrulma; alp o arada yürürse kesilir (kontrol çoktan geri gelmiştir).
+func _rising() -> Array:
+	var knee := _crouched()
+	return [
+		knee, pose({hip = Vector2(-3, -11.0), lean = 32.0, head = 20.0, sway = 0.5}, knee),
+		pose({hip = Vector2(-2, -13.5), lean = 26.0, head = 8.0, near_foot = Vector2(-10, 0), near_toe = 30.0, hand = Vector2(4, 12), sway = -1.5}, knee),
+		pose({hip = Vector2(-1, -17.0), lean = 14.0, head = -2.0, near_foot = Vector2(-7, 0), near_toe = 0.0, far_foot = Vector2(6, 0), hand = Vector2(5, 11), far_hand = Vector2(5, 10), sway = 1.5}, knee),
+		pose({hip = Vector2(0, -19.0), lean = 6.0, head = 0.0, near_foot = Vector2(-5, 0), near_toe = 0.0, far_foot = Vector2(5, 0), far_hand = Vector2(4, 11), blade = 120.0, sway = 0.6}, knee),
+	]
 
 
 ## Eyerde oturuş: kalça atın sırtında (at.gd SADDLE), ayak üzengide, sol el dizginde.

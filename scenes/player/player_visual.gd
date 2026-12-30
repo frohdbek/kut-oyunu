@@ -9,6 +9,8 @@ extends SpriteVisual
 
 var unity := 0.0 ## 0 beden, 1 kut haline gelmiş
 var cast_pose := &"" ## Yapılan büyünün hareketi (`Cast_<id>`)
+var hurt_pose := &"Hurt" ## Savrulmanın kademesi (alp.gd `_jolted`, `_skidding`, `_launched`)
+var _must_rise := false ## Yerden kalkış sürüyor; alp kıpırdarsa kesilir
 var _shot_pose := "" ## Nişan yönünün saldırı animasyonu; düz atışta boş
 var _unity_tween: Tween
 var _is_reversed := false
@@ -17,6 +19,18 @@ var _is_reversed := false
 ## Her büyünün kendi hareketi vardır; çizimi olmayan sayfa ortak davul hareketini oynatır.
 func play(animation: StringName) -> void:
 	_is_reversed = false
+	if animation == &"Hurt" and sprite.sprite_frames.has_animation(hurt_pose):
+		super(hurt_pose)
+		_must_rise = hurt_pose == &"Hurt_launch"
+		return
+	if _must_rise and animation == &"Idle":
+		_must_rise = false
+		super(&"Rise")
+		await sprite.animation_finished
+		if sprite.animation == &"Rise":
+			super.play(&"Idle")
+		return
+	_must_rise = false
 	super(cast_pose if animation == &"Cast" and sprite.sprite_frames.has_animation(cast_pose) else animation)
 
 

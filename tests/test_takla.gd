@@ -121,6 +121,16 @@ func _fight(id: String) -> void:
 			arena.add_child(strike)
 			for j in 75:
 				await _think(arena)
+	if id == "temir_kan": # Çokmar uzaktakine atılır; bot çoğu zaman dibindedir, burada araya mesafe konur
+		for i in 14:
+			if _dodged("temir_kan_throw") >= 2:
+				break
+			_missing = ["temir_kan_throw"]
+			var side := signf(_p.global_position.x - _foe.global_position.x)
+			_p.respawn(_foe.global_position + Vector2(120.0 * (side if side != 0.0 else -1.0), -4))
+			_foe._throw_left = 0.0
+			for j in 200:
+				await _think(null)
 	for name: String in wanted:
 		var attack: Resource = load("res://data/attacks/%s.tres" % name)
 		var row: Array = _tally.get(name, [0, 0, 0])
@@ -163,8 +173,9 @@ func _think(arena: Node) -> void:
 		var box: Rect2 = arena.bounds
 		_p.global_position.x = clampf(_p.global_position.x, arena.global_position.x + box.position.x + 40.0, arena.global_position.x + box.end.x - 40.0)
 	var reach: float = [40.0, 130.0, 230.0][int(_frame / 260.0) % 3]
-	if _missing.any(func(name: String) -> bool: return name in FAR) and not _missing.any(func(name: String) -> bool: return name not in FAR):
-		reach = [170.0, 240.0][int(_frame / 260.0) % 2]
+	var wants_far := _missing.any(func(name: String) -> bool: return name in FAR)
+	if wants_far and (int(_frame / 780.0) % 2 == 1 or not _missing.any(func(name: String) -> bool: return name not in FAR)):
+		reach = ([120.0, 160.0] if arena == null else [170.0, 240.0])[int(_frame / 260.0) % 2]
 	var gap: float = _foe.global_position.x - _p.global_position.x
 	var way := signf(gap) if absf(gap) > reach else -signf(gap) if absf(gap) < reach - 40.0 else 0.0
 	Input.action_release(&"move_left")

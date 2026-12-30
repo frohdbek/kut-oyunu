@@ -234,7 +234,7 @@ func _hair_behind(canvas: Canvas, p: Dictionary) -> void:
 		var flow: float = clampf(p.sway, 0.0, 6.0)
 		_braid(canvas, p, nape, Vector2(-0.22 - flow * 0.1, 0.97 - flow * 0.06), 22.0, 2.0)
 		return
-	var pull := clampf(p.sway, -1.0, 6.0)
+	var pull := clampf(p.sway, p.get("whip", -1.0), 6.0) # `whip`: savrulan başın saçı öne de uçar
 	var bead := Vector2.ZERO
 	for k in 5: # Uçları ayrı ayrı savrulan tutamlar
 		var lock := strand(nape + Vector2(-0.5 - k * 0.5, k * 1.3 - 3.0), Vector2(-0.12 - k * 0.09 - pull * 0.13, 0.95 - pull * 0.09), 23.0 - k * 1.6, 5,

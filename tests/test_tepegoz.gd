@@ -417,6 +417,8 @@ func _test_long_fight() -> void:
 			_key(KEY_J, false)
 		if i % 200 == 100:
 			_tap(KEY_SHIFT)
+		if i in [2200, 2600, 3000] and not seen.has("throw"): # Kaya uzaktakine atılır
+			_player.respawn(_arena.global_position + Vector2(60.0 if _boss.position.x > 400.0 else 740.0, 0.0))
 		if i == 4000:
 			_boss.blind()
 		_boss.health.heal(50.0)
