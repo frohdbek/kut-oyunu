@@ -89,6 +89,8 @@ var is_kut_bound := false:
 			AlpSheets.take(armor.sheet_for(weapon, value)) # Öbür hâli bir kare bile görünmesin
 			_show_weapon()
 var borrowed: WeaponData ## Savaş içinde kapılan silah (kızgın şiş); yuvalara ve kayda girmez
+var slung: WeaponData ## Sırta asılan ödünç silah (Kırık Yay): F yeniden eline verir
+var _keeps_borrowed := false
 var _sheet := "" ## Yüklenmesi beklenen çizim; gelene kadar eskisi görünür
 var _expected: WeaponData ## Az sonra ele alınabilecek ödünç silah
 var _tried_weapon: WeaponData ## Heybe'de seçili satır
@@ -735,9 +737,11 @@ func slot_weapon(slot: int) -> WeaponData:
 	return null
 
 
-## Yerden kapılan silahı eline alır; bırakınca yuvadakine döner.
-func borrow(item: WeaponData) -> void:
+## Yerden kapılan silahı eline alır; bırakınca yuvadakine döner. `keeps`: bırakılan yere düşmez, sırtta kalır.
+func borrow(item: WeaponData, keeps := false) -> void:
 	borrowed = item
+	slung = null
+	_keeps_borrowed = keeps
 	_wield(item)
 	AudioManager.play_at(&"equip", global_position)
 
@@ -745,9 +749,20 @@ func borrow(item: WeaponData) -> void:
 func drop_borrowed() -> void:
 	if borrowed == null:
 		return
+	slung = borrowed if _keeps_borrowed else null
 	borrowed = null
 	_wield(slot_weapon(GameManager.active_slot))
 	borrowed_dropped.emit()
+
+
+## Ödünç silah kırıldı: eldeyse yuvadakine dönülür, sırttaysa yok olur.
+func lose_borrowed(item: WeaponData) -> void:
+	_keeps_borrowed = false
+	if borrowed == item:
+		drop_borrowed()
+	elif slung == item:
+		slung = null
+		weapon_changed.emit(weapon)
 
 
 ## Silahı kuşanılan yuvaya koyar. Öbür yuvadaysa yerlerini değiştirir.
@@ -1184,6 +1199,10 @@ func _try_switch_weapon() -> void:
 		return
 	if borrowed != null:
 		drop_borrowed()
+		AudioManager.play_at(&"equip", global_position)
+		return
+	if slung != null:
+		borrow(slung, true)
 		return
 	var other := slot_weapon(1 - GameManager.active_slot)
 	if other != null:

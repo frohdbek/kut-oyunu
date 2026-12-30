@@ -1,6 +1,7 @@
 class_name OduncYay
 extends Area2D
-## Gözcü Sırtı'nın Kırık Yay'ı: her atışta gıcırdar, kıymık atar. Heybeye girmez, elden bırakılınca (F) yerine döner. Köprü inince kirişi kopar.
+## Gözcü Sırtı'nın Kırık Yay'ı: her atışta gıcırdar, kıymık atar. Bir kez alınır, heybeye girmez; F onu sırta asar,
+## yine F eline verir (`Player.borrow`, `keeps`). Köprü inince kırılır ve gider.
 
 signal taken
 
@@ -42,23 +43,25 @@ func _physics_process(_delta: float) -> void:
 	_left = _player.arrows
 
 
-## Yay artık işe yaramaz: eldeyse düşer.
+func is_taken() -> bool:
+	return _player != null
+
+
+## Yay kırıldı: elden de sırttan da gider.
 func spend() -> void:
 	is_spent = true
 	hide()
 	_expect(null)
-	if _player != null and _player.borrowed == bow:
-		_player.drop_borrowed()
+	if _player != null:
+		_player.lose_borrowed(bow)
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if is_spent or not visible or body is not Player or body.is_dead():
+	if is_spent or is_taken() or body is not Player or body.is_dead():
 		return
 	_player = body
-	_player.borrow(bow)
+	_player.borrow(bow, true)
 	_player.arrows = arrow_count
-	if not _player.borrowed_dropped.is_connected(_on_dropped):
-		_player.borrowed_dropped.connect(_on_dropped)
 	hide()
 	taken.emit()
 
@@ -68,7 +71,3 @@ func _expect(item: WeaponData) -> void:
 	if player != null:
 		player.expect_borrow(item)
 
-
-func _on_dropped() -> void:
-	if not is_spent:
-		show()

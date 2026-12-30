@@ -220,7 +220,7 @@ func _show_coins() -> void:
 
 ## Tek silah varken adını göstermeye gerek yok.
 func _show_weapon(player: Player) -> void:
-	weapon_label.visible = player.owned_weapons().size() > 1 or player.borrowed != null
+	weapon_label.visible = player.owned_weapons().size() > 1 or player.borrowed != null or player.slung != null
 	weapon_label.text = tr(player.weapon.display_name)
 	if player.weapon.light_combo[0].projectile != null:
 		weapon_label.text += tr("   Ok %d") % player.arrows

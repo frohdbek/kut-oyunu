@@ -479,7 +479,7 @@ func _empty_flask() -> void:
 
 
 func _on_bridge_lowered() -> void:
-	if player.borrowed == bow.bow: # Son ok yayı da götürür
+	if not bow.is_spent and bow.is_taken(): # Son ok yayı da götürür; elde ya da sırtta
 		bow.spend()
 		AudioManager.play_at(&"plank_crack", player.global_position)
 		hud.queue_subtitle(GirisMetni.KIRIS) # Yayın kendi sözü okunuyorsa ardından
@@ -569,9 +569,11 @@ func _find_guard_lesson() -> StringName:
 		return &"bitir"
 	return &"blok" if _block_time < 0.5 else &"savustur"
 
+	if player.borrowed != bow.bow:
+		return &"ip_yay"
 
 func _find_bow_lesson() -> StringName:
-	if bridge.is_down or player.borrowed != bow.bow:
+	if bridge.is_down or not bow.is_taken():
 		return &""
 	return [&"ip_duz", &"ip_capraz", &"ip_yukari"][bridge.ropes.find_custom(func(rope: KopruIpi) -> bool: return not rope.is_cut)]
 

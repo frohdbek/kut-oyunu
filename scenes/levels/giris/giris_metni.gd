@@ -20,6 +20,7 @@ const LESSONS := {
 	bitir = [0.0, "{light_attack}: Sersemledi, şimdi vur"],
 	kimiz = [0.0, "{heal}: Kımız iç, canın dolar. İçerken korunmasızsın"],
 	kemer = [0.2, "{quick_1}: Kemerdeki keçe külünü kullan, canın dolar"],
+	ip_yay = [0.2, "{switch_weapon}: Kırık Yay'ı eline al"],
 	ip_duz = [0.2, "{light_attack}: Karşıdaki ipi düz okla kes"],
 	ip_capraz = [0.2, "{move_up} + ileri + {light_attack}: Çapraz ok at"],
 	ip_yukari = [0.2, "{move_up} + {heavy_attack} basılı: Yayı ger, sonra bırak. Kalın ip böyle kopar"],
