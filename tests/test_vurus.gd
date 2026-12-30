@@ -4,7 +4,7 @@ extends SceneTree
 
 const ARENA := Vector2(85.0 * 16.0, 256.0)
 const WINDUP := 1 # Hitbox.Phase.WINDUP
-const STEPS := 36 ## Bitişteki denetim sayısı
+const STEPS := 37
 
 var _failures := 0
 var _checks := 0 ## Betik hatasıyla yarıda kalan adım başarı sayılmasın
@@ -142,7 +142,14 @@ func _test_warning() -> void:
 	_enemy.hitbox.start(attack, -1)
 	_enemy.hitbox.advance(attack.windup * 0.95)
 	_enemy.visual.show_attack(_enemy.hitbox)
-	_check("parry edilemeyen kızıl uyarı veriyor", _enemy.visual.glint.is_danger
+	_check("savuşturulmayan ama kalkanla tutulan kızarmıyor", not _enemy.visual.glint.is_danger and _enemy.visual.edge_paint().a < 0.05)
+	_enemy.hitbox.cancel()
+	_enemy.visual.show_attack(_enemy.hitbox)
+	attack.can_be_blocked = false
+	_enemy.hitbox.start(attack, -1)
+	_enemy.hitbox.advance(attack.windup * 0.95)
+	_enemy.visual.show_attack(_enemy.hitbox)
+	_check("kalkan tutmayan kızıl uyarı veriyor", _enemy.visual.glint.is_danger
 			and _enemy.visual.edge_paint().a > 0.5 and _enemy.visual.edge_paint().r > 0.9)
 	_enemy.hitbox.cancel()
 	_enemy.visual.show_attack(_enemy.hitbox)

@@ -320,7 +320,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-202** Demir Kuyak'tan önceki sarkıt düşmanın değil oyuncunun üstüne düşsün.
 
 **2. Dövüş**
-- [ ] **OT-203** Boss ve mini bossların kırmızı saldırısı bloklanmasın, takla kurtarsın; küçük atışlar kırmızı parlamasın.
+- [x] **OT-203** Boss ve mini bossların kırmızı saldırısı bloklanmasın, takla kurtarsın; küçük atışlar kırmızı parlamasın.
 - [ ] **OT-204** Büyüler güçlensin.
 - [ ] **OT-205** Alp'in geri savrulması üç kademe olsun.
 - [ ] **OT-206** Albastı %30, Yelbegen %15 büyüsün.

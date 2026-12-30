@@ -4,6 +4,9 @@ extends Resource
 
 enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 
+## Uyarı: altın savuşturulur, gümüş yalnızca kalkanla tutulur, kızıldan yalnızca takla kurtarır (OT-203).
+enum Warning { PARRY, BLOCK, ROLL }
+
 @export_group("Zamanlama")
 @export var windup := 0.15 ## Hazırlık (telegraph), sn
 @export var active := 0.08 ## Vuruşun geçerli olduğu süre, sn
@@ -57,3 +60,9 @@ enum Force { LIGHT, HEAVY, LAUNCH } ## Sarsar, uzun sarsar, yere serer
 
 func leaves_trail() -> bool:
 	return (slash_arc or slash_thrust) and projectile == null
+
+
+func warning() -> Warning:
+	if not can_be_blocked:
+		return Warning.ROLL
+	return Warning.PARRY if can_be_parried else Warning.BLOCK

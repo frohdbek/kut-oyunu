@@ -394,8 +394,8 @@ msgid "{block} basılı: Kalkanla korun. Önden vuruş ona işlemez"
 msgstr "Hold {block}: Guard with your shield. Blows from the front do no harm"
 
 #: scenes/levels/giris/giris_metni.gd
-msgid "{block}: Mızrak parladığı an bas, savuştur"
-msgstr "{block}: Press as the spear flashes to parry"
+msgid "{block}: Mızrak altın parladığı an bas, savuştur"
+msgstr "{block}: Press as the spear flashes gold to parry"
 
 #: scenes/levels/giris/giris_metni.gd
 msgid "{light_attack}: Sersemledi, şimdi vur"
@@ -4140,3 +4140,7 @@ msgstr "Foot of the Root"
 #: scenes/levels/giris/giris_metni.gd
 msgid "{switch_weapon}: Kırık Yay'ı eline al"
 msgstr "{switch_weapon}: Take the Broken Bow in hand"
+
+#: scenes/player/player.gd
+msgid "Kızıl parlayan vuruşu kalkan tutmaz. {roll}: Takla at"
+msgstr "No shield stops a blow that flashes red. {roll}: Roll"

@@ -12,7 +12,7 @@ extends Node2D
 @export var telegraph_tint := Color.WHITE ## Saldırı hazırlığında karaktere binen renk
 @export var stunned_tint := Color(1.9, 1.6, 0.8)
 @export var ripped_tint := Color(0.75, 1.05, 1.6) ## Kutu koparılmış düşman
-@export var danger_color := Color(1.0, 0.1, 0.07) ## Parry edilemeyen saldırıya hazırlanırken çevre çizgisi
+@export var danger_color := Color(1.0, 0.1, 0.07) ## Yalnızca taklayla kaçılan saldırıya hazırlanırken çevre çizgisi
 @export var dissolve_color := Color(1.0, 0.42, 0.18) ## Dağılırken yanan kenar
 
 @export_group("Tepki")
@@ -27,7 +27,7 @@ extends Node2D
 
 @export_group("Uyarı")
 @export var glint_lead := 0.22 ## Parıltı vuruştan bu kadar önce çakar, sn
-@export var danger_lead := 0.36 ## Parry edilemeyende
+@export var danger_lead := 0.36 ## Kızıl uyarıda
 @export var glint_scale := 1.0
 @export var size_scale := 1.0 ## Çizimin boyu; ayak noktasından büyür (Yelbegen faz 2)
 
@@ -120,7 +120,7 @@ func pulse(color: Color, strength := 1.0) -> void:
 func show_attack(hitbox: Hitbox) -> void:
 	var is_winding_up := hitbox.phase == Hitbox.Phase.WINDUP
 	_telegraph = hitbox.progress() if is_winding_up else 0.0
-	_is_danger = is_winding_up and not hitbox.attack.can_be_parried
+	_is_danger = is_winding_up and hitbox.attack.warning() == AttackData.Warning.ROLL
 	if not is_winding_up:
 		_warned = null
 	elif _warned != hitbox.attack and hitbox.windup_left() <= (danger_lead if _is_danger else glint_lead):
@@ -136,7 +136,7 @@ func warn(attack: AttackData) -> void:
 	_warned = attack
 	if attack.glint_offset != Vector2.ZERO:
 		glint.position = attack.glint_offset
-		glint.play(not attack.can_be_parried, glint_scale)
+		glint.play(attack.warning(), glint_scale)
 
 
 ## Silüet parlamasının rengi ve oranı: önce düz beyaz, sonra kan renginde sönen.

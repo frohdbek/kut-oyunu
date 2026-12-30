@@ -13,6 +13,7 @@ knockback = 160.0
 force = 2
 stamina_cost = 0.0
 can_be_parried = false
+can_be_blocked = false
 lunge_speed = 0.0
 size = Vector2(10, 4)
 offset = Vector2(20, 0)

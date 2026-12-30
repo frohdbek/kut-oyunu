@@ -12,6 +12,7 @@ poise_damage = 40.0
 knockback = 190.0
 force = 2
 can_be_parried = false
+can_be_blocked = false
 stamina_cost = 0.0
 lunge_speed = 40.0
 size = Vector2(66, 60)

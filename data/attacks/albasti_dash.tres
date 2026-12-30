@@ -16,6 +16,7 @@ hit_stop_frames = 5
 shake = 4.5
 stamina_cost = 0.0
 can_be_parried = false
+can_be_blocked = false
 size = Vector2(64, 54)
 offset = Vector2(36, -30)
 animation = "dash"

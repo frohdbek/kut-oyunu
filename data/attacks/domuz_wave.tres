@@ -6,6 +6,7 @@
 script = ExtResource("1")
 stamina_cost = 0.0
 can_be_parried = false
+can_be_blocked = false
 slash_arc = false
 damage = 13.0
 knockback = 100.0

@@ -77,7 +77,7 @@ Bunlar ekranda ayrı bir kutuda çıkar ve hikâye anlatmaz. Kural: önce tuş, 
 | Uyanan iki balbal | Üst üste {light_attack}: Üçüncü vuruş yere serer | {light_attack} üst üste: Üçüncü vuruş yere serer |
 | Dayanıklılık ilk kez bitince | Yeşil bar soluğun: vurdukça biter, bekleyince dolar | Yeşil bar dayanıklılığın. Vurdukça azalır, bekleyince dolar |
 | Köprüde Kalkanlı Gölge | Kalkanı önünü tutuyor. {block} basılı: Sen de kendini koru | {block} basılı: Kalkanla korun. Önden vuruş ona işlemez |
-| Aynı gölge, blok öğrenilince | Mızrak parlayınca tam o an {block}: Savuştur | {block}: Mızrak parladığı an bas, savuştur |
+| Aynı gölge, blok öğrenilince | Mızrak parlayınca tam o an {block}: Savuştur | {block}: Mızrak altın parladığı an bas, savuştur |
 | Gölge sersemleyince | Sersemledi! {light_attack}: Şimdi vur | {light_attack}: Sersemledi, şimdi vur |
 | Can azalınca | {heal}: Kımız iç. Durduğun yerde, sakinken | {heal}: Kımız iç, canın dolar. İçerken korunmasızsın |
 | Çadır, keçe külü alınınca | {quick_1}: Kemerdeki keçe külünü bas | {quick_1}: Kemerdeki keçe külünü kullan, canın dolar |

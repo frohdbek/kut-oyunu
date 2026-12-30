@@ -109,6 +109,7 @@ func _ready() -> void:
 	player.spell_silenced.connect(_on_spell_silenced)
 	player.spell_locked.connect(_on_spell_locked)
 	player.spell_unset.connect(func() -> void: hud.show_subtitle("Büyü yuvan boş.  {inventory}: Heybe'nin Kam sekmesi"))
+	player.red_struck.connect(func(lesson: String) -> void: hud.queue_subtitle(lesson))
 	player.horse_call_refused.connect(func(reason: String) -> void: hud.show_subtitle(reason))
 	for enemy: Enemy in get_tree().get_nodes_in_group(&"enemies"):
 		enemy.died.connect(_on_enemy_died)

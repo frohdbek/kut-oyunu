@@ -18,6 +18,7 @@ signal spell_locked ## Davul bulunmadan büyü yapılmaz
 signal wheel_requested ## Büyü değiştirme tuşu basılı tutuldu
 signal arrows_changed(count: int)
 signal quick_used(slot: int, is_used: bool) ## Kemerin yuvası kullanıldı ya da kullanılamadı
+signal red_struck(lesson: String) ## İlk kez kızıl bir vuruş yedi: ders altyazıda
 signal horse_call_refused(reason: String) ## At çağrılamadı: neden altyazıda
 signal unity_changed(active: bool) ## Kut bedenle birleşti ya da ayrıldı
 signal unity_refused(reason: String)
@@ -982,6 +983,9 @@ func _receive_hit(hit: HitInfo) -> Hurtbox.Result:
 		return Hurtbox.Result.IGNORED
 	if state_machine.current.name == &"Block" and hit.direction != facing and hit.attack.can_be_blocked:
 		return _block_hit(hit)
+	if horse == null and hit.attack.warning() == AttackData.Warning.ROLL and hit.attack.glint_offset != Vector2.ZERO and not GameManager.has_flag("ders:kizil"):
+		GameManager.set_flag("ders:kizil")
+		red_struck.emit("Kızıl parlayan vuruşu kalkan tutmaz. {roll}: Takla at")
 	if horse != null:
 		return _brace_on_horse(hit) if ride_guard_left() > 0 else _fall_from_horse(hit)
 	var is_empty_body := state_machine.current.name == &"Spirit"

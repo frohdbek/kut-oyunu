@@ -13,6 +13,7 @@ poise_damage = 40.0
 knockback = 170.0
 force = 1
 can_be_parried = false
+can_be_blocked = false
 stamina_cost = 0.0
 block_stamina_cost = 26.0
 projectile = ExtResource("2")

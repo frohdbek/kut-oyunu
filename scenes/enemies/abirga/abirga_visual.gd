@@ -15,4 +15,4 @@ func warn(attack: AttackData) -> void:
 	super(attack)
 	if glint_at != Vector2.INF:
 		glint.global_position = (get_parent() as Node2D).to_global(glint_at)
-		glint.play(not attack.can_be_parried, glint_scale)
+		glint.play(attack.warning(), glint_scale)

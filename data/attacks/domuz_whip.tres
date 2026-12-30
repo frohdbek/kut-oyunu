@@ -6,6 +6,7 @@
 script = ExtResource("1")
 stamina_cost = 0.0
 can_be_parried = false
+can_be_blocked = false
 slash_arc = false
 windup = 0.6
 active = 0.16

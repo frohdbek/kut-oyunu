@@ -13,6 +13,7 @@ knockback = 180.0
 force = 1
 stamina_cost = 0.0
 can_be_parried = false
+can_be_blocked = false
 radial = true
 size = Vector2(110, 20)
 offset = Vector2(0, -10)
