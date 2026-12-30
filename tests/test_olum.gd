@@ -36,7 +36,6 @@ func _run() -> void:
 	_save.save_path = "user://test_olum.json"
 	_ui.settings_path = "user://test_olum.cfg"
 	_ui.endings_seen = PackedStringArray()
-	_ui.scenes_seen = PackedStringArray()
 	_game.skip_boss_intros = true
 	_save.delete_save()
 	_count()

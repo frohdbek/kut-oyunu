@@ -22,7 +22,6 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await process_frame
-	root.get_node("UI").scenes_seen.clear() # Önceki koşudan kalan
 	_game = root.get_node("GameManager")
 	_save = root.get_node("SaveManager")
 	_save.save_path = "user://test_giris.json"
@@ -211,13 +210,13 @@ func _test_bow() -> void:
 	_check("adı Kırık Yay", _p.borrowed != null and _p.borrowed.display_name == "Kırık Yay")
 	_check("ödünç yay elde, heybede değil", _p.borrowed != null and not _game.has_flag("weapon:yay") and _p.arrows == 10)
 	_check("ödünç yayla da kopmamış alp", _p.visual.sprite.sprite_frames == load("res://assets/sprites/alp_yay_once_frames.tres"))
+	var ropes: Array = _level.bridge.ropes
 	await _press(&"switch_weapon", 3)
 	await _frames(20)
 	_check("F yayı sırta asıyor, yere düşmüyor", _p.borrowed == null and _p.slung == _level.bow.bow and not _level.bow.visible and _p.weapon.id == "kilic")
 	await _press(&"switch_weapon", 3)
 	await _frames(20)
 	_check("F yine eline veriyor, okları aynı", _p.borrowed == _level.bow.bow and _p.slung == null and _p.arrows == 10)
-	var ropes: Array = _level.bridge.ropes
 	_check("yayın sözü sürerken tuş ipucu yok", _level.hud.subtitle_label.visible and not str(_level._shown).begins_with("ip_"))
 	await _until(func() -> bool: return _level._shown == &"ip_duz", 900)
 	_check("yayın sözü bitince tuş ipucu geliyor", _level._shown == &"ip_duz" and not _level.hud.subtitle_label.visible and _told.get(GirisMetni.YAY, 0.0) > 4.0)

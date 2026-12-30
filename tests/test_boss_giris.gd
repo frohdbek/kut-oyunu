@@ -27,8 +27,6 @@ func _run() -> void:
 	_player = _level.get_node("Player")
 	_arena = _level.get_node("AlbastiArena")
 	var boss: Node = _arena.get_node("Boss")
-	var ui: Node = root.get_node("UI")
-	ui.scenes_seen = PackedStringArray()
 	_check("Albastı savaştan önce görünmüyor (OT-182)", not boss.visible)
 	_player.respawn(_arena.global_position + Vector2(90.0, 0.0))
 	await _until(func() -> bool: return _arena.is_fighting, 120)
@@ -40,7 +38,7 @@ func _run() -> void:
 	_check("son ateş de sönüyor, karanlıkta gözler", _arena.fires[0].get_node("Glow").lit < 0.1 and not _arena._voice.playing)
 	await _until(func() -> bool: return boss.visible and not _arena._eyes.visible, 500)
 	await _frames(12)
-	_check("ateşler birden yanıyor, kendisi orada", _arena.fires.all(func(fire: Node) -> bool: return fire.get_node("Glow").lit == 1.0) and ui.has_scene("albasti:gelis"))
+	_check("ateşler birden yanıyor, kendisi orada", _arena.fires.all(func(fire: Node) -> bool: return fire.get_node("Glow").lit == 1.0))
 	var intro: Node = _arena.intro
 	_check("ilk girişte giriş sahnesi", is_instance_valid(intro) and intro.is_blocking())
 	if is_instance_valid(intro):

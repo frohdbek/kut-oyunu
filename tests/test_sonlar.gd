@@ -26,7 +26,6 @@ func _run() -> void:
 	_save.save_path = "user://test_sonlar.json"
 	_ui.settings_path = "user://test_sonlar.cfg"
 	_ui.endings_seen = PackedStringArray()
-	_ui.intro_seen = true
 	_save.delete_save()
 	_save.load_game()
 	await process_frame

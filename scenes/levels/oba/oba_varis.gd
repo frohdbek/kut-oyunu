@@ -1,7 +1,7 @@
 class_name ObaVaris
 extends Node
 ## Girişten gelen alp'in Oba'ya varışı: kamera yanmış çadırların üstünden, dumanın içinden yürüyen alp'e iner.
-## Basılı tutunca geçilir, bir kez izlenen yeni oyunda da çıkmaz. Yalnızca Gözcü Sırtı'ndan yürüyerek gelince oynar.
+## Basılı tutunca geçilir. Yalnızca Gözcü Sırtı'ndan yürüyerek gelince oynar.
 
 const FLAG := "giris:varis" ## Gözcü Sırtı koyar, burada silinir
 
@@ -16,9 +16,6 @@ func _ready() -> void:
 	if not GameManager.has_flag(FLAG):
 		return
 	await level.ready
-	if UI.has_scene(FLAG):
-		GameManager.clear_flag(FLAG)
-		return
 	_play()
 
 
@@ -72,7 +69,6 @@ func _play() -> void:
 	GameManager.clear_flag(FLAG)
 	SaveManager.save_game()
 	skip.done()
-	UI.mark_scene(FLAG)
 	level.hud.set_cinematic(false)
 	level.hud.show_title(level.display_name)
 	AudioManager.play(&"title")

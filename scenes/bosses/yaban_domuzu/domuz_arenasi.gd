@@ -5,7 +5,6 @@ extends BossArena
 
 signal embers_shown
 
-const EMBERS := "veda:yaban_domuzu"
 
 @export var hush := 1.7 ## Yıkıldıktan bu kadar sonra kamera ona döner, sn
 @export var watch := 5.2 ## Korlara bakılan süre, sn
@@ -107,7 +106,7 @@ func _on_boss_died(_enemy: Enemy) -> void:
 	embers_shown.emit()
 	(boss as YabanDomuzu).embers.show_up(watch * 0.8)
 	AudioManager.play_at(&"kor_hiss", boss.global_position)
-	if not GameManager.skip_boss_intros and not UI.has_scene(EMBERS) and not boss.target.is_dead():
+	if not GameManager.skip_boss_intros and not boss.target.is_dead():
 		intro = _new_intro()
 		add_child(intro)
 		intro.focus = Vector2(0, -34)
@@ -116,7 +115,6 @@ func _on_boss_died(_enemy: Enemy) -> void:
 		skip.skipped.connect(intro.skip)
 		await intro.finished
 		skip.done()
-		UI.mark_scene(EMBERS)
 	_open_exit()
 
 

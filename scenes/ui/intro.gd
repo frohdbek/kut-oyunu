@@ -1,7 +1,7 @@
 class_name Intro
 extends Node2D
 ## Yeni oyunun başındaki kısa açılış: iki kare, her birinde tek satır. Bir tuşla atlanır,
-## yalnızca ilk kez gösterilir (UI.intro_seen). Bitince ilk bölge açılır.
+## her yeni oyunda gösterilir, tek tuş geçer. Bitince ilk bölge açılır.
 ## Kareler bölgelerin arka plan çizimlerinden kurulur; yazılar hikâyeyi söylemez, sezdirir.
 
 const BACKGROUNDS := "res://assets/backgrounds/"
@@ -77,7 +77,6 @@ func skip() -> void:
 	if is_done:
 		return
 	is_done = true
-	UI.mark_intro_seen()
 	AudioManager.play(&"ui_select")
 	ScreenFade.change_scene(GameManager.current_level())
 

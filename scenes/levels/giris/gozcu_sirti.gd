@@ -19,7 +19,6 @@ const BURNING_LOG := preload("res://assets/sprites/yg_tomruk_lit.tres")
 const URGENT: Array[StringName] = [&"geri_takla", &"bitir", &"bitirici", &"at_sol", &"at_sag"] ## Hikâye sözünü beklemeyen ipuçları
 const SON := "res://scenes/ui/son_sahnesi.tscn"
 const ASENA := preload("res://scenes/npcs/asena.tscn")
-const NIGHT := "giris:uyku" ## Uyku ve uyanış (UI.has_scene)
 ## Geçilen sahnede de olması gerekenler: adım → karanlıkta yapılan hâli
 const QUICK: Dictionary[StringName, StringName] = {
 	&"silence_axe": &"silence_axe", &"start_axe": &"start_axe", &"guard_turn": &"guard_turn", &"guard_free": &"guard_free",
@@ -147,8 +146,6 @@ func _remember_dusk() -> void:
 func _wake_up() -> void:
 	GameManager.set_flag(AWAKE)
 	var skip := SceneSkip.attach(self)
-	if UI.has_scene(NIGHT):
-		skip.is_skipped = true
 	hud.set_cinematic(true)
 	for bar in bars:
 		bar.scale.y = 1.0
@@ -188,7 +185,6 @@ func _wake_up() -> void:
 		camera.position = player.camera_rest
 		camera.reset_smoothing()
 	skip.done()
-	UI.mark_scene(NIGHT)
 	camera.drag_vertical_enabled = true
 	player.input_locked = false
 	hud.set_cinematic(false)
@@ -569,12 +565,12 @@ func _find_guard_lesson() -> StringName:
 		return &"bitir"
 	return &"blok" if _block_time < 0.5 else &"savustur"
 
-	if player.borrowed != bow.bow:
-		return &"ip_yay"
 
 func _find_bow_lesson() -> StringName:
 	if bridge.is_down or not bow.is_taken():
 		return &""
+	if player.borrowed != bow.bow:
+		return &"ip_yay"
 	return [&"ip_duz", &"ip_capraz", &"ip_yukari"][bridge.ropes.find_custom(func(rope: KopruIpi) -> bool: return not rope.is_cut)]
 
 
@@ -632,12 +628,9 @@ func play_scene(id: StringName) -> void:
 	_slide_bars(1.0)
 	_hold_enemies(true)
 	_scene_tweens.clear()
-	var seen := UI.has_scene(SCENE + id)
-	var beats: Array = GirisMetni.SCENES[&"dusus_kisa" if seen and id == &"dusus" else id]
+	var beats: Array = GirisMetni.SCENES[id]
 	var is_last := id == &"birakilis"
 	var skip: SceneSkip = null if id == &"gomulme" or is_last and Tutanlar.ENDING not in UI.endings_seen else SceneSkip.attach(self) # Çukurdaki ölüm üç saniyedir, geçilmez
-	if skip != null and seen and id != &"dusus" and not is_last:
-		skip.is_skipped = true
 	for beat: Dictionary in beats:
 		if skip == null:
 			await get_tree().create_timer(beat.at, false).timeout
@@ -675,7 +668,6 @@ func play_scene(id: StringName) -> void:
 			if id == &"dusus":
 				fell_now()
 		skip.done()
-	UI.mark_scene(SCENE + id)
 	create_tween().tween_property(player, "spirit_follow", 1.0, 0.0 if UI.is_calm() else 0.8)
 	_slide_bars(0.0)
 	_hold_enemies(false)

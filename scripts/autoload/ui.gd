@@ -32,8 +32,6 @@ var device := Device.KEYBOARD
 var settings_path := "user://settings.cfg"
 var giris_seen := false ## Giriş bölümü bir kez bitti: Yeni Oyun'da atlanabilir
 var endings_seen := PackedStringArray() ## Görülen sonlar ("alp", "kam", "han"); ana menüde damgaları durur
-var scenes_seen := PackedStringArray() ## Bir kez izlenen ara sahneler; yeni oyunda da bir daha çıkmaz
-var intro_seen := false ## Açılış sahnesi bir kez görülünce bir daha gösterilmez
 
 const KEY_TEXT := &"key_texts" ## Yazısında {eylem} geçen etiketlerin grubu
 const WORLD_TEXT := 1 << 1 ## Dünyaya yazılan etiketlerin görünürlük katmanı: ara sahnede hepsi birden gizlenir
@@ -184,11 +182,6 @@ func is_calm() -> bool:
 	return GraphicsSettings.effects == GraphicsSettings.Effects.LOW
 
 
-func mark_intro_seen() -> void:
-	intro_seen = true
-	_mark("intro_seen")
-
-
 func mark_giris_seen() -> void:
 	giris_seen = true
 	_mark("giris_seen")
@@ -198,16 +191,6 @@ func mark_ending(id: String) -> void:
 	if id not in endings_seen:
 		endings_seen.append(id)
 	_mark("endings_seen", endings_seen)
-
-
-func mark_scene(id: String) -> void:
-	if id not in scenes_seen:
-		scenes_seen.append(id)
-		_mark("scenes_seen", scenes_seen)
-
-
-func has_scene(id: String) -> bool:
-	return id in scenes_seen
 
 
 func _mark(key: String, value: Variant = true, section := SECTION) -> void:
@@ -222,9 +205,7 @@ func _mark(key: String, value: Variant = true, section := SECTION) -> void:
 func load_settings() -> void:
 	var file := ConfigFile.new()
 	var is_read := SafeConfig.read(file, settings_path) == OK
-	intro_seen = is_read and bool(file.get_value(SECTION, "intro_seen", false))
 	giris_seen = is_read and bool(file.get_value(SECTION, "giris_seen", false))
-	scenes_seen = file.get_value(SECTION, "scenes_seen", PackedStringArray()) if is_read else PackedStringArray()
 	endings_seen = file.get_value(SECTION, "endings_seen", PackedStringArray()) if is_read else PackedStringArray()
 
 

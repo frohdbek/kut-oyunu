@@ -24,7 +24,11 @@ func _run() -> void:
 	_save = root.get_node("SaveManager")
 	_ui = root.get_node("UI")
 	_save.save_path = "user://test_gec.json"
-	_ui.scenes_seen.clear()
+	var old := ConfigFile.new() # Eski sürümün listesi ayar dosyasında kalmış olabilir: artık hiçbir sahneyi kapatmaz (OT-198)
+	old.load(_ui.settings_path)
+	old.set_value("progress", "scenes_seen", PackedStringArray(["varis:kara_orman", "veda:sari_albasti", "giris:sahne:dusus", "veda:erlik_han"]))
+	old.save(_ui.settings_path)
+	_ui.load_settings()
 	await _test_arrival()
 	await _test_farewell()
 	await _test_kopus()
@@ -63,11 +67,13 @@ func _test_arrival() -> void:
 	_game.start_travel("mezar_orman", 60.0, 2)
 	level = await _open("res://scenes/levels/orman/kara_orman.tscn")
 	await _frames(30)
-	_check("yeni oyunda bir daha çıkmıyor", not level.player.input_locked and level.hud.visible)
+	_check("yeni oyunda yeniden oynuyor", level.player.input_locked and not level.hud.visible)
 	await _close(level)
-	var shelf: ConfigFile = ConfigFile.new()
-	shelf.load(_ui.settings_path)
-	_check("izlendiği ayarlarda duruyor", "varis:kara_orman" in shelf.get_value("progress", "scenes_seen", PackedStringArray()))
+	_game.start_travel("mezar_orman", 60.0, 2)
+	level = await _open("res://scenes/levels/orman/kara_orman.tscn")
+	await _frames(30)
+	_check("aynı kayıtta bir daha çıkmıyor", not level.player.input_locked and level.hud.visible)
+	await _close(level)
 
 
 func _test_farewell() -> void:
@@ -86,14 +92,11 @@ func _test_farewell() -> void:
 		_game.skip_boss_intros = false
 		arena.boss.die()
 		await _frames(170)
-		if again:
-			_check("yeni oyunda bir daha çıkmıyor", not level.player.input_locked and not arena.farewell.visible)
-		else:
-			_check("veda oynuyor", level.player.input_locked and arena.farewell.visible)
-			await _hold(75)
-			await _frames(30)
-			_free_and_seen(level, "veda")
-			_check("zafer yazısı geliyor", level.hud.title_label.visible)
+		_check("yeni oyunda da veda oynuyor" if again else "veda oynuyor", level.player.input_locked and arena.farewell.visible)
+		await _hold(75)
+		await _frames(30)
+		_free_and_seen(level, "veda")
+		_check("zafer yazısı geliyor", level.hud.title_label.visible)
 		await _close(level)
 
 
@@ -122,10 +125,10 @@ func _test_kopus() -> void:
 	await _frames(60)
 	level.play_scene(&"dusus")
 	var frames := 0
-	while level.is_scene_playing and frames < 1500:
+	while level.is_scene_playing and frames < 2700:
 		await physics_frame
 		frames += 1
-	_check("ikinci izleyişte kısa (%.1f sn)" % (frames / 60.0), frames < 720 and level.player.is_spirit_out())
+	_check("yeni oyunda kopuş bütünüyle oynuyor (%.1f sn)" % (frames / 60.0), frames > 1500 and frames < 2700 and level.player.is_spirit_out())
 	level.play_scene(&"manzara")
 	await _frames(400)
 	level.is_scene_playing = false

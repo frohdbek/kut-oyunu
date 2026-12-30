@@ -321,8 +321,6 @@ func _open() -> void:
 	_opening.parallel().tween_property(player.camera, "position:y", player.camera_rest.y, opening_time * 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_opening.parallel().tween_callback(_say.bind(GirisMetni.AKSAM)).set_delay(opening_time - 5.6)
 	_opening.parallel().tween_callback(_hand_over).set_delay(opening_time - hand_over)
-	if UI.has_scene(OPENED):
-		skip_opening()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -351,7 +349,6 @@ func skip_opening() -> void:
 func _hand_over() -> void:
 	is_opening = false
 	GameManager.set_flag(OPENED)
-	UI.mark_scene(OPENED)
 	SaveManager.save_game()
 	player.input_locked = false
 	hud.set_cinematic(false)
@@ -389,10 +386,7 @@ func _sleep() -> void:
 	player.facing = -1
 	player.visual.set_facing(-1)
 	player.visual.play(&"Otur")
-	await skip.wait(3.4 if not UI.has_scene(GozcuSirti.NIGHT) else 1.4)
-	if UI.has_scene(GozcuSirti.NIGHT) and not skip.is_skipped: # Önceki bir oyunda izlendi: yalnızca oturur
-		skip.cut()
-		await skip.skipped
+	await skip.wait(3.4)
 	player.visual.play(&"Dal")
 	AudioManager.play_ambience(NIGHT_SOUND)
 	# Ateş çöker, obanın ocakları tek tek söner, yıldızlar artar

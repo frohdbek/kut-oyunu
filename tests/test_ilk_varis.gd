@@ -23,7 +23,6 @@ func _check(label: String, ok: bool, extra: Variant = "") -> void:
 
 func _run() -> void:
 	await process_frame
-	root.get_node("UI").scenes_seen.clear() # Önceki koşudan kalan
 	_game = root.get_node("GameManager")
 	var save: Node = root.get_node("SaveManager")
 	save.save_path = "user://test_ilk_varis.json"
@@ -63,7 +62,6 @@ func _run() -> void:
 	_game.start_travel("magara_yazi", 60.0, 2)
 	await _expect("eski kayıtta gezilmiş bölgede oynamıyor", "yazi/ak_yazi", false)
 	print("— atlı")
-	root.get_node("UI").scenes_seen.clear()
 	_game.set_flag("at:boz_at")
 	_game.clear_flag("varis:kurgan_yazisi")
 	_game.seen.clear()

@@ -109,7 +109,7 @@ func _test_settings_file() -> void:
 	_audio.load_settings()
 	_ui.load_settings()
 	_check("eski ayar dosyası açılıyor, yeni ayarlar varsayılanda", _graphics.effects == 1
-			and is_equal_approx(_graphics.shake, 1.0) and not _graphics.fullscreen and not _ui.intro_seen
+			and is_equal_approx(_graphics.shake, 1.0) and not _graphics.fullscreen
 			and absf(_audio.get_volume(&"Music") - 0.6) < 0.01)
 	_graphics.shake = 0.3
 	_graphics.save_settings()
@@ -144,9 +144,6 @@ func _test_intro() -> void:
 	await _pad(JOY_BUTTON_A)
 	await _scene_ready()
 	_check("gamepad A atlıyor, ilk bölge açılıyor", current_scene.scene_file_path == _game.START_LEVEL)
-	_ui.intro_seen = false
-	_ui.load_settings()
-	_check("görüldüğü ayar dosyasına yazılıyor", _ui.intro_seen)
 
 
 ## Arayüz değişikliğinden önceki biçimdeki kayıt Devam Et ile açılıyor.

@@ -313,7 +313,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 ## 33. OYNAYIŞ NOTLARI (6. tur, KUT-hikaye-29)
 
 **1. Hatalar**
-- [ ] **OT-198** İzlenen sahne kayda bağlı olsun, Yeni Oyun'da hepsi yeniden çıksın.
+- [x] **OT-198** İzlenen sahne kayda bağlı olsun, Yeni Oyun'da hepsi yeniden çıksın.
 - [x] **OT-199** Kara Kuş'un üçüncü formu: blok ya da savuşturmadan sonra vurulamayan kuş.
 - [x] **OT-200** Kırık Yay bir kez alınsın, F ile geri gelsin, köprüden sonra tamamen gitsin.
 - [x] **OT-201** Bayterek'in girişine duvar ve görünür geçit.

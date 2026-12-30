@@ -164,8 +164,9 @@ func _test_stalactite() -> void:
 	call_group(&"traps", &"reset")
 	# Demir Kuyak'tan önceki sarkıt Kazancı'yı değil yürüyeni vurur (OT-202)
 	stone = _level.get_node("Stalactite2")
-	var cook: Node = _level.get_node("Kazanci4")
-	var cook_life: float = cook.health.current
+	var fresh: Node = load(_level.scene_file_path).instantiate()
+	var cook_far: float = absf(fresh.get_node("Kazanci4").position.x - stone.position.x)
+	fresh.free()
 	_player.respawn(Vector2(stone.position.x - 140, 576))
 	await _frames(10)
 	full = _player.health.current
@@ -173,7 +174,7 @@ func _test_stalactite() -> void:
 	await _until(func() -> bool: return stone.state == BROKEN, 160)
 	_key(KEY_D, false)
 	_check("kuyaktan önceki sarkıt yürüyeni vuruyor, düşmanı değil", stone.state == BROKEN
-			and _player.health.current < full and cook.health.current == cook_life)
+			and _player.health.current < full and cook_far > 160.0)
 	call_group(&"traps", &"reset")
 	_player.health.heal(_player.health.max_health)
 

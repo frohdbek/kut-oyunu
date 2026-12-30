@@ -9,7 +9,6 @@ extends BossArena
 @export var word_time := 5.6 ## Son sözü en az 5 saniye okunur
 @export var rift_time := 3.4
 
-const SCENE := "veda:erlik_han"
 
 @onready var rift: OtagYarigi = $Rift
 
@@ -23,7 +22,7 @@ func _ready() -> void:
 func _on_boss_died(enemy: Enemy) -> void:
 	super(enemy)
 	var player := get_tree().get_first_node_in_group(&"player") as Player
-	if GameManager.skip_boss_intros or UI.has_scene(SCENE) or player == null or player.is_dead():
+	if GameManager.skip_boss_intros or player == null or player.is_dead():
 		_kindle(true, true)
 		rift.amount = 1.0
 		boss.speak_beaten()
@@ -77,7 +76,6 @@ func _play_end(player: Player) -> void:
 	await skip.wait(rift_time)
 	player.set_ambient(level.deep_ambient, 1.5)
 	boss.speak_beaten(false)
-	UI.mark_scene(SCENE)
 	if skip.is_skipped:
 		if is_instance_valid(intro):
 			intro.skip()

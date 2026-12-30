@@ -230,12 +230,6 @@ func _say_farewell() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or player.is_dead() or not is_inside_tree():
 		return
-	var id := "veda:" + boss_id
-	if UI.has_scene(id): # Önceki bir oyunda izlendi
-		if is_instance_valid(intro):
-			intro.skip()
-		_announce()
-		return
 	player.shelter(farewell.total() + 0.6)
 	var before := intro
 	intro = _new_intro()
@@ -261,7 +255,6 @@ func _say_farewell() -> void:
 		await intro.finished
 	if is_inside_tree():
 		skip.done()
-		UI.mark_scene(id)
 		_announce()
 
 

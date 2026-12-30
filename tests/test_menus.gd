@@ -27,7 +27,6 @@ func _run() -> void:
 	_check("oyun stüdyo logosuyla açılıyor", ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/ui/studio_logo.tscn")
 	_fade.change_scene(MENU)
 	await _scene_ready()
-	root.get_node("UI").intro_seen = false # Autoload kendi ayar dosyasını ilk karede okur; ondan sonra sıfırlanır
 	await _test_first_launch()
 	await _test_keys()
 	await _test_pause()
@@ -78,8 +77,7 @@ func _test_first_launch() -> void:
 	_check("açılış kareleri ilerliyor", current_scene.shot_index >= 1 and not current_scene.is_done)
 	await _tap(KEY_ESCAPE)
 	await _scene_ready()
-	_check("tek tuşla atlanıyor, ilk bölge açılıyor", current_scene.scene_file_path == root.get_node("GameManager").START_LEVEL and not paused
-			and root.get_node("UI").intro_seen)
+	_check("tek tuşla atlanıyor, ilk bölge açılıyor", current_scene.scene_file_path == root.get_node("GameManager").START_LEVEL and not paused)
 	root.get_node("GameManager").leave_giris()
 	change_scene_to_file(OBA)
 	await _scene_ready()
@@ -187,6 +185,13 @@ func _test_window_close() -> void:
 	_check("pencere kapanınca Kut kaydediliyor", _game.kut == 80)
 
 
+## Açılış her yeni oyunda oynar (OT-198); tek basış geçer.
+func _skip_intro() -> void:
+	_check("yeni oyun açılışla başlıyor", current_scene.scene_file_path.ends_with("intro.tscn"))
+	await _tap(KEY_ENTER)
+	await _scene_ready()
+
+
 func _test_new_game_confirm() -> void:
 	_fade.change_scene(MENU)
 	await _scene_ready()
@@ -205,6 +210,7 @@ func _test_new_game_confirm() -> void:
 	await _tap(KEY_W)
 	await _tap(KEY_ENTER)
 	await _scene_ready()
+	await _skip_intro()
 	_check("seçilen zorluk geçerli", _game.difficulty == 0)
 	_check("onaylayınca sıfırdan başlıyor", current_scene.scene_file_path == _game.START_LEVEL and _game.kut == 0
 			and _game.checkpoint_tree.is_empty() and not _save.has_save())
@@ -219,6 +225,7 @@ func _test_new_game_confirm() -> void:
 	await _frames(5)
 	current_scene.difficulty_buttons[2].pressed.emit()
 	await _scene_ready()
+	await _skip_intro()
 	_check("atlayan Oba'da başlıyor", current_scene.scene_file_path == OBA and _game.has_flag("at:boz_at"))
 
 

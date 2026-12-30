@@ -4,7 +4,6 @@ extends BossArena
 ## inen saç, kesilen ninni, sessizlikte bir soluk, karanlıkta iki göz; sonra ateşler birden parlar ve kendisi oradadır.
 ## Kendisi savaşa kadar görünmez. Uzun hâli bir kez oynar, basılı tutunca geçilir; sonraki denemelerde ateşler bir an kısılır.
 
-const SEEN := "albasti:gelis" ## UI.has_scene
 const ALL_TIME := 13.0 ## Sahnenin en uzun süresi, sn
 
 @export var out_every := 0.75 ## Ateşlerin sönme aralığı, sn
@@ -37,7 +36,7 @@ func _ready() -> void:
 	_voice.volume_db = -4.0
 	_voice.position = Vector2(620, -60)
 	add_child(_voice)
-	silent_prelude = not UI.has_scene(SEEN)
+	silent_prelude = true
 	if not is_defeated() and not GameManager.skip_boss_intros:
 		boss.hide()
 
@@ -51,14 +50,12 @@ func _begin(body: Player) -> void:
 	if GameManager.skip_boss_intros:
 		await super(body)
 		return
-	if GameManager.has_flag(intro_flag()) or UI.has_scene(SEEN):
+	if GameManager.has_flag(intro_flag()):
 		_dip()
 	await super(body)
 
 
 func prelude(player: Player) -> void:
-	if UI.has_scene(SEEN):
-		return
 	player.shelter(ALL_TIME)
 	boss.set_physics_process(false)
 	intro = _new_intro()
@@ -114,7 +111,6 @@ func prelude(player: Player) -> void:
 		GameFeel.shake(3.0)
 		AudioManager.play_at(&"albasti_vanish", boss.global_position)
 	skip.done()
-	UI.mark_scene(SEEN)
 
 
 ## Kısa hâli: ateşler kısılır, gölge duvardan geçer, kendisi belirir.

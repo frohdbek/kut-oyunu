@@ -2,7 +2,7 @@ class_name IlkVaris
 extends Node
 ## Bir bölgeye ilk geliş (OT-155): alp geçidin ağzında durur, kamera manzaraya kayar, bölgenin adı kendi sesiyle belirir
 ## ve uzakta merak edilecek bir şey görünür (`UzakIz`). Yalnızca geçitten yürüyerek ya da atlı ilk girişte oynar,
-## basılı tutunca geçilir, bir kez izlenen yeni oyunda da çıkmaz. Oba'nın varışı kendi sahnesidir (`ObaVaris`); Gözcü Sırtı ve kökün dibi kendi başlangıçlarını taşır.
+## basılı tutunca geçilir; görüldüğü kayıtta durur, yeni oyunda yeniden oynar. Oba'nın varışı kendi sahnesidir (`ObaVaris`); Gözcü Sırtı ve kökün dibi kendi başlangıçlarını taşır.
 
 signal finished
 
@@ -35,7 +35,7 @@ static func is_due(scene_path: String, was_seen: bool) -> bool:
 	if GameManager.has_flag(flag_of(scene_path)):
 		return false
 	GameManager.set_flag(flag_of(scene_path))
-	return not was_seen and not GameManager.skip_boss_intros and not UI.has_scene(flag_of(scene_path))
+	return not was_seen and not GameManager.skip_boss_intros
 
 
 func play(at: Level) -> void:
@@ -86,7 +86,6 @@ func play(at: Level) -> void:
 	if skip.is_skipped:
 		player.end_shelter()
 	skip.done()
-	UI.mark_scene(flag_of(level.scene_file_path))
 	finished.emit()
 	await bars.close()
 	queue_free()

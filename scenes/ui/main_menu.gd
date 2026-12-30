@@ -1,7 +1,7 @@
 class_name MainMenu
 extends Node2D
 ## Açılış ekranı: logo ve menü. "Devam Et" yalnızca kayıt varken görünür.
-## Yeni oyun ilk kez başlarken önce açılış sahnesi oynar (UI.intro_seen). Giriş bölümünü bir kez bitirene atlaması sorulur.
+## Yeni oyun başlarken önce açılış sahnesi oynar. Giriş bölümünü bir kez bitirene atlaması sorulur.
 
 const INTRO := "res://scenes/ui/intro.tscn"
 
@@ -165,4 +165,4 @@ func _start_new_game(level: int) -> void:
 	GameManager.new_game(level)
 	if _skips:
 		GameManager.leave_giris()
-	ScreenFade.change_scene(GameManager.current_level() if UI.intro_seen else INTRO)
+	ScreenFade.change_scene(INTRO)
