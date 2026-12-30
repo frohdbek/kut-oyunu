@@ -36,8 +36,8 @@ func _ready() -> void:
 	match kind:
 		Kind.LAMPS:
 			z_index = -4
-			_figure = _shade("albasti", &"Idle", Vector2(92, 140), Color(0.02, 0.01, 0.03))
-			_gleam = _shade("albasti_glow", &"Idle", Vector2(92, 140), Color.WHITE)
+			_figure = _shade("albasti", &"Idle", Vector2(120, 182), Color(0.02, 0.01, 0.03))
+			_gleam = _shade("albasti_glow", &"Idle", Vector2(120, 182), Color.WHITE)
 		Kind.HORNS:
 			z_index = -4
 			_figure = _shade("erlik", &"Idle", Vector2(176, 240), Color(0.03, 0.0, 0.01))

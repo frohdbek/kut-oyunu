@@ -54,4 +54,4 @@ func physics_update(delta: float) -> void:
 func _spill(amount: int) -> void:
 	var field := GameFeel.debris(boss.get_parent())
 	if field != null:
-		field.spray(boss.global_position + Vector2(0, -90), [-1, 1].pick_random(), boss.stats.blood_color, amount, 1.1)
+		field.spray(boss.global_position + Vector2(0, -104), [-1, 1].pick_random(), boss.stats.blood_color, amount, 1.1)

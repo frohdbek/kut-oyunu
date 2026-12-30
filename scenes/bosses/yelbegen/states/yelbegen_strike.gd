@@ -35,7 +35,7 @@ func _mark() -> void:
 	for i in stats.strike_count:
 		var strike: HeadStrike = stats.strike_scene.instantiate()
 		strike.position = Vector2(boss.arena.clamp_x(middle + side * (i - 1) * stats.strike_spacing, 14.0), boss._spawn_position.y) - boss.arena.global_position
-		strike.root = boss.global_position + Vector2(boss.facing * (-12.0 + i * 8.0), -100.0 * boss.visual.size_scale)
+		strike.root = boss.global_position + Vector2(boss.facing * (-12.0 + i * 8.0), -115.0 * boss.visual.size_scale)
 		strike.warn_time = GameManager.warn_time(stats.strike_warn) + i * stats.strike_gap
 		if i == stats.strike_count - 1:
 			strike.stay_time = stats.strike_stuck

@@ -92,4 +92,4 @@ func _play_landing() -> void:
 		GameFeel.spawn_particles(boss.arena, boss.global_position, side, boss.visual.slash_color)
 		if boss.phase > 1:
 			for i in boss.boss_stats().slam_hair:
-				boss.raise_hair(boss.global_position.x + side * (62.0 + i * boss.boss_stats().hair_spacing), i * boss.boss_stats().hair_delay)
+				boss.raise_hair(boss.global_position.x + side * (78.0 + i * boss.boss_stats().hair_spacing), i * boss.boss_stats().hair_delay)

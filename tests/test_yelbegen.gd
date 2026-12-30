@@ -145,7 +145,7 @@ func _test_charge() -> void:
 	await _until(func() -> bool: return _boss.hitbox.phase == RECOVERY, 200)
 	_check("duvarda duruyor (%.0f)" % _boss.position.x, _boss.position.x > 30.0 and _boss.position.x < 60.0)
 	await _setup(200.0, "Charge")
-	await _until(func() -> bool: return _boss.hitbox.phase == ACTIVE and _boss.global_position.x - _player.global_position.x < 92.0, 150)
+	await _until(func() -> bool: return _boss.hitbox.phase == ACTIVE and _boss.global_position.x - _player.global_position.x < 102.0, 150)
 	_key(KEY_D, true)
 	await _tap(KEY_SHIFT)
 	await _frames(40)

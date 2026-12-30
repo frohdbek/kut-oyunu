@@ -121,6 +121,14 @@ func _fight(id: String) -> void:
 			arena.add_child(strike)
 			for j in 75:
 				await _think(arena)
+	if id == "yelbegen": # Seyrek hamleler: yeterince görülmediyse deve elle yaptırılır
+		for move: Array in [["Pound", "yelbegen_pound"], ["Crush", "yelbegen_crush"]]:
+			for i in 14:
+				if _dodged(move[1]) >= 2:
+					break
+				_foe.state_machine.transition_to(StringName(move[0]))
+				for j in 190:
+					await _think(arena)
 	if id == "temir_kan": # Çokmar uzaktakine atılır; bot çoğu zaman dibindedir, burada araya mesafe konur
 		for i in 14:
 			if _dodged("temir_kan_throw") >= 2:

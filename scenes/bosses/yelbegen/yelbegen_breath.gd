@@ -4,7 +4,7 @@ extends Node2D
 
 ## Canlı başların ağız hizaları, sağa bakarken ayak noktasına göre. İlk dördü faz 2'de de kalır.
 @export var mouths: Array[Vector2] = [
-	Vector2(8, -128), Vector2(40, -118), Vector2(-30, -112), Vector2(-12, -122), Vector2(30, -128), Vector2(50, -100),
+	Vector2(9, -147), Vector2(46, -136), Vector2(-35, -129), Vector2(-14, -140), Vector2(35, -147), Vector2(58, -115),
 ]
 @export var phase_two_mouths := 4
 @export var glide_speed := 90.0

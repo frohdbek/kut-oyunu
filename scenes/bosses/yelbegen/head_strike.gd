@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		_has_landed = true
 		hurtbox.monitorable = boss != null
 		if boss != null: # Dev yorulup eğilir, boynu da onunla iner
-			root = boss.global_position + Vector2(boss.facing * 34.0, -78.0 * boss.visual.size_scale)
+			root = boss.global_position + Vector2(boss.facing * 39.0, -90.0 * boss.visual.size_scale)
 		GameFeel.spawn_dust(get_parent(), global_position, 1.1)
 		GameFeel.shake(3.0)
 		AudioManager.play_at(&"yelbegen_bite", global_position)

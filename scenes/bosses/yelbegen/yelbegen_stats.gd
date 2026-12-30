@@ -22,13 +22,13 @@ extends EnemyStats
 @export var pound_attack: AttackData
 @export_range(0.0, 1.0) var second_pound_ratio := 0.78 ## 1. formda can bu payın altına inince topuz üst üste iki kez iner
 @export var wave_scene: PackedScene
-@export var wave_offset := 76.0 ## Topuzun indiği yer, px
+@export var wave_offset := 87.0 ## Topuzun indiği yer, px
 
 @export_group("Koşu")
 @export var charge_attack: AttackData
 @export var charge_speed := 260.0
 @export var charge_time := 2.6 ## Duvara varmasa da en geç bu sürede durur, sn
-@export var wall_margin := 46.0
+@export var wall_margin := 53.0
 
 @export_group("Faz 2")
 @export_range(0.0, 1.0) var phase_two_ratio := 0.5

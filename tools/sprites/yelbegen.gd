@@ -3,35 +3,40 @@ extends "res://tools/sprites/rig.gd"
 ## dead_heads içindeki başlar cansız sarkar; faz 2 sayfası (yelbegen_yarali) bununla üretilir.
 
 const HEAD := [
-	"....hH............",
-	"...hHH.hH.........",
-	"..ddHdhHHdd.......",
-	".dDDDDDHDDDdd.....",
-	"dDDDDDDDDkkDDdd...",
-	"dDLDDDDDkeEkDDDDd.",
-	"dDDDDDDDDkkDDDnDDd",
-	"dDDDDDDDDDDDDDDDDd",
-	".dDDDDkkkkkkkkkkk.",
-	".ddDDDdtDtDDtDtd..",
-	"..ddDDDDDDDDDDd...",
-	"....ddddddddd.....",
+	".....hH..............",
+	"....hHH..hH..........",
+	"...dhHH.hHH.dd.......",
+	"..ddDDHdHHDDDdd......",
+	".dDDDDDDDDDDDDDdd....",
+	"dDDLDDDDDDkkkDDDDdd..",
+	"dDLLDDDDDkeEEkDDDDDd.",
+	"dDDLDDDDDDkkkDDDDnDDd",
+	"dDDDDDDDDDDDDDDDDDDDd",
+	"dDDDDDDkkkkkkkkkkkkk.",
+	".dDDDDkdtDDtDDtDDtd..",
+	".ddDDDDDDDDDDDDDDd...",
+	"...ddDDDDDDDDDDdd....",
+	".....dddddddddd......",
 ]
 const ROAR := [
-	"....hH............",
-	"...hHH.hH....ddd..",
-	"..ddHdhHHddddDDDd.",
-	".dDDDDDHDDkkDDnDDd",
-	"dDDDDDDDDkeEkDDDDd",
-	"dDLDDDDDDDkkDDDDd.",
-	"dDDDDDDDkkktktkt..",
-	"dDDDDDkkmmmk.k.k..",
-	".dDDDkmmMMm.......",
-	".dDDDkmmmmm.t..t..",
-	"..dDDDkmmmktDtDd..",
-	"..ddDDDDkkDDDDDd..",
-	"....ddDDDDDDDdd...",
-	"......ddddddd.....",
+	".....hH..............",
+	"....hHH..hH.....ddd..",
+	"...dhHH.hHHdddddDDDd.",
+	"..ddDDHdHHDDDDDDDnDDd",
+	".dDDDDDDDDDkkkDDDDDDd",
+	"dDDLDDDDDDkeEEkDDDDd.",
+	"dDLLDDDDDDDkkkDDDDd..",
+	"dDDLDDDDDkkkktkktkt..",
+	"dDDDDDDDkkmmmmk.k.k..",
+	"dDDDDDDkmmmMMmm......",
+	".dDDDDDkmmMMmm.......",
+	".dDDDDDkkmmmm..t..t..",
+	"..dDDDDDkkmmmktDDtd..",
+	"..ddDDDDDDkkDDDDDDd..",
+	"....ddDDDDDDDDDDd....",
+	".......ddddddddd.....",
 ]
+const NAPE := Vector2(5, 8) ## Başın boyna oturan pikseli
 const THIGH_LENGTH := 25.0
 const SHIN_LENGTH := 24.0
 const TRUNK_LENGTH := 38.0
@@ -52,8 +57,9 @@ const BLOOD: Array[Color] = [Color("2a0408"), Color("7a0a12"), Color("c4141c"), 
 
 
 func _init() -> void:
-	frame_size = Vector2i(232, 184)
-	foot = Vector2(104, 178)
+	zoom = 1.15 # OT-206: şekiller büyük çizilir, başlar bu boya göre çizilmiştir
+	frame_size = Vector2i(268, 214)
+	foot = Vector2(120, 206)
 	surfaces = [[hide, &"scales"], [hide_far, &"scales"], [Palette.HIDE_DEAD, &"scales"], [Palette.FUR, &"hair"], [Palette.BARK, &"bark"]]
 	# necks: boyunların ortak yönü (0 yukarı, 90 ileri), fan: yelpaze açıklığı, stretch: boy oranı.
 	rest = {
@@ -242,7 +248,7 @@ func _head(canvas: Canvas, p: Dictionary, at: Vector2, i: int, is_dead: bool) ->
 		d = skin[1], D = skin[2], L = skin[3], h = Palette.BONE[1], H = Palette.BONE[2], k = Palette.OUTLINE,
 		e = eye, E = Palette.AMBER[2] if eye == Palette.AMBER[1] else eye, n = Palette.OUTLINE, t = Palette.BONE[3],
 		m = Palette.CRIMSON[1], M = Palette.CRIMSON[2],
-	}, at, Vector2(4, 7), tilt)
+	}, at, NAPE, tilt)
 
 
 func _arm(canvas: Canvas, p: Dictionary, side: String) -> void:

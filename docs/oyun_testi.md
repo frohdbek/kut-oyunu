@@ -323,7 +323,7 @@ Tarih: 2026-12-26. Kaynak: oyunun Erlik'e kadar oynanışı.
 - [x] **OT-203** Boss ve mini bossların kırmızı saldırısı bloklanmasın, takla kurtarsın; küçük atışlar kırmızı parlamasın.
 - [x] **OT-204** Büyüler güçlensin.
 - [x] **OT-205** Alp'in geri savrulması üç kademe olsun.
-- [ ] **OT-206** Albastı %30, Yelbegen %15 büyüsün.
+- [x] **OT-206** Albastı %30, Yelbegen %15 büyüsün.
 
 **3. Sahneler**
 - [ ] **OT-207** Ulu Arçura'nın kendi girişi, Yelbegen'in ormandan gelişi.
@@ -560,3 +560,5 @@ Kullanıcının kararları: gün batımı gerçektir, rüya değildir. Yayın ad
 | Aba Töz (üç pençe) | 24 | 60 | 1,43 |
 | Kut Çekme | 23 | 23 | can çeker, vurmaz |
 - **OT-205:** Kontrol üç kademede de 0,35 sn'de döner (öncekiyle aynı). En ağırda doğrulmanın sonu yalnızca görüntüdür, alp kıpırdayınca kesilir. Ağır vuruşta alp vurana döner
+
+- **OT-206:** Albastı 1,3 katı (`albasti_iri.gd`, kare 240×220, ayak (120, 182)), Yelbegen 1,15 katı (kare 268×214, ayak (120, 206)). Piksel büyütülmedi: şekiller büyük çizildi, yüz ve başlar yeniden çizildi. Vuruş alanları, erişim, işaretler ve parıltılar aynı oranda büyüdü. Yelbegen'in arenasında zemin ekranda yükseldi (`ground_line`), Albastı'nın karanlığında ateşlerin ışığı 78'den 92 piksele çıktı. Gölge klonları, Sarı Albastı ve ocak iyesi eski boylarında kaldı

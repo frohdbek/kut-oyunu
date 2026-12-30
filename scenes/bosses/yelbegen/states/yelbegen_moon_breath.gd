@@ -31,8 +31,8 @@ func physics_update(delta: float) -> void:
 		_fire = boss.boss_stats().moon_scene.instantiate()
 		boss.visual.play(&"MoonSpew")
 		_fire.direction = boss.facing
-		_fire.mouth = func() -> Vector2: return boss.global_position + Vector2(boss.facing * 52.0, -104.0 * boss.visual.size_scale)
-		var start := boss.arena.clamp_x(boss.global_position.x + boss.facing * 58.0, 8.0)
+		_fire.mouth = func() -> Vector2: return boss.global_position + Vector2(boss.facing * 60.0, -120.0 * boss.visual.size_scale)
+		var start := boss.arena.clamp_x(boss.global_position.x + boss.facing * 67.0, 8.0)
 		_fire.position = Vector2(start, boss._spawn_position.y) - boss.arena.global_position
 		_fire.limit = Vector2(boss.arena.clamp_x(-INF, 6.0), boss.arena.clamp_x(INF, 6.0))
 		boss.arena.add_child(_fire)

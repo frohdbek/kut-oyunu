@@ -152,7 +152,7 @@ func _bleed(delta: float) -> void:
 	_bleed_left = boss_stats().bleed_every
 	var field := GameFeel.debris(get_parent())
 	if field != null:
-		field.spray(global_position + Vector2(randf_range(-26.0, 18.0), randf_range(-100.0, -55.0)), -facing, stats.blood_color, 3, 0.25)
+		field.spray(global_position + Vector2(randf_range(-30.0, 21.0), randf_range(-115.0, -63.0)), -facing, stats.blood_color, 3, 0.25)
 
 
 func shed_heads() -> void:
@@ -161,7 +161,7 @@ func shed_heads() -> void:
 	for offset: float in boss_stats().head_drops:
 		var head: SeveredHead = boss_stats().head_scene.instantiate()
 		arena.add_child(head)
-		head.fall_from(global_position + Vector2(signf(offset) * 20.0, -100.0), Vector2(arena.clamp_x(global_position.x + offset, 26.0), _spawn_position.y))
+		head.fall_from(global_position + Vector2(signf(offset) * 23.0, -115.0), Vector2(arena.clamp_x(global_position.x + offset, 26.0), _spawn_position.y))
 
 
 func _clear_heads() -> void:

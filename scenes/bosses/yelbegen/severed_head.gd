@@ -119,7 +119,7 @@ func _fly(delta: float) -> void:
 		_mode = &"Idle"
 		fall_from(global_position, Vector2(global_position.x, _floor))
 		return
-	var grip := _boss.global_position + Vector2(_boss.facing * 34.0, -132.0 * _boss.visual.size_scale)
+	var grip := _boss.global_position + Vector2(_boss.facing * 39.0, -152.0 * _boss.visual.size_scale)
 	match _mode:
 		&"Held":
 			global_position = global_position.lerp(grip, 1.0 - exp(-7.0 * delta))
@@ -138,7 +138,7 @@ func _fly(delta: float) -> void:
 				AudioManager.play_at(&"hit_heavy", global_position)
 				_set_mode(&"Idle", rest_time)
 		&"Returned":
-			var goal := _boss.global_position + Vector2(0, -80.0)
+			var goal := _boss.global_position + Vector2(0, -92.0)
 			global_position = global_position.move_toward(goal, return_speed * delta)
 			sprite.rotation -= delta * 20.0
 			if global_position.distance_to(goal) < 8.0:

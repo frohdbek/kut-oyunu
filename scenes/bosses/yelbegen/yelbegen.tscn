@@ -29,10 +29,10 @@
 [ext_resource type="Script" path="res://scenes/bosses/yelbegen/states/yelbegen_head_throw.gd" id="HeadThrow"]
 
 [sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(46, 92)
+size = Vector2(53, 106)
 
 [sub_resource type="RectangleShape2D" id="hurt"]
-size = Vector2(92, 120)
+size = Vector2(106, 138)
 
 [node name="Yelbegen" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -44,10 +44,10 @@ stats = ExtResource("stats")
 [node name="Shadow" type="RayCast2D" parent="."]
 collision_mask = 1
 script = ExtResource("shadow_script")
-half_width = 34.0
+half_width = 39.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -46)
+position = Vector2(0, -53)
 shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
@@ -63,10 +63,10 @@ jolt_distances = Array[float]([1.0, 2.0, 2.0])
 sprite_frames = ExtResource("frames")
 animation = &"Idle"
 centered = false
-offset = Vector2(-104, -178)
+offset = Vector2(-120, -206)
 
 [node name="Hurtbox" type="Area2D" parent="."]
-position = Vector2(0, -60)
+position = Vector2(0, -69)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
@@ -84,7 +84,7 @@ script = ExtResource("hitbox")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 
 [node name="FloorCheck" type="RayCast2D" parent="."]
-position = Vector2(26, -4)
+position = Vector2(30, -4)
 target_position = Vector2(0, 12)
 enabled = false
 

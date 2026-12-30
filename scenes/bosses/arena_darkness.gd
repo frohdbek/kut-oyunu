@@ -6,7 +6,7 @@ extends ColorRect
 const MAX_LIGHTS := 8 # darkness.gdshader ile aynı olmalı.
 
 @export var braziers: Node2D ## Her çocuğu bir ışık kaynağıdır
-@export var brazier_radius := 78.0
+@export var brazier_radius := 92.0
 @export var player_radius := 48.0
 @export var flame_offset := Vector2(0, -30)
 @export var fade_time := 1.2

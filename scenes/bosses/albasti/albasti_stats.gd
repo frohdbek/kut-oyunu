@@ -11,7 +11,7 @@ extends EnemyStats
 
 @export_group("Yere çakılma")
 @export var slam_attack: AttackData
-@export var slam_height := 84.0
+@export var slam_height := 100.0
 @export var slam_rise_speed := 330.0
 @export var slam_track_speed := 330.0 ## Havada hedefin üstüne kayma hızı
 @export var slam_track_time := 0.65 ## Hedefe yetişemezse en geç bu sürede asılı kalır, sn
@@ -20,8 +20,8 @@ extends EnemyStats
 
 @export_group("Işınlanma")
 @export var teleport_fade := 0.25
-@export var teleport_distance := 54.0 ## Hedefin arkasında belirme mesafesi
-@export var wall_margin := 24.0
+@export var teleport_distance := 66.0 ## Hedefin arkasında belirme mesafesi
+@export var wall_margin := 32.0
 
 @export_group("Form 2")
 @export_range(0.0, 1.0) var phase_two_ratio := 0.66

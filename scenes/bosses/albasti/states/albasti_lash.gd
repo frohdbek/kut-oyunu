@@ -26,4 +26,4 @@ func _strike() -> void:
 	GameFeel.slam(boss.arena, boss.global_position, stats.lash_attack.shake)
 	for side: int in ([boss.facing, -boss.facing] if boss.is_ghost else [boss.facing]):
 		for i in stats.hair_count:
-			boss.raise_hair(boss.global_position.x + side * (40.0 + i * stats.hair_spacing), i * stats.hair_delay)
+			boss.raise_hair(boss.global_position.x + side * (52.0 + i * stats.hair_spacing), i * stats.hair_delay)

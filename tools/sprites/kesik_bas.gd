@@ -21,7 +21,7 @@ func draw(canvas: Canvas, p: Dictionary) -> void:
 		d = hide[1], D = hide[2], L = hide[3], h = Palette.BONE[1], H = Palette.BONE[2], k = Palette.OUTLINE,
 		e = hide[0] if p.shut else Palette.AMBER[1], E = hide[0] if p.shut else Palette.AMBER[2], n = Palette.OUTLINE, t = Palette.BONE[3],
 		m = Palette.CRIMSON[1], M = Palette.CRIMSON[2],
-	}, at, Vector2(4, 7), p.tilt)
+	}, at, NAPE, p.tilt)
 	for i in 5:
 		canvas.dot(Vector2(-22 + i * 3, 0), BLOOD[1 + i % 2])
 
