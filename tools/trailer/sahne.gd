@@ -398,9 +398,10 @@ func _kus() -> void:
 
 ## Dev sıçrayıp alp'in durduğu yere iner.
 func _sicrayis() -> void:
-	var arena := await _ready_boss(MAGARA, "TepegozArena", 110.0)
+	var arena := await _ready_boss(MAGARA, "TepegozArena", 150.0)
 	var boss: Node = arena.boss
-	await _until(func() -> bool: return boss.state() == &"Chase", 400)
+	await _until(func() -> bool: return boss.state() == &"Chase", 1200) # Uyanışı bitsin, yoksa sıçrayışı keser
+	_mark("uyandi")
 	boss.set_physics_process(false)
 	_player.respawn(arena.global_position + Vector2(250, 0))
 	_player.facing = 1
@@ -413,13 +414,19 @@ func _sicrayis() -> void:
 	boss.set_physics_process(true)
 	_mark("basla")
 	await _until(func() -> bool: return boss.leap_marker.visible, 90)
+	_hold(&"roll", true) # Koşar, son anda takla atar: dev boş kalan yere iner
+	_walk(-1)
 	await _until(func() -> bool: return not boss.leap_marker.visible or boss.global_position.y > arena.global_position.y - 90.0 and boss.velocity.y > 0.0, 90)
 	_mark("iner")
-	_walk(-1)
+	await _frames(16)
+	_hold(&"roll", false)
+	await _frames(4)
 	await _tap(&"roll")
+	await _until(func() -> bool: return not boss.leap_marker.visible, 60)
+	_mark("indi")
 	await _frames(20)
 	_walk(0)
-	await _frames(20)
+	await _frames(30)
 	await _strike_eye(boss)
 
 

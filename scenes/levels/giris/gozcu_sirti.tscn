@@ -379,7 +379,7 @@ position = Vector2(10416, 352)
 from_left = true
 
 [node name="Perde2" parent="." unique_id=1978370353 instance=ExtResource("36_b0hum")]
-position = Vector2(10528, 352)
+position = Vector2(10608, 352)
 from_left = true
 
 [node name="Dugum1" parent="." unique_id=1220478782 node_paths=PackedStringArray("bound") instance=ExtResource("37_ahhi3")]
@@ -388,12 +388,12 @@ seal_id = "giris_perde1"
 bound = NodePath("../Perde1")
 
 [node name="Dugum2" parent="." unique_id=1912025057 node_paths=PackedStringArray("bound") instance=ExtResource("37_ahhi3")]
-position = Vector2(10616, 320)
+position = Vector2(10696, 320)
 seal_id = "giris_perde2"
 bound = NodePath("../Perde2")
 
 [node name="KaraGolge3" parent="." unique_id=2061997747 instance=ExtResource("38_wgika")]
-position = Vector2(10576, 352)
+position = Vector2(10656, 352)
 
 [node name="YalnizAgac" parent="." unique_id=2099656921 instance=ExtResource("39_qj28u")]
 position = Vector2(10800, 352)
@@ -805,13 +805,13 @@ kind = "kutuk"
 position = Vector2(10416, 352)
 
 [node name="Kovuk2" parent="." unique_id=686297370 instance=ExtResource("76_fia3t")]
-position = Vector2(10528, 352)
+position = Vector2(10608, 352)
 
 [node name="KovukAlev" parent="." unique_id=1725611287 instance=ExtResource("69_fllff")]
-position = Vector2(10590, 352)
+position = Vector2(10512, 352)
 
 [node name="KovukAgac" parent="." unique_id=884663467 instance=ExtResource("67_tloof")]
-position = Vector2(10660, 352)
+position = Vector2(10732, 352)
 texture = ExtResource("68_j04xd")
 centered = false
 offset = Vector2(-65, -296)

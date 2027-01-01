@@ -40,6 +40,7 @@ extends EnemyStats
 
 @export_group("Sıçrayış")
 @export var leap_time := 0.75 ## Havada kalma, sn
+@export var leap_quake := Vector2(12.0, 0.9) ## İnince yerin sallanışı: boyu (px) ve süresi (sn)
 @export var leap_height := 34.0 ## Alçak: havadayken de başı ve gözü ekranda kalır
 
 @export_group("Yeme")

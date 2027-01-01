@@ -31,7 +31,7 @@ const COLUMN := { ## Bölümün işaretli sütunları, karo
 }
 ## Odaların başı: ağaca kadar ölen alp burada uyanır.
 const ROOMS: Array[Vector2] = [Vector2(10, 20), Vector2(472, 21), Vector2(517, 22), Vector2(563, 22), Vector2(594, 22),
-		Vector2(604, 22), Vector2(639, 22), Vector2(669, 22)]
+		Vector2(604, 22), Vector2(639, 22), Vector2(671, 22)]
 const DUSUS_ROOM := 6 ## Kopuşun odası
 const TENT_SPOT := Vector2(400, 21)
 const PIT := Vector2(692, 33) ## Çöken yolun dibi: düşen Kut burada parlar

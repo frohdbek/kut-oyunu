@@ -23,7 +23,7 @@ const SHOTS = [
   { id: 'al_ruh', n: 'al1', from: A.basla + 0.06, beats: 2, db: 4 },
   { id: 'al_ruh', n: 'al2', from: A.atildi - 0.36, beats: 6, db: 5, ruh: [A.ruh, A.don] },
   { id: 'kus', from: 11.2, beats: 3, db: 4, k: [290, 260, 1280], r: 'eq=brightness=0.05:contrast=1.15:saturation=1.15' },
-  { id: 'sicrayis', from: M.sicrayis.iner - 0.55, beats: 2, db: 5 },
+  { id: 'sicrayis', from: M.sicrayis.indi - 0.65, beats: 3, db: 5 },
   { id: 'avuc', from: M.avuc.avuc - 0.55, beats: 2, db: 5 },
   { id: 'savus', from: 1.08, beats: 1, db: 5 },
   { id: 'cember', from: 2.9, beats: 1, db: 4, k: [260, 330, 1280] },
@@ -53,7 +53,7 @@ if (process.argv.includes('zaman')) {
   const src = (n, x) => { const c = cuts.find((q) => q.n === n); return c.start + (x - c.from) / c.v; };
   const hit = { // Görüntüdeki darbeler: müzik bunlara vurur
     yutma: src('kanca', Y.yuttu), koparma1: src('kalkan', K.kopar), bitirme: src('kalkan', K.don + 0.22), dugum: src('kemer', KE.kopar), isirik: src('bedel', BE.vuruldu),
-    koparma2: src('al2', A.kopar), koparma3: at.son3, vurus: src('son3', Y.vurus + 0.42),
+    inis: src('sicrayis', M.sicrayis.indi), koparma2: src('al2', A.kopar), koparma3: at.son3, vurus: src('son3', Y.vurus + 0.42),
   };
   fs.writeFileSync(D + 'zaman4.json', JSON.stringify({ at, end: END, spirit, hit, cuts: cuts.map((c) => ({ n: c.n, start: c.start })) }, null, 1));
   console.log(END, JSON.stringify({ at, spirit, hit })); return;

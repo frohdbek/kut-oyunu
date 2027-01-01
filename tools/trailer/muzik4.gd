@@ -113,6 +113,7 @@ func _davul() -> void:
 	_boom(hit.dugum, 0.5)
 	_boom(at.soz2, 1.35)
 	_boom(hit.koparma2, 1.0)
+	_boom(hit.inis, 1.4) # Dev yere iner
 	_boom(hit.koparma3, 1.5)
 	for i in range(0, 12): # Bedene dönüşten son vuruşa koşan davul
 		var time: float = hit.vurus - (i + 1) * STEP

@@ -5,7 +5,7 @@ extends Node2D
 
 enum Kind { DROP, SPARK, DUST, ASH, KUT, SHARD }
 
-const PUFF_SIZES := 6 ## Tozun piksel piksel büyüdüğü boylar
+const PUFF_SIZES := 11 ## Tozun piksel piksel büyüdüğü boylar
 const HALO := preload("res://assets/sprites/light.png")
 
 @export var max_bits := 220
@@ -115,14 +115,14 @@ func sparks(at: Vector2, direction: int, color: Color, amount: int) -> void:
 		bit.life = randf_range(0.14, 0.42)
 
 
-func dust(at: Vector2, direction: int, color: Color, amount: int, power := 1.0) -> void:
+func dust(at: Vector2, direction: int, color: Color, amount: int, power := 1.0, big := 1.0) -> void:
 	for i in amount:
-		var bit := _add(Kind.DUST, at + Vector2(randf_range(-4, 4), randf_range(-3, 0)), color)
+		var bit := _add(Kind.DUST, at + Vector2(randf_range(-4, 4) * pow(big, 1.8), randf_range(-3, 0) * big), color)
 		if bit == null:
 			return
 		bit.speed = Vector2(direction * randf_range(12.0, 70.0), randf_range(-26.0, -4.0)) * power
-		bit.size = randf_range(1.2, 3.2)
-		bit.life = randf_range(0.3, 0.65)
+		bit.size = randf_range(1.2, 3.2) * big
+		bit.life = randf_range(0.3, 0.65) * sqrt(big)
 
 
 ## Dağılan bedenden yükselen köz.

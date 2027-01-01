@@ -48,7 +48,7 @@ func _take_off(stats: TepegozStats) -> void:
 	boss.velocity.y = -stats.leap_height * 4.0 / stats.leap_time
 	boss.leap_marker.global_position = Vector2(_to, boss.global_position.y)
 	boss.leap_marker.show()
-	GameFeel.spawn_dust(boss.get_parent(), boss.position, 1.6)
+	GameFeel.spawn_dust(boss.get_parent(), boss.global_position, 1.6)
 	GameFeel.shake(2.5)
 	AudioManager.play_at(&"swing_heavy", boss.global_position)
 
@@ -69,5 +69,5 @@ func _fly(delta: float) -> void:
 	boss.hitbox.advance(0.0) # Hazırlık biter, vuruş başlar
 	boss.visual.squash(0.14)
 	GameFeel.shake(stats.leap_attack.shake * 1.4)
-	GameFeel.spawn_dust(boss.get_parent(), boss.position, 2.4)
+	GameFeel.quake(boss.get_parent(), boss.global_position, stats.leap_quake.x, stats.leap_quake.y)
 	AudioManager.play_at(&"tepegoz_slam", boss.global_position)

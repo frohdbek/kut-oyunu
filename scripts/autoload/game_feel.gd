@@ -30,6 +30,7 @@ const GUARD_BREAK := preload("res://data/impacts/guard_break.tres")
 @export var max_shake := 9.0 ## Travma 1 iken en çok kayma, px
 @export var trauma_decay := 1.9 ## Travmanın saniyede azalması; sarsıntı karesiyle söner
 @export var shake_speed := 26.0 ## Sarsıntı gürültüsünün hızı
+@export var quake_speed := 9.0 ## Yer sarsıntısının saniyedeki dalgası
 @export var kick_ratio := 1.5 ## Ekranın darbe yönüne itilmesi, sarsıntıya oranla
 @export var kick_decay := 13.0
 @export var zoom_decay := 7.0
@@ -41,6 +42,7 @@ const GUARD_BREAK := preload("res://data/impacts/guard_break.tres")
 
 @export_group("Renkler")
 @export var dust_color := Color(0.47, 0.43, 0.4, 0.75)
+@export var quake_dust := Color(0.5, 0.4, 0.33, 0.75) ## Dev yere inince kalkan iri toz
 @export var spark_color := Color(1.0, 0.66, 0.26)
 @export var kut_color := Color(1.0, 0.78, 0.34)
 
@@ -60,6 +62,9 @@ var _slow_step := 0.0
 var _is_held := false ## Ağır çekimde atlanan kare
 var _trauma := 0.0
 var _kick := Vector2.ZERO
+var _quake := 0.0 ## Yer sarsıntısının boyu, px
+var _quake_time := 1.0
+var _quake_left := 0.0
 var _noise := FastNoiseLite.new()
 var _noise_time := 0.0
 var _debris: HitDebris
@@ -86,7 +91,9 @@ func _physics_process(delta: float) -> void:
 		zoom_punch *= exp(-zoom_decay * delta)
 	_noise_time += shake_speed * delta
 	var wobble := Vector2(_noise.get_noise_2d(_noise_time, 0.0), _noise.get_noise_2d(0.0, _noise_time + 50.0))
-	shake_offset = (_kick + wobble * 1.6 * max_shake * _trauma * _trauma) * shake_strength
+	_quake_left = maxf(_quake_left - delta, 0.0)
+	var heave := _quake * pow(_quake_left / _quake_time, 1.4) * cos((_quake_time - _quake_left) * TAU * quake_speed)
+	shake_offset = (_kick + Vector2(wobble.x * absf(heave), heave) + wobble * 1.6 * max_shake * _trauma * _trauma) * shake_strength
 
 
 ## Karakterler bu karede ilerlemesin mi? Hit-stop'ta hep, ağır çekimde bazı karelerde true.
@@ -120,6 +127,22 @@ func slow_motion(duration: float, rate: float) -> void:
 ## strength: en çok kayma, px.
 func shake(strength: float) -> void:
 	_trauma = maxf(_trauma, minf(sqrt(strength / max_shake), 1.0))
+
+
+## Dev yere iner: yer aşağı yukarı sallanır, `duration` içinde söner; toz iki yana dalga dalga yürür.
+func quake(parent: Node, at: Vector2, strength: float, duration: float) -> void:
+	_quake = strength
+	_quake_time = duration
+	_quake_left = duration
+	rumble(Vector2(0.5, 1.0), duration * 0.7)
+	for i in 5:
+		var field := debris(parent)
+		for side: int in [-1, 1]:
+			if field != null:
+				field.dust(at + Vector2(side * (20.0 + i * 38.0), 0), side, quake_dust, 16 - i * 2, 2.0 - i * 0.2, 2.6 - i * 0.3)
+		await get_tree().create_timer(0.06, false, true).timeout
+		if not is_instance_valid(parent) or not parent.is_inside_tree():
+			return
 
 
 func punch_zoom(amount: float) -> void:
