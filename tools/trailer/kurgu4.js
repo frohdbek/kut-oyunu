@@ -1,4 +1,5 @@
 // Dördüncü tanıtım videosu: "Bedeninden çık. Ama fazla oyalanma." Tek fikir: ruh bedenden ayrılır, beden savunmasız kalır.
+// Açılışta Yutpa alp'i yutar ve kesilir; final aynı çekimin kaldığı yerden sürer: ruh karından çıkar, beden kusulur.
 // Sıra: cek.sh -s sahne <çekimler>; yazi.gd; kurgu4.js zaman; muzik4.gd -- <kanal>; kurgu4.js [taslak] [en|tr]. ffmpeg gerekir.
 // Çıktı build/tanitim/KUT-trailer-en.mp4 ve KUT-tanitim-tr.mp4
 const { execFile, spawnSync } = require('child_process');
@@ -10,9 +11,9 @@ const marks = (id) => Object.fromEntries([...fs.readFileSync(`${HAM}${id}.log`, 
 const M = new Proxy({}, { get: (o, id) => (o[id] ??= marks(id)) });
 
 // {id, from: kaynaktaki sn, beats: vuruş, v: hız, n: ad, k: kadraj [sol, üst, genişlik], r: renk, db: dünya sesi, in/out: kararma sn, ruh: [çıkış, dönüş] kaynaktaki sn}
-const Y = M.yel_ruh, K = M.kalkan, KE = M.kemer, BE = M.bedel, A = M.al_ruh;
+const Y = M.yutma, K = M.kalkan, KE = M.kemer, BE = M.bedel, A = M.al_ruh;
 const SHOTS = [
-  { id: 'yel_ruh', n: 'kanca', from: Y.basla + 0.02, beats: 4, v: (Y.kopar - 0.05 - Y.basla - 0.02) / 2, db: 5, ruh: [Y.ruh, 99] },
+  { id: 'yutma', n: 'kanca', from: Y.basla + 0.1, beats: 5, db: 5 },
   { n: 'soz1', beats: 3 },
   { id: 'kalkan', from: K.seker + 0.02, beats: 8, db: 5, k: [120, 250, 1280], ruh: [K.ruh, K.don] },
   { id: 'kemer', from: KE.ruh - 0.5, beats: 5, db: 4, k: [300, 250, 1280], ruh: [KE.ruh, KE.don] },
@@ -28,9 +29,9 @@ const SHOTS = [
   { id: 'cember', from: 2.9, beats: 1, db: 4, k: [260, 330, 1280] },
   { id: 'hortum', from: 2.9, beats: 1, db: 4, k: [400, 330, 1280] },
   { id: 'boz_kurt', from: 3.4, beats: 1, db: 4, k: [420, 360, 1280] },
-  { id: 'yel_ruh', n: 'son1', from: Y.ruh - 0.1, beats: 3, db: 2, ruh: [0, 99] },
-  { id: 'yel_ruh', n: 'son2', from: Y.kopar - 0.5, beats: 2, v: 0.5, db: 2, ruh: [0, 99] },
-  { id: 'yel_ruh', n: 'son3', from: Y.kopar, beats: 4, db: 6, ruh: [0, Y.don] },
+  { id: 'yutma', n: 'son1', from: Y.ruh - 1.05, beats: 3, db: 3, ruh: [Y.ruh, 99] },
+  { id: 'yutma', n: 'son2', from: Y.ruh + 0.45, beats: 2, v: Y.kopar - Y.ruh - 0.45, db: 2, ruh: [0, 99] },
+  { id: 'yutma', n: 'son3', from: Y.kopar, beats: 5, db: 6, ruh: [0, Y.don] },
   { n: 'sus', beats: 1 },
   { id: 'logo', from: 0.6, beats: 11, in: 0.5, out: 0.8 },
 ];
@@ -51,7 +52,7 @@ const SAY = { // ad → [giriş, çıkış]
 if (process.argv.includes('zaman')) {
   const src = (n, x) => { const c = cuts.find((q) => q.n === n); return c.start + (x - c.from) / c.v; };
   const hit = { // Görüntüdeki darbeler: müzik bunlara vurur
-    koparma1: src('kalkan', K.kopar), bitirme: src('kalkan', K.don + 0.22), dugum: src('kemer', KE.kopar), isirik: src('bedel', BE.vuruldu),
+    yutma: src('kanca', Y.yuttu), koparma1: src('kalkan', K.kopar), bitirme: src('kalkan', K.don + 0.22), dugum: src('kemer', KE.kopar), isirik: src('bedel', BE.vuruldu),
     koparma2: src('al2', A.kopar), koparma3: at.son3, vurus: src('son3', Y.vurus + 0.42),
   };
   fs.writeFileSync(D + 'zaman4.json', JSON.stringify({ at, end: END, spirit, hit, cuts: cuts.map((c) => ({ n: c.n, start: c.start })) }, null, 1));

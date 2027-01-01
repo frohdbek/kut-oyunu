@@ -83,9 +83,10 @@ func _heart(from: float, to: float, every: float, level: float, last_every := 0.
 
 
 func _davul() -> void:
-	_boom(0.05, 0.9) # Kılıç devin derisinden seker
-	for i in 4:
-		s.drum(0.3 + i * STEP, 0.3, 74.0, 0.12)
+	for i in 6: # Çeneler açılırken hızlanan davul, sonra yutulma ve karından gelen kalp
+		s.drum(0.05 + i * STEP, 0.3 + 0.08 * i, 74.0, 0.12)
+	_boom(hit.yutma, 1.5)
+	_heart(hit.yutma + 0.45, at.soz1, 0.5, 0.5)
 	_boom(at.soz1, 1.3)
 	for id: String in DRUMS:
 		var line: String = DRUMS[id]
@@ -178,8 +179,9 @@ func _hava() -> void:
 		if span[0] < at.son1 - 0.05:
 			_homey(span[0], span[1], D, [9, 12, 16, 15], 0.34, 2.2, 0.2, 0.15)
 			_swell(span[1], minf(span[1] - span[0], 1.1), 0.14)
-	_homey(0.0, spirit[0][0], D, [8, 8], 0.34, 0.5, 0.03, 0.1)
-	_homey(at.kalkan, spirit[1][0], D, [8, 9], 0.24, 0.5, 0.05, 0.1)
+	_homey(0.0, hit.yutma, D, [8, 10], 0.34, 0.6, 0.03, 0.05)
+	_swell(hit.yutma, 0.8, 0.22)
+	_homey(at.kalkan, spirit[0][0], D, [8, 9], 0.24, 0.5, 0.05, 0.1)
 	_swell(at.bozkir + 0.05, 0.7, 0.16)
 	_homey(at.bozkir, at.al1, D * 1.189, [8, 10, 12, 10, 12], 0.32, 1.6, 0.2, 0.3)
 	_homey(at.al1, at.al2 + 0.3, D * 1.059, [9, 8], 0.38, 0.7, 0.05, 0.1)

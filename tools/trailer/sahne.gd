@@ -460,3 +460,67 @@ func _boz_kurt() -> void:
 		if _cam == null and is_instance_valid(_player) and get_nodes_in_group(&"enemies").size() == 3:
 			_film(func() -> Vector2: return _player.global_position + Vector2(84, -56), 1.25))
 	await _buyu("bori_cagrisi", AK_YAZI, Vector2(3500, 320), [130.0, 170.0, 215.0], 20)
+
+
+# --- Açılış ve final ----------------------------------------------------------
+
+## Yutpa kalkanın arkasındaki alp'i diri diri yutar, karnına içeriden eller dayanır. Ruh karından çıkıp kutu koparır,
+## canavar bedeni kusar, alp bitirir. Tek kesintisiz çekim: açılış yutulmada kesilir, final kaldığı yerden sürer.
+func _yutma() -> void:
+	_game.new_game()
+	_game.leave_giris()
+	await _open(TAMU)
+	var beast: Node = _level.get_node("Yutpa")
+	_keep_only(["Yutpa"])
+	beast.set_physics_process(false)
+	var spot: Vector2 = beast.global_position
+	_player.respawn(spot + Vector2(-118, 0))
+	await _frames(20)
+	_player.facing = 1
+	beast.facing = -1
+	beast.visual.set_facing(-1)
+	_film(func() -> Vector2: return beast.global_position + Vector2(-12, -34) if beast.is_holding() and not _player.is_spirit_out() else spot + Vector2(-70, -46), 2.0, 0.1)
+	beast.hold_time = 9.0
+	beast.digest_damage = 2.0
+	_hold(&"block", true)
+	await _frames(20)
+	beast.target = _player
+	beast.stats = beast.stats.duplicate()
+	beast.stats.combo = [beast.swallow_attack] as Array[AttackData]
+	beast.state_machine.transition_to(&"Attack")
+	beast.set_physics_process(true)
+	_mark("basla")
+	await _until(func() -> bool: return beast.is_holding(), 400)
+	_mark("yuttu")
+	_hold(&"block", false)
+	await _frames(12)
+	_zoom(3.0, 0.9) # Karna sokulur: eller içeriden dayanır
+	await _frames(138)
+	await _tap(&"spirit")
+	await _until(func() -> bool: return _player.is_spirit_out(), 40)
+	_mark("ruh")
+	_zoom(2.0, 0.6)
+	await _frames(4)
+	_hold(&"move_up", true)
+	_hold(&"move_left", true)
+	await _frames(24)
+	_free_hands()
+	await _frames(8)
+	await _reach(beast, 120)
+	await _frames(14)
+	await _return()
+	beast.health.current = 1.0
+	await _frames(6)
+	_player.facing = 1
+	await _until(func() -> bool: return _state() in [&"Idle", &"Run"], 60)
+	for i in 60:
+		if absf(beast.global_position.x - _player.global_position.x) < 70.0:
+			break
+		_walk(1)
+		await physics_frame
+	_walk(0)
+	_mark("vurus")
+	_hold(&"heavy_attack", true)
+	await _frames(26)
+	_hold(&"heavy_attack", false)
+	await _frames(150)
