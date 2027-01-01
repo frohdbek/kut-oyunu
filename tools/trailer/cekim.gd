@@ -352,6 +352,8 @@ func _buyu(spell: String, path: String, at: Vector2, offsets: Array, wait: int) 
 	_keep_only([])
 	for id: String in ["davul", spell]:
 		load("res://data/spells/%s.tres" % id).grant(_player)
+	_game.set_flag("kam:davul") # Davul bulunmadan büyü yapılmaz
+	_player.put_spell(load("res://data/spells/%s.tres" % spell))
 	_game.active_spell = _game.spell_slots.find(spell)
 	_player.tin.gain(500.0)
 	_player.spell_waits.clear()
