@@ -396,6 +396,7 @@ by_foot = false
 
 [node name="MahzenPerdesi" parent="." unique_id=1985359029 instance=ExtResource("44_pk1mo")]
 position = Vector2(5080, 880)
+from_left = true
 
 [node name="MahzenDugumu" parent="." unique_id=1520030397 node_paths=PackedStringArray("bound") instance=ExtResource("29_b6xhs")]
 position = Vector2(4800, 832)

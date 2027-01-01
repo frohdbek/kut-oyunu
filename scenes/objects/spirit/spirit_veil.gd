@@ -4,10 +4,13 @@ extends StaticBody2D
 ## içinde öte yanın yansıması, dönen ışık ve tamgalar vardır; yaklaşan ruha parlar, ruh geçince halka halka açılır.
 ## Dayanan beden önünde kalır, zar parlayıp onu geri iter. Bağlı mührü (SpiritSeal) çözülünce zar ortasından açılır,
 ## boş kemer kalır; süreli mühürde geri örülür.
+## Kemer yola çapraz durur: bir yarısı (`On`) alp'in ve ruhun önünde, öbürü arkasında çizilir; geçen arasından geçer.
+## Öndeki yarı alp'in geldiği yönün karşısındadır (`from_left`), yoksa perdeye dayanan beden onun ardında kalır.
 
 const PAINT := preload("res://scenes/objects/spirit/spirit_veil.gdshader")
 const HUM := preload("res://assets/audio/ambience/perde_ugultu.wav")
 const LIGHT := preload("res://assets/sprites/light.png")
+const FRONT_LAYER := 6 ## Ruhun (5) önünde; ışık bu katmana kadar düşer
 const RINGS := 4
 const RING_LIFE := 1.6
 const LETTERS := [ ## Göktürk harfleri
@@ -22,6 +25,7 @@ static var _letters: ImageTexture
 @export var size := Vector2(52, 64) ## Bedeni durduran kutu; alt kenarı zemine oturur
 @export var arch: Texture2D = preload("res://assets/sprites/perde_kemeri_lit.tres")
 @export var arch_foot := Vector2(56, 98)
+@export var from_left := false ## Alp perdeye soldan gelir: kemer aynadaki gibi durur, sağ ayağı öne geçer
 @export var opening := Vector2(19, 56) ## Kemerin açıklığı: yarı eni ve boyu (perde_kemeri.gd)
 @export var crown := 22.0
 @export var open_time := 0.9
@@ -46,6 +50,8 @@ var _light := PointLight2D.new()
 var _tween: Tween
 var _gone := 0.0
 var _paint := ShaderMaterial.new()
+var _front_paint: ShaderMaterial
+var _front := Node2D.new()
 var _hum := AudioStreamPlayer2D.new()
 
 @onready var shape: CollisionShape2D = $CollisionShape2D
@@ -64,6 +70,9 @@ func _ready() -> void:
 	_paint.set_shader_parameter(&"letters", _sheet())
 	_paint.set_shader_parameter(&"letter_count", float(LETTERS.size()))
 	material = _paint
+	_paint.set_shader_parameter(&"near_side", -1.0 if from_left else 1.0)
+	_front_paint = _paint.duplicate()
+	_front_paint.set_shader_parameter(&"front", 1.0)
 	for i in RINGS:
 		_rings.append(Vector4(0, 0, -1, 0))
 	_build_arch()
@@ -76,12 +85,17 @@ func _ready() -> void:
 
 
 func _build_arch() -> void:
-	var frame := Sprite2D.new()
-	frame.name = "Kemer"
-	frame.texture = arch
-	frame.centered = false
-	frame.offset = -arch_foot
-	add_child(frame)
+	_front.name = "On"
+	_front.z_as_relative = false
+	_front.z_index = FRONT_LAYER
+	add_child(_front)
+	var skin := Node2D.new()
+	skin.name = "Zar"
+	skin.material = _front_paint
+	skin.draw.connect(func() -> void: skin.draw_rect(_skin_box(), Color.WHITE))
+	_front.add_child(skin)
+	_front.add_child(_half_arch(0.0, arch_foot.x))
+	add_child(_half_arch(arch_foot.x, arch.get_width() - arch_foot.x))
 	_light.texture = LIGHT
 	_light.texture_scale = 1.9
 	_light.color = color
@@ -92,8 +106,32 @@ func _build_arch() -> void:
 	add_child(_light)
 
 
+## Kemerin `from` sütunundan başlayan yarısı.
+func _half_arch(from: float, wide: float) -> Sprite2D:
+	var half := Sprite2D.new()
+	half.name = "Kemer"
+	half.texture = arch
+	half.centered = false
+	half.region_enabled = true
+	half.region_rect = Rect2(from, 0, wide, arch.get_height())
+	half.offset = Vector2(from, 0) - arch_foot
+	if from_left:
+		half.flip_h = true
+		half.offset.x = arch_foot.x - from - wide
+	return half
+
+
+func _skin_box() -> Rect2:
+	return Rect2(-opening.x - 4.0, -opening.y - 4.0, opening.x * 2.0 + 8.0, opening.y + 9.0)
+
+
 func _draw() -> void:
-	draw_rect(Rect2(-opening.x - 4.0, -opening.y - 4.0, opening.x * 2.0 + 8.0, opening.y + 4.0), Color.WHITE)
+	draw_rect(_skin_box(), Color.WHITE)
+
+
+func _dye(key: StringName, value: Variant) -> void:
+	_paint.set_shader_parameter(key, value)
+	_front_paint.set_shader_parameter(key, value)
 
 
 static func _sheet() -> ImageTexture:
@@ -133,10 +171,10 @@ func _process(delta: float) -> void:
 			_rings[i].z += delta
 			if _rings[i].z > RING_LIFE:
 				_rings[i].z = -1.0
-	_paint.set_shader_parameter(&"beyond", _beyond)
-	_paint.set_shader_parameter(&"spirit", at)
-	_paint.set_shader_parameter(&"awake", _awake)
-	_paint.set_shader_parameter(&"rings", PackedVector4Array(_rings))
+	_dye(&"beyond", _beyond)
+	_dye(&"spirit", at)
+	_dye(&"awake", _awake)
+	_dye(&"rings", PackedVector4Array(_rings))
 	_sound()
 
 
@@ -209,4 +247,4 @@ func _set_gone(value: float) -> void:
 	if value >= 1.0: # Boş kemer kalır
 		_light.energy = 0.0
 		_hum.stop()
-	_paint.set_shader_parameter(&"gone", value)
+	_dye(&"gone", value)

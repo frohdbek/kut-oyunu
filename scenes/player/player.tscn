@@ -231,7 +231,7 @@ height = 34.0
 [node name="Spirit" type="CharacterBody2D" parent="."]
 visible = false
 top_level = true
-z_index = 6
+z_index = 5
 collision_layer = 0
 motion_mode = 1
 script = ExtResource("spirit")

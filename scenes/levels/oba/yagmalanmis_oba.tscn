@@ -328,6 +328,7 @@ start_facing = 1
 
 [node name="SpiritVeil1" parent="." unique_id=1020125656 instance=ExtResource("20_ddmsk")]
 position = Vector2(312, 416)
+from_left = true
 
 [node name="SpiritSeal1" parent="." unique_id=1244869684 node_paths=PackedStringArray("bound") instance=ExtResource("21_l7wk4")]
 position = Vector2(368, 379.2)

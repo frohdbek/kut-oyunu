@@ -16,6 +16,10 @@ uniform vec2 spirit = vec2(999.0); // Ruhun yeri, perdeye göre
 uniform float awake = 0.0; // Ruh yakın: 0-1
 uniform vec4 rings[4]; // Geçiş yeri (x, y), yaşı (sn; eksi ise yok), gücü
 uniform float gone = 0.0; // Düğüm çözüldü: 0-1
+uniform float front = 0.0; // 1: zarın öne gelen yarısı; ruhun üstüne düşer, onu yarı örter
+uniform float near_side = 1.0; // 1: sol ayak önde, -1: sağ ayak
+uniform float near_drop = 4.0; // Kemer çapraz durur: öndeki dibi aşağıda, geridekinin yukarıda; perde_kemeri.gd ile aynı
+uniform float far_lift = 5.0;
 
 varying vec2 at;
 
@@ -50,7 +54,7 @@ void fragment() {
 	vec2 per = vec2(dFdx(SCREEN_UV.x) / dFdx(at.x), dFdy(SCREEN_UV.y) / dFdy(at.y)); // Bir oyun pikselinin ekrandaki payı
 	vec2 p = floor(at) + 0.5;
 	float edge = arch(p);
-	float inside = step(edge, 1.16) * step(p.y, 0.0); // Kenarı kemerin köklerinin altına girer
+	float inside = step(edge, 1.16) * step(p.y, mix(near_drop, -far_lift, clamp(p.x * near_side / half_width * 0.5 + 0.5, 0.0, 1.0))); // Kenarı kemerin köklerinin altına girer
 	// Yüzeyin dalgası: içindekileri kaydırır, biçimini değil
 	vec2 ripple = vec2(sin(p.y * 0.24 + TIME * 1.7) + 0.6 * sin(p.y * 0.51 - TIME * 2.3 + p.x * 0.2), sin(p.x * 0.33 + TIME * 1.3) * 0.8);
 	vec2 to_spirit = p - spirit;
@@ -117,5 +121,8 @@ void fragment() {
 	float melt = gone * 1.5;
 	alpha *= step(melt, edge + 0.12 * hash(floor(p / 2.0)) + 0.02) ;
 	color += tint.rgb * (1.0 - smoothstep(0.0, 0.16, abs(edge - melt))) * step(0.01, gone);
+	if (front > 0.5) {
+		alpha *= step(p.x * near_side + sin(p.y * 0.3 + TIME * 1.9) * 1.2, 0.0) * 0.62 * (1.0 - hole);
+	}
 	COLOR = vec4(color, alpha * inside * COLOR.a);
 }

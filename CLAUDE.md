@@ -93,7 +93,7 @@ Keşfet → Düşmanlarla savaş → **Kut** topla → Kutsal ağaçta dinlen �
 
 ### Bedenden ayrılma (oyunun ana mekaniği)
 - Alp'in kutu bedeninden kopuktur: Q ile ruhu çıkar, bedeni diz çöküp olduğu yerde kalır
-- **Ruh** uçar, bedene bir iple bağlıdır, duvardan geçemez ama **ruh perdesinden** geçer (`SpiritVeil`, `spirit_veil.gdshader`: köklerden bir kemerin içini doldurur (`perde_kemeri.gd`, Tamu'da `perde_kemeri_ulu.gd`), içinde öte yanın yansıması, dönen ışık ve tamgalar; bedeni geri iter ve parlar, açılınca boş kemer kalır; `perde_*` sesleri). Dünya gök rengine bürünür; ataların yankıları yalnızca o zaman görünür
+- **Ruh** uçar, bedene bir iple bağlıdır, duvardan geçemez ama **ruh perdesinden** geçer (`SpiritVeil`, `spirit_veil.gdshader`: köklerden bir kemerin içini doldurur (`perde_kemeri.gd`, Tamu'da `perde_kemeri_ulu.gd`), içinde öte yanın yansıması, dönen ışık ve tamgalar; bedeni geri iter ve parlar, açılınca boş kemer kalır; `perde_*` sesleri; kemer çaprazdır, bir ayağı alp'in önünde öbürü arkasında çizilir, alp soldan geliyorsa `from_left` açılır). Dünya gök rengine bürünür; ataların yankıları yalnızca o zaman görünür
 - **Tin:** Ruh dışarıdayken azalır; bedendeyken ve kılıçla vurdukça dolar. Bitince ruh döner
 - **Kut koparma:** Ruh yakındaki düşmanın kutunu koparır; düşman sersemler, kalkanı düşer, sıradaki vuruş kritiktir. Bosslara işlemez (`EnemyStats.can_be_ripped`)
 - **Ruh kılıcı** (`GameManager.SPIRIT_BLADE`): Tepegöz'ün başını kesen kınsız kılıç ruhun olur. Ruh dışarıdayken K (hedef yokken J) savurur, vuruş başına 6 Tin; kırılan duvarı, nesneleri, sarkıtı, kütük ipini, dikeni keser, kolu uzaktan çeker (`cuttable` grubu)

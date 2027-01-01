@@ -376,9 +376,11 @@ position = Vector2(9704, 352)
 
 [node name="Perde1" parent="." unique_id=915884773 instance=ExtResource("36_b0hum")]
 position = Vector2(10416, 352)
+from_left = true
 
 [node name="Perde2" parent="." unique_id=1978370353 instance=ExtResource("36_b0hum")]
 position = Vector2(10528, 352)
+from_left = true
 
 [node name="Dugum1" parent="." unique_id=1220478782 node_paths=PackedStringArray("bound") instance=ExtResource("37_ahhi3")]
 position = Vector2(10464, 320)
