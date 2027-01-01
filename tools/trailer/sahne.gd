@@ -589,3 +589,42 @@ func _firtina() -> void:
 		await _frames(1)
 	_hold(&"roll", false)
 	_walk(0)
+
+
+## Yelbegen'in karaltısı: yedi başın gözleri açılır, üç ağız Ulu Arçura'yı kapıp çamların ardına çeker.
+## Oyunun kendi sahnesidir, yalnızca bekleyişleri müziğe göre kısadır.
+func _kapma() -> void:
+	_game.new_game()
+	_game.leave_giris()
+	await _open(ORMAN)
+	_keep_only(["UluArcura", "Boss"])
+	var arena: Node = _level.get_node("YelbegenArena")
+	var herald: Node2D = arena.herald
+	_game.skip_boss_intros = false # Sahnenin kendisi çekilir
+	_game.set_flag("giris:" + herald.defeat_flag())
+	arena.eye_time = 0.085
+	arena.stare_time = 0.04
+	arena.drag_time = 0.72
+	_player.respawn(arena.global_position + Vector2(110, 0))
+	await _until(func() -> bool: return arena.is_fighting)
+	await _frames(30)
+	herald.set_physics_process(false)
+	herald.global_position = arena.global_position + Vector2(400, 0)
+	_player.respawn(herald.global_position + Vector2(-112, 0))
+	_player.facing = 1
+	herald.health.current = herald.health.max_health * 0.3
+	await _frames(10)
+	herald._has_yielded = true
+	herald.yielded.emit()
+	await _frames(4)
+	_film(func() -> Vector2: return herald.global_position + Vector2(-6, -92), 1.25)
+	if arena.intro is CanvasLayer:
+		arena.intro.hide()
+	_level.hud.visible = false
+	await _until(func() -> bool: return arena._deep != null and arena._deep.opened > 0.0, 300)
+	_mark("gozler")
+	await _until(func() -> bool: return arena._deep.is_shut, 300)
+	_mark("isirdi")
+	await _until(func() -> bool: return arena._deep.front_z == -4, 300)
+	_mark("cekti")
+	await _frames(60)
