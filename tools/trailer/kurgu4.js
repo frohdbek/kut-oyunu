@@ -19,7 +19,9 @@ const SHOTS = [
   { id: 'kemer', from: KE.ruh - 0.5, beats: 5, db: 4, k: [300, 250, 1280], ruh: [KE.ruh, KE.don] },
   { id: 'bedel', from: BE.vuruldu - 2.55, beats: 6, db: 5, ruh: [BE.ruh, BE.vuruldu] },
   { n: 'soz2', beats: 3 },
-  { id: 'bozkir', from: 3.3, beats: 8, in: 0.35, db: 2, r: 'eq=contrast=1.12:brightness=-0.05:saturation=1.2' },
+  { id: 'bozkir', from: 3.3, beats: 6, in: 0.35, db: 2, r: 'eq=contrast=1.12:brightness=-0.05:saturation=1.2' },
+  { id: 'firtina', from: M.firtina.basla + 0.08, beats: 4, db: 4 },
+  { id: 'sayim', from: M.sayim.koklar - 1.2, beats: 6, db: 6, k: [180, 190, 1440] },
   { id: 'al_ruh', n: 'al1', from: A.basla + 0.06, beats: 2, db: 4 },
   { id: 'al_ruh', n: 'al2', from: A.atildi - 0.36, beats: 6, db: 5, ruh: [A.ruh, A.don] },
   { id: 'kus', from: 11.2, beats: 3, db: 4, k: [290, 260, 1280], r: 'eq=brightness=0.05:contrast=1.15:saturation=1.15' },
@@ -47,12 +49,13 @@ const cuts = SHOTS.map((s) => {
 });
 const END = t;
 const SAY = { // ad → [giriş, çıkış]
-  soz1: [at.soz1 + 0.12, at.kalkan], soz2: [at.soz2 + 0.12, at.bozkir], tur: [at.bozkir + 0.6, at.al1 - 0.15], son: [at.logo + 0.7, END],
+  soz1: [at.soz1 + 0.12, at.kalkan], soz2: [at.soz2 + 0.12, at.bozkir], tur: [at.bozkir + 0.45, at.firtina - 0.1], son: [at.logo + 0.7, END],
 };
 if (process.argv.includes('zaman')) {
   const src = (n, x) => { const c = cuts.find((q) => q.n === n); return c.start + (x - c.from) / c.v; };
   const hit = { // Görüntüdeki darbeler: müzik bunlara vurur
     yutma: src('kanca', Y.yuttu), koparma1: src('kalkan', K.kopar), bitirme: src('kalkan', K.don + 0.22), dugum: src('kemer', KE.kopar), isirik: src('bedel', BE.vuruldu),
+    yildirim: [20, 50, 71, 95].map((f) => src('firtina', M.firtina.basla + f / FPS)), koklar: src('sayim', M.sayim.koklar), dokunus: src('sayim', M.sayim.koklar + 1.3),
     inis: src('sicrayis', M.sicrayis.indi), koparma2: src('al2', A.kopar), koparma3: at.son3, vurus: src('son3', Y.vurus + 0.42),
   };
   fs.writeFileSync(D + 'zaman4.json', JSON.stringify({ at, end: END, spirit, hit, cuts: cuts.map((c) => ({ n: c.n, start: c.start })) }, null, 1));
@@ -85,7 +88,7 @@ async function part(c) {
 }
 
 // Müziğin yükselişi: [sn, dB]
-const RISE = [[0, 0], [at.kalkan, -3.5], [at.kemer, -3.5], [at.bedel, -2.5], [at.soz2, -1], [at.bozkir, -1.5], [at.al1 - 0.05, -1], [at.al1, -0.5], [at.kus, 0.5], [at.son1 - 0.05, 1.5], [at.son1, -2], [at.son3 - 0.02, 0], [at.son3, 1.5], [at.logo, -2], [END, -3]];
+const RISE = [[0, 0], [at.kalkan, -3.5], [at.kemer, -3.5], [at.bedel, -2.5], [at.soz2, -1], [at.bozkir, -1.5], [at.firtina, 0], [at.sayim - 0.02, 0.5], [at.sayim, -2], [at.al1 - 0.05, -1.5], [at.al1, -0.5], [at.kus, 0.5], [at.son1 - 0.05, 1.5], [at.son1, -2], [at.son3 - 0.02, 0], [at.son3, 1.5], [at.logo, -2], [END, -3]];
 const rise = RISE.slice(1).reduceRight((rest, [t1, d1], i) => `if(lt(t,${t1}),${RISE[i][1]}+${d1 - RISE[i][1]}*(t-${RISE[i][0]})/${t1 - RISE[i][0]},${rest})`, '-3');
 
 async function soundtrack() {

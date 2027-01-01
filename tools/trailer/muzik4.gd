@@ -11,13 +11,14 @@ const SCALE := {"d": 0, "e": 1, "f": 3, "g": 5, "a": 7, "b": 8, "c": 10, "D": 12
 const TUNES := { ## Her sahnenin ezgisi; adım 1/8 sn
 	kalkan = "d.ddd.ddf.dde.ddd.ddd.ddg.f.e.d.d.ddd.ddf.a.g.f.d.ddd.dd",
 	bozkir = "f..ac.a.D..cD...F..DF.G.F..Dc.D.F...D...c...a.g.d.......",
+	firtina = "D.cD.F.D.cD.G.F.",
 	al1 = "d.ed.ed.b.ae.de.", al2 = "d.ed.ed.f.ed.ed.b.ab.ab.a.ge.ed.d.ed.ed.b.cb.a..",
 	kus = "D.DF.DG.F.DF.D.cA.G.F.D.", sicrayis = "D.ED.ED.F.ED.ED.", avuc = "F.EF.EF.G.FE.ED.",
 	savus = "DDDD", cember = "FFFF", hortum = "GGGG", boz_kurt = "AAAAA",
 }
 const DRUMS := { ## X kalın, x ince, o çok pes
 	kalkan = "X..xx.x.X..xx.xx", kemer = "o...x...o...x.x.", bedel = "o...o...o..oo.oo",
-	bozkir = "X.xxX.xxX.xxX.xx", al1 = "X.xxx.xxX.xxx.xx", al2 = "X.xxX.xxX.xxXxxx",
+	bozkir = "X.xxX.xxX.xxX.xx", firtina = "X.xxX.xxXxxxXxXx", al1 = "X.xxx.xxX.xxx.xx", al2 = "X.xxX.xxX.xxXxxx",
 	kus = "X.xxX.xxXxxxX.xx", sicrayis = "XxxxX.xxXxxxXxxx", avuc = "XxxxXxxxXxxxXxXx",
 	savus = "XxXx", cember = "XxXx", hortum = "XxXx", boz_kurt = "XXXX",
 }
@@ -102,7 +103,7 @@ func _davul() -> void:
 					s.rattle(time, 0.4)
 			i += 1
 			time += STEP
-	for id: String in ["kalkan", "bozkir", "al1", "kus", "sicrayis", "avuc", "savus", "cember", "hortum", "boz_kurt"]:
+	for id: String in ["kalkan", "bozkir", "firtina", "al1", "kus", "sicrayis", "avuc", "savus", "cember", "hortum", "boz_kurt"]:
 		_boom(at[id], 0.85)
 	for span: Array in spirit: # Ruh dışarıdayken yalnızca kalp
 		if span[0] < at.son1 - 0.05:
@@ -113,6 +114,10 @@ func _davul() -> void:
 	_boom(hit.dugum, 0.5)
 	_boom(at.soz2, 1.35)
 	_boom(hit.koparma2, 1.0)
+	for time: float in hit.yildirim:
+		_boom(time, 0.75)
+	_heart(hit.koklar, hit.dokunus, 0.5, 0.45, 0.3) # El alp'in tepesinde durur
+	_boom(hit.dokunus, 0.8)
 	_boom(hit.inis, 1.4) # Dev yere iner
 	_boom(hit.koparma3, 1.5)
 	for i in range(0, 12): # Bedene dönüşten son vuruşa koşan davul
@@ -184,7 +189,9 @@ func _hava() -> void:
 	_swell(hit.yutma, 0.8, 0.22)
 	_homey(at.kalkan, spirit[0][0], D, [8, 9], 0.24, 0.5, 0.05, 0.1)
 	_swell(at.bozkir + 0.05, 0.7, 0.16)
-	_homey(at.bozkir, at.al1, D * 1.189, [8, 10, 12, 10, 12], 0.32, 1.6, 0.2, 0.3)
+	_homey(at.bozkir, at.firtina, D * 1.189, [8, 10, 12, 10, 12], 0.32, 1.6, 0.2, 0.2)
+	_homey(at.firtina, at.sayim, D * 1.122, [12, 14, 12], 0.42, 1.8, 0.05, 0.05)
+	_homey(at.sayim + 0.1, at.al1, D * 0.5, [16, 17], 0.3, 0.4, 0.8, 0.05) # El sayarken yalnızca pes bir dem
 	_homey(at.al1, at.al2 + 0.3, D * 1.059, [9, 8], 0.38, 0.7, 0.05, 0.1)
 	_homey(at.kus, at.sicrayis, D, [12, 14, 16], 0.42, 1.7, 0.05, 0.1)
 	_homey(at.sicrayis, at.savus, D * 1.059, [12, 14, 16], 0.46, 1.8, 0.05, 0.05)

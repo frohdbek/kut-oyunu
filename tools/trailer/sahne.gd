@@ -531,3 +531,61 @@ func _yutma() -> void:
 	await _frames(26)
 	_hold(&"heavy_attack", false)
 	await _frames(150)
+
+
+## Devin eli koyunları sayar; sürünün içinde duran alp'i de koyun sanır
+func _sayim() -> void:
+	_game.new_game()
+	_game.leave_giris()
+	await _open(MAGARA, Vector2(640, 1758))
+	_keep_only([])
+	var fold: Node2D = _level.get_node("SayimAgili")
+	_player.facing = 1
+	_film(func() -> Vector2: return Vector2(fold.sheep[2].global_position.x + 6.0, fold.global_position.y - 66.0), 1.5, 0.06)
+	_mark("basla")
+	for i in 1500: # Sürüyle yürür, dördüncü koyunun yanında durur
+		if fold.phase == 3:
+			break
+		var gap: float = fold.sheep[3].global_position.x - 14.0 - _player.global_position.x
+		_walk(signf(gap) if absf(gap) > 7.0 else 0.0)
+		await _frames(1)
+	_walk(0)
+	_mark("iner")
+	await _until(func() -> bool: return not fold._queue.is_empty() and fold._queue[0] == -1, 600)
+	_mark("koklar")
+	await _until(func() -> bool: return fold._queue.is_empty() or fold._queue[0] != -1, 300)
+	_mark("saydi")
+	await _frames(100)
+
+
+## Bayterek'in bulut katı: alp dalın üstünde koşar, yıldırımlar ardından ve önünden iner
+func _firtina() -> void:
+	_game.new_game()
+	_game.leave_giris()
+	await _open(BAYTEREK, Vector2(1112, 1790))
+	_keep_only([])
+	_player.facing = 1
+	_film(func() -> Vector2: return _player.global_position + Vector2(40, -70), 1.25)
+	await _frames(240) # Gök kararsın
+	for child in _level.get_children():
+		if child is Node2D and absf(child.global_position.x - 1310.0) < 60.0 and absf(child.global_position.y - 1792.0) < 20.0 and not child.has_method("reset"):
+			print("gizlenen ", child.name)
+			child.hide()
+	_hold(&"roll", true)
+	_walk(1)
+	var strikes := [98, 128, 149, 173, 203, 227] # Koşunun başından vuruş anına, kare
+	var gaps := [-78.0, -72.0, 125.0, -72.0, -76.0, 130.0] # Alp'e göre yeri
+	var warn: float = _game.warn_time(0.95)
+	for frame in 250:
+		if frame == 78:
+			_mark("basla")
+		for i in strikes.size():
+			if frame == maxi(strikes[i] - roundi(warn * 60.0), 12):
+				var mark: Node2D = _level.get_node("Yildirim%d" % (i + 1))
+				var ahead: float = strikes[i] - frame
+				mark.reset()
+				mark.position = Vector2(_player.global_position.x + _player.stats.sprint_speed * ahead / 60.0 + gaps[i], 1792)
+				mark._enter(1, ahead / 60.0)
+		await _frames(1)
+	_hold(&"roll", false)
+	_walk(0)
